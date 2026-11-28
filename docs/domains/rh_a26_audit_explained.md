@@ -1541,7 +1541,7 @@ This is the conventional conditional reconstruction of LemmaK(150). The actual f
 
 ## 44. The foundational duality bridge
 
-The original submission contains actual candidate proofs of all three duality inputs to SFinal, not merely assumptions with familiar names. Its local comparison uses `Gcoh.top_locfin` and `Gcoh.top_tate`. Its global comparison uses `poitouTateNormalised_holds` and the normalized-to-conjugation bridge. The downstream literature bundle passes these into Lemma K. Their original Lean kernel and axiom replay is still open.
+The original submission contains actual candidate proofs of all three duality inputs to SFinal, not merely assumptions with familiar names. Its local comparison uses `Gcoh.top_locfin` and `Gcoh.top_tate`. Its global comparison uses `poitouTateNormalised_holds` and the normalized-to-conjugation bridge. The downstream literature bundle passes these into Lemma K. Their targeted original Lean kernel and axiom replay has now passed; see section 46.
 
 The classical-to-formal dictionary is explicit: continuous inhomogeneous cocycles and coboundaries, the cyclotomic Cartier dual, and the evaluation cup product. The local invariant has a common negative sign relative to the usual arithmetic Frobenius convention, because the Kummer cocycle precedes the unramified character. The source accounts for this sign. A uniform sign change preserves the exactness of the global sequence.
 
@@ -1575,11 +1575,19 @@ GCL has now compiled all 312 original modules in the import closure of the local
 
 The declarations `Gcoh.top_locfin : LocalFinitenessK` and `Gcoh.top_tate : LocalTateDualityK` both have precisely three transitive axiom dependencies: propositional extensionality, classical choice and quotient soundness. The underlying `finite_cohomology_galois_top`, `subsingleton_cohomology_galois_top` and `localDualityHypotheses` declarations have the same axiom sets.
 
-This distinction is important. A familiar theorem name is no evidence of a proof. The actual type, checked term, transitive assumptions, and mathematical interpretation must agree. Here the two local foundations have passed the original-source compilation and declaration-level checks; the global duality declaration still requires its own targeted replay.
+This distinction is important. A familiar theorem name is no evidence of a proof. The actual type, checked term, transitive assumptions, and mathematical interpretation must agree. Here the two local foundations have passed the original-source compilation and declaration-level checks; the global duality declaration has subsequently passed its own targeted replay.
 
 The final local duality compiled artifact is byte-identical to both external builds. Of the 312 local artifacts, 280 match exactly; all 32 differences occur in warning-bearing modules, with an observed local source path inside a warning-bearing artifact. Selected differing artifacts passed kernel replay. This is consistent with diagnostic metadata differences, not a complete explanation of every differing byte.
 
-The exact normalized-to-conjugation bridge adds two modules to the previous global closure, bringing the combined local and global union to 1,927 distinct original modules. All 1,927 corresponding external artifact hashes agree between the independent builds. See [technical replay #643](https://github.com/grandchallenge/MATHFORGE/pull/643). GCL's own global target replay remains separate from the completed external proof checks, and no GCL certification is implied.
+The exact normalized-to-conjugation bridge adds two modules to the previous global closure, bringing the combined local and global union to 1,927 distinct original modules. All 1,927 corresponding external artifact hashes agree between the independent builds. See [technical replay #643](https://github.com/grandchallenge/MATHFORGE/pull/643). GCL's own global target replay has now passed, separately from the completed external proof checks. No GCL certification is implied.
+
+### Global duality: completing the foundational replay
+
+The normalized Poitou–Tate theorem and the bridge to conjugation-compatible duality both compiled from the original source and passed separate target kernel replay. The first proves the normalized statement; the second converts that statement into the exact global duality input required by Lemma K. GCL checked their composition as a theorem of type `GlobalTheory.Published.PoitouTateDuality`. Each declaration and the composed theorem depends only on propositional extensionality, classical choice and quotient soundness.
+
+All 1,927 distinct original modules in the combined closure compiled, and their source hashes were reverified. Of the compiled artifacts, 1,390 match both external manifests byte for byte; 537 differ, all in warning-bearing modules. The normalized target matches exactly; the bridge differs and passed kernel replay. Warning association is not an exhaustive byte-level explanation. Pinned dependency caches were used, not independently rebuilt. This is targeted local verification, not exhaustive independent replay of the submission.
+
+The protected technical record is [MATHFORGE #645](https://github.com/grandchallenge/MATHFORGE/pull/645). Together with #643 it establishes direct original-source evidence for all three explicit duality inputs. The remaining task is to trace the exact discharge of BOdd, audit its type and axioms, and check the composition through LemmaKOfLitN and the downstream RH/GRH proof spine. This does not certify RH or GRH.
 
 ## 47. Reproducibility and technical references
 
@@ -1641,6 +1649,7 @@ To inspect the research evidence rather than the illustrations, follow the prote
 | [PR #641](https://github.com/grandchallenge/MATHFORGE/pull/641) | Exact duality source correspondence, common sign, positive-twist coefficient transport |
 | [PR #642](https://github.com/grandchallenge/MATHFORGE/pull/642) | Original source and external kernel evidence reconciliation; all 1,925 foundational compiled hashes agree |
 | [PR #643](https://github.com/grandchallenge/MATHFORGE/pull/643) | Original local duality target replay, 312 compiled modules and exact declaration axiom audits |
+| [PR #645](https://github.com/grandchallenge/MATHFORGE/pull/645) | Global duality target replay, composed theorem audit and 1,927-module reconciliation |
 
 **What protected merge means:** the evidence and bounded conclusions were admitted to the repository's reviewed documentary record. It does **not** mean that MATHCERT, an independent external referee, or the original Lean kernel has certified RH.
 
@@ -1658,12 +1667,12 @@ To inspect the research evidence rather than the illustrations, follow the prote
 
 ## 49. The next executable mathematical step
 
-**Target:** complete the original global Poitou–Tate target and declaration-specific axiom inspection.
+**Target:** trace the exact BOdd discharge and downstream proof composition.
 
-**Work:** Local `GcohTop` compilation, separate kernel replay and exact axiom audits passed in [PR #643](https://github.com/grandchallenge/MATHFORGE/pull/643). Continue the 1,917-module global closure, including the normalized-to-conjugation bridge, and inspect both exact global declarations. BOdd proof-spine review remains separate.
+**Work:** Local `GcohTop` compilation, separate kernel replay and exact axiom audits passed in [PR #643](https://github.com/grandchallenge/MATHFORGE/pull/643). The global closure, both exact declarations and their composition passed in #645. BOdd proof-spine review remains separate.
 
 **Completion test:** exact declaration-level kernel and axiom evidence with dependency identities retained; reconcile D02/D03/D04/D06 before any promotion. No RH/GRH certification.
 
-**Present boundary:** `RH_A26_LOCAL_DUALITY_ORIGINAL_TARGET_REPLAY_AND_AXIOMS_PASS__GLOBAL_DUALITY_TARGET_REPLAY_OPEN`.
+**Present boundary:** `RH_A26_FOUNDATIONAL_DUALITY_TARGET_REPLAY_AND_AXIOMS_PASS__BODD_PROOF_SPINE_OPEN`.
 
 The live [RH-A26 tracker](https://github.com/grandchallenge/MATHFORGE/issues/577) carries new execution status. This page explains protected audit evidence, not certification of RH or GRH.
