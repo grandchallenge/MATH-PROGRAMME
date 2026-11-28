@@ -363,6 +363,8 @@ The **first reproducible action** for a newcomer is not a large Lean build: prov
 
 ## 10. Where to read next
 
+**Continue into derived mathematics.** [Derived Mathematics for the Perplexed](dispatches/derived-mathematics-for-the-perplexed.md) explains the now-proved CM5-R0 canonical comparison, from Čech descent to the Breen–Deligne resolution. [Research Dispatch 001](dispatches/001-derived-solidity.md) and its [evidence record](dispatches/001-evidence.md) distinguish the formal result from pending independent reviews.
+
 **An application to quantum fields.** The [REACH reader guide](campaigns/REACH_READER_GUIDE.md) explains how the liquid model retains collision information for a free scalar field on a line.
 
 **Primary mathematical source:** Peter Scholze, [*Lectures on Condensed Mathematics*](https://arxiv.org/abs/2605.03658) (May 2026 stable edition; material joint with Dustin Clausen). Begin with Lecture I (condensed sets), Lecture II (condensed abelian groups), and Lecture V (solid abelian groups). Definition 5.1, Theorem 5.4 (Nöbeling) and Proposition 5.7 supply the bridge to CM4.
