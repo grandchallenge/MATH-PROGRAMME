@@ -1589,7 +1589,27 @@ All 1,927 distinct original modules in the combined closure compiled, and their 
 
 The protected technical record is [MATHFORGE #645](https://github.com/grandchallenge/MATHFORGE/pull/645). Together with #643 it establishes direct original-source evidence for all three explicit duality inputs. The remaining task is to trace the exact discharge of BOdd, audit its type and axioms, and check the composition through LemmaKOfLitN and the downstream RH/GRH proof spine. This does not certify RH or GRH.
 
-## 47. Reproducibility and technical references
+## 47. How BOdd enters the actual RH/GRH proof
+
+The remaining rank input has an explicit proof term, rather than an assumed classical result. In the original source, `UpperTheory.V.ZK.bOdd` is `PositivityTheory.KB.bOdd_zk`, obtained by identifying two recursive stabilization and replication constructions. Its mathematical content is a rank ceiling for filtered odd-degree integral homology, not a bound on all homology.
+
+For a totally complex number field $L$, even $k$ with $k+1<r_2(L)$, and stable matrix size $n\ge 2(k+1)+4$, the recursion
+
+$$
+z_{t+1}=(\Psi_\ell-\ell^{t+2}I)z_t
+$$
+
+kills replication weights $2,\ldots,k+1$: a functional of weight $j$ is multiplied by $\prod_{r=2}^{k+1}(\ell^j-\ell^r)$. The weight-one functionals are indexed by the complex places. The rank proof shows that a filtered real cycle on which every such functional vanishes is a boundary. It uses stabilization, cocycle separation, surjectivity of invariant form evaluation and the weight decomposition. The homology map consequently factors through at most $r_2(L)$ real coordinates. Flatness transfers the ceiling back to integral rank.
+
+The substantive analytic bridge is `JoinReconstruction.key`, which supplies the invariant representative using polynomial height growth, integrable moment bounds, central averaging and Hecke detection. Tracing its exact construction does not independently reconstruct every analytic estimate.
+
+The rank ceiling is used in `SUpperOf`, where it gives the free-rank factor $q^{r_2(L)}$ in a finite evaluation count with two additional torsion factors. The subsequent class counts, Sha bounds and field enlargement produce the numerical bound; the already replayed three duality foundations complete the passage to Lemma K. The two different files named `LemmaKOfLitN` must not be confused: the ClassCounting file assembles 21 subsidiary witnesses and the four foundations, while the DenseThresholdCases file extracts the cohomological inputs from the literature bundle. `KFinal.lemmaK_litN_alt` supplies `bOdd` explicitly.
+
+The route to RH is not the imported small-class-number corollary. The actual term in `WindowBoundOfLiteratureLevel` uses Lemma K for counts I, II, III and V, and `HV.Core.of_four_alt` also uses it in the abelian bound and joint height/vanishing estimates. These produce `VWin`. For each primitive character, `supplyChi` constructs the required host at window parameter 401. Together with the theta-integral agreement, local matching, covolume estimates, Green and definite-side hypotheses, the connected-family machinery yields `ZeroFreeAll`. The primitive-conductor reduction gives `EveryCharacter`: nonvanishing of the continued Dirichlet L-function on the right of the critical line, excluding the principal pole pair. The ordinary functional equation and gamma-factor nonvanishing then give the critical-line statements. Modulus one yields RH. All five exact assignments in Main are traced in the technical record.
+
+[Technical trace #647](https://github.com/grandchallenge/MATHFORGE/pull/647) retains the original tar member and both external compiled hashes for 1,447 distinct modules, including the 1,413-module BOdd closure and 46 named trace modules. All external compiled hashes agree. This is source-level proof-spine evidence, not a new local axiom or kernel pass for BOdd. The original-source BOdd replay and typed four-input Lemma K composition audit are separate active obligations.
+
+## 48. Reproducibility and technical references
 
 The numerical illustrations and exact finite examples are independently reproducible. Readers do not need any mathematical software to follow the explanation.
 
@@ -1650,10 +1670,11 @@ To inspect the research evidence rather than the illustrations, follow the prote
 | [PR #642](https://github.com/grandchallenge/MATHFORGE/pull/642) | Original source and external kernel evidence reconciliation; all 1,925 foundational compiled hashes agree |
 | [PR #643](https://github.com/grandchallenge/MATHFORGE/pull/643) | Original local duality target replay, 312 compiled modules and exact declaration axiom audits |
 | [PR #645](https://github.com/grandchallenge/MATHFORGE/pull/645) | Global duality target replay, composed theorem audit and 1,927-module reconciliation |
+| [PR #647](https://github.com/grandchallenge/MATHFORGE/pull/647) | Exact BOdd discharge and actual Lemma K to VWin to headline source trace; local replay pending |
 
 **What protected merge means:** the evidence and bounded conclusions were admitted to the repository's reviewed documentary record. It does **not** mean that MATHCERT, an independent external referee, or the original Lean kernel has certified RH.
 
-## 48. What the investigation taught us about checking extraordinary mathematical claims
+## 49. What the investigation taught us about checking extraordinary mathematical claims
 
 **Inspect the exact theorem before its headline.** A theorem with an explicit hypothesis can be perfectly correct without resolving the unconditional problem.
 
@@ -1665,14 +1686,14 @@ To inspect the research evidence rather than the illustrations, follow the prote
 
 **Make counterexamples and open obligations public.** A useful audit tells the reader not merely *what works*, but precisely *where it stops working* and what evidence would change that conclusion.
 
-## 49. The next executable mathematical step
+## 50. The next executable mathematical step
 
-**Target:** trace the exact BOdd discharge and downstream proof composition.
+**Target:** complete original BOdd target replay and the typed four-input Lemma K audit.
 
-**Work:** Local `GcohTop` compilation, separate kernel replay and exact axiom audits passed in [PR #643](https://github.com/grandchallenge/MATHFORGE/pull/643). The global closure, both exact declarations and their composition passed in #645. BOdd proof-spine review remains separate.
+**Work:** Local `GcohTop` compilation, separate kernel replay and exact axiom audits passed in [PR #643](https://github.com/grandchallenge/MATHFORGE/pull/643). The global closure, both exact declarations and their composition passed in #645. The actual BOdd discharge and downstream headline source trace are recorded in [#647](https://github.com/grandchallenge/MATHFORGE/pull/647); the original-source BOdd build and joined Lemma K audit remain open.
 
 **Completion test:** exact declaration-level kernel and axiom evidence with dependency identities retained; reconcile D02/D03/D04/D06 before any promotion. No RH/GRH certification.
 
-**Present boundary:** `RH_A26_FOUNDATIONAL_DUALITY_TARGET_REPLAY_AND_AXIOMS_PASS__BODD_PROOF_SPINE_OPEN`.
+**Present boundary:** `RH_A26_BODD_DISCHARGE_AND_HEADLINE_SOURCE_SPINE_TRACED__TARGETED_BODD_AXIOMS_AND_LEMMAK_JOIN_REPLAY_OPEN`.
 
 The live [RH-A26 tracker](https://github.com/grandchallenge/MATHFORGE/issues/577) carries new execution status. This page explains protected audit evidence, not certification of RH or GRH.
