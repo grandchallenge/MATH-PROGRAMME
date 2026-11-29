@@ -77,7 +77,7 @@ Why can one multiplication resolve sixty-four logical pairings while eight indep
 
 This area studies ways of organizing topological and algebraic objects so that difficult operations behave more reliably. GCL has formalized particular mathematical steps and is working on further claims and independent review. A previously highlighted finite-stage assignment, [#662](https://github.com/grandchallenge/MATH-PROGRAMME/issues/662), is **complete**; it should not be mistaken for an unfinished task.
 
-The CM5-R0 comparison now holds for all integer shifts in the pinned derived category. [Source-semantic review](https://github.com/grandchallenge/MATHFORGE/issues/644) and [independent certification](https://github.com/grandchallenge/MATHCERT/issues/375) remain outstanding. Earlier CM4 reviews are separate.
+The CM5-R0 comparison now holds for all integer shifts in the pinned derived category. [Source-semantic review](https://github.com/grandchallenge/MATHFORGE/issues/644) and [independent certification](https://github.com/grandchallenge/MATHCERT/issues/375) remain outstanding. Earlier CM4 reviews are separate. The earlier [one-point product-functional separation assignment (#1162)](https://github.com/grandchallenge/MATH-PROGRAMME/issues/1162) is closed; this is a historical record, not a current review obligation.
 
 [Introduction for new readers](CONDENSED_MATHEMATICS_FOR_THE_PERPLEXED.md) · [Published mathematical result and qualifications](CMDG_CM4.md)
 
