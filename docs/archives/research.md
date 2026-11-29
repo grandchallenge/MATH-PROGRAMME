@@ -40,3 +40,10 @@ These are supporting records, not necessarily current research instructions or c
 - [YM-001 Research Guide](../domains/YM_001_RESEARCH_GUIDE.md)
 - [PNP-001 Research Guide](../domains/PNP_001_RESEARCH_GUIDE.md)
 - [RH-001 Research Guide](../domains/RH_001_RESEARCH_GUIDE.md)
+
+## Research dispatches
+
+- [Research Dispatches](../dispatches/index.md)
+- [Dispatch 001 · From ordinary to derived solidity](../dispatches/001-derived-solidity.md)
+- [Derived mathematics for the perplexed](../dispatches/derived-mathematics-for-the-perplexed.md)
+- [Dispatch 001 · Evidence and verification](../dispatches/001-evidence.md)
