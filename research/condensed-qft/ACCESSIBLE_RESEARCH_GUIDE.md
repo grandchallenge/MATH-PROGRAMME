@@ -1,6 +1,6 @@
 # QFT-COND-001 — Condensed Functional Analysis and Quantum Observables
 
-**Status:** audited teaching guide through the first restriction obstruction for individual affine systems, UC134.
+**Status:** audited teaching guide through sharp finite affine descent for coefficient systems, UC137.
 
 **Audience:** the REACH overview is for a mathematically curious reader. The worked background sections are for graduate readers and researchers.
 
@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC134, 28 November 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC137, 29 November 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -72,6 +72,8 @@ The overlaps can carry coefficient objects as well as collision measurements. A 
 
 To see why the weight cutoff helps, keep weights zero through three. Each collision difference has weight at least two, so any product of two falls outside this range. That makes the finite gluing problem solvable. Higher weights require more overlaps. Matching the results across all cutoffs recovers the complete coefficient object. [Effective coefficient descent](EXT-015/AFFINE_COEFFICIENT_DESCENT_UC120.md)
 
+
+At a fixed weight cutoff, even the overlap diagram can be finite. Through weight three, any compatible system on the affine readout and its first overlap, with all their maps and compatibility data, extends uniquely up to equivalence. At weight four the second overlap is needed for a guarantee that works for every system. If a system starts at a higher weight, fewer overlap degrees can suffice for the same cutoff. [Sharp finite affine descent](EXT-015/SHARP_FINITE_AFFINE_DESCENT_UC135.md)
 
 ### Gluing across physical regions
 
@@ -335,6 +337,7 @@ finite Gaussian and Schwartz covariance benchmark [known, reproducible]
   -> sharp finite cover bound for coefficients [reviewed through UC128]
   -> exact criterion for termwise affine coefficient restriction [reviewed through UC131]
   -> first restriction obstruction for every nonzero affine system [reviewed through UC134]
+  -> sharp finite affine descent for arbitrary compatible partial systems [reviewed through UC137]
 
 original support-stage equivalence [refuted in ZFC at the vacuum]
   -> separate degree-two support comparison [conditional verdicts in UC088]
