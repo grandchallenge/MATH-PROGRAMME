@@ -1,6 +1,6 @@
 # QFT-COND-001 — Condensed Functional Analysis and Quantum Observables
 
-**Status:** audited teaching guide through joint reconstruction from finite affine data on physical covers, UC140.
+**Status:** audited teaching guide through complete reconstruction with varying physical covers, UC143.
 
 **Audience:** the REACH overview is for a mathematically curious reader. The worked background sections are for graduate readers and researchers.
 
@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC140, 29 November 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC143, 29 November 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -101,6 +101,12 @@ The two kinds of gluing give one procedure. Recover a coefficient action on each
 | Three through five | Every set of up to two | Readout and first overlap |
 
 Each requirement is sharp as a uniform guarantee. More affine overlaps cannot repair a physical cover that misses a necessary joint configuration. A better physical cover cannot replace a missing affine overlap. [Joint reconstruction theorem and exact bounds](EXT-015/BOUNDED_JOINT_COEFFICIENT_RECONSTRUCTION_UC138.md)
+
+### Changing covers as more weights are kept
+
+The physical cover can change with the weight cutoff. Suppose one stage keeps weights through three and the next keeps weights through five. To compare them, keep only weights through three on both and intersect the patches of one cover with those of the other. Then compare their affine data on these common patches. If the stages fit together in this way, the whole sequence determines one complete coefficient system, including its maps.
+
+On a region with infinitely many intervals, one can let each stage use patches meeting only a bounded number of components. That bound grows as more weights are kept. The procedure can recover a system that uses different components at different weights. [Complete reconstruction with changing covers](EXT-015/COMPLETE_RECONSTRUCTION_VARYING_COVERS_UC141.md)
 
 ### The original REACH verdict
 
@@ -350,6 +356,7 @@ finite Gaussian and Schwartz covariance benchmark [known, reproducible]
   -> first restriction obstruction for every nonzero affine system [reviewed through UC134]
   -> sharp finite affine descent for arbitrary compatible partial systems [reviewed through UC137]
   -> joint reconstruction with sharp physical and affine bounds [reviewed through UC140]
+  -> complete reconstruction from varying physical cover stages [reviewed through UC143]
 
 original support-stage equivalence [refuted in ZFC at the vacuum]
   -> separate degree-two support comparison [conditional verdicts in UC088]
