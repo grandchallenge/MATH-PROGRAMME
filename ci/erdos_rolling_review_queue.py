@@ -95,10 +95,13 @@ def review_already_recorded(ident: int) -> str | None:
     return dispositions[0] if dispositions else None
 
 
-def verified_source_issue(task: dict) -> dict:
+def verified_source_issue(task: dict, *, allow_completed: bool = False) -> dict:
     obj = issue(task["issue"])
     labels = {l["name"] for l in obj.get("labels", [])}
-    if obj.get("state") != "open" or obj.get("pull_request"):
+    if (obj.get("pull_request") or
+            (obj.get("state") != "open" and not
+             (allow_completed and obj.get("state") == "closed"
+              and obj.get("state_reason") == "completed"))):
         raise ValueError("review docket is not an open issue")
     if not obj.get("title", "").startswith(f"ERDOS {task['problem']} "):
         raise ValueError("review docket title identity drift")

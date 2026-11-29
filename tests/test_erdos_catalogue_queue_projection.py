@@ -427,10 +427,12 @@ class ReviewCompletionTests(unittest.TestCase):
 
     def mock_preflight(self,states=None,review_labels=False):
         states=states or {}
-        def details(task):
+        def details(task, **kwargs):
             nr=task["issue"]
-            return {"labels":[{"name":v} for v in
-                 ["gcl-state:available","gcl-job","gcl-pickup:direct-editorial",
+            closed=nr in states.get("closed",())
+            return {"state":"closed" if closed else "open","state_reason":"completed" if closed else None,
+                    "labels":[{"name":v} for v in
+                 ([] if closed else ["gcl-state:available"])+["gcl-job","gcl-pickup:direct-editorial",
                   "gcl-role:source-audit"]+
                  ([c.CORRECTED_LABEL] if nr in c.COUNCIL_CORRECTIONS else [])+
                  ([c.REVISE_LABEL] if review_labels else [])]}
@@ -477,6 +479,39 @@ class ReviewCompletionTests(unittest.TestCase):
             for p in self.mock_preflight(states={"project":"RETURNED","issue":"RETURNED"}):
                 st.enter_context(p)
             self.assertEqual(c.preflight()["rows"][0]["gcl_state"],"RETURNED")
+
+    def test_preflight_mixed_closed_and_open(self):
+        from contextlib import ExitStack
+        with ExitStack() as st:
+            for p in self.mock_preflight(states={"project":"RETURNED","issue":"RETURNED","closed":[2520]}):
+                st.enter_context(p)
+            d=c.preflight()
+        self.assertEqual(sum(r["closed_completed"] for r in d["rows"]),1)
+        self.assertEqual(len(d["rows"]),14)
+
+    def test_completed_docket_preserved_while_open_row_reconciles(self):
+        from contextlib import ExitStack
+        with ExitStack() as st:
+            for p in self.mock_preflight(states={"project":"RETURNED","issue":"RETURNED","closed":[2520]}):
+                st.enter_context(p)
+            d=c.preflight()
+            closed=next(r for r in d["rows"] if r["issue"]==2520)
+            def issue(n):
+                return {"state":"closed" if n==2520 else "open",
+                        "state_reason":"completed" if n==2520 else None,
+                        "labels":[{"name":c.CORRECTED_LABEL}] if n in c.COUNCIL_CORRECTIONS else []}
+            st.enter_context(patch.object(c.old,"issue",side_effect=issue))
+            st.enter_context(patch.object(c,"ensure_revision_label"))
+            write=st.enter_context(patch.object(c,"mutation"))
+            out=c.apply(d)
+            self.assertEqual(len(out),14)
+            self.assertTrue(next(r for r in out if r["issue"]==2520)["closed_completed"])
+            self.assertEqual(write.call_count,13)
+            self.assertTrue(all("/issues/2520/" not in call.args[1] for call in write.call_args_list))
+            closed["available_label"]=True
+            with patch.object(c.old,"issue",return_value={"state":"closed","state_reason":"not_planned","labels":[]}):
+                with self.assertRaisesRegex(ValueError,"custody drift"):
+                    c.apply(d)
 
     def test_apply_all_fourteen_and_replay(self):
         state={}
