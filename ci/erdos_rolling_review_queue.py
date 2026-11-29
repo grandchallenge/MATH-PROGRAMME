@@ -199,8 +199,11 @@ def issue_fields(ident: int) -> dict:
 
 def apply_one(task: dict, fields: dict, dry_run: bool) -> dict:
     ident = task["issue"]
-    obj = verified_source_issue(task)
+    obj = verified_source_issue(task, allow_completed=True)
     disposition = review_already_recorded(ident)
+    if obj.get("state") == "closed":
+        if disposition is None or any(l["name"] == "gcl-state:available" for l in obj["labels"]):
+            raise ValueError(f"#{ident}: completed review lacks consistent return custody")
     if disposition is not None:
         return {"issue": ident, "state": "REVIEW_ALREADY_RECORDED",
                 "disposition": disposition}
