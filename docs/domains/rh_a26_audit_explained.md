@@ -16,6 +16,8 @@ hide:
 
     **Authority:** [RH-001 live programme tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/163) · [RH-A26 audit tracker](https://github.com/grandchallenge/MATHFORGE/issues/577) · [original claim verification guide](riemann_hypothesis_2026_lean_announcement.md) · [MATHFORGE protected audit PRs](#the-evidence-a-reader-can-open).
 
+**Start here:** [Why the proof works — four illustrated plates](rh_a26_why_the_proof_works.md). A reader-first account of the submitted proof, from independent arithmetic information to the exclusion of zeros.
+
 ## 1. The question
 
 The Riemann Hypothesis concerns the hidden regularity of prime numbers. It asserts that every *nontrivial* zero of the analytically continued Riemann zeta function has real part one-half:
