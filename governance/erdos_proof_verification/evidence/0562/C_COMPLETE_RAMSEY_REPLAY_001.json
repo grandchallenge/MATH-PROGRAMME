@@ -1,0 +1,219 @@
+{
+  "record_type": "ERDOS_PV_0562_C_COMPLETE_RAMSEY_LOCAL_REPLAY/1",
+  "assignment_id": "ERDOS-PV-0562-C",
+  "claim_sha": "c0c60b937390cddc05336d0d3602cb86bd511ffe",
+  "protected_B_admission": "983e98f7971b67623461149068091e91e1a22b06",
+  "provider_commit": "85f863718beeec7b58a3a1926ee92e3472bc2020",
+  "provider_definition_blob": "b427594cfd9e18ddf33ab2eee9c9a76f0dd3527d",
+  "lean_toolchain": "leanprover/lean4:v4.29.1",
+  "mathlib_revision": "5e932f97dd25535344f80f9dd8da3aab83df0fe6",
+  "original_provider_toolchain_replayed": false,
+  "provider_definition_body_preserved": true,
+  "finite_ramsey_existence_kernel_proved": true,
+  "real_floor_integrated": true,
+  "finite_lower_bound_unconditional": true,
+  "positive_exit": 0,
+  "hostile_exit": 1,
+  "local_capture": "3e629339f99b4ab58d200f923bca9992",
+  "axioms": {
+    "Erdos562.firstMomentExponent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.filter_or_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.union_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.exists_avoids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.bits_length": [
+      "propext"
+    ],
+    "Erdos562.mask_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.avoids_masks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.first_moment_masks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.edgeMask_length": [
+      "propext"
+    ],
+    "Erdos562.edgeMask_free": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Erdos562.bits_mem_length": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Erdos562.fits_edgeMask_of_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.finite_first_moment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.choose_le_pow_elementary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.choose_three_identity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Erdos562.finite_integer_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.all_smaller_fail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.exists_power_cut": [
+      "propext"
+    ],
+    "Erdos562.root_cut_pos": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Erdos562.rootFloor_lower": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Erdos562.rootFloor_upper": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Erdos562.provider_triple_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.provider_root_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.three_three_property": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.equality_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.finite_at_root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.nonstrict_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.upstream_definitional_bridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.upstream_root_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Combinatorics.le_hypergraphRamsey": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Combinatorics.hypergraphRamsey_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.real_floor_of_power_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.integrated_floor_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.zero_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.label_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.successor_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.finite_ramsey_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.provider_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.ramsey_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos562.unconditional_floor_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "sha256": {
+    "experiments/erdos_proof_verification/0562/Erdos562Ramsey.lean": "56f6978ea2e27abb56bea9164a9d8d86ed1637591f1d75b2925998a87fddb7a8",
+    "experiments/erdos_proof_verification/0562/lean-toolchain": "7dc000621e0046d1aada809e2b7177e64454645cf4c741e9daaf79c99ec2e7a2",
+    "experiments/erdos_proof_verification/0562/lakefile.toml": "9601d89c1bfaefee50bb5ce7da6cf6019bcc4ae6aa5de0b64600b21d9b2c4e0d",
+    "experiments/erdos_proof_verification/0562/lake-manifest.json": "a7084f9cff7e7c3dcb1d6592f8862c7b2e51c9faec3e595c5f6c5a67bd095241",
+    "governance/erdos_proof_verification/evidence/0562/C_COMPLETE_RAMSEY_STDOUT_001.txt": "59da27cd73c41dc71c7d069b62059384b171243bd4d3040a6b7218592e6044bd",
+    "governance/erdos_proof_verification/evidence/0562/C_COMPLETE_RAMSEY_HOSTILE_001.txt": "817e8cebc3d389a6869c6baa357b924dd94053b4d17782f367c5113edbbeb9ab"
+  },
+  "native_protected_replay_complete": false,
+  "full_conjecture_proved": false,
+  "mathcert_certified": false
+}

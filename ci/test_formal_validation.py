@@ -18,7 +18,7 @@ def expect(paths: list[str], lanes: list[str]) -> None:
 def main() -> int:
     registry = formal.load_registry(ROOT)
     lane_ids = [lane["id"] for lane in registry["lanes"]]
-    assert len(lane_ids) == 19
+    assert len(lane_ids) == 20
     assert len(lane_ids) == len(set(lane_ids))
 
     # The live reproduction from PR #919 must instantiate exactly one substantive
@@ -75,6 +75,18 @@ def main() -> int:
         raise AssertionError("unreviewed #561 formal source was silently accepted")
     expect([erdos_561_core + "Erdos561Core.lean", erdos_core + "Erdos560Core.lean"],
            ["erdos-pv-0560-core", "erdos-pv-0561-core"])
+
+    p562 = "experiments/erdos_proof_verification/0562/"
+    for source in (p562+"Erdos562Ramsey.lean",p562+"lakefile.toml",p562+"lake-manifest.json",p562+"lean-toolchain",
+                   "ci/erdos_pv_0562_formal_replay.py", "ci/test_erdos_pv_0562_formal_replay.py",
+                   "governance/erdos_proof_verification/evidence/0562/C_COMPLETE_RAMSEY_REPLAY_001.json"):
+        expect([source], ["erdos-pv-0562-ramsey"])
+    try:
+        formal.classify_paths([p562+"UnregisteredNewLemma.lean"], registry)
+    except formal.FormalValidationError:
+        pass
+    else:
+        raise AssertionError("unregistered #562 formal source accepted")
 
     p2 = "experiments/erdos_proof_verification/0002/"
     expect([p2+"Erdos2Periodicity.lean"], ["erdos-pv-0002-periodicity"])
