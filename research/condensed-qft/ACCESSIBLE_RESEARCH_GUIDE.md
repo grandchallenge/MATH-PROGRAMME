@@ -1,6 +1,6 @@
 # QFT-COND-001 — Condensed Functional Analysis and Quantum Observables
 
-**Status:** audited teaching guide through the sharp finite cover bound for REACH coefficients, UC128.
+**Status:** audited teaching guide through the spatial restriction criterion for affine coefficients, UC131.
 
 **Audience:** the REACH overview is for a mathematically curious reader. The worked background sections are for graduate readers and researchers.
 
@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC128, 28 November 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC131, 28 November 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -77,9 +77,15 @@ To see why the weight cutoff helps, keep weights zero through three. Each collis
 
 There is a second gluing question. Suppose each physical patch has a coefficient object, and their actions agree wherever the patches meet. Two separated patches can agree on the empty region even when applying their actions in opposite orders gives different answers. For example, the left action can move a coefficient from weight zero to one, and the right action from one to two. Left then right moves the coefficient two steps, while right then left sends it to zero. A single action over the union would require those two separated observables to commute.
 
-A Weiss cover puts every finite set of points together in some patch. It gives the joint tests needed to glue all patch actions, including the maps between coefficient objects. If we keep only weights zero through three, it suffices to put every set of up to three points together. The result applies to the collision algebra and separately to each affine overlap algebra. To restrict a whole affine system to a physical subregion, first recover its full coefficient object, restrict it, and form its affine overlaps there. [Physical Weiss descent for coefficients](EXT-015/SPATIAL_COEFFICIENT_WEISS_DESCENT_UC123.md)
+A Weiss cover puts every finite set of points together in some patch. It gives the joint tests needed to glue all patch actions, including the maps between coefficient objects. If we keep only weights zero through three, it suffices to put every set of up to three points together. The result applies to the collision algebra and separately to each affine overlap algebra. [Physical Weiss descent for coefficients](EXT-015/SPATIAL_COEFFICIENT_WEISS_DESCENT_UC123.md)
 
 For this model the finite bound is sharp. Cover three disjoint intervals by the three unions of two intervals. Every pair of points fits in a patch, so the patches can check each pairwise commutation. The proof finds a weight-three relation involving all three intervals that the patches cannot enforce together. The same construction works with any number of intervals and gives compatible local coefficients with no global extension. [Sharp coefficient cover bound](EXT-015/SHARP_COEFFICIENT_COVER_BOUND_UC126.md)
+
+### When can we restrict overlap by overlap?
+
+If a smaller region contains one piece of each connected component of the larger region, direct restriction works for every affine coefficient system. If the smaller region drops a component or splits one into several pieces, there is a system for which direct restriction fails already at weight two.
+
+The two failures have different causes. Dropping a component loses its three pair-collision measurements. Splitting a component means that two local sets of measurements refer to the same larger component, and their differences leave an extra relation in the derived comparison. In either case one can recover the full coefficient object first, restrict it, and form the affine overlaps on the smaller region. [Spatial restriction criterion and proof](EXT-015/AFFINE_SPATIAL_RESTRICTION_CRITERION_UC129.md)
 
 ### The original REACH verdict
 
@@ -325,6 +331,7 @@ finite Gaussian and Schwartz covariance benchmark [known, reproducible]
   -> effective descent for complete coefficient modules [reviewed through UC122]
   -> physical Weiss descent for coefficient actions and maps [reviewed through UC125]
   -> sharp finite cover bound for coefficients [reviewed through UC128]
+  -> exact criterion for termwise affine coefficient restriction [reviewed through UC131]
 
 original support-stage equivalence [refuted in ZFC at the vacuum]
   -> separate degree-two support comparison [conditional verdicts in UC088]
