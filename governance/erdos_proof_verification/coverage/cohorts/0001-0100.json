@@ -412,19 +412,20 @@
           "kind": "SOURCE_SCOPE_RECONCILIATION",
           "issue_number": 3212,
           "cohort_issue_number": 3212,
-          "work_status": "VERIFIED_BOUNDED",
+          "work_status": "PROTECTED_ADMITTED",
           "review_status": "ROLE_SCOPED_CRITICAL_PASS",
           "evidence_refs": [
             "governance/erdos_proof_verification/evidence/0004/A_SOURCE_SCOPE_RECONCILIATION_001.json",
             "governance/erdos_proof_verification/evidence/0004/A_SOURCE_AND_DRIFT_REVIEW_001.md",
-            "governance/erdos_proof_verification/evidence/0004/A_RETURN_BINDING_001.json"
+            "governance/erdos_proof_verification/evidence/0004/A_RETURN_BINDING_001.json",
+            "governance/erdos_proof_verification/evidence/0004/A_PROTECTED_CUSTODY_BINDING_001.json"
           ],
           "source_lock_receipt": "governance/erdos_proof_verification/evidence/0004/A_SOURCE_SCOPE_RECONCILIATION_001.json",
           "semantic_equivalence_receipt": "governance/erdos_proof_verification/evidence/0004/A_SOURCE_AND_DRIFT_REVIEW_001.md",
           "formal_replay_receipt": null,
           "axiom_report_receipt": null,
           "adversarial_review_receipt": "governance/erdos_proof_verification/evidence/0004/A_SOURCE_AND_DRIFT_REVIEW_001.md",
-          "protected_admission_ref": null,
+          "protected_admission_ref": "grandchallenge/MATH-PROGRAMME@c0c0b876cccf71911a2928ca6670a1bf9768821b",
           "blocker": "EXISTING_REVIEW_2504__CONDITIONAL_INDEX_NORMALIZATION_KERNEL_REPLAY_REQUIRED"
         },
         "B": {
