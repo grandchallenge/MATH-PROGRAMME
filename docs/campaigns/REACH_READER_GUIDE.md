@@ -79,6 +79,8 @@ There is a second gluing question. Suppose each physical patch has a coefficient
 
 A Weiss cover puts every finite set of points together in some patch. It gives the joint tests needed to glue all patch actions, including the maps between coefficient objects. If we keep only weights zero through three, it suffices to put every set of up to three points together. The result applies to the collision algebra and separately to each affine overlap algebra. To restrict a whole affine system to a physical subregion, first recover its full coefficient object, restrict it, and form its affine overlaps there. [Proof and two-interval example](https://github.com/grandchallenge/MATH-PROGRAMME/blob/04ccab8137ac24cf5f9e83117d02b9e452b82201/research/condensed-qft/EXT-015/SPATIAL_COEFFICIENT_WEISS_DESCENT_UC123.md)
 
+For this model the finite bound is sharp. Cover three disjoint intervals by the three unions of two intervals. Every pair of points fits in a patch, so the patches can check each pairwise commutation. The proof finds a weight-three relation involving all three intervals that the patches cannot enforce together. The same construction works with any number of intervals and gives compatible local coefficients with no global extension. [Proof of the sharp bound](https://github.com/grandchallenge/MATH-PROGRAMME/blob/5f2e7386cb92f95b03339201fc134b786ea790f1/research/condensed-qft/EXT-015/SHARP_COEFFICIENT_COVER_BOUND_UC126.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
