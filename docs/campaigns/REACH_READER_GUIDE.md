@@ -91,6 +91,17 @@ The two failures have different causes. Dropping a component loses its three pai
 
 How soon does the failure show up? For a nonzero system, find its first nonzero weight after isolating each layer of the filtration. When the components change, direct restriction fails two weights later. For example, a system that starts at weight three can be restricted overlap by overlap through weight four. At weight five the discrepancy appears, and the reconstruction procedure is needed. [Proof of the first obstruction](https://github.com/grandchallenge/MATH-PROGRAMME/blob/f092b92eef048102fbebd73c9b3c5687af81f061/research/condensed-qft/EXT-015/INDIVIDUAL_AFFINE_RESTRICTION_OBSTRUCTION_UC132.md)
 
+## How much local data is enough?
+
+The two kinds of gluing give one procedure. Recover a coefficient action on each patch from its affine overlaps. Then glue those actions across the physical cover. The procedure also recovers maps between systems and respects composition across separated regions.
+
+| Weights kept | Points that must fit in a common physical patch | Affine data on each patch |
+| --- | --- | --- |
+| Zero through three | Every set of up to three | Readout and first overlap |
+| Three through five | Every set of up to two | Readout and first overlap |
+
+Each requirement is sharp as a uniform guarantee. More affine overlaps cannot repair a physical cover that misses a necessary joint configuration. A better physical cover cannot replace a missing affine overlap. [Joint reconstruction theorem and exact bounds](https://github.com/grandchallenge/MATH-PROGRAMME/blob/149ce6134ee15a0b9ebf7a4ec66a543a67e856ce/research/condensed-qft/EXT-015/BOUNDED_JOINT_COEFFICIENT_RECONSTRUCTION_UC138.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
