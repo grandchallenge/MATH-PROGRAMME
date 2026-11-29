@@ -326,3 +326,26 @@
   .home-research-grid { grid-template-columns: minmax(0, 1fr); }
   .home-hero h1 { font-size: clamp(2.7rem, 12vw, 4.6rem); }
 }
+
+/* Research dispatches: editorial feature and evidence strip. */
+.dispatch-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: center;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-top: 2px solid var(--gcl-gold-400);
+  border-bottom: 1px solid var(--gc-rule);
+  background: var(--gc-paper-deep);
+}
+.dispatch-feature h3 { margin: .45rem 0; font-family: Georgia, serif; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.18; }
+.dispatch-feature img { display: block; width: 100%; height: auto; }
+.dispatch-evidence { margin: 1.5rem 0; border-block: 1px solid var(--gc-rule); padding: 1rem 0; }
+.dispatch-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+.dispatch-stat { display: flex; flex-direction: column; min-width: 0; border-top: 2px solid var(--gc-signal-dark); padding: .65rem .2rem; }
+.dispatch-stat strong { font-family: Georgia, serif; font-size: clamp(1.45rem, 3vw, 2.4rem); font-weight: 500; }
+.dispatch-stat span { color: var(--gc-muted); font-size: .75rem; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .dispatch-feature { grid-template-columns: minmax(0, 1fr); }
+  .dispatch-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

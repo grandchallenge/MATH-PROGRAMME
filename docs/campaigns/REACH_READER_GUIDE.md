@@ -8,7 +8,7 @@ description: An illustrated reader guide to collision information, renormalizati
 
 [Download the illustrated reader guide (PDF)](../assets/reach-reader-guide.pdf)
 
-!!! note "Research status · 28 November 2026"
+!!! note "Research status · 29 November 2026"
     The proofs cover the declared one-dimensional Gaussian/Wick model and its controlled singular kernels. They give a renormalized quantum structure, a liquid model that retains collision information, completed gluing, and effective gluing of complete coefficient systems on the affine overlaps and across Weiss covers of physical regions. The original support-stage equivalence fails in ZFC. The original strong completion criterion remains unmet.
 
 ## What happens when two slots meet?
@@ -72,6 +72,8 @@ The overlaps can carry coefficient objects as well as collision measurements. A 
 
 To see why the weight cutoff helps, keep weights zero through three. Each collision difference has weight at least two, so any product of two falls outside this range. That makes the finite gluing problem solvable. Higher weights require more overlaps. Matching the results across all cutoffs recovers the complete coefficient object. [Effective coefficient descent and its limits](https://github.com/grandchallenge/MATH-PROGRAMME/blob/0a510ef8c9745e903f0a653d5924212474f59087/research/condensed-qft/EXT-015/AFFINE_COEFFICIENT_DESCENT_UC120.md)
 
+
+At a fixed weight cutoff, even the overlap diagram can be finite. Through weight three, any compatible system on the affine readout and its first overlap, with all their maps and compatibility data, extends uniquely up to equivalence. At weight four the second overlap is needed for a guarantee that works for every system. If a system starts at a higher weight, fewer overlap degrees can suffice for the same cutoff. [How many overlaps suffice?](https://github.com/grandchallenge/MATH-PROGRAMME/blob/69b05f5516b94a6e4fd8a92d6044fe382c0695f3/research/condensed-qft/EXT-015/SHARP_FINITE_AFFINE_DESCENT_UC135.md)
 
 ## Gluing across physical regions
 

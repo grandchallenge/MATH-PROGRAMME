@@ -4,10 +4,10 @@
 
 Some projects aim to prove long-standing conjectures. Others try to understand exactly why an attempted proof is incomplete, or to find out what a mathematical model can reliably predict. A careful negative result or a precisely identified gap can be useful progress even when the central problem remains unsolved.
 
-## Research snapshot · 25 November 2026
+## Research snapshot · 28 November 2026
 
 - **Computational complexity:** A polynomial-time native program constructs canonical witnesses for a specified planted family. A general classical resource lower bound remains open. [Evidence record](https://github.com/grandchallenge/MATHSOLVE/pull/1308).
-- **Condensed mathematics:** A natural Alexander–Whitney chain-homotopy equivalence has been constructed, with a reverse map agreeing with the signed shuffle in degrees zero and one. The interior signed-shuffle identity and downstream stable suspension remain open. [Evidence record](https://github.com/grandchallenge/MATH-PROGRAMME/pull/3758).
+- **Condensed mathematics:** The canonical all-integer-shifts comparison for genuine free solid objects is unconditional and protected-integrated. Independent source-semantic and mathematical reviews remain open; the Liquid Tensor-class capstone is separate. [Research dispatch](dispatches/001-derived-solidity.md) · [Evidence record](https://github.com/grandchallenge/MATH-PROGRAMME/pull/3866).
 - **Statistical mechanics:** Constrained block comparison gives continuity and uniqueness conditions. A separate full-support example has a fixed conditional phase gap of 1/32. General conservation sectors and constrained block coupling remain open. [Evidence record](https://github.com/grandchallenge/MATH-PROGRAMME/pull/3763).
 - **Combinatorics:** A sharper exceptional-edge cap and frontier constraints narrow candidate counterexamples. The joint residual lower-bound hypothesis and full problem remain open. [Evidence record](https://github.com/grandchallenge/MATH-PROGRAMME/pull/3748).
 - **Structural capacity:** Graded promotion and a sharp capacity ceiling hold within a specified model; a four-variable counterexample limits an affine criterion. No model-independent superpolynomial lower bound is established. [Evidence record](https://github.com/grandchallenge/MATHSOLVE/pull/1310).
@@ -77,7 +77,7 @@ Why can one multiplication resolve sixty-four logical pairings while eight indep
 
 This area studies ways of organizing topological and algebraic objects so that difficult operations behave more reliably. GCL has formalized particular mathematical steps and is working on further claims and independent review. A previously highlighted finite-stage assignment, [#662](https://github.com/grandchallenge/MATH-PROGRAMME/issues/662), is **complete**; it should not be mistaken for an unfinished task.
 
-The current questions include [separation at a one-point component](https://github.com/grandchallenge/MATH-PROGRAMME/issues/1162) and [independent mathematical review](https://github.com/grandchallenge/MATH-PROGRAMME/issues/1222). These concern particular results and their assumptions, not the resolution of every problem in condensed mathematics.
+The CM5-R0 comparison now holds for all integer shifts in the pinned derived category. [Source-semantic review](https://github.com/grandchallenge/MATHFORGE/issues/644) and [independent certification](https://github.com/grandchallenge/MATHCERT/issues/375) remain outstanding. Earlier CM4 reviews are separate. The earlier [one-point product-functional separation assignment (#1162)](https://github.com/grandchallenge/MATH-PROGRAMME/issues/1162) is closed; this is a historical record, not a current review obligation.
 
 [Introduction for new readers](CONDENSED_MATHEMATICS_FOR_THE_PERPLEXED.md) · [Published mathematical result and qualifications](CMDG_CM4.md)
 

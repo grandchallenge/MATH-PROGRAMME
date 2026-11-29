@@ -1,0 +1,101 @@
+# Derived mathematics for the perplexed
+
+<p class="page-deck">From solidity to higher relationships: how a property of ordinary maps becomes a statement in every homological degree.</p>
+
+This chapter continues [Condensed Mathematics for the Perplexed](../CONDENSED_MATHEMATICS_FOR_THE_PERPLEXED.md). It explains the architecture of the protected CM5-R0 theorem, not every proof in its 327-module closure. The underlying theory is due to Clausen and Scholze; GCL's contribution is the formal reconstruction.
+
+## 1. An extension is more than its endpoints
+
+Consider the exact sequence of abelian groups
+
+$$
+0\longrightarrow\mathbb Z\xrightarrow{\times 2}\mathbb Z
+\longrightarrow\mathbb Z/2\mathbb Z\longrightarrow0.
+$$
+
+The quotient records parity. Knowing the kernel and quotient does not tell us whether they assemble into a direct sum. Here they do not: any homomorphism from the order-two quotient to the middle group is zero, because the middle group has no nonzero element of order two. There is no splitting.
+
+The group $\mathrm{Ext}^1(A,B)$ records extensions of $A$ by $B$; the zero class is a split extension. Higher Ext groups record higher obstructions. In a derived category $D$, with the usual cohomological convention,
+
+$$
+\mathrm{Ext}^q(A,B)\cong\mathrm{Hom}_D(A[-q],B)
+\quad(q\geq0).
+$$
+
+## 2. The actual canonical map
+
+Write $F_T$ for the free condensed group on a profinite space $T$, and $G_T$ for its genuine free solid counterpart. The solidification arrow is $\eta_T:F_T\to G_T$.
+
+For a genuine solid target $G_S$, ordinary solidity establishes a bijection by precomposition with $\eta_T$. The derived question asks the same thing after every shift. In positive Ext degrees it is enough to prove that both groups vanish; in degree zero the ordinary mapping property identifies the actual comparison. The other shifts vanish by the standard derived t-structure for degree-zero objects.
+
+The result concerns maps into this target, not an assertion that $F_T$ and $G_T$ are isomorphic.
+
+## 3. Descent: resolve the relations among observations
+
+Choose a Stonean surjection $P\to T$. A point of $T$ may be described by many points of $P$. To reconstruct $T$ we must impose the relation of having the same image. The higher relation spaces are
+
+$$
+R_n=\underbrace{P\times_T\cdots\times_TP}_{n+1}.
+$$
+
+Their face maps delete one coordinate; alternating sums give the Čech differential. Free condensed modules on these spaces form an augmented chain complex ending in $F_T$. On Stonean tests the presentation splits and the associated simplicial contraction proves exactness. Exact sheafification transports the argument to the condensed category.
+
+Higher fibre products need not be Stonean. Rather than claiming they are projective, the reconstruction uses the actual syzygies (successive kernels) and their short exact sequences. Cocycle extension and long exact Ext sequences enable an induction simultaneously over the free objects and all syzygies.
+
+This proves $\mathrm{Ext}^q(F_T,G_S)=0$ in every positive degree.
+
+## 4. Why integers, reals and circles meet
+
+The free solid object is identified with the condensed product of integer coefficients indexed by a basis of $C(T,\mathbb Z)$. For arbitrary $T$ the product may be infinite; its projectivity cannot be inferred from finite cases.
+
+The key is the exact sequence
+
+$$
+0\to\mathbb Z^I\to\mathbb R^I\to(\mathbb R/\mathbb Z)^I\to0.
+$$
+
+The real product has vanishing scalar Ext in every degree, including Hom. A compact test has bounded image in each coordinate, so it lies in a product of compact intervals, not necessarily a uniformly bounded box. Those boxes contract compatibly to zero. Finite-power comparisons and the natural finite-type resolution transport this contraction to the real-group calculation.
+
+For circles, compactness supplies another reduction. A locally constant integer-valued observation has finite image and its clopen fibres depend on finitely many coordinates. The proof lifts finite support through the resolution and its kernels. Every higher Ext class comes from a finite stage, where the real-circle boundary computes Ext using finite free integer modules.
+
+Naturality of the connecting maps gives
+
+$$
+\mathrm{Ext}^q(\mathbb Z^I,\mathbb Z)
+\cong\mathrm{Ext}^{q+1}((\mathbb R/\mathbb Z)^I,\mathbb Z).
+$$
+
+For positive $q$ the right-hand group vanishes. In degree zero the comparison recovers finite-support functionals. Ext classes into the genuine solid target product are jointly detected by projections, proved separately without assuming that products commute with derived functors.
+
+## 5. The resolution behind the calculation
+
+A natural Breen–Deligne resolution of the identity has terms
+
+$$
+P_n(A)=\bigoplus_{j=1}^{k_n}\mathbb Z[A^{r_{nj}}],
+$$
+
+with finitely many summands of finite arity. The evaluation $\mathbb Z[A]\to A$ sends the generator labelled by $a$ to $a$; its kernel contains the addition relation $[a]+[b]-[a+b]$. Higher terms encode dependencies between relations.
+
+A natural finite-type resolution in every degree requires much more. GCL reconstructed reduced Eilenberg–Mac Lane chains, signed Eilenberg–Zilber comparison, stable homology and finite generation on the lattice category.
+
+The coherence step uses Schanuel comparison: for two projective presentations of $X$, with kernels $K,K'$ and projective terms $P,P'$, one has $K\oplus P'\cong K'\oplus P$. Thus the required finiteness properties survive changing the chosen cover. Recursively choosing a cover of each kernel produces a single infinite exact complex. Normalization, universe transport and all-module extension produce the exact universal package. The choices are classical, not a complexity-bounded algorithm.
+
+## 6. Convergence
+
+![Conceptual proof architecture](../assets/dispatches/cm5-spine.svg)
+
+Both free-source and solid-source higher Ext vanish. Ordinary solidity gives the degree-zero map. Together these establish the canonical shifted comparison for all profinite sources and targets, without an assumed Breen–Deligne package.
+
+## 7. Try the mathematics
+
+- Explain why the parity sequence cannot split.
+- Prove finite-coordinate dependence of a continuous integer-valued function on a product of compact spaces using a finite cover by basic open cylinders.
+- Write the contravariant long exact Ext sequence of the integer-real-circle sequence and identify the vanishing statements that give the boundary isomorphism.
+- Explain how Schanuel comparison lets the finite-projective covers be chosen recursively.
+
+## 8. Where the result stops
+
+The exact Lean theorem does not establish general derived solidity for arbitrary complexes, internal derived biduality, arbitrary-ring coefficients or Liquid Tensor completion. Concordance with the precise source criterion in Scholze's Proposition 5.7 remains under independent review.
+
+[Public story](001-derived-solidity.md) · [Exact evidence](001-evidence.md) · [Original CM4 introduction](../CONDENSED_MATHEMATICS_FOR_THE_PERPLEXED.md)

@@ -15,9 +15,24 @@ hide:
       <a class="home-action" href="erdos/">Erdős Compendium</a>
       <a class="home-action" href="oai26/">OpenAI Mathematics 2026</a>
     </div>
-    <p class="home-edition">Research snapshot · 26 November 2026</p>
+    <p class="home-edition">Research snapshot · 28 November 2026</p>
   </div>
 </div>
+
+## Research dispatches
+
+<article class="dispatch-feature">
+<div class="dispatch-feature__text">
+<p class="home-kicker">Dispatch 001 · 28 November 2026</p>
+<h3><a href="dispatches/001-derived-solidity/">From ordinary to derived solidity</a></h3>
+<p>GCL reconstructs a substantial result of Clausen–Scholze mathematics: the canonical mapping comparison for genuine free solid condensed groups in every homological degree.</p>
+<p class="home-research-status">327 transitive Lean modules · Protected integration · Independent review pending</p>
+<p class="home-card-links"><a href="dispatches/001-derived-solidity/">Read the story</a> · <a href="dispatches/derived-mathematics-for-the-perplexed/">Explore the mathematics</a> · <a href="dispatches/001-evidence/">Inspect the evidence</a></p>
+</div>
+<img src="assets/dispatches/cm5-spine.svg" alt="Proof architecture joining Čech descent, real and circle products, and Breen–Deligne resolution" width="840" height="456">
+</article>
+
+[All research dispatches](dispatches/index.md)
 
 ## Mathematical developments
 
@@ -79,10 +94,10 @@ Selected GCL research milestones and the questions that remain. This is a dated 
 <article class="home-research-card">
 <p class="home-kicker">Condensed mathematics</p>
 <h3>How can algebra retain continuous structure?</h3>
-<p class="home-research-status">CMDG CM5 · Formal research</p>
-<p>A natural Alexander–Whitney chain-homotopy equivalence has been constructed, with a reverse map agreeing with the signed shuffle in degrees zero and one.</p>
-<p class="home-research-boundary"><strong>Open:</strong> The interior signed-shuffle identity and downstream stable suspension remain open.</p>
-<p class="home-card-links"><a href="CONDENSED_MATHEMATICS_FOR_THE_PERPLEXED/">Explore research</a> · <a href="https://github.com/grandchallenge/MATH-PROGRAMME/pull/3758">Evidence record</a></p>
+<p class="home-research-status">CMDG CM5-R0 · Unconditional Lean theorem</p>
+<p>The genuine canonical comparison is bijective for every integer shift and every profinite source and target. The finite-type Breen–Deligne resolution is constructed.</p>
+<p class="home-research-boundary"><strong>Open:</strong> Independent source-semantic and mathematical reviews; the Liquid Tensor-class capstone is not yet selected.</p>
+<p class="home-card-links"><a href="dispatches/001-derived-solidity/">Research dispatch</a> · <a href="https://github.com/grandchallenge/MATH-PROGRAMME/pull/3866">Evidence record</a></p>
 </article>
 <article class="home-research-card">
 <p class="home-kicker">Statistical mechanics</p>
