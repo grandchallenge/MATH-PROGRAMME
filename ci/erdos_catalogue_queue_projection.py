@@ -371,9 +371,35 @@ def reconcile(report: dict, issue: int, dry_run: bool) -> dict:
             before.update({"verified_status":"RETURNED","verified_gcl_state":"RETURNED",
                            "available_removed":True,"historical_terminal":True})
             return before
-        if item.get("status")!="Done" or "gcl-state:available" in labels:
-            raise ValueError("closed source return lacks terminal Done custody")
+        if item.get("status")!="Done":
+            raise ValueError(f"#{issue}: closed source return lacks terminal Done custody")
         verify_terminal_source_exception_custody(issue)
+        # A completed, source-bound Done item can retain stale availability
+        # metadata after ordinary closure. Preserve Done; repair only the
+        # return projection, never the issue closure or its source disposition.
+        if "gcl-state:available" in labels:
+            if issue_json.get("state_reason")!="completed":
+                raise ValueError(f"#{issue}: stale availability on non-completed closure")
+            issue_state=source_issue_gcl_state(issue)
+            before["gcl_state_before"]=issue_state
+            if dry_run:
+                before.update({"target":"PRESERVE_DONE","historical_terminal":True,
+                               "repair_stale_availability":True})
+                return before
+            apply_returned_issue_field(issue,issue_state)
+            remove_available_label(issue,labels)
+            final=issue_project_item(issue,project_id)
+            refreshed=gh("api",f"repos/{OWNER}/{REPO}/issues/{issue}")
+            if (final["id"]!=item["id"] or final.get("status")!="Done"
+                    or refreshed.get("state")!="closed"
+                    or refreshed.get("state_reason")!="completed"
+                    or "gcl-state:available" in {l["name"] for l in refreshed["labels"]}
+                    or source_issue_gcl_state(issue)!="RETURNED"):
+                raise RuntimeError(f"#{issue}: closed Done availability repair readback failed")
+            before.update({"target":"PRESERVE_DONE","historical_terminal":True,
+                           "verified_status":"Done","verified_gcl_state":"RETURNED",
+                           "available_removed":True,"repair_stale_availability":True})
+            return before
         before.update({"target":"PRESERVE_DONE","historical_terminal":True,
                        "verified_status":"Done","available_removed":False})
         return before

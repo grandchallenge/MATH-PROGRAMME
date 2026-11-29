@@ -192,6 +192,51 @@ class QueueProjectionTests(unittest.TestCase):
             self.assertTrue(result["historical_terminal"])
             mutation.assert_not_called()
 
+    def test_closed_done_stale_availability_is_repaired_without_demoting_done(self):
+        labels={"gcl-job","gcl-pickup:direct-editorial","gcl-role:source-audit","gcl-state:available"}
+        state={"reason":"completed","field":"AVAILABLE"}
+        def gh(*args):
+            path=args[1]
+            if path.endswith("/issues/2491"):
+                return {"state":"closed","state_reason":state["reason"],"labels":[{"name":x} for x in labels]}
+            if path.endswith("/issues/comments/77"):
+                return {"issue_url":"https://api.github.com/repos/grandchallenge/MATH-PROGRAMME/issues/2491","body":self.body}
+            if path.endswith("/comments?per_page=100"):
+                return []
+            raise AssertionError(args)
+        def field(n,current):
+            state["field"]="RETURNED"
+        def remove(n,old_labels):
+            labels.discard("gcl-state:available")
+        with patch.object(mod,"gh",side_effect=gh), \
+             patch.object(mod,"project_metadata",return_value=("P","F","R")), \
+             patch.object(mod,"issue_project_item",return_value={"id":"I","status":"Done"}), \
+             patch.object(mod,"source_issue_gcl_state",side_effect=lambda n:state["field"]), \
+             patch.object(mod,"apply_returned_issue_field",side_effect=field) as write_field, \
+             patch.object(mod,"remove_available_label",side_effect=remove) as write_label, \
+             patch.object(mod,"apply_returned_project_status") as write_project:
+            preview=mod.reconcile(self.report,self.issue,True)
+            self.assertTrue(preview["repair_stale_availability"])
+            write_field.assert_not_called()
+            write_label.assert_not_called()
+            state["reason"]="not_planned"
+            with self.assertRaisesRegex(ValueError,"non-completed closure"):
+                mod.reconcile(self.report,self.issue,False)
+            write_field.assert_not_called()
+            state["reason"]="completed"
+            result=mod.reconcile(self.report,self.issue,False)
+            self.assertEqual(result["target"],"PRESERVE_DONE")
+            self.assertEqual(result["verified_status"],"Done")
+            self.assertEqual(result["verified_gcl_state"],"RETURNED")
+            self.assertTrue(result["available_removed"])
+            write_field.assert_called_once()
+            write_label.assert_called_once()
+            write_project.assert_not_called()
+            replay=mod.reconcile(self.report,self.issue,False)
+            self.assertEqual(replay["verified_status"],"Done")
+            self.assertEqual(write_field.call_count,1)
+            self.assertEqual(write_label.call_count,1)
+
     def test_closed_nonterminal_project_is_rejected_without_write(self):
         def gh(*args):
             if args[1].endswith("/issues/2491"):
