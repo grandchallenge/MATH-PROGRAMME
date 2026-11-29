@@ -102,6 +102,12 @@ The two kinds of gluing give one procedure. Recover a coefficient action on each
 
 Each requirement is sharp as a uniform guarantee. More affine overlaps cannot repair a physical cover that misses a necessary joint configuration. A better physical cover cannot replace a missing affine overlap. [Joint reconstruction theorem and exact bounds](https://github.com/grandchallenge/MATH-PROGRAMME/blob/149ce6134ee15a0b9ebf7a4ec66a543a67e856ce/research/condensed-qft/EXT-015/BOUNDED_JOINT_COEFFICIENT_RECONSTRUCTION_UC138.md)
 
+## Changing covers as more weights are kept
+
+The physical cover can change with the weight cutoff. Suppose one stage keeps weights through three and the next keeps weights through five. To compare them, keep only weights through three on both and intersect the patches of one cover with those of the other. Then compare their affine data on these common patches. If the stages fit together in this way, the whole sequence determines one complete coefficient system, including its maps.
+
+On a region with infinitely many intervals, one can let each stage use patches meeting only a bounded number of components. That bound grows as more weights are kept. The procedure can recover a system that uses different components at different weights. [Complete reconstruction with changing covers](https://github.com/grandchallenge/MATH-PROGRAMME/blob/4bd45771104d7d001e71bed4b31df46d7792d458/research/condensed-qft/EXT-015/COMPLETE_RECONSTRUCTION_VARYING_COVERS_UC141.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
