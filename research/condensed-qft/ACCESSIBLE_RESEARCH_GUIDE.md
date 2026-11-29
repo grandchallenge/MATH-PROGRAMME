@@ -1,6 +1,6 @@
 # QFT-COND-001 — Condensed Functional Analysis and Quantum Observables
 
-**Status:** audited teaching guide through sharp finite affine descent for coefficient systems, UC137.
+**Status:** audited teaching guide through joint reconstruction from finite affine data on physical covers, UC140.
 
 **Audience:** the REACH overview is for a mathematically curious reader. The worked background sections are for graduate readers and researchers.
 
@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC137, 29 November 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC140, 29 November 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -90,6 +90,17 @@ If a smaller region contains one piece of each connected component of the larger
 The two failures have different causes. Dropping a component loses its three pair-collision measurements. Splitting a component means that two local sets of measurements refer to the same larger component, and their differences leave an extra relation in the derived comparison. In either case one can recover the full coefficient object first, restrict it, and form the affine overlaps on the smaller region. [Spatial restriction criterion and proof](EXT-015/AFFINE_SPATIAL_RESTRICTION_CRITERION_UC129.md)
 
 How soon does the failure show up? For a nonzero system, find its first nonzero weight after isolating each layer of the filtration. When the components change, direct restriction fails two weights later. For example, a system that starts at weight three can be restricted overlap by overlap through weight four. At weight five the discrepancy appears, and the reconstruction procedure is needed. [First restriction obstruction for individual coefficients](EXT-015/INDIVIDUAL_AFFINE_RESTRICTION_OBSTRUCTION_UC132.md)
+
+### How much local data is enough?
+
+The two kinds of gluing give one procedure. Recover a coefficient action on each patch from its affine overlaps. Then glue those actions across the physical cover. The procedure also recovers maps between systems and respects composition across separated regions.
+
+| Weights kept | Points that must fit in a common physical patch | Affine data on each patch |
+| --- | --- | --- |
+| Zero through three | Every set of up to three | Readout and first overlap |
+| Three through five | Every set of up to two | Readout and first overlap |
+
+Each requirement is sharp as a uniform guarantee. More affine overlaps cannot repair a physical cover that misses a necessary joint configuration. A better physical cover cannot replace a missing affine overlap. [Joint reconstruction theorem and exact bounds](EXT-015/BOUNDED_JOINT_COEFFICIENT_RECONSTRUCTION_UC138.md)
 
 ### The original REACH verdict
 
@@ -338,6 +349,7 @@ finite Gaussian and Schwartz covariance benchmark [known, reproducible]
   -> exact criterion for termwise affine coefficient restriction [reviewed through UC131]
   -> first restriction obstruction for every nonzero affine system [reviewed through UC134]
   -> sharp finite affine descent for arbitrary compatible partial systems [reviewed through UC137]
+  -> joint reconstruction with sharp physical and affine bounds [reviewed through UC140]
 
 original support-stage equivalence [refuted in ZFC at the vacuum]
   -> separate degree-two support comparison [conditional verdicts in UC088]
