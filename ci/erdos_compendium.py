@@ -12,6 +12,7 @@ import re
 import shutil
 from collections import Counter
 from pathlib import Path
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "governance/erdos_catalogue/REGISTRY.json"
@@ -755,10 +756,165 @@ def reader_card(row: dict, curated: str | None, commit: str, *, pending: bool = 
     return "\n".join(body)
 
 
+PV_ROOT = "governance/erdos_proof_verification"
+PV_COVERAGE = PV_ROOT + "/coverage/REGISTRY.json"
+PV_REGISTRY = PV_ROOT + "/registry.json"
+PV_PHASES = {"A": "Source reconciliation", "B": "Bounded mathematical work",
+          "C": "Formal and critical review", "D": "Documentary admission"}
+PV_ISSUE_BASE = "https://github.com/grandchallenge/MATH-PROGRAMME/issues/"
+PV_BLOB_BASE = "https://github.com/grandchallenge/MATH-PROGRAMME/blob/"
+PV_RECEIPTS = {"source_lock_receipt": "Source", "semantic_equivalence_receipt": "Statement",
+            "formal_replay_receipt": "Replay", "axiom_report_receipt": "Axioms",
+            "adversarial_review_receipt": "Critical review"}
+
+
+def load_public_verification(root: Path, rows: list[dict], revision: str = "main") -> dict[int, dict]:
+    """Join exact source identities; keep the pilot manifest as a separate lane."""
+    def read(rel):
+        return json.loads((root / rel).read_text(encoding="utf-8"))
+    if revision != "main" and not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("Public verification index: invalid revision")
+    coverage = read(PV_COVERAGE)
+    expected = {r["problem_id"]: r for r in rows}
+    if (len(rows) != 1221 or set(expected) != set(range(1, 1222))
+            or coverage["population"]["count"] != 1221
+            or coverage["source_registry_path"] != "governance/erdos_catalogue/REGISTRY.json"
+            or hashlib.sha256((root / coverage["source_registry_path"]).read_bytes()).hexdigest()
+               != coverage["source_registry_sha256"]
+            or len(coverage["cohorts"]) != 13):
+        raise ValueError("Public verification index: source identity mismatch")
+    records = {}
+    for cohort in coverage["cohorts"]:
+        path = cohort["packet"]
+        packet = read(path)
+        first, last = cohort["first"], cohort["last"]
+        if (packet["cohort_id"] != cohort["cohort_id"]
+                or [i["problem_id"] for i in packet["items"]] != list(range(first, last + 1))):
+            raise ValueError("Public verification index: cohort identity mismatch")
+        for item in packet["items"]:
+            n = item["problem_id"]
+            source = expected.get(n)
+            if (source is None or n in records
+                    or item["source_audit_issue"] != source["issue_number"]
+                    or item["source_issue_body_sha256"] != source["issue_body_sha256"]
+                    or item["catalogue_status_at_lock"] != source["catalogue_status"]
+                    or set(item["stage_work_items"]) != set(PV_PHASES)):
+                raise ValueError(f"Public verification index: invalid identity #{n}")
+            for phase, stage in item["stage_work_items"].items():
+                if (stage["task_id"] != f"ERDOS-PV-{n:04d}-{phase}"
+                        or type(stage["issue_number"]) is not int
+                        or stage["issue_number"] <= 0):
+                    raise ValueError(f"Public verification index: invalid stage #{n}/{phase}")
+                for key in PV_RECEIPTS:
+                    ref = stage.get(key)
+                    if isinstance(ref, str) and ref.startswith("governance/") and not (root / ref).is_file():
+                        raise ValueError(f"Public verification index: absent receipt #{n}/{phase}/{key}")
+            records[n] = {"row": item, "packet": path, "pilot": None, "revision": revision}
+    if set(records) != set(expected):
+        raise ValueError("Public verification index: incomplete population")
+    for path in read(PV_REGISTRY)["manifests"]:
+        pilot = read(path)
+        n = pilot["problem_id"]
+        record = records.get(n)
+        if (record is None or record["pilot"] is not None
+                or record["row"]["source_audit_issue"] != pilot["source_audit_issue"]
+                or record["row"]["existing_proof_issue"] != pilot["verification_issue"]):
+            raise ValueError(f"Public verification index: invalid pilot #{n}")
+        record["pilot"] = (path, pilot)
+    return records
+
+
+def pv_escaped_text(value: object) -> str:
+    text = str(value).replace("\n", " ").replace("\r", " ")
+    return re.sub(r"([\\`|\[\]<>*_{!}])", r"\\\1", text)
+
+
+def pv_status_text(value: object) -> str:
+    return pv_escaped_text(str(value).replace("_", " ").lower())
+
+def pv_public_summary(record: dict) -> str:
+    if record["pilot"]:
+        _, pilot = record["pilot"]
+        return "Pilot: " + pv_status_text(pilot["work_status"])
+    stages = record["row"]["stage_work_items"]
+    return "B: " + pv_status_text(stages["B"]["work_status"]) + "; C: " + pv_status_text(stages["C"]["work_status"])
+
+
+def pv_receipt_link(ref: str | None, label: str, revision: str = "main") -> str:
+    if isinstance(ref, str) and re.fullmatch(r"governance/[A-Za-z0-9_./-]+", ref) and ".." not in ref.split("/"):
+        return f"[{label}]({PV_BLOB_BASE}{revision}/{ref})"
+    if isinstance(ref, str) and re.fullmatch(r"https://github[.]com/grandchallenge/[A-Za-z0-9_.-]+/(?:issues/\d+(?:#issuecomment-\d+)?|actions/runs/\d+|pull/\d+(?:#issuecomment-\d+)?)", ref):
+        return f"[{label}]({ref})"
+    return ""
+
+
+def pv_public_detail(record: dict, admission: dict | None = None) -> str:
+    item = record["row"]
+    revision = record["revision"]
+    lines = ["## Recorded proof-verification evidence", "",
+             "These are the ledger's recorded work states, not a fresh audit of GitHub or the literature. "
+             "A checked auxiliary statement does not settle the original question. A missing record means "
+             "not established in this ledger, not that no work exists.", "",
+             f"- Source-audit state recorded in the cohort: **{pv_status_text(item['source_issue_live_state'])}** "
+             f"([source-audit issue]({PV_ISSUE_BASE}{item['source_audit_issue']})).",
+             f"- [Per-problem cohort record]({PV_BLOB_BASE}{revision}/{record['packet']}); "
+             f"recorded claim scope: {pv_status_text(item['scope'])}.",
+             "", ("Evidence links refer to the build checkout." if revision != "main" else
+                  "Source-archive build: repository file links point to the live main branch."),
+             "", "| Work dimension | Recorded state | Evidence pointers |", "| --- | --- | --- |"]
+    for phase, name in PV_PHASES.items():
+        stage = item["stage_work_items"][phase]
+        pointers = [f"[Work issue]({PV_ISSUE_BASE}{stage['issue_number']})"]
+        for key, label in PV_RECEIPTS.items():
+            link = pv_receipt_link(stage.get(key), label, revision)
+            if link:
+                pointers.append(link)
+        lines.append(f"| {name} | {pv_status_text(stage['work_status'])} / "
+                     f"{pv_status_text(stage['review_status'])} | {' · '.join(pointers)} |")
+    if admission:
+        source_link = pv_receipt_link(admission.get("source_check"), "Source-audit evidence", revision)
+        review_link = pv_receipt_link(admission.get("critical_review"), "Editorial review", revision)
+        if source_link and review_link:
+            lines.extend(["", f"Editorial admission separately records: {source_link} · {review_link}."])
+    formal = [s for s in item["stage_work_items"].values() if s.get("formal_replay_receipt")]
+    lines.extend(["", "- Lean replay: " +
+                  ("a replay receipt is linked above; consult its precise theorem, outcome and axiom report." if formal
+                   else "no replay receipt recorded in these cohort stages."),
+                  "- MATHCERT: " + pv_status_text(item["mathcert_status"]) +
+                  "; certification is separate from every work state above."])
+    cert_link = pv_receipt_link(item.get("certification_ref"), "Certification record", revision)
+    if cert_link:
+        lines.append("- " + cert_link)
+    if record["pilot"]:
+        path, pilot = record["pilot"]
+        lines.extend(["", f"Separate pilot: **{pv_status_text(pilot['work_status'])}**. "
+                      f"[Pilot manifest and receipts]({PV_BLOB_BASE}{revision}/{path}).",
+                      f"- Pilot's recorded scope: {pv_escaped_text(pilot['claim_scope'])}.",
+                      f"- Pilot replay state: {pv_status_text(pilot['stage_results'].get('REPLAY_EXECUTION', 'NOT_RECORDED'))}; "
+                      f"critical review: {pv_status_text(pilot['stage_results'].get('ADVERSARIAL_REVIEW', 'NOT_RECORDED'))}; "
+                      f"MATHCERT: {pv_status_text(pilot['certification_status'])}."])
+    blockers = [(phase, stage["blocker"]) for phase, stage in item["stage_work_items"].items() if stage.get("blocker")]
+    lines.extend(["", "Next work: consult the linked stage issue and scope record. " +
+                  ("Recorded blockers: " + "; ".join(phase + ": " + pv_escaped_text(value) for phase, value in blockers) if blockers else
+                   "No additional blocker is recorded here; this does not imply completion."), ""])
+    return "\n".join(lines)
+
+
 def build(*, registry: Path = REGISTRY, editorial: Path = EDITORIAL,
           output: Path = GENERATED, admissions_path: Path = ACCEPTANCE) -> dict:
     data, rows = load_registry(registry)
     admissions = load_batch_admissions(admissions_path)
+    pv_records = {}
+    if Path(registry).resolve() == REGISTRY.resolve():
+        # No network: the deployed source checkout identifies immutable links.
+        # Source-archive builds may still render, with explicitly live links.
+        revision = "main"
+        if shutil.which("git"):
+            result = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "HEAD"],
+                                    text=True, capture_output=True, check=False)
+            if result.returncode == 0:
+                revision = result.stdout.strip()
+        pv_records = load_public_verification(ROOT, rows, revision)
     addenda, evidence_heads = ({}, {})
     if Path(editorial).resolve() == EDITORIAL.resolve() and Path(registry).resolve() == REGISTRY.resolve():
         addenda, evidence_heads = load_evidence_addenda(ROOT / "governance/erdos_compendium/crossrepo")
@@ -802,10 +958,12 @@ def build(*, registry: Path = REGISTRY, editorial: Path = EDITORIAL,
             pending_ids.append(n)
         if curated:
             curated_ids.append(n)
-        (problems / f"{n:04d}.md").write_text(
-            reader_card(row, curated, commit, pending=pending, legacy=legacy,
-                        evidence_update=evidence_addendum(addenda[n], evidence_heads, editorial / f"{n:04d}.md")
-                        if n in addenda else ""), encoding="utf-8")
+        card = reader_card(row, curated, commit, pending=pending, legacy=legacy,
+                           evidence_update=evidence_addendum(addenda[n], evidence_heads, editorial / f"{n:04d}.md")
+                           if n in addenda else "")
+        if n in pv_records:
+            card += "\n" + pv_public_detail(pv_records[n], admission)
+        (problems / f"{n:04d}.md").write_text(card, encoding="utf-8")
     if set(admissions) - found_ids:
         raise ValueError("Admission references an absent registry manuscript")
 
@@ -826,8 +984,8 @@ def build(*, registry: Path = REGISTRY, editorial: Path = EDITORIAL,
             f"{len(group)} registered problems in this number range. "
             "These are source-qualified references, not 100 independently reviewed explanations.",
             "",
-            "| Problem | Pinned status | Editorial treatment | Topics |",
-            "| --- | --- | --- | --- |",
+            "| Problem | Pinned status | Editorial treatment | Recorded proof-verification work | Topics |",
+            "| --- | --- | --- | --- | --- |",
         ]
         for row in group:
             n = row["problem_id"]
@@ -838,6 +996,7 @@ def build(*, registry: Path = REGISTRY, editorial: Path = EDITORIAL,
             lines.append(
                 f"| [#{n}](../problems/{n:04d}.md) | "
                 f"{clean_cell(row['catalogue_status'])} | {treatment} | "
+                f"{pv_public_summary(pv_records[n]) if n in pv_records else 'Not projected'} | "
                 f"{', '.join(clean_cell(t) for t in row['topics'])} |"
             )
         lines.extend(["", "[All catalogue ranges](index.md)", ""])
@@ -853,6 +1012,11 @@ def build(*, registry: Path = REGISTRY, editorial: Path = EDITORIAL,
         "",
         "The frozen status labels are **not live mathematical facts**. "
         "Read individual source histories before claiming that any problem has been proved or disproved.",
+        "",
+        "Each range separately lists the recorded proof-verification work. "
+        "Open a problem to see its source-audit record, bounded mathematical work, replay and axiom pointers, "
+        "critical review, documentary admission, separate pilot when present, and MATHCERT state. "
+        "These are ledger records, not fresh proof verdicts or a count of solved questions.",
         "",
         "## Browse by number",
         "",
