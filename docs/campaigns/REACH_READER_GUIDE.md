@@ -87,6 +87,8 @@ If a smaller region contains one piece of each connected component of the larger
 
 The two failures have different causes. Dropping a component loses its three pair-collision measurements. Splitting a component means that two local sets of measurements refer to the same larger component, and their differences leave an extra relation in the derived comparison. In either case one can recover the full coefficient object first, restrict it, and form the affine overlaps on the smaller region. [Spatial restriction criterion and proof](https://github.com/grandchallenge/MATH-PROGRAMME/blob/372882d710e5b6020aadf4a70395960d4d987dd9/research/condensed-qft/EXT-015/AFFINE_SPATIAL_RESTRICTION_CRITERION_UC129.md)
 
+How soon does the failure show up? For a nonzero system, find its first nonzero weight after isolating each layer of the filtration. When the components change, direct restriction fails two weights later. For example, a system that starts at weight three can be restricted overlap by overlap through weight four. At weight five the discrepancy appears, and the reconstruction procedure is needed. [Proof of the first obstruction](https://github.com/grandchallenge/MATH-PROGRAMME/blob/f092b92eef048102fbebd73c9b3c5687af81f061/research/condensed-qft/EXT-015/INDIVIDUAL_AFFINE_RESTRICTION_OBSTRUCTION_UC132.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
