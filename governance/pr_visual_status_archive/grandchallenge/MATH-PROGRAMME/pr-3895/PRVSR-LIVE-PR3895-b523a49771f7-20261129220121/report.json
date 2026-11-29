@@ -1,0 +1,264 @@
+{
+  "authority": {
+    "human_steward": {
+      "actor": null,
+      "comment_id": null,
+      "commit_sha": null,
+      "disposition": null,
+      "required": false,
+      "state": "UNKNOWN"
+    },
+    "independent_review": {
+      "actor": null,
+      "commit_sha": null,
+      "required": false,
+      "review_id": null,
+      "state": "NOT_REQUIRED"
+    }
+  },
+  "blockers": [],
+  "checks": [
+    {
+      "conclusion": null,
+      "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+      "name": "formal-validation / formal-validation",
+      "required": true,
+      "run_id": null,
+      "status": "queued"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+      "name": "policy / policy",
+      "required": true,
+      "run_id": 141510867502,
+      "status": "completed"
+    },
+    {
+      "conclusion": null,
+      "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+      "name": "routing-enforcement",
+      "required": true,
+      "run_id": null,
+      "status": "queued"
+    },
+    {
+      "conclusion": null,
+      "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+      "name": "security / action-policy",
+      "required": true,
+      "run_id": 141510867908,
+      "status": "in_progress"
+    },
+    {
+      "conclusion": null,
+      "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+      "name": "validate-json",
+      "required": true,
+      "run_id": null,
+      "status": "queued"
+    }
+  ],
+  "derived": {
+    "freshness": "CURRENT",
+    "operative_state": "CHECKS_PENDING",
+    "reasons": [
+      "4 required check(s) are not complete"
+    ]
+  },
+  "history": [
+    {
+      "at": "2026-11-29T22:01:01Z",
+      "event": "PR_CREATED",
+      "outcome": "RETAINED"
+    },
+    {
+      "at": "2026-11-29T22:01:02Z",
+      "event": "PR_UPDATED",
+      "outcome": "RETAINED"
+    }
+  ],
+  "identity": {
+    "current_head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+    "exact_head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+    "pr_number": 3895,
+    "repository": "grandchallenge/MATH-PROGRAMME",
+    "title": "Erd\u0151s PV #4 Phase A: primary theorem and index normalization reconciliation"
+  },
+  "integration": {
+    "merge_commit_sha": "29f1ff7c2312ef04bba6f194a1056546ab432242",
+    "merge_state": "OPEN",
+    "protected_readback": {
+      "main_sha": null,
+      "required": true,
+      "state": "PENDING"
+    }
+  },
+  "modules": {
+    "phase1": {
+      "changed_file_count": 4,
+      "collector_limitations": [],
+      "config_version": "1.0.0",
+      "issue": 462,
+      "observed_check_runs": [
+        {
+          "check_run_id": 141510860744,
+          "conclusion": null,
+          "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+          "name": "Analyze (actions)",
+          "status": "in_progress"
+        },
+        {
+          "check_run_id": 141510861171,
+          "conclusion": null,
+          "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+          "name": "Analyze (c-cpp)",
+          "status": "in_progress"
+        },
+        {
+          "check_run_id": 141510860862,
+          "conclusion": null,
+          "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+          "name": "Analyze (javascript-typescript)",
+          "status": "in_progress"
+        },
+        {
+          "check_run_id": 141510860480,
+          "conclusion": null,
+          "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+          "name": "Analyze (python)",
+          "status": "in_progress"
+        },
+        {
+          "check_run_id": 141510865145,
+          "conclusion": null,
+          "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+          "name": "Classify material formal closure",
+          "status": "in_progress"
+        },
+        {
+          "check_run_id": 141510867149,
+          "conclusion": null,
+          "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+          "name": "Classify optional synthetic-pilot impact",
+          "status": "in_progress"
+        },
+        {
+          "check_run_id": 141510865477,
+          "conclusion": null,
+          "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+          "name": "Classify policy impact",
+          "status": "in_progress"
+        },
+        {
+          "check_run_id": 141510865500,
+          "conclusion": null,
+          "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+          "name": "Evaluate protected maintenance triggers",
+          "status": "in_progress"
+        },
+        {
+          "check_run_id": 141510870303,
+          "conclusion": "skipped",
+          "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+          "name": "GH-OS merge-group admission controller",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 141510868281,
+          "conclusion": null,
+          "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+          "name": "GH-OS pre-queue effective candidate controller",
+          "status": "in_progress"
+        },
+        {
+          "check_run_id": 141510870137,
+          "conclusion": "skipped",
+          "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+          "name": "GH-OS protected-base revalidation dispatcher",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 141510867767,
+          "conclusion": null,
+          "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+          "name": "Observe material closure (no admission authority)",
+          "status": "in_progress"
+        },
+        {
+          "check_run_id": 141510909009,
+          "conclusion": "skipped",
+          "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+          "name": "admit",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 141510868256,
+          "conclusion": null,
+          "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+          "name": "advisory-report",
+          "status": "in_progress"
+        },
+        {
+          "check_run_id": 141510867502,
+          "conclusion": "success",
+          "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+          "name": "policy / policy",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 141510870317,
+          "conclusion": "skipped",
+          "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+          "name": "qualify",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 141510867908,
+          "conclusion": null,
+          "head_sha": "b523a49771f79673d79caa768ccd138b43ee471b",
+          "name": "security / action-policy",
+          "status": "in_progress"
+        }
+      ],
+      "observed_human_steward_markers": [],
+      "observed_non_author_reviews": [],
+      "operation": "PRVSR-PHASE1-IMPLEMENTATION-001",
+      "required_status_contexts": [
+        "formal-validation / formal-validation",
+        "policy / policy",
+        "routing-enforcement",
+        "security / action-policy",
+        "validate-json"
+      ],
+      "ruleset_source_available": true
+    }
+  },
+  "nonclaims": [
+    "PRVSR is advisory and derived; authoritative GitHub/governance records remain controlling.",
+    "Report absence, staleness, generation failure, render failure, or archive failure is not a merge blocker.",
+    "No cross-repository propagation authority is created.",
+    "No claim is made that reviewer speed or factual accuracy improves.",
+    "Machine collection does not infer missing human, mathematical, source-admission, or certification authority."
+  ],
+  "provenance": {
+    "generator_version": "0.1.0-pilot",
+    "observed_at": "2026-11-29T22:01:21Z",
+    "schema_version": "1.0.0",
+    "source_snapshot_sha256": "de5ad25db3242b0712e007359c2c5201259ba75311af45d057f1dff2ad76b9b6"
+  },
+  "report_id": "PRVSR-LIVE-PR3895-b523a49771f7-20261129220121",
+  "significance": {
+    "manual_override": {
+      "authority": null,
+      "enabled": false,
+      "reason": null
+    },
+    "profile_version": "1.0.0",
+    "significant": true,
+    "triggers": [
+      "governance_or_control_plane",
+      "source_or_claim_classification"
+    ]
+  }
+}
