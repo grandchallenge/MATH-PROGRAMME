@@ -40,6 +40,8 @@ The [verification record for Erdős problem 27](proof-verification-0027.md) reco
 
 For an example of how GCL separates these levels, read the [independent proof-verification status for Erdős problem 560](proof-verification-0560.md): a published off-diagonal lemma has been reconstructed and twelve auxiliary statements have been checked in Lean, but the original diagonal question remains open.
 
+The [verification record for Erdős problem 562](proof-verification-0562.md) explains how counting forbidden colour patterns gives a finite Ramsey lower bound, and why the existence of Ramsey numbers needs a separate proof. Both are kernel-verified; the original asymptotic conjecture is not.
+
 ## What you will find in an article
 
 A developed explanation begins by stating the question in ordinary language and offering an example where possible. It then describes the results known so far, names the researchers or sources behind them, and identifies what remains unresolved. Links to research papers and records of GCL's work are provided for readers who want to examine the evidence in greater detail.
