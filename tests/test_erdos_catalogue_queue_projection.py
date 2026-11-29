@@ -175,6 +175,23 @@ class QueueProjectionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "census incomplete"):
                 mod.verify_terminal_source_exception_custody(self.issue)
 
+    def test_closed_returned_custody_is_preserved(self):
+        def gh(*args):
+            if args[1].endswith("/issues/2491"):
+                return {"state":"closed","state_reason":"completed","labels":[{"name":x} for x in
+                        ("gcl-job","gcl-pickup:direct-editorial","gcl-role:source-audit")]}
+            if args[1].endswith("/issues/comments/77"):
+                return {"issue_url":"https://api.github.com/repos/grandchallenge/MATH-PROGRAMME/issues/2491",
+                        "body":self.body}
+            if args[1].endswith("/issues/2491/comments?per_page=100"):
+                return []
+            raise AssertionError(args)
+        with patch.object(mod,"gh",side_effect=gh), patch.object(mod,"project_metadata",return_value=("P","F","R")), patch.object(mod,"issue_project_item",return_value={"id":"I","status":"RETURNED"}), patch.object(mod,"source_issue_gcl_state",return_value="RETURNED"), patch.object(mod.subprocess,"run") as mutation:
+            result=mod.reconcile(self.report,self.issue,False)
+            self.assertEqual(result["verified_status"],"RETURNED")
+            self.assertTrue(result["historical_terminal"])
+            mutation.assert_not_called()
+
     def test_closed_nonterminal_project_is_rejected_without_write(self):
         def gh(*args):
             if args[1].endswith("/issues/2491"):
