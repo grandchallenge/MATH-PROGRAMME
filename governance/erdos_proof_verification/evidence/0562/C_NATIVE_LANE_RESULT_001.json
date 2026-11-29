@@ -1,0 +1,22 @@
+{
+  "changed_paths": [
+    "ci/erdos_pv_0562_formal_replay.py",
+    "ci/formal_contract_dependency.py",
+    "ci/test_erdos_pv_0562_formal_replay.py",
+    "ci/test_formal_validation.py",
+    "experiments/erdos_proof_verification/0562/Erdos562Ramsey.lean",
+    "experiments/erdos_proof_verification/0562/lake-manifest.json",
+    "experiments/erdos_proof_verification/0562/lakefile.toml",
+    "experiments/erdos_proof_verification/0562/lean-toolchain",
+    "governance/erdos_proof_verification/evidence/0562/C_COMPLETE_RAMSEY_HOSTILE_001.txt",
+    "governance/erdos_proof_verification/evidence/0562/C_COMPLETE_RAMSEY_REPLAY_001.json",
+    "governance/erdos_proof_verification/evidence/0562/C_COMPLETE_RAMSEY_REVIEW_001.md",
+    "governance/erdos_proof_verification/evidence/0562/C_COMPLETE_RAMSEY_STDOUT_001.txt",
+    "governance/formal_validation_registry.json"
+  ],
+  "compiled_local_lean_closure": [],
+  "lane": "erdos-pv-0562-ramsey",
+  "mode": "promotion",
+  "schema_version": 1,
+  "status": "FORMAL_VALIDATION_SUCCEEDED"
+}
