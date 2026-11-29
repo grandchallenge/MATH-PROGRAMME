@@ -34,3 +34,5 @@ These are supporting records, not necessarily current research instructions or c
 - [Erdős problem 27: verification of the published disproof](../erdos/proof-verification-0027.md)
 
 - [Erdős problem 2: finite covering-system periodicity verification](../erdos/proof-verification-0002.md)
+
+- [Erdős problem 562: finite Ramsey existence and lower bound](../erdos/proof-verification-0562.md)
