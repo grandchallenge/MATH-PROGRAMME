@@ -336,6 +336,48 @@ def validate_five_source_scope(row, root=ROOT):
                     gitblob=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
                     ensure(blobs[path]==gitblob,
                            'problem 561 B: immutable protected proof bytes drift: '+path)
+        if n==562 and later=='C' and v['work_status'] in admitted:
+            prefix='governance/erdos_proof_verification/evidence/0562/'
+            names={'C_COMPLETE_RAMSEY_REPLAY_001.json','C_COMPLETE_RAMSEY_STDOUT_001.txt',
+                   'C_COMPLETE_RAMSEY_HOSTILE_001.txt','C_COMPLETE_RAMSEY_REVIEW_001.md',
+                   'C_NATIVE_PASS_001.json','C_NATIVE_LANE_RESULT_001.json','C_PROTECTED_CUSTODY_BINDING_001.json'}
+            ensure({prefix+x for x in names}.issubset(set(evidence))
+                   and v['work_status']=='PROTECTED_ADMITTED'
+                   and v['review_status']=='ROLE_SCOPED_CRITICAL_PASS'
+                   and v['protected_admission_ref']=='grandchallenge/MATH-PROGRAMME@f1dac6c72bb86d27e8cb31e456ed43ef8f7c1aca'
+                   and v['formal_replay_receipt']==prefix+'C_NATIVE_PASS_001.json'
+                   and v['axiom_report_receipt']==prefix+'C_COMPLETE_RAMSEY_STDOUT_001.txt'
+                   and v['semantic_equivalence_receipt']==prefix+'C_COMPLETE_RAMSEY_REVIEW_001.md'
+                   and v['adversarial_review_receipt']==prefix+'C_COMPLETE_RAMSEY_REVIEW_001.md'
+                   and v['blocker']=='ORIGINAL_ITERATED_LOG_CONJECTURE_OPEN__ORIGINAL_PROVIDER_ENVIRONMENT_NOT_REPLAYED',
+                   '562 C: missing protected bounded replay or scope drift')
+            c=read(prefix+'C_PROTECTED_CUSTODY_BINDING_001.json',root)
+            local=read(prefix+'C_COMPLETE_RAMSEY_REPLAY_001.json',root)
+            native=read(prefix+'C_NATIVE_PASS_001.json',root)
+            lane=read(prefix+'C_NATIVE_LANE_RESULT_001.json',root)
+            ensure(c.get('assignment_id')=='ERDOS-PV-0562-C'
+                   and c.get('claim_sha')=='c0c60b937390cddc05336d0d3602cb86bd511ffe'
+                   and c.get('source_issue_body_sha256')==row['source_issue_body_sha256']
+                   and c.get('protected_evidence_pr')==3888
+                   and c.get('protected_evidence_head')=='ec18a6802ad55451442fb537ee0393645a7d7ef4'
+                   and c.get('protected_evidence_merge_commit')==c.get('native_merge_group_head')=='f1dac6c72bb86d27e8cb31e456ed43ef8f7c1aca'
+                   and (c.get('native_run'),c.get('native_job'),c.get('native_artifact'))==(46260724711,141339674965,15310231249)
+                   and c.get('unique_result_count')==1 and c.get('unique_result_sha256')=='93a53e96429d2c224e40813c0e3d29314d99e4d9299248498fe32ecf51fbd6e4'
+                   and all(c.get(k) is False for k in ('full_conjecture_proved','mathcert_certified','original_provider_environment_replayed')),
+                   '562 C: exact admission or return drift')
+            ensure(c['native_pass_sha256']==hashlib.sha256((root/(prefix+'C_NATIVE_PASS_001.json')).read_bytes()).hexdigest()
+                   and c['native_lane_result_sha256']==hashlib.sha256((root/(prefix+'C_NATIVE_LANE_RESULT_001.json')).read_bytes()).hexdigest()
+                   and lane.get('lane')=='erdos-pv-0562-ramsey' and lane.get('mode')=='promotion'
+                   and lane.get('status')=='FORMAL_VALIDATION_SUCCEEDED' and native.get('result')=='PASS'
+                   and native.get('hostile_exit')==1 and native.get('full_conjecture_proved') is False
+                   and native.get('theorem_type_sha256')=='cc4ba212647a013ae768fa66f7785b1d42a98027bfa754f7bb5c3183bbd00ed4'
+                   and native.get('source_sha256')=='56f6978ea2e27abb56bea9164a9d8d86ed1637591f1d75b2925998a87fddb7a8'
+                   and native.get('manifest_sha256')==local['sha256']['experiments/erdos_proof_verification/0562/lake-manifest.json']
+                   and native.get('axioms')==local['axioms'] and len(native['axioms'])==40
+                   and all(set(a)<={'propext','Classical.choice','Quot.sound'} for a in native['axioms'].values())
+                   and all(hashlib.sha256((root/path).read_bytes()).hexdigest()==digest for path,digest in local['sha256'].items())
+                   and all(local.get(k) is True for k in ('finite_ramsey_existence_kernel_proved','real_floor_integrated','finite_lower_bound_unconditional')),
+                   '562 C: native proof, theorem, axiom or byte identity drift')
         if n==561 and later=='C' and v['work_status'] in admitted:
             prefix='governance/erdos_proof_verification/evidence/0561/'
             expected={
