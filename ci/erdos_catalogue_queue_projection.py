@@ -14,6 +14,10 @@ import json
 import subprocess
 import sys
 
+# Direct script execution must resolve the same package as module execution.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 OWNER = "grandchallenge"
 REPO = "MATH-PROGRAMME"
 PROJECT = "2"
@@ -359,6 +363,14 @@ def reconcile(report: dict, issue: int, dry_run: bool) -> dict:
         # already been closed and their Worker Queue item is Done. The
         # return's exact source-bound comment was just reverified above.
         # Do not demote a completed item to RETURNED or rewrite its labels.
+        if (item.get("status")=="RETURNED"
+                and issue_json.get("state_reason")=="completed"
+                and "gcl-state:available" not in labels
+                and source_issue_gcl_state(issue)=="RETURNED"):
+            verify_terminal_source_exception_custody(issue)
+            before.update({"verified_status":"RETURNED","verified_gcl_state":"RETURNED",
+                           "available_removed":True,"historical_terminal":True})
+            return before
         if item.get("status")!="Done" or "gcl-state:available" in labels:
             raise ValueError("closed source return lacks terminal Done custody")
         verify_terminal_source_exception_custody(issue)
