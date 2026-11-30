@@ -103,7 +103,7 @@ The separation makes this factor small when $d$ is small relative to $\Delta$. T
 For weighted maps $A_i$ into a space of dimension $D$, the positive operator $Q=\sum_i A_i A_i^*$ records the total energy placed in each direction. The deviation
 
 $$
-\eta_Q=\frac{D\operatorname{tr}(Q^2)}{(\operatorname{tr}Q)^2}-1
+\eta_Q=\frac{D\mathrm{tr}(Q^2)}{(\mathrm{tr}Q)^2}-1
 $$
 
 is zero precisely when nonzero $Q$ is a scalar multiple of the identity. Under the source's diagonal and cross-overlap bounds, it is small. If a fraction $p$ of source directions is discarded and the mean squared diagonal defect is bounded by $e$, the fraction of the target left uncovered is at most $\eta+4p+4\sqrt e$ (where $\eta_Q\le\eta$, $0\le e\le 1/4$). This follows from Cauchy–Schwarz applied to the trace on the missing subspace. It controls lost information, not just individual matrix entries.
@@ -147,7 +147,7 @@ $$
 
 Here $\Delta_Z$ is the square root of the absolute norm of the scaled Gram determinant. The constant is a specific global mass and Euler-factor expression, not an adjustable fitting parameter. If the prescribed data are nonintegral the gluing set is empty and a local factor is zero.
 
-At the actual level used in the proof, trivial stabilizers also turn the column mass into a class count: each class contributes one independent copy of the representation space. The column dimensions, level indices, local volumes and formal degree then cancel to give exactly $d_ud_v/D_*$. The generic overlap estimate has this leading scale multiplied by corrections approaching one. For example, each rational prime has at most $f$ primes of a degree-$f$ field above it, so
+At the actual level used in the proof, trivial stabilizers also turn the column mass into a class count: each class contributes one independent copy of the representation space. The column dimensions, level indices, local volumes and formal degree then cancel to give exactly $d_ud_v/D_*$. The generic overlap estimate has this leading scale multiplied by corrections approaching one. For example, each rational prime has at most $f$ primes of a field of degree $f$ above it, so
 
 $$
 \sum_{\mathfrak p}N(\mathfrak p)^{-t}\le f2^{2-t},\qquad t\ge2.
@@ -196,7 +196,7 @@ $$
 S_\chi(y)=\sum_{n\le y}\Lambda(n)\chi(n)(y/n-1).
 $$
 
-The weight $\Lambda(n)$ equals $\log p$ at powers of primes $p$ and zero otherwise. Integrating a single ramp against $y^{-z-1}$ gives $n^{-z}/[z(z-1)]$ for $\operatorname{Re}z>1$. Hence the sum's integral contains the logarithmic derivative $-L'(z,\chi)/L(z,\chi)$. The source corrects the ramp by explicit terms at $z=1$, so the relevant transform is regular there. A genuine zero $\rho$ of multiplicity $a$ forces a pole with residue $-a/[\rho(\rho-1)]$. The positively weighted character family cannot cancel a shared pole; at a real zero strictly between zero and one the residue is positive.
+The weight $\Lambda(n)$ equals $\log p$ at powers of primes $p$ and zero otherwise. Integrating a single ramp against $y^{-z-1}$ gives $n^{-z}/[z(z-1)]$ for $\mathrm{Re}z>1$. Hence the sum's integral contains the logarithmic derivative $-L'(z,\chi)/L(z,\chi)$. The source corrects the ramp by explicit terms at $z=1$, so the relevant transform is regular there. A genuine zero $\rho$ of multiplicity $a$ forces a pole with residue $-a/[\rho(\rho-1)]$. The positively weighted character family cannot cancel a shared pole; at a real zero strictly between zero and one the residue is positive.
 
 Write $u=\log y$. High derivatives of the transformed sum are integrals against a positive weight proportional to $u^j e^{-\sigma u}/j!$. With $j$ chosen relative to the window, this weight concentrates inside the interval where the signed bound holds. The proof controls the two tails explicitly. For a nonreal candidate pole, the crucial quantity is the absolute derivative at a suitably shifted complex center plus the real part of the derivative at the real center. On the window the combination $|G|+G=2\max(G,0)$ makes a signed upper bound sufficient.
 
