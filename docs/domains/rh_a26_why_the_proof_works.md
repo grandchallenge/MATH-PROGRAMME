@@ -1,6 +1,6 @@
 # Why the proof works
 
-<p class="page-deck">Four plates explaining the mathematical strategy of the November 2026 Alpöge–Claude Riemann Hypothesis and Dirichlet GRH submission. Grand Challenge Labs · Mathematics Programme.</p>
+<p class="page-deck">Four overview plates and a deeper illustrated reconstruction explaining the mathematical strategy of the November 2026 Alpöge–Claude Riemann Hypothesis and Dirichlet GRH submission. Grand Challenge Labs · Mathematics Programme.</p>
 
 The submitted proof does not look for zeros one at a time. Instead, it establishes a chain of restrictions on the arithmetic behind the functions, intended to make a zero on the wrong side of the critical line impossible, at any height.
 
@@ -80,9 +80,143 @@ The claim covers Dirichlet GRH, not every possible generalized Riemann hypothesi
 
 [Exact headline proof trace](https://github.com/grandchallenge/MATHFORGE/pull/647) · [Original external verification dossier](https://math.mit.edu/~drew/grh/).
 
+## Inside the analytic bridge: why the arithmetic can control cancellation
+
+The four plates above give the direction of the proof. Here we open the difficult machinery between the third and fourth plates. The following reconstructions are drawn from the actual selected-family Theorem S route and the final character-sum argument. A conditional reconstruction explains why a conclusion follows from specified inputs; it does not independently establish that those inputs hold.
+
+### A. Build many directions without losing control of their overlap
+
+![Supporting plate A: deliberately separated labels and uniformly distributed frame energy](../assets/rh-a26-bridge-a.svg)
+
+Suppose several maps send information into the same large space. Merely having many maps does not guarantee that they reach every direction. All of them might repeat the same information. We need both coverage and a bound on redundancy.
+
+The source constructs labels as binary words. Distinct words have at least one differing position. Their parameters at that position are separated by a deliberately large amount $\Delta$. In the relevant local overlap expression, the contribution at that position is exactly
+
+$$
+\sqrt{\frac{d+1}{\Delta-d}}
+\le \sqrt{\frac{14d}{5\Delta}},
+\qquad \frac52\le d\le\frac{\Delta}{2}.
+$$
+
+The separation makes this factor small when $d$ is small relative to $\Delta$. The preceding positions introduce a controlled product, bounded by a constant times the square root of their number; later factors are at most one. This is a designed mechanism, not an assumption that random arithmetic objects happen to be orthogonal. Some special interactions vanish by symmetry: an operator intertwining inequivalent irreducible representations must be zero. The other interactions need quantitative counting and integral estimates.
+
+For weighted maps $A_i$ into a space of dimension $D$, the positive operator $Q=\sum_i A_i A_i^*$ records the total energy placed in each direction. The deviation
+
+$$
+\eta_Q=\frac{D\operatorname{tr}(Q^2)}{(\operatorname{tr}Q)^2}-1
+$$
+
+is zero precisely when nonzero $Q$ is a scalar multiple of the identity. Under the source's diagonal and cross-overlap bounds, it is small. If a fraction $p$ of source directions is discarded and the mean squared diagonal defect is bounded by $e$, the fraction of the target left uncovered is at most $\eta+4p+4\sqrt e$ (where $\eta_Q\le\eta$, $0\le e\le 1/4$). This follows from Cauchy–Schwarz applied to the trace on the missing subspace. It controls lost information, not just individual matrix entries.
+
+There is also an exact dimension cost for imposing sum-zero conditions. Each free orbit of a product of $f$ groups of order $T-1$ loses the constant direction in every coordinate. The retained proportion is $((T-2)/(T-1))^f$. This identity holds once the free-action representation has been established. The arithmetic freeness and actual local overlap estimates are separate obligations.
+
+**Why it matters:** the proof needs a precise collective comparison with uniform coverage. A crude bounded-overlap estimate does not suffice.
+
+[Frame compression and missing dimensions](https://github.com/grandchallenge/MATHFORGE/pull/652) · [Rank and overlap normalization](https://github.com/grandchallenge/MATHFORGE/pull/653) · [Separated parameters and error assembly](https://github.com/grandchallenge/MATHFORGE/pull/654).
+
+### B. Count locally, glue globally, and preserve the coefficient one
+
+![Supporting plate B: discriminant gluing and symmetry-weighted counting](../assets/rh-a26-bridge-b.svg)
+
+Why should the correct overlap scale be exactly $d_ud_v/D_*$, rather than ten times that quantity? Here $d_u,d_v$ are column dimensions and $D_*$ is the reference target dimension. The answer is an exact mass normalization.
+
+At a prime with residue-field size $q$, a prescribed pairing of $m$ independent vectors in dimension $n$ may have $c$ radical directions (directions pairing to zero with all the prescribed vectors). The normalized number of solutions is
+
+$$
+\prod_{j=n-m-c+1}^{n}(1-\eta^j q^{-j}),
+\qquad n\ge m+c,
+$$
+
+where $\eta=1$ for the split local algebra and $\eta=-1$ for the inert quadratic field. In the split case, choose independent vectors, then count lifts satisfying the prescribed pairing; in the inert case, count orthonormal vectors and successively choose independent isotropic vectors in orthogonal quotients. Both counts give this product. GCL independently derived the finite-field formula, including the characteristic-two case.
+
+To combine the prime-by-prime data, fix complementary integral lattices $M,T$. Their discriminant modules $A=M^\#/M$ and $B=T^\#/T$ record the gap between each lattice and its dual. A self-dual lattice extending both, with the specified intersections, corresponds exactly to an identification $\phi:A\to B$ that reverses the pairing: $b_B(\phi x,\phi y)=-b_A(x,y)$. Its graph is its own annihilator in the direct sum. Once one such identification exists, all the others differ by a pairing-preserving automorphism of $B$. Consequently the number of gluings equals the order of that automorphism group. Primary decomposition combines the finitely many nontrivial local gluing choices.
+
+Counting global equivalence classes requires accounting for their symmetries. For an equivariant map $\pi:X\to Y$ with finite fibres, finite stabilizers and finitely many base orbits,
+
+$$
+\sum_{[x]\in X/G}\frac1{|G_x|}
+=\sum_{[y]\in Y/G}\frac{|\pi^{-1}(y)|}{|G_y|}.
+$$
+
+This follows because each orbit in a fibre has size $|G_y|/|G_x|$. It is the reason a mass can multiply by the number of compatible local choices without overcounting. The source uses this identity with the complement genus mass and its Jordan invariants, yielding a row count of the form
+
+$$
+\nu(Z)=C_{\rm arith}\,\Delta_Z^{k-1}
+\prod_{\mathfrak p}\alpha_{\mathfrak p}(Z).
+$$
+
+Here $\Delta_Z$ is the square root of the absolute norm of the scaled Gram determinant. The constant is a specific global mass and Euler-factor expression, not an adjustable fitting parameter. If the prescribed data are nonintegral the gluing set is empty and a local factor is zero.
+
+At the actual level used in the proof, trivial stabilizers also turn the column mass into a class count: each class contributes one independent copy of the representation space. The column dimensions, level indices, local volumes and formal degree then cancel to give exactly $d_ud_v/D_*$. The generic overlap estimate has this leading scale multiplied by corrections approaching one. For example, each rational prime has at most $f$ primes of a degree-$f$ field above it, so
+
+$$
+\sum_{\mathfrak p}N(\mathfrak p)^{-t}\le f2^{2-t},\qquad t\ge2.
+$$
+
+This follows by grouping integers in dyadic intervals. It controls the aggregate of infinitely many small prime corrections. The precise selected-family proof uses the constant-one mass theorem; our earlier abstract Theorem S route was corrected in the source audit.
+
+**Why it matters:** near-uniform coverage depends on sharp normalization. The mass calculation explains the coefficient one; the density estimate ensures that the arithmetic corrections do not destroy it. The actual complement genus mass, norm and model compatibility identities still require independent reconstruction.
+
+[Mass cancellation and density absorption](https://github.com/grandchallenge/MATHFORGE/pull/655) · [Concrete selected-family route and finite-field counts](https://github.com/grandchallenge/MATHFORGE/pull/656) · [Discriminant gluing, global mass and row convergence](https://github.com/grandchallenge/MATHFORGE/pull/658).
+
+### C. Turn missing directions into a bound on growth
+
+![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
+
+A slope records a logarithmic size per independent direction in a lattice. The proof must bound the average size loss after mapping and restricting lattices, not merely the largest possible loss. If adjusted source slopes have mean at least $s$ and none exceeds $s+u$, the fraction below $s-\tau$ is at most $u/(u+\tau)$. Otherwise the mean would be below $s$. The frame inequality transfers this count to the target, with explicit allowances for diagonal defects and discarded directions.
+
+For a target whose minimum slope is at least $s-H$, the average positive deficit is the integral of the fraction of slopes below $s-\tau$ for $0\le\tau\le H$. The elementary integral
+
+$$
+\int_0^H\frac{u}{u+\tau}\,d\tau
+=u\log(1+H/u)
+$$
+
+explains the logarithm in the geometric penalty. The actual bound also includes the factor $1/(1-\delta)$ for the relative dimension of auxiliary rows, the multiplier four on the integral, and the trace contribution $(\eta+4\sqrt e)H$. The limit at $u=0$ is zero for the integral term.
+
+There is a crucial quantitative safeguard. A small relative matrix defect is not enough if the quantity multiplying it grows faster. The proof requires a **scaled** error bound. Its frame construction uses defects decaying at least as fast as $\exp(-x^{\varepsilon/8})$ and a fixed polynomial scale $x^{c_H}$. The reconstructed transfer gives $(\bar\eta+4\sqrt{\bar e})x^{c_H}\le6$ for sufficiently large $x$, conditional on the actual overlap and rank estimates. The source itself gives a counterexample to the weaker unscaled assumption: a trace term of $10^{50}$ against a permitted total error of approximately $10^{30}$. This is a warning explicitly addressed by the stronger theorem, not a flaw found in that theorem.
+
+The resulting geometric error ledger, combined with finite character orthogonality and the retained-character estimates, gives the signed upper bound
+
+$$
+G_m(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}
+$$
+
+on sufficiently large simultaneous windows. Here $G_m$ is a positively weighted sum of corrected real prime-power ramp sums for a fixed family of characters. The constants $e_D,e_L$ are fixed before choosing $\varepsilon$. It is essential that this is a one-sided estimate, not an absolute-value estimate.
+
+[Geometric error budget](https://github.com/grandchallenge/MATHFORGE/pull/651) · [Slope integration](https://github.com/grandchallenge/MATHFORGE/pull/652) · [Character projection and exponent accounting](https://github.com/grandchallenge/MATHFORGE/pull/650).
+
+### D. Why a zero cannot survive such a window
+
+![Supporting plate D: a zero forces a pole whose derivative growth contradicts the window bound](../assets/rh-a26-bridge-d.svg)
+
+This is the decisive analytical step. For a character $\chi$, the prime-power ramp is
+
+$$
+S_\chi(y)=\sum_{n\le y}\Lambda(n)\chi(n)(y/n-1).
+$$
+
+The weight $\Lambda(n)$ equals $\log p$ at powers of primes $p$ and zero otherwise. Integrating a single ramp against $y^{-z-1}$ gives $n^{-z}/[z(z-1)]$ for $\operatorname{Re}z>1$. Hence the sum's integral contains the logarithmic derivative $-L'(z,\chi)/L(z,\chi)$. The source corrects the ramp by explicit terms at $z=1$, so the relevant transform is regular there. A genuine zero $\rho$ of multiplicity $a$ forces a pole with residue $-a/[\rho(\rho-1)]$. The positively weighted character family cannot cancel a shared pole; at a real zero strictly between zero and one the residue is positive.
+
+Write $u=\log y$. High derivatives of the transformed sum are integrals against a positive weight proportional to $u^j e^{-\sigma u}/j!$. With $j$ chosen relative to the window, this weight concentrates inside the interval where the signed bound holds. The proof controls the two tails explicitly. For a nonreal candidate pole, the crucial quantity is the absolute derivative at a suitably shifted complex center plus the real part of the derivative at the real center. On the window the combination $|G|+G=2\max(G,0)$ makes a signed upper bound sufficient.
+
+If the window exponent is $\theta$, the derivative ceiling has exponential rate $(\sigma-\theta)^{-j}$, up to a controlled subexponential allowance. A pole nearer than that distance forces a contribution proportional to $d^{-j}$, with $d<\sigma-\theta$. Subtracting the pole leaves an analytic remainder whose derivatives are bounded on a larger disk by Cauchy's estimate. The pole's exponential growth eventually defeats both that remainder and the window ceiling. A nearest real pole is handled using its positive residue.
+
+For any hypothetical zero with real part $\beta>1/2$, choose $1/2<\theta<\beta$ and then choose $\varepsilon>0$ small enough that $1/2+(e_D+e_L+7)\varepsilon\le\theta$. The source supplies arbitrarily large windows $[Y,Y^{3/2}]$ under its actual family hypotheses. The conditional derivative argument then excludes that zero. It needs neither a global power bound nor a numerical search for zeros.
+
+**Why it matters:** this is how a quantitative restriction on arithmetic structure becomes a statement about the location of complex zeros. The analytic contradiction has been reconstructed conditional on its hypotheses; the full production of the genuine families with those windows remains an audit obligation.
+
+[Final Landau window criterion](https://github.com/grandchallenge/MATHFORGE/pull/649) · [Exact exponent transfer](https://github.com/grandchallenge/MATHFORGE/pull/650).
+
+### Where the audit still has work to do
+
+The mechanisms above are documented in protected MATHFORGE records. In particular, the finite-field density formula, discriminant gluing classification, symmetry-weighted mass transfer, scalar error algebra, frame dimension inequality and conditional derivative contradiction have conventional mathematical derivations. The numerical checks accompanying them are supplementary diagnostics, not proof of a universal theorem.
+
+The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the Bessel test vectors and their joint tensor and measure estimates, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
+
 ## What GCL has actually checked
 
-The four foundations have passed targeted original-source compilation, axiom checks and selected kernel replay. The direct Lemma K composition is under full local replay on CHAD. The downstream route has been traced to the five actual headline declarations; independent reconstruction of all analytic estimates and full local downstream kernel verification are not yet established. External full-proof verification is a distinct and stronger form of evidence than source tracing alone.
+The four foundations have passed targeted original-source compilation, axiom checks and selected kernel replay. The direct Lemma K composition has an incomplete full local replay on CHAD; see the live audit for the latest execution state. The downstream route has been traced to the five actual headline declarations; the analytic bridge reconstructions above are admitted as bounded mathematical audit contributions, but independent reconstruction of all analytic estimates and full local downstream kernel verification are not yet established. External full-proof verification is a distinct and stronger form of evidence than source tracing alone.
 
 The plates are schematic explanations of the submitted proof, with exact finite illustrations where specified. Their figures are vector graphics, not measured datasets. They make no new proof or certification claim.
 
