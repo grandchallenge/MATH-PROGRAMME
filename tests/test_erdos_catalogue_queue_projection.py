@@ -874,5 +874,23 @@ class Source565TerminalResolutionTests(unittest.TestCase):
                 mod.verify_terminal_source_exception_custody(999)
 
 
+class QueueReplayRoutingTests(unittest.TestCase):
+    def test_historical_typography_activation_is_explicit_opt_in(self):
+        workflow = (Path(__file__).resolve().parents[1] /
+                    ".github/workflows/erdos-catalogue-queue-projection.yml").read_text()
+        self.assertIn("  workflow_dispatch:\n    inputs:\n      typography_ed08_activation:", workflow)
+        self.assertIn("        type: boolean\n        default: false", workflow)
+        gate = "github.event_name == 'workflow_dispatch' && inputs.typography_ed08_activation == true"
+        for name in (
+            "Checkout protected MATHSOLVE controller",
+            "Validate bounded controller and apply authorized queue transition",
+            "Preserve verifiable controller result or failure log",
+            "Record exact ED08 activation receipt on campaign issue",
+        ):
+            condition = workflow.split("- name: " + name + "\n", 1)[1].splitlines()[0].strip()
+            self.assertIn(gate, condition)
+        self.assertNotIn("contains(github.event.head_commit.message, 'ED08')", workflow)
+        self.assertIn("if: github.event_name != 'issue_comment'", workflow)
+
 if __name__ == "__main__":
     unittest.main()
