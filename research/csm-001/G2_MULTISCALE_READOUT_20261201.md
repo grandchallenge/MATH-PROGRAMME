@@ -2,7 +2,7 @@
 
 | Field | Result |
 |---|---|
-| Result status | Derived analytical candidate; bounded exact regression pending |
+| Result status | Derived analytical candidate; five scoped exact/reference regression groups passed |
 | Conditional on | WP25–28 ring generator, equilibrium and canonical interval inputs |
 | Strongest claim | Inverse norm O(N) for the derivative-subtracted source; fixed-mode diffusive joint laws with actual noisy Fourier readouts |
 | Not claimed | General microscopic filtering, path-space convergence, joint low-temperature bilayer dynamics |
@@ -82,3 +82,21 @@ For a fixed finite sequence of observation bins with positive limiting probabili
 ## 5. Debt and continuation
 
 Finite fixtures check conditional projection nesting and telescoping exactly, the overlap Poisson bound against a full sector oracle, and the weak-channel score moments and Gaussian filter parameters. They are not independent proof of the infinite-system estimates. The analytic support route inherits the classical ensemble-comparison and mixing inputs, uses finite probability and reversible spectral calculus, and has no kernel-checked certificate. Originality unadjudicated. The next task is a quantitative joint readout and target error for expanding classes of bins and modes, with an explicit evidence floor. The separate low-temperature bilayer dynamical phase contract remains open.
+
+
+## 6. Finite evidence and numerical limitations
+
+Five scoped regression groups and the mathematical Markdown gate passed on the initial candidate. The exact six-site, half-filled first cosine reference uses nested intervals of sizes 3,5,6 to exercise multiple conditional steps on a tractable sector (not the asymptotic dyadic schedule). The squared inverse-energy upper bounds for the separate levels and their combined triangle certificate were checked against the full-sector Poisson energy. Values below are rounded for exposition; the inequalities are verified in rational arithmetic with upward-rounded square roots.
+
+| Interaction factor | Combined hierarchy upper (rounded upward) | Exact Poisson energy (approx.) |
+|---:|---:|---:|
+| 1/4 | 29.788192 | 0.071556351 |
+| 1 | 6.307703 | 0.150000000 |
+| 289/256 | 5.898128 | 0.155146879 |
+| 4 | 2.963724 | 0.165253316 |
+
+For factor 289/256 the three level upper bounds are approximately 1.642054, 0.769686 and 0.072826 (rounded upward). The final level is already much smaller than the first. Nevertheless the complete certificate remains loose; WP31's enriched two-direction trial gives the exact six-site inverse energy and is preferable at this size. The new contribution is the uniform asymptotic multiscale estimate, not numerical optimality of the finite certificate.
+
+The readout checks compare exact single-bit moments at three reveal probabilities and conditional characteristic functions for clustered and alternating deterministic hidden configurations through N=384, using floating evaluations for complex exponentials and an upward rational error envelope. They test the sensor expansion, not the microscopic thermodynamic limit. For half reveal probability the noise variance is exactly 17/36, irrespective of occupation.
+
+The local replay is not independently attested. The public teaching companion is maintained separately to avoid mixing research and editorial admission classes.
