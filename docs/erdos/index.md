@@ -42,6 +42,8 @@ For an example of how GCL separates these levels, read the [independent proof-ve
 
 The [verification record for Erdős problem 562](proof-verification-0562.md) explains how counting forbidden colour patterns gives a finite Ramsey lower bound, and why the existence of Ramsey numbers needs a separate proof. Both are kernel-verified; the original asymptotic conjecture is not.
 
+The [verification record for Erdős problem 561](proof-verification-0561.md) explains the parity-sensitive factor criterion, its conditional star-center proof, and the distinction between eleven checked arithmetic lemmas and an unproved full graph theorem.
+
 ## What you will find in an article
 
 A developed explanation begins by stating the question in ordinary language and offering an example where possible. It then describes the results known so far, names the researchers or sources behind them, and identifies what remains unresolved. Links to research papers and records of GCL's work are provided for readers who want to examine the evidence in greater detail.
