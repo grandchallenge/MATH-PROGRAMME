@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC143, 29 November 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC144, 1 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -107,6 +107,12 @@ Each requirement is sharp as a uniform guarantee. More affine overlaps cannot re
 The physical cover can change with the weight cutoff. Suppose one stage keeps weights through three and the next keeps weights through five. To compare them, keep only weights through three on both and intersect the patches of one cover with those of the other. Then compare their affine data on these common patches. If the stages fit together in this way, the whole sequence determines one complete coefficient system, including its maps.
 
 On a region with infinitely many intervals, one can let each stage use patches meeting only a bounded number of components. That bound grows as more weights are kept. The procedure can recover a system that uses different components at different weights. [Complete reconstruction with changing covers](EXT-015/COMPLETE_RECONSTRUCTION_VARYING_COVERS_UC141.md)
+
+### What the older support map can see
+
+The explicit map applies an operator to a fixed test tensor and keeps only two real measurements of the output at each positive weight, its integral and its first moment. The other slots carry fixed affine moments. At weight zero it keeps just the integral as a real multiple of the vacuum unit.
+
+This is an exact image calculation on the connected support stages and the full line, at the coefficient singleton and parameter point. At weight two even one of the three separate-slot directions is missing, in addition to all pair-collision coordinates and the quantum scalar. A bump supported in the newly added part of a larger support stage proves the mismatch in ordinary set theory at every finite weight. [Exact observable image](EXT-015/OLDER_SUPPORT_OBSERVABLE_IMAGE_UC144.md)
 
 ### The original REACH verdict
 
