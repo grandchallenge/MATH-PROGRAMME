@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC144, 1 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC147, 1 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -107,6 +107,12 @@ Each requirement is sharp as a uniform guarantee. More affine overlaps cannot re
 The physical cover can change with the weight cutoff. Suppose one stage keeps weights through three and the next keeps weights through five. To compare them, keep only weights through three on both and intersect the patches of one cover with those of the other. Then compare their affine data on these common patches. If the stages fit together in this way, the whole sequence determines one complete coefficient system, including its maps.
 
 On a region with infinitely many intervals, one can let each stage use patches meeting only a bounded number of components. That bound grows as more weights are kept. The procedure can recover a system that uses different components at different weights. [Complete reconstruction with changing covers](EXT-015/COMPLETE_RECONSTRUCTION_VARYING_COVERS_UC141.md)
+
+### Composing observables whose supports overlap
+
+The scalar heat-space kernels and their finite collision derivatives now have a same-open quantum product. Each input keeps its own slot list even when its support meets the other input's support. The actual product stays in the class and preserves the original rule for negligible regulator errors. This gives grouping independence for every finite product at every weight.
+
+For two local fourth powers of the slope, the two-contraction term has zero finite coefficient. A third contraction on the full intermediate record gives a nonzero finite second normal derivative. A three-input test also keeps a mixed normal derivative at simultaneous coincidence. General mixed distributional center coefficients are a separate closure question. [Overlapping quantum composition](EXT-015/SCALAR_OVERLAP_QUANTUM_COMPOSITION_UC147.md)
 
 ### What the older support map can see
 
