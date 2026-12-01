@@ -1694,7 +1694,7 @@ To inspect the research evidence rather than the illustrations, follow the prote
 
 The downstream analytic bridge now has a source-locked conventional reconstruction of the normalized quotient measure, frame-independent tensor factorization, nonzero K-finite test selection, multiplicity-one scalar transfer, explicit stabilizer coordinate chart and character cancellation. See [PR #659](https://github.com/grandchallenge/MATHFORGE/pull/659) and [PR #660](https://github.com/grandchallenge/MATHFORGE/pull/660), and the [illustrated proof guide](rh_a26_why_the_proof_works.md#b-continued-why-the-local-integrals-share-the-same-normalization) for the derivations.
 
-These are bounded mathematical implications under their identified hypotheses. In particular, choosing a normalized coefficient is not evidence of its nonvanishing, and equality of totalized Bochner integrals is not evidence of absolute convergence. The next independent analytic obligations are the genuine positive mass and smooth-density leaves, bounded orbit maps, cutoff convergence, coefficient-cap and slab summability estimates, followed by the arithmetic generic and nongeneric interaction estimates. No specialist certification is asserted.
+These are bounded mathematical implications under their identified hypotheses. In particular, choosing a normalized coefficient is not evidence of its nonvanishing, and equality of totalized Bochner integrals is not evidence of absolute convergence. The next independent analytic obligations are the genuine positive mass and smooth-density leaves, bounded orbit maps, cutoff convergence, coefficient-cap and the analytic inputs to slab summability, followed by the arithmetic generic and nongeneric interaction estimates. No specialist certification is asserted.
 
 ## 51. Original Lemma K replay completed
 
@@ -1704,6 +1704,24 @@ All 27,910 original project source identities and compiled artifacts were reconc
 
 The protected evidence, typed audit, checker records and complete reconciliation ledger are admitted in [MATHFORGE PR #661](https://github.com/grandchallenge/MATHFORGE/pull/661). The original Lemma K replay obligation is complete. The downstream analytic estimates and complete headline verification remain open.
 
-**Present mathematical boundary:** `RH_A26_ACTUAL_BESSEL_ORBIT_ESTIMATES_AND_ABSOLUTE_CONVERGENCE_OPEN`.
+## 52. The actual absolute-convergence mechanism
+
+[PR #662](https://github.com/grandchallenge/MATHFORGE/pull/662) reconstructs the finite Levi fibre argument and the slab summability implication for the source's actual selected Theorem S route. Twenty-three source files were matched byte-for-byte against the pinned original archive.
+
+The negative flag pairs and distinguished negative vector exhaust the negative signature. Their orthogonal residual space is positive definite at every real place. The trace form on the projected rational lattice is therefore positive definite, so its isometry group is finite. Rational stabilizers act by these residual isometries; equality of residual actions reduces their difference to the appropriate unipotent subgroup when the flag and lattice conditions hold. The construction bounds the number of preimages of each rational coset index by a finite number $M$ for the fixed arithmetic data.
+
+Scalar coordinate majorants, nonnegative unfolding and the compact reproduction estimate then give the bound
+
+$$
+\int_{F_\Gamma}\left(\sum_{\delta\in D}|P(\delta x)|\right)
+\left(\sum_{\delta'\in D'}|P'(\delta' x)|\right)\,dx
+\le a L(P) I(P'),
+$$
+
+where $L(P)$ is the unweighted subgroup-quotient integral and $I(P')$ is the multiplicity-weighted subgroup-quotient integral. The slab covering and finite-fibre argument transfer this finiteness to the absolute orbit integrals. The rank-one operator norm is the product of the two vector norms. Consequently the operator-norm series is absolutely summable under these hypotheses, without relying on a totalized integral's value.
+
+The unresolved analytic work is to establish the genuine weighted Bessel decay and compact reproduction conditions, the polynomial multiplicity bound and the remaining arithmetic uniform estimates. The source supplies named formal inputs, but this conventional reconstruction is not their independent proof and does not establish the full RH/GRH theorem. See the [proof guide](rh_a26_why_the_proof_works.md#b-continued-why-the-infinite-overlap-sum-is-legitimate).
+
+**Present mathematical boundary:** `RH_A26_ACTUAL_WEIGHTED_BESSEL_DECAY_AND_FOLD_DATUM_OPEN`.
 
 The live [RH-A26 tracker](https://github.com/grandchallenge/MATHFORGE/issues/577) carries execution status. This page explains protected audit evidence, not certification of RH or GRH.
