@@ -1080,3 +1080,74 @@ class ResearchHandoffRoutingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RhDocumentaryReviewReadbackTests(unittest.TestCase):
+    def setUp(self):
+        self.head = "a"*40
+        self.pr = {"state":"open","draft":False,"changed_files":5,
+                   "head":{"sha":self.head,"repo":{"full_name":mod.REPOSITORY}},
+                   "base":{"ref":"main","sha":"b"*40},"user":{"login":"fyremael"}}
+        self.files = [{"filename":mod.RH_GUIDE,"sha":"c"*40,"status":"modified"}]
+        self.files += [{"filename":p,"sha":"d"*40,"status":"added"} for p in sorted(mod.RH_PLATES)]
+        self.review = {"id":123,"commit_id":self.head,"state":"COMMENTED",
+                       "user":{"login":"fyremael"},
+                       "body":self.head+" reviewer_system_id: X logical_pass_id: P non_authoring_read_only criteria: C finding: F unresolved: U"}
+
+    def test_actual_3902_shape_and_hostile_closures(self):
+        self.assertTrue(mod.bounded_rh_documentary_review(self.pr,self.files,self.head))
+        for path in ("ci/agent_routine_review.py","docs/assets/other.svg","docs/governance/policy.md","fixtures/formal/x.lean"):
+            files=copy.deepcopy(self.files); files[-1]["filename"]=path
+            self.assertFalse(mod.bounded_rh_documentary_review(self.pr,files,self.head))
+        files=copy.deepcopy(self.files); files[0]["filename"]=mod.RH_AUDIT
+        self.assertFalse(mod.bounded_rh_documentary_review(self.pr,files,self.head))
+
+    def test_same_system_exact_review_is_readback_only(self):
+        with patch.object(mod,"api",return_value=[self.review]) as api:
+            self.assertEqual(mod.recorded_rh_documentary_review(7,self.head,token="read",prefix="/test")["review_id"],123)
+            self.assertEqual(api.call_args.args[0],"GET")
+
+    def test_missing_stale_dismissed_app_or_incomplete_review_rejected(self):
+        for review in (None,{**self.review,"commit_id":"b"*40},
+                       {**self.review,"state":"DISMISSED"},
+                       {**self.review,"user":{"login":mod.APP_REVIEWER}},
+                       {**self.review,"body":"looks good"}):
+            with patch.object(mod,"api",return_value=[] if review is None else [review]):
+                with self.assertRaises(mod.RoutineReviewError):
+                    mod.recorded_rh_documentary_review(7,self.head,token="read",prefix="/test")
+
+    def test_changes_requested_not_cleared(self):
+        with patch.object(mod,"api",return_value=[self.review,{**self.review,"state":"CHANGES_REQUESTED","id":124}]):
+            with self.assertRaisesRegex(mod.RoutineReviewError,"findings require disposition"):
+                mod.recorded_rh_documentary_review(7,self.head,token="read",prefix="/test")
+
+    def test_runtime_no_approval_post_and_exact_head_recheck(self):
+        for drift in (False,True):
+            with tempfile.TemporaryDirectory() as temp:
+                event=Path(temp)/"event.json"
+                event.write_text(json.dumps({"inputs":{"pr_number":3902}}))
+                reads=[]
+                def api(method,path,*,token,payload=None):
+                    self.assertEqual(method,"GET")
+                    reads.append(path)
+                    if path.endswith("/reviews?per_page=100"):
+                        return [self.review]
+                    if path.endswith("/files?per_page=100"):
+                        return self.files
+                    if path.endswith("/pulls/3902"):
+                        result=copy.deepcopy(self.pr)
+                        if drift and reads.count(path)>1:
+                            result["head"]["sha"]="f"*40
+                        return result
+                    raise AssertionError(path)
+                with patch.dict(os.environ,{"GITHUB_EVENT_PATH":str(event),"GITHUB_EVENT_NAME":"workflow_dispatch","GITHUB_TOKEN":"read","REVIEW_APP_TOKEN":"not-used"}):
+                    with patch.object(mod,"api",side_effect=api):
+                        with patch.object(mod,"delegated_classification",side_effect=mod.RoutineReviewError("multifile")):
+                            with patch.object(mod,"exact_specialist_disposition") as specialist:
+                                if drift:
+                                    with self.assertRaisesRegex(mod.RoutineReviewError,"changed during review readback"):
+                                        mod.main()
+                                else:
+                                    self.assertEqual(mod.main(),0)
+                                specialist.assert_not_called()
+                self.assertEqual(len(reads),4)

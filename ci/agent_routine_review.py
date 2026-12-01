@@ -505,6 +505,66 @@ def report_documentary_review_not_applicable(
                 + "\n```\n"
             )
 
+# RH-A26's two public explanatory pages and their four existing plate assets
+# are not an automated mathematical approval class. Recognize only this bounded
+# closure and report actual exact-head documentary review provenance.
+RH_GUIDE = "docs/domains/rh_a26_why_the_proof_works.md"
+RH_AUDIT = "docs/domains/rh_a26_audit_explained.md"
+RH_PLATES = frozenset(f"docs/assets/rh-a26-bridge-{x}.svg" for x in "abcd")
+
+
+def bounded_rh_documentary_review(pr: dict, files: list[dict], head: str) -> bool:
+    verify_specialist_envelope(pr, files, head)
+    if not 1 <= len(files) <= 6:
+        return False
+    paths = set()
+    for row in files:
+        path = row.get("filename")
+        if (not isinstance(path, str) or path in paths or protected_path(path)
+                or row.get("previous_filename")
+                or not re.fullmatch(r"[0-9a-f]{40}", str(row.get("sha") or ""))):
+            return False
+        if path in (RH_GUIDE, RH_AUDIT):
+            if row.get("status") != "modified":
+                return False
+        elif path in RH_PLATES:
+            if row.get("status") not in ("added", "modified"):
+                return False
+        else:
+            return False
+        paths.add(path)
+    return bool(paths & {RH_GUIDE, RH_AUDIT}) and (
+        not paths & RH_PLATES or RH_GUIDE in paths)
+
+
+def recorded_rh_documentary_review(number: int, head: str, *, token: str,
+                                   prefix: str) -> dict:
+    # This is a receipt of a logical review, not a semantic validator.
+    # Same-system role separation is permitted; no App approval is possible.
+    reviews = api("GET", f"{prefix}/pulls/{number}/reviews?per_page=100", token=token)
+    if not isinstance(reviews, list) or len(reviews) >= 100:
+        raise RoutineReviewError("RH documentary review inventory incomplete")
+    for row in reviews:
+        if not isinstance(row, dict):
+            raise RoutineReviewError("invalid RH documentary review record")
+    # A current-head changes-requested review must not be reported as cleared.
+    if any(r.get("commit_id") == head and r.get("state") == "CHANGES_REQUESTED"
+           for r in reviews):
+        raise RoutineReviewError("RH documentary findings require disposition")
+    for row in reversed(reviews):
+        login = str((row.get("user") or {}).get("login") or "")
+        body = str(row.get("body") or "")
+        if (row.get("commit_id") == head and row.get("state") in ("COMMENTED", "APPROVED")
+                and login and login.casefold() not in (APP_REVIEWER.casefold(), "gcl-release-trust")
+                and isinstance(row.get("id"), int) and head in body
+                and "logical_pass_id:" in body and "reviewer_system_id:" in body
+                and "non_authoring_read_only" in body and "criteria:" in body.lower()
+                and "finding:" in body.lower() and "unresolved:" in body.lower()):
+            return {"review_id": row["id"], "reviewer_login": login,
+                    "review_state": row["state"]}
+    raise RoutineReviewError("RH documentary exact-head logical review not recorded")
+
+
 def exact_head_nonauthor_review(
     pr: dict, number: int, head: str, *, token: str, prefix: str,
 ) -> str:
@@ -695,6 +755,21 @@ def main() -> int:
                 pr, number, head, token=read_token, prefix=prefix,
             )
             report_delegated_review_not_applicable(head, files, reviewer)
+            return 0
+        if bounded_rh_documentary_review(pr, files, head):
+            review = recorded_rh_documentary_review(number, head, token=read_token, prefix=prefix)
+            current = api("GET", f"{prefix}/pulls/{number}", token=read_token)
+            if (current.get("state") != "open" or current.get("draft")
+                    or (current.get("head") or {}).get("sha") != head
+                    or (current.get("base") or {}).get("sha") != (pr.get("base") or {}).get("sha")
+                    or current.get("changed_files") != len(files)):
+                raise RoutineReviewError("RH documentary candidate changed during review readback")
+            print(json.dumps({"record_type": "GCL_RH_DOCUMENTARY_REVIEW_READBACK/1",
+                              "candidate_head": head, **review,
+                              "review_posted": False, "app_approval": False,
+                              "semantic_review_validated": False,
+                              "mathematical_certification": False,
+                              "protected_checks_waived": False}, sort_keys=True))
             return 0
         editorial_scope = None
         if bounded_documentary_not_applicable(pr, files, head):
