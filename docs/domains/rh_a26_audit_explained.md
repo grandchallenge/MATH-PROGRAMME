@@ -1508,7 +1508,7 @@ $$
 s\log\ell\le\exp(x^{5C_1+11}\log(2D)).
 $$
 
-With the previously reconstructed torsion exponent $C_0=24$, the source's universal exponent is $5(24+2)+11=141$. This is ShaK(141) conditional on the preceding audited mathematical contracts for totally complex fields satisfying HasMuQ, and positive $E$. It does not yet assert Lemma K: SFinal must compare the global Sha and local terms to the intended second cohomology group via the explicit duality hypotheses. Original formal source correspondence and replay remain open.
+With the previously reconstructed torsion exponent $C_0=24$, the source's universal exponent is $5(24+2)+11=141$. This is ShaK(141) conditional on the preceding audited mathematical contracts for totally complex fields satisfying HasMuQ, and positive $E$. It does not yet assert Lemma K: SFinal must compare the global Sha and local terms to the intended second cohomology group via the explicit duality hypotheses. At this stage the conventional derivation does not establish original formal source correspondence; the subsequent original target replay is recorded in Section 51.
 
 
 ## 43. Lemma K: the last local-to-global assembly
@@ -1589,7 +1589,7 @@ The normalized Poitou–Tate theorem and the bridge to conjugation-compatible du
 
 All 1,927 distinct original modules in the combined closure compiled, and their source hashes were reverified. Of the compiled artifacts, 1,390 match both external manifests byte for byte; 537 differ, all in warning-bearing modules. The normalized target matches exactly; the bridge differs and passed kernel replay. Warning association is not an exhaustive byte-level explanation. Pinned dependency caches were used, not independently rebuilt. This is targeted local verification, not exhaustive independent replay of the submission.
 
-The protected technical record is [MATHFORGE #645](https://github.com/grandchallenge/MATHFORGE/pull/645). Together with #643 it establishes direct original-source evidence for all three explicit duality inputs. The remaining task is to trace the exact discharge of BOdd, audit its type and axioms, and check the composition through LemmaKOfLitN and the downstream RH/GRH proof spine. This does not certify RH or GRH.
+The protected technical record is [MATHFORGE #645](https://github.com/grandchallenge/MATHFORGE/pull/645). Together with #643 it establishes direct original-source evidence for all three explicit duality inputs. The BOdd replay and axiom audit subsequently passed in #648, and the original four-input Lemma K composition passed in #661. The independent reconstruction of the downstream RH/GRH proof spine remains open. This does not certify RH or GRH.
 
 ## 47. How BOdd enters the actual RH/GRH proof
 
@@ -1609,7 +1609,7 @@ The rank ceiling is used in `SUpperOf`, where it gives the free-rank factor $q^{
 
 The route to RH is not the imported small-class-number corollary. The actual term in `WindowBoundOfLiteratureLevel` uses Lemma K for counts I, II, III and V, and `HV.Core.of_four_alt` also uses it in the abelian bound and joint height/vanishing estimates. These produce `VWin`. For each primitive character, `supplyChi` constructs the required host at window parameter 401. Together with the theta-integral agreement, local matching, covolume estimates, Green and definite-side hypotheses, the connected-family machinery yields `ZeroFreeAll`. The primitive-conductor reduction gives `EveryCharacter`: nonvanishing of the continued Dirichlet L-function on the right of the critical line, excluding the principal pole pair. The ordinary functional equation and gamma-factor nonvanishing then give the critical-line statements. Modulus one yields RH. All five exact assignments in Main are traced in the technical record.
 
-[Technical trace #647](https://github.com/grandchallenge/MATHFORGE/pull/647) retains the original tar member and both external compiled hashes for 1,447 distinct modules, including the 1,413-module BOdd closure and 46 named trace modules. All external compiled hashes agree. This is source-level proof-spine evidence, not a new local axiom or kernel pass for BOdd. The original-source BOdd replay and typed four-input Lemma K composition audit are separate active obligations.
+[Technical trace #647](https://github.com/grandchallenge/MATHFORGE/pull/647) retains the original tar member and both external compiled hashes for 1,447 distinct modules, including the 1,413-module BOdd closure and 46 named trace modules. All external compiled hashes agree. This is source-level proof-spine evidence, not a new local axiom or kernel pass for BOdd. The subsequent original-source BOdd replay (#648) and typed four-input Lemma K composition audit (#661) supply separate completed local execution evidence.
 
 ## 48. Reproducibility and technical references
 
@@ -1672,7 +1672,9 @@ To inspect the research evidence rather than the illustrations, follow the prote
 | [PR #642](https://github.com/grandchallenge/MATHFORGE/pull/642) | Original source and external kernel evidence reconciliation; all 1,925 foundational compiled hashes agree |
 | [PR #643](https://github.com/grandchallenge/MATHFORGE/pull/643) | Original local duality target replay, 312 compiled modules and exact declaration axiom audits |
 | [PR #645](https://github.com/grandchallenge/MATHFORGE/pull/645) | Global duality target replay, composed theorem audit and 1,927-module reconciliation |
-| [PR #647](https://github.com/grandchallenge/MATHFORGE/pull/647) | Exact BOdd discharge and actual Lemma K to VWin to headline source trace; local replay pending |
+| [PR #647](https://github.com/grandchallenge/MATHFORGE/pull/647) | Exact BOdd discharge and actual Lemma K to VWin to headline source trace; subsequent local replay documented below |
+| [PR #648](https://github.com/grandchallenge/MATHFORGE/pull/648) | Original BOdd compilation, declaration audit and kernel replay |
+| [PR #661](https://github.com/grandchallenge/MATHFORGE/pull/661) | Original Lemma K target compilation, typed joined declaration, axiom audit, separate kernel checker and complete artifact reconciliation |
 
 **What protected merge means:** the evidence and bounded conclusions were admitted to the repository's reviewed documentary record. It does **not** mean that MATHCERT, an independent external referee, or the original Lean kernel has certified RH.
 
@@ -1694,14 +1696,14 @@ The downstream analytic bridge now has a source-locked conventional reconstructi
 
 These are bounded mathematical implications under their identified hypotheses. In particular, choosing a normalized coefficient is not evidence of its nonvanishing, and equality of totalized Bochner integrals is not evidence of absolute convergence. The next independent analytic obligations are the genuine positive mass and smooth-density leaves, bounded orbit maps, cutoff convergence, coefficient-cap and slab summability estimates, followed by the arithmetic generic and nongeneric interaction estimates. No specialist certification is asserted.
 
-## 51. The next executable mathematical step
+## 51. Original Lemma K replay completed
 
-**Target:** complete original BOdd target replay and the typed four-input Lemma K audit.
+The original pinned Lean 4.33.1 dependency closure compiled successfully on CHAD: all 36,615 Lake jobs completed, including 27,910 original project modules. The exact joined declaration `gcl_original_lemmaK_join` establishes `∃ CK, UpperTheory.V.LemmaK CK` by supplying all four original inputs. Both this declaration and the original Lemma K theorem report exactly the classical axioms `propext`, `Classical.choice`, and `Quot.sound`. Separate target kernel replay of LemmaKOfLitN and LocModel passed.
 
-**Work:** Local `GcohTop` compilation, separate kernel replay and exact axiom audits passed in [PR #643](https://github.com/grandchallenge/MATHFORGE/pull/643). The global closure, both exact declarations and their composition passed in #645. The actual BOdd discharge and downstream headline source trace are recorded in [#647](https://github.com/grandchallenge/MATHFORGE/pull/647); the original-source BOdd build and joined Lemma K audit remain open.
+All 27,910 original project source identities and compiled artifacts were reconciled against the retained external manifests: 14,667 compiled artifacts match both external manifests, 13,242 differences occur in modules with recorded compiler warnings, and the one previously identified external disagreement concerns LocModel. Its locally compiled artifact differs from both external hashes but passed the local kernel checker. Association with a warning does not establish why the compiled bytes differ. The pinned dependency cache was reused; this is not an independently rebuilt complete toolchain and does not verify the full RH/GRH development.
 
-**Completion test:** exact declaration-level kernel and axiom evidence with dependency identities retained; reconcile D02/D03/D04/D06 before any promotion. No RH/GRH certification.
+The protected evidence, typed audit, checker records and complete reconciliation ledger are admitted in [MATHFORGE PR #661](https://github.com/grandchallenge/MATHFORGE/pull/661). The original Lemma K replay obligation is complete. The downstream analytic estimates and complete headline verification remain open.
 
-**Present boundary:** `RH_A26_BODD_DISCHARGE_AND_HEADLINE_SOURCE_SPINE_TRACED__TARGETED_BODD_AXIOMS_AND_LEMMAK_JOIN_REPLAY_OPEN`.
+**Present mathematical boundary:** `RH_A26_ACTUAL_BESSEL_ORBIT_ESTIMATES_AND_ABSOLUTE_CONVERGENCE_OPEN`.
 
-The live [RH-A26 tracker](https://github.com/grandchallenge/MATHFORGE/issues/577) carries new execution status. This page explains protected audit evidence, not certification of RH or GRH.
+The live [RH-A26 tracker](https://github.com/grandchallenge/MATHFORGE/issues/577) carries execution status. This page explains protected audit evidence, not certification of RH or GRH.
