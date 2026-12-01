@@ -116,6 +116,12 @@ Take two observables that average the fourth power of the field’s slope. The t
 
 With three observables, one simultaneous collision already produces a derivative that mixes two separations. It gives the same result in both groupings. The proof works for any finite number of these scalar collision records, with uniform bounds as the supports move through one another. General distributional coefficients at the centers of collisions need a further test. [Overlapping quantum composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/03930111400f41cfb0084648c968656514910dcc/research/condensed-qft/EXT-015/SCALAR_OVERLAP_QUANTUM_COMPOSITION_UC147.md)
 
+### What happens with moving point sources?
+
+There is a sharp limit to the larger model. Fix one point source and slide a second toward it. Each fixed pair can be represented, even when the points coincide. A single admissible family through the crossing is a stronger requirement. The proof shows that the existing source class cannot supply it while agreeing up to negligible errors with the established product at every separated pair.
+
+The missing ingredient is a way to describe the collision in the motion parameter as well as in physical space. The scalar product above applies to smooth coefficients along collision centers. The moving-point obstruction tests genuinely singular center coefficients. [Moving-point obstruction](https://github.com/grandchallenge/MATH-PROGRAMME/blob/10b8db8443d25464cc947d1eec6d13b9578dd8f2/research/condensed-qft/EXT-015/MOVING_CENTER_OVERLAP_OBSTRUCTION_UC150.md)
+
 ## What does the older description pass on?
 
 The older support-based description sends an operator to the field by applying it to one fixed test. The output is a smooth function. At weight zero the field sees only its integral, as a real multiple of the vacuum unit. At every positive weight it sees exactly two real numbers, the integral and the first moment of the output. The other slots carry the fixed test. Every pair of these numbers can occur. This calculation uses real-valued tests at a single parameter value.
