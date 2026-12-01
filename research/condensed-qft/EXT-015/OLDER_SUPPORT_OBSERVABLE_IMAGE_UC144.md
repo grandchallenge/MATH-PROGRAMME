@@ -84,7 +84,7 @@ A second derivative of any nonzero smooth compact bump is nonzero and has zero m
 
 $$
 (v_1,\ldots,v_w)\longmapsto
-\frac{1}{w}\sum_{j=1}^{w}
+\sum_{j=1}^{w}
 \left(\int (x-\mu)v_j(x)\,dx\right)
 \prod_{i\ne j}\int v_i
 $$
