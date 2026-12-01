@@ -159,6 +159,36 @@ This follows by grouping integers in dyadic intervals. It controls the aggregate
 
 [Mass cancellation and density absorption](https://github.com/grandchallenge/MATHFORGE/pull/655) · [Concrete selected-family route and finite-field counts](https://github.com/grandchallenge/MATHFORGE/pull/656) · [Discriminant gluing, global mass and row convergence](https://github.com/grandchallenge/MATHFORGE/pull/658).
 
+### B continued. Why the local integrals share the same normalization
+
+A representation lets a group act on a space of vectors. A Bessel map extracts a particular kind of coefficient from those vectors; its transformation rule records how the coefficient responds to the local symmetry group. Before normalizing such a coefficient, one must know it is genuinely nonzero.
+
+The source selects a smooth vector $v$ with $Bv\ne0$ from a positive quotient integral. It then approximates $v$ by a vector $a$ whose orbit under the maximal compact group spans a finite-dimensional space (a vector of finite K-type). The relevant approximation is in a differential seminorm $P$, not merely in the Hilbert norm. If $\|Bx\|\le C P(x)$ on smooth vectors, choose $P(v-a)<\|Bv\|/(|C|+1)$. Then $\|Bv-Ba\|<\|Bv\|$, so $Ba$ cannot vanish. Normalization now becomes legitimate. The positivity and density estimates used here remain independent audit obligations.
+
+A second ingredient is uniqueness. If two maps with the same Bessel transformation rule have a nontrivial linear relation $\alpha B+\beta l=0$ and $l$ is nonzero, then $\alpha\ne0$ and $B=-(\beta/\alpha)l$. The source obtains this multiplicity-one relation from its gapped representation estimates. The resulting scalar relating the two local integrals is nonzero and can be cancelled in their prescribed normalization. This does not say the entire representation is one-dimensional.
+
+The arithmetic pairing between two flag frames $F,G$ is especially rigid. Its cross-Gram matrix $Z=F^*JG$ (where $J$ is the ambient Hermitian form) has one nonzero entry per row and column, reversing the order within each consecutive block. An allowed stabilizer transformation on the second frame is block upper-unitriangular: its diagonal is one, its free entries are above the diagonal within each block, and all other entries vanish. If that matrix is $C$, the compatible transformation on the first frame is $A=(ZC^{-1}Z^{-1})^*$. Thus $A^*ZC=Z$ exactly.
+
+Write $W=[F\ G]$ and $H=W^*JW$. Under the source's positive-point gap, $H$ is invertible. The actual ambient transformation is
+
+$$
+Y=I+W(\mathrm{diag}(A,C)-I)H^{-1}W^*J.
+$$
+
+It acts as the prescribed pair of matrices on the combined frame and as the identity on its orthogonal complement. The self-pairings, cross-pairing and the source's separate unipotent membership conditions ensure this is the required stabilizer element. Dual-coordinate readback recovers the free entries, and the zero-kernel argument shows that no unseen stabilizer directions remain.
+
+For a fixed left translation by coordinates $a_{ij}$, the free coordinates change according to
+
+$$
+c_{ij}\longmapsto c_{ij}+a_{ij}+\sum_{i<m<j}a_{im}c_{mj}.
+$$
+
+The extra terms only involve shorter index gaps. In increasing gap order the transformation is triangular, translating each complex coordinate by a function of earlier ones; the real Jacobian determinant is one. This explains why the pinned product measure is Haar-invariant, without choosing an arbitrary extra scalar. In the unscaled arithmetic frames, the alternating signs of adjacent reversed entries also match the real root-coordinate sums of the two words, so their character factors cancel exactly against one another's complex conjugates.
+
+**Why it matters:** these mechanisms explain why local integral normalization can be transported coherently into the global row formula. They do not imply that two different arithmetic objects have small overlap. Absolute convergence, the uniform coefficient estimates, and the arithmetic generic and nongeneric interaction bounds are additional requirements.
+
+[Quotient measures and tensor factorization](https://github.com/grandchallenge/MATHFORGE/pull/659) · [Local Bessel pin and actual stabilizer chart](https://github.com/grandchallenge/MATHFORGE/pull/660).
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
@@ -212,7 +242,7 @@ For any hypothetical zero with real part $\beta>1/2$, choose $1/2<\theta<\beta$ 
 
 The mechanisms above are documented in protected MATHFORGE records. In particular, the finite-field density formula, discriminant gluing classification, symmetry-weighted mass transfer, scalar error algebra, frame dimension inequality and conditional derivative contradiction have conventional mathematical derivations. The numerical checks accompanying them are supplementary diagnostics, not proof of a universal theorem.
 
-The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the Bessel test vectors and their joint tensor and measure estimates, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
+The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the quantitative Bessel nonvanishing, differential-density, orbit-decay, coefficient-cap and absolute-convergence estimates underlying the reconstructed local pin and stabilizer, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
 
 ## What GCL has actually checked
 
