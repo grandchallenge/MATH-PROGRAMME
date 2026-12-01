@@ -110,11 +110,11 @@ On a region with infinitely many intervals, one can let each stage use patches m
 
 ## What does the older description pass on?
 
-The older support-based description sends an operator to the field by applying it to one fixed test. The output is a smooth function. At weight zero the field sees only its integral, as a real multiple of the vacuum unit. At every positive weight it sees exactly two real numbers, the integral and the first moment of the output. The other slots carry the fixed test. Every pair of these numbers can occur.
+The older support-based description sends an operator to the field by applying it to one fixed test. The output is a smooth function. At weight zero the field sees only its integral, as a real multiple of the vacuum unit. At every positive weight it sees exactly two real numbers, the integral and the first moment of the output. The other slots carry the fixed test. Every pair of these numbers can occur. This calculation uses real-valued tests at a single parameter value.
 
 At weight two, the map supplies two directions among the three built from separate slots with real coefficients. It cannot supply a genuine pair-collision coordinate, such as the one that measures a second derivative across the collision. It also misses the quantum scalar direction at that weight. These losses concern how the older description maps into the theory. The collision model itself keeps the coordinates.
 
-A larger connected interval admits new outputs on the older side at every weight. The observable model on a connected interval has the same moment coordinates after enlargement. This proves that the mismatch persists beyond the vacuum, even in ordinary set theory. [Exact observable image](https://github.com/grandchallenge/MATH-PROGRAMME/blob/cd7d269d9ed8380d31b9640937ad4e5261bb4ca2/research/condensed-qft/EXT-015/OLDER_SUPPORT_OBSERVABLE_IMAGE_UC144.md)
+A larger connected interval admits new outputs on the older side at every weight. The observable model on a connected interval has the same moment coordinates after enlargement. This proves that the mismatch persists beyond the vacuum, even in ordinary set theory. [Exact observable image](https://github.com/grandchallenge/MATH-PROGRAMME/blob/9cdb45a11b601025c1f289a5ce870e1a43777067/research/condensed-qft/EXT-015/OLDER_SUPPORT_OBSERVABLE_IMAGE_UC144.md)
 
 ## Where the original programme stands
 
