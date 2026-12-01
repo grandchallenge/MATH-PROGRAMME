@@ -1,12 +1,12 @@
 # Condensed Mathematics for the Perplexed
 
-<p class="page-deck">How can one do algebra with spaces without losing their topology? A guided journey from convergent sequences and finite observations to condensed sets, solid abelian groups, and GCL's machine-checked CM4 theorem.</p>
+<p class="page-deck">How can one do algebra with spaces without losing their topology? A guided journey from convergent sequences and finite observations to condensed sets, solid abelian groups, derived duality, and the analytic problem behind the Liquid Tensor theorem.</p>
 
 !!! info "What this chapter is — and is not"
     **Status:** introductory mathematical exposition, not a new theorem or certification.
     **Audience:** mathematically curious reader; basic functions, groups, and convergence suffice for the first five sections.
     **Support:** elementary examples can be checked by hand; foundational results are attributed to Clausen–Scholze; the specific GCL result is linked to its protected Lean proof.
-    **Boundary:** GCL has *not* formalized all of condensed mathematics, the full derived theory, arbitrary-ring solidity, or liquid mathematics.
+    **Boundary:** GCL has *not* formalized all of condensed mathematics, the full derived theory, arbitrary-ring solidity, or the Liquid Tensor theorem. Selected derived and liquid-measure constructions are described in Section 8.
     **First exercise:** compare continuous maps from a convergent sequence into the usual and discrete real lines (Section 2).
 
 ## The one-sentence idea
@@ -24,6 +24,7 @@ The name sounds like a process of squeezing information out. That is misleading:
 | 15 minutes | What is a condensed set, precisely? | A sheaf condition for compatible probes |
 | 20 minutes | Why does algebra improve? | Condensed abelian groups |
 | Further reading | What is *solid*, and what did GCL prove? | Measures, Nöbeling freeness, CM4 |
+| Further reading | Why is liquid mathematics harder? | Higher extensions, analytic estimates, historical LTE |
 
 ## 1. The difficulty: topology and algebra pull in different directions
 
@@ -211,6 +212,16 @@ is the identity at the one-point test $\ast$, yet it is not an isomorphism of co
 
 **Lesson:** condensed mathematics does not repair topology by declaring distinct topologies identical. It remembers the distinction at the correct observational level.
 
+### What becomes of the missing quotient?
+
+The two real lines give a particularly instructive example of why this change of category matters. In condensed abelian groups take the cokernel $Q$ of the map from the discrete real line to the usual real line. At the one-point test it is zero. Indeed, the map there is surjective. But the section on $E$ given by the sequence $1/n$ has a nonzero image in $Q(E)$.
+
+Why? A continuous map from a compact profinite space into a discrete space has finite image. If our section could be lifted after a profinite cover $T\twoheadrightarrow E$, its pullback would have to have finite image. Surjectivity of the cover means the pullback has exactly the same infinite image as the original section. This is impossible. The same argument works for a finite jointly surjective cover by taking the union of its finite images.
+
+The sheaf cokernel kills precisely the sections that become images locally. Thus $Q$ is nonzero even though $Q(\ast)=0$. It records an obstruction to lifting *families* of points that cannot be seen at individual points.
+
+This is a decisive warning: a general condensed object is not determined by its one-point sections. When we later discuss GCL's Point-functional proof, a separate detection argument will be necessary.
+
 ## 6. From condensed to solid: a second, more selective construction
 
 Condensed abelian groups are an excellent *ambient* category. But forming tensor products there can still produce unwanted algebraic behavior for analytic purposes. Clausen and Scholze introduce **solid abelian groups** to address this with an appropriate kind of completion-like theory.
@@ -286,6 +297,42 @@ $$
 
 That basis and product presentation need not be canonical or natural in $S$. Their existence is nevertheless powerful: a complicated measure object becomes accessible through integer coordinates.
 
+### An infinite measure that is not a finite sum of points
+
+Return to the convergent-sequence space $E$ from Section 2. Every locally constant integer-valued function on $E$ is eventually equal to its value at zero. The functional
+
+$$
+\mu(f)=\sum_{n\geq1}\bigl(f(1/n)-f(0)\bigr)
+$$
+
+is therefore an integer: each individual sum has only finitely many nonzero terms. It is additive, so it defines a genuine element of $M(E,\mathbb Z)$.
+
+Look at the finite quotient $E_N$ with $N$ isolated points and one remaining clopen tail $U_N=\{0\}\cup\{1/n:n>N\}$. The measure assigns weight one to each isolated point and weight $-N$ to the tail:
+
+| Observation | Isolated weights | Tail weight | Total |
+| --- | --- | --- | --- |
+| $E_1$ | $1$ | $-1$ | $0$ |
+| $E_2$ | $1,1$ | $-2$ | $0$ |
+| $E_3$ | $1,1,1$ | $-3$ | $0$ |
+
+Each refinement divides the old tail into a new weight-one point and a tail whose weight has decreased by one. Adding those two weights recovers the old tail. These are exactly the compatibility conditions in the inverse limit.
+
+A finite integer linear combination of point masses cannot give this functional: the indicator of each singleton $\{1/n\}$ has value one under $\mu$, so infinitely many isolated points would have to appear in its support.
+
+This example distinguishes two notions that are easily confused. The free group on the underlying set consists of finite formal sums. The inverse-limit measure group permits coherent infinite data. It does not assign a countably additive integer mass to arbitrary subsets or require an infinite sum of ones to converge. It pairs with locally constant functions, and each such pairing is finite.
+
+### Why the universal extension property matters
+
+Write $F_S=\mathbb Z[S]$ and $G_S=\mathbb Z[S]^\square$, with canonical map $\eta_S:F_S\to G_S$. The free condensed construction means a map from $S$ to the underlying condensed set of $A$ corresponds to a unique homomorphism $F_S\to A$. Solidity says that the comparison
+
+$$
+\mathrm{Hom}(G_S,A)\xrightarrow{\eta_S^*}\mathrm{Hom}(F_S,A)
+$$
+
+is bijective for the required profinite tests. In other words, a family of elements of a solid target extends uniquely from point generators to the measure object. Existence and uniqueness both matter: having a plausible formula for an extension is not enough to prove it is a morphism of condensed groups.
+
+Notice the distinction between this extension property and a metric limit. We have specified which maps can be extended, not assigned a norm to $A$. The solid theory provides a way to use these completed free objects in algebra; it does not by itself supply the quantitative estimates of functional analysis.
+
 ### Why the word “free” still requires a theorem
 
 The construction $\mathbb Z[S]^\square$ is a *candidate* free object in the solid category. Its defining formula and attractive name do not, by themselves, prove it is solid.
@@ -325,6 +372,16 @@ CM4: the free solid object is solid
 
 This is a **proof map**, not a claim that each conceptual arrow is automatic or that every earlier part of condensed mathematics is now fully formalized. The actual Lean proof supplies the nontrivial intermediate bridges.
 
+### What the Point-functional argument actually has to accomplish
+
+There is a subtlety behind the word *detect*. If $d:G\to A$ is a morphism and its precomposition with a comparison map vanishes, it is not enough to check its action on finitely many generators or on ordinary points. The quotient example in Section 5 explains why point detection cannot be taken for granted in the condensed category.
+
+In the selected CM4 argument, the measure model and Nöbeling coordinates make it possible to construct a product functional associated with the relevant coefficient morphism. The weighted finite-Boolean reconstruction establishes access to **arbitrary** Point-measure sections, not merely finite point masses. The vanishing condition on precomposition then forces that product functional to vanish. Separate extensionality and naturality results lift scalar vanishing back to vanishing of the actual coefficient morphism. Together with the existing mapping-out criterion, this yields the solidity theorem.
+
+There are two important mathematical lessons. First, the reconstruction is what makes the infinite data accessible to a scalar test; merely choosing a basis does not accomplish this. Second, the proof exploits a particular structure of the objects and morphisms involved. It does not assert that the one-point test is conservative on all condensed groups.
+
+The precise interfaces and their hypotheses are in the [CM4 mathematical note](CMDG_CM4_MATHEMATICAL_NOTE.md#3-the-proof-spine-and-its-nontrivial-joints). The alternative route establishes the ordinary module-level theorem without proving the original derived auxiliary lemmas. This is a useful distinction between the difficulty of a statement and the difficulty of a chosen proof.
+
 | Claim | Current GCL boundary |
 | --- | --- |
 | Integer/module-level profinite-solid solidity theorem | Protected, machine-checked |
@@ -336,7 +393,71 @@ This is a **proof map**, not a claim that each conceptual arrow is automatic or 
 
 **Continue at the right level:** [CM4 result and precise claim](CMDG_CM4.md) · [mathematical note](CMDG_CM4_MATHEMATICAL_NOTE.md) · [independent replay](CMDG_CM4_REPRODUCIBILITY.md) · [external specialist review](https://github.com/grandchallenge/MATH-PROGRAMME/issues/1222).
 
-## 8. Five misconceptions worth eliminating
+## 8. From solid to liquid: why analysis needs estimates
+
+The ordinary extension property does not yet address higher homological obstructions. GCL's subsequent [derived reconstruction](dispatches/derived-mathematics-for-the-perplexed.md) treats a particular family of higher mapping comparisons.
+
+A further protected result concerns duality for genuine free solid integer objects. Writing $G_S$ for the free solid integer object, if $D$ denotes scalar internal duality into the discrete integers, the canonical evaluation-transpose map $G_S\to D(D(G_S))$ is an isomorphism. The proof also establishes acyclicity of the object and its ordinary dual for the relevant scalar derived calculation, and verifies the corresponding evaluation comparison through injective resolutions. This is not an unrestricted derived tensor-Hom theorem. See [the protected reconstruction](https://github.com/grandchallenge/MATH-PROGRAMME/pull/3891).
+
+### Exactness without bounds is not enough
+
+The sequence $a_n=1/n$ tends to zero, but the sum of its absolute values diverges. By contrast, $b_n=2^{-n}$ is absolutely summable. Algebraic exactness alone cannot tell us whether a construction preserves the estimates required for convergence.
+
+For $0<p\leq1$, a **p-Banach space** has a complete homogeneous quasi-norm satisfying the power-triangle inequality
+
+$$
+\|x+y\|^p\leq\|x\|^p+\|y\|^p.
+$$
+
+The usual Banach case is $p=1$. For $p<1$ this includes non-locally-convex examples such as the sequence space defined by $\sum_n|a_n|^p<\infty$ with its usual norm of exponent $p$.
+
+Put weight $1/N$ on each of $N$ points. The absolute mass is one, whereas the sum of the powers of exponent $p'$ is $N^{1-p'}$. When $p'<1$, this grows without bound. This elementary calculation on finite weighted sets is not a construction of the general liquid measure object. It shows why a bound that ignores the exponent or the number of coordinates may fail.
+
+### What the Liquid Tensor Experiment proved
+
+The historical Lean community project formalized a theorem of Clausen and Scholze. In the original challenge, the hypotheses are $0<p'<p\leq1$, a profinite space $S$, and a p-Banach space $V$. Writing $\mathcal M_{p'}(S)$ for the condensed space of measures of exponent $p'$ on $S$, the theorem establishes
+
+$$
+\mathrm{Ext}^{i}_{\mathrm{Cond}(\mathrm{Ab})}
+  (\mathcal M_{p'}(S),V)=0
+  \qquad (i\geq1).
+$$
+
+In degree one, extensions of the measure object by $V$ in the specified condensed category split. Higher degrees express the absence of corresponding higher extension obstructions. It does not mean every short exact sequence of Banach spaces splits, nor that the measure object is projective against every condensed abelian group.
+
+The strict inequality $p'<p$ is part of the theorem. The result requires analytic control of the costs of lifting and manipulating relations, not merely an algebraic proof that a lift exists.
+
+Read the [original Lean challenge and proof](https://github.com/leanprover-community/lean-liquid/blob/ee4795874a99ea5f9d85bd0b364425f07b932377/src/challenge.lean). That historical achievement belongs to the Lean community and the original mathematics to Clausen and Scholze. GCL has not independently completed this theorem or the broader analytic-ring theorem.
+
+### A worked example from GCL's liquid-measure reconstruction
+
+GCL has formally constructed an ingredient of a route toward the analytic theory: bounded positive-power integer coefficient families. For a finite set $S$, write $a_{n,s}$ for integer coefficients with $n\geq0$ and $s\in S$. Given $r>0$ and $c\geq0$, define a ball by
+
+$$
+\sum_{n=0}^{N-1}\sum_{s\in S}|a_{n,s}|r^{n+1}\leq c
+\qquad\text{for every }N.
+$$
+
+Each prefix inequality is closed and depends on finitely many coordinates. Each individual coordinate is bounded by $c/r^{n+1}$. Since the coefficients are integers, each coordinate has finitely many possibilities. The ball is a closed subset of a compact product of finite discrete sets, hence profinite. The full infinite weighted sum is controlled by the same bound.
+
+Push coefficients along a map of finite sets by summing over fibres. For two points, take $r=1/2$, $c=2$, first-degree coefficients $(3,-1)$ and all others zero. The weighted cost is two. Sending both points to one point gives coefficient $2$ with cost one. The triangle inequality ensures that fibre summation cannot increase cost.
+
+The shift dropping the initial coefficient has cost at most $c/r$. For $r=1/2$, the bound can double. This is a quantitative estimate rather than a mere existence assertion. Compatible finite pushforwards permit construction of the bounded object on general profinite spaces by inverse limit.
+
+These constructions, compactness, functorial pushforward and the shift bound are formally checked in [GCL's protected measure-ball contribution](https://github.com/grandchallenge/MATH-PROGRAMME/pull/3897). They do not establish a comparison with the original measure object of exponent $p'$, the controlled homotopy estimates, or the Liquid Tensor vanishing theorem. The historical bounded Breen–Deligne route and the later Mac Lane complex route cannot be identified merely because they have related unfiltered homological behavior.
+
+### What is gained at each stage?
+
+| Mathematical layer | New capability | What it does not establish by itself |
+| --- | --- | --- |
+| Condensed | Compatible continuous families in an abelian category | Appropriate completed tensor operations |
+| Solid | Universal extension through coherent integer measures | Every higher Ext comparison |
+| Derived solid (selected GCL results) | Higher mapping and scalar evaluation comparisons for specified objects | General derived tensor-Hom or analytic control |
+| Liquid (Clausen–Scholze theorem) | Vanishing of higher extension obstructions for the stated measure and Banach objects | GCL's independent reconstruction of the whole analytic theory |
+
+Each layer addresses an obstruction left by the preceding one: topology, completion, higher relations, and finally quantitative control.
+
+## 9. Five misconceptions worth eliminating
 
 **“A condensed set is just a set with a topology.”** No. It is a sheaf on the category of profinite tests. Many familiar spaces give condensed sets, but the construction has more objects than familiar topological spaces.
 
@@ -348,7 +469,7 @@ This is a **proof map**, not a claim that each conceptual arrow is automatic or 
 
 **“GCL proved condensed mathematics.”** No. GCL has formally proved a significant **restricted theorem within** condensed mathematics, building on pre-existing mathlib infrastructure and further program-local proofs.
 
-## 9. Exercises: from intuition to an honest theorem
+## 10. Exercises: from intuition to an honest theorem
 
 | Level | Task | Completion test |
 | --- | --- | --- |
@@ -359,9 +480,11 @@ This is a **proof map**, not a claim that each conceptual arrow is automatic or 
 | Local theorem | Show that every continuous $f:S\to\mathbb Z$ on a compact profinite $S$ factors through a finite discrete quotient. | Construct a finite clopen partition by its fibres. |
 | Specialist | Trace the formal lemma `measurePointIntegralFunctional_zero_reflects` in the CM4 proof. | List exactly which hypotheses make scalar detection faithful. |
 
+For a further exercise, compute the tail weights of the infinite measure in Section 6, and show why the sum of the powers of the equal weights with exponent $p'$ in Section 8 grows for $p'<1$.
+
 The **first reproducible action** for a newcomer is not a large Lean build: prove the finite-quotient factorization proposition directly, write the argument as a short lemma, and compare its hypothesis (compactness, profiniteness, discrete target) with the corresponding constructions in the CM4 research guide.
 
-## 10. Where to read next
+## 11. Where to read next
 
 **Continue into derived mathematics.** [Derived Mathematics for the Perplexed](dispatches/derived-mathematics-for-the-perplexed.md) explains the now-proved CM5-R0 canonical comparison, from Čech descent to the Breen–Deligne resolution. [Research Dispatch 001](dispatches/001-derived-solidity.md) and its [evidence record](dispatches/001-evidence.md) distinguish the formal result from pending independent reviews.
 
