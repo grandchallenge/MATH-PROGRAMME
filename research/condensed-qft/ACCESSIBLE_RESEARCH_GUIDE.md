@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC147, 1 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC150, 1 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -113,6 +113,8 @@ On a region with infinitely many intervals, one can let each stage use patches m
 The scalar heat-space kernels and their finite collision derivatives now have a same-open quantum product. Each input keeps its own slot list even when its support meets the other input's support. The actual product stays in the class and preserves the original rule for negligible regulator errors. This gives grouping independence for every finite product at every weight.
 
 For two local fourth powers of the slope, the two-contraction term has zero finite coefficient. A third contraction on the full intermediate record gives a nonzero finite second normal derivative. A three-input test also keeps a mixed normal derivative at simultaneous coincidence. General mixed distributional center coefficients are a separate closure question. [Overlapping quantum composition](EXT-015/SCALAR_OVERLAP_QUANTUM_COMPOSITION_UC147.md)
+
+A fixed point source and a smoothly moving point source give a strict obstruction on the full mixed cochain domain. Every fixed position has an admissible value, yet the normal-regular bounds on a whole source history preclude an output across the crossing. The proof tests the output at a nearby separated point and survives every rapid correction. [Moving-center obstruction](EXT-015/MOVING_CENTER_OVERLAP_OBSTRUCTION_UC150.md)
 
 ### What the older support map can see
 
