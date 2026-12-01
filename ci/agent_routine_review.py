@@ -2,7 +2,7 @@
 """Protected scoped reviewer and explicit, nonauthoritative abstention classifier.
 
 Only source-proved narrow transformations or independently protected specialist
-receipts can issue App approval. Bounded public-documentary mixtures may
+receipts can issue App approval. Bounded public presentation material may
 produce an exact-head NOT_APPLICABLE *without* posting a review. All other
 unknown material fails closed; GitHub review rules and merge queue remain active.
 """
@@ -16,6 +16,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
 from typing import Any
 
 from agent_material_profiles import (
@@ -24,7 +25,7 @@ from agent_material_profiles import (
 from specialist_receipt_adapter import (
     ReceiptError, protected_specialist_receipt,
 )
-from specialist_domains import domain_for_paths, protected_path
+from specialist_domains import domain_for_paths, load_domains, protected_path
 
 REPOSITORY = "grandchallenge/MATH-PROGRAMME"
 APP_REVIEWER = "gcl-release-trust[bot]"
@@ -256,47 +257,12 @@ def bounded_research_not_applicable(pr: dict, files: list[dict], head: str) -> b
 
 
 
-# This is an abstention-only classifier. It does not add any authority to the
-# protected routine App material profiles or to the specialist-domain registry.
-# Restrict it to known public explanatory directories, excluding governance,
-# code, executable inputs, routing, campaign admission and protected workflows.
-DOCUMENTARY_ONLY_PATH = re.compile(
+# Existing narrow executable test-companion contract. Retained only for
+# previously admitted companion combinations, not as the presentation router.
+TEST_COMPANION_DOC_PATH = re.compile(
     r"^docs/(archives|domains|pnp_above)/[A-Za-z0-9][A-Za-z0-9_-]*\.md$"
 )
-DOCUMENTARY_ONLY_MAX_FILES = 20
-
-
-def bounded_documentary_not_applicable(
-    pr: dict, files: list[dict], head: str,
-) -> bool:
-    """Identify an exact-head public documentary mixture for *non-approval*.
-
-    True means the App must abstain; it never means that content, mathematical
-    claims, source semantics, or public publication have been approved.
-    Everything outside this narrow negative classification follows the
-    existing specialist/protection fail-closed routes.
-    """
-    verify_specialist_envelope(pr, files, head)
-    if not (2 <= len(files) <= DOCUMENTARY_ONLY_MAX_FILES):
-        return False
-    seen: set[str] = set()
-    sections: set[str] = set()
-    for entry in files:
-        path = entry.get("filename")
-        if not isinstance(path, str):
-            return False
-        matched = DOCUMENTARY_ONLY_PATH.fullmatch(path)
-        if (matched is None or path in seen or protected_path(path)
-                or entry.get("status") not in ("added", "modified")
-                or entry.get("previous_filename")
-                or not isinstance(entry.get("sha"), str)
-                or not re.fullmatch(r"[a-f0-9]{40}", entry["sha"])):
-            return False
-        seen.add(path)
-        sections.add(matched.group(1))
-    # The pre-existing failed example spans multiple nonprivileged editorial
-    # surfaces. Single-surface and non-documentary changes remain untouched.
-    return len(sections) >= 2
+TEST_COMPANION_MAX_FILES = 20
 
 
 # Public-facing homepage/status refreshes are also editorial work. This
@@ -327,7 +293,7 @@ def bounded_public_editorial_not_applicable(
 ) -> bool:
     """Classify an editorial closure for abstention ONLY, not approval."""
     verify_specialist_envelope(pr, files, head)
-    if not 1 <= len(files) <= DOCUMENTARY_ONLY_MAX_FILES:
+    if not 1 <= len(files) <= TEST_COMPANION_MAX_FILES:
         return False
     paths: set[str] = set()
     for entry in files:
@@ -342,7 +308,7 @@ def bounded_public_editorial_not_applicable(
             if entry["status"] != "modified":
                 return False
         elif (path not in PUBLIC_EDITORIAL_ENTRY_POINTS
-                and DOCUMENTARY_ONLY_PATH.fullmatch(path) is None):
+                and TEST_COMPANION_DOC_PATH.fullmatch(path) is None):
             return False
         paths.add(path)
     if not paths.intersection(PUBLIC_EDITORIAL_ENTRY_POINTS):
@@ -351,6 +317,150 @@ def bounded_public_editorial_not_applicable(
         path not in paths or bool(required.intersection(paths))
         for path, required in PUBLIC_EDITORIAL_COMPANIONS.items()
     )
+
+
+# Public presentation is a material class, not a list of individual articles.
+# The reviewer does NOT determine editorial authorization, truth, or safety.
+# Its only negative decision is that the App has no approval to issue here.
+# Namespace ownership and the protected reader catalogue delimit this class;
+# unknown executable, evidence, governance and specialist material is excluded.
+READER_NAMESPACES = frozenset({
+    "campaigns", "domains", "pnp_above", "erdos", "oai26",
+    "documentaries", "dispatches", "research",
+})
+READER_INDEXES = ("research", "results", "publications")
+NONREADER_INDEXES = ("governance", "methods")
+READER_PATH_SEGMENT = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")
+READER_MEDIA = frozenset({".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif"})
+# Reserve operative document roles even when stored beside reader chapters.
+# Such files may be public, but their effect is not inferred from location.
+OPERATIVE_DOCUMENT_ROLE = re.compile(
+    r"(?:^|[_-])(?:charter|policy|standard|contract|register|registry|mandate|"
+    r"manifest|schema|checklist|receipt|authority|handoff|admission)(?:[_-]|$)",
+    re.IGNORECASE,
+)
+ROOT_LINK = re.compile(r"\]\(\.\./([A-Za-z0-9][A-Za-z0-9_.-]*\.md)(?:#[^)]*)?\)")
+
+
+def protected_reader_roots() -> tuple[set[str], set[str]]:
+    """Read the protected navigation/catalogues, never the candidate policy."""
+    root = Path(__file__).resolve().parents[1]
+    def indexed(sections):
+        return {
+            "docs/" + name
+            for section in sections
+            for name in ROOT_LINK.findall(
+                (root / "docs" / "archives" / (section + ".md")).read_text(encoding="utf-8")
+            )
+            if name != "REFERENCE_LIBRARY.md"
+        }
+    excluded = indexed(NONREADER_INDEXES) | {
+        "docs/PROGRAMME_CHARTER.md", "docs/CLAIM_BOUNDARY_DOCTRINE.md",
+        "docs/STATUS_TAXONOMY.md",
+    }
+    # The repository's curated nav has plain Markdown leaf paths. No YAML
+    # dependency or execution of candidate material in the privileged job.
+    nav = (root / "mkdocs.yml").read_text(encoding="utf-8").split("\nnav:\n", 1)[1]
+    nav = nav.split("\ntheme:", 1)[0]
+    leaves = re.findall(r"^\s*- [^:\n]+: ([A-Za-z0-9][A-Za-z0-9_.-]*\.md)\s*$", nav, re.M)
+    roots = indexed(READER_INDEXES) | {"docs/" + name for name in leaves}
+    roots |= PUBLIC_EDITORIAL_ENTRY_POINTS
+    return roots - excluded, excluded
+
+
+def public_presentation_path(path: str, roots: set[str], excluded: set[str]) -> bool:
+    parts = path.split("/")
+    if (len(parts) < 2 or parts[0] != "docs"
+            or any(not READER_PATH_SEGMENT.fullmatch(part) for part in parts)
+            or protected_path(path) or path in excluded):
+        return False
+    suffix = Path(parts[-1]).suffix.lower()
+    if suffix == ".md" and OPERATIVE_DOCUMENT_ROLE.search(Path(parts[-1]).stem):
+        return False
+    if len(parts) == 2:
+        return path in roots and suffix == ".md"
+    if any(part.casefold() in {"sources", "governance", "operations", "handoffs",
+                               "certificates", "evidence", "schemas", "fixtures"}
+           for part in parts[2:-1]):
+        return False
+    if parts[1] == "assets":
+        return suffix in READER_MEDIA
+    if parts[1] == "stylesheets":
+        return suffix == ".css"
+    if parts[1] == "archives":
+        return len(parts) == 3 and parts[2] in {
+            section + ".md" for section in READER_INDEXES
+        }
+    return parts[1] in READER_NAMESPACES and suffix == ".md"
+
+
+def bounded_public_presentation_not_applicable(pr: dict, files: list[dict],
+                                               head: str, *,
+                                               token: str = "", prefix: str = "") -> bool:
+    """Class-wide abstention; never a positive approval or source review.
+
+    Bind the complete metadata inventory to an exact open PR. A rename must
+    remain inside the presentation class at BOTH endpoints. Existing mapped
+    specialist domains, protected paths and arbitrary test/code changes are
+    never swallowed by this negative route.
+    """
+    verify_specialist_envelope(pr, files, head)
+    roots, excluded = protected_reader_roots()
+    registry = load_domains()
+    has_tests = any(
+        isinstance(row, dict) and isinstance(row.get("filename"), str)
+        and row["filename"].startswith("tests/") for row in files
+    )
+    if has_tests and not bounded_public_editorial_not_applicable(pr, files, head):
+        return False
+    # New root-level reader pages must be registered through a reader index.
+    # Read the changed index at the exact candidate commit and match its blob;
+    # this establishes document discoverability ONLY, not authority.
+    new_roots = {
+        row["filename"] for row in files if isinstance(row, dict)
+        and isinstance(row.get("filename"), str)
+        and re.fullmatch(r"docs/[A-Za-z0-9][A-Za-z0-9_.-]*\.md", row["filename"])
+        and row.get("status") in ("added", "renamed")
+    } - roots - excluded
+    if new_roots and token and prefix:
+        for row in files:
+            if (not isinstance(row, dict)
+                    or row.get("filename") not in {
+                        "docs/archives/" + index + ".md" for index in READER_INDEXES
+                    }
+                    or row.get("status") != "modified"):
+                continue
+            raw, blob = fetch_exact_file(prefix, row["filename"], head, token)
+            if blob != row.get("sha"):
+                raise RoutineReviewError("reader index blob does not match exact head")
+            roots |= new_roots & {
+                "docs/" + name for name in ROOT_LINK.findall(raw.decode("utf-8"))
+            }
+    seen: set[str] = set()
+    for row in files:
+        if not isinstance(row, dict):
+            return False
+        path, status = row.get("filename"), row.get("status")
+        old = row.get("previous_filename")
+        if (not isinstance(path, str) or path in seen
+                or status not in ("added", "modified", "removed", "renamed")
+                or not isinstance(row.get("sha"), str)
+                or not re.fullmatch(r"[a-f0-9]{40}", row["sha"])
+                or (status == "renamed") != isinstance(old, str)
+                or (status != "renamed" and old is not None)):
+            return False
+        for name in (path, old) if status == "renamed" else (path,):
+            # An explicit specialist provenance route must not be bypassed by
+            # combining its files with otherwise ordinary presentation files.
+            if (name in seen or name in {RH_GUIDE, RH_AUDIT} or name in RH_PLATES
+                    or domain_for_paths([name], registry) is not None):
+                return False
+            bound_test = (has_tests and name.startswith("tests/")
+                          and name in PUBLIC_EDITORIAL_COMPANIONS)
+            if not bound_test and not public_presentation_path(name, roots, excluded):
+                return False
+            seen.add(name)
+    return True
 
 
 # A non-approving route for bounded research handoffs plus their mandatory
@@ -483,9 +593,13 @@ def report_documentary_review_not_applicable(
         "claim_promotion": False,
         "protected_checks_waived": False,
         "scope": scope,
+        "editorial_authority_granted": False,
+        "app_approval": False,
+        "semantic_review_validated": False,
+        "admission_granted": False,
     }
     message = (
-        "NOT_APPLICABLE_NO_APPROVAL: exact-head public documentary mixture "
+        "NOT_APPLICABLE_NO_APPROVAL: exact-head public presentation material "
         "is outside this narrow automated reviewer's approval authority. "
         "No GitHub review, certification, protected-check waiver, or claim "
         "promotion was issued. Existing protected policy and any substantive "
@@ -772,10 +886,13 @@ def main() -> int:
                               "protected_checks_waived": False}, sort_keys=True))
             return 0
         editorial_scope = None
-        if bounded_documentary_not_applicable(pr, files, head):
-            editorial_scope = "mixed_public_documentary_markdown_only"
-        elif bounded_public_editorial_not_applicable(pr, files, head):
-            editorial_scope = "public_editorial_entry_points_and_bound_companions"
+        if bounded_public_presentation_not_applicable(
+                pr, files, head, token=read_token, prefix=prefix):
+            editorial_scope = (
+                "public_editorial_entry_points_and_bound_companions"
+                if any(row["filename"].startswith("tests/") for row in files)
+                else "public_documentation_presentation_surface"
+            )
         if editorial_scope is not None:
             # This route is a no-approval diagnostic, not a replacement
             # source-semantic or mathematical reviewer. Recheck exact head,
@@ -787,6 +904,7 @@ def main() -> int:
                         != (pr.get("base") or {}).get("sha")
                     or current.get("changed_files") != len(files)):
                 raise RoutineReviewError("documentary candidate changed during abstention")
+            verify_specialist_envelope(current, files, head)
             report_documentary_review_not_applicable(head, files, scope=editorial_scope)
             return 0
         if bounded_research_handoff_not_applicable(
