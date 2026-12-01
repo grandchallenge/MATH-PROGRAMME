@@ -59,3 +59,20 @@ For an explicit nearest-neighbor homogeneous ring application, use W=sum_i a_i w
 ## 4. Boundaries
 
 The dynamical entropy budget and the finite-propagation certificate apply to actual finite conservative exchange models with interactions, including finite bilayers, but establish different restricted prediction contracts. They do not constitute a single finite-dimensional transport-plus-phase algebra on diffusive space-time scales. The block construction reduces reliance on the global gap only for explicitly centered sources. No claim of optimality, MATHCERT certification or G3 promotion. Next: exploit scale-dependent block conservation to control the uncentered residual and derive a genuinely diffusive-horizon joint space-time observation theorem.
+
+
+## 5. Reference evidence
+
+Exact rational finite canonical line filtering (four sites, two particles, aligned weight 4, opposing fixed boundary spins, uniform discrete marked bond opportunities) verifies stationarity, detailed balance, observation-chain relative entropy and the lower bound from Pinsker. Five readings at sites 0,2,1,3,0 with reveal probability 1/2 yield cumulative expected squared hidden prediction difference approximately 0.4269232555 and observation relative entropy 0.04776806168 nats (entropy logs floating); the Pinsker lower bound is 0.04743591727 nats. This is a finite discrete marked-clock check, not a simulation or replay of the continuous-time theorem. For five fixed queries at microscopic horizon 1/4 on a ring (physical and interaction degree two), the causal joint-TV upper bounds at distances 20,28,36 are respectively approximately 0.081362,0.000274322,0.000000302561 (rounded upward). These are theorem evaluations, not empirical coupling errors.
+
+At the exact period-six cosine with lambda=(17/16)^2, integer transfer and local conditional Poisson solves yield:
+
+| N | Centered-block inverse-energy upper | Remainder variance | Combined block upper |
+|---:|---:|---:|---:|
+| 6 | 1.642054 | 0.247478 | 124.083054 |
+| 24 | 5.716585 | 0.638637 | 12459.692173 |
+| 48 | 11.187961 | 1.322413 | 108118.065185 |
+
+Displayed values rounded upward. The N=48 calculation uses only five-site local tables, at most ten-site paired marginals and integer transfer, not enumeration of 32,247,603,683,100 states. The N=6 bound is worse than WP30's zero trial, and at N=24,48 the combined bound improves on the zero trial but not on WP31's enriched upper (3749.976021 and 35923.801950). Retain the minimum of all valid certificates. The calculation exposes the remaining slow block-mean contribution; it does not certify small macroscopic transport error. The exact local conditional inverse at N=6 is checked against full-sector Poisson inversion at four factors, including the upper bound on the fast component separately. Four scoped regression groups pass, including finite line entropy/conditional squared risk, causal bound arithmetic and dependency geometry, exact conditional-block energy/variance and larger sector local transfer. No global or infinite-volume empirical replay is implied.
+
+Execution recovery: shared CHAD fetch/worktree operations timed out; the research branch was instead created through the GitHub connector from the observed protected base, with prior dependency blob identity checked. The candidate was replayed in a separate sparse directory using exact-commit contents via authenticated GitHub API, without modifying shared checkout or other running work. Local captures are not independent execution attestations.
