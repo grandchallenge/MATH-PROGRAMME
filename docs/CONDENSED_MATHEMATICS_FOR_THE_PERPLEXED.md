@@ -397,13 +397,13 @@ The precise interfaces and their hypotheses are in the [CM4 mathematical note](C
 
 The ordinary extension property does not yet address higher homological obstructions. GCL's subsequent [derived reconstruction](dispatches/derived-mathematics-for-the-perplexed.md) treats a particular family of higher mapping comparisons.
 
-A further protected result concerns duality for genuine free solid integer objects. If $D$ denotes scalar internal duality into the discrete integers, the canonical evaluation-transpose map $G_S\to D(D(G_S))$ is an isomorphism. The proof also establishes acyclicity of the object and its ordinary dual for the relevant scalar derived calculation, and verifies the corresponding evaluation comparison through injective resolutions. This is not an unrestricted derived tensor-Hom theorem. See [the protected reconstruction](https://github.com/grandchallenge/MATH-PROGRAMME/pull/3891).
+A further protected result concerns duality for genuine free solid integer objects. Writing $G_S$ for the free solid integer object, if $D$ denotes scalar internal duality into the discrete integers, the canonical evaluation-transpose map $G_S\to D(D(G_S))$ is an isomorphism. The proof also establishes acyclicity of the object and its ordinary dual for the relevant scalar derived calculation, and verifies the corresponding evaluation comparison through injective resolutions. This is not an unrestricted derived tensor-Hom theorem. See [the protected reconstruction](https://github.com/grandchallenge/MATH-PROGRAMME/pull/3891).
 
 ### Exactness without bounds is not enough
 
 The sequence $a_n=1/n$ tends to zero, but the sum of its absolute values diverges. By contrast, $b_n=2^{-n}$ is absolutely summable. Algebraic exactness alone cannot tell us whether a construction preserves the estimates required for convergence.
 
-For $0<p\leq1$, a Banach space of exponent $p$ has a complete norm of exponent $p$ satisfying the power-triangle inequality
+For $0<p\leq1$, a **p-Banach space** has a complete homogeneous quasi-norm satisfying the power-triangle inequality
 
 $$
 \|x+y\|^p\leq\|x\|^p+\|y\|^p.
@@ -415,7 +415,7 @@ Put weight $1/N$ on each of $N$ points. The absolute mass is one, whereas the su
 
 ### What the Liquid Tensor Experiment proved
 
-The historical Lean community project formalized a theorem of Clausen and Scholze. In the original challenge, the hypotheses are $0<p'<p\leq1$, a profinite space $S$, and a Banach space of exponent $p$ $V$. Writing $\mathcal M_{p'}(S)$ for the condensed space of measures of exponent $p'$ on $S$, the theorem establishes
+The historical Lean community project formalized a theorem of Clausen and Scholze. In the original challenge, the hypotheses are $0<p'<p\leq1$, a profinite space $S$, and a p-Banach space $V$. Writing $\mathcal M_{p'}(S)$ for the condensed space of measures of exponent $p'$ on $S$, the theorem establishes
 
 $$
 \mathrm{Ext}^{i}_{\mathrm{Cond}(\mathrm{Ab})}
@@ -480,7 +480,7 @@ Each layer addresses an obstruction left by the preceding one: topology, complet
 | Local theorem | Show that every continuous $f:S\to\mathbb Z$ on a compact profinite $S$ factors through a finite discrete quotient. | Construct a finite clopen partition by its fibres. |
 | Specialist | Trace the formal lemma `measurePointIntegralFunctional_zero_reflects` in the CM4 proof. | List exactly which hypotheses make scalar detection faithful. |
 
-For a further exercise, compute the tail weights of the infinite measure in Section 6, and show why the sum of the powers of exponent $p'$ of equal weights in Section 8 grows for $p'<1$.
+For a further exercise, compute the tail weights of the infinite measure in Section 6, and show why the sum of the powers of the equal weights with exponent $p'$ in Section 8 grows for $p'<1$.
 
 The **first reproducible action** for a newcomer is not a large Lean build: prove the finite-quotient factorization proposition directly, write the argument as a short lemma, and compare its hypothesis (compactness, profiniteness, discrete target) with the corresponding constructions in the CM4 research guide.
 
