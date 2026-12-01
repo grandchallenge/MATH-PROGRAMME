@@ -117,7 +117,7 @@ class QueueTests(unittest.TestCase):
         self.assertIn(c['work_status'],('VERIFIED_BOUNDED','PROTECTED_ADMITTED'))
         self.assertEqual(c['review_status'],'ROLE_SCOPED_CRITICAL_PASS')
         self.assertFalse(q.permitted(row,'C'))
-        self.assertEqual(q.permitted(row,'D'),c['work_status']=='PROTECTED_ADMITTED')
+        self.assertEqual(q.permitted(row,'D'),c['work_status']=='PROTECTED_ADMITTED' and row['stage_work_items']['D']['work_status']=='UNEXECUTED')
         self.assertNotIn(561,[x['problem_id'] for x in
              q.candidates('C',after=560,cohort='0501-0600',limit=10)])
 
