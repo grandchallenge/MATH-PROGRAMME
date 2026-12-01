@@ -1,0 +1,57 @@
+{
+  "record_type": "ERDOS_PV_0561_D_DOCUMENTARY_EVIDENCE/1",
+  "assignment_id": "ERDOS-PV-0561-D",
+  "problem_id": 561,
+  "claim_sha": "18293520f822955bb3b61a5e4d1344adf570fc57",
+  "source_issue_body_sha256": "040d064d6aa382dbc832b449e8d0869378c145523bf99e795b185997c49751b4",
+  "disposition": "CONDITIONAL_FACTOR_GATE_AND_ELEVEN_ARITHMETIC_LEMMAS_VERIFIED__ORIGINAL_CONJECTURE_OPEN",
+  "original_problem_status": "OPEN",
+  "audited_lean_declarations": 11,
+  "full_graph_factor_formalized": false,
+  "full_you_theorem_1_2_verified": false,
+  "mathcert_certified": false,
+  "external_independent_review": false,
+  "publication_verified": false,
+  "cohort_complete": false,
+  "residual": "FORMALIZATION_WORK_REQUIRED__GRAPH_FACTOR_AND_PRECURSOR_CLAIMS",
+  "local_mkdocs_build": {
+    "exit_code": 0,
+    "capture": "2afc640058ba48b4b712b2d8a43d0172",
+    "rendered_sha256": "fb51b676ffbc4613324754031a8b2c2cc5a05a4e5a46ab726ed266ef1506cf18",
+    "content_match": true
+  },
+  "source_refs": {
+    "docs/erdos/proof-verification-0561.md": {
+      "sha256": "522e0363bb24457dbc698f4be6c32b61d5fd16fe7e8862fb5a1fa13c72d9cb18",
+      "bytes": 7585
+    },
+    "docs/erdos/index.md": {
+      "sha256": "543fb31328f0dfa1a943d18095f43021cdef52462f4a93afd4d0058c51e9eb76",
+      "bytes": 6291
+    },
+    "docs/archives/results.md": {
+      "sha256": "5625c8d7128e576f7901f697aec5c0f4ece3cd65f72bc20d79aaf001a8468ee4",
+      "bytes": 2101
+    },
+    "governance/erdos_proof_verification/evidence/0561/B_PROTECTED_CUSTODY_BINDING_001.json": {
+      "sha256": "3dfa7f37eeb334d14703abce8f7bf071b6e0af6d8bd883b625de045b74a8afd3",
+      "bytes": 3556
+    },
+    "governance/erdos_proof_verification/evidence/0561/C_PROTECTED_CUSTODY_BINDING_001.json": {
+      "sha256": "cb28fe97927a352cc05803915825d79c89832585a861bdd83d6c57d9308de5c7",
+      "bytes": 4053
+    },
+    "governance/erdos_proof_verification/evidence/0561/C_LEAN_CORE_REPLAY_001.json": {
+      "sha256": "f86f90c8096c1ca8cd35b630f37fa4bc0f5101d01d6cbc8b50f1ddc182da0a6e",
+      "bytes": 5438
+    },
+    "governance/erdos_proof_verification/evidence/0561/D_DOCUMENTARY_ADMISSION_001.md": {
+      "sha256": "629a604e743ae0a8283dd3dd139951bba4f455ab12465ff5399b55b96800b8cd",
+      "bytes": 1328
+    },
+    "governance/erdos_proof_verification/evidence/0561/D_EDITORIAL_ADVERSARIAL_REVIEW_001.md": {
+      "sha256": "c7265aea3d2a7b7803bb122c2d4cffe8e7aade4b955f7b7627252e36861cc46a",
+      "bytes": 1015
+    }
+  }
+}

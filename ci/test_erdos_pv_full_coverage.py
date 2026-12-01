@@ -228,7 +228,7 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(row['scope'],'OPEN_BOUNDED_LEMMA_ONLY')
         self.assertEqual(row['closure_status'],'IN_PROGRESS')
         self.assertEqual(row['mathcert_status'],'NOT_SUBMITTED')
-        self.assertEqual(row['stage_work_items']['D']['work_status'],'UNEXECUTED')
+        self.assertIn(row['stage_work_items']['D']['work_status'],('UNEXECUTED','VERIFIED_BOUNDED'))
         r=v.read('governance/erdos_proof_verification/evidence/0561/C_LEAN_CORE_REPLAY_001.json')
         self.assertEqual(len(r['axioms']),11)
         self.assertEqual(len(r['types_sha256']),11)
