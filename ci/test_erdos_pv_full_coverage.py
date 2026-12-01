@@ -96,6 +96,14 @@ class CoverageTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         v.validate_row(bad,self.source[n-1],cohort['phase_issues'])
 
+    def test_562_d_public_custody_required(self):
+        cohort=v.read('governance/erdos_proof_verification/coverage/cohorts/0501-0600.json')
+        row=cohort['items'][61]
+        v.validate_row(row,self.source[561],cohort['phase_issues'])
+        for changes in ({'protected_admission_ref':None},{'evidence_refs':[]},{'work_status':'VERIFIED_BOUNDED'}):
+            bad=copy.deepcopy(row);bad['stage_work_items']['D'].update(changes)
+            with self.assertRaises(ValueError):v.validate_row(bad,self.source[561],cohort['phase_issues'])
+
     def test_562_c_exact_native_admission_required(self):
         cohort=v.read('governance/erdos_proof_verification/coverage/cohorts/0501-0600.json')
         row=cohort['items'][61]
