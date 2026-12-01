@@ -8,7 +8,7 @@ description: An illustrated reader guide to collision information, renormalizati
 
 [Download the illustrated reader guide (PDF)](../assets/reach-reader-guide.pdf)
 
-!!! note "Research status · 29 November 2026"
+!!! note "Research status · 1 December 2026"
     The proofs cover the declared one-dimensional Gaussian/Wick model and its controlled singular kernels. They give a renormalized quantum structure, a liquid model that retains collision information, completed gluing, and effective gluing of complete coefficient systems on the affine overlaps and across Weiss covers of physical regions. The original support-stage equivalence fails in ZFC. The original strong completion criterion remains unmet.
 
 ## What happens when two slots meet?
@@ -107,6 +107,14 @@ Each requirement is sharp as a uniform guarantee. More affine overlaps cannot re
 The physical cover can change with the weight cutoff. Suppose one stage keeps weights through three and the next keeps weights through five. To compare them, keep only weights through three on both and intersect the patches of one cover with those of the other. Then compare their affine data on these common patches. If the stages fit together in this way, the whole sequence determines one complete coefficient system, including its maps.
 
 On a region with infinitely many intervals, one can let each stage use patches meeting only a bounded number of components. That bound grows as more weights are kept. The procedure can recover a system that uses different components at different weights. [Complete reconstruction with changing covers](https://github.com/grandchallenge/MATH-PROGRAMME/blob/4bd45771104d7d001e71bed4b31df46d7792d458/research/condensed-qft/EXT-015/COMPLETE_RECONSTRUCTION_VARYING_COVERS_UC141.md)
+
+## What does the older description pass on?
+
+The older support-based description sends an operator to the field by applying it to one fixed test. The output is a smooth function. At weight zero the field sees only its integral, as a real multiple of the vacuum unit. At every positive weight it sees exactly two real numbers, the integral and the first moment of the output. The other slots carry the fixed test. Every pair of these numbers can occur.
+
+At weight two, the map supplies two directions among the three built from separate slots with real coefficients. It cannot supply a genuine pair-collision coordinate, such as the one that measures a second derivative across the collision. It also misses the quantum scalar direction at that weight. These losses concern how the older description maps into the theory. The collision model itself keeps the coordinates.
+
+A larger connected interval admits new outputs on the older side at every weight. The observable model on a connected interval has the same moment coordinates after enlargement. This proves that the mismatch persists beyond the vacuum, even in ordinary set theory. [Exact observable image](https://github.com/grandchallenge/MATH-PROGRAMME/blob/3d193c646a9a4b3417d2c765b2fd2da2d152aa18/research/condensed-qft/EXT-015/OLDER_SUPPORT_OBSERVABLE_IMAGE_UC144.md)
 
 ## Where the original programme stands
 
