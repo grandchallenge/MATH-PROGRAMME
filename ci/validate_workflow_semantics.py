@@ -235,6 +235,7 @@ def workflow_semantic_errors(
         errors.append("ci.yml:queue-contract job must use the classifier-produced impact route")
     expected_queue_runs = {
         "python3 ci/test_gcl_queue_class_cutover.py": "queue_pickup",
+        "python3 ci/test_gcl_solve_board_status.py": "queue_pickup",
         "python3 ci/test_erdos_compendium_publication_gate.py": "queue_erdos",
         "python3 ci/test_erdos_compendium_direct_return_projector.py": "queue_erdos",
         "python3 ci/test_erdos_compendium_direct_return_permissions.py": "queue_erdos",
