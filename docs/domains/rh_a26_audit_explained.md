@@ -1722,6 +1722,22 @@ where $L(P)$ is the unweighted subgroup-quotient integral and $I(P')$ is the mul
 
 The unresolved analytic work is to establish the genuine weighted Bessel decay and compact reproduction conditions, the polynomial multiplicity bound and the remaining arithmetic uniform estimates. The source supplies named formal inputs, but this conventional reconstruction is not their independent proof and does not establish the full RH/GRH theorem. See the [proof guide](rh_a26_why_the_proof_works.md#b-continued-why-the-infinite-overlap-sum-is-legitimate).
 
-**Present mathematical boundary:** `RH_A26_ACTUAL_WEIGHTED_BESSEL_DECAY_AND_FOLD_DATUM_OPEN`.
+## 53. The weighted-decay mechanism and its precise premises
+
+[PR #664](https://github.com/grandchallenge/MATHFORGE/pull/664) records the next conventional reconstruction, with 31 source files matched against the original archive.
+
+For a self-adjoint noncompact matrix $Y$, Cauchy–Binet turns the leading minors of $e^{tY}$ into moment-generating functions. The squared coefficients of the leading exterior vector in the spectral basis give probability weights. The derived exterior action gives mean zero and variance $V_m=\sum_{b\le m<a}|Y_{ab}|^2$. Rank at most $2q_0$ bounds the random variable by $\sqrt{2q_0}\|Y\|_F$. A rescaled exponential lower bound gives $\log D_m(1)\ge tV_m/4$ with $t=\min(1,1/(\sqrt{2q_0}\|Y\|_F))$ away from zero. Telescoping the weight differences across cuts gives the scalar decay displayed in the [proof guide](rh_a26_why_the_proof_works.md#b-continued-why-a-representation-weight-gap-produces-decay).
+
+The Haar volume growth bound uses a two-fibre integral over the smaller-sign column frame space of real dimension $2nq_0$. The group action preserves its Lebesgue volume; a fibre in the group direction lies in a translate of a fixed compact set. Consequently $\mu_G(B_R)\le C R^{2nq_0}$. The tail in polar coordinates is summable by dyadic shells under the strict threshold
+
+$$
+h>8\sqrt{2q_0}(N+2nq_0).
+$$
+
+The Cayley gap requirement supplies this inequality with slack. Positive compact averaging avoids a dimension loss. Weighted packet integrability follows by nonnegative unfolding, and the squared norm estimate additionally uses the chart bound. Compact reproduction and the local convolution scalar reduction are reconstructed conditionally; the latter uses Schur idempotence and justified Fubini to show a nonzero reproduction scalar is one. The multiplicity estimate has exponent $4n^2$, absorbed by $N_1$ in the actual signature. Integrating it requires the arithmetic section and its bounded stabilizer integral, not just a pointwise majorant.
+
+Remaining premises are the identification of PsiM with the actual lowest-K coefficient, BesselNVGap, BesselOfW and BesselMultOne, ABound and packet interchange, and LatCount, OmCover and SinfSection. Uniform quantitative row bounds and the later headline chain remain open. The reconstructed implications do not establish unconditional weighted decay or FoldOK. No new original-source kernel replay or certification is claimed.
+
+**Present mathematical boundary:** `RH_A26_PSIM_IDENTIFICATION_BESSEL_NONVANISHING_CHART_AND_ARITHMETIC_SECTION_OPEN`.
 
 The live [RH-A26 tracker](https://github.com/grandchallenge/MATHFORGE/issues/577) carries execution status. This page explains protected audit evidence, not certification of RH or GRH.
