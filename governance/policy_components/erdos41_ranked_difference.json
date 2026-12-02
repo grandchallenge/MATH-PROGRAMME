@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "erdos41_ranked_difference",
+  "owner": "MATH-PROGRAMME — Erdős #41 ranked difference moment research",
+  "shards": [
+    "repository-regression"
+  ],
+  "depends_on": [],
+  "paths": {
+    "exact": [
+      "tests/test_erdos41_ranked_difference_moment.py"
+    ],
+    "prefixes": [],
+    "test_prefixes": []
+  }
+}

@@ -73,7 +73,7 @@ def validate_five_source_scope(row, root=ROOT):
            and stage['blocker']==(None if expected_selected else r['critical_role_pass']['finding'])
            and row['closure_status']==(
                'ADMITTED_BOUNDED_COMPLETE'
-               if n in (560,562) and row['stage_work_items']['D']['work_status']=='PROTECTED_ADMITTED'
+               if n in (560,561,562) and row['stage_work_items']['D']['work_status']=='PROTECTED_ADMITTED'
                else ('IN_PROGRESS' if expected_selected else 'BLOCKED_WITH_EVIDENCE'))
            and r['selected_phase_B_queue_issue']==(3230 if expected_selected else None)
            and r['scope_review']==('SOURCE_READY_FOR_BOUNDED_VERIFICATION' if expected_selected
@@ -183,7 +183,7 @@ def validate_five_source_scope(row, root=ROOT):
                    and v['axiom_report_receipt'] is None
                    and v['blocker']=='PRECURSOR_CLAIMS_3_2_TO_3_8_NOT_INDEPENDENTLY_REPLAYED'
                    and row['scope']=='OPEN_BOUNDED_LEMMA_ONLY'
-                   and row['closure_status']=='IN_PROGRESS'
+                   and row['closure_status'] in ('IN_PROGRESS','ADMITTED_BOUNDED_COMPLETE')
                    and row['mathcert_status']=='NOT_SUBMITTED'
                    and row['certification_ref'] is None,
                    'problem 561 B: incomplete review or false mathematical admission')
@@ -406,11 +406,11 @@ def validate_five_source_scope(row, root=ROOT):
                    and v['adversarial_review_receipt']==prefix+'C_ADVERSARIAL_REVIEW_001.md'
                    and v['blocker']=='FORMALIZATION_WORK_REQUIRED__GRAPH_FACTOR_AND_PRECURSOR_CLAIMS'
                    and row['scope']=='OPEN_BOUNDED_LEMMA_ONLY'
-                   and row['closure_status']=='IN_PROGRESS'
+                   and row['closure_status'] in ('IN_PROGRESS','ADMITTED_BOUNDED_COMPLETE')
                    and row['mathcert_status']=='NOT_SUBMITTED'
                    and row['certification_ref'] is None
                    and (row['stage_work_items']['D']['work_status']=='UNEXECUTED'
-                        or (v['work_status']=='PROTECTED_ADMITTED' and row['stage_work_items']['D']['work_status']=='VERIFIED_BOUNDED')),
+                        or (v['work_status']=='PROTECTED_ADMITTED' and row['stage_work_items']['D']['work_status'] in ('VERIFIED_BOUNDED','PROTECTED_ADMITTED'))),
                    'problem 561 C: false scope, review or protected admission')
             for name,digest in expected.items():
                 ensure(hashlib.sha256((root/prefix/name).read_bytes()).hexdigest()==digest,
@@ -676,7 +676,9 @@ def validate_five_source_scope(row, root=ROOT):
             required={prefix+x for x in ('D_DOCUMENTARY_ADMISSION_001.md','D_DOCUMENTARY_REVIEW_001.json','D_EDITORIAL_ADVERSARIAL_REVIEW_001.md','D_RETURN_BINDING_001.json')}
             d=read(prefix+'D_DOCUMENTARY_REVIEW_001.json',root);ret=read(prefix+'D_RETURN_BINDING_001.json',root)
             page='docs/erdos/proof-verification-0561.md'
-            ensure(v['work_status']=='VERIFIED_BOUNDED' and v['protected_admission_ref'] is None
+            cp=prefix+'D_PROTECTED_CUSTODY_BINDING_001.json'
+            if v['work_status']=='PROTECTED_ADMITTED':required.add(cp)
+            ensure(v['work_status'] in ('VERIFIED_BOUNDED','PROTECTED_ADMITTED')
                    and set(evidence)==required and v['review_status']=='ROLE_SCOPED_CRITICAL_PASS'
                    and v['semantic_equivalence_receipt']==prefix+'D_DOCUMENTARY_ADMISSION_001.md'
                    and v['adversarial_review_receipt']==prefix+'D_EDITORIAL_ADVERSARIAL_REVIEW_001.md'
@@ -697,6 +699,24 @@ def validate_five_source_scope(row, root=ROOT):
                 ensure(resolved.is_relative_to(root.resolve()) and resolved.is_file(),'561 D: missing source')
                 if path not in ('docs/erdos/index.md','docs/archives/results.md'):
                     ensure(hashlib.sha256(resolved.read_bytes()).hexdigest()==ref['sha256'],'561 D: source byte drift')
+            if v['work_status']=='PROTECTED_ADMITTED':
+                c=read(cp,root);pub=c['public_page'];raw=(root/page).read_bytes()
+                ensure(v['protected_admission_ref']=='grandchallenge/MATH-PROGRAMME@b2dfc0ad5e344342bffa557e27d8ddde8cce2b1e'
+                       and c.get('assignment_id')=='ERDOS-PV-0561-D'
+                       and c.get('claim_sha')==ret['claim_sha']
+                       and c.get('protected_evidence_pr')==3918
+                       and c.get('protected_evidence_head')=='517c689ba62f8496e145adcb6f77fbaefab60a92'
+                       and c.get('protected_evidence_merge_commit')==v['protected_admission_ref'].split('@')[1]
+                       and c.get('unique_result_count')==1 and c.get('unique_result_sha256')==ret['return_body_sha256']
+                       and c.get('original_problem_status')=='OPEN'
+                       and all(c.get(k) is False for k in ('full_conjecture_proved','full_graph_factor_formalized','full_you_theorem_1_2_verified','mathcert_certified'))
+                       and row['closure_status']=='ADMITTED_BOUNDED_COMPLETE' and cp in row['closure_evidence_refs'] and page in row['closure_evidence_refs']
+                       and pub.get('http_status')==200 and pub.get('content_match') is True
+                       and pub.get('url')=='https://grandchallenge.ai/MATH-PROGRAMME/erdos/proof-verification-0561/'
+                       and pub.get('html_sha256')==d['local_mkdocs_build']['rendered_sha256']
+                       and pub.get('source_sha256')==hashlib.sha256(raw).hexdigest()==d['source_refs'][page]['sha256'],
+                       '561 D: exact protected custody or publication scope drift')
+            else:ensure(v['protected_admission_ref'] is None,'561 D: candidate falsely admitted')
         if n==560 and later=='D' and v['work_status'] in admitted:
             prefix='governance/erdos_proof_verification/evidence/0560/'
             required={prefix+name for name in (

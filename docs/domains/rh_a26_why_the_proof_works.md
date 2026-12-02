@@ -216,6 +216,122 @@ Here $D$ is a rational coset transversal, $F$ a subgroup fundamental domain, and
 
 [Finite Levi fibres and slab convergence](https://github.com/grandchallenge/MATHFORGE/pull/662).
 
+### B continued. Why a representation-weight gap produces decay
+
+The next step explains why the weighted integral required by the folding argument can be finite. For a self-adjoint noncompact Lie-algebra matrix $Y=U\mathrm{diag}(y_j)U^*$, Cauchy–Binet expresses each leading minor of its exponential as an average:
+
+$$
+\det((e^Y)_{[m]})=\sum_{|I|=m}p_I e^{L_I},
+\qquad p_I=|\det U_{[m],I}|^2,\qquad L_I=\sum_{j\in I}y_j .
+$$
+
+The weights sum to one. This finite probability distribution has mean zero, and its variance is the squared matrix-entry mass crossing the cut between the first $m$ coordinates and the rest. For $s=\|Y\|_F>0$ and smaller signature dimension $q_0>0$, every $|L_I|\le\sqrt{2q_0}s$. Rescaling to a bounded interval, a quadratic lower estimate for the exponential gives a lower bound for the logarithm of each minor in terms of that variance. The weight differences telescope across the cuts; the cross-sign weight gap $h$ then gives
+
+$$
+\Phi_M(e^Y)\le
+\exp\left[-\frac h8\min\left(s^2,\frac{s}{\sqrt{2q_0}}\right)\right].
+$$
+
+Here $\Phi_M$ is the scalar product of principal minors with negative weight-difference exponents. Positive compact averaging preserves the bound in operator norm, without a dimension loss. A separate Haar-volume estimate bounds the matrix-norm ball by $C R^{2nq_0}$. Thus the matrix coefficient, multiplied by the operator norm to power $N$, is integrable when
+
+$$
+h>8\sqrt{2q_0}(N+2nq_0),
+$$
+
+conditional on identifying the constructed operator with the actual lowest-K-type coefficient. The source's stipulated gap exceeds this threshold.
+
+The intuition is that a large weight gap suppresses growth faster than the group can supply new volume. Nonnegative unfolding transfers the weighted coefficient integral to a Bessel packet. Its nonzero finite squared norm, however, also requires the genuine nonvanishing and chart inputs. Compact reproduction, multiplicity one and arithmetic sections transfer the estimate to the folding datum. None follows merely from the determinant inequality.
+
+[Weighted decay and folding reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/664) records the conventional derivations and their exact remaining premises. This is conditional analytic progress, not independent closure of all the Bessel hypotheses.
+
+### B continued. Why the decaying function is the actual coefficient
+
+The determinant calculation constructs an operator-valued function $\Psi_M$; the arithmetic proof needs a coefficient of a genuine representation. The source bridges them by embedding the compact lowest-K-type space into the right regular representation on $L^2(G)$:
+
+$$
+(Jv)(x)=\langle u,\Psi_M(x)v\rangle .
+$$
+
+Here $u$ is fixed and nonzero. Compact equivariance makes $J$ intertwine the compact group action. Continuity, Haar positivity and $\Psi_M(1)=I$ show $J$ is nonzero. Schur's lemma gives $J^*J=bI$ with $b>0$.
+
+The crucial rigidity input is a compact Casimir gap. Applying $m$ noncompact derivatives produces finite-dimensional layers; a highest vector in the new orthogonal layer has compact Casimir at least $c_K(\Lambda)+2m(h-n+1)$, with $\Lambda$ the lowest weight and $h-n+1>0$. Therefore the generated space contains no new highest vector of weight $\Lambda$. An analytic-vector estimate permits passage from these finite layers to the closed representation space.
+
+Orthogonally project a translated vector $R(g)Jv$ onto the original compact-type space, writing the projection as $Jq$. The source averages the orthogonal remainder against a compact matrix coefficient. Rigidity forces this average to vanish. It has a continuous representative, so evaluation at the identity and compact Schur orthogonality force $q=\Psi_M(g)v$. Thus $J^*R(g)J=b\Psi_M(g)$.
+
+In a direct sum of two representations with the same lowest compact type and Casimir value, the diagonal and anti-diagonal compact data are orthogonal. The same rigidity propagates that orthogonality to every translate. Their orbit Gram matrices agree, so the orbit-span map extends to a unitary equivalence $U$. Normalizing $j=b^{-1/2}UJ$ gives
+
+$$
+j^*\sigma(g)j=\Psi_M(g).
+$$
+
+This identifies the exact coefficient whose decay the preceding argument estimates. The conventional reconstruction is conditional on the source's Bochner layer bound, Casimir/Fock identity, smooth-vector estimates and compact highest-weight inputs; it does not yet establish these independently. [Coefficient identification audit](https://github.com/grandchallenge/MATHFORGE/pull/665).
+
+### B continued. Why new derivative layers have higher Casimir energy
+
+The preceding rigidity argument requires more than a qualitative gap. At each noncompact derivative slot, the source introduces a self-adjoint cross-operator $X_i$ coupling the matrix-unit action to the original compact type. On one slot, its eigenvalues have the exact alternative
+
+$$
+\theta\ge h-n+1
+\quad\text{or}\quad
+\theta\le-h-1.
+$$
+
+Here $h>npq+1$ is the prescribed cross-sign weight gap and $n=p+q$. The formula comes from expanding the compact Casimir and comparing the highest weight of the original representation with the weight shifted by one noncompact root.
+
+The negative modes have a lower-root highest weight. A signed full-Casimir identity rules out that weight at the stipulated eigenvalue. Their one-slot contraction therefore vanishes. Moving such a slot through a longer derivative word changes the word only by commutators, which belong to an earlier derivative layer. Consequently a tensor representing a genuinely new orthogonal layer has no negative component in any slot.
+
+The compact Casimir of this tensor is the sum of a nonnegative factor term, the original compact Casimir and twice the sum of the cross-operators. Each positive slot contributes at least $h-n+1$ per unit squared norm. This gives
+
+$$
+c_K(\mu)-c_K(\Lambda)\ge 2m(h-n+1).
+$$
+
+This explains why the original lowest compact type cannot recur at positive derivative degree. The upper Casimir bound from the same filtration also supplies the derivative-growth majorant needed for the analytic-vector Taylor series.
+
+[Bochner reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/667) establishes these conventional implications under the given full-Casimir scalar and smooth datum hypotheses. The actual scalar for the discrete series, the constructed function's Casimir identity, and the smooth $L^2$ derivative bridge remain to be independently reconstructed.
+
+### B continued. Why the full Casimir has the required value
+
+The preceding argument uses a particular full Casimir scalar. The source establishes that value independently, rather than assuming it in the rigidity proof.
+
+A lower-root shift of the lowest compact weight would strictly decrease its Vogan norm, contradicting the definition of the lowest type. To exploit this exclusion, the source adds a finite exterior-algebra factor. Its creation and annihilation operators obey the canonical anticommutation relations. A wedge of the negative-weight physical modes minimizes the pairing of the spin weight with the decreasing parameter $\lambda$. Compact highest-weight duality constructs a nonzero tensor highest vector $x$ of weight $\mu=\lambda-\rho_C+\rho_H$, where $\rho_H$ is the half sum of the roots oriented from the positive-sign block to the negative-sign block.
+
+The two Dirac operators $d,d'$ move between exterior degrees and shift the material positive-block central weight by minus or plus one. If either output were nonzero, an extremal exterior coefficient would give a compact highest vector in the first derivative layer. Its weight would have to be the original lowest weight, an upward noncompact root shift, or a downward root shift. The central-weight change rules out the original weight; minimality of the exterior weight rules out the upward shift; Vogan minimality rules out the downward shift. Therefore $dx=d'x=0$.
+
+The anticommutation relations and the matrix-unit brackets give the exact identity
+
+$$
+2(d+d')^2=-C+C_K(B)-2\sum_a(\rho_H)_aB_{aa}.
+$$
+
+Here $B$ is the diagonal compact action on the tensor, $C$ is the material full Casimir, and $C_K$ is the compact Casimir. Evaluating on $x$ forces
+
+$$
+C x=(\|\lambda\|^2-\|\rho\|^2)x,
+$$
+
+where $C$ acts on the material factor. A nonzero material coefficient inherits this scalar; centrality and compact irreducibility extend it to the lowest type. Analytic closure and symmetry then extend it to the smooth representation domain.
+
+[The Fock–Dirac reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/668) supplies this previously retained premise on the actual discrete-series side, using standard finite-dimensional compact highest-weight theory and the smooth datum. The constructed function's own differential Casimir identity and the pointwise-to-smooth $L^2$ bridge remain separate obligations.
+
+### B continued. Why pointwise derivatives are genuine Hilbert-space derivatives
+
+The regular representation acts on square-integrable functions. It is not sufficient that a scalar function is smooth pointwise; every differentiated function must have the required integrability and the orbit map must be differentiable in the Hilbert norm.
+
+The source uses the logarithmic radius $h(g)=\log\|g\|_F^2$, whose directional derivative along $g\exp(tX)$ has absolute value at most $2\|X\|_F$. Smooth cutoffs in this radius have compact support and controlled derivatives. Integration by parts is therefore justified before global derivative integrability is established.
+
+The crucial second-order operator is the signed Casimir difference $T=2C_K-C$, not the indefinite full Casimir alone. With weight $w=e^{2ah}$ for $a\ge0$, the cutoff energy argument gives
+
+$$
+\sum_{ij}\|E_{ij}u\|_w^2\le A\|u\|_w^2+\|Tu\|_w^2
+$$
+
+with a finite constant independent of cutoff radius. Monotone convergence proves this inequality on the entire group. The full Casimir commutes with derivative words, while compact derivatives preserve their length filtration. Thus $T$ preserves each finite derivative layer. Induction proves that every derivative word is square-integrable, without assuming the integrability of the next layer.
+
+For the resulting regular representation vector, the scalar fundamental theorem of calculus along a translated curve becomes a Hilbert-valued integral, justified by square integrability and Fubini. Strong continuity then identifies its norm derivative with the class of the corresponding scalar derivative. Repeating the argument in smooth local group coordinates establishes genuine smoothness of the regular representation orbit.
+
+[The smooth L² reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/670) establishes this analytic bridge under the finite compact-type and Casimir eigenfunction hypotheses. For the constructed function $\Psi_M$, its actual differential Casimir identity remains to be established independently; integrability alone does not supply it.
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
@@ -269,7 +385,7 @@ For any hypothetical zero with real part $\beta>1/2$, choose $1/2<\theta<\beta$ 
 
 The mechanisms above are documented in protected MATHFORGE records. In particular, the finite-field density formula, discriminant gluing classification, symmetry-weighted mass transfer, scalar error algebra, frame dimension inequality and conditional derivative contradiction have conventional mathematical derivations. The numerical checks accompanying them are supplementary diagnostics, not proof of a universal theorem.
 
-The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the quantitative Bessel nonvanishing, differential-density, orbit-decay and coefficient-cap estimates, and the weighted Bessel decay, compact reproduction and multiplicity estimates supplying the reconstructed absolute-convergence implication, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
+The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the quantitative Bessel nonvanishing, differential-density, orbit-decay and coefficient-cap estimates, the constructed operator function’s differential Casimir identity and its smoothness/equivariance inputs for the reconstructed lowest-K coefficient identification, Bessel packet nonvanishing, multiplicity-one, chart and arithmetic section inputs underlying the reconstructed weighted-decay and absolute-convergence implications, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
 
 ## What GCL has actually checked
 

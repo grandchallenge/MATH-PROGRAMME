@@ -475,6 +475,20 @@ The shift dropping the initial coefficient has cost at most $c/r$. For $r=1/2$, 
 
 These constructions, compactness, functorial pushforward and the shift bound are formally checked in [GCL's protected measure-ball contribution](https://github.com/grandchallenge/MATH-PROGRAMME/pull/3897). They do not establish a comparison with the original measure object of exponent $p'$, the controlled homotopy estimates, or the Liquid Tensor vanishing theorem. The historical bounded Breen–Deligne route and the later Mac Lane complex route cannot be identified merely because they have related unfiltered homological behavior.
 
+### Adding bounded measures without losing control
+
+A fixed budget is not closed under addition: two coefficient families of cost two may have a sum of cost four. But their sum lies in the ball whose budget is the sum of the original budgets. Write $C_{r,N}(a)$ for the finite prefix cost defined above. The ordinary triangle inequality gives
+
+$$
+C_{r,N}(a+b)\leq C_{r,N}(a)+C_{r,N}(b).
+$$
+
+This estimate is uniform in the prefix length. It applies to every prefix, so the sum of families bounded by $c$ and $d$ is bounded by $c+d$. Negation preserves the bound; the zero family costs nothing. Thus the union of all the balls at a fixed positive radius is an additive subgroup of the coefficient product. The bounded pieces are not generally subgroups themselves.
+
+Also, decreasing the radius decreases each positive-power weight. If $0<r\leq q$, any family bounded at $q$ is bounded at $r$ with the same budget. These are exact mathematical reasons to organize the objects as a family of bounded pieces rather than discard their bounds when forming the group.
+
+GCL's [CM formalization lane](https://github.com/grandchallenge/MATH-PROGRAMME/issues/3924) develops these constructions as reusable mathematics, alongside but distinct from CMDG's dependency-graph investigation. The bounded addition and radius comparison are Lean-checked in the pinned measure-ball model; independent assessment is separate. The harder problem is to lift relations with uniform quantitative bounds, rather than only prove that a bounded group exists.
+
 ### What is gained at each stage?
 
 | Mathematical layer | New capability | What it does not establish by itself |

@@ -1722,6 +1722,67 @@ where $L(P)$ is the unweighted subgroup-quotient integral and $I(P')$ is the mul
 
 The unresolved analytic work is to establish the genuine weighted Bessel decay and compact reproduction conditions, the polynomial multiplicity bound and the remaining arithmetic uniform estimates. The source supplies named formal inputs, but this conventional reconstruction is not their independent proof and does not establish the full RH/GRH theorem. See the [proof guide](rh_a26_why_the_proof_works.md#b-continued-why-the-infinite-overlap-sum-is-legitimate).
 
-**Present mathematical boundary:** `RH_A26_ACTUAL_WEIGHTED_BESSEL_DECAY_AND_FOLD_DATUM_OPEN`.
+## 53. The weighted-decay mechanism and its precise premises
+
+[PR #664](https://github.com/grandchallenge/MATHFORGE/pull/664) records the next conventional reconstruction, with 31 source files matched against the original archive.
+
+For a self-adjoint noncompact matrix $Y$, Cauchy–Binet turns the leading minors of $e^{tY}$ into moment-generating functions. The squared coefficients of the leading exterior vector in the spectral basis give probability weights. The derived exterior action gives mean zero and variance $V_m=\sum_{b\le m<a}|Y_{ab}|^2$. Rank at most $2q_0$ bounds the random variable by $\sqrt{2q_0}\|Y\|_F$. A rescaled exponential lower bound gives $\log D_m(1)\ge tV_m/4$ with $t=\min(1,1/(\sqrt{2q_0}\|Y\|_F))$ away from zero. Telescoping the weight differences across cuts gives the scalar decay displayed in the [proof guide](rh_a26_why_the_proof_works.md#b-continued-why-a-representation-weight-gap-produces-decay).
+
+The Haar volume growth bound uses a two-fibre integral over the smaller-sign column frame space of real dimension $2nq_0$. The group action preserves its Lebesgue volume; a fibre in the group direction lies in a translate of a fixed compact set. Consequently $\mu_G(B_R)\le C R^{2nq_0}$. The tail in polar coordinates is summable by dyadic shells under the strict threshold
+
+$$
+h>8\sqrt{2q_0}(N+2nq_0).
+$$
+
+The Cayley gap requirement supplies this inequality with slack. Positive compact averaging avoids a dimension loss. Weighted packet integrability follows by nonnegative unfolding, and the squared norm estimate additionally uses the chart bound. Compact reproduction and the local convolution scalar reduction are reconstructed conditionally; the latter uses Schur idempotence and justified Fubini to show a nonzero reproduction scalar is one. The multiplicity estimate has exponent $4n^2$, absorbed by $N_1$ in the actual signature. Integrating it requires the arithmetic section and its bounded stabilizer integral, not just a pointwise majorant.
+
+Remaining premises are the identification of PsiM with the actual lowest-K coefficient, BesselNVGap, BesselOfW and BesselMultOne, ABound and packet interchange, and LatCount, OmCover and SinfSection. Uniform quantitative row bounds and the later headline chain remain open. The reconstructed implications do not establish unconditional weighted decay or FoldOK. No new original-source kernel replay or certification is claimed.
+
+## 54. Identifying the coefficient through lowest-K rigidity
+
+[PR #665](https://github.com/grandchallenge/MATHFORGE/pull/665) reconstructs the actual FormulaF and anyF mechanism; 25 files were matched to the pinned original archive.
+
+The embedding $Jv(x)=\langle u,\Psi_M(x)v\rangle$ is injective by compact irreducibility and its nonzero value at the identity. Its Gram operator is $J^*J=bI$ with $b>0$. In the enveloping-algebra filtration, the source's Bochner bound separates new compact highest vectors by at least $2m(h-n+1)$ in compact Casimir at degree $m$. Finite-layer Riesz duality propagates orthogonality of a compact intertwiner to the generated algebraic module. The analytic-vector Taylor estimate extends the result to the closed orbit space. In particular there is only one copy of the original lowest K-type there.
+
+The orthogonal projection of $R(g)Jv$ onto $J(W)$ is $Jq$. Compact averaging of the remainder with the coefficient of $\Psi_M(g)v-q$ produces a compact intertwiner perpendicular to the unique lowest K-type, hence zero. Compact-set Fubini and continuity justify recovering its value at the identity; Schur orthogonality gives $q=\Psi_M(g)v$. This proves the compression identity in the regular realization. Direct-sum rigidity and equality of orbit Gram matrices yield the unitary equivalence with the given discrete series, and normalized compression gives $j^*\sigma(g)j=\Psi_M(g)$.
+
+The conventional implication is reconstructed, not all its source premises. In particular the source proves the actual discrete-series Casimir value using Vogan minimality and a Fock/Dirac argument, and uses the Bochner position and lift estimates and analytic-vector growth estimates. These, the smooth Casimir identity for PsiM and the smooth L² bridge, still require independent reconstruction. Actual Bessel nonvanishing, multiplicity one and the arithmetic sections remain separate obligations. No new original-source replay or certification is claimed.
+
+## 55. The actual Bochner spectral separation
+
+[PR #667](https://github.com/grandchallenge/MATHFORGE/pull/667) reconstructs the one-slot gap and the layer bound from 23 archive-matched source files. In the finite tensor model the factor action is the matrix commutator, the material action is the original representation, and the cross-operator couples their compact matrix units. Its one-slot eigenvalue on a compact highest vector of weight $\Lambda+e_r-e_s$ is $\lambda_r-\lambda_s+(\rho_N)_r-(\rho_N)_s+1-n/2$. Counting opposite-sign indices gives the positive and negative gap alternatives in the proof guide.
+
+The negative modes have highest weights of the form $\Lambda-e_a+e_b$ for $a<b$ of opposite signs. The signed full-Casimir identity yields a contradiction at the stipulated scalar, because $\lambda_a-\lambda_b\ge h>npq+1$ whereas $1+2\langle\rho_C,\rho_N\rangle\le npq+1$. The contraction of a negative mode is zero. In a longer word, commuting a negative slot to the right leaves only lower-degree commutator terms. Orthogonal lifting to the complement of the lower-layer contraction kernel then excludes all negative slices, independently for each slot; joint diagonalization is not assumed.
+
+The exact compact Casimir expansion gives the lower bound $c_K(\mu)-c_K(\Lambda)\ge2m(h-n+1)$. An independent upper bound from the same finite tensor filtration, together with the signed adjoint relation, supplies the derivative norm estimate and the Taylor majorant retained in the previous reconstruction.
+
+This closes the conventional Bochner and derivative-growth implications under their stated full-Casimir and smooth datum hypotheses. The actual discrete-series Casimir scalar via the Fock/Dirac identity, the Casimir identity for PsiM and the smooth L² derivative bridge remain open. No new original-source replay or certification is claimed.
+
+## 56. The Fock–Dirac Casimir scalar
+
+[PR #668](https://github.com/grandchallenge/MATHFORGE/pull/668) reconstructs the actual CFPrime argument with 21 archive-matched files. The downward cross-sign root shift of the lowest compact weight strictly decreases the Vogan norm; its exclusion does not require the full Casimir scalar.
+
+The unshifted exterior spin action has a lowest wedge of weight $\nu_0=\rho_H-\rho_N$ that minimizes its pairing with the decreasing parameter $\lambda$. The sum $\mu=\Lambda+\nu_0=\lambda-\rho_C+\rho_H$ is compact dominant by compact integrality. Construct a compact irreducible module of weight $\mu$ and tensor it with the dual of the physical exterior algebra. The highest vector tensored with the dual lowest wedge has weight $\Lambda$. Highest-weight uniqueness yields a nonzero intertwiner to the given lowest type, and tensor–Hom adjunction produces the required nonzero highest tensor.
+
+Both Dirac operators commute with the diagonal compact action and change the material central weight by one in opposite directions. An extremal nonzero exterior coefficient of either image would be a material highest vector in the first derivative layer. The central shift, the minimum spin pairing and Vogan exclusion rule out its three possible weight alternatives. Both images therefore vanish. The canonical anticommutation relations give the spin Casimir $nN$, with $N$ the physical occupation number, and cancellation of the quartic terms yields the exact squared-Dirac identity in the proof guide. Five finite exact-integer matrix diagnostics also passed, but are not discrete-series tests or a substitute for the algebraic proof.
+
+The highest tensor weight in that identity gives the scalar $\|\lambda\|^2-\|\rho\|^2$ because $\rho_C$ and $\rho_H$ are orthogonal and $\|\rho_C\|^2+\|\rho_H\|^2=\|\rho\|^2$. Coefficient contraction and centrality give the scalar on the lowest compact type, then on all smooth vectors using the previously reconstructed dense generated module and Casimir symmetry. The source's standard compact highest-weight and smooth datum inputs are retained. The actual discrete-series scalar is reconstructed; the constructed PsiM differential Casimir identity and smooth L² derivative bridge remain open. No new original Lean replay or certification is claimed.
+
+## 57. The actual smooth L² derivative bridge
+
+[PR #670](https://github.com/grandchallenge/MATHFORGE/pull/670) reconstructs ClassTwoEntries.r0bG and the regular smooth-vector bridge, with 16 archive-matched source files. The logarithmic Frobenius radius is smooth and nonnegative on the nontrivial matrix group, and its real directional derivative is bounded by $2\|X\|_F$. Its sublevels are compact. Unimodularity and compact support justify differentiating the translated Haar integral, so the integral of a compactly supported right derivative is zero.
+
+For a smooth cutoff $\chi_R$ and weight $w=e^{2ah}$ the derivative of $w\chi_R^2$ is bounded by $K_{ij}w\chi_R$, with $K_{ij}$ independent of $R\ge1$. Applying compact integration by parts to $w\chi_R^2u\overline{E_{ij}u}$, summing with the signed conjugation identity and using the quadratic product inequality gives
+
+$$
+\sum_{ij}\|\chi_R E_{ij}u\|_w^2
+\le (1+\sum_{ij}K_{ij}^2)\|u\|_w^2+\|(2C_K-C)u\|_w^2 .
+$$
+
+The cutoff is removed by monotone convergence, not by assuming a derivative tail estimate. The signed Casimir difference preserves the derivative-length filtration because the full Casimir is central and compact commutators do not increase word length. Induction supplies all weighted derivative norms. Ordinary signed adjoint pairings then follow from a second cutoff argument whose error tends to zero.
+
+The regular representation is strongly continuous. A finite-interval fundamental-theorem-of-calculus identity and Fubini identify the translated scalar derivative with its Hilbert-space norm derivative. In a smooth local retraction to the matrix group, the differential is a finite sum of translated derivative functions with smooth matrix coefficients. Iterating this norm argument proves smoothness of the actual regular orbit. Applying it to the scalar coefficients of PsiM still requires their Casimir eigenfunction identity and the specified smoothness/equivariance inputs. Those are the next independent reconstruction obligations. No new original Lean replay or certification is claimed.
+
+**Present mathematical boundary:** `RH_A26_PSIM_DIFFERENTIAL_CASIMIR_IDENTITY_OPEN`.
 
 The live [RH-A26 tracker](https://github.com/grandchallenge/MATHFORGE/issues/577) carries execution status. This page explains protected audit evidence, not certification of RH or GRH.

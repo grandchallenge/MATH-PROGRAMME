@@ -8,7 +8,7 @@ description: An illustrated reader guide to collision information, renormalizati
 
 [Download the illustrated reader guide (PDF)](../assets/reach-reader-guide.pdf)
 
-!!! note "Research status · 1 December 2026"
+!!! note "Research status · 2 December 2026"
     The proofs cover the declared one-dimensional Gaussian/Wick model and its controlled singular kernels. They give a renormalized quantum structure, a liquid model that retains collision information, completed gluing, and effective gluing of complete coefficient systems on the affine overlaps and across Weiss covers of physical regions. The original support-stage equivalence fails in ZFC. The original strong completion criterion remains unmet.
 
 ## What happens when two slots meet?
@@ -118,9 +118,25 @@ With three observables, one simultaneous collision already produces a derivative
 
 ### What happens with moving point sources?
 
-There is a sharp limit to the larger model. Fix one point source and slide a second toward it. Each fixed pair can be represented, even when the points coincide. A single admissible family through the crossing is a stronger requirement. The proof shows that the existing source class cannot supply it while agreeing up to negligible errors with the established product at every separated pair.
+There was a sharp limit to the previous mixed model. Fix one point source and slide a second toward it. Each fixed pair can be represented, even when the points coincide. A single admissible family through the crossing is a stronger requirement. The proof shows that the existing source class cannot supply it while agreeing up to negligible errors with the established product at every separated pair.
 
 The missing ingredient is a way to describe the collision in the motion parameter as well as in physical space. The scalar product above applies to smooth coefficients along collision centers. The moving-point obstruction tests genuinely singular center coefficients. [Moving-point obstruction](https://github.com/grandchallenge/MATH-PROGRAMME/blob/10b8db8443d25464cc947d1eec6d13b9578dd8f2/research/condensed-qft/EXT-015/MOVING_CENTER_OVERLAP_OBSTRUCTION_UC150.md)
+
+### How can we follow a crossing?
+
+The enlarged model keeps the motion as part of the collision record. It works for any finite number of centers moving by affine rules, where each position is a constant plus a linear function of the parameters. Several centers can meet at once, and some vertices can still be integrated out. Products and successive Wick contractions use the same rule for discarding negligible regulator errors.
+
+There are two ways to ask for a finite answer. At each fixed separation, the Gaussian contraction has zero finite coefficient. Across the whole motion, its peak narrows and keeps total mass one. Its finite distribution is a point mass at the crossing. The record therefore supports a calculation that the collection of fixed-position finite answers would miss.
+
+A very flat smooth change of parameter can produce an inverse square root of a logarithm. The present class of subtraction expansions uses powers and integer log degrees. The proof identifies where a larger class would be needed. [Affine collision composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/ba42022fd768a92b168dedc3383435c3eeb20b0a/research/condensed-qft/EXT-015/AFFINE_COLLISION_QUANTUM_COMPOSITION_UC153.md)
+
+## Which collisions can carry a hidden distribution?
+
+Some observables have a distribution at a hidden center where the earlier examples used a smooth scalar coefficient. The new test asks whether the motion and integration variables can solve the coincidence equations while the hidden distribution variables stay free. When they can, we can do the singular integration first and then apply the hidden distribution. The test applies to the combined history of a product, including simultaneous collisions.
+
+The simplest example uses a Gaussian to sample a compact distribution at a moving center. Test the whole motion and the finite answer is the original distribution, expressed in the motion parameter. Pin the center and the guarantee can fail. Even a bounded density can oscillate at finer and finer scales near that point, leaving the Gaussian contraction without a finite coefficient in the current expansion class.
+
+The projection test guarantees a finite answer for every compact distribution in the relevant neighborhood. If it fails, particular coefficients can still work when their small-scale behavior is controlled. [Mixed collision projection criterion](https://github.com/grandchallenge/MATH-PROGRAMME/blob/d75c35d7c2b4d5a4e3530c75ef2746ade03f605d/research/condensed-qft/EXT-015/MIXED_COLLISION_TRANSVERSALITY_UC156.md)
 
 ## What does the older description pass on?
 
