@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC159, 2 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC162, 2 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -133,6 +133,12 @@ The condition is sharp for a guarantee over arbitrary compact distributions. A m
 The affine model now admits independent compact power/logarithmic center densities with integrable primitive powers and finite distributional derivatives. Resolve the stationary density walls together with the regulator collision walls. At every face that persists for positive regulator, the combined b-density has strictly positive order. This gives strong finite readout and preserves repeated quantum composition on the original rapid quotient.
 
 For one cusp density, the first slope contraction has zero finite coefficient and the second has coefficient $1/(2\pi)$ per fixed matching. The two-density simultaneous test gives zero after three contractions and a nonzero finite coefficient after four. [Stationary power-law composition](EXT-015/STATIONARY_POWER_COLLISION_COMPOSITION_UC159.md)
+
+### Combining controlled and arbitrary coefficients
+
+A qualifying joint history can carry both arbitrary compact hidden distributions and stationary power-law densities. Test the projection onto the arbitrary variables, using both scalar collision walls and active primitive density walls. The shear leaves the active primitive normals fixed, so the stationary integrability margins survive while the arbitrary variables become passive. The original uniform rapid relation and legal regrouping hold.
+
+In a coupled three-center channel the stationary cusp supplies a nonzero finite coefficient multiplying the moving distribution. The theorem covers this mixture without requiring the stronger projection onto all hidden directions. [Controlled and arbitrary collision composition](EXT-015/CONTROLLED_AND_ARBITRARY_COLLISION_COMPOSITION_UC162.md)
 
 ### What the older support map can see
 
