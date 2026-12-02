@@ -1768,6 +1768,21 @@ Both Dirac operators commute with the diagonal compact action and change the mat
 
 The highest tensor weight in that identity gives the scalar $\|\lambda\|^2-\|\rho\|^2$ because $\rho_C$ and $\rho_H$ are orthogonal and $\|\rho_C\|^2+\|\rho_H\|^2=\|\rho\|^2$. Coefficient contraction and centrality give the scalar on the lowest compact type, then on all smooth vectors using the previously reconstructed dense generated module and Casimir symmetry. The source's standard compact highest-weight and smooth datum inputs are retained. The actual discrete-series scalar is reconstructed; the constructed PsiM differential Casimir identity and smooth L² derivative bridge remain open. No new original Lean replay or certification is claimed.
 
-**Present mathematical boundary:** `RH_A26_PSIM_CASIMIR_AND_SMOOTH_L2_DERIVATIVE_BRIDGE_OPEN`.
+## 57. The actual smooth L² derivative bridge
+
+[PR #670](https://github.com/grandchallenge/MATHFORGE/pull/670) reconstructs ClassTwoEntries.r0bG and the regular smooth-vector bridge, with 16 archive-matched source files. The logarithmic Frobenius radius is smooth and nonnegative on the nontrivial matrix group, and its real directional derivative is bounded by $2\|X\|_F$. Its sublevels are compact. Unimodularity and compact support justify differentiating the translated Haar integral, so the integral of a compactly supported right derivative is zero.
+
+For a smooth cutoff $\chi_R$ and weight $w=e^{2ah}$ the derivative of $w\chi_R^2$ is bounded by $K_{ij}w\chi_R$, with $K_{ij}$ independent of $R\ge1$. Applying compact integration by parts to $w\chi_R^2u\overline{E_{ij}u}$, summing with the signed conjugation identity and using the quadratic product inequality gives
+
+$$
+\sum_{ij}\|\chi_R E_{ij}u\|_w^2
+\le (1+\sum_{ij}K_{ij}^2)\|u\|_w^2+\|(2C_K-C)u\|_w^2 .
+$$
+
+The cutoff is removed by monotone convergence, not by assuming a derivative tail estimate. The signed Casimir difference preserves the derivative-length filtration because the full Casimir is central and compact commutators do not increase word length. Induction supplies all weighted derivative norms. Ordinary signed adjoint pairings then follow from a second cutoff argument whose error tends to zero.
+
+The regular representation is strongly continuous. A finite-interval fundamental-theorem-of-calculus identity and Fubini identify the translated scalar derivative with its Hilbert-space norm derivative. In a smooth local retraction to the matrix group, the differential is a finite sum of translated derivative functions with smooth matrix coefficients. Iterating this norm argument proves smoothness of the actual regular orbit. Applying it to the scalar coefficients of PsiM still requires their Casimir eigenfunction identity and the specified smoothness/equivariance inputs. Those are the next independent reconstruction obligations. No new original Lean replay or certification is claimed.
+
+**Present mathematical boundary:** `RH_A26_PSIM_DIFFERENTIAL_CASIMIR_IDENTITY_OPEN`.
 
 The live [RH-A26 tracker](https://github.com/grandchallenge/MATHFORGE/issues/577) carries execution status. This page explains protected audit evidence, not certification of RH or GRH.

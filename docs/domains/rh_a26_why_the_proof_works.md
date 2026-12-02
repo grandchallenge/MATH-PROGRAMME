@@ -314,6 +314,24 @@ where $C$ acts on the material factor. A nonzero material coefficient inherits t
 
 [The Fock–Dirac reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/668) supplies this previously retained premise on the actual discrete-series side, using standard finite-dimensional compact highest-weight theory and the smooth datum. The constructed function's own differential Casimir identity and the pointwise-to-smooth $L^2$ bridge remain separate obligations.
 
+### B continued. Why pointwise derivatives are genuine Hilbert-space derivatives
+
+The regular representation acts on square-integrable functions. It is not sufficient that a scalar function is smooth pointwise; every differentiated function must have the required integrability and the orbit map must be differentiable in the Hilbert norm.
+
+The source uses the logarithmic radius $h(g)=\log\|g\|_F^2$, whose directional derivative along $g\exp(tX)$ has absolute value at most $2\|X\|_F$. Smooth cutoffs in this radius have compact support and controlled derivatives. Integration by parts is therefore justified before global derivative integrability is established.
+
+The crucial second-order operator is the signed Casimir difference $T=2C_K-C$, not the indefinite full Casimir alone. With weight $w=e^{2ah}$ for $a\ge0$, the cutoff energy argument gives
+
+$$
+\sum_{ij}\|E_{ij}u\|_w^2\le A\|u\|_w^2+\|Tu\|_w^2
+$$
+
+with a finite constant independent of cutoff radius. Monotone convergence proves this inequality on the entire group. The full Casimir commutes with derivative words, while compact derivatives preserve their length filtration. Thus $T$ preserves each finite derivative layer. Induction proves that every derivative word is square-integrable, without assuming the integrability of the next layer.
+
+For the resulting regular representation vector, the scalar fundamental theorem of calculus along a translated curve becomes a Hilbert-valued integral, justified by square integrability and Fubini. Strong continuity then identifies its norm derivative with the class of the corresponding scalar derivative. Repeating the argument in smooth local group coordinates establishes genuine smoothness of the regular representation orbit.
+
+[The smooth L² reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/670) establishes this analytic bridge under the finite compact-type and Casimir eigenfunction hypotheses. For the constructed function $\Psi_M$, its actual differential Casimir identity remains to be established independently; integrability alone does not supply it.
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
@@ -367,7 +385,7 @@ For any hypothetical zero with real part $\beta>1/2$, choose $1/2<\theta<\beta$ 
 
 The mechanisms above are documented in protected MATHFORGE records. In particular, the finite-field density formula, discriminant gluing classification, symmetry-weighted mass transfer, scalar error algebra, frame dimension inequality and conditional derivative contradiction have conventional mathematical derivations. The numerical checks accompanying them are supplementary diagnostics, not proof of a universal theorem.
 
-The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the quantitative Bessel nonvanishing, differential-density, orbit-decay and coefficient-cap estimates, the constructed operator function’s differential Casimir identity and smooth L² derivative bridge for the reconstructed lowest-K coefficient identification, Bessel packet nonvanishing, multiplicity-one, chart and arithmetic section inputs underlying the reconstructed weighted-decay and absolute-convergence implications, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
+The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the quantitative Bessel nonvanishing, differential-density, orbit-decay and coefficient-cap estimates, the constructed operator function’s differential Casimir identity and its smoothness/equivariance inputs for the reconstructed lowest-K coefficient identification, Bessel packet nonvanishing, multiplicity-one, chart and arithmetic section inputs underlying the reconstructed weighted-decay and absolute-convergence implications, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
 
 ## What GCL has actually checked
 
