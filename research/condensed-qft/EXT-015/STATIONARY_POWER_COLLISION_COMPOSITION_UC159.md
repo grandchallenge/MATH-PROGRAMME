@@ -1,0 +1,87 @@
+# EXT-015 follow-on / UC159 — composition with power-law singular center densities
+
+**Theorem.** In the one-dimensional affine Gaussian/Wick model, take independent hidden coordinate densities with compact smooth coefficients times rational powers and nonnegative integer logarithms of distance to a fixed point. The powers must be greater than minus one. Include finite distributional derivatives of these densities. On the original uniform rapid quotient their histories form a domain closed under finite same-open products and all successive Gaussian/Wick contractions. Affine moving centers and integrated scalar vertices may be present in the same histories. The domain has an intrinsic strong joint power/logarithmic finite readout, including stationary collisions that fail the universal projection test of UC156. At positive regulator the operations use the actual ordinary multipliers on the retained variables.
+
+## 1. Sources and fixed conventions
+
+Use the original real liquid site, the one-dimensional Gaussian/Wick field and affine parameter charts of UC153. Fix compact supports and all finite derivative orders within each source stage. The hidden variables consist of ordinary density variables $y$ and independent distribution variables $v_1,\ldots,v_q$, with $q=0$ allowed. For each distribution variable use a finite sum of terms of the form
+
+$$
+T_i=\partial_{v_i}^{r_i}
+       \bigl(\chi_i(v_i)|v_i-t_i|^{\alpha_i}
+                     (\log|v_i-t_i|)^{k_i}\bigr),
+\qquad
+\alpha_i\in\mathbb Q,\quad \alpha_i>-1,\quad k_i,r_i\in\mathbb N_0 .
+\tag{UC159.1}
+$$
+
+Each $\chi_i$ is a smooth function on a fixed compact support, and $t_i$ is fixed in that term. The primitive is locally integrable and the derivative is a distribution derivative. The density of the primitive uses the ordinary Lebesgue measure. Different inputs keep separate hidden variables even if their physical centers coincide. Negative Sobolev orders for the distributions are fixed by the distribution derivative order and are continuous in the smooth coefficient. The scalar amplitude $f$ is in a fixed complete scalar affine heat stage of UC153 on $(a,y,v)$ with all logarithmic and remainder data. The positive family has the form of (UC156.1), using $T=\boxtimes_{i=1}^{q}T_i$ and affine physical output coordinates $c(a,y,v)$. Use finite sums and the completed projective coefficient stages of the amplitudes and the smooth $\chi_i$. Supports of the coefficients and their output graphs are fixed on each compact parameter chart. The collection of stages allows arbitrary finite lists of centers, hidden variables and physical jets. At $q=0$ this is the scalar affine sector.
+
+Products and operators are on the evaluated images. Use actual compatible parameter rows and the uniform fixed-order mixed rapid relation of 126.8. In particular, equality does not use a chosen differentiation or history label. All claims about finite readout concern joint distributions in parameter and physical variables.
+
+| Input at protected cut 8c5232e65b90b90f0f29b8cfb6275af9927655c6 | Exact Git blob |
+| --- | --- |
+| [105 scalar heat stages and pushforward](GAUSSIAN_WICK_COLLISION_NORMAL_FORM_105.md) | a8ce66ff0edec33e2aff299550fca2089d671033 |
+| [108 actual families and rapid relation](MIXED_R1_NORMAL_PROFILE_PUSHDOWN_108.md) | 587c15fd6e24f6e6b14de574ff878221cdbd5cb6 |
+| [111 actual Gaussian/Wick identities](RENORMALIZED_QUANTUM_STRUCTURE_111.md) | b7b1e5f970904d6e7de065a4fedd382e212a3022 |
+| [126 parameter rows and fixed-order estimates](COMBINED_PARAMETER_LIQUID_REALIZATION_126.md) | 5b05c6147d237ca1d22e4dcbce9262b0f038c163 |
+| [UC147 exterior product on the same open](SCALAR_OVERLAP_QUANTUM_COMPOSITION_UC147.md) | 3146b429b34d3193ca74c725f2874e9d6fb71d6b |
+| [UC153 affine source and heat geometry](AFFINE_COLLISION_QUANTUM_COMPOSITION_UC153.md) | e3049a317de7fcb8aeacb605c086fbde93fd2e60 |
+| [UC156 sharp test over arbitrary hidden distributions](MIXED_COLLISION_TRANSVERSALITY_UC156.md) | b1669a940c91e44390ba23c37016cb5cdcb3284e |
+
+## 2. A resolution with both types of collision faces
+
+On a fixed compact patch of the unregulated source space $X$ for $(a,y,v)$, let $M=[0,\epsilon_0)_\epsilon\times X$. Take all horizontal centers of the given scalar heat arrangement, of the form $\{0\}\times H$ for affine intersections $H$ in $X$. Add the vertical walls $[0,\epsilon_0)\times\{v_i=t_i\}$ from the primitive hidden densities and all nonempty intersections of all the centers. Intersections of only vertical walls are independent coordinate intersections. Any intersection with a horizontal center is horizontal. The resulting centers are p-submanifolds and meet cleanly. In a chart they are given by linear affine equations in the interior variables, and the additional equation $\epsilon=0$ exactly for horizontal centers. Their tangent intersections give the tangent spaces of the stated intersections. Blow them up in any inclusion order, omitting redundant codimension-one boundary blowups if present. The compact-local resolution is well-defined, and blowdown factors as a b-map onto the original horizontal heat space and onto each individual vertical-wall blowup. Each of these is an intersection-closed subcollection. On intersecting coordinate patches the blowups are those of the restrictions of the same centers. [Kottke, Theorem 3.2](https://arxiv.org/pdf/1712.03902#page=5)
+
+The horizontal factorization gives the regulator as a positive smooth unit times a monomial in the resolved boundary defining functions. A vertical boundary face has a generic point at positive regulator, so its exponent in that monomial is zero. At the inverse image of regulator zero at least one factor with positive exponent vanishes, and its corresponding radial b-vector has nonzero image in the regulator b-tangent line. In the region of positive regulator, only the vertical product blowups remain and ordinary regulator differentiation is a submersion. This gives a b-fibration to the regulator interval, since the target has one relevant boundary hypersurface. We use properness on the compact supported densities. The individual vertical-wall factorizations give $|v_i-t_i|$ as a positive unit times a boundary monomial, with the sign determined on the separated sides. This is obtained by pulling back the normal radius from the blowup of that wall alone.
+
+Consider a boundary hypersurface over the vertical intersection of the $s$ distinct walls indexed by $J$. At a generic point of the center the other walls and smaller centers are absent. The primitive factor $|v_i-t_i|^{\alpha_i}$ contributes exponent $\alpha_i$ for $i\in J$ and zero otherwise. Indeed the defining linear form vanishes to order one there precisely for those $i$. The actual volume $d\epsilon\,da\,dy\,dv$ contributes exponent $s$ as a b-density, since the normal polar volume is the radius to power $s$ times the logarithmic radial density. This order calculation also applies to a cut hypersurface, for which $s=1$. It determines the exponents along the whole labelled hypersurface. The pulled horizontal amplitude contributes only nonnegative integer powers in this vertical defining function. To see the absence of any negative horizontal index there, all its target boundary defining functions have exponent zero on a face generically at positive regulator. The smooth coefficient and remainder factors therefore have their ordinary transverse Taylor orders there. Thus the least vertical b-density weight is bounded below by
+
+$$
+s+\sum_{i\in J}\alpha_i=\sum_{i\in J}(1+\alpha_i)>0.
+\tag{UC159.2}
+$$
+
+Logarithms of the primitive radii have finite nonnegative degrees on every fixed stage. A strict positive margin in (UC159.2) absorbs those logarithms for the estimates. The new horizontal faces, including the mixed intersections on regulator zero, can carry negative powers. They map to regulator zero and do not require the vertical integrability bound.
+
+## 3. Joint readout, with derivative distributions
+
+Pair a source against a compact smooth joint test $\Phi(a,x)$. Transfer the finite physical jets to that test and substitute $x=c(a,y,v)$. Transfer each fixed derivative in (UC159.1) onto the entire smooth factor in $v$, including the amplitude, the physical test and the fixed cutoffs. At positive regulator this is exactly the definition of the distribution derivative. The resulting finite sum contains the undifferentiated primitive densities. Derivatives of $f$ still belong to fixed scalar horizontal heat stages by UC153, with the finite boundary index shifts of ordinary derivatives. Derivatives of the affine test substitution and cutoffs are smooth with bounds in finitely many test seminorms. In particular the transferred derivatives do not decrease the integrable vertical weights in (UC159.2).
+
+Pull the full density to the resolution of Section 2. Horizontal amplitudes, smooth factors and the primitive power/logarithmic weights have scalar polyhomogeneous lifts. Apply the scalar b-density pushforward theorem with the established strict positivity at every vertical face mapping to the interior. Divide by the ordinary regulator density to recover the actual joint pairing. The result has fixed discrete rational powers and finite log degrees. The continuity and remainder bounds are the scalar bounds on fixed compact stages, as in 105.6. In this application vertical integrals of the weighted remainders use a fixed strictly positive margin in (UC159.2), and corner estimates use the retained horizontal Taylor and remainder seminorms. Consequently each coefficient and each prescribed remainder bound use finitely many source seminorms and a finite joint test seminorm. This remains true for each fixed regulator derivative by applying the same argument to the derivative of the actual scalar amplitude. These are strong distribution-valued expansions on bounded joint test sets. The estimates bound the multilinear pairings on complete stages by products of finite coefficient seminorms, so extend to the completed projective tensors. [Grieser–Talebi–Vertman, Propositions 2.6 and 2.8](https://www.numdam.org/item/10.5802/jep.198.pdf#page=11)
+
+The power-zero, log-degree-zero coefficient is intrinsic. Two representations of an actual family agree on joint tests for every positive regulator and hence have the same uniquely determined expansion coefficients. A rapidly negligible change pairs at every regulator power on a compact parameter test set, by the fixed physical Sobolev order in the original relation. It has every expansion coefficient zero. Thus the finite coefficient descends to the original quotient. Where the same histories lie in the transverse mixed domain of UC156, uniqueness gives the same joint coefficients. The construction keeps the actual families for further operations, and uses the finite coefficient as a readout.
+
+## 4. Closure of the actual history operations
+
+For an exterior product, use independent hidden lists and output labels, with common parameter. Pull the scalar factors into a common horizontal arrangement as in UC153 and multiply them on these complete stages. Keep all the independent primitive densities and their derivatives. This is the actual exterior product at positive regulator, by product test pairings. Its vertical walls have the same independent-coordinate form, even when physical positions overlap. For an edge contraction, use the actual smooth multiplier in the two involved physical slots before the proper slot projection. The finite Leibniz rule for the physical jet transfers gives derivatives of the multiplier evaluated at an affine difference of the slot positions. The scalar factor is admitted after horizontal refinement by UC153, including constant or identically zero differences. Keep the unprojected hidden variable lists in the history. These operations avoid using a multiplication of independent singular distributions on a shared variable. The free differential changes parity and increases finite physical jets. All coefficient maps have finite seminorm bounds and extend over the completed sources. Affine parameter pullback preserves this class because the primitive walls are independent of the parameter; the scalar factors and affine graph maps use the horizontal pullback of UC153, with local compact cutoffs. Parameter derivatives differentiate the scalar factor and increase graph physical jets by the ordinary signed chain rule.
+
+The fixed-order estimates before quotient follow by testing the compact finite jets and the compact hidden distribution derivatives. A primitive has a finite absolute mass, uniformly bounded by finitely many smooth coefficient seminorms on its support. Therefore each mixed derivative gives one finite spatial order and a polynomial regulator loss coming from finitely many scalar stage seminorms. For the exterior product, (UC147.2) gives a fixed negative-Sobolev estimate on independent physical variables. For multiplication by a smooth regulator edge and proper projection, the adjoint pulls a test back under the projection, multiplies by the smooth edge and a fixed compact cutoff, and loses at most a fixed regulator power at each finite derivative request. These are the actual estimates of UC153, independent of a history presentation. The finite Leibniz rule absorbs each polynomial loss by a larger input rapid power at the same finite order. Thus the class, with actual evaluation and cover-local liquid coefficient lifts, descends through the original uniform rapid relation on whole families.
+
+The existing signed kernel identities hold on these operations, with $P_\epsilon''=\kappa_\epsilon$. The graded symmetric exterior product is associative and unital, and the free differential is its graded derivation. Wick conjugation therefore induces the same associative quantum product and quantum derivation as UC153, on this larger class, with all finite grouping orders and the split formal-weight completion. Every contraction lowers arity by two and comes with its existing quantum-weight shift. No truncation of a hidden density or its regulator dependence is used at intermediate steps.
+
+## 5. Nonzero stationary controls
+
+Let a hidden scalar density near a stationary center be $\chi(v)|v|$, where $\chi=1$ near zero. Use the normalized Gaussian of 111. One cross slope contraction has normalized size $\epsilon\sqrt{2/\pi}$ when paired against a test constant near zero, up to a rapid cutoff error. Its finite coefficient is zero on every compact test, by rescaling and the first-moment bound. The full intermediate coefficient still retains $v$. A second slope contraction in the same difference gives two Gaussian factors. Their signs multiply to plus. For each fixed labelled pair of cross contractions, the resulting scalar has finite term
+
+$$
+\frac{1}{2\pi}
+\int_{\mathbb R}|u|e^{-u^2}\,du=\frac{1}{2\pi}.
+\tag{UC159.3}
+$$
+
+With a retained slot test the same rescaling gives a second-contraction finite distribution supported at $v=0$. This comparison uses two successive actual contractions on the two quadratic slope factors and the same normalized regulator. The projection test of UC156 fails here because the stationary wall $v=0$ gives no independent transverse motion or ordinary integration direction before the hidden distribution is tested.
+
+A simultaneous control uses two independent cusp densities $\chi(v)|v|$ and $\eta(w)|w|$, both cutoffs equal to one near zero, and a stationary third center. In one labelled channel use the three Gaussian factors at differences $v$, $w$ and $v-w$. Keep a remaining slope at each hidden center. The precursor is of order $\epsilon$ in joint tests since the three factors lose three powers, the two ordinary hidden measures supply two, and the two cusp powers supply two. The normalized profile is integrable because the three differences control both hidden variables. Its finite coefficient is zero. Add a fourth contraction between the remaining slopes at the two hidden centers. The finite scalar from the resulting channel is
+
+$$
+\frac{1}{(2\pi)^2}
+\int_{\mathbb R^2}|u_1u_2|
+  \exp\!\left(-\tfrac12\bigl(u_1^2+u_2^2+2(u_1-u_2)^2\bigr)\right)
+\,du_1\,du_2 \;>\;0 .
+\tag{UC159.4}
+$$
+
+The quadratic form is positive definite, and the integrand is positive off the axes. The four slope signs multiply to plus. For example the precursor uses two slopes at the stationary center and two at each hidden center, with at least one further available slope at each of the latter. The test for the precursor can pair the remaining slopes against a field of slope one on the support, or use a product of compact slot tests with the same derivatives there. Both stages occur with the correct powers in the common formal weight. This gives a nonvacuous simultaneous continuation through two stationary singular coefficient directions. The canonical coefficient rule takes the finite term of the exact scalar pairing, independent of the grouping of the affine histories.
+
+This theorem covers products of the independent density classes (UC159.1), their stated derivatives, and the scalar affine histories. The proof uses strict integrability of primitive vertical densities after transferring derivatives to their tests. It does not extend the claim to arbitrary compact distributions in directions where UC156 rules out a universal guarantee. The larger question of admissible stationary coefficients beyond this power/logarithmic class remains separate.

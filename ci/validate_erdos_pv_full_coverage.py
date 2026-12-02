@@ -677,7 +677,13 @@ def validate_five_source_scope(row, root=ROOT):
             d=read(prefix+'D_DOCUMENTARY_REVIEW_001.json',root);ret=read(prefix+'D_RETURN_BINDING_001.json',root)
             page='docs/erdos/proof-verification-0561.md'
             cp=prefix+'D_PROTECTED_CUSTODY_BINDING_001.json'
-            if v['work_status']=='PROTECTED_ADMITTED':required.add(cp)
+            if v['work_status']=='PROTECTED_ADMITTED':
+                required.add(cp)
+                release=prefix+'D_CLAIM_RELEASE_001.json'
+                if release in evidence:
+                    rr=read(release,root)
+                    ensure(rr.get('task_id')=='ERDOS-PV-0561-D' and rr.get('protected_custody_merge')=='b59e6ecb5d6bc9ea7e6777e38cff921e32028df7' and rr.get('released_claim_sha')=='18293520f822955bb3b61a5e4d1344adf570fc57' and rr.get('post_release_lease_claim_sha') is None and rr.get('release_command_status')=='RELEASED_AFTER_PROTECTED_READBACK','561 D: invalid release receipt')
+                    required.add(release)
             ensure(v['work_status'] in ('VERIFIED_BOUNDED','PROTECTED_ADMITTED')
                    and set(evidence)==required and v['review_status']=='ROLE_SCOPED_CRITICAL_PASS'
                    and v['semantic_equivalence_receipt']==prefix+'D_DOCUMENTARY_ADMISSION_001.md'
