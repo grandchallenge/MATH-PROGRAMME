@@ -154,6 +154,12 @@ Take a density proportional to distance from a fixed center. One slope contracti
 
 These examples fail the projection test for a guarantee over arbitrary coefficients. Their known power-law behavior supplies the additional control needed. [Stationary power-law composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/8c43d6eb7f5c0ff58730550f9c65002a28c3334f/research/condensed-qft/EXT-015/STATIONARY_POWER_COLLISION_COMPOSITION_UC159.md)
 
+### Can a moving distribution interact with a fixed cusp?
+
+Yes. An arbitrary compact distribution can travel in the motion variable while a power-law cusp stays fixed. The test still includes the cusp’s singularity walls. The motion and integration variables need enough freedom to leave the arbitrary distribution variables unconstrained. The cusp’s known power-law weights then handle the stationary part of the collision.
+
+In the coupled example, the two-contraction channel has zero finite coefficient. The next contraction gives back the entire moving distribution with coefficient −1/(2π) per fixed matching. This is one calculation involving both kinds of source, with legal groupings agreeing and the same rule for negligible regulator errors. [Controlled and arbitrary collision composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/90483b588003d8157fe70515ea247ab4f531be9e/research/condensed-qft/EXT-015/CONTROLLED_AND_ARBITRARY_COLLISION_COMPOSITION_UC162.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
