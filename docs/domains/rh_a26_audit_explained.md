@@ -1758,6 +1758,16 @@ The exact compact Casimir expansion gives the lower bound $c_K(\mu)-c_K(\Lambda)
 
 This closes the conventional Bochner and derivative-growth implications under their stated full-Casimir and smooth datum hypotheses. The actual discrete-series Casimir scalar via the Fock/Dirac identity, the Casimir identity for PsiM and the smooth L² derivative bridge remain open. No new original-source replay or certification is claimed.
 
-**Present mathematical boundary:** `RH_A26_ACTUAL_FOCK_DIRAC_CASIMIR_AND_SMOOTH_L2_INPUTS_OPEN`.
+## 56. The Fock–Dirac Casimir scalar
+
+[PR #668](https://github.com/grandchallenge/MATHFORGE/pull/668) reconstructs the actual CFPrime argument with 21 archive-matched files. The downward cross-sign root shift of the lowest compact weight strictly decreases the Vogan norm; its exclusion does not require the full Casimir scalar.
+
+The unshifted exterior spin action has a lowest wedge of weight $\nu_0=\rho_H-\rho_N$ that minimizes its pairing with the decreasing parameter $\lambda$. The sum $\mu=\Lambda+\nu_0=\lambda-\rho_C+\rho_H$ is compact dominant by compact integrality. Construct a compact irreducible module of weight $\mu$ and tensor it with the dual of the physical exterior algebra. The highest vector tensored with the dual lowest wedge has weight $\Lambda$. Highest-weight uniqueness yields a nonzero intertwiner to the given lowest type, and tensor–Hom adjunction produces the required nonzero highest tensor.
+
+Both Dirac operators commute with the diagonal compact action and change the material central weight by one in opposite directions. An extremal nonzero exterior coefficient of either image would be a material highest vector in the first derivative layer. The central shift, the minimum spin pairing and Vogan exclusion rule out its three possible weight alternatives. Both images therefore vanish. The canonical anticommutation relations give the spin Casimir $nN$, with $N$ the physical occupation number, and cancellation of the quartic terms yields the exact squared-Dirac identity in the proof guide. Five finite exact-integer matrix diagnostics also passed, but are not discrete-series tests or a substitute for the algebraic proof.
+
+The highest tensor weight in that identity gives the scalar $\|\lambda\|^2-\|\rho\|^2$ because $\rho_C$ and $\rho_H$ are orthogonal and $\|\rho_C\|^2+\|\rho_H\|^2=\|\rho\|^2$. Coefficient contraction and centrality give the scalar on the lowest compact type, then on all smooth vectors using the previously reconstructed dense generated module and Casimir symmetry. The source's standard compact highest-weight and smooth datum inputs are retained. The actual discrete-series scalar is reconstructed; the constructed PsiM differential Casimir identity and smooth L² derivative bridge remain open. No new original Lean replay or certification is claimed.
+
+**Present mathematical boundary:** `RH_A26_PSIM_CASIMIR_AND_SMOOTH_L2_DERIVATIVE_BRIDGE_OPEN`.
 
 The live [RH-A26 tracker](https://github.com/grandchallenge/MATHFORGE/issues/577) carries execution status. This page explains protected audit evidence, not certification of RH or GRH.
