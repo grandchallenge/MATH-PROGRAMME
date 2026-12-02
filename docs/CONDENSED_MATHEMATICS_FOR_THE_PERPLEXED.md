@@ -422,6 +422,44 @@ This gives us a reusable categorical operation. Existing ambient limits of solid
 
 The integer-coefficient reflector and these mapping and limit statements have been checked in the pinned Lean environment. See the [formal mathematical record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_SOLIDIFICATION_REFLECTOR_001.md). The result does not establish general-ring, derived or liquid solidification, nor independent external certification.
 
+### Why the solid category must be abelian
+
+Suppose we have an exact sequence of condensed abelian groups
+
+$$
+0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0.
+$$
+
+An abelian category allows us to do algebra with kernels, quotients and extensions. The question here is stronger than whether solid groups form some abstract abelian category: we want the ambient operations in condensed abelian groups to preserve solidity.
+
+Let $F_T$ denote the free condensed object on a profinite space $T$, and $G_T$ its free-solid counterpart. Solidity of $A$ says that restriction along the comparison $F_T\to G_T$ induces a bijection of morphism groups into $A$. Given a quotient, lifting a map into $C$ back to $B$ can fail. The obstruction is measured by the first extension group. If the relevant extension groups into $A$ vanish, the lift exists, and the unique-extension property can be transported through the exact sequence. Thus the ordinary closure problem has a precise homological obstruction, not merely a missing categorical definition.
+
+GCL has now checked the following contributions in Lean:
+
+- Ambient kernels and arbitrary coproducts, at the specified universe size, of solid objects are solid.
+- If the left term of a short exact sequence is a genuine free-solid object, solidity of either the middle or right term implies solidity of the other.
+- Every solid object $A$ admits an ambient exact presentation
+
+$$
+P_1\longrightarrow P_0\longrightarrow A\longrightarrow0,
+$$
+
+where both $P_i$ are sums of free-solid objects.
+
+- For every such sum $P$, all positive extension groups $\mathrm{Ext}^n(F_T,P)$ vanish. The argument uses the actual Stonean cover resolution: a map from a compact free probe into a coproduct factors through a finite subsum. Coordinatewise extension then assembles into extension into the entire coproduct, and dimension shifting supplies higher-degree vanishing.
+
+The remaining formal task is correspondingly sharper. Write $K$ for a kernel of a map between two such generator sums. It is sufficient to prove
+
+$$
+\mathrm{Ext}^i(G_T,P)=0\quad(i=1,2),
+\qquad
+\mathrm{Ext}^3(F_T,K)=\mathrm{Ext}^3(G_T,K)=0.
+$$
+
+Indeed, two successive short exact sequences associated with the presentation reduce degree-one vanishing into an arbitrary solid object to these degree-bounded tests. Once they are supplied, the checked exact-sequence arguments give general ambient cokernel and extension closure and an abelian-category structure.
+
+Clausen and Scholze's established theorem gives a stronger derived comparison; see [Lectures on Condensed Mathematics, Theorem 5.8 and Lemmas 5.9–5.10](https://people.mpim-bonn.mpg.de/scholze/Condensed.pdf). Our formal reconstruction has reached the sufficient criterion, not yet its unrestricted discharge. See the [mathematical record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_SOLID_EXACT_CLOSURE_002.md).
+
 ## 8. From solid to liquid: why analysis needs estimates
 
 The ordinary extension property does not yet address higher homological obstructions. GCL's subsequent [derived reconstruction](dispatches/derived-mathematics-for-the-perplexed.md) treats a particular family of higher mapping comparisons.
