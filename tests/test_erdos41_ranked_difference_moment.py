@@ -122,6 +122,60 @@ class RankedDifferenceMoment(unittest.TestCase):
                 B=sum(r*(r+1)*L for r,L in zip(ranks,ls))
                 self.assertLessEqual(S*(n*S+1),B)
 
+    def test_moving_prefix_transport_reconciliation(self):
+        from math import comb
+        from collections import Counter
+        checks=external=transport=carriers=0
+        for k in range(3,6):
+            for A in combinations(range(19),k):
+                if not b3(A): continue
+                carriers+=1
+                E=list((x,y) for y,x in combinations(A,2))
+                for n in range(1,k):
+                    P=A[:n]
+                    T=shadow(P)
+                    for t in (1,2,5,10):
+                        for H in (0,1,4,10):
+                            selected=[(x,y) for x,y in E if t<=x-y<=t+H]
+                            vals=[p+x-y for x,y in selected for p in P if p!=y]
+                            counts=Counter(vals)
+                            by_y=Counter(y for x,y in selected if x in P)
+                            assert len(counts)==n*len(selected)-sum(y in P for x,y in selected)-sum(comb(b,2) for b in by_y.values())
+                            assert max(counts.values(),default=0)<=2
+                            assert (n-1)*len(selected)<=2*(P[-1]-P[0]+H+1)
+                            ex=[(x,y) for x,y in selected if x not in P]
+                            v=[p+x-y for x,y in ex for p in P if p!=y]
+                            assert len(set(v))==len(v) and not(set(v)&T)
+                            assert len(v)+sum(P[0]+t<=a<=P[-1]+t+H for a in T)<=P[-1]-P[0]+H+1
+                            checks+=1; external+=1
+                    tail=A[n:]
+                    for H in (P[-1]-P[0],10,20):
+                        if H<P[-1]-P[0]: continue
+                        pairs=[(x,y) for x,y in E if x in tail and y in tail and x-y<=H]
+                        both=[p+s*(x-y) for x,y in pairs for p in P for s in (-1,1)]
+                        assert len(set(both))==len(both) and not(set(both)&T)
+                        assert 2*n*len(pairs)+len(T)<=P[-1]-P[0]+2*H+1
+                P0=A[:1]; T0=shadow(P0)
+                # Each pair has its own changing prefix; the smaller endpoint
+                # bounds all eligible anchors. Include all pairs beyond P0.
+                out=[p+s*(x-y) for x,y in E if y>P0[-1] for p in A if p<y for s in (-1,1)]
+                assert len(out)==len(set(out)) and not(set(out)&T0)
+                for lo in (-10,0,3,9,15):
+                    for hi in (lo,lo+5,lo+20):
+                        cap=sum(lo<=v<=hi for v in out)+sum(lo<=v<=hi for v in T0)
+                        assert cap<=hi-lo+1
+                        transport+=1
+        print('genuine B3 carriers',carriers,'general duplicate/interval cases',checks,'external hole cases',external,'moving-prefix local windows',transport)
+        # Explicit overlapping-positive swap, and a hostile non-B3 collision.
+        A=(0,1,4,13); P=A[:3]; E=[(1,0),(4,0)]
+        v=[p+x-y for x,y in E for p in P if p!=y]
+        assert len(v)==4 and len(set(v))==3 and Counter(v)[5]==2
+        A=(0,1,2,3); assert not b3(A)
+        out=[p+s*(x-y) for y,x in combinations(A,2) if y>0 for p in A if p<y for s in (-1,1)]
+        assert len(out)>len(set(out))
+        print('positive-summand swap and hostile non-B3 controls PASS')
+
+
 
 if __name__=="__main__":
     unittest.main()
