@@ -1738,6 +1738,16 @@ The Cayley gap requirement supplies this inequality with slack. Positive compact
 
 Remaining premises are the identification of PsiM with the actual lowest-K coefficient, BesselNVGap, BesselOfW and BesselMultOne, ABound and packet interchange, and LatCount, OmCover and SinfSection. Uniform quantitative row bounds and the later headline chain remain open. The reconstructed implications do not establish unconditional weighted decay or FoldOK. No new original-source kernel replay or certification is claimed.
 
-**Present mathematical boundary:** `RH_A26_PSIM_IDENTIFICATION_BESSEL_NONVANISHING_CHART_AND_ARITHMETIC_SECTION_OPEN`.
+## 54. Identifying the coefficient through lowest-K rigidity
+
+[PR #665](https://github.com/grandchallenge/MATHFORGE/pull/665) reconstructs the actual FormulaF and anyF mechanism; 25 files were matched to the pinned original archive.
+
+The embedding $Jv(x)=\langle u,\Psi_M(x)v\rangle$ is injective by compact irreducibility and its nonzero value at the identity. Its Gram operator is $J^*J=bI$ with $b>0$. In the enveloping-algebra filtration, the source's Bochner bound separates new compact highest vectors by at least $2m(h-n+1)$ in compact Casimir at degree $m$. Finite-layer Riesz duality propagates orthogonality of a compact intertwiner to the generated algebraic module. The analytic-vector Taylor estimate extends the result to the closed orbit space. In particular there is only one copy of the original lowest K-type there.
+
+The orthogonal projection of $R(g)Jv$ onto $J(W)$ is $Jq$. Compact averaging of the remainder with the coefficient of $\Psi_M(g)v-q$ produces a compact intertwiner perpendicular to the unique lowest K-type, hence zero. Compact-set Fubini and continuity justify recovering its value at the identity; Schur orthogonality gives $q=\Psi_M(g)v$. This proves the compression identity in the regular realization. Direct-sum rigidity and equality of orbit Gram matrices yield the unitary equivalence with the given discrete series, and normalized compression gives $j^*\sigma(g)j=\Psi_M(g)$.
+
+The conventional implication is reconstructed, not all its source premises. In particular the source proves the actual discrete-series Casimir value using Vogan minimality and a Fock/Dirac argument, and uses the Bochner position and lift estimates and analytic-vector growth estimates. These, the smooth Casimir identity for PsiM and the smooth L² bridge, still require independent reconstruction. Actual Bessel nonvanishing, multiplicity one and the arithmetic sections remain separate obligations. No new original-source replay or certification is claimed.
+
+**Present mathematical boundary:** `RH_A26_BOCHNER_RIGIDITY_CASIMIR_FOCK_AND_SMOOTH_VECTOR_INPUTS_OPEN`.
 
 The live [RH-A26 tracker](https://github.com/grandchallenge/MATHFORGE/issues/577) carries execution status. This page explains protected audit evidence, not certification of RH or GRH.
