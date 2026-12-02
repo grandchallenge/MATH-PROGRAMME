@@ -512,7 +512,8 @@
             "governance/erdos_proof_verification/evidence/0005/A_SOURCE_SCOPE_RECONCILIATION_001.json",
             "governance/erdos_proof_verification/evidence/0005/A_SOURCE_AND_DRIFT_REVIEW_001.md",
             "governance/erdos_proof_verification/evidence/0005/A_RETURN_BINDING_001.json",
-            "governance/erdos_proof_verification/evidence/0005/A_PROTECTED_CUSTODY_BINDING_001.json"
+            "governance/erdos_proof_verification/evidence/0005/A_PROTECTED_CUSTODY_BINDING_001.json",
+            "governance/erdos_proof_verification/evidence/0005/A_CLAIM_RELEASE_001.json"
           ],
           "source_lock_receipt": "governance/erdos_proof_verification/evidence/0005/A_SOURCE_SCOPE_RECONCILIATION_001.json",
           "semantic_equivalence_receipt": "governance/erdos_proof_verification/evidence/0005/A_SOURCE_AND_DRIFT_REVIEW_001.md",
@@ -587,8 +588,8 @@
         "number theory",
         "primes"
       ],
-      "source_issue_live_state": "NOT_RECONCILED",
-      "literature_status_current": "UNKNOWN_AWAITING_SOURCE_CHECK",
+      "source_issue_live_state": "OPEN_RETURNED",
+      "literature_status_current": "PUBLISHED_PROOF_SOURCE_CHECKED__EXTERNAL_HEADLINE_FORMAL_SOURCE_NOT_REPLAYED",
       "scope": "SOURCE_PROOF_OR_BOUNDED_RESULT",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
@@ -599,16 +600,20 @@
           "kind": "SOURCE_SCOPE_RECONCILIATION",
           "issue_number": 3212,
           "cohort_issue_number": 3212,
-          "work_status": "UNEXECUTED",
-          "review_status": "NOT_REVIEWED",
-          "evidence_refs": [],
-          "source_lock_receipt": null,
-          "semantic_equivalence_receipt": null,
+          "work_status": "VERIFIED_BOUNDED",
+          "review_status": "ROLE_SCOPED_CRITICAL_PASS",
+          "evidence_refs": [
+            "governance/erdos_proof_verification/evidence/0006/A_SOURCE_SCOPE_RECONCILIATION_001.json",
+            "governance/erdos_proof_verification/evidence/0006/A_SOURCE_AND_DRIFT_REVIEW_001.md",
+            "governance/erdos_proof_verification/evidence/0006/A_RETURN_BINDING_001.json"
+          ],
+          "source_lock_receipt": "governance/erdos_proof_verification/evidence/0006/A_SOURCE_SCOPE_RECONCILIATION_001.json",
+          "semantic_equivalence_receipt": "governance/erdos_proof_verification/evidence/0006/A_SOURCE_AND_DRIFT_REVIEW_001.md",
           "formal_replay_receipt": null,
           "axiom_report_receipt": null,
-          "adversarial_review_receipt": null,
+          "adversarial_review_receipt": "governance/erdos_proof_verification/evidence/0006/A_SOURCE_AND_DRIFT_REVIEW_001.md",
           "protected_admission_ref": null,
-          "blocker": null
+          "blocker": "EXACT_EXTERNAL_IMPORT_CLOSURE_AND_KERNEL_REPLAY_REQUIRED__HEADLINE_ONLY"
         },
         "B": {
           "task_id": "ERDOS-PV-0006-B",
@@ -659,7 +664,7 @@
           "blocker": null
         }
       },
-      "closure_status": "NOT_STARTED",
+      "closure_status": "IN_PROGRESS",
       "mathcert_status": "NOT_SUBMITTED",
       "certification_ref": null,
       "closure_evidence_refs": []

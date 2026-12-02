@@ -1,0 +1,173 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0006-A",
+  "claim_sha": "79baaba6fa3af95596185173bee68ec9e47183e9",
+  "claim_actor": "fyremael",
+  "source_issue": 1275,
+  "source_issue_body_sha256": "616512d52f89061c4cca3357ef295348f1749232a0e89dd628e5ec2726335fd5",
+  "source_issue_live_state": "OPEN_RETURNED",
+  "prior_returns": [
+    {
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1275#issuecomment-6103346576",
+      "sha256": "415c6e3a3dda1ebced6a03ce23dad89b251b0f910aae542a16c6f1251015f534"
+    },
+    {
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2514#issuecomment-6379797924",
+      "sha256": "b842bae2059880a4130f5a700e22fe8e21ddcbdd0b74f43e79b927a6def41dba"
+    },
+    {
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1275#issuecomment-6379799776",
+      "sha256": "47f91d6c3dbe3ffe1e5cb3f8de3263ffc43c88e194da8891a42e6f184ca1c3ab"
+    }
+  ],
+  "prior_review_scope": "SOURCE_ACCEPTED_BOUNDED_ONLY",
+  "catalogue_observation": {
+    "revision": "5b5a9d2e7a22f04d66590a1a666d89fa15043d7c",
+    "sha256": "765b21576bd72b1532cd99510a6e9a630731163aba3d1374b654fff6fb402a6e",
+    "row": {
+      "number": "6",
+      "prize": "$100",
+      "informal_status": {
+        "state": "proved",
+        "last_update": "2025-08-31"
+      },
+      "formal_status": {
+        "state": "Lean",
+        "last_update": "2026-08-23"
+      },
+      "status": {
+        "state": "proved (Lean)",
+        "last_update": "2026-08-23"
+      },
+      "oeis": [
+        "A335277"
+      ],
+      "formalized": {
+        "state": "yes",
+        "last_update": "2025-09-18"
+      },
+      "tags": [
+        "number theory",
+        "primes"
+      ]
+    }
+  },
+  "frozen_provider": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "85f863718beeec7b58a3a1926ee92e3472bc2020",
+    "path": "FormalConjectures/ErdosProblems/6.lean",
+    "blob": "634e4eb0e9ad90283a1aee83064f312c03f130d8",
+    "sha256": "7c2c6666fc7dc4b7695d902054bc097e67c2af21f6ecd808a120d30a449e90ee",
+    "bytes": 2197
+  },
+  "frozen_prime_gap": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "85f863718beeec7b58a3a1926ee92e3472bc2020",
+    "path": "FormalConjecturesForMathlib/NumberTheory/PrimeGap.lean",
+    "blob": "81fa618bd2241aadd88666383c9f53139455ded3",
+    "sha256": "d7786ac52630d6350571adfbd5b58867ceb01d6e10cac8ded6b9a62fd85dbdd1",
+    "bytes": 854
+  },
+  "observed_provider": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "339eb89fa3ccad70e71e864ec31b33ec5810345e",
+    "path": "FormalConjectures/ErdosProblems/6.lean",
+    "blob": "f683779a2b62400dc9f2a03eeee176ef1a98d0c8",
+    "sha256": "43c7c19f0eab12d179c8c2c0c7b74b3b0a15abab3fcc776a26267ef963851d6b",
+    "bytes": 2448
+  },
+  "provider_sorry_count": 3,
+  "external_headline_proof": {
+    "repo": "plby/lean-proofs",
+    "commit": "8822f7ddef30fadbd92e1c6ab4ed897af356af5e",
+    "path": "src/latest/ErdosProblems/Erdos6.lean",
+    "blob": "f6dd1fdfd7d2ab4115ddb9e4694b3251ee6418bb",
+    "sha256": "d3a81122977b657f0d2c39b4a080603d30311695365e7263b9012dbe2cd27348",
+    "bytes": 6102
+  },
+  "analytic_dependency_entry": {
+    "repo": "plby/lean-proofs",
+    "commit": "8822f7ddef30fadbd92e1c6ab4ed897af356af5e",
+    "path": "src/latest/ErdosProblems/Erdos6/LargeExcess.lean",
+    "blob": "daff93681815192340f70c68dd83cac0a83f0aad",
+    "sha256": "c3024890e716922b9d6187b76b83d600df257fca4f8e9f4c7904e8c1ec1490fa",
+    "bytes": 5245
+  },
+  "external_toolchain": {
+    "repo": "plby/lean-proofs",
+    "commit": "8822f7ddef30fadbd92e1c6ab4ed897af356af5e",
+    "path": "src/latest/lean-toolchain",
+    "blob": "025e59548e48cf71f2744154e2890beefe30a258",
+    "sha256": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b",
+    "bytes": 25
+  },
+  "external_manifest": {
+    "repo": "plby/lean-proofs",
+    "commit": "8822f7ddef30fadbd92e1c6ab4ed897af356af5e",
+    "path": "src/latest/lake-manifest.json",
+    "blob": "1b7a0663de506f371211df75da206fa2c96befd2",
+    "sha256": "88334cc96de4bd0451f5202cfe9d5c44012440fc74bab93a1f2651420cebda17",
+    "bytes": 6278
+  },
+  "external_prime_gap_definition": {
+    "repo": "frenzymath/FormalPantheon",
+    "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+    "path": "BoundedGaps/BoundedGaps/Statement.lean",
+    "blob": "736a0c8b97b0da0d40331be0c4a4f4fab4403286",
+    "sha256": "11c9daa67f3ab991b782ead3e6c19d843ae8b5e05341cf729e58a39d87b704bf",
+    "bytes": 3377
+  },
+  "external_git_dependencies": {
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "Waring": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+    "BoundedGaps": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+    "APAP": "40a6a348fa3629d2faa0be428b1876e5c05fb6da",
+    "AINTLIB": "1c1c74664e40071c2c2165bc55ca2616a67ccd6b",
+    "AddCombi": "a78c4546df6d6af94776aaa821e565bdb65d5c05",
+    "checkdecls": "3d425859e73fcfbef85b9638c2a91708ef4a22d4",
+    "leancert": "7486c107f7c2ce814d0914a5f82f7f157ff8bb57",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Comparator": "3927ad383f208ae977c340a91c48ac9b497d2097",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+    "lean4export": "15f6055e299ad5b89345e533cc2192f4cc00f659"
+  },
+  "external_path_dependencies": [
+    {
+      "type": "path",
+      "scope": "",
+      "name": "ComparatorChallenges",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "ComparatorChallenges",
+      "configFile": "lakefile.toml"
+    }
+  ],
+  "external_target": "Erdos6.erdos_6",
+  "external_target_source_body_present": true,
+  "external_full_import_closure_audited": false,
+  "external_axiom_output_replayed": false,
+  "source_lock_replaced": false,
+  "primary_source": {
+    "doi": "10.4064/aa167-3-4",
+    "url": "https://www.impan.pl/shop/en/publication/transaction/download/product/83188",
+    "printed_pages_visually_checked": [
+      262,
+      264
+    ],
+    "theorem": 1,
+    "corollary": 2,
+    "primary_proof_byte_lock": false,
+    "full_analytic_reconstruction": false
+  },
+  "full_conjecture_published_proof_exists": true,
+  "new_gcl_full_proof": false,
+  "mathcert_certified": false,
+  "independent_review_attested": false,
+  "next": "EXACT_EXTERNAL_IMPORT_CLOSURE_AND_KERNEL_REPLAY_REQUIRED__HEADLINE_ONLY"
+}
