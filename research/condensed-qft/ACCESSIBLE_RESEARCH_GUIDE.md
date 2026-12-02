@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC156, 2 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC159, 2 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -127,6 +127,12 @@ The finite readout tests the parameter and physical variables together. For a tr
 A joint collision admits a finite readout for arbitrary compact hidden distributions if the intersection projects onto their hidden variables. A local affine change makes those variables passive while the scalar heat calculation runs. Products on qualifying finite histories preserve the original rapid relation and agree under the permitted regroupings.
 
 The condition is sharp for a guarantee over arbitrary compact distributions. A missing motion direction lets a Gaussian sample a bounded density that oscillates on finer scales. The resulting log-scale oscillation defeats the original real power/logarithmic finite readout. [Mixed collision projection criterion](EXT-015/MIXED_COLLISION_TRANSVERSALITY_UC156.md)
+
+### Stationary power-law singularities
+
+The affine model now admits independent compact power/logarithmic center densities with integrable primitive powers and finite distributional derivatives. Resolve the stationary density walls together with the regulator collision walls. At every face that persists for positive regulator, the combined b-density has strictly positive order. This gives strong finite readout and preserves repeated quantum composition on the original rapid quotient.
+
+For one cusp density, the first slope contraction has zero finite coefficient and the second has coefficient $1/(2\pi)$ per fixed matching. The two-density simultaneous test gives zero after three contractions and a nonzero finite coefficient after four. [Stationary power-law composition](EXT-015/STATIONARY_POWER_COLLISION_COMPOSITION_UC159.md)
 
 ### What the older support map can see
 

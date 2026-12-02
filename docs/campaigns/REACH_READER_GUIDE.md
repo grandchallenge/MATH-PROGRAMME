@@ -146,6 +146,14 @@ At weight two, the map supplies two directions among the three built from separa
 
 A larger connected interval admits new outputs on the older side at every weight. The observable model on a connected interval has the same moment coordinates after enlargement. This proves that the mismatch persists beyond the vacuum, even in ordinary set theory. [Exact observable image](https://github.com/grandchallenge/MATH-PROGRAMME/blob/9cdb45a11b601025c1f289a5ce870e1a43777067/research/condensed-qft/EXT-015/OLDER_SUPPORT_OBSERVABLE_IMAGE_UC144.md)
 
+## Can a stationary singularity still compose?
+
+It can when the density has a controlled power-law shape. The new proof covers independent compact power-law densities, with logarithms and finite distributional derivatives. The rule can handle several of these densities at once, even when the centers stay still and collide. Its integrability check resolves both the original density singularities and the new regulator collisions.
+
+Take a density proportional to distance from a fixed center. One slope contraction has zero finite coefficient. A second contraction, using the whole retained record, has finite value $1/(2\pi)$ per fixed matching. A separate calculation with two hidden cusp densities gives zero after three contractions and a nonzero finite value after four.
+
+These examples fail the projection test for a guarantee over arbitrary coefficients. Their known power-law behavior supplies the additional control needed. [Stationary power-law composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/8c43d6eb7f5c0ff58730550f9c65002a28c3334f/research/condensed-qft/EXT-015/STATIONARY_POWER_COLLISION_COMPOSITION_UC159.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
