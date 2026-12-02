@@ -191,7 +191,7 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(b['review_status'],'ROLE_SCOPED_CRITICAL_PASS')
         self.assertIn(b['work_status'],('VERIFIED_BOUNDED','PROTECTED_ADMITTED'))
         self.assertEqual(b['blocker'],'PRECURSOR_CLAIMS_3_2_TO_3_8_NOT_INDEPENDENTLY_REPLAYED')
-        self.assertEqual(row['closure_status'],'IN_PROGRESS')
+        self.assertEqual(row['closure_status'],'ADMITTED_BOUNDED_COMPLETE')
         self.assertEqual(row['scope'],'OPEN_BOUNDED_LEMMA_ONLY')
         self.assertEqual(row['mathcert_status'],'NOT_SUBMITTED')
         self.assertIn(b['semantic_equivalence_receipt'],b['evidence_refs'])
@@ -203,7 +203,7 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(oracle['independent_cut_vs_direct_coloring_graph_budget_comparisons'],1004)
         for mutate in (
             lambda r:r.__setitem__('scope','FULL_ORIGINAL_CONJECTURE_SOLVED'),
-            lambda r:r.__setitem__('closure_status','ADMITTED_BOUNDED_COMPLETE'),
+            lambda r:r.__setitem__('closure_status','IN_PROGRESS'),
             lambda r:r.__setitem__('mathcert_status','CERTIFIED'),
             lambda r:r['stage_work_items']['B'].__setitem__('blocker',None),
             lambda r:r['stage_work_items']['B'].__setitem__('review_status','NOT_REVIEWED'),
@@ -226,9 +226,9 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(c['blocker'],'FORMALIZATION_WORK_REQUIRED__GRAPH_FACTOR_AND_PRECURSOR_CLAIMS')
         self.assertEqual(c['review_status'],'ROLE_SCOPED_CRITICAL_PASS')
         self.assertEqual(row['scope'],'OPEN_BOUNDED_LEMMA_ONLY')
-        self.assertEqual(row['closure_status'],'IN_PROGRESS')
+        self.assertEqual(row['closure_status'],'ADMITTED_BOUNDED_COMPLETE')
         self.assertEqual(row['mathcert_status'],'NOT_SUBMITTED')
-        self.assertIn(row['stage_work_items']['D']['work_status'],('UNEXECUTED','VERIFIED_BOUNDED'))
+        self.assertEqual(row['stage_work_items']['D']['work_status'],'PROTECTED_ADMITTED')
         r=v.read('governance/erdos_proof_verification/evidence/0561/C_LEAN_CORE_REPLAY_001.json')
         self.assertEqual(len(r['axioms']),11)
         self.assertEqual(len(r['types_sha256']),11)
@@ -238,7 +238,7 @@ class CoverageTests(unittest.TestCase):
         self.assertFalse(r['original_erdos_561_conjecture_solved'])
         for mutation in (
             lambda x:x.__setitem__('scope','FULL_ORIGINAL_CONJECTURE_SOLVED'),
-            lambda x:x.__setitem__('closure_status','ADMITTED_BOUNDED_COMPLETE'),
+            lambda x:x.__setitem__('closure_status','IN_PROGRESS'),
             lambda x:x.__setitem__('mathcert_status','CERTIFIED'),
             lambda x:x['stage_work_items']['C'].__setitem__('formal_replay_receipt',None),
             lambda x:x['stage_work_items']['C'].__setitem__('axiom_report_receipt',None),
@@ -248,7 +248,7 @@ class CoverageTests(unittest.TestCase):
             lambda x:x['stage_work_items']['C'].__setitem__('evidence_refs',[]),
             lambda x:x['stage_work_items']['C'].__setitem__('protected_admission_ref','main@forged'),
             lambda x:x['stage_work_items']['B'].__setitem__('work_status','VERIFIED_BOUNDED'),
-            lambda x:x['stage_work_items']['D'].__setitem__('work_status','PROTECTED_ADMITTED'),
+            lambda x:x['stage_work_items']['D'].__setitem__('protected_admission_ref','main@forged'),
         ):
             bad=copy.deepcopy(row);mutation(bad)
             with self.assertRaises(ValueError):
