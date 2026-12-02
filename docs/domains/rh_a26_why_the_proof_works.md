@@ -290,6 +290,30 @@ This explains why the original lowest compact type cannot recur at positive deri
 
 [Bochner reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/667) establishes these conventional implications under the given full-Casimir scalar and smooth datum hypotheses. The actual scalar for the discrete series, the constructed function's Casimir identity, and the smooth $L^2$ derivative bridge remain to be independently reconstructed.
 
+### B continued. Why the full Casimir has the required value
+
+The preceding argument uses a particular full Casimir scalar. The source establishes that value independently, rather than assuming it in the rigidity proof.
+
+A lower-root shift of the lowest compact weight would strictly decrease its Vogan norm, contradicting the definition of the lowest type. To exploit this exclusion, the source adds a finite exterior-algebra factor. Its creation and annihilation operators obey the canonical anticommutation relations. A wedge of the negative-weight physical modes minimizes the pairing of the spin weight with the decreasing parameter $\lambda$. Compact highest-weight duality constructs a nonzero tensor highest vector $x$ of weight $\mu=\lambda-\rho_C+\rho_H$, where $\rho_H$ is the half sum of the roots oriented from the positive-sign block to the negative-sign block.
+
+The two Dirac operators $d,d'$ move between exterior degrees and shift the material positive-block central weight by minus or plus one. If either output were nonzero, an extremal exterior coefficient would give a compact highest vector in the first derivative layer. Its weight would have to be the original lowest weight, an upward noncompact root shift, or a downward root shift. The central-weight change rules out the original weight; minimality of the exterior weight rules out the upward shift; Vogan minimality rules out the downward shift. Therefore $dx=d'x=0$.
+
+The anticommutation relations and the matrix-unit brackets give the exact identity
+
+$$
+2(d+d')^2=-C+C_K(B)-2\sum_a(\rho_H)_aB_{aa}.
+$$
+
+Here $B$ is the diagonal compact action on the tensor, $C$ is the material full Casimir, and $C_K$ is the compact Casimir. Evaluating on $x$ forces
+
+$$
+C x=(\|\lambda\|^2-\|\rho\|^2)x,
+$$
+
+where $C$ acts on the material factor. A nonzero material coefficient inherits this scalar; centrality and compact irreducibility extend it to the lowest type. Analytic closure and symmetry then extend it to the smooth representation domain.
+
+[The Fock–Dirac reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/668) supplies this previously retained premise on the actual discrete-series side, using standard finite-dimensional compact highest-weight theory and the smooth datum. The constructed function's own differential Casimir identity and the pointwise-to-smooth $L^2$ bridge remain separate obligations.
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
@@ -343,7 +367,7 @@ For any hypothetical zero with real part $\beta>1/2$, choose $1/2<\theta<\beta$ 
 
 The mechanisms above are documented in protected MATHFORGE records. In particular, the finite-field density formula, discriminant gluing classification, symmetry-weighted mass transfer, scalar error algebra, frame dimension inequality and conditional derivative contradiction have conventional mathematical derivations. The numerical checks accompanying them are supplementary diagnostics, not proof of a universal theorem.
 
-The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the quantitative Bessel nonvanishing, differential-density, orbit-decay and coefficient-cap estimates, the Casimir/Fock and smooth-vector premises of the reconstructed lowest-K coefficient identification, Bessel packet nonvanishing, multiplicity-one, chart and arithmetic section inputs underlying the reconstructed weighted-decay and absolute-convergence implications, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
+The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the quantitative Bessel nonvanishing, differential-density, orbit-decay and coefficient-cap estimates, the constructed operator function’s differential Casimir identity and smooth L² derivative bridge for the reconstructed lowest-K coefficient identification, Bessel packet nonvanishing, multiplicity-one, chart and arithmetic section inputs underlying the reconstructed weighted-decay and absolute-convergence implications, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
 
 ## What GCL has actually checked
 
