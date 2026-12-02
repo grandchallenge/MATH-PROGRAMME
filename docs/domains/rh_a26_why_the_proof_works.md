@@ -266,6 +266,30 @@ $$
 
 This identifies the exact coefficient whose decay the preceding argument estimates. The conventional reconstruction is conditional on the source's Bochner layer bound, Casimir/Fock identity, smooth-vector estimates and compact highest-weight inputs; it does not yet establish these independently. [Coefficient identification audit](https://github.com/grandchallenge/MATHFORGE/pull/665).
 
+### B continued. Why new derivative layers have higher Casimir energy
+
+The preceding rigidity argument requires more than a qualitative gap. At each noncompact derivative slot, the source introduces a self-adjoint cross-operator $X_i$ coupling the matrix-unit action to the original compact type. On one slot, its eigenvalues have the exact alternative
+
+$$
+\theta\ge h-n+1
+\quad\text{or}\quad
+\theta\le-h-1.
+$$
+
+Here $h>npq+1$ is the prescribed cross-sign weight gap and $n=p+q$. The formula comes from expanding the compact Casimir and comparing the highest weight of the original representation with the weight shifted by one noncompact root.
+
+The negative modes have a lower-root highest weight. A signed full-Casimir identity rules out that weight at the stipulated eigenvalue. Their one-slot contraction therefore vanishes. Moving such a slot through a longer derivative word changes the word only by commutators, which belong to an earlier derivative layer. Consequently a tensor representing a genuinely new orthogonal layer has no negative component in any slot.
+
+The compact Casimir of this tensor is the sum of a nonnegative factor term, the original compact Casimir and twice the sum of the cross-operators. Each positive slot contributes at least $h-n+1$ per unit squared norm. This gives
+
+$$
+c_K(\mu)-c_K(\Lambda)\ge 2m(h-n+1).
+$$
+
+This explains why the original lowest compact type cannot recur at positive derivative degree. The upper Casimir bound from the same filtration also supplies the derivative-growth majorant needed for the analytic-vector Taylor series.
+
+[Bochner reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/667) establishes these conventional implications under the given full-Casimir scalar and smooth datum hypotheses. The actual scalar for the discrete series, the constructed function's Casimir identity, and the smooth $L^2$ derivative bridge remain to be independently reconstructed.
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
@@ -319,7 +343,7 @@ For any hypothetical zero with real part $\beta>1/2$, choose $1/2<\theta<\beta$ 
 
 The mechanisms above are documented in protected MATHFORGE records. In particular, the finite-field density formula, discriminant gluing classification, symmetry-weighted mass transfer, scalar error algebra, frame dimension inequality and conditional derivative contradiction have conventional mathematical derivations. The numerical checks accompanying them are supplementary diagnostics, not proof of a universal theorem.
 
-The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the quantitative Bessel nonvanishing, differential-density, orbit-decay and coefficient-cap estimates, the Bochner, Casimir/Fock and smooth-vector premises of the reconstructed lowest-K coefficient identification, Bessel packet nonvanishing, multiplicity-one, chart and arithmetic section inputs underlying the reconstructed weighted-decay and absolute-convergence implications, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
+The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the quantitative Bessel nonvanishing, differential-density, orbit-decay and coefficient-cap estimates, the Casimir/Fock and smooth-vector premises of the reconstructed lowest-K coefficient identification, Bessel packet nonvanishing, multiplicity-one, chart and arithmetic section inputs underlying the reconstructed weighted-decay and absolute-convergence implications, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
 
 ## What GCL has actually checked
 

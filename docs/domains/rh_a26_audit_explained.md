@@ -1748,6 +1748,16 @@ The orthogonal projection of $R(g)Jv$ onto $J(W)$ is $Jq$. Compact averaging of 
 
 The conventional implication is reconstructed, not all its source premises. In particular the source proves the actual discrete-series Casimir value using Vogan minimality and a Fock/Dirac argument, and uses the Bochner position and lift estimates and analytic-vector growth estimates. These, the smooth Casimir identity for PsiM and the smooth L² bridge, still require independent reconstruction. Actual Bessel nonvanishing, multiplicity one and the arithmetic sections remain separate obligations. No new original-source replay or certification is claimed.
 
-**Present mathematical boundary:** `RH_A26_BOCHNER_RIGIDITY_CASIMIR_FOCK_AND_SMOOTH_VECTOR_INPUTS_OPEN`.
+## 55. The actual Bochner spectral separation
+
+[PR #667](https://github.com/grandchallenge/MATHFORGE/pull/667) reconstructs the one-slot gap and the layer bound from 23 archive-matched source files. In the finite tensor model the factor action is the matrix commutator, the material action is the original representation, and the cross-operator couples their compact matrix units. Its one-slot eigenvalue on a compact highest vector of weight $\Lambda+e_r-e_s$ is $\lambda_r-\lambda_s+(\rho_N)_r-(\rho_N)_s+1-n/2$. Counting opposite-sign indices gives the positive and negative gap alternatives in the proof guide.
+
+The negative modes have highest weights of the form $\Lambda-e_a+e_b$ for $a<b$ of opposite signs. The signed full-Casimir identity yields a contradiction at the stipulated scalar, because $\lambda_a-\lambda_b\ge h>npq+1$ whereas $1+2\langle\rho_C,\rho_N\rangle\le npq+1$. The contraction of a negative mode is zero. In a longer word, commuting a negative slot to the right leaves only lower-degree commutator terms. Orthogonal lifting to the complement of the lower-layer contraction kernel then excludes all negative slices, independently for each slot; joint diagonalization is not assumed.
+
+The exact compact Casimir expansion gives the lower bound $c_K(\mu)-c_K(\Lambda)\ge2m(h-n+1)$. An independent upper bound from the same finite tensor filtration, together with the signed adjoint relation, supplies the derivative norm estimate and the Taylor majorant retained in the previous reconstruction.
+
+This closes the conventional Bochner and derivative-growth implications under their stated full-Casimir and smooth datum hypotheses. The actual discrete-series Casimir scalar via the Fock/Dirac identity, the Casimir identity for PsiM and the smooth L² derivative bridge remain open. No new original-source replay or certification is claimed.
+
+**Present mathematical boundary:** `RH_A26_ACTUAL_FOCK_DIRAC_CASIMIR_AND_SMOOTH_L2_INPUTS_OPEN`.
 
 The live [RH-A26 tracker](https://github.com/grandchallenge/MATHFORGE/issues/577) carries execution status. This page explains protected audit evidence, not certification of RH or GRH.
