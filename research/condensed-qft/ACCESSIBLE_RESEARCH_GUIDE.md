@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC153, 1 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC156, 2 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -121,6 +121,12 @@ A fixed point source and a smoothly moving point source give a strict obstructio
 The new affine source class retains both motion parameters and integrated physical coordinates. A finite affine arrangement records every collision wall and simultaneous intersection. On the original whole-family rapid quotient the class is closed under repeated quantum products and contractions. Affine parameter maps act on the retained families, including at exact coincidence.
 
 The finite readout tests the parameter and physical variables together. For a transverse point crossing the finite Gaussian is a point mass in the motion parameter, although every specialized finite value is zero. An infinitely flat smooth reparametrization gives a leading inverse square root of a logarithm, outside the current coefficient class. [Affine collision composition](EXT-015/AFFINE_COLLISION_QUANTUM_COMPOSITION_UC153.md)
+
+### When a hidden coefficient is a distribution
+
+A joint collision admits a finite readout for arbitrary compact hidden distributions if the intersection projects onto their hidden variables. A local affine change makes those variables passive while the scalar heat calculation runs. Products on qualifying finite histories preserve the original rapid relation and agree under the permitted regroupings.
+
+The condition is sharp for a guarantee over arbitrary compact distributions. A missing motion direction lets a Gaussian sample a bounded density that oscillates on finer scales. The resulting log-scale oscillation defeats the original real power/logarithmic finite readout. [Mixed collision projection criterion](EXT-015/MIXED_COLLISION_TRANSVERSALITY_UC156.md)
 
 ### What the older support map can see
 
