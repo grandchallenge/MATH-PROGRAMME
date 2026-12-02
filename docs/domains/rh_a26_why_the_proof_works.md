@@ -216,6 +216,34 @@ Here $D$ is a rational coset transversal, $F$ a subgroup fundamental domain, and
 
 [Finite Levi fibres and slab convergence](https://github.com/grandchallenge/MATHFORGE/pull/662).
 
+### B continued. Why a representation-weight gap produces decay
+
+The next step explains why the weighted integral required by the folding argument can be finite. For a self-adjoint noncompact Lie-algebra matrix $Y=U\mathrm{diag}(y_j)U^*$, Cauchy–Binet expresses each leading minor of its exponential as an average:
+
+$$
+\det((e^Y)_{[m]})=\sum_{|I|=m}p_I e^{L_I},
+\qquad p_I=|\det U_{[m],I}|^2,\qquad L_I=\sum_{j\in I}y_j .
+$$
+
+The weights sum to one. This finite probability distribution has mean zero, and its variance is the squared matrix-entry mass crossing the cut between the first $m$ coordinates and the rest. For $s=\|Y\|_F>0$ and smaller signature dimension $q_0>0$, every $|L_I|\le\sqrt{2q_0}s$. Rescaling to a bounded interval, a quadratic lower estimate for the exponential gives a lower bound for the logarithm of each minor in terms of that variance. The weight differences telescope across the cuts; the cross-sign weight gap $h$ then gives
+
+$$
+\Phi_M(e^Y)\le
+\exp\left[-\frac h8\min\left(s^2,\frac{s}{\sqrt{2q_0}}\right)\right].
+$$
+
+Here $\Phi_M$ is the scalar product of principal minors with negative weight-difference exponents. Positive compact averaging preserves the bound in operator norm, without a dimension loss. A separate Haar-volume estimate bounds the matrix-norm ball by $C R^{2nq_0}$. Thus the matrix coefficient, multiplied by the operator norm to power $N$, is integrable when
+
+$$
+h>8\sqrt{2q_0}(N+2nq_0),
+$$
+
+conditional on identifying the constructed operator with the actual lowest-K-type coefficient. The source's stipulated gap exceeds this threshold.
+
+The intuition is that a large weight gap suppresses growth faster than the group can supply new volume. Nonnegative unfolding transfers the weighted coefficient integral to a Bessel packet. Its nonzero finite squared norm, however, also requires the genuine nonvanishing and chart inputs. Compact reproduction, multiplicity one and arithmetic sections transfer the estimate to the folding datum. None follows merely from the determinant inequality.
+
+[Weighted decay and folding reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/664) records the conventional derivations and their exact remaining premises. This is conditional analytic progress, not independent closure of all the Bessel hypotheses.
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
@@ -269,7 +297,7 @@ For any hypothetical zero with real part $\beta>1/2$, choose $1/2<\theta<\beta$ 
 
 The mechanisms above are documented in protected MATHFORGE records. In particular, the finite-field density formula, discriminant gluing classification, symmetry-weighted mass transfer, scalar error algebra, frame dimension inequality and conditional derivative contradiction have conventional mathematical derivations. The numerical checks accompanying them are supplementary diagnostics, not proof of a universal theorem.
 
-The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the quantitative Bessel nonvanishing, differential-density, orbit-decay and coefficient-cap estimates, and the weighted Bessel decay, compact reproduction and multiplicity estimates supplying the reconstructed absolute-convergence implication, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
+The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the quantitative Bessel nonvanishing, differential-density, orbit-decay and coefficient-cap estimates, the actual lowest-K coefficient identification, Bessel packet nonvanishing, multiplicity-one, chart and arithmetic section inputs underlying the reconstructed weighted-decay and absolute-convergence implications, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
 
 ## What GCL has actually checked
 
