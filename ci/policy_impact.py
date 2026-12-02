@@ -362,6 +362,8 @@ def shard_impacts(paths: list[str]) -> tuple[list[str], list[str]]:
 QUEUE_PICKUP_INPUTS = {
     "AGENTS.md", "docs/operations/GCL_QUEUE_PICKUP_SEMANTICS.md",
     "ci/gcl_queue_class_cutover.py", "ci/test_gcl_queue_class_cutover.py",
+    "ci/gcl_solve_board_status.py", "ci/test_gcl_solve_board_status.py",
+    ".github/workflows/gcl-solve-board-status.yml",
     "governance/erdos_catalogue/ROLLING_RESEARCH_024.json",
 }
 QUEUE_ERDOS_INPUTS = {

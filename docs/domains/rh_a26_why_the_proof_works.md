@@ -189,6 +189,33 @@ The extra terms only involve shorter index gaps. In increasing gap order the tra
 
 [Quotient measures and tensor factorization](https://github.com/grandchallenge/MATHFORGE/pull/659) · [Local Bessel pin and actual stabilizer chart](https://github.com/grandchallenge/MATHFORGE/pull/660).
 
+### B continued. Why the infinite overlap sum is legitimate
+
+An overlap formula involves infinitely many orbit integrals. Even if each integral exists, exchanging their order requires a summable bound on their absolute sizes.
+
+The source first removes the hyperbolic flag pairs and one negative vector from the Hermitian space. They exhaust its negative signature at every real place. The orthogonal residual space therefore has a positive-definite rational trace form. Its projected arithmetic lattice has only finitely many isometries: an isometry must send each lattice basis vector to one of finitely many vectors of the same length. The full stabilizer need not be finite; its residual action is finite modulo the prescribed unipotent subgroup.
+
+For each fixed arithmetic setting, the source labels the preimages of a Poincaré-series index by a finite set of such residual representatives and lattice labels. Equality of two labels implies equality of the original double-coset term and then of its transversal representative. If the resulting fibre bound is $M$, nonnegative weights satisfy
+
+$$
+\sum_i G(\phi(i))\le M\sum_\delta G(\delta).
+$$
+
+This is a finite-multiplicity bound for a fixed setting, not a uniform bound as the arithmetic parameters grow.
+
+The analytic step is different. Finite orthonormal coordinate columns majorize a vector norm by the sum of the absolute scalar coordinates, with coefficient one. For a scalar column $P$, a compact reproduction estimate and a quotient integrability condition give the folding bound
+
+$$
+\sum_{\delta\in D}|P(\delta x)|
+\le a\,m(x)\int_F |P(y)|\,dy.
+$$
+
+Here $D$ is a rational coset transversal, $F$ a subgroup fundamental domain, and $m(x)$ counts the maximal local overlap of translates of the compact reproducing set. This function is finite at each point but need not be uniformly bounded. The weighted integral of the second column against $m$ must be finite. Unfolding the resulting nonnegative product and applying the arithmetic fibre bound controls the sum of all the absolute orbit integrals. The argument uses nonnegative integration before it exchanges any conditionally convergent complex terms.
+
+**Why it matters:** this reconstructs the actual absolute-convergence implication, including its arithmetic finite-fibre mechanism. It still requires the genuine weighted Bessel decay, compact reproduction and multiplicity estimates supplying the folding hypothesis. It does not establish family-uniform near-orthogonality.
+
+[Finite Levi fibres and slab convergence](https://github.com/grandchallenge/MATHFORGE/pull/662).
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
@@ -242,11 +269,11 @@ For any hypothetical zero with real part $\beta>1/2$, choose $1/2<\theta<\beta$ 
 
 The mechanisms above are documented in protected MATHFORGE records. In particular, the finite-field density formula, discriminant gluing classification, symmetry-weighted mass transfer, scalar error algebra, frame dimension inequality and conditional derivative contradiction have conventional mathematical derivations. The numerical checks accompanying them are supplementary diagnostics, not proof of a universal theorem.
 
-The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the quantitative Bessel nonvanishing, differential-density, orbit-decay, coefficient-cap and absolute-convergence estimates underlying the reconstructed local pin and stabilizer, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
+The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the quantitative Bessel nonvanishing, differential-density, orbit-decay and coefficient-cap estimates, and the weighted Bessel decay, compact reproduction and multiplicity estimates supplying the reconstructed absolute-convergence implication, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
 
 ## What GCL has actually checked
 
-The four foundations have passed targeted original-source compilation, axiom checks and selected kernel replay. The direct Lemma K composition has an incomplete full local replay on CHAD; see the live audit for the latest execution state. The downstream route has been traced to the five actual headline declarations; the analytic bridge reconstructions above are admitted as bounded mathematical audit contributions, but independent reconstruction of all analytic estimates and full local downstream kernel verification are not yet established. External full-proof verification is a distinct and stronger form of evidence than source tracing alone.
+The four foundations have passed targeted original-source compilation, axiom checks and selected kernel replay. The original Lemma K dependency closure has now compiled successfully on CHAD, the exact four-input joined theorem has been checked with only the three standard classical axioms, and separate target kernel replay has passed. The complete 27,910-module artifact reconciliation is retained in [MATHFORGE PR #661](https://github.com/grandchallenge/MATHFORGE/pull/661). This is target-level verification, not full RH/GRH kernel verification. The downstream route has been traced to the five actual headline declarations; the analytic bridge reconstructions above are admitted as bounded mathematical audit contributions, but independent reconstruction of all analytic estimates and full local downstream kernel verification are not yet established. External full-proof verification is a distinct and stronger form of evidence than source tracing alone.
 
 The plates are schematic explanations of the submitted proof, with exact finite illustrations where specified. Their figures are vector graphics, not measured datasets. They make no new proof or certification claim.
 
