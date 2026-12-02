@@ -1,0 +1,40 @@
+{
+  "record_type": "ERDOS_PV_D_ADMISSION_CUSTODY_BINDING/1",
+  "assignment_id": "ERDOS-PV-0562-D",
+  "problem_id": 562,
+  "phase": "D",
+  "claim_sha": "e1fc09a0f4d91c2d358b169c15c7cfaf6b19eeed",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "610b492566fd1ebaf5a156c39fe26850a0f492f18923e607175c9e719e281f5c",
+  "protected_evidence_pr": 3899,
+  "protected_evidence_head": "b4beb015bf2096634558ff033b28293d3e620640",
+  "protected_evidence_merge_commit": "9c0c2b617a9c9afb359177618f6ec45915312c0f",
+  "protected_source_and_artifact_blob_ids": {
+    "docs/archives/results.md": "03704b2a7e250f4120c79cfca40a4250217b72ab",
+    "docs/erdos/index.md": "89fdf74b0b0072ddaa565979d60fe3c579297040",
+    "docs/erdos/proof-verification-0562.md": "b8c3ccd130633872fea6f59e1d1b3cfd9ae789b4",
+    "governance/erdos_proof_verification/coverage/cohorts/0501-0600.json": "c3515bab8ca8b2a09c977ec59a89625ea32cdf65",
+    "governance/erdos_proof_verification/evidence/0562/C_CLAIM_RELEASE_001.json": "ef7ed97ea1048c0e68c8da04228e413349254620",
+    "governance/erdos_proof_verification/evidence/0562/D_DOCUMENTARY_ADMISSION_001.md": "96b2150acbbe36bc1a4468ef23177286a75ead23",
+    "governance/erdos_proof_verification/evidence/0562/D_DOCUMENTARY_REVIEW_001.json": "fe0e75967a9c3c36195b6eb9ae6bbf3d3d4ea50e",
+    "governance/erdos_proof_verification/evidence/0562/D_EDITORIAL_ADVERSARIAL_REVIEW_001.md": "eb269b32644080b1450a183a2edb0bd33d1441a7",
+    "governance/erdos_proof_verification/evidence/0562/D_RETURN_BINDING_001.json": "361761bc25ce239dd417cd2ba0adf5501d9de059"
+  },
+  "exact_readback_capture": "a9f6059a34094544ac890cdd3a7fc37d",
+  "unique_result_url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3256#issuecomment-7264407334",
+  "unique_result_sha256": "3dafe9b80084be83b300a3fb9c5bff0dd7ef95e89310c1bafb13db9603c4567f",
+  "unique_result_count": 1,
+  "public_page": {
+    "url": "https://grandchallenge.ai/MATH-PROGRAMME/erdos/proof-verification-0562/",
+    "http_status": 200,
+    "html_sha256": "4ef16b12f1438cb0da6920801533499806103f038f0a2eff06d4dd5e35577859",
+    "source_sha256": "0e2ea81276cbd992de89be086d3cd32b471518bf65d53c43987bd6f9f9854b36",
+    "readback_capture": "11fa58f86fcd44b5b57e14ce916cd9c7",
+    "content_match": true
+  },
+  "original_problem_status": "OPEN",
+  "full_conjecture_proved": false,
+  "original_provider_environment_replayed": false,
+  "mathcert_certified": false,
+  "release_state": "PENDING_EXACT_PROTECTED_CUSTODY_MERGE_AND_AUTHENTICATED_READBACK"
+}

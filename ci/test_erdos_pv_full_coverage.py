@@ -96,6 +96,14 @@ class CoverageTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         v.validate_row(bad,self.source[n-1],cohort['phase_issues'])
 
+    def test_562_d_public_custody_required(self):
+        cohort=v.read('governance/erdos_proof_verification/coverage/cohorts/0501-0600.json')
+        row=cohort['items'][61]
+        v.validate_row(row,self.source[561],cohort['phase_issues'])
+        for changes in ({'protected_admission_ref':None},{'evidence_refs':[]},{'work_status':'VERIFIED_BOUNDED'}):
+            bad=copy.deepcopy(row);bad['stage_work_items']['D'].update(changes)
+            with self.assertRaises(ValueError):v.validate_row(bad,self.source[561],cohort['phase_issues'])
+
     def test_562_c_exact_native_admission_required(self):
         cohort=v.read('governance/erdos_proof_verification/coverage/cohorts/0501-0600.json')
         row=cohort['items'][61]
@@ -220,7 +228,7 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(row['scope'],'OPEN_BOUNDED_LEMMA_ONLY')
         self.assertEqual(row['closure_status'],'IN_PROGRESS')
         self.assertEqual(row['mathcert_status'],'NOT_SUBMITTED')
-        self.assertEqual(row['stage_work_items']['D']['work_status'],'UNEXECUTED')
+        self.assertIn(row['stage_work_items']['D']['work_status'],('UNEXECUTED','VERIFIED_BOUNDED'))
         r=v.read('governance/erdos_proof_verification/evidence/0561/C_LEAN_CORE_REPLAY_001.json')
         self.assertEqual(len(r['axioms']),11)
         self.assertEqual(len(r['types_sha256']),11)

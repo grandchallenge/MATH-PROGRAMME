@@ -73,7 +73,7 @@ def validate_five_source_scope(row, root=ROOT):
            and stage['blocker']==(None if expected_selected else r['critical_role_pass']['finding'])
            and row['closure_status']==(
                'ADMITTED_BOUNDED_COMPLETE'
-               if n==560 and row['stage_work_items']['D']['work_status']=='PROTECTED_ADMITTED'
+               if n in (560,562) and row['stage_work_items']['D']['work_status']=='PROTECTED_ADMITTED'
                else ('IN_PROGRESS' if expected_selected else 'BLOCKED_WITH_EVIDENCE'))
            and r['selected_phase_B_queue_issue']==(3230 if expected_selected else None)
            and r['scope_review']==('SOURCE_READY_FOR_BOUNDED_VERIFICATION' if expected_selected
@@ -409,7 +409,8 @@ def validate_five_source_scope(row, root=ROOT):
                    and row['closure_status']=='IN_PROGRESS'
                    and row['mathcert_status']=='NOT_SUBMITTED'
                    and row['certification_ref'] is None
-                   and row['stage_work_items']['D']['work_status']=='UNEXECUTED',
+                   and (row['stage_work_items']['D']['work_status']=='UNEXECUTED'
+                        or (v['work_status']=='PROTECTED_ADMITTED' and row['stage_work_items']['D']['work_status']=='VERIFIED_BOUNDED')),
                    'problem 561 C: false scope, review or protected admission')
             for name,digest in expected.items():
                 ensure(hashlib.sha256((root/prefix/name).read_bytes()).hexdigest()==digest,
@@ -643,6 +644,59 @@ def validate_five_source_scope(row, root=ROOT):
                         'overlap_without_loopless'}
                    and all(c['exit_code']!=0 for c in replay['hostile'].values()),
                    'problem 560 C: exact kernel-source, hostile or claim boundary drift')
+        if n==562 and later=='D' and v['work_status']=='PROTECTED_ADMITTED':
+            prefix='governance/erdos_proof_verification/evidence/0562/'
+            page='docs/erdos/proof-verification-0562.md'
+            cp=prefix+'D_PROTECTED_CUSTODY_BINDING_001.json'
+            c=read(cp,root);d=read(prefix+'D_DOCUMENTARY_REVIEW_001.json',root)
+            ensure(v['protected_admission_ref']=='grandchallenge/MATH-PROGRAMME@9c0c2b617a9c9afb359177618f6ec45915312c0f'
+                   and cp in evidence and page in row['closure_evidence_refs']
+                   and row['closure_status']=='ADMITTED_BOUNDED_COMPLETE'
+                   and c.get('assignment_id')=='ERDOS-PV-0562-D'
+                   and c.get('claim_sha')=='e1fc09a0f4d91c2d358b169c15c7cfaf6b19eeed'
+                   and c.get('protected_evidence_pr')==3899
+                   and c.get('protected_evidence_head')=='b4beb015bf2096634558ff033b28293d3e620640'
+                   and c.get('protected_evidence_merge_commit')=='9c0c2b617a9c9afb359177618f6ec45915312c0f'
+                   and c.get('unique_result_count')==1
+                   and c.get('unique_result_sha256')=='3dafe9b80084be83b300a3fb9c5bff0dd7ef95e89310c1bafb13db9603c4567f'
+                   and c.get('original_problem_status')=='OPEN'
+                   and all(c.get(k) is False for k in ('full_conjecture_proved','mathcert_certified','original_provider_environment_replayed'))
+                   and d.get('finite_lower_bound_unconditional') is True
+                   and d.get('finite_ramsey_existence_kernel_proved') is True,
+                   '562 D: exact custody or mathematical scope drift')
+            pub=c['public_page'];raw=(root/page).read_bytes()
+            ensure(pub.get('http_status')==200 and pub.get('content_match') is True
+                   and pub.get('url')=='https://grandchallenge.ai/MATH-PROGRAMME/erdos/proof-verification-0562/'
+                   and pub.get('source_sha256')==hashlib.sha256(raw).hexdigest()==d['source_refs'][page]['sha256']
+                   and pub.get('html_sha256')=='4ef16b12f1438cb0da6920801533499806103f038f0a2eff06d4dd5e35577859'
+                   and 'proof-verification-0562.md' in (root/'docs/erdos/index.md').read_text(),
+                   '562 D: public evidence missing or changed')
+        if n==561 and later=='D' and v['work_status'] in admitted:
+            prefix='governance/erdos_proof_verification/evidence/0561/'
+            required={prefix+x for x in ('D_DOCUMENTARY_ADMISSION_001.md','D_DOCUMENTARY_REVIEW_001.json','D_EDITORIAL_ADVERSARIAL_REVIEW_001.md','D_RETURN_BINDING_001.json')}
+            d=read(prefix+'D_DOCUMENTARY_REVIEW_001.json',root);ret=read(prefix+'D_RETURN_BINDING_001.json',root)
+            page='docs/erdos/proof-verification-0561.md'
+            ensure(v['work_status']=='VERIFIED_BOUNDED' and v['protected_admission_ref'] is None
+                   and set(evidence)==required and v['review_status']=='ROLE_SCOPED_CRITICAL_PASS'
+                   and v['semantic_equivalence_receipt']==prefix+'D_DOCUMENTARY_ADMISSION_001.md'
+                   and v['adversarial_review_receipt']==prefix+'D_EDITORIAL_ADVERSARIAL_REVIEW_001.md'
+                   and v['blocker']=='FORMALIZATION_WORK_REQUIRED__GRAPH_FACTOR_AND_PRECURSOR_CLAIMS'
+                   and d.get('assignment_id')=='ERDOS-PV-0561-D'
+                   and d.get('claim_sha')==ret.get('claim_sha')=='18293520f822955bb3b61a5e4d1344adf570fc57'
+                   and d.get('source_issue_body_sha256')==ret.get('source_issue_body_sha256')==row['source_issue_body_sha256']
+                   and ret.get('return_comment_id')==7326616939
+                   and ret.get('return_body_sha256')=='28171bfcd65b5fbb1103729f4bf77b6ee182efb4d0c38984399897cf4ec6a37c'
+                   and d.get('original_problem_status')=='OPEN' and d.get('audited_lean_declarations')==11
+                   and all(d.get(k) is False for k in ('full_graph_factor_formalized','full_you_theorem_1_2_verified','mathcert_certified','external_independent_review','publication_verified','cohort_complete'))
+                   and d.get('local_mkdocs_build',{}).get('exit_code')==0
+                   and d['local_mkdocs_build'].get('content_match') is True,
+                   '561 D: documentary scope, return or premature promotion drift')
+            ensure(page in d['source_refs'] and 'proof-verification-0561.md' in (root/'docs/erdos/index.md').read_text(), '561 D: public document missing')
+            for path,ref in d['source_refs'].items():
+                resolved=(root/path).resolve()
+                ensure(resolved.is_relative_to(root.resolve()) and resolved.is_file(),'561 D: missing source')
+                if path not in ('docs/erdos/index.md','docs/archives/results.md'):
+                    ensure(hashlib.sha256(resolved.read_bytes()).hexdigest()==ref['sha256'],'561 D: source byte drift')
         if n==560 and later=='D' and v['work_status'] in admitted:
             prefix='governance/erdos_proof_verification/evidence/0560/'
             required={prefix+name for name in (

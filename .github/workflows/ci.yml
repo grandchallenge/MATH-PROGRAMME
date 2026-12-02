@@ -124,6 +124,9 @@ jobs:
       - name: Verify two-class source/pickup separation and fail-closed views
         if: needs.impact.outputs.queue_pickup == 'true'
         run: python3 ci/test_gcl_queue_class_cutover.py
+      - name: Verify Solve board status projection
+        if: needs.impact.outputs.queue_pickup == 'true'
+        run: python3 ci/test_gcl_solve_board_status.py
       - name: Validate accepted Compendium publication boundary (positive and hostile)
         if: needs.impact.outputs.queue_erdos == 'true'
         run: python3 ci/test_erdos_compendium_publication_gate.py

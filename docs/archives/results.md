@@ -36,3 +36,5 @@ These are supporting records, not necessarily current research instructions or c
 - [Erdős problem 2: finite covering-system periodicity verification](../erdos/proof-verification-0002.md)
 
 - [Erdős problem 562: finite Ramsey existence and lower bound](../erdos/proof-verification-0562.md)
+
+- [Erdős problem 561: conditional star-forest factor gate](../erdos/proof-verification-0561.md)
