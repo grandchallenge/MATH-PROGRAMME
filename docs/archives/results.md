@@ -30,3 +30,11 @@ These are supporting records, not necessarily current research instructions or c
 - [LOG-GCD Prior-Art Audit](../LOG_GCD_PRIOR_ART_AUDIT.md)
 - [Poincaré Reconstruction Research Guide](../POINCARE_RECONSTRUCTION_RESEARCH_GUIDE.md)
 - [Groebner Applications Manifest](../GROBNER_APPLICATIONS_MANIFEST.md)
+
+- [Erdős problem 27: verification of the published disproof](../erdos/proof-verification-0027.md)
+
+- [Erdős problem 2: finite covering-system periodicity verification](../erdos/proof-verification-0002.md)
+
+- [Erdős problem 562: finite Ramsey existence and lower bound](../erdos/proof-verification-0562.md)
+
+- [Erdős problem 561: conditional star-forest factor gate](../erdos/proof-verification-0561.md)

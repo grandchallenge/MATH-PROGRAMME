@@ -1,0 +1,30 @@
+{
+  "record_type": "ERDOS_PV_A_ADMISSION_CUSTODY_BINDING/1",
+  "assignment_id": "ERDOS-PV-0003-A",
+  "problem_id": 3,
+  "phase": "A",
+  "protected_evidence_pull_request": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3830",
+  "protected_evidence_merge_commit": "7ce1ac7d8c765bda262869931181df00d706d499",
+  "protected_evidence_head": "8df436c340d47e08d6c1447a19357bf0a3b55ddd",
+  "protected_source_and_artifact_blob_ids": {
+    "ci/test_erdos_pv_result_contract.py": "b8aba40c1466003c43fc6b0be7c1132eb2d61a92",
+    "governance/erdos_proof_verification/coverage/cohorts/0001-0100.json": "c2f52477dd2235aee1b878403e5661f99921f6b4",
+    "governance/erdos_proof_verification/evidence/0003/A_RETURN_BINDING_001.json": "735b5cb3b9676080da27109a737e71b02568cbb1",
+    "governance/erdos_proof_verification/evidence/0003/A_SOURCE_AND_DRIFT_REVIEW_001.md": "7bd305fa498ec6e09d011efc1371224cdcc23a70",
+    "governance/erdos_proof_verification/evidence/0003/A_SOURCE_SCOPE_RECONCILIATION_001.json": "8a25dfb508fd7a5323bf2654af04e9b7e6afa47a"
+  },
+  "current_main": "c33097a602893c260900c49ef2ccd5501c1eb584",
+  "ancestry": "AUTHENTICATED_GITHUB_COMPARE_MERGE_BASE_EQUALS_ADMISSION__LOCAL_SHALLOW_HISTORY",
+  "claim_actor": "fyremael",
+  "claim_sha": "5c1901a8fc49a9ab4184a6fa60ab11d0a74f42cd",
+  "claim_ref": "refs/heads/gcl-pv-claims/ERDOS-PV-0003-A",
+  "source_issue_body_sha256": "09b1302a7ca7ab4307c3df22ac31b3acc3889b7615aa823c6ed9e642bfa1f443",
+  "unique_result": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3212#issuecomment-7219808821",
+  "unique_result_sha256": "f052d5f4969dc756cc6b370017cd3f6e74d223cf41948fc483b0943deab59177",
+  "advisory_job_140540512261": "CANCELLED_OPERATOR_INDEX_REFRESH_AFTER_REPORT_PUBLICATION",
+  "source_conflict_remains": true,
+  "triage_decision": "PENDING",
+  "oai26_handoff": "https://github.com/grandchallenge/MATHFORGE/issues/329#issuecomment-7219842518",
+  "mathcert_certified": false,
+  "release_state": "PENDING_EXACT_PROTECTED_CUSTODY_MERGE_AND_AUTHENTICATED_READBACK"
+}

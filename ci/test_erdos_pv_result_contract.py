@@ -46,9 +46,16 @@ class E2ELifecycleTests(unittest.TestCase):
     def test_main_census_unmodified(self):
         result = queue.validate()
         self.assertEqual(result["individual_problems"], 1221)
-        # One original canary and one separately protected, bounded #560 record.
-        # Neither denotes proof of an open conjecture.
-        self.assertEqual(result["substantive_terminal_count"], 2)
+        # Terminal count grows with protected bounded closure, not certification.
+        rows = [r for c in queue.read(queue.REG)["cohorts"] for r in queue.read(c["packet"])["items"]]
+        terminals = [r for r in rows if r["closure_status"] == "ADMITTED_BOUNDED_COMPLETE"]
+        self.assertEqual(result["substantive_terminal_count"], len(terminals))
+        self.assertTrue({1, 27, 560}.issubset({r["problem_id"] for r in terminals}))
+        for r in terminals:
+            stage = r["stage_work_items"]["D"]
+            self.assertEqual(stage["work_status"], "PROTECTED_ADMITTED")
+            self.assertRegex(stage["protected_admission_ref"], r"^grandchallenge/MATH-PROGRAMME@[0-9a-f]{40}$")
+            self.assertTrue(r["closure_evidence_refs"])
         self.assertEqual(self.row["closure_status"], "ADMITTED_BOUNDED_COMPLETE")
         self.assertEqual(self.row["stage_work_items"]["D"]["protected_admission_ref"], "grandchallenge/MATH-PROGRAMME@bcad3e1b206674fbe090d29496fab75876629241")
 
@@ -125,7 +132,11 @@ class E2ELifecycleTests(unittest.TestCase):
                         in ("UNEXECUTED","EVIDENCE_BLOCKED")
                     and second["triage_decision"]!="PENDING")
         self.assertEqual(queue.permitted(second,"C"),expected_C)
-        self.assertFalse(queue.permitted(second,"D"))
+        expected_D = (second["stage_work_items"]["C"]["work_status"] == "PROTECTED_ADMITTED"
+                      and bool((second["stage_work_items"]["C"].get("protected_admission_ref") or "").startswith("grandchallenge/MATH-PROGRAMME@"))
+                      and second["stage_work_items"]["D"]["work_status"] in ("UNEXECUTED","EVIDENCE_BLOCKED")
+                      and second["triage_decision"] != "PENDING")
+        self.assertEqual(queue.permitted(second,"D"),expected_D)
         # A later source receipt must not make all 100 items globally ready.
         self.assertFalse(queue.permitted(self.cohort["items"][2],"B"))
 
@@ -136,8 +147,10 @@ class E2ELifecycleTests(unittest.TestCase):
                         for row in self.cohort["items"])
         self.assertGreaterEqual(completed_A,1)
         self.assertLess(completed_A,100)
-        self.assertEqual(self.cohort["items"][2]["stage_work_items"]["A"]["work_status"],
-                         "UNEXECUTED")
+        # The next source audit may legitimately finish while the cohort stays open.
+        # Require at least one actually unexecuted source child, not a frozen ID.
+        self.assertTrue(any(row["stage_work_items"]["A"]["work_status"] == "UNEXECUTED"
+                            for row in self.cohort["items"]))
 
 
 if __name__ == "__main__":

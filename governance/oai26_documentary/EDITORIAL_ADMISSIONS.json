@@ -19,10 +19,10 @@
     },
     {
       "family_id": "003",
-      "manuscript_sha256": "6db924e9084e5a6df2ef2fca34438c87178cd348de8aefbcdf017b35f9e27b2b",
+      "manuscript_sha256": "bf0ada32aec6f8e5cea7a069fa72edcb04836013c4d5f17f3748349c83639714",
       "source_audit_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/reviews/003_SOURCE_PDF_AUDIT_20261031.md",
-      "critic_evidence_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/reviews/003_EDITORIAL_CRITIC_20261031.md",
-      "protected_admission_url": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/2957"
+      "critic_evidence_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/reviews/003_VERIFICATION_EXPOSITION_CRITIC_20261124.md",
+      "protected_admission_url": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3731"
     },
     {
       "family_id": "004",
@@ -46,11 +46,18 @@
       "protected_admission_url": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/2967"
     },
     {
+      "family_id": "008",
+      "manuscript_sha256": "2de6736b4fb694323bb41c0df9596466187dd474a39d97ba409e5a947e3a77e1",
+      "source_audit_url": "https://github.com/grandchallenge/MATHFORGE/blob/a1b62de5ae52debe981a2f2855407a0078016e25/sources/OPENAI-MATH-2026/reviews/WP04_F008_ADVERSARIAL_MATHEMATICAL_REVIEW.md",
+      "critic_evidence_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/reviews/008_011_VERIFICATION_EXPOSITION_CRITIC_20261125.md",
+      "protected_admission_url": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3740"
+    },
+    {
       "family_id": "011",
-      "manuscript_sha256": "5ee119cc587d62e02fe8fd698452c3ae7339cd3aee81743c4e1fadfd3dde4855",
+      "manuscript_sha256": "aa0470408ce90b9f77b7bf49b47cbcb724760f29b6a30f1debd25554440da072",
       "source_audit_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/reviews/011_SOURCE_CRITIC_20261101.md",
-      "critic_evidence_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/reviews/011_SOURCE_CRITIC_20261101.md",
-      "protected_admission_url": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/2983"
+      "critic_evidence_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/reviews/008_011_VERIFICATION_EXPOSITION_CRITIC_20261125.md",
+      "protected_admission_url": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3740"
     },
     {
       "family_id": "013",
@@ -208,10 +215,10 @@
     },
     {
       "family_id": "079",
-      "manuscript_sha256": "28041cdbdc70248b1e104e3277e1ebd6035d4f4d40e30ec4f4693e5452eac74e",
-      "source_audit_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/reviews/079_SOURCE_CRITIC_20261103.md",
-      "critic_evidence_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/reviews/079_SOURCE_CRITIC_20261103.md",
-      "protected_admission_url": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3102"
+      "manuscript_sha256": "83cd9e9e3250fe6b17df4144318d0df288dd7b767fe3feea0932da3a38085658",
+      "source_audit_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/NOVEMBER_24_SOURCE_DELTA.json",
+      "critic_evidence_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/reviews/NOVEMBER_24_RELEASE_EDITORIAL_CRITIC.md",
+      "protected_admission_url": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3745"
     },
     {
       "family_id": "081",
@@ -254,6 +261,27 @@
       "source_audit_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/reviews/087_SOURCE_CRITIC_20261103.md",
       "critic_evidence_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/reviews/087_SOURCE_CRITIC_20261103.md",
       "protected_admission_url": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3113"
+    },
+    {
+      "family_id": "378",
+      "manuscript_sha256": "0074c941ec577a1012b2fca29e82179f7310fde583d9c25456627d0911689ca4",
+      "source_audit_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/NOVEMBER_24_SOURCE_DELTA.json",
+      "critic_evidence_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/reviews/NOVEMBER_24_RELEASE_EDITORIAL_CRITIC.md",
+      "protected_admission_url": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3745"
+    },
+    {
+      "family_id": "379",
+      "manuscript_sha256": "67022d6bbc292e7831189a2c65038317b4af7756987dd829abad9cf1c0ee2d26",
+      "source_audit_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/NOVEMBER_24_SOURCE_DELTA.json",
+      "critic_evidence_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/reviews/379_MATRIX_REPLAY_EDITORIAL_CRITIC_20261125.md",
+      "protected_admission_url": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3757"
+    },
+    {
+      "family_id": "380",
+      "manuscript_sha256": "4ccb4354b18f2ed2f66603529076ee9dc8ec9c4d834b36fee59de973f5822894",
+      "source_audit_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/NOVEMBER_24_SOURCE_DELTA.json",
+      "critic_evidence_url": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/reviews/NOVEMBER_24_RELEASE_EDITORIAL_CRITIC.md",
+      "protected_admission_url": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3745"
     }
   ],
   "claim_boundary": "MANUSCRIPT_PRESENCE_AND_RENDER_SUCCESS_DO_NOT_IMPLY_EDITORIAL_ADMISSION_OR_MATHEMATICAL_CERTIFICATION"

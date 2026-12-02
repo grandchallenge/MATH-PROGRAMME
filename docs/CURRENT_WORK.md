@@ -4,12 +4,16 @@
 
 Some projects aim to prove long-standing conjectures. Others try to understand exactly why an attempted proof is incomplete, or to find out what a mathematical model can reliably predict. A careful negative result or a precisely identified gap can be useful progress even when the central problem remains unsolved.
 
-## Categorical statistical mechanics — CSM-001
+## Research snapshot · 28 November 2026
 
-The newly approved [CSM-001 research programme](campaigns/CSM_001.md) asks how statistical mechanics can be represented through compositional mathematics, and which equilibrium properties survive coarse-graining and thermodynamic limits. The first finite weighted-kernel examples and an exact Ising-chain check are established mathematics used to calibrate the framework, **not** a new theorem. A new Gibbsian preservation or obstruction theorem remains an open research target. [Follow the authoritative CSM tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/3136).
+- **Computational complexity:** A polynomial-time native program constructs canonical witnesses for a specified planted family. A general classical resource lower bound remains open. [Evidence record](https://github.com/grandchallenge/MATHSOLVE/pull/1308).
+- **Condensed mathematics:** The canonical all-integer-shifts comparison for genuine free solid objects is unconditional and protected-integrated. Independent source-semantic and mathematical reviews remain open; the Liquid Tensor-class capstone is separate. [Research dispatch](dispatches/001-derived-solidity.md) · [Evidence record](https://github.com/grandchallenge/MATH-PROGRAMME/pull/3866).
+- **Statistical mechanics:** Constrained block comparison gives continuity and uniqueness conditions. A separate full-support example has a fixed conditional phase gap of 1/32. General conservation sectors and constrained block coupling remain open. [Evidence record](https://github.com/grandchallenge/MATH-PROGRAMME/pull/3763).
+- **Combinatorics:** A sharper exceptional-edge cap and frontier constraints narrow candidate counterexamples. The joint residual lower-bound hypothesis and full problem remain open. [Evidence record](https://github.com/grandchallenge/MATH-PROGRAMME/pull/3748).
+- **Structural capacity:** Graded promotion and a sharp capacity ceiling hold within a specified model; a four-variable counterexample limits an affine criterion. No model-independent superpolynomial lower bound is established. [Evidence record](https://github.com/grandchallenge/MATHSOLVE/pull/1310).
+- **Arithmetic and analysis:** Recent explanatory work examines the origin of exceptional arithmetic centres in a proposed Riemann-hypothesis argument. Uniform rank and tower-descent obligations remain unresolved. [Evidence record](https://github.com/grandchallenge/MATH-PROGRAMME/pull/3762).
 
-
-Research changes quickly. The links below lead to the original work and its latest recorded status. A completed work package is not necessarily a solved mathematical problem.
+Explore the [CSM programme](campaigns/CSM_001.md), [PNP-ABOVE](pnp_above/index.md) and [OpenAI Mathematics 2026 compendium](oai26/index.md). A completed work package is not necessarily a solved mathematical problem. These selected milestones are not independent certifications. The older profiles below provide historical context, not a live task list.
 
 <a id="bsd-001--literal-p2-inverse-limit-replay"></a>
 
@@ -61,15 +65,23 @@ The first GCL work package records a magic-square calibration, a source-pinned c
 
 [Explore the PNP-ABOVE documentary](pnp_above/index.md) · [Read the technical record](pnp_above/technical.md) · [Follow the Solve-owned research obligation](https://github.com/grandchallenge/MATHSOLVE/issues/1136)
 
+## Structural Capacity Calculus
+
+Why can one multiplication resolve sixty-four logical pairings while eight independent pairings require eight? SCC investigates the algebra of reusable structure and the possibility of a classical conservation law.
+
+[**Read the illustrated research chapter: eight mathematical plates, worked proofs and obstructions**](scc.md) · [Follow the live SCC research tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309). The author-derived promotion and syzygy laws have bounded exact regression support; no unrestricted lower bound has been proved.
+
 ## Other investigations worth following
 
 ### Condensed mathematics
 
 This area studies ways of organizing topological and algebraic objects so that difficult operations behave more reliably. GCL has formalized particular mathematical steps and is working on further claims and independent review. A previously highlighted finite-stage assignment, [#662](https://github.com/grandchallenge/MATH-PROGRAMME/issues/662), is **complete**; it should not be mistaken for an unfinished task.
 
-The current questions include [separation at a one-point component](https://github.com/grandchallenge/MATH-PROGRAMME/issues/1162) and [independent mathematical review](https://github.com/grandchallenge/MATH-PROGRAMME/issues/1222). These concern particular results and their assumptions, not the resolution of every problem in condensed mathematics.
+The CM5-R0 comparison now holds for all integer shifts in the pinned derived category. [Source-semantic review](https://github.com/grandchallenge/MATHFORGE/issues/644) and [independent certification](https://github.com/grandchallenge/MATHCERT/issues/375) remain outstanding. Earlier CM4 reviews are separate. The earlier [one-point product-functional separation assignment (#1162)](https://github.com/grandchallenge/MATH-PROGRAMME/issues/1162) is closed; this is a historical record, not a current review obligation.
 
 [Introduction for new readers](CONDENSED_MATHEMATICS_FOR_THE_PERPLEXED.md) · [Published mathematical result and qualifications](CMDG_CM4.md)
+
+The REACH study uses liquid mathematics to retain collision data in a renormalized free scalar field on the line. Its reader guide works through the nine mixed products missed by two separate interval patches. [What survives a collision?](campaigns/REACH_READER_GUIDE.md)
 
 ### The mathematics of fluid flow
 

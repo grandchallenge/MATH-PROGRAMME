@@ -6,10 +6,12 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from erdos_compendium import ACCEPTANCE, EDITORIAL, ROOT, build, load_admissions, load_batch_admissions, load_registry, manuscript
+from erdos_compendium import load_public_verification, pv_public_detail, pv_public_summary, pv_receipt_link
 from erdos_compendium_public_html_readback import protected_editorial_state, publication_state_matches
 
 REPO = "https://github.com/grandchallenge/MATH-PROGRAMME"
@@ -1346,6 +1348,57 @@ class EditorialGateTests(unittest.TestCase):
             self._build([self._admission(7, sha)] * 2)
         with self.assertRaisesRegex(ValueError, "legacy"):
             self._build([self._admission(1, "a"*64)])
+
+class PublicStatusTests(unittest.TestCase):
+    def setUp(self):
+        _, self.rows = load_registry()
+        self.records = load_public_verification(ROOT, self.rows)
+
+    def test_full_population_and_pilots(self):
+        self.assertEqual(set(self.records), set(range(1, 1222)))
+        self.assertEqual(sum(bool(r["pilot"]) for r in self.records.values()), 5)
+        self.assertIn("verified without certification", pv_public_summary(self.records[248]))
+        self.assertIn("omega\\<=Omega", pv_public_detail(self.records[248]))
+        self.assertIn("not submitted", pv_public_detail(self.records[248]))
+        self.assertIn("does not settle the original question", pv_public_detail(self.records[561]))
+
+    def test_duplicate_or_wrong_source(self):
+        bad = self.rows[:-1] + [self.rows[0]]
+        with self.assertRaises(ValueError):
+            load_public_verification(ROOT, bad)
+        bad = list(self.rows)
+        bad[0] = dict(bad[0], issue_body_sha256="wrong")
+        with self.assertRaises(ValueError):
+            load_public_verification(ROOT, bad)
+
+    def test_absent_receipt(self):
+        real = Path.is_file
+        with patch.object(Path, "is_file", lambda p: False if "BINARY_BLOCK_LEMMA_001.md" in str(p) else real(p)):
+            with self.assertRaisesRegex(ValueError, "absent receipt"):
+                load_public_verification(ROOT, self.rows)
+
+    def test_pointer_boundary(self):
+        self.assertEqual(pv_receipt_link("javascript:alert(1)", "bad"), "")
+        self.assertEqual(pv_receipt_link("governance/../secrets", "bad"), "")
+        self.assertEqual(pv_receipt_link("https://github.com/other/repo/issues/1", "bad"), "")
+
+    def test_every_generated_page_and_range_link(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            counts = build(output=out)
+            self.assertEqual(counts["problems"], 1221)
+            pages = list((out / "problems").glob("*.md"))
+            self.assertEqual(len(pages), 1221)
+            for n in range(1, 1222):
+                p = out / "problems" / f"{n:04d}.md"
+                content = p.read_text()
+                self.assertEqual(content.count("## Recorded proof-verification evidence"), 1)
+                self.assertIn("MATHCERT:", content)
+                self.assertIn("A checked auxiliary statement does not settle", content)
+                first = ((n - 1) // 100) * 100 + 1
+                table = (out / "catalogue" / f"{first:04d}-{first+99:04d}.md").read_text()
+                self.assertEqual(table.count(f"](../problems/{n:04d}.md)"), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -20,12 +20,17 @@ class DocumentaryCatalogueTest(unittest.TestCase):
 
     def test_exact_source_coverage_and_noncontiguous_ids(self):
         f = self.catalogue["families"]
-        self.assertEqual(len(f), 372)
-        self.assertEqual(sum(len(x["manuscripts"]) for x in f), 719)
+        self.assertEqual(len(f), 375)
+        self.assertEqual(sum(len(x["manuscripts"]) for x in f), 730)
+        new = [m for row in f for m in row["manuscripts"] if m.get("source_revision") == c.LATEST_PIN]
+        self.assertEqual(len(new), 11)
+        history = [m for row in f for m in row.get("historical_manuscripts", [])]
+        self.assertEqual(len(history), 1)
+        self.assertIn("VP-and-VNP-are-different-November-23", history[0]["pdf_path"])
         ids = {x["family_id"] for x in f}
         self.assertEqual(f[0]["family_id"], "001")
-        self.assertEqual(f[-1]["family_id"], "377")
-        self.assertEqual({f"{n:03d}" for n in range(1, 378)} - ids,
+        self.assertEqual(f[-1]["family_id"], "380")
+        self.assertEqual({f"{n:03d}" for n in range(1, 381)} - ids,
                          {"045", "061", "070", "123", "163"})
 
     def test_source_lock_stale_rejected(self):
@@ -72,13 +77,13 @@ class DocumentaryCatalogueTest(unittest.TestCase):
     def test_admission_fail_closed(self):
         j = json.loads(c.ADMISSIONS.read_text(encoding="utf-8"))
         admitted = c.load_admissions()
-        self.assertEqual(set(admitted), {'001', '002', '003', '004', '005', '006', '011', '013', '019', '022', '025', '029', '031', '035', '038', '040', '050', '051', '052', '059', '063', '067', '069', '071', '073', '074', '075', '077', '078', '079', '081', '082', '083', '085', '086', '087'})
+        self.assertEqual(set(admitted), {'001', '002', '003', '004', '005', '006', '008', '011', '013', '019', '022', '025', '029', '031', '035', '038', '040', '050', '051', '052', '059', '063', '067', '069', '071', '073', '074', '075', '077', '078', '079', '081', '082', '083', '085', '086', '087', '378', '379', '380'})
         self.assertEqual(admitted["001"]["manuscript_sha256"],
                          "fead8152dee7a70a702fb217166f27d1c7e5cea40183f5580e3a47bfd21092a8")
         self.assertEqual(admitted["002"]["manuscript_sha256"],
                          "30cb8d56240dcaf234cdfe3e05cfc21fda94f65bf53e0d4e55ddaa551161b5c2")
         self.assertEqual(admitted["003"]["manuscript_sha256"],
-                         "6db924e9084e5a6df2ef2fca34438c87178cd348de8aefbcdf017b35f9e27b2b")
+                         "bf0ada32aec6f8e5cea7a069fa72edcb04836013c4d5f17f3748349c83639714")
         self.assertEqual(admitted["004"]["manuscript_sha256"],
                          "d5c23e0a128d6836bd3de392ce861864c8afef44f6843593bc8a17354c9d9629")
         self.assertEqual(admitted["005"]["manuscript_sha256"],
@@ -86,7 +91,7 @@ class DocumentaryCatalogueTest(unittest.TestCase):
         self.assertEqual(admitted["006"]["manuscript_sha256"],
                          "84badb815c57a21a3a93386a9c99599b988401de7b441b7c39c6289f72da54cb")
         self.assertEqual(admitted["011"]["manuscript_sha256"],
-                         "5ee119cc587d62e02fe8fd698452c3ae7339cd3aee81743c4e1fadfd3dde4855")
+                         "aa0470408ce90b9f77b7bf49b47cbcb724760f29b6a30f1debd25554440da072")
         self.assertEqual(admitted["025"]["manuscript_sha256"],
                          "10400772409caa1d0427f90337b45ef9af7280d5b8237e383586e433c5f7567b")
         row = dict(family_id="007", manuscript_sha256="0"*64,
@@ -104,10 +109,10 @@ class DocumentaryCatalogueTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "oai26"
             stats = c.build(output_dir=out)
-            self.assertEqual(stats, dict(families=372, manuscript_paths=719,
-                                         editorial_drafts=54, editorially_admitted=36,
-                                         reference_only=282, generated_pages=373))
-            self.assertEqual(len(list((out / "families").glob("*.md"))), 372)
+            self.assertEqual(stats, dict(families=375, manuscript_paths=730,
+                                         editorial_drafts=53, editorially_admitted=40,
+                                         reference_only=282, generated_pages=376))
+            self.assertEqual(len(list((out / "families").glob("*.md"))), 375)
             self.assertTrue((out / "families/377.md").exists())
             admitted_page = (out / "families/001.md").read_text(encoding="utf-8")
             self.assertIn("EDITORIALLY_ADMITTED", admitted_page)
@@ -127,16 +132,28 @@ class DocumentaryCatalogueTest(unittest.TestCase):
             sixth_page = (out / "families/006.md").read_text(encoding="utf-8")
             self.assertIn("EDITORIALLY_ADMITTED", sixth_page)
             self.assertIn("NO_CERTIFICATION", sixth_page)
-            for n in ("007", "008", "009", "010", "012", "014", "016", "020", "024", "026", "028", "030", "032", "034", "036", "042", "046", "048", "056", "058", "060", "066", "068", "072", "076", "080", "084", "088", "090", "096", "102", "104", "108", "110", "112", "114", "116", "118", "120", "122", "124", "126", "128", "130", "132", "134", "136", "342", "376"):
+            for n in ("007", "009", "010", "012", "014", "016", "020", "024", "026", "028", "030", "032", "034", "036", "042", "046", "048", "056", "058", "060", "066", "068", "072", "076", "080", "084", "088", "090", "096", "102", "104", "108", "110", "112", "114", "116", "118", "120", "122", "124", "126", "128", "130", "132", "134", "136", "342", "376"):
                 page = (out / "families" / (n+".md")).read_text(encoding="utf-8")
                 self.assertIn("DRAFT_UNACCEPTED", page)
                 self.assertIn("NO_CERTIFICATION", page)
+            admitted_008 = (out / "families/008.md").read_text(encoding="utf-8")
+            self.assertIn("EDITORIALLY_ADMITTED", admitted_008)
+            self.assertIn("VERIFIED_WITHIN_EXPLICIT_SCOPE", admitted_008)
+            self.assertIn("NO_CERTIFICATION", admitted_008)
             admitted_011 = (out / "families/011.md").read_text(encoding="utf-8")
             self.assertIn("EDITORIALLY_ADMITTED", admitted_011)
             self.assertIn("NO_CERTIFICATION", admitted_011)
             admitted_025 = (out / "families/025.md").read_text(encoding="utf-8")
             self.assertIn("EDITORIALLY_ADMITTED", admitted_025)
             self.assertIn("NO_CERTIFICATION", admitted_025)
+            for n in ("079", "378", "379", "380"):
+                page = (out / "families" / (n+".md")).read_text(encoding="utf-8")
+                self.assertIn("EDITORIALLY_ADMITTED", page)
+                self.assertIn(c.LATEST_PIN, page)
+                self.assertIn("NO_CERTIFICATION", page)
+            history_page = (out / "families/379.md").read_text(encoding="utf-8")
+            self.assertIn("Historical release (not a separate current indexed claim)", history_page)
+            self.assertIn("VP-and-VNP-are-different-November-23-2026/paper.pdf", history_page)
             ref = (out / "families/377.md").read_text(encoding="utf-8")
             self.assertIn("REFERENCE_ONLY", ref)
             self.assertIn("FAMILY_SEMANTICS_UNREVIEWED", ref)

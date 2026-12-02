@@ -11,7 +11,10 @@
     "fixtures/formal/LOG-GCD-001",
     "fixtures/formal/PC-WP04",
     "experiments/erdos_proof_verification/0560",
-    "experiments/erdos_proof_verification/0561"
+    "experiments/erdos_proof_verification/0561",
+    "experiments/erdos_proof_verification/0562",
+    "experiments/erdos_proof_verification/0027",
+    "experiments/erdos_proof_verification/0002"
   ],
   "control_plane": {
     "full_fanout_patterns": [
@@ -314,6 +317,205 @@
       ],
       "formal_sources": [
         "Erdos561Core.lean"
+      ]
+    },
+    {
+      "id": "erdos-pv-0562-ramsey",
+      "family": "ERDOS-PV",
+      "execution_kind": "lake-build",
+      "package_dir": "experiments/erdos_proof_verification/0562",
+      "material_patterns": [
+        "experiments/erdos_proof_verification/0562/Erdos562Ramsey.lean",
+        "experiments/erdos_proof_verification/0562/lean-toolchain",
+        "experiments/erdos_proof_verification/0562/lakefile.toml",
+        "experiments/erdos_proof_verification/0562/lake-manifest.json",
+        "ci/erdos_pv_0562_formal_replay.py",
+        "ci/test_erdos_pv_0562_formal_replay.py",
+        "governance/erdos_proof_verification/evidence/0562/C_*"
+      ],
+      "validator_commands": [
+        [
+          "python3",
+          "ci/erdos_pv_0562_formal_replay.py",
+          "--native"
+        ],
+        [
+          "python3",
+          "ci/test_erdos_pv_0562_formal_replay.py"
+        ]
+      ],
+      "development_targets": [
+        "Erdos562Ramsey.lean"
+      ],
+      "formal_sources": [
+        "Erdos562Ramsey.lean"
+      ]
+    },
+    {
+      "id": "erdos-pv-0027-crt",
+      "family": "ERDOS-PV",
+      "execution_kind": "lake-build",
+      "package_dir": "experiments/erdos_proof_verification/0027",
+      "material_patterns": [
+        "experiments/erdos_proof_verification/0027/Erdos27CRT.lean",
+        "experiments/erdos_proof_verification/0027/Erdos27Weighted.lean",
+        "experiments/erdos_proof_verification/0027/Erdos27Independence.lean",
+        "experiments/erdos_proof_verification/0027/Erdos27Period.lean",
+        "experiments/erdos_proof_verification/0027/Erdos27Sequence.lean",
+        "experiments/erdos_proof_verification/0027/Erdos27Density.lean",
+        "experiments/erdos_proof_verification/0027/Erdos27Split.lean",
+        "governance/erdos_proof_verification/evidence/0027/SPLIT_*",
+        "governance/erdos_proof_verification/evidence/0027/check_split_lean.py",
+        "governance/erdos_proof_verification/evidence/0027/check_split.py",
+        "governance/erdos_proof_verification/evidence/0027/DENSITY_*",
+        "governance/erdos_proof_verification/evidence/0027/check_density_lean.py",
+        "governance/erdos_proof_verification/evidence/0027/check_density_prefix.py",
+        "governance/erdos_proof_verification/evidence/0027/SEQUENCE_*",
+        "governance/erdos_proof_verification/evidence/0027/check_sequence_lean.py",
+        "governance/erdos_proof_verification/evidence/0027/PERIOD_*",
+        "governance/erdos_proof_verification/evidence/0027/check_period_lean.py",
+        "governance/erdos_proof_verification/evidence/0027/check_period_lift.py",
+        "governance/erdos_proof_verification/evidence/0027/INDEPENDENCE_*",
+        "governance/erdos_proof_verification/evidence/0027/check_independence_lean.py",
+        "governance/erdos_proof_verification/evidence/0027/WEIGHTED_*",
+        "governance/erdos_proof_verification/evidence/0027/check_weighted_lean.py",
+        "experiments/erdos_proof_verification/0027/lean-toolchain",
+        "experiments/erdos_proof_verification/0027/lakefile.toml",
+        "experiments/erdos_proof_verification/0027/lake-manifest.json",
+        "ci/erdos_pv_0027_formal_replay.py",
+        "tests/test_erdos27_crt_replay.py",
+        "governance/erdos_proof_verification/evidence/0027/C_*"
+      ],
+      "validator_commands": [
+        [
+          "python3",
+          "-m",
+          "unittest",
+          "tests.test_erdos27_crt_replay"
+        ],
+        [
+          "python3",
+          "ci/erdos_pv_0027_formal_replay.py",
+          "--cache-root",
+          "experiments/erdos_proof_verification/0027",
+          "--lean",
+          "lean",
+          "--output",
+          ".formal-validation/erdos-pv-0027-crt/replay"
+        ],
+        [
+          "python3",
+          "governance/erdos_proof_verification/evidence/0027/check_weighted_lean.py",
+          "--cache-root",
+          "experiments/erdos_proof_verification/0027",
+          "--lean",
+          "lean",
+          "--output",
+          ".formal-validation/erdos-pv-0027-crt/weighted"
+        ],
+        [
+          "python3",
+          "governance/erdos_proof_verification/evidence/0027/check_independence_lean.py",
+          "--cache-root",
+          "experiments/erdos_proof_verification/0027",
+          "--lean",
+          "lean",
+          "--output",
+          ".formal-validation/erdos-pv-0027-crt/independence"
+        ],
+        [
+          "python3",
+          "governance/erdos_proof_verification/evidence/0027/check_period_lean.py",
+          "--cache-root",
+          "experiments/erdos_proof_verification/0027",
+          "--lean",
+          "lean",
+          "--output",
+          ".formal-validation/erdos-pv-0027-crt/period"
+        ],
+        [
+          "python3",
+          "governance/erdos_proof_verification/evidence/0027/check_sequence_lean.py",
+          "--cache-root",
+          "experiments/erdos_proof_verification/0027",
+          "--lean",
+          "lean",
+          "--output",
+          ".formal-validation/erdos-pv-0027-crt/sequence"
+        ],
+        [
+          "python3",
+          "governance/erdos_proof_verification/evidence/0027/check_density_lean.py",
+          "--cache-root",
+          "experiments/erdos_proof_verification/0027",
+          "--lean",
+          "lean",
+          "--output",
+          ".formal-validation/erdos-pv-0027-crt/density"
+        ],
+        [
+          "python3",
+          "governance/erdos_proof_verification/evidence/0027/check_density_prefix.py"
+        ],
+        [
+          "python3",
+          "governance/erdos_proof_verification/evidence/0027/check_split_lean.py",
+          "--cache-root",
+          "experiments/erdos_proof_verification/0027",
+          "--lean",
+          "lean",
+          "--output",
+          ".formal-validation/erdos-pv-0027-crt/split"
+        ],
+        [
+          "python3",
+          "governance/erdos_proof_verification/evidence/0027/check_split.py"
+        ]
+      ],
+      "development_targets": [
+        "Erdos27CRT.lean",
+        "Erdos27Weighted.lean",
+        "Erdos27Independence.lean",
+        "Erdos27Period.lean",
+        "Erdos27Sequence.lean",
+        "Erdos27Density.lean",
+        "Erdos27Split.lean"
+      ],
+      "formal_sources": [
+        "Erdos27CRT.lean",
+        "Erdos27Weighted.lean",
+        "Erdos27Independence.lean",
+        "Erdos27Period.lean",
+        "Erdos27Sequence.lean",
+        "Erdos27Density.lean",
+        "Erdos27Split.lean"
+      ]
+    },
+    {
+      "id": "erdos-pv-0002-periodicity",
+      "family": "ERDOS-PV",
+      "execution_kind": "lake-build",
+      "package_dir": "experiments/erdos_proof_verification/0002",
+      "material_patterns": [
+        "experiments/erdos_proof_verification/0002/Erdos2Periodicity.lean",
+        "experiments/erdos_proof_verification/0002/lean-toolchain",
+        "experiments/erdos_proof_verification/0002/lakefile.toml",
+        "experiments/erdos_proof_verification/0002/lake-manifest.json",
+        "ci/erdos_pv_0002_formal_replay.py",
+        "governance/erdos_proof_verification/evidence/0002/C_*"
+      ],
+      "validator_commands": [
+        [
+          "python3",
+          "ci/erdos_pv_0002_formal_replay.py",
+          "--execute"
+        ]
+      ],
+      "development_targets": [
+        "Erdos2Periodicity.lean"
+      ],
+      "formal_sources": [
+        "Erdos2Periodicity.lean"
       ]
     }
   ]

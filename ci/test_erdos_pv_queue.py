@@ -50,9 +50,30 @@ class QueueTests(unittest.TestCase):
             self.assertEqual(row['stage_work_items']['C']['work_status'],'UNEXECUTED')
     def test_documentary_selection_after_exact_c_protected_admission(self):
         candidates=q.candidates('D',limit=5)
-        self.assertEqual([r['task_id'] for r in candidates],['ERDOS-PV-0561-D'])
         self.assertTrue(all(r['task_id']!='ERDOS-PV-0560-D' for r in candidates))
-        self.assertEqual(candidates[0]['queue_issue'],3256)
+        for candidate in candidates:
+            if candidate['problem_id'] in (2,27,560,561,562,563,564):
+                row=q.read('governance/erdos_proof_verification/coverage/cohorts/'+candidate['cohort']+'.json')['items'][(candidate['problem_id']-1)%100]
+                stage=row['stage_work_items']['C']
+                self.assertEqual(stage['work_status'],'PROTECTED_ADMITTED')
+                self.assertTrue(stage['protected_admission_ref'].startswith('grandchallenge/MATH-PROGRAMME@'))
+
+    def test_2_and_27_native_admission_gate_rejects_candidate_and_missing_ref(self):
+        from copy import deepcopy
+        for problem in (2,27):
+            with self.subTest(problem=problem):
+                row=deepcopy(q.read('governance/erdos_proof_verification/coverage/cohorts/0001-0100.json')['items'][problem-1])
+                self.assertEqual(row['problem_id'],problem)
+                stages=row['stage_work_items']
+                for target,prior in [('C','B'),('D','C')]:
+                    stages[target]['work_status']='UNEXECUTED'
+                    stages[prior]['work_status']='VERIFIED_BOUNDED'
+                    stages[prior]['protected_admission_ref']=None
+                    self.assertFalse(q.permitted(row,target))
+                    stages[prior]['work_status']='PROTECTED_ADMITTED'
+                    self.assertFalse(q.permitted(row,target))
+                    stages[prior]['protected_admission_ref']='grandchallenge/MATH-PROGRAMME@'+'a'*40
+                    self.assertTrue(q.permitted(row,target))
     def test_pilot_reuse_does_not_run_duplicate_work(self):
         x=q.read('governance/erdos_proof_verification/coverage/cohorts/0201-0300.json')['items'][45]
         self.assertEqual(x['problem_id'],246)
@@ -72,7 +93,10 @@ class QueueTests(unittest.TestCase):
 
     def test_selected_560_562_enter_existing_phase_b_only(self):
         x=q.candidates('B',after=559,cohort='0501-0600',limit=10)
-        self.assertEqual([r['problem_id'] for r in x],[562])  # 560 B admitted; 561 B reviewed candidate
+        self.assertEqual([r['problem_id'] for r in x],[])  # all three B tasks returned or protected
+        row=q.read('governance/erdos_proof_verification/coverage/cohorts/0501-0600.json')['items'][61]
+        self.assertFalse(q.permitted(row,'B'))
+        self.assertEqual(q.permitted(row,'C'),row['stage_work_items']['B']['work_status']=='PROTECTED_ADMITTED' and row['stage_work_items']['C']['work_status']=='UNEXECUTED')
         self.assertTrue(all(r['queue_issue']==3230 for r in x))
         self.assertTrue(all(r['triage_decision']=='SELECTED_WITH_MANIFEST' for r in x))
         self.assertFalse(any(xi['problem_id'] in (563,564) for xi in x))
@@ -93,7 +117,7 @@ class QueueTests(unittest.TestCase):
         self.assertIn(c['work_status'],('VERIFIED_BOUNDED','PROTECTED_ADMITTED'))
         self.assertEqual(c['review_status'],'ROLE_SCOPED_CRITICAL_PASS')
         self.assertFalse(q.permitted(row,'C'))
-        self.assertEqual(q.permitted(row,'D'),c['work_status']=='PROTECTED_ADMITTED')
+        self.assertEqual(q.permitted(row,'D'),c['work_status']=='PROTECTED_ADMITTED' and row['stage_work_items']['D']['work_status']=='UNEXECUTED')
         self.assertNotIn(561,[x['problem_id'] for x in
              q.candidates('C',after=560,cohort='0501-0600',limit=10)])
 

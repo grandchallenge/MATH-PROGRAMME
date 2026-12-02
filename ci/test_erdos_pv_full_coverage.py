@@ -20,9 +20,17 @@ class CoverageTests(unittest.TestCase):
         bad=copy.deepcopy(self.base)
         mutation(bad)
         with self.assertRaises(ValueError):v.validate_row(bad,self.src,self.phase)
-    def test_full_population_and_two_bounded_documentary_terminals(self):
+    def test_full_population_and_protected_bounded_documentary_terminals(self):
         result=v.validate()
-        self.assertEqual((result['individual_problems'],result['project_issues'],result['substantive_terminal_count']),(1221,58,2))
+        self.assertEqual((result['individual_problems'],result['project_issues']),(1221,58))
+        rows=[r for c in v.read(v.REG)['cohorts'] for r in v.read(c['packet'])['items']]
+        terminals=[r for r in rows if r['closure_status']=='ADMITTED_BOUNDED_COMPLETE']
+        self.assertEqual(result['substantive_terminal_count'],len(terminals))
+        self.assertTrue({1,27,560}.issubset({r['problem_id'] for r in terminals}))
+        for r in terminals:
+            self.assertEqual(r['stage_work_items']['D']['work_status'],'PROTECTED_ADMITTED')
+            self.assertRegex(r['stage_work_items']['D']['protected_admission_ref'],r'^grandchallenge/MATH-PROGRAMME@[0-9a-f]{40}$')
+            self.assertTrue(r['closure_evidence_refs'])
         first=v.read('governance/erdos_proof_verification/coverage/cohorts/0001-0100.json')['items'][0]
         self.assertEqual(first['closure_status'], 'ADMITTED_BOUNDED_COMPLETE')
         self.assertEqual(first['mathcert_status'], 'NOT_SUBMITTED')
@@ -60,8 +68,12 @@ class CoverageTests(unittest.TestCase):
                 v.validate_row(row,self.source[n-1],cohort['phase_issues'])
                 self.assertEqual(row['source_issue_live_state'],'OPEN_RETURNED')
                 self.assertEqual(row['mathcert_status'],'NOT_SUBMITTED')
-                self.assertEqual(row['stage_work_items']['B']['work_status'],
-                                 'PROTECTED_ADMITTED' if n in (560,561) else 'UNEXECUTED')
+                if n==562:
+                    self.assertIn(row['stage_work_items']['B']['work_status'],('VERIFIED_BOUNDED','PROTECTED_ADMITTED'))
+                    self.assertEqual(row['stage_work_items']['B']['review_status'],'ROLE_SCOPED_CRITICAL_PASS')
+                else:
+                    self.assertEqual(row['stage_work_items']['B']['work_status'],
+                                     'PROTECTED_ADMITTED' if n in (560,561) else 'UNEXECUTED')
                 if n<=562:
                     self.assertEqual(row['triage_decision'],'SELECTED_WITH_MANIFEST')
                     self.assertEqual(row['stage_work_items']['A']['work_status'],'VERIFIED_BOUNDED')
@@ -76,13 +88,29 @@ class CoverageTests(unittest.TestCase):
             for mutation in (
                 lambda r:r.__setitem__('triage_decision','SELECTED_WITH_MANIFEST' if n>562 else 'PENDING'),
                 lambda r:r['stage_work_items']['A'].__setitem__('evidence_refs',[]),
-                lambda r:r['stage_work_items']['B'].__setitem__('work_status','VERIFIED_BOUNDED' if n in (560,561) else 'PROTECTED_ADMITTED'),
+                lambda r:r['stage_work_items']['B'].update(work_status='PROTECTED_ADMITTED',protected_admission_ref=None),
                 lambda r:r.__setitem__('scope','FULL_ORIGINAL_CONJECTURE_SOLVED'),
             ):
                 with self.subTest(problem=n,mutation=str(mutation)):
                     bad=copy.deepcopy(row);mutation(bad)
                     with self.assertRaises(ValueError):
                         v.validate_row(bad,self.source[n-1],cohort['phase_issues'])
+
+    def test_562_d_public_custody_required(self):
+        cohort=v.read('governance/erdos_proof_verification/coverage/cohorts/0501-0600.json')
+        row=cohort['items'][61]
+        v.validate_row(row,self.source[561],cohort['phase_issues'])
+        for changes in ({'protected_admission_ref':None},{'evidence_refs':[]},{'work_status':'VERIFIED_BOUNDED'}):
+            bad=copy.deepcopy(row);bad['stage_work_items']['D'].update(changes)
+            with self.assertRaises(ValueError):v.validate_row(bad,self.source[561],cohort['phase_issues'])
+
+    def test_562_c_exact_native_admission_required(self):
+        cohort=v.read('governance/erdos_proof_verification/coverage/cohorts/0501-0600.json')
+        row=cohort['items'][61]
+        v.validate_row(row,self.source[561],cohort['phase_issues'])
+        for changes in ({'formal_replay_receipt':None},{'protected_admission_ref':None}, {'blocker':None},{'evidence_refs':[]}):
+            bad=copy.deepcopy(row);bad['stage_work_items']['C'].update(changes)
+            with self.assertRaises(ValueError):v.validate_row(bad,self.source[561],cohort['phase_issues'])
 
     def test_bounded_560_requires_exact_review_and_no_early_protected_claim(self):
         cohort=v.read('governance/erdos_proof_verification/coverage/cohorts/0501-0600.json')
@@ -200,7 +228,7 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(row['scope'],'OPEN_BOUNDED_LEMMA_ONLY')
         self.assertEqual(row['closure_status'],'IN_PROGRESS')
         self.assertEqual(row['mathcert_status'],'NOT_SUBMITTED')
-        self.assertEqual(row['stage_work_items']['D']['work_status'],'UNEXECUTED')
+        self.assertIn(row['stage_work_items']['D']['work_status'],('UNEXECUTED','VERIFIED_BOUNDED'))
         r=v.read('governance/erdos_proof_verification/evidence/0561/C_LEAN_CORE_REPLAY_001.json')
         self.assertEqual(len(r['axioms']),11)
         self.assertEqual(len(r['types_sha256']),11)

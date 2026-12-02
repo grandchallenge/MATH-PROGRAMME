@@ -1,0 +1,150 @@
+---
+description: An illustrated reader guide to collision information, renormalization and gluing for the one-dimensional free scalar field studied by REACH.
+---
+
+# What survives a collision?
+
+<p class="page-deck">A reader’s guide to the renormalized free scalar. Follow two field positions as they come together, then see why a cover by two separate intervals misses nine products.</p>
+
+[Download the illustrated reader guide (PDF)](../assets/reach-reader-guide.pdf)
+
+!!! note "Research status · 1 December 2026"
+    The proofs cover the declared one-dimensional Gaussian/Wick model and its controlled singular kernels. They give a renormalized quantum structure, a liquid model that retains collision information, completed gluing, and effective gluing of complete coefficient systems on the affine overlaps and across Weiss covers of physical regions. The original support-stage equivalence fails in ZFC. The original strong completion criterion remains unmet.
+
+## What happens when two slots meet?
+
+A scalar field associates one quantity with each place on a line. A local observable tests the field against a smooth function supported in a region. When we combine several tests, the kernels that describe their joint behavior have several positions, called **slots**.
+
+As two positions come together, part of a kernel can concentrate along their coincidence. The construction first controls that approach with a regulator. It then subtracts the singular terms and keeps a record of how they approached the collision. Further operations use the record. A separate readout gives the finite physical answer.
+
+For two positions $x_1,x_2$, let $c$ be their midpoint and $z=x_1-x_2$ their separation. The three pair-collision measurements use these tests:
+
+$$
+1,\qquad c,\qquad x_1x_2=c^2-\frac{z^2}{4}.
+$$
+
+The last test picks up a second derivative across the collision, because it contains the square of the separation. The midpoint alone would miss that contribution. In the liquid model the corresponding coordinates stay available for composition. [Pair moments and the normal derivative](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6d62912eae2c3f37004822513204d29864bc75d9/research/condensed-qft/EXT-015/COLLISION_LIQUID_WEIGHT_TWO_UC092.md)
+
+## Why use a liquid model?
+
+Liquid mathematics gives continuous families, their coefficient spaces and their derived products a common setting. The construction keeps smooth parameter derivatives and respects the rule for discarding differences that decay rapidly as the regulator is removed. Every group of coincident slots has its own polynomial moment coordinates.
+
+Separated regions compose over one shared vacuum algebra. The empty region supplies that same unit. Each finite-weight term can involve only finitely many components, while different weights may use different components. The completed model holds these weights together. The derived product also works for two general complete inputs. For an example, take two copies of the vacuum with the formal quantum parameter $\hbar$ set to zero. The derived product keeps an extra relation class that records this shared constraint. [All-weight collision model](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6d62912eae2c3f37004822513204d29864bc75d9/research/condensed-qft/EXT-015/COLLISION_LIQUID_ALL_WEIGHTS_UC093.md) · [Completed derived product](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6d62912eae2c3f37004822513204d29864bc75d9/research/condensed-qft/EXT-015/AMBIENT_COMPLETED_LIQUID_TENSOR_UC105.md)
+
+## Why nine products go missing
+
+On a single interval, the simpler field tests use an affine function $a+bx$, given by its intercept and slope. Its square has three coefficients. The **affine readout** replaces each independent pair-collision measurement by the corresponding quadratic expression in the one-slot measurements. Each difference is a relation that the readout sends to zero. The derived comparison records one class for each such relation, at **weight two and degree minus one**. Here total weight counts one per slot and two per power of $\hbar$.
+
+Now take two disjoint intervals with relation coordinates $L_0,L_1,L_2$ and $R_0,R_1,R_2$. Exchanging the factors of a product of two relations reverses its sign, so each unordered pair of distinct coordinates counts once. There are three products using only left coordinates and three using only right coordinates. The nine mixed products have one coordinate from each side.
+
+| Left factor | Right factor $R_0$ | Right factor $R_1$ | Right factor $R_2$ |
+| --- | --- | --- | --- |
+| $L_0$ | $L_0\wedge R_0$ | $L_0\wedge R_1$ | $L_0\wedge R_2$ |
+| $L_1$ | $L_1\wedge R_0$ | $L_1\wedge R_1$ | $L_1\wedge R_2$ |
+| $L_2$ | $L_2\wedge R_0$ | $L_2\wedge R_1$ | $L_2\wedge R_2$ |
+
+The union has **15 products** in this sector, at weight four and degree minus two. A cover by the separate intervals sees the six products confined to a single patch. It misses **all nine mixed products**. [Derived relations and the interval merger](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6d62912eae2c3f37004822513204d29864bc75d9/research/condensed-qft/EXT-015/AFFINE_READOUT_DERIVED_RELATIONS_UC108.md)
+
+<details>
+<summary>Try it: what happens if both intervals sit inside one larger interval?</summary>
+<p>The two triples of pair relations map to one by addition. L0 and R0 now denote the same class, and likewise for indices 1 and 2. The three products with matching indices vanish because an exterior product of a class with itself is zero.</p>
+</details>
+
+## Which covers suffice?
+
+A cover that places any two chosen points in a common patch recovers all fifteen products in the example. The general result allows us to determine how many points a cover needs to see together. For the summand of weight $w$ and intrinsic cohomological degree $-q$, with $2q\le w$, it suffices that every set of up to $w-q$ points lies in one patch. These numbers count how many block centers a term can involve. The bound is sharp as a uniform guarantee. A **Weiss cover** has the joint containment property for every finite set, so it gives gluing at every weight, including on opens with infinitely many components. [All-open descent and the sharp example](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6d62912eae2c3f37004822513204d29864bc75d9/research/condensed-qft/EXT-015/AFFINE_RELATIONS_WEISS_DESCENT_UC111.md)
+
+## Can the simpler model recover the full record?
+
+The affine readout forgets pair-collision information. The first derived overlap compares two copies of that readout over the collision algebra and records the missing relations. Successive overlaps compare more copies. Their maps record how those comparisons fit together.
+
+Combining the affine readout and the first overlap recovers all weights through three. On one interval, six quadratic products of pair differences are still missing at weight four. Adding the next overlap recovers that weight. In general stage $n$ recovers all weights below $2(n+1)$, and taking all the stages recovers the completed collision algebra. The count of six here concerns products in the collision algebra on one interval. The nine above are products of relations across two intervals in the derived overlap. [Reconstruction theorem and sharp stage bound](https://github.com/grandchallenge/MATH-PROGRAMME/blob/e20204b69137add0d791addca222762503cd79e6/research/condensed-qft/EXT-015/AFFINE_COLLISION_RECONSTRUCTION_UC114.md)
+
+## How the overlap maps are built
+
+With three copies of the affine readout, the outer difference is the sum of the two adjacent differences. Identifying adjacent copies makes their difference zero. These rules specify the maps for any number of copies, and the proof identifies them with the actual derived overlaps.
+
+On a single interval there are three choices of pair measurement for each adjacent difference. Their nine ordered products at weight four have three antisymmetric differences that become boundaries. That leaves six symmetric quadratic products, including squares. The calculation identifies them with the six products recovered at the second stage. The construction also respects inclusion and disjoint products on arbitrary opens. [Direct overlap model with the signed weight-four calculation](https://github.com/grandchallenge/MATH-PROGRAMME/blob/360666b615176ac7edb0c9956cbfa3c8d8b6095e/research/condensed-qft/EXT-015/EXPLICIT_AFFINE_OVERLAP_DIAGRAM_UC117.md)
+
+## Gluing the coefficients
+
+The overlaps can carry coefficient objects as well as collision measurements. A coefficient object specifies what can be used as coefficients and how the observable algebra acts on them. Start with a coefficient object on each overlap and compatible identifications along every overlap map. The full system comes from a coefficient object over the collision algebra, uniquely up to equivalence. Compatible maps are recovered too.
+
+To see why the weight cutoff helps, keep weights zero through three. Each collision difference has weight at least two, so any product of two falls outside this range. That makes the finite gluing problem solvable. Higher weights require more overlaps. Matching the results across all cutoffs recovers the complete coefficient object. [Effective coefficient descent and its limits](https://github.com/grandchallenge/MATH-PROGRAMME/blob/0a510ef8c9745e903f0a653d5924212474f59087/research/condensed-qft/EXT-015/AFFINE_COEFFICIENT_DESCENT_UC120.md)
+
+
+At a fixed weight cutoff, even the overlap diagram can be finite. Through weight three, any compatible system on the affine readout and its first overlap, with all their maps and compatibility data, extends uniquely up to equivalence. At weight four the second overlap is needed for a guarantee that works for every system. If a system starts at a higher weight, fewer overlap degrees can suffice for the same cutoff. [How many overlaps suffice?](https://github.com/grandchallenge/MATH-PROGRAMME/blob/69b05f5516b94a6e4fd8a92d6044fe382c0695f3/research/condensed-qft/EXT-015/SHARP_FINITE_AFFINE_DESCENT_UC135.md)
+
+## Gluing across physical regions
+
+There is a second gluing question. Suppose each physical patch has a coefficient object, and their actions agree wherever the patches meet. Two separated patches can agree on the empty region even when applying their actions in opposite orders gives different answers. For example, the left action can move a coefficient from weight zero to one, and the right action from one to two. Left then right moves the coefficient two steps, while right then left sends it to zero. A single action over the union would require those two separated observables to commute.
+
+A Weiss cover puts every finite set of points together in some patch. It gives the joint tests needed to glue all patch actions, including the maps between coefficient objects. If we keep only weights zero through three, it suffices to put every set of up to three points together. The result applies to the collision algebra and separately to each affine overlap algebra. [Proof and two-interval example](https://github.com/grandchallenge/MATH-PROGRAMME/blob/04ccab8137ac24cf5f9e83117d02b9e452b82201/research/condensed-qft/EXT-015/SPATIAL_COEFFICIENT_WEISS_DESCENT_UC123.md)
+
+For this model the finite bound is sharp. Cover three disjoint intervals by the three unions of two intervals. Every pair of points fits in a patch, so the patches can check each pairwise commutation. The proof finds a weight-three relation involving all three intervals that the patches cannot enforce together. The same construction works with any number of intervals and gives compatible local coefficients with no global extension. [Proof of the sharp bound](https://github.com/grandchallenge/MATH-PROGRAMME/blob/5f2e7386cb92f95b03339201fc134b786ea790f1/research/condensed-qft/EXT-015/SHARP_COEFFICIENT_COVER_BOUND_UC126.md)
+
+## When can we restrict overlap by overlap?
+
+If a smaller region contains one piece of each connected component of the larger region, direct restriction works for every affine coefficient system. If the smaller region drops a component or splits one into several pieces, there is a system for which direct restriction fails already at weight two.
+
+The two failures have different causes. Dropping a component loses its three pair-collision measurements. Splitting a component means that two local sets of measurements refer to the same larger component, and their differences leave an extra relation in the derived comparison. In either case one can recover the full coefficient object first, restrict it, and form the affine overlaps on the smaller region. [Spatial restriction criterion and proof](https://github.com/grandchallenge/MATH-PROGRAMME/blob/372882d710e5b6020aadf4a70395960d4d987dd9/research/condensed-qft/EXT-015/AFFINE_SPATIAL_RESTRICTION_CRITERION_UC129.md)
+
+How soon does the failure show up? For a nonzero system, find its first nonzero weight after isolating each layer of the filtration. When the components change, direct restriction fails two weights later. For example, a system that starts at weight three can be restricted overlap by overlap through weight four. At weight five the discrepancy appears, and the reconstruction procedure is needed. [Proof of the first obstruction](https://github.com/grandchallenge/MATH-PROGRAMME/blob/f092b92eef048102fbebd73c9b3c5687af81f061/research/condensed-qft/EXT-015/INDIVIDUAL_AFFINE_RESTRICTION_OBSTRUCTION_UC132.md)
+
+## How much local data is enough?
+
+The two kinds of gluing give one procedure. Recover a coefficient action on each patch from its affine overlaps. Then glue those actions across the physical cover. The procedure also recovers maps between systems and respects composition across separated regions.
+
+| Weights kept | Points that must fit in a common physical patch | Affine data on each patch |
+| --- | --- | --- |
+| Zero through three | Every set of up to three | Readout and first overlap |
+| Three through five | Every set of up to two | Readout and first overlap |
+
+Each requirement is sharp as a uniform guarantee. More affine overlaps cannot repair a physical cover that misses a necessary joint configuration. A better physical cover cannot replace a missing affine overlap. [Joint reconstruction theorem and exact bounds](https://github.com/grandchallenge/MATH-PROGRAMME/blob/149ce6134ee15a0b9ebf7a4ec66a543a67e856ce/research/condensed-qft/EXT-015/BOUNDED_JOINT_COEFFICIENT_RECONSTRUCTION_UC138.md)
+
+## Changing covers as more weights are kept
+
+The physical cover can change with the weight cutoff. Suppose one stage keeps weights through three and the next keeps weights through five. To compare them, keep only weights through three on both and intersect the patches of one cover with those of the other. Then compare their affine data on these common patches. If the stages fit together in this way, the whole sequence determines one complete coefficient system, including its maps.
+
+On a region with infinitely many intervals, one can let each stage use patches meeting only a bounded number of components. That bound grows as more weights are kept. The procedure can recover a system that uses different components at different weights. [Complete reconstruction with changing covers](https://github.com/grandchallenge/MATH-PROGRAMME/blob/4bd45771104d7d001e71bed4b31df46d7792d458/research/condensed-qft/EXT-015/COMPLETE_RECONSTRUCTION_VARYING_COVERS_UC141.md)
+
+## What happens when supports overlap?
+
+Two observables can refer to the same region and still have their own input slots. For the scalar kernels, including collision terms with smooth coefficients along the collision, we can keep those slots separate, form their joint record, and then apply the Wick contractions. This gives a product that works through overlap and agrees with the established product on separated regions. The rule for discarding negligible regulator errors still holds.
+
+Take two observables that average the fourth power of the field’s slope. The term with two Wick contractions has finite coefficient zero. Using its whole record for a third contraction gives a nonzero finite coefficient, determined by a second derivative across the collision. If we pass along only the zero finite answer, the next step misses that term.
+
+With three observables, one simultaneous collision already produces a derivative that mixes two separations. It gives the same result in both groupings. The proof works for any finite number of these scalar collision records, with uniform bounds as the supports move through one another. General distributional coefficients at the centers of collisions need a further test. [Overlapping quantum composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/03930111400f41cfb0084648c968656514910dcc/research/condensed-qft/EXT-015/SCALAR_OVERLAP_QUANTUM_COMPOSITION_UC147.md)
+
+### What happens with moving point sources?
+
+There is a sharp limit to the larger model. Fix one point source and slide a second toward it. Each fixed pair can be represented, even when the points coincide. A single admissible family through the crossing is a stronger requirement. The proof shows that the existing source class cannot supply it while agreeing up to negligible errors with the established product at every separated pair.
+
+The missing ingredient is a way to describe the collision in the motion parameter as well as in physical space. The scalar product above applies to smooth coefficients along collision centers. The moving-point obstruction tests genuinely singular center coefficients. [Moving-point obstruction](https://github.com/grandchallenge/MATH-PROGRAMME/blob/10b8db8443d25464cc947d1eec6d13b9578dd8f2/research/condensed-qft/EXT-015/MOVING_CENTER_OVERLAP_OBSTRUCTION_UC150.md)
+
+## What does the older description pass on?
+
+The older support-based description sends an operator to the field by applying it to one fixed test. The output is a smooth function. At weight zero the field sees only its integral, as a real multiple of the vacuum unit. At every positive weight it sees exactly two real numbers, the integral and the first moment of the output. The other slots carry the fixed test. Every pair of these numbers can occur. This calculation uses real-valued tests at a single parameter value.
+
+At weight two, the map supplies two directions among the three built from separate slots with real coefficients. It cannot supply a genuine pair-collision coordinate, such as the one that measures a second derivative across the collision. It also misses the quantum scalar direction at that weight. These losses concern how the older description maps into the theory. The collision model itself keeps the coordinates.
+
+A larger connected interval admits new outputs on the older side at every weight. The observable model on a connected interval has the same moment coordinates after enlargement. This proves that the mismatch persists beyond the vacuum, even in ordinary set theory. [Exact observable image](https://github.com/grandchallenge/MATH-PROGRAMME/blob/9cdb45a11b601025c1f289a5ce870e1a43777067/research/condensed-qft/EXT-015/OLDER_SUPPORT_OBSERVABLE_IMAGE_UC144.md)
+
+## Where the original programme stands
+
+| Question | Supported result |
+| --- | --- |
+| Can the specified free-field singularities be handled consistently? | The subtraction records support the quantum identities and disjoint-region composition for the declared class. |
+| Can liquid mathematics keep track of what happens at collisions? | The moment model retains the collision coordinates. The relations forgotten by the affine readout and their products have completed Weiss gluing. |
+| Do the original liquid support stages match the observable stages? | Their proposed equivalence fails in ZFC. The difference is already visible at the vacuum. |
+
+In the old diagram the larger support stages admit functions supported outside the smaller ones. Every stage of the actual vacuum has the same scalar algebra, with identity transitions. A stage-by-stage equivalence would have to take a strict inclusion to an isomorphism.
+
+A separate degree-two question asks whether every global liquid extension class comes from a bounded support stage. In ZFC the classes from bounded stages stay distinct. The continuum hypothesis gives a global class outside all bounded stages, while the partition principle PH1 gives bounded-stage representatives under its hypotheses. The class under the continuum hypothesis survives in the intermediate smooth extension group and vanishes under evaluation on actual observables. [Qualified programme verdict and exact foundation assumptions](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6d62912eae2c3f37004822513204d29864bc75d9/research/condensed-qft/EXT-015/REACH_QUALIFIED_CLOSEOUT_UC088.md)
+
+## Proofs and further reading
+
+- [The renormalized quantum rules](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6d62912eae2c3f37004822513204d29864bc75d9/research/condensed-qft/EXT-015/RENORMALIZED_QUANTUM_STRUCTURE_111.md)
+- [Evidence and review for the gluing theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6d62912eae2c3f37004822513204d29864bc75d9/research/condensed-qft/EXT-015/AFFINE_RELATIONS_WEISS_ACCEPTANCE_UC113.md)
+- [Maintained research guide](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/condensed-qft/ACCESSIBLE_RESEARCH_GUIDE.md)
+- [An introduction to condensed mathematics](../CONDENSED_MATHEMATICS_FOR_THE_PERPLEXED.md)

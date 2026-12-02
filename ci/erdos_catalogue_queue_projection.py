@@ -14,6 +14,10 @@ import json
 import subprocess
 import sys
 
+# Direct script execution must resolve the same package as module execution.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 OWNER = "grandchallenge"
 REPO = "MATH-PROGRAMME"
 PROJECT = "2"
@@ -359,9 +363,43 @@ def reconcile(report: dict, issue: int, dry_run: bool) -> dict:
         # already been closed and their Worker Queue item is Done. The
         # return's exact source-bound comment was just reverified above.
         # Do not demote a completed item to RETURNED or rewrite its labels.
-        if item.get("status")!="Done" or "gcl-state:available" in labels:
-            raise ValueError("closed source return lacks terminal Done custody")
+        if (item.get("status")=="RETURNED"
+                and issue_json.get("state_reason")=="completed"
+                and "gcl-state:available" not in labels
+                and source_issue_gcl_state(issue)=="RETURNED"):
+            verify_terminal_source_exception_custody(issue)
+            before.update({"verified_status":"RETURNED","verified_gcl_state":"RETURNED",
+                           "available_removed":True,"historical_terminal":True})
+            return before
+        if item.get("status")!="Done":
+            raise ValueError(f"#{issue}: closed source return lacks terminal Done custody")
         verify_terminal_source_exception_custody(issue)
+        # A completed, source-bound Done item can retain stale availability
+        # metadata after ordinary closure. Preserve Done; repair only the
+        # return projection, never the issue closure or its source disposition.
+        if "gcl-state:available" in labels:
+            if issue_json.get("state_reason")!="completed":
+                raise ValueError(f"#{issue}: stale availability on non-completed closure")
+            issue_state=source_issue_gcl_state(issue)
+            before["gcl_state_before"]=issue_state
+            if dry_run:
+                before.update({"target":"PRESERVE_DONE","historical_terminal":True,
+                               "repair_stale_availability":True})
+                return before
+            apply_returned_issue_field(issue,issue_state)
+            remove_available_label(issue,labels)
+            final=issue_project_item(issue,project_id)
+            refreshed=gh("api",f"repos/{OWNER}/{REPO}/issues/{issue}")
+            if (final["id"]!=item["id"] or final.get("status")!="Done"
+                    or refreshed.get("state")!="closed"
+                    or refreshed.get("state_reason")!="completed"
+                    or "gcl-state:available" in {l["name"] for l in refreshed["labels"]}
+                    or source_issue_gcl_state(issue)!="RETURNED"):
+                raise RuntimeError(f"#{issue}: closed Done availability repair readback failed")
+            before.update({"target":"PRESERVE_DONE","historical_terminal":True,
+                           "verified_status":"Done","verified_gcl_state":"RETURNED",
+                           "available_removed":True,"repair_stale_availability":True})
+            return before
         before.update({"target":"PRESERVE_DONE","historical_terminal":True,
                        "verified_status":"Done","available_removed":False})
         return before
@@ -745,7 +783,8 @@ def preflight():
     opts=status_options()
     rows=[]
     for problem,(issue,disposition) in TARGET.items():
-        src=old.verified_source_issue(tasks[problem])
+        src=old.verified_source_issue(tasks[problem], allow_completed=True)
+        closed=src.get("state")=="closed"
         comments=review_comment(issue,disposition)
         labels={x["name"] for x in src["labels"]}
         state=old.issue_fields(issue).get("GCL State")
@@ -755,9 +794,9 @@ def preflight():
         if item is None:
             raise ValueError(f"#{issue}: missing Project #2 membership")
         project=old.project_status(item)
-        if project.get("name") not in ("Todo","RETURNED"):
+        if project.get("name") not in (("RETURNED","Done") if closed else ("Todo","RETURNED")):
             raise ValueError(f"#{issue}: unexpected Project status {project}")
-        if project["optionId"]!=opts[project["name"]]:
+        if project["optionId"]!=opts.get(project["name"]):
             raise ValueError(f"#{issue}: Project option ID drift")
         correction=council_correction(issue,problem)
         if disposition=="REVISE":
@@ -765,7 +804,10 @@ def preflight():
                 raise ValueError(f"#{issue}: Council correction must remain authoritative")
         elif REVISE_LABEL in labels or CORRECTED_LABEL in labels or correction is not None:
             raise ValueError(f"#{issue}: source-accepted label/correction inconsistency")
+        if closed and (state!="RETURNED" or "gcl-state:available" in labels):
+            raise ValueError(f"#{issue}: completed docket has inconsistent queue custody")
         rows.append({"problem":problem,"issue":issue,"disposition":disposition,
+                     "closed_completed":closed,
                      "comment":comments,"council_correction":correction,
                      "project_item":item,"project_status":project["name"],
                      "gcl_state":state,"available_label":"gcl-state:available" in labels,
@@ -773,7 +815,7 @@ def preflight():
     if len(rows)!=14 or sum(r["disposition"]=="REVISE" for r in rows)!=5:
         raise ValueError("exact disposition census changed")
     return {"project_id":old.PROJECT_ID,"status_field":old.PROJECT_STATUS_FIELD_ID,
-            "returned_option":opts["RETURNED"],"rows":rows}
+            "returned_option":opts["RETURNED"],"done_option":opts.get("Done"),"rows":rows}
 
 def ensure_revision_label():
     labels=old.gh("label","list","--repo","grandchallenge/MATH-PROGRAMME",
@@ -792,6 +834,30 @@ def apply(data):
     out=[]
     for row in data["rows"]:
         n=row["issue"]
+        closed=row.get("closed_completed",False)
+        if closed:
+            # Completed dockets are historical custody, not new work. Verify
+            # all evidence again without changing any of their fields.
+            obj=old.issue(n)
+            lbl={x["name"] for x in obj["labels"]}
+            item=old.project_item_for_issue(n)
+            status=old.project_status(item)
+            comment=review_comment(n,row["disposition"])
+            correction=council_correction(n,row["problem"])
+            option=data["returned_option"] if row["project_status"]=="RETURNED" else data.get("done_option")
+            if (obj.get("state")!="closed" or obj.get("state_reason")!="completed"
+                    or item!=row["project_item"] or not option
+                    or status!={"name":row["project_status"],"optionId":option}
+                    or old.issue_fields(n).get("GCL State")!="RETURNED"
+                    or "gcl-state:available" in lbl or REVISE_LABEL in lbl
+                    or (CORRECTED_LABEL in lbl)!=(row["disposition"]=="REVISE")
+                    or comment!=row["comment"] or correction!=row["council_correction"]):
+                raise ValueError(f"#{n}: completed docket custody drift")
+            out.append({"issue":n,"disposition":row["disposition"],"comment_id":comment["comment_id"],
+                        "project_status":row["project_status"],"gcl_state":"RETURNED",
+                        "closed_completed":True,"source_correction_open":False,
+                        "source_correction_accepted":bool(correction)})
+            continue
         if row["project_status"]!="RETURNED":
             mutation("project","item-edit","--id",row["project_item"],
                      "--project-id",old.PROJECT_ID,"--field-id",old.PROJECT_STATUS_FIELD_ID,

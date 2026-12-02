@@ -429,6 +429,18 @@
       "controller_id": "GITHUB_ACTIONS"
     },
     {
+      "path": ".github/workflows/gcl-solve-board-status.yml",
+      "observed_features": [
+        "AUTONOMOUS_WAKE",
+        "OPAQUE_EXECUTION",
+        "SCHEDULED",
+        "SECRET_CREDENTIAL",
+        "WRITE_CAPABLE"
+      ],
+      "topology": "PERSISTENT_CONTROLLER_REQUIRED",
+      "controller_id": "GITHUB_ACTIONS"
+    },
+    {
       "path": ".github/workflows/ghos-routing-enforcement.yml",
       "observed_features": [
         "EXTERNAL_WAIT",
@@ -455,7 +467,6 @@
         "OPAQUE_EXECUTION",
         "SCHEDULED",
         "SECRET_CREDENTIAL",
-        "UNATTENDED_DISPATCH",
         "WRITE_CAPABLE"
       ],
       "topology": "PERSISTENT_CONTROLLER_REQUIRED",

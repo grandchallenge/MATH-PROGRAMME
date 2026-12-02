@@ -1,5 +1,7 @@
 # CMDG-CM4 — Free Solid Abelian Groups on Profinite Spaces
 
+**Subsequent research (28 November 2026):** [CM5-R0 canonical derived comparison](dispatches/001-derived-solidity.md) has been formally proved and protected-integrated. It is a separate theorem; independent review remains pending. [Read the mathematical exposition](dispatches/derived-mathematics-for-the-perplexed.md).
+
 <p class="page-deck">A human-facing account of GCL's protected CM4 result: what was proved, why the inherited route was difficult, how the Point-functional bypass works, what remains open, and where to follow the live external-review and mathlib-upstream work.</p>
 
 !!! info "Research surface authority"

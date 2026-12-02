@@ -1,41 +1,166 @@
 # QFT-COND-001 — Condensed Functional Analysis and Quantum Observables
 
-**Status:** exploratory research guide; no novel theorem certified.  
-**Audience:** graduate reader, mathematical physicist, condensed-mathematics researcher, research agent.  
-**Research tracker:** [QFT-COND-001](https://github.com/grandchallenge/MATH-PROGRAMME/issues/2596).  
-**Foundational predecessor:** [CMDG CM4](../../docs/CMDG_CM4.md), strictly at its integer-coefficient, module-level boundary.  
-**Support route:** elementary proof and exact finite fixtures first; source-concordant theorem research and later formal certification separately.  
-**First runnable fixture:** Python 3 standard library only, below.
+**Status:** audited teaching guide through complete reconstruction with varying physical covers, UC143.
 
-> **Completed restricted mathematics (TK-1 through TK-4):** [Analytic-condensed tensor/kernel note](ANALYTIC_TENSOR_KERNEL_001.md). It proves an all-Schwartz **scalar-Hom-level** kernel comparison, Scholze-backed Banach completed-tensor comparison for the $L^2$ massive free field, a finite-free derived liquid comparison, and explicit infrared/ordinary-solidification no-go boundaries. The **infinite-dimensional derived Schwartz object-level comparison remains open**; these results are not a novel QFT theorem.
+**Audience:** the REACH overview is for a mathematically curious reader. The worked background sections are for graduate readers and researchers.
 
-> **Derived comparison resolved (QFT-COND-002):** [Derived Schwartz tensor theorem](DERIVED_SCHWARTZ_TENSOR_002.md) establishes the **object-level** tensor equivalence in the derived category of real $p$ -liquid vector spaces for all finite-dimensional Euclidean Schwartz test-function spaces. Higher Tor vanishes by nuclear Fréchet liquid flatness (Clausen–Scholze, Theorem 4.11 and Remark 4.12). This is an established source-backed application, **not** a new theorem about QFT. Free BV observables and factorization descent remain unproved.
+**Research tracker:** [QFT-COND-001](https://github.com/grandchallenge/MATH-PROGRAMME/issues/2596).
 
-> **QFT-COND-003 — compact-support localization:** [Research note and proofs](COMPACT_SUPPORT_FACTORISATION_003.md) constructs liquid compact-support test objects as filtered colimits of nuclear Fréchet support stages, gives a restricted classical and polynomial free quantum BV Weiss-descent construction, and records a rigorous failure of the naive completed **projective LF** tensor substitution. The completion/infinite-product boundary remains unresolved; no interacting-field theorem is claimed.
+**Foundational predecessor:** [CMDG CM4](../../docs/CMDG_CM4.md), strictly at its integer-coefficient, module-level boundary.
 
-> **Quantum completion boundary (QW-001):** [Quantum-weight pro-completion and Weiss obstruction](QUANTUM_WEIGHT_PRO_COMPLETION_004.md) distinguishes a *tower of finite-weight free quantum BV factorization algebras* (each has Weiss descent) from its **ordinary liquid-category inverse limit** (which fails Weiss descent on an explicit disconnected open). The quantum weight is $w=r+2k$ for field degree $r$ and $\hbar$ power $k$; the BV differential preserves it. The proper pro-category Čech comparison and a corrected descent-compatible completion remain open.
+**Support route:** hand examples, exact finite fixtures, and source-linked mathematical proofs with reviewed scopes.
+
+**First example:** count fifteen products from two sets of three collision relations below. The runnable fixtures use the Python 3 standard library.
+
+## REACH in plain language
+
+**Current through UC150, 1 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+
+### The field and the collision problem
+
+A scalar field associates a single quantity with each position. In the quantum description, an observable tests the field against a smooth function supported in a region. This is a carefully chosen average of the field. Combining several tests creates kernels with several positions, called slots. When slots meet, a kernel can be singular along the set where their positions coincide. The renormalization problem is to subtract these singular parts in a way that still lets us differentiate and compose the resulting observables. Each quantum contraction contributes one power of $\hbar$. The separate regulator controls the approach to a collision. Total weight counts one for each field slot and two for each power of $\hbar$.
+
+The construction keeps a subtraction record with coefficients describing how the kernel approaches the collision. The finite physical answer is a separate readout. For two slots at positions $x_1,x_2$, use their midpoint $c$ and separation $z=x_1-x_2$. The three pair-collision tests are $1$, $c$, and $x_1x_2=c^2-z^2/4$. The last test sees the second derivative in the separation direction. This explains why keeping only midpoint data would lose information even in the first collision case. [Renormalized quantum structure](EXT-015/RENORMALIZED_QUANTUM_STRUCTURE_111.md) · [Three pair moments and the normal derivative](EXT-015/COLLISION_LIQUID_WEIGHT_TWO_UC092.md)
+
+### What the liquid description contributes
+
+The liquid category gives a common setting for continuous parameter families, their coefficient spaces and derived composition. The model also keeps genuine smooth parameter derivatives through the specified quotient by rapidly vanishing regulator errors. In the resulting description each group of coincident slots has its own polynomial moment coordinates. A finite-weight term uses finitely many components. Completion holds the terms of all weights together, so successive weights may visit different components of an open region. [Parameter families](EXT-015/COMBINED_PARAMETER_LIQUID_REALIZATION_126.md) · [Collision coordinates at all weights](EXT-015/COLLISION_LIQUID_ALL_WEIGHTS_UC093.md) · [All opens and completed gluing](EXT-015/COLLISION_LIQUID_WEISS_UC096.md) · [Why the order of completion matters](EXT-015/JOINT_LIQUID_FILTERED_COMPLETION_UC099.md)
+
+Separated regions combine over one common vacuum, including the empty region. The completed derived product also works for two general coefficient inputs. For example, when both inputs are the vacuum with $\hbar$ set to zero, their derived product keeps a class recording the common relation $\hbar=0$ in weight two and degree minus one. [Shared vacuum and disjoint Wick product](EXT-015/COMPLETED_FILTERED_VACUUM_PRODUCTS_UC102.md) · [Derived product for general inputs](EXT-015/AMBIENT_COMPLETED_LIQUID_TENSOR_UC105.md)
+
+### What the affine readout forgets
+
+On an interval, the simple field tests use an affine function $a+bx$, specified by its intercept and slope. Its square has three quadratic coefficients. The affine readout replaces the three independent pair-collision measurements by those quadratic expressions in singleton measurements. The three differences are independent relations that vanish under the readout. Comparing two copies of that readout over the richer collision algebra records each such relation in degree minus one. On a larger interval containing two previously separate intervals, the two triples map to one by addition in the common moment basis. The differences between the two copies disappear there. A product of singletons from the two intervals stays in degree zero. [Derived readout relations and interval merger](EXT-015/AFFINE_READOUT_DERIVED_RELATIONS_UC108.md)
+
+### Worked example with two intervals
+
+Take two disjoint intervals. Write down three pair-relation coordinates on each. The product of two distinct relation coordinates changes sign if their order is reversed, so count each unordered pair once.
+
+| Where the two factors live | Number of products |
+| --- | --- |
+| Both in the first interval | 3 |
+| Both in the second interval | 3 |
+| One in each interval | 9 |
+| Total on the union | 15 |
+
+A cover that lists only the two intervals supplies six of these fifteen weight-four, degree-minus-two products. Each patch has only one set of coordinates, so the nine mixed products are missing. A cover that puts any two chosen points together in some patch suffices to recover all fifteen. More generally, at weight $w$ and degree $-q$ with $2q\le w$, it suffices that every set of up to $w-q$ points lie in some patch. This is the best uniform guarantee over all opens and covers. A Weiss cover has the joint containment property for every finite set, which gives completed gluing at every weight. [Proof and sharp cover example](EXT-015/AFFINE_RELATIONS_WEISS_DESCENT_UC111.md)
+
+For a hand check, label the coordinates $L_0,L_1,L_2$ and $R_0,R_1,R_2$. List the fifteen pairs and mark the nine with both labels. Then embed the intervals in one larger interval and identify $L_i$ with $R_i$ for each index. Among the nine mixed products, the three with matching indices become a wedge of a coordinate with itself and vanish. For a runnable companion, use the existing exact Python fixtures from the repository root.
+
+~~~text
+python research/condensed-qft/EXT-015/fixtures/check_collision_liquid_moments_uc092.py
+python research/condensed-qft/EXT-015/fixtures/check_collision_liquid_weiss_uc096.py
+~~~
+
+The first checks the collision moment formulas and the separated Wick control. The second checks finite component-cover and boundary calculations. The mixed-product count above is a hand calculation. The infinite-component and completed gluing statements use the mathematical proofs. The [UC113 evidence ledger](EXT-015/AFFINE_RELATIONS_WEISS_ACCEPTANCE_UC113.md) records the exact review and finite controls for the later signed calculation.
+
+### Recovering the full collision model
+
+The affine model alone forgets the three pair differences. Keep its actual derived overlaps, which compare copies of the affine readout over the collision algebra, and the maps between those overlaps. Combining these comparisons recovers what was lost. With the first overlap included, the reconstruction is exact through weight three. Six products of two pair differences on one interval enter at weight four. They are absent from that first stage and are recovered at the next stage. At stage $n$, every weight below $2(n+1)$ is recovered. Taking the compatible sequence of all stages reconstructs the completed collision algebra.
+
+The six quadratic products here use two pair differences on one interval in the collision algebra. The nine mixed products above use one relation from each of two intervals in the derived overlap. [Reconstruction proof and finite stage calculation](EXT-015/AFFINE_COLLISION_RECONSTRUCTION_UC114.md)
+
+### How the overlap maps are built
+
+Label three copies of the affine readout first, second and third. The difference from the first copy to the third is the sum of the two adjacent differences. Identifying two adjacent copies makes their difference zero. The same rule works with any number of copies and gives the actual derived overlap maps.
+
+On one interval, choose one of the three pair measurements for each adjacent difference. This makes nine ordered products at weight four. The three differences between the two orders are boundaries, leaving six symmetric quadratic products, including the squares. These are the six products recovered at the second stage. [Explicit overlap recipe and signed calculation](EXT-015/EXPLICIT_AFFINE_OVERLAP_DIAGRAM_UC117.md)
+
+### When coefficients glue
+
+The overlaps can carry coefficient objects as well as collision measurements. A coefficient object specifies what can be used as coefficients and how the observable algebra acts on them. Start with a coefficient object on each overlap and compatible identifications along every overlap map. The full system comes from a coefficient object over the collision algebra, uniquely up to equivalence. Compatible maps are recovered too.
+
+To see why the weight cutoff helps, keep weights zero through three. Each collision difference has weight at least two, so any product of two falls outside this range. That makes the finite gluing problem solvable. Higher weights require more overlaps. Matching the results across all cutoffs recovers the complete coefficient object. [Effective coefficient descent](EXT-015/AFFINE_COEFFICIENT_DESCENT_UC120.md)
+
+
+At a fixed weight cutoff, even the overlap diagram can be finite. Through weight three, any compatible system on the affine readout and its first overlap, with all their maps and compatibility data, extends uniquely up to equivalence. At weight four the second overlap is needed for a guarantee that works for every system. If a system starts at a higher weight, fewer overlap degrees can suffice for the same cutoff. [Sharp finite affine descent](EXT-015/SHARP_FINITE_AFFINE_DESCENT_UC135.md)
+
+### Gluing across physical regions
+
+There is a second gluing question. Suppose each physical patch has a coefficient object, and their actions agree wherever the patches meet. Two separated patches can agree on the empty region even when applying their actions in opposite orders gives different answers. For example, the left action can move a coefficient from weight zero to one, and the right action from one to two. Left then right moves the coefficient two steps, while right then left sends it to zero. A single action over the union would require those two separated observables to commute.
+
+A Weiss cover puts every finite set of points together in some patch. It gives the joint tests needed to glue all patch actions, including the maps between coefficient objects. If we keep only weights zero through three, it suffices to put every set of up to three points together. The result applies to the collision algebra and separately to each affine overlap algebra. [Physical Weiss descent for coefficients](EXT-015/SPATIAL_COEFFICIENT_WEISS_DESCENT_UC123.md)
+
+For this model the finite bound is sharp. Cover three disjoint intervals by the three unions of two intervals. Every pair of points fits in a patch, so the patches can check each pairwise commutation. The proof finds a weight-three relation involving all three intervals that the patches cannot enforce together. The same construction works with any number of intervals and gives compatible local coefficients with no global extension. [Sharp coefficient cover bound](EXT-015/SHARP_COEFFICIENT_COVER_BOUND_UC126.md)
+
+### When can we restrict overlap by overlap?
+
+If a smaller region contains one piece of each connected component of the larger region, direct restriction works for every affine coefficient system. If the smaller region drops a component or splits one into several pieces, there is a system for which direct restriction fails already at weight two.
+
+The two failures have different causes. Dropping a component loses its three pair-collision measurements. Splitting a component means that two local sets of measurements refer to the same larger component, and their differences leave an extra relation in the derived comparison. In either case one can recover the full coefficient object first, restrict it, and form the affine overlaps on the smaller region. [Spatial restriction criterion and proof](EXT-015/AFFINE_SPATIAL_RESTRICTION_CRITERION_UC129.md)
+
+How soon does the failure show up? For a nonzero system, find its first nonzero weight after isolating each layer of the filtration. When the components change, direct restriction fails two weights later. For example, a system that starts at weight three can be restricted overlap by overlap through weight four. At weight five the discrepancy appears, and the reconstruction procedure is needed. [First restriction obstruction for individual coefficients](EXT-015/INDIVIDUAL_AFFINE_RESTRICTION_OBSTRUCTION_UC132.md)
+
+### How much local data is enough?
+
+The two kinds of gluing give one procedure. Recover a coefficient action on each patch from its affine overlaps. Then glue those actions across the physical cover. The procedure also recovers maps between systems and respects composition across separated regions.
+
+| Weights kept | Points that must fit in a common physical patch | Affine data on each patch |
+| --- | --- | --- |
+| Zero through three | Every set of up to three | Readout and first overlap |
+| Three through five | Every set of up to two | Readout and first overlap |
+
+Each requirement is sharp as a uniform guarantee. More affine overlaps cannot repair a physical cover that misses a necessary joint configuration. A better physical cover cannot replace a missing affine overlap. [Joint reconstruction theorem and exact bounds](EXT-015/BOUNDED_JOINT_COEFFICIENT_RECONSTRUCTION_UC138.md)
+
+### Changing covers as more weights are kept
+
+The physical cover can change with the weight cutoff. Suppose one stage keeps weights through three and the next keeps weights through five. To compare them, keep only weights through three on both and intersect the patches of one cover with those of the other. Then compare their affine data on these common patches. If the stages fit together in this way, the whole sequence determines one complete coefficient system, including its maps.
+
+On a region with infinitely many intervals, one can let each stage use patches meeting only a bounded number of components. That bound grows as more weights are kept. The procedure can recover a system that uses different components at different weights. [Complete reconstruction with changing covers](EXT-015/COMPLETE_RECONSTRUCTION_VARYING_COVERS_UC141.md)
+
+### Composing observables whose supports overlap
+
+The scalar heat-space kernels and their finite collision derivatives now have a same-open quantum product. Each input keeps its own slot list even when its support meets the other input's support. The actual product stays in the class and preserves the original rule for negligible regulator errors. This gives grouping independence for every finite product at every weight.
+
+For two local fourth powers of the slope, the two-contraction term has zero finite coefficient. A third contraction on the full intermediate record gives a nonzero finite second normal derivative. A three-input test also keeps a mixed normal derivative at simultaneous coincidence. General mixed distributional center coefficients are a separate closure question. [Overlapping quantum composition](EXT-015/SCALAR_OVERLAP_QUANTUM_COMPOSITION_UC147.md)
+
+A fixed point source and a smoothly moving point source give a strict obstruction on the full mixed cochain domain. Every fixed position has an admissible value, yet the normal-regular bounds on a whole source history preclude an output across the crossing. The proof tests the output at a nearby separated point and survives every rapid correction. [Moving-center obstruction](EXT-015/MOVING_CENTER_OVERLAP_OBSTRUCTION_UC150.md)
+
+### What the older support map can see
+
+The explicit map applies an operator to a fixed test tensor and keeps only two real measurements of the output at each positive weight, its integral and its first moment. The other slots carry fixed affine moments. At weight zero it keeps just the integral as a real multiple of the vacuum unit.
+
+This is an exact image calculation on the connected support stages and the full line, at the coefficient singleton and parameter point. At weight two even one of the three separate-slot directions is missing, in addition to all pair-collision coordinates and the quantum scalar. A bump supported in the newly added part of a larger support stage proves the mismatch in ordinary set theory at every finite weight. [Exact observable image](EXT-015/OLDER_SUPPORT_OBSERVABLE_IMAGE_UC144.md)
+
+### The original REACH verdict
+
+The declared renormalized model, its quantum identities and its correctly typed gluing have proofs in the usual ZFC axioms of set theory. The original proposed equivalence between the support-stage and observable diagrams already fails at the vacuum. In the old diagram, a larger stage admits coefficient functions supported outside the smaller interval. In the model's vacuum, all stages have the same scalar algebra and identity transitions. The separate degree-two liquid question asks whether every global extension class is already represented at some bounded support stage. In ZFC the classes represented at bounded stages remain distinct in the global group. The continuum hypothesis gives a global class outside every bounded stage. The partition principle PH1 instead guarantees that every global class has a bounded-stage representative. The CH class survives in the intermediate smooth extension group and vanishes under the actual observable evaluation. The original strong criterion remains unmet. These degree-two classes belong to a different comparison from the degree-minus-one collision relations in the worked example. [Qualified closeout and foundation assumptions](EXT-015/REACH_QUALIFIED_CLOSEOUT_UC088.md) · [Exact comparison diagram](EXT-015/ORIGINAL_TYPED_INTEGRATION_VERDICT_UC085.md)
+
+Use the accepted result and its evidence ledger to refresh the affected example and scope here and in the [public reader edition](https://grandchallenge.ai/MATH-PROGRAMME/campaigns/REACH_READER_GUIDE/) when a new REACH milestone is recorded.
+
+## Earlier steps in the programme
+
+The following entries trace the earlier tensor, completion and support results. Each describes the scope of its cited source. The current REACH account is above.
+
+> **Completed restricted mathematics (TK-1 through TK-4):** [Analytic-condensed tensor/kernel note](ANALYTIC_TENSOR_KERNEL_001.md). It proves an all-Schwartz **scalar-Hom-level** kernel comparison, Scholze-backed Banach completed-tensor comparison for the $L^2$ massive free field, a finite-free derived liquid comparison, and explicit infrared/ordinary-solidification no-go boundaries. The object-level Schwartz question was open at this stage and was subsequently resolved in the next note.
+
+> **Derived comparison resolved (QFT-COND-002):** [Derived Schwartz tensor theorem](DERIVED_SCHWARTZ_TENSOR_002.md) establishes the **object-level** tensor equivalence in the derived category of real $p$ -liquid vector spaces for all finite-dimensional Euclidean Schwartz test-function spaces. Higher Tor vanishes by nuclear Fréchet liquid flatness (Clausen–Scholze, Theorem 4.11 and Remark 4.12). This is an established source-backed application, **not** a new theorem about QFT. Free BV observables and descent are treated in later stages below.
+
+> **QFT-COND-003 — compact-support localization:** [Research note and proofs](COMPACT_SUPPORT_FACTORISATION_003.md) constructs liquid compact-support test objects as filtered colimits of nuclear Fréchet support stages, gives a restricted classical and polynomial free quantum BV Weiss-descent construction, and records a rigorous failure of the naive completed **projective LF** tensor substitution. The note left the completion question for the next stages.
+
+> **Quantum completion boundary (QW-001):** [Quantum-weight pro-completion and Weiss obstruction](QUANTUM_WEIGHT_PRO_COMPLETION_004.md) distinguishes a *tower of finite-weight free quantum BV factorization algebras* (each has Weiss descent) from its **ordinary liquid-category inverse limit** (which fails Weiss descent on an explicit disconnected open). The quantum weight is $w=r+2k$ for field degree $r$ and $\hbar$ power $k$; the BV differential preserves it. The next stages test pro-category descent and construct a completed filtered alternative.
 
 > **PRO-001 — the pro-valued locality test:** [Pro-valued Weiss no-go](PRO_VALUED_WEISS_NO_GO_005.md) demonstrates that a **tower of quantum-weight finite-stage factorization algebras** is *not necessarily* a factorization algebra **valued in the pro-category**. A compatible family of local quantum BV moments on a genuine Weiss cover requires unbounded weight cutoffs; every global pro-morphism into a constant object has a bounded cutoff. This identifies a further completion/locality obstruction without any arbitrary singular-product or renormalization claim.
 
-> **CF-001: completed filtered free quantum observables.** [Proof and Costello–Gwilliam comparison](COMPLETE_FILTERED_LIQUID_WEISS_006.md) constructs split complete p-liquid quantum-weight objects with completed tensor and Cech colimits, proves Weiss descent in that target and reconciles the earlier ordinary-product and pro-category no-go results. Full enriched comparison to differentiable pro-cochain complexes remains open.
+> **CF-001: completed filtered free quantum observables.** [Proof and Costello–Gwilliam comparison](COMPLETE_FILTERED_LIQUID_WEISS_006.md) constructs split complete p-liquid quantum-weight objects with completed tensor and Cech colimits, proves Weiss descent in that target and reconciles the earlier ordinary-product and pro-category no-go results. The later REACH results give a typed comparison for the controlled free scalar.
 
-> **FC-007 — beyond the split-weight category:** [Triangular filtered dg comparison](TRIANGULAR_FILTERED_COMPARISON_007.md) proves two finite counterexamples to a full Costello–Gwilliam equivalence: filtered maps may mix weights, and filtered differentials may raise weight. The same note proves an exact finite-dimensional triangular-matrix equivalence and a finite-filtered Weiss descent propagation theorem that tolerates filtration-raising differentials. Infinite-dimensional differentiable enrichment remains open.
+> **FC-007 — beyond the split-weight category:** [Triangular filtered dg comparison](TRIANGULAR_FILTERED_COMPARISON_007.md) proves two finite counterexamples to a full Costello–Gwilliam equivalence: filtered maps may mix weights, and filtered differentials may raise weight. The same note proves an exact finite-dimensional triangular-matrix equivalence and a finite-filtered Weiss descent propagation theorem that tolerates filtration-raising differentials. This note treats the finite-dimensional comparison. The later REACH work specifies the infinite-dimensional parameter domains it can cover.
 
-> **LFO-010 — strict LF output and infinite-jet boundary:** [Underived smooth multilinear maps to compact-support outputs and the infinite-jet non-splitting obstruction](STRICT_LF_OUTPUT_DERIVED_BOUNDARY_010.md) provides the mixed source-support inverse-limit/target-support filtered-colimit formula, a proof that no *uniform* output compact support can be imposed, and the nonzero strict Fréchet extension for the full Borel jet map. At the time of LFO-010, the unrestricted fixed-source-stage liquid LF-output Hom comparison was **open**; this has now been resolved by LFO-013. The smooth **derived** pro-cochain equivalence remains **open**. [Original verification ledger](RUN_MATRIX_010.md).
+> **LFO-010 — strict LF output and infinite-jet boundary:** [Underived smooth multilinear maps to compact-support outputs and the infinite-jet non-splitting obstruction](STRICT_LF_OUTPUT_DERIVED_BOUNDARY_010.md) provides the mixed source-support inverse-limit/target-support filtered-colimit formula, a proof that no *uniform* output compact support can be imposed, and the nonzero strict Fréchet extension for the full Borel jet map. At the time of LFO-010, the unrestricted fixed-source-stage liquid LF-output Hom comparison was **open**; this has now been resolved by LFO-013. The smooth derived question was deferred to the later integration work. [Original verification ledger](RUN_MATRIX_010.md).
 
-> **LFO-013 — underived LFO3 is resolved:** [Strict LF liquid realization and the LFO3 surjectivity theorem](LFO3_SURJECTIVITY_THEOREM_013.md) proves the fixed-source Fréchet to strict-LF-output Hom bijection using scalar probes, Baire category and profinite-plot factorization; the liquid filtered colimit agrees with the strict LF condensed realization for the actual test-function filtration. The stagewise output support may still depend on the source stage. Higher derived Hom and the Costello–Gwilliam differentiable pro-cochain comparison remain open. [Verification matrix](RUN_MATRIX_013.md).
+> **LFO-013 — underived LFO3 is resolved:** [Strict LF liquid realization and the LFO3 surjectivity theorem](LFO3_SURJECTIVITY_THEOREM_013.md) proves the fixed-source Fréchet to strict-LF-output Hom bijection using scalar probes, Baire category and profinite-plot factorization; the liquid filtered colimit agrees with the strict LF condensed realization for the actual test-function filtration. The stagewise output support may still depend on the source stage. Higher derived Hom and the differentiable comparison require the separate arguments in the later integration work. [Verification matrix](RUN_MATRIX_013.md).
 
-> **DRM-014 — the derived mapping boundary:** [Source-support derived mapping formula, scalar Mittag–Leffler case and explicit higher-Ext counterexample](DERIVED_MAPPING_OBSTRUCTION_014.md) show that mapping out of compact-support liquid sources is a derived inverse limit. Scalar-valued degree-zero restrictions are surjective by Hahn–Banach, but this does not establish higher Ext comparisons. An exact square-zero module counterexample shows why the successful degree-zero LFO-013 comparison cannot automatically be lifted to derived Hom, even for split monomorphic target stages. **Actual liquid target-stage higher Ext and the Costello–Gwilliam smooth pro-cochain comparison remain open.** [Verification matrix](RUN_MATRIX_014.md).
+> **DRM-014 — the derived mapping boundary:** [Source-support derived mapping formula, scalar Mittag–Leffler case and explicit higher-Ext counterexample](DERIVED_MAPPING_OBSTRUCTION_014.md) show that mapping out of compact-support liquid sources is a derived inverse limit. Scalar-valued degree-zero restrictions are surjective by Hahn–Banach, but this does not establish higher Ext comparisons. An exact square-zero module counterexample shows why the successful degree-zero LFO-013 comparison cannot automatically be lifted to derived Hom, even for split monomorphic target stages. This result motivates the fixed-source higher Ext and differentiable questions in EXT-015. [Verification matrix](RUN_MATRIX_014.md).
 
-> **EXT-015 — genuine liquid extension programme:** [SPEC and governing question](EXT-015/SPEC.md) define the compact-support stage Ext¹ comparison and the exact goal: can an extension carry genuinely global analytic information that no compact-support stage can capture? [Work packages](EXT-015/WORK_PACKAGES.md) prescribe independent quotient-stage/injectivity, projective-resolution, positive-versus-negative surjectivity, and derived integration tracks. [Extension docket](EXT-015/EXTENSION_DOCKET.md) records hostile controls. [Run matrix](EXT-015/RUN_MATRIX.md) separates plans from verified theorems. This is a **research plan**, not yet a solution to the genuine liquid Ext problem.
+> **EXT-015 — genuine liquid extension programme:** [SPEC and governing question](EXT-015/SPEC.md) define the compact-support stage Ext¹ comparison and the exact goal: can an extension carry genuinely global analytic information that no compact-support stage can capture? [Work packages](EXT-015/WORK_PACKAGES.md) prescribe independent quotient-stage/injectivity, projective-resolution, positive-versus-negative surjectivity, and derived integration tracks. [Extension docket](EXT-015/EXTENSION_DOCKET.md) records hostile controls. [Run matrix](EXT-015/RUN_MATRIX.md) separates plans from verified theorems. The [qualified closeout](EXT-015/REACH_QUALIFIED_CLOSEOUT_UC088.md) records the eventual bounded results, the conditional degree-two verdicts, and the unmet original strong criterion.
 
-> **EXT-015A/B handoffs — prepared, not dispatched:** [A: quotient-stage factorization and Ext¹ injectivity](EXT-015/handoffs/EXT-015A.md) and [B: genuine liquid projective presentations and Borel-jet control](EXT-015/handoffs/EXT-015B.md) are independently executable research candidates with [controller readiness conditions](EXT-015/handoffs/READINESS.md) and a [machine-readable non-executable manifest](EXT-015/handoffs/HANDOFF_INDEX.json). Their exact mathematical source baseline is pinned; neither document creates a worker lease, Issue AVAILABLE state or RESULT/1 authority. Admitted handoff commit readback and actual protected dispatch are separate steps.
+> **Historical EXT-015A/B handoff materials:** [A: quotient-stage factorization and Ext¹ injectivity](EXT-015/handoffs/EXT-015A.md) and [B: genuine liquid projective presentations and Borel-jet control](EXT-015/handoffs/EXT-015B.md) are independently executable research candidates with [controller readiness conditions](EXT-015/handoffs/READINESS.md) and a [machine-readable non-executable manifest](EXT-015/handoffs/HANDOFF_INDEX.json). Their exact mathematical source baseline is pinned; neither document creates a worker lease, Issue AVAILABLE state or RESULT/1 authority. Admitted handoff commit readback and actual protected dispatch are separate steps.
 
 ## 1. The object and the scientific question
 
 For a free Euclidean scalar field, test functions $f$ do not name individual field values at a point. They name **smeared observables**, $\phi(f)$, because quantum fields are distribution-valued objects. An algebra of observables on an open spacetime region $U$ must also know how observables on disjoint smaller regions combine.
 
-The difficulty is that this construction mixes continuous function spaces, distributions, completed tensor products, chain complexes and higher-coherent locality. Condensed mathematics might provide a common analytic and homological language for these operations. The claim is **conditional**: until the analytic realization and its completed tensor product are defined and shown to preserve the relevant structure, there is no condensed-QFT theorem.
+The difficulty is that this construction mixes continuous function spaces, distributions, completed tensor products, chain complexes and higher-coherent locality. The opening REACH account records how condensed mathematics supplies a common setting in the proved free-scalar scope. This background section introduces the original question and an elementary covariance calculation.
 
 **Research question:** Can a carefully delimited analytic-condensed realization of nuclear test-function spaces make derived tensor products and local-to-global reconstruction functorial in a new way, or detect an obstruction invisible to naive algebraic completion?
 
@@ -179,9 +304,9 @@ print("finite covariance and Wick controls: PASS")
 
 **Proof.** The multiplier $(|p|^2+m^2)^{-1}$ is bounded by $m^{-2}$. Plancherel and Cauchy–Schwarz give the bound in Section 3, while Fourier conjugacy for real test functions gives positivity. Since Schwartz inclusion into $L^2$ is continuous, so is $C_m$. $\square$
 
-The proof establishes no derived statement. The genuinely open step is to define an analytic-condensed coefficient category and compare this continuous bilinear map with its internal-Hom/tensor presentation there.
+The proposition concerns continuous bilinear maps. The [derived Schwartz comparison](DERIVED_SCHWARTZ_TENSOR_002.md) gives the object-level tensor result for the specified real liquid realization.
 
-## 8. Proposed condensed comparison (research target, NOT a theorem)
+## 8. Typing a condensed tensor comparison
 
 Choose explicitly a stable symmetric monoidal analytic-condensed category $\mathcal C_{\mathrm{an}}$, with an appropriately delimited realization $\Phi$ of nuclear locally convex vector spaces. Before defining a tensor comparison, freeze:
 
@@ -191,14 +316,14 @@ Choose explicitly a stable symmetric monoidal analytic-condensed category $\math
 4. Exactness hypotheses and continuous/internal duality.
 5. Compatibility with support, colimits and descent, where these are meaningful.
 
-Only then ask if the comparison map
+A candidate comparison has the form
 
 $$
 \Phi(E)\widehat\otimes^{\mathbb L}_{\mathcal C_{\mathrm{an}}}\Phi(F)
 \longrightarrow \Phi(E\widehat\otimes_\pi F)
 $$
 
-is defined canonically and is an equivalence for specified nuclear test spaces. The tensor notation on the **left is a placeholder**, not an asserted construction. Its typing and variance are part of the obligation.
+The first task is to define that arrow and show when it is an equivalence. The tensor symbol on the left is schematic here. For Schwartz inputs the [derived Schwartz comparison](DERIVED_SCHWARTZ_TENSOR_002.md) specifies the derived real liquid tensor and proves the equivalence. Other inputs require their own hypotheses.
 
 **Minimal test family:** $E=\mathcal S(\mathbb R^a)$, $F=\mathcal S(\mathbb R^b)$, including $a=b=0$. Then test relevant compactly supported smooth-function LF spaces, distribution duals and exact sequences individually, without silently transferring a Schwartz-space result to all locally convex spaces.
 
@@ -206,7 +331,7 @@ is defined canonically and is an equivalence for specified nuclear test spaces. 
 
 ## 9. Local-to-global and higher-categorical continuation
 
-After the analytic comparison passes its own tests, construct the **actual** free-field BV/observable complex associated to each suitable open $U$. Name its symmetric monoidal target and weak equivalences. Verify disjoint-open multiplication and higher coherence, then independently prove or refute descent for the specified Weiss covers. The condensed realization must be tested for preservation of each feature, not assumed to have inherited it.
+The actual free-field BV complexes, their completed target and their disjoint structure maps are constructed for the declared free-scalar model. The Weiss theorem then compares the complex of an open region with the completed gluing of its patches. Compare the [original typed integration](EXT-015/ORIGINAL_TYPED_INTEGRATION_VERDICT_UC085.md) with the [later joint liquid descent proof](EXT-015/AFFINE_RELATIONS_WEISS_DESCENT_UC111.md) to see how the precise source and target change.
 
 For quantum observables, check the covariance/Wick operations against the selected analytic completion. Singular coincident-point products and renormalization require independent hypotheses and are **not** solved by the Schwartz kernel theorem.
 
@@ -223,21 +348,32 @@ In particular, the 2026 analysis of algebraic QFT versus prefactorization algebr
 | Source audit | Pin exact kernel/nuclear/factorization statements in primary literature | Hypotheses and provenance recorded |
 | Restricted lemma | Define $\Phi$ and its continuous-Hom comparison on Schwartz spaces | Fully typed statement or specific counterexample |
 | Analytic theorem | Analyze $\Phi(E)\widehat\otimes^\mathbb L\Phi(F)$ for a finite test family | Proof with all completion and exactness assumptions |
-| Physics comparison | Free BV observables on a specified spacetime and cover family | Disjoint structure, descent and analyticity separately checked |
+| Physics comparison | Reproduce the two-interval collision calculation in the opening section | Count six products on the two single-interval patches and nine additional products on their union |
 | Novelty gate | Derive a new invariant, obstruction or improved gluing/completion criterion | Not reducible to a cited known theorem |
 
 ## 11. Certification path and continuation graph
 
-Current status:
+The teaching sequence and its support are as follows.
 
 ~~~text
-finite Gaussian control [known, reproducible]
-  -> Schwartz covariance/kernel benchmark [known, mathematical proof]
-  -> analytic-condensed realization + typed tensor [OPEN]
-  -> restricted comparison or counterexample [OPEN]
-  -> free field factorization/descent transport [OPEN]
-  -> novel obstruction/theorem or negative novelty audit [OPEN]
-  -> independent mathematical review and certification [LATER]
+finite Gaussian and Schwartz covariance benchmark [known, reproducible]
+  -> derived real liquid Schwartz tensor [proved for the stated input spaces]
+  -> controlled renormalized free scalar [reviewed proof for the declared class]
+  -> collision moments, completed product and Weiss descent [reviewed proofs]
+  -> affine readout relations and sharp cover bound [reviewed through UC113]
+  -> reconstruction from derived affine overlaps [reviewed through UC116]
+  -> explicit overlap maps and signed recovery of the six products [reviewed through UC119]
+  -> effective descent for complete coefficient modules [reviewed through UC122]
+  -> physical Weiss descent for coefficient actions and maps [reviewed through UC125]
+  -> sharp finite cover bound for coefficients [reviewed through UC128]
+  -> exact criterion for termwise affine coefficient restriction [reviewed through UC131]
+  -> first restriction obstruction for every nonzero affine system [reviewed through UC134]
+  -> sharp finite affine descent for arbitrary compatible partial systems [reviewed through UC137]
+  -> joint reconstruction with sharp physical and affine bounds [reviewed through UC140]
+  -> complete reconstruction from varying physical cover stages [reviewed through UC143]
+
+original support-stage equivalence [refuted in ZFC at the vacuum]
+  -> separate degree-two support comparison [conditional verdicts in UC088]
 ~~~
 
 Lean/CMDG CM4 supplies a rigorous **integer module-level** predecessor. It must not be silently used as a theorem about real or complex analytic coefficients, derived condensations, solid tensor completions, or QFT observables. Any formalization beyond that boundary requires a new dependency audit and actual replay.
@@ -255,4 +391,4 @@ Repository artifacts must keep mathematical claims, literature-dependent facts, 
 | Benini, Carmona, Grant-Stuart, Schenkel, *On the equivalence of AQFTs and prefactorization algebras*, Lett. Math. Phys. 116 (2026), article 13 | Delimits infinity-categorical comparison | A remaining obstruction/open generality | Primary article identified |
 | Barwick, *Factorization algebras in quite a lot of generality* (arXiv:2602.01292, 2026) | Broader geometric generality, novelty check | No condensed-QFT result inferred | Primary preprint identified |
 
-**Novelty status:** **NOT YET ESTABLISHED.** A proof that only reconstructs the standard continuous kernel and tensor product belongs in the validation layer, not the discovery layer.
+**Support status.** The continuous covariance and Schwartz tensor examples are established benchmarks. The REACH section links the later bounded research results, their review records and the exact claim boundaries.

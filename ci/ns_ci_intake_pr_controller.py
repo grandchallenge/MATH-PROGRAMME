@@ -200,7 +200,7 @@ def profile_for_queue_binding(binding: dict[str, Any]) -> IntakeProfile:
     campaign = binding.get("campaign")
     if campaign not in {
         "RH-001", "ERDOS-OPEN", "QFT-COND-005",
-        "GCL-OAI-MATH-2026", "GCL-RWP-003",
+        "GCL-OAI-MATH-2026", "GCL-RWP-003", "QTR-C90-SWARM-001",
     }:
         raise ControllerError("queue intake campaign unregistered")
     # Register only the already-protected campaign families. An arbitrary
@@ -215,6 +215,25 @@ def profile_for_queue_binding(binding: dict[str, Any]) -> IntakeProfile:
         or parts.parent.parent.as_posix() != "contributions/OAI-MATH-2026/TRIAGE_001"
     ):
         raise ControllerError("OAI-26 queue intake identity outside registered cohort")
+    if campaign == "QTR-C90-SWARM-001":
+        pilot = {
+            "QTR-C90-SP-C002-B000-IA-001": 1328,
+            "QTR-C90-ST-C001-B000-IA-001": 1329,
+            "QTR-C90-MP-C001-B000-IA-001": 1330,
+            "QTR-C90-SP-C002-B001-IA-001": 1347,
+            "QTR-C90-SP-C002-B002-IA-001": 1348,
+            "QTR-C90-ST-C001-B001-IA-001": 1349,
+            "QTR-C90-ST-C001-B002-IA-001": 1350,
+            "QTR-C90-MP-C001-B001-IA-001": 1351,
+            "QTR-C90-MP-C001-B002-IA-001": 1352,
+        }
+        if (did not in pilot
+                or binding.get("github_issue_number") != pilot[did]
+                or path != f"contributions/QTR-C90-SWARM-001/dispatches/{did}.json"
+                or binding.get("task_path") != f"handoffs/QTR-C90-SWARM-001/{did}.md"
+                or binding.get("allowed_dispositions") != ["FINITE_CERTIFICATE", "EXACT_BLOCKER"]
+                or binding.get("allowed_external_sources") != ["PROTECTED_PACKET_ONLY"]):
+            raise ControllerError("QTR queue intake identity outside bounded pilot")
     return IntakeProfile(
         campaign=campaign,
         branch_prefix="intake/" + did.lower(),
@@ -282,64 +301,63 @@ def _known_intake_branch(ref: str) -> bool:
     return True
 
 
-def list_intake_branches(gh: Github) -> list[str]:
-    """Discover exact registered intake heads, including branches without PRs.
+def list_open_intake_pr_branches(gh: Github, queue_heads: set[str] | None = None) -> list[str]:
+    """Admission can only act on existing PRs; never enumerate branches here."""
+    if queue_heads is None:
+        queue_heads = {
+            profile_for_queue_binding(b).branch_prefix for b in protected_queue_bindings(gh)
+        }
+    names: set[str] = set()
+    page = 1
+    while True:
+        items = gh.request(
+            "GET", f"/repos/{OWNER}/{REPO}/pulls?state=open&base=main&per_page=100&page={page}"
+        )
+        if not isinstance(items, list):
+            raise ControllerError("pulls discovery response is not a list")
+        for item in items:
+            head = item.get("head") if isinstance(item, dict) else None
+            ref = head.get("ref") if isinstance(head, dict) else None
+            if isinstance(ref, str) and (ref in queue_heads or _known_intake_branch(ref)):
+                names.add(ref)
+        if len(items) < 100:
+            return sorted(names)
+        page += 1
 
-    A branch listing uses the already-scoped contents:read credential.
-    Preserve both open-PR compatibility and the protected-queue manifest
-    fallback (which also handles installations that hide some refs).
-    Discovery alone never admits a receipt; validate_candidate verifies the
-    protected dispatch, exact path set, raw bytes and source identity.
+
+def list_intake_branches(gh: Github) -> list[str]:
+    """Discover registered intake heads with scoped refs, not global branch walks.
+
+    A valid nonempty matching-ref inventory is authoritative for intake refs.
+    Open PRs are a compatibility/cross-check surface. Fall back to the full
+    branch census and exact bound receipt probes only on absent or inconsistent
+    inventory. Rate/permission failures propagate rather than triggering scans.
     """
     bindings = protected_queue_bindings(gh)
-    # Legacy fakes and installs without matching-ref support retain exactly
-    # the original conservative discovery behavior.
     inventory_reader = getattr(gh, "matching_intake_refs", None)
     matching = inventory_reader() if callable(inventory_reader) else None
     queue_heads = {
         profile_for_queue_binding(binding).branch_prefix for binding in bindings
     }
     names: set[str] = set()
-    for source in ("branches", "pulls"):
+
+    names.update(list_open_intake_pr_branches(gh, queue_heads))
+    inventory_consistent = bool(matching) and names.issubset(matching)
+    if inventory_consistent:
+        names.update(ref for ref in matching if ref in queue_heads or _known_intake_branch(ref))
+    else:
         page = 1
         while True:
-            if source == "branches":
-                path = f"/repos/{OWNER}/{REPO}/branches?per_page=100&page={page}"
-            else:
-                path = (
-                    f"/repos/{OWNER}/{REPO}/pulls?"
-                    f"state=open&base=main&per_page=100&page={page}"
-                )
-            items = gh.request("GET", path)
+            items = gh.request("GET", f"/repos/{OWNER}/{REPO}/branches?per_page=100&page={page}")
             if not isinstance(items, list):
-                raise ControllerError(f"{source} discovery response is not a list")
+                raise ControllerError("branches discovery response is not a list")
             for item in items:
-                if not isinstance(item, dict):
-                    continue
-                if source == "branches":
-                    ref = item.get("name")
-                else:
-                    head = item.get("head")
-                    ref = head.get("ref") if isinstance(head, dict) else None
-                if not isinstance(ref, str):
-                    continue
-                if ref in queue_heads:
+                ref = item.get("name") if isinstance(item, dict) else None
+                if isinstance(ref, str) and (ref in queue_heads or _known_intake_branch(ref)):
                     names.add(ref)
-                    continue
-                try:
-                    profile_for_branch(ref)
-                except ControllerError:
-                    continue
-                names.add(ref)
             if len(items) < 100:
                 break
             page += 1
-
-    # Preserve discovery through the original branches and PR surfaces. A
-    # contradictory matching-ref inventory is not trusted for negative hits.
-    inventory_consistent = matching is not None and names.issubset(matching)
-    if inventory_consistent:
-        names.update(ref for ref in matching if ref in queue_heads or _known_intake_branch(ref))
 
     # Only a complete, consistent ref inventory can prove a bound branch
     # absent. Otherwise preserve the exact old per-binding contents fallback.

@@ -175,6 +175,68 @@ class QueueProjectionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "census incomplete"):
                 mod.verify_terminal_source_exception_custody(self.issue)
 
+    def test_closed_returned_custody_is_preserved(self):
+        def gh(*args):
+            if args[1].endswith("/issues/2491"):
+                return {"state":"closed","state_reason":"completed","labels":[{"name":x} for x in
+                        ("gcl-job","gcl-pickup:direct-editorial","gcl-role:source-audit")]}
+            if args[1].endswith("/issues/comments/77"):
+                return {"issue_url":"https://api.github.com/repos/grandchallenge/MATH-PROGRAMME/issues/2491",
+                        "body":self.body}
+            if args[1].endswith("/issues/2491/comments?per_page=100"):
+                return []
+            raise AssertionError(args)
+        with patch.object(mod,"gh",side_effect=gh), patch.object(mod,"project_metadata",return_value=("P","F","R")), patch.object(mod,"issue_project_item",return_value={"id":"I","status":"RETURNED"}), patch.object(mod,"source_issue_gcl_state",return_value="RETURNED"), patch.object(mod.subprocess,"run") as mutation:
+            result=mod.reconcile(self.report,self.issue,False)
+            self.assertEqual(result["verified_status"],"RETURNED")
+            self.assertTrue(result["historical_terminal"])
+            mutation.assert_not_called()
+
+    def test_closed_done_stale_availability_is_repaired_without_demoting_done(self):
+        labels={"gcl-job","gcl-pickup:direct-editorial","gcl-role:source-audit","gcl-state:available"}
+        state={"reason":"completed","field":"AVAILABLE"}
+        def gh(*args):
+            path=args[1]
+            if path.endswith("/issues/2491"):
+                return {"state":"closed","state_reason":state["reason"],"labels":[{"name":x} for x in labels]}
+            if path.endswith("/issues/comments/77"):
+                return {"issue_url":"https://api.github.com/repos/grandchallenge/MATH-PROGRAMME/issues/2491","body":self.body}
+            if path.endswith("/comments?per_page=100"):
+                return []
+            raise AssertionError(args)
+        def field(n,current):
+            state["field"]="RETURNED"
+        def remove(n,old_labels):
+            labels.discard("gcl-state:available")
+        with patch.object(mod,"gh",side_effect=gh), \
+             patch.object(mod,"project_metadata",return_value=("P","F","R")), \
+             patch.object(mod,"issue_project_item",return_value={"id":"I","status":"Done"}), \
+             patch.object(mod,"source_issue_gcl_state",side_effect=lambda n:state["field"]), \
+             patch.object(mod,"apply_returned_issue_field",side_effect=field) as write_field, \
+             patch.object(mod,"remove_available_label",side_effect=remove) as write_label, \
+             patch.object(mod,"apply_returned_project_status") as write_project:
+            preview=mod.reconcile(self.report,self.issue,True)
+            self.assertTrue(preview["repair_stale_availability"])
+            write_field.assert_not_called()
+            write_label.assert_not_called()
+            state["reason"]="not_planned"
+            with self.assertRaisesRegex(ValueError,"non-completed closure"):
+                mod.reconcile(self.report,self.issue,False)
+            write_field.assert_not_called()
+            state["reason"]="completed"
+            result=mod.reconcile(self.report,self.issue,False)
+            self.assertEqual(result["target"],"PRESERVE_DONE")
+            self.assertEqual(result["verified_status"],"Done")
+            self.assertEqual(result["verified_gcl_state"],"RETURNED")
+            self.assertTrue(result["available_removed"])
+            write_field.assert_called_once()
+            write_label.assert_called_once()
+            write_project.assert_not_called()
+            replay=mod.reconcile(self.report,self.issue,False)
+            self.assertEqual(replay["verified_status"],"Done")
+            self.assertEqual(write_field.call_count,1)
+            self.assertEqual(write_label.call_count,1)
+
     def test_closed_nonterminal_project_is_rejected_without_write(self):
         def gh(*args):
             if args[1].endswith("/issues/2491"):
@@ -427,10 +489,12 @@ class ReviewCompletionTests(unittest.TestCase):
 
     def mock_preflight(self,states=None,review_labels=False):
         states=states or {}
-        def details(task):
+        def details(task, **kwargs):
             nr=task["issue"]
-            return {"labels":[{"name":v} for v in
-                 ["gcl-state:available","gcl-job","gcl-pickup:direct-editorial",
+            closed=nr in states.get("closed",())
+            return {"state":"closed" if closed else "open","state_reason":"completed" if closed else None,
+                    "labels":[{"name":v} for v in
+                 ([] if closed else ["gcl-state:available"])+["gcl-job","gcl-pickup:direct-editorial",
                   "gcl-role:source-audit"]+
                  ([c.CORRECTED_LABEL] if nr in c.COUNCIL_CORRECTIONS else [])+
                  ([c.REVISE_LABEL] if review_labels else [])]}
@@ -477,6 +541,39 @@ class ReviewCompletionTests(unittest.TestCase):
             for p in self.mock_preflight(states={"project":"RETURNED","issue":"RETURNED"}):
                 st.enter_context(p)
             self.assertEqual(c.preflight()["rows"][0]["gcl_state"],"RETURNED")
+
+    def test_preflight_mixed_closed_and_open(self):
+        from contextlib import ExitStack
+        with ExitStack() as st:
+            for p in self.mock_preflight(states={"project":"RETURNED","issue":"RETURNED","closed":[2520]}):
+                st.enter_context(p)
+            d=c.preflight()
+        self.assertEqual(sum(r["closed_completed"] for r in d["rows"]),1)
+        self.assertEqual(len(d["rows"]),14)
+
+    def test_completed_docket_preserved_while_open_row_reconciles(self):
+        from contextlib import ExitStack
+        with ExitStack() as st:
+            for p in self.mock_preflight(states={"project":"RETURNED","issue":"RETURNED","closed":[2520]}):
+                st.enter_context(p)
+            d=c.preflight()
+            closed=next(r for r in d["rows"] if r["issue"]==2520)
+            def issue(n):
+                return {"state":"closed" if n==2520 else "open",
+                        "state_reason":"completed" if n==2520 else None,
+                        "labels":[{"name":c.CORRECTED_LABEL}] if n in c.COUNCIL_CORRECTIONS else []}
+            st.enter_context(patch.object(c.old,"issue",side_effect=issue))
+            st.enter_context(patch.object(c,"ensure_revision_label"))
+            write=st.enter_context(patch.object(c,"mutation"))
+            out=c.apply(d)
+            self.assertEqual(len(out),14)
+            self.assertTrue(next(r for r in out if r["issue"]==2520)["closed_completed"])
+            self.assertEqual(write.call_count,13)
+            self.assertTrue(all("/issues/2520/" not in call.args[1] for call in write.call_args_list))
+            closed["available_label"]=True
+            with patch.object(c.old,"issue",return_value={"state":"closed","state_reason":"not_planned","labels":[]}):
+                with self.assertRaisesRegex(ValueError,"custody drift"):
+                    c.apply(d)
 
     def test_apply_all_fourteen_and_replay(self):
         state={}
@@ -776,6 +873,24 @@ class Source565TerminalResolutionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"source exception requires protected review"):
                 mod.verify_terminal_source_exception_custody(999)
 
+
+class QueueReplayRoutingTests(unittest.TestCase):
+    def test_historical_typography_activation_is_explicit_opt_in(self):
+        workflow = (Path(__file__).resolve().parents[1] /
+                    ".github/workflows/erdos-catalogue-queue-projection.yml").read_text()
+        self.assertIn("  workflow_dispatch:\n    inputs:\n      typography_ed08_activation:", workflow)
+        self.assertIn("        type: boolean\n        default: false", workflow)
+        gate = "github.event_name == 'workflow_dispatch' && inputs.typography_ed08_activation == true"
+        for name in (
+            "Checkout protected MATHSOLVE controller",
+            "Validate bounded controller and apply authorized queue transition",
+            "Preserve verifiable controller result or failure log",
+            "Record exact ED08 activation receipt on campaign issue",
+        ):
+            condition = workflow.split("- name: " + name + "\n", 1)[1].splitlines()[0].strip()
+            self.assertIn(gate, condition)
+        self.assertNotIn("contains(github.event.head_commit.message, 'ED08')", workflow)
+        self.assertIn("if: github.event_name != 'issue_comment'", workflow)
 
 if __name__ == "__main__":
     unittest.main()

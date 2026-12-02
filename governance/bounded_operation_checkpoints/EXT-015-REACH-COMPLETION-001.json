@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/bounded_operation_checkpoint.schema.json",
   "schema_version": "1.0.0",
-  "checkpoint_id": "EXT-015-REACH-COMPLETION-001.CP293",
+  "checkpoint_id": "EXT-015-REACH-COMPLETION-001.CP300",
   "governed_work_id": "EXT-015-REACH-COMPLETION-001",
   "repository": "grandchallenge/MATH-PROGRAMME",
   "admission": {
@@ -15,36 +15,32 @@
     "programme_adoption_ref": "grandchallenge/gcl-standards:programme-adoption/MATH-PROGRAMME.yaml",
     "governing_issue": "grandchallenge/MATH-PROGRAMME#2657"
   },
-  "phase": "Reviewed smooth derived comparison and explicit original weight-zero and degree-two obstructions",
-  "state": "IN_PROGRESS",
+  "phase": "Qualified investigation closed; original strong criterion unmet",
+  "state": "TERMINAL",
   "identities": {
-    "protected_base_sha": "44505f800088e6c81afe47a81d8af74628f0f610",
-    "candidate_head_sha": "0cda28198ddfe81e0080be87aadc1278a1110cbd",
+    "protected_base_sha": "db44e8efb275d1c266c349b76206a4836b1ae0e5",
+    "candidate_head_sha": "e52b856d07f4fa34da6697ae85478e08600327ef",
     "issue_number": 2657,
-    "pr_number": null,
-    "branch": "research/reach-derived-mapping-uc079-reviewed-20261124",
+    "pr_number": 3750,
+    "branch": null,
     "workflow_runs": []
   },
-  "terminal_condition": "Full original REACH requires accepted original R3 and correctly typed M5/R4 integration verdicts after protected admission/readback. R0/R1/R2 and separate087-089 are complete within reviewed scopes. One comparison arrow, a nonzero unit cone or this bounded return does not complete the programme.",
-  "permitted_next_actions": [
-    {
-      "id": "adjudicate-original-typed-integration-contract",
-      "description": "Audit the original I1–I3 and strong-exit clauses against the actual smooth realization, the support-diagram and conditional weight-one obstructions, and the corrected scalar/regulator-valued arrows. Determine from those original clauses whether the independent external differentiable Ext endpoint is required. If required, isolate the test of the actual pulled-back first extension in UC079.3; the observable comparison has already been computed. Do not choose an added foundation or close the original GC without its actual stated conditions."
-    }
-  ],
-  "next_action": {
-    "id": "adjudicate-original-typed-integration-contract",
-    "description": "Audit the original I1–I3 and strong-exit clauses against the actual smooth realization, the support-diagram and conditional weight-one obstructions, and the corrected scalar/regulator-valued arrows. Determine from those original clauses whether the independent external differentiable Ext endpoint is required. If required, isolate the test of the actual pulled-back first extension in UC079.3; the observable comparison has already been computed. Do not choose an added foundation or close the original GC without its actual stated conditions.",
-    "evidence_targets": [
-      "research/condensed-qft/EXT-015/SMOOTH_DERIVED_MAPPING_COMPARISON_UC079.md",
-      "research/condensed-qft/EXT-015/REACH_M5_REMAINING_CONTRACT_AUDIT_138.md",
-      "research/condensed-qft/EXT-015/R3_GLOBAL_SUPPORT_ACCEPTANCE_UC024.md",
-      "research/condensed-qft/EXT-015/R4_TYPED_COMPARISON_FAILURE_MAP_073.md"
-    ]
-  },
+  "terminal_condition": "The explicitly authorized qualified investigation closes only after the source-bound report UC088, its distinct critical review UC089, its acceptance ledger UC090 and consistent programme records are protected and read back, and the applicable tracker dispositions are verified. The original strong completion criterion quoted in UC088 remains unmet. Original unconditional GC keeps its qualified CH and PH1 results in the adopted ZFC scope.",
+  "permitted_next_actions": [],
+  "next_action": null,
   "external_evidence": {
     "waiting": false,
     "objects": [
+      {
+        "kind": "review",
+        "identity": "182f8e8ea81a36cec8e5380ceb846692a4238e60",
+        "status": "UC086 accepts the source-bound original I1–I3 and strong-exit adjudication, including the bounded negative integration verdict and retained unconditional GC boundary."
+      },
+      {
+        "kind": "review",
+        "identity": "e150cf9ff1788f14712c232ff011830c20f899f7",
+        "status": "UC083 accepts ZFC injectivity in the original degree-two group and survival of the actual CH class modulo all intermediate differentiable bounded-stage images."
+      },
       {
         "kind": "review",
         "identity": "0cda28198ddfe81e0080be87aadc1278a1110cbd",
@@ -2164,29 +2160,44 @@
         "kind": "artifact",
         "identity": "Exact rational heat rank fixture fixtures/algebraic/conic_heat_rank_gate_uc001.py Git blob 6e7b1ad23fe3d51c9274afe673d6b76e3ab49a72, CHAD receipt 36c687e482ab41a6aaf71d36bf7ae4ca, SHA256 42eb4e02b1e20c93b8301e9ecdd253c56f69d107fb26bd4f0bcb8d3682d1881d",
         "status": "Five exact algebraic tests PASS on authenticated OS-only execution. CI policy route repaired: unknown_paths=[] and head three shards core/fixtures/docs instead of nine, keeping default fail-closed; independent_execution_attested=false."
+      },
+      {
+        "kind": "review",
+        "identity": "b4f2dc5cb2ce59c2f1a37ace3e3e20d36eee7bfe",
+        "status": "Distinct corrected UC088 closeout acceptance on the exact frozen report, source and editorial verification."
+      },
+      {
+        "kind": "artifact",
+        "identity": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3750",
+        "status": "Protected exact report and eight blobs read back, along with the five passing required native contexts and the separate terminal checkpoint."
       }
     ]
   },
   "blocking_boundary": null,
   "last_transition": {
-    "action": "IntegrateReviewedSmoothDerivedMappingComparison",
-    "result": "Frozen reviewed result prepared for native admission",
+    "action": "finish-authorized-qualified-investigation-after-protected-and-tracker-readback",
+    "result": "Exact report PR 3750 at e52b856d07f4fa34da6697ae85478e08600327ef merged through the protected queue as db44e8efb275d1c266c349b76206a4836b1ae0e5. All eight changed blobs and five required native contexts read back. Distinct nonauthor review, ledger and programme consistency verified. #2657 CLOSED/COMPLETED and Portfolio Done at 11/25/2026 10:22:25. #2798 CLOSED/NOT_PLANNED and Portfolio Done at 11/25/2026 10:22:31. #2617 CLOSED/NOT_PLANNED and Portfolio Done at 11/25/2026 10:22:37. The original strong mathematical exit and unconditional GC are unmet in the adopted ZFC scope. Separate fixed-host checkpoint and all accepted prior scopes retain verified dispositions.",
     "evidence_refs": [
-      "research/reach-derived-mapping-uc079-reviewed-20261124",
-      "research/reach-derived-mapping-uc079-input-20261124",
-      "research/reach-derived-mapping-uc079-primary-20261124",
-      "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3711",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3750",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/commit/db44e8efb275d1c266c349b76206a4836b1ae0e5",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/blob/db44e8efb275d1c266c349b76206a4836b1ae0e5/research/condensed-qft/EXT-015/REACH_QUALIFIED_CLOSEOUT_UC088.md",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/blob/db44e8efb275d1c266c349b76206a4836b1ae0e5/research/condensed-qft/EXT-015/AGENT_CRITICAL_REVIEW_REACH_CLOSEOUT_UC089.md",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/blob/db44e8efb275d1c266c349b76206a4836b1ae0e5/research/condensed-qft/EXT-015/REACH_QUALIFIED_CLOSEOUT_ACCEPTANCE_UC090.md",
       "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2657",
-      "research/condensed-qft/EXT-015/SMOOTH_DERIVED_MAPPING_COMPARISON_UC079.md",
-      "research/condensed-qft/EXT-015/AGENT_CRITICAL_REVIEW_SMOOTH_DERIVED_MAPPING_UC080.md",
-      "research/condensed-qft/EXT-015/SMOOTH_DERIVED_MAPPING_ACCEPTANCE_UC081.md"
+      "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2798",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2617",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/45593719757/job/139135540614",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/45593719870/job/139134432136",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/45593719913",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/45593720678/job/139134211565",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/45593720678/job/139134211632"
     ]
   },
   "freshness": {
     "required_before_transition": true,
     "verification_command": "python ci/validate_bounded_operation_continuity.py --verify-live governance/bounded_operation_checkpoints/EXT-015-REACH-COMPLETION-001.json",
     "on_mismatch": "REBIND_BEFORE_MUTATION",
-    "observed_at": "2026-11-24T23:46:38.072534+00:00"
+    "observed_at": "2026-11-25T03:22:52.9702215-07:00"
   },
   "resume": {
     "fresh_session_safe": true,
@@ -2516,11 +2527,49 @@
       "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3711",
       "research/condensed-qft/EXT-015/SMOOTH_DERIVED_MAPPING_COMPARISON_UC079.md",
       "research/condensed-qft/EXT-015/AGENT_CRITICAL_REVIEW_SMOOTH_DERIVED_MAPPING_UC080.md",
-      "research/condensed-qft/EXT-015/SMOOTH_DERIVED_MAPPING_ACCEPTANCE_UC081.md"
+      "research/condensed-qft/EXT-015/SMOOTH_DERIVED_MAPPING_ACCEPTANCE_UC081.md",
+      "research/reach-differentiable-ext-uc082-input-20261124",
+      "research/reach-differentiable-ext-uc082-reviewed-20261124",
+      "research/reach-differentiable-ext-uc082-primary-20261124",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3713",
+      "research/condensed-qft/EXT-015/DIFFERENTIABLE_EXT_CLASS_SURVIVAL_UC082.md",
+      "research/condensed-qft/EXT-015/AGENT_CRITICAL_REVIEW_DIFFERENTIABLE_EXT_UC083.md",
+      "research/condensed-qft/EXT-015/DIFFERENTIABLE_EXT_CLASS_ACCEPTANCE_UC084.md",
+      "research/reach-original-integration-uc085-input-20261124",
+      "research/reach-original-integration-uc085-reviewed-20261124",
+      "research/reach-original-integration-uc085-primary-20261124",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3719",
+      "research/condensed-qft/EXT-015/ORIGINAL_TYPED_INTEGRATION_VERDICT_UC085.md",
+      "research/condensed-qft/EXT-015/AGENT_CRITICAL_REVIEW_ORIGINAL_INTEGRATION_UC086.md",
+      "research/condensed-qft/EXT-015/ORIGINAL_TYPED_INTEGRATION_ACCEPTANCE_UC087.md",
+      "research/reach-qualified-closeout-uc088-input-20261125",
+      "research/reach-qualified-closeout-uc088-primary-20261125",
+      "research/reach-qualified-closeout-uc088-reviewed-20261125",
+      "research/condensed-qft/EXT-015/REACH_QUALIFIED_CLOSEOUT_UC088.md",
+      "research/condensed-qft/EXT-015/AGENT_CRITICAL_REVIEW_REACH_CLOSEOUT_UC089.md",
+      "research/condensed-qft/EXT-015/REACH_QUALIFIED_CLOSEOUT_ACCEPTANCE_UC090.md",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/blob/db44e8efb275d1c266c349b76206a4836b1ae0e5/research/condensed-qft/EXT-015/AGENT_CRITICAL_REVIEW_REACH_CLOSEOUT_UC089.md",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/blob/db44e8efb275d1c266c349b76206a4836b1ae0e5/research/condensed-qft/EXT-015/REACH_QUALIFIED_CLOSEOUT_ACCEPTANCE_UC090.md",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/blob/db44e8efb275d1c266c349b76206a4836b1ae0e5/research/condensed-qft/EXT-015/REACH_QUALIFIED_CLOSEOUT_UC088.md",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3750"
     ],
-    "instructions": "Audit the original I1–I3 and strong-exit clauses against the actual smooth realization, the support-diagram and conditional weight-one obstructions, and the corrected scalar/regulator-valued arrows. Determine from those original clauses whether the independent external differentiable Ext endpoint is required. If required, isolate the test of the actual pulled-back first extension in UC079.3; the observable comparison has already been computed. Do not choose an added foundation or close the original GC without its actual stated conditions."
+    "instructions": "This checkpoint documents the completed qualified investigation only. Consult UC088 for the requirements and proof boundaries of original REACH and UC090 for its acceptance ledger. No further action is bound."
   },
-  "terminal_evidence": [],
+  "terminal_evidence": [
+    "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/45593719757/job/139135540614",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/45593719870/job/139134432136",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/45593719913",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/45593720678/job/139134211565",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/45593720678/job/139134211632",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/blob/db44e8efb275d1c266c349b76206a4836b1ae0e5/research/condensed-qft/EXT-015/AGENT_CRITICAL_REVIEW_REACH_CLOSEOUT_UC089.md",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/blob/db44e8efb275d1c266c349b76206a4836b1ae0e5/research/condensed-qft/EXT-015/REACH_QUALIFIED_CLOSEOUT_ACCEPTANCE_UC090.md",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/blob/db44e8efb275d1c266c349b76206a4836b1ae0e5/research/condensed-qft/EXT-015/REACH_QUALIFIED_CLOSEOUT_UC088.md",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/commit/db44e8efb275d1c266c349b76206a4836b1ae0e5",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2617",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2657",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2798",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3750"
+  ],
   "claim_boundaries": {
     "mathematical_claim_authorized": false,
     "certification_claim_authorized": false,

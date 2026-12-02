@@ -42,6 +42,35 @@ class RoutineAgentReviewTests(unittest.TestCase):
         )]
         self.assertEqual(specialist_domain_for_file_manifest(files), "PROTECTION")
 
+    def test_intake_efficiency_material_closure_routes_to_protection(self):
+        # Exact observed PR #3848 manifest; no approval or receipt implied.
+        paths = [
+            ".ghos-routing/workflows.json",
+            ".github/workflows/ns-ci-intake-pr-controller.yml",
+            "ci/external_intake_evidence_admission.py",
+            "ci/ns_ci_intake_pr_controller.py",
+            "ci/test_workflow_coverage_v2.py",
+            "ci/validate_workflow_coverage_v3.py",
+            "docs/governance/GCL_CONTROLLED_EPISTEMIC_INTERFACE.md",
+            "governance/external_intake_evidence_admission_controller.json",
+            "governance/ns_ci_intake_pr_controller.json",
+            "tests/test_external_intake_evidence_admission.py",
+            "tests/test_ns_ci_intake_pr_controller.py",
+        ]
+        self.assertEqual(specialist_domain_for_file_manifest(
+            [{"filename": path} for path in paths]), "PROTECTION")
+        for extra in (
+            "ci/unregistered_intake_controller.py",
+            "fixtures/formal/Proof.lean",
+            "governance/source_new.json",
+            "governance/solve_execution_other.json",
+            "docs/governance/UNRELATED.md",
+        ):
+            with self.subTest(extra=extra):
+                with self.assertRaisesRegex(RoutineReviewError, "unresolved or mixed"):
+                    specialist_domain_for_file_manifest(
+                        [{"filename": path} for path in paths + [extra]])
+
     def test_unknown_queue_related_file_still_fails_closed(self) -> None:
         with self.assertRaisesRegex(RoutineReviewError, "unresolved or mixed"):
             specialist_domain_for_file_manifest([
@@ -641,7 +670,7 @@ class DocumentaryNoApprovalTests(unittest.TestCase):
         }
 
     def eligible(self, files=None, pr=None, head=HEAD):
-        return mod.bounded_documentary_not_applicable(
+        return mod.bounded_public_presentation_not_applicable(
             pr or self.pr, files if files is not None else self.files, head)
 
     def test_exact_original_nine_file_manifest_abstains(self):
@@ -655,7 +684,7 @@ class DocumentaryNoApprovalTests(unittest.TestCase):
             "tests/test_agent_routine_review.py",
             "governance/specialist_admission_domains.json",
             "docs/governance/CLAIM_POLICY.md", "docs/pnp_above/model.py",
-            "docs/pnp_above/requirements.yml", "docs/pnp_above/sub/page.md",
+            "docs/pnp_above/requirements.yml",
             "docs/other/comment.md", "fixtures/formal/fact.lean",
             "docs/archives/../index.md", "docs/pnp_above/\x00bad.md",
         ):
@@ -666,7 +695,7 @@ class DocumentaryNoApprovalTests(unittest.TestCase):
 
     def test_bad_status_identity_duplicate_and_size_rejected(self):
         for mutation in (
-            {"status": "removed"},
+            {"status": "copied"},
             {"status": "renamed", "previous_filename": "old.md"},
             {"previous_filename": "old.md"},
             {"sha": None}, {"sha": "X"*40}, {"sha": "0"*39},
@@ -679,17 +708,17 @@ class DocumentaryNoApprovalTests(unittest.TestCase):
         extended = self.files + [
             {"filename": f"docs/pnp_above/extra{i}.md",
              "sha": "a"*40, "status": "added"}
-            for i in range(12)
+            for i in range(92)
         ]
-        self.assertFalse(self.eligible(
-            extended, {**self.pr, "changed_files": len(extended)}))
+        with self.assertRaisesRegex(mod.RoutineReviewError, "inventory incomplete"):
+            self.eligible(extended, {**self.pr, "changed_files": len(extended)})
 
-    def test_single_folder_or_single_file_rejected(self):
+    def test_single_folder_or_single_file_presentation_abstains(self):
         same = copy.deepcopy(self.files)
         for i, row in enumerate(same):
             row["filename"] = f"docs/pnp_above/page{i}.md"
-        self.assertFalse(self.eligible(same))
-        self.assertFalse(self.eligible(
+        self.assertTrue(self.eligible(same))
+        self.assertTrue(self.eligible(
             self.files[:1], {**self.pr, "changed_files": 1}))
 
     def test_hostile_envelopes_rejected(self):
@@ -762,6 +791,222 @@ class DocumentaryNoApprovalTests(unittest.TestCase):
         calls, text = self.invoke(change_on_second_read=True)
         self.assertEqual(len(calls), 3)
         self.assertEqual(text, "")
+
+    def editorial_fixture(self):
+        paths = [
+            "docs/CURRENT_WORK.md", "docs/MATHEMATICAL_DEVELOPMENTS.md",
+            "docs/MILLENNIUM_PRIZE_STATUS.md", "docs/archives/research.md",
+            "docs/domains/index.md", "docs/domains/riemann_hypothesis.md",
+            "docs/index.md", "docs/stylesheets/home.css",
+            "tests/test_millennium_public_status.py",
+        ]
+        self.files = [
+            {"filename": path, "sha": "a" * 40,
+             "status": "added" if path.endswith("DEVELOPMENTS.md") else "modified"}
+            for path in paths
+        ]
+        self.pr["changed_files"] = len(self.files)
+
+    def test_homepage_status_refresh_abstains_without_review(self):
+        self.editorial_fixture()
+        self.assertTrue(mod.bounded_public_editorial_not_applicable(
+            self.pr, self.files, HEAD))
+        calls, receipt = self.invoke()
+        self.assertTrue(all(method == "GET" for method, _ in calls))
+        self.assertIn("public_editorial_entry_points_and_bound_companions", receipt)
+        self.assertIn('"review_posted": false', receipt)
+        self.assertIn('"claim_promotion": false', receipt)
+        self.assertIn('"protected_checks_waived": false', receipt)
+
+    def test_public_editorial_head_change_rejects(self):
+        self.editorial_fixture()
+        calls, receipt = self.invoke(change_on_second_read=True)
+        self.assertEqual(receipt, "")
+        self.assertTrue(all(method == "GET" for method, _ in calls))
+
+    def test_public_editorial_hostile_paths_and_statuses_reject(self):
+        self.editorial_fixture()
+        for path in ("docs/governance/policy.md", "docs/stylesheets/unknown.css",
+                     "docs/javascripts/home.js", "ci/agent_routine_review.py",
+                     "tests/test_agent_routine_review.py", "tests/test_unknown.py",
+                     ".github/workflows/pages.yml", "mkdocs.yml",
+                     "fixtures/formal/Proof.lean", "docs/archives/../index.md"):
+            with self.subTest(path=path):
+                sample = copy.deepcopy(self.files)
+                sample[-1]["filename"] = path
+                self.assertFalse(mod.bounded_public_editorial_not_applicable(
+                    self.pr, sample, HEAD))
+        for patch_data in ({"status": "added"}, {"status": "removed"},
+                           {"previous_filename": "tests/old.py"},
+                           {"sha": "0" * 39}):
+            sample = copy.deepcopy(self.files)
+            sample[-1].update(patch_data)
+            self.assertFalse(mod.bounded_public_editorial_not_applicable(
+                self.pr, sample, HEAD))
+
+    def test_editorial_companion_needs_own_entry_point(self):
+        self.editorial_fixture()
+        for omitted in ("docs/index.md", "docs/MILLENNIUM_PRIZE_STATUS.md"):
+            sample = [f for f in self.files if f["filename"] != omitted]
+            self.assertFalse(mod.bounded_public_editorial_not_applicable(
+                {**self.pr, "changed_files": len(sample)}, sample, HEAD))
+        sample = [f for f in self.files if f["filename"] == "docs/stylesheets/home.css"]
+        self.assertFalse(mod.bounded_public_editorial_not_applicable(
+            {**self.pr, "changed_files": len(sample)}, sample, HEAD))
+
+    def presentation_fixture(self, rows):
+        self.files = [
+            {"filename": path, "sha": sha, "status": status}
+            for path, sha, status in rows
+        ]
+        self.pr["changed_files"] = len(self.files)
+
+    def presentation_eligible(self, files=None):
+        rows = self.files if files is None else files
+        return mod.bounded_public_presentation_not_applicable(
+            {**self.pr, "changed_files": len(rows)}, rows, HEAD)
+
+    def test_actual_csm_3916_manifest_abstains_without_approval(self):
+        self.presentation_fixture([
+            ("docs/assets/csm/count-memory.svg",
+             "7a4719bde76021ed2c899f8acfdd8592b98d5228", "added"),
+            ("docs/assets/csm/nested-blocks.svg",
+             "ab070bd97188cc9fe998368c044ee258342c27d0", "added"),
+            ("docs/assets/csm/phase-annuli.svg",
+             "eddf99868d4c1c520e632ff00d35c7eec8c7c0d3", "added"),
+            ("docs/campaigns/CSM_001.md",
+             "0c75e7436adcf4dc140bfe2640001284e969313e", "modified"),
+        ])
+        self.assertTrue(self.presentation_eligible())
+        calls, receipt = self.invoke()
+        self.assertEqual(len(calls), 3)
+        self.assertTrue(all(method == "GET" for method, _ in calls))
+        self.assertIn("public_documentation_presentation_surface", receipt)
+        for field in ("app_approval", "review_posted", "admission_granted",
+                      "editorial_authority_granted", "semantic_review_validated",
+                      "claim_promotion", "mathematical_certification",
+                      "protected_checks_waived"):
+            self.assertIn('"'+field+'": false', receipt)
+
+    def test_presentation_namespace_invariance_and_single_file(self):
+        for path in (
+            "docs/campaigns/FUTURE_CHAPTER.md",
+            "docs/domains/future/nested/chapter.md",
+            "docs/documentaries/github_math/new-chapter.md",
+            "docs/pnp_above/new-proof-exposition.md",
+            "docs/oai26/families/999/index.md",
+            "docs/erdos/new-reader-article.md",
+            "docs/dispatches/999-new-reader-article.md",
+            "docs/research/new-exposition.md",
+            "docs/assets/a-new-programme/future-plate.svg",
+            "docs/assets/a-new-programme/future-plate.png",
+            "docs/stylesheets/new-layout.css",
+            "docs/scc.md",
+            "docs/CONDENSED_MATHEMATICS_FOR_THE_PERPLEXED.md",
+        ):
+            with self.subTest(path=path):
+                self.presentation_fixture([(path, "a"*40, "added")])
+                self.assertTrue(self.presentation_eligible())
+        self.presentation_fixture([
+            (f"docs/campaigns/chapter{i}.md", "a"*40, "modified")
+            for i in range(50)
+        ])
+        self.assertTrue(self.presentation_eligible())
+
+    def test_presentation_excludes_nonpresentation_and_specialist_paths(self):
+        self.presentation_fixture([("docs/campaigns/FUTURE.md", "a"*40, "modified")])
+        for path in (
+            "docs/governance/CLAIM_POLICY.md", "docs/archives/governance.md",
+            "docs/archives/methods.md", "docs/PROGRAMME_CHARTER.md",
+            "docs/CLAIM_BOUNDARY_DOCTRINE.md", "docs/STATUS_TAXONOMY.md",
+            "docs/WORKFLOW_COVERAGE.md", "docs/RESOURCE_BUDGET_POLICY.md",
+            "docs/UNKNOWN_ROOT.md", "docs/other/future.md",
+            "docs/documentaries/sources/README.md",
+            "docs/documentaries/ARTIFACT_MANIFEST.json",
+            "docs/campaigns/evidence/source.md", "docs/assets/governance/plate.svg",
+            "docs/campaigns/OPENMATH_2026_CHARTER.md",
+            "docs/campaigns/future_AUTHORITY.md", "docs/domains/FUTURE_POLICY.md",
+            "docs/documentaries/NEW_SOURCE_MANIFEST.md",
+            "docs/handoffs/ERDOS-999-NEW.md", "docs/javascripts/new.js",
+            "docs/assets/test.html", "docs/assets/figure.py",
+            "docs/campaigns/proof.lean", "fixtures/formal/Proof.lean",
+            "governance/source_receipt.json", "governance/mathsolve_new.json",
+            "ci/agent_routine_review.py", "tests/test_agent_routine_review.py",
+            "tests/test_unrecognized.py", "mkdocs.yml",
+            ".github/workflows/pages.yml", ".ghos-routing/workflows.json",
+            "docs/campaigns/../governance/policy.md", "docs/assets//x.svg",
+            "docs/assets/.hidden.svg", "/docs/campaigns/page.md",
+        ):
+            with self.subTest(path=path):
+                self.assertFalse(self.presentation_eligible(self.files + [
+                    {"filename": path, "sha": "b"*40, "status": "modified"}
+                ]))
+
+    def test_presentation_rename_requires_both_endpoints_and_valid_metadata(self):
+        self.presentation_fixture([("docs/campaigns/future.md", "a"*40, "renamed")])
+        self.files[0]["previous_filename"] = "docs/campaigns/old.md"
+        self.assertTrue(self.presentation_eligible())
+        for prior in ("docs/governance/old.md", "ci/old.py", "docs/assets/../old.md",
+                      "docs/campaigns/future.md", None):
+            rows = copy.deepcopy(self.files)
+            rows[0]["previous_filename"] = prior
+            self.assertFalse(self.presentation_eligible(rows))
+        for changes in ({"sha": None}, {"sha": "0"*39}, {"status": "copied"},
+                        {"status": "modified"}):
+            rows = copy.deepcopy(self.files)
+            rows[0].update(changes)
+            self.assertFalse(self.presentation_eligible(rows))
+        self.presentation_fixture([("docs/campaigns/old.md", "a"*40, "removed")])
+        self.assertTrue(self.presentation_eligible())
+        self.assertFalse(self.presentation_eligible(self.files + self.files))
+
+    def test_new_root_page_requires_exact_candidate_reader_index(self):
+        self.presentation_fixture([
+            ("docs/NEW_READER_PAGE.md", "a"*40, "added"),
+            ("docs/archives/research.md", "b"*40, "modified"),
+        ])
+        self.assertFalse(self.presentation_eligible())
+        with patch.object(mod, "fetch_exact_file",
+                          return_value=(b"- [New](../NEW_READER_PAGE.md)\n", "b"*40)) as fetch:
+            self.assertTrue(mod.bounded_public_presentation_not_applicable(
+                self.pr, self.files, HEAD, token="read", prefix="/test"))
+            fetch.assert_called_once_with("/test", "docs/archives/research.md", HEAD, "read")
+        with patch.object(mod, "fetch_exact_file",
+                          return_value=(b"- [Other](../OTHER.md)\n", "b"*40)):
+            self.assertFalse(mod.bounded_public_presentation_not_applicable(
+                self.pr, self.files, HEAD, token="read", prefix="/test"))
+        with patch.object(mod, "fetch_exact_file",
+                          return_value=(b"- [New](../NEW_READER_PAGE.md)\n", "c"*40)):
+            with self.assertRaisesRegex(mod.RoutineReviewError, "index blob"):
+                mod.bounded_public_presentation_not_applicable(
+                    self.pr, self.files, HEAD, token="read", prefix="/test")
+
+    def test_specialist_rh_documentary_route_not_bypassed_by_public_mixture(self):
+        self.presentation_fixture([("docs/campaigns/FUTURE.md", "a"*40, "modified")])
+        for path in (mod.RH_GUIDE, mod.RH_AUDIT, *sorted(mod.RH_PLATES)):
+            rows = self.files + [{"filename": path, "sha": "b"*40, "status": "modified"}]
+            self.assertFalse(self.presentation_eligible(rows))
+            # Renaming a sensitive article or plate out of its lane is not an
+            # escape from the original specialist provenance requirement.
+            rows = copy.deepcopy(self.files)
+            rows[0].update(status="renamed", previous_filename=path)
+            self.assertFalse(self.presentation_eligible(rows))
+
+    def test_generic_presentation_freshness_envelope_and_no_approval(self):
+        self.presentation_fixture([("docs/campaigns/FUTURE.md", "a"*40, "modified")])
+        calls, receipt = self.invoke(change_on_second_read=True)
+        self.assertEqual(receipt, "")
+        self.assertTrue(all(method == "GET" for method, _ in calls))
+        for mutation in (
+            {"state": "closed"}, {"draft": True}, {"changed_files": 2},
+            {"head": {"sha": HEAD, "repo": {"full_name": "other/repo"}}},
+            {"user": {"login": mod.APP_REVIEWER}},
+            {"base": {"ref": "develop", "sha": BASE}},
+        ):
+            with self.subTest(mutation=mutation):
+                with self.assertRaises(mod.RoutineReviewError):
+                    mod.bounded_public_presentation_not_applicable(
+                        {**self.pr, **mutation}, self.files, HEAD)
 
     def test_classifier_does_not_expand_auto_approve_profiles(self):
         import agent_material_profiles as profiles
@@ -843,7 +1088,7 @@ class ResearchHandoffRoutingTests(unittest.TestCase):
         # This does not extend the routine approval profile nor
         # classify the mixed handoff/index bundle as specialist evidence.
         self.assertFalse(
-            mod.bounded_documentary_not_applicable(
+            mod.bounded_public_presentation_not_applicable(
                 self.pr, self.files, self.head)
         )
         with self.assertRaisesRegex(
@@ -989,3 +1234,74 @@ class ResearchHandoffRoutingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RhDocumentaryReviewReadbackTests(unittest.TestCase):
+    def setUp(self):
+        self.head = "a"*40
+        self.pr = {"state":"open","draft":False,"changed_files":5,
+                   "head":{"sha":self.head,"repo":{"full_name":mod.REPOSITORY}},
+                   "base":{"ref":"main","sha":"b"*40},"user":{"login":"fyremael"}}
+        self.files = [{"filename":mod.RH_GUIDE,"sha":"c"*40,"status":"modified"}]
+        self.files += [{"filename":p,"sha":"d"*40,"status":"added"} for p in sorted(mod.RH_PLATES)]
+        self.review = {"id":123,"commit_id":self.head,"state":"COMMENTED",
+                       "user":{"login":"fyremael"},
+                       "body":self.head+" reviewer_system_id: X logical_pass_id: P non_authoring_read_only criteria: C finding: F unresolved: U"}
+
+    def test_actual_3902_shape_and_hostile_closures(self):
+        self.assertTrue(mod.bounded_rh_documentary_review(self.pr,self.files,self.head))
+        for path in ("ci/agent_routine_review.py","docs/assets/other.svg","docs/governance/policy.md","fixtures/formal/x.lean"):
+            files=copy.deepcopy(self.files); files[-1]["filename"]=path
+            self.assertFalse(mod.bounded_rh_documentary_review(self.pr,files,self.head))
+        files=copy.deepcopy(self.files); files[0]["filename"]=mod.RH_AUDIT
+        self.assertFalse(mod.bounded_rh_documentary_review(self.pr,files,self.head))
+
+    def test_same_system_exact_review_is_readback_only(self):
+        with patch.object(mod,"api",return_value=[self.review]) as api:
+            self.assertEqual(mod.recorded_rh_documentary_review(7,self.head,token="read",prefix="/test")["review_id"],123)
+            self.assertEqual(api.call_args.args[0],"GET")
+
+    def test_missing_stale_dismissed_app_or_incomplete_review_rejected(self):
+        for review in (None,{**self.review,"commit_id":"b"*40},
+                       {**self.review,"state":"DISMISSED"},
+                       {**self.review,"user":{"login":mod.APP_REVIEWER}},
+                       {**self.review,"body":"looks good"}):
+            with patch.object(mod,"api",return_value=[] if review is None else [review]):
+                with self.assertRaises(mod.RoutineReviewError):
+                    mod.recorded_rh_documentary_review(7,self.head,token="read",prefix="/test")
+
+    def test_changes_requested_not_cleared(self):
+        with patch.object(mod,"api",return_value=[self.review,{**self.review,"state":"CHANGES_REQUESTED","id":124}]):
+            with self.assertRaisesRegex(mod.RoutineReviewError,"findings require disposition"):
+                mod.recorded_rh_documentary_review(7,self.head,token="read",prefix="/test")
+
+    def test_runtime_no_approval_post_and_exact_head_recheck(self):
+        for drift in (False,True):
+            with tempfile.TemporaryDirectory() as temp:
+                event=Path(temp)/"event.json"
+                event.write_text(json.dumps({"inputs":{"pr_number":3902}}))
+                reads=[]
+                def api(method,path,*,token,payload=None):
+                    self.assertEqual(method,"GET")
+                    reads.append(path)
+                    if path.endswith("/reviews?per_page=100"):
+                        return [self.review]
+                    if path.endswith("/files?per_page=100"):
+                        return self.files
+                    if path.endswith("/pulls/3902"):
+                        result=copy.deepcopy(self.pr)
+                        if drift and reads.count(path)>1:
+                            result["head"]["sha"]="f"*40
+                        return result
+                    raise AssertionError(path)
+                with patch.dict(os.environ,{"GITHUB_EVENT_PATH":str(event),"GITHUB_EVENT_NAME":"workflow_dispatch","GITHUB_TOKEN":"read","REVIEW_APP_TOKEN":"not-used"}):
+                    with patch.object(mod,"api",side_effect=api):
+                        with patch.object(mod,"delegated_classification",side_effect=mod.RoutineReviewError("multifile")):
+                            with patch.object(mod,"exact_specialist_disposition") as specialist:
+                                if drift:
+                                    with self.assertRaisesRegex(mod.RoutineReviewError,"changed during review readback"):
+                                        mod.main()
+                                else:
+                                    self.assertEqual(mod.main(),0)
+                                specialist.assert_not_called()
+                self.assertEqual(len(reads),4)

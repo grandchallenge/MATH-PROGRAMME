@@ -38,8 +38,21 @@ KNOWN_PYTHON_SPAWN = frozenset({
     # Exact source-scoped Lean core replay, reached only by the governed
     # erdos-pv-0560-core formal lane. Unknown future subprocesses still fail.
     'ci/erdos_pv_0560_formal_replay.py',
+    'ci/erdos_pv_0002_formal_replay.py',
     # Exact Init-only #561 source/type/axiom replay, governed by its own lane.
     'ci/erdos_pv_0561_formal_replay.py',
+    # Exact #562 pinned native Ramsey replay: fixed lake/lean and git pin checks.
+    'ci/erdos_pv_0562_formal_replay.py',
+    # Exact CRT source/type/axiom replay in its registered Mathlib lane.
+    'ci/erdos_pv_0027_formal_replay.py',
+    'governance/erdos_proof_verification/evidence/0027/check_weighted_lean.py',
+    'governance/erdos_proof_verification/evidence/0027/check_independence_lean.py',
+    'governance/erdos_proof_verification/evidence/0027/check_period_lean.py',
+    'governance/erdos_proof_verification/evidence/0027/check_sequence_lean.py',
+    'governance/erdos_proof_verification/evidence/0027/check_density_lean.py',
+    'governance/erdos_proof_verification/evidence/0027/check_split_lean.py',
+    'governance/erdos_proof_verification/evidence/0027/check_split.py',
+    'governance/erdos_proof_verification/evidence/0027/check_density_prefix.py',
 })
 
 

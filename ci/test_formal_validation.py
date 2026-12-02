@@ -18,7 +18,7 @@ def expect(paths: list[str], lanes: list[str]) -> None:
 def main() -> int:
     registry = formal.load_registry(ROOT)
     lane_ids = [lane["id"] for lane in registry["lanes"]]
-    assert len(lane_ids) == 17
+    assert len(lane_ids) == 20
     assert len(lane_ids) == len(set(lane_ids))
 
     # The live reproduction from PR #919 must instantiate exactly one substantive
@@ -75,6 +75,40 @@ def main() -> int:
         raise AssertionError("unreviewed #561 formal source was silently accepted")
     expect([erdos_561_core + "Erdos561Core.lean", erdos_core + "Erdos560Core.lean"],
            ["erdos-pv-0560-core", "erdos-pv-0561-core"])
+
+    p562 = "experiments/erdos_proof_verification/0562/"
+    for source in (p562+"Erdos562Ramsey.lean",p562+"lakefile.toml",p562+"lake-manifest.json",p562+"lean-toolchain",
+                   "ci/erdos_pv_0562_formal_replay.py", "ci/test_erdos_pv_0562_formal_replay.py",
+                   "governance/erdos_proof_verification/evidence/0562/C_COMPLETE_RAMSEY_REPLAY_001.json"):
+        expect([source], ["erdos-pv-0562-ramsey"])
+    try:
+        formal.classify_paths([p562+"UnregisteredNewLemma.lean"], registry)
+    except formal.FormalValidationError:
+        pass
+    else:
+        raise AssertionError("unregistered #562 formal source accepted")
+
+    p2 = "experiments/erdos_proof_verification/0002/"
+    expect([p2+"Erdos2Periodicity.lean"], ["erdos-pv-0002-periodicity"])
+    try:
+        formal.classify_paths([p2+"Unknown.lean"], registry)
+    except formal.FormalValidationError:
+        pass
+    else:
+        raise AssertionError("unregistered #2 formal source accepted")
+    # The Mathlib-backed CRT density lane has its own bounded replay route.
+    crt_root = "experiments/erdos_proof_verification/0027/"
+    for source in (crt_root + "Erdos27CRT.lean", crt_root + "Erdos27Weighted.lean", crt_root + "Erdos27Independence.lean", crt_root + "Erdos27Period.lean", crt_root + "Erdos27Sequence.lean", crt_root + "Erdos27Density.lean", crt_root + "Erdos27Split.lean", crt_root + "lakefile.toml",
+                   crt_root + "lean-toolchain", crt_root + "lake-manifest.json",
+                   "ci/erdos_pv_0027_formal_replay.py", "tests/test_erdos27_crt_replay.py",
+                   "governance/erdos_proof_verification/evidence/0027/C_LEAN_CRT_REPLAY_001.json"):
+        expect([source], ["erdos-pv-0027-crt"])
+    try:
+        formal.classify_paths([crt_root + "UnregisteredNewLemma.lean"], registry)
+    except formal.FormalValidationError as exc:
+        assert "unclassified executable/formal path" in str(exc)
+    else:
+        raise AssertionError("unregistered CRT formal source accepted")
 
     # Source additions under the managed Erdős proof root that are not
     # explicitly compiled by the registered Lake target must fail closed.
@@ -199,7 +233,7 @@ def main() -> int:
     assert "use-github-cache: false" in generic
     # All Mathlib-dependent lanes keep cache retrieval.
     # An Init-only core does not provide the Mathlib cache executable.
-    assert "use-mathlib-cache: ${{ matrix.lane != 'erdos-pv-0560-core' && matrix.lane != 'erdos-pv-0561-core' }}" in generic
+    assert "use-mathlib-cache: ${{ matrix.lane != 'erdos-pv-0560-core' && matrix.lane != 'erdos-pv-0561-core' && matrix.lane != 'erdos-pv-0002-periodicity' }}" in generic
 
     print("formal validation routing and security acceptance matrix passed")
     return 0
