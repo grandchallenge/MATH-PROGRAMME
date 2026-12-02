@@ -398,6 +398,30 @@ The precise interfaces and their hypotheses are in the [CM4 mathematical note](C
 
 **Continue at the right level:** [CM4 result and precise claim](CMDG_CM4.md) · [mathematical note](CMDG_CM4_MATHEMATICAL_NOTE.md) · [independent replay](CMDG_CM4_REPRODUCIBILITY.md) · [external specialist review](https://github.com/grandchallenge/MATH-PROGRAMME/issues/1222).
 
+### From free solid objects to a universal solidification
+
+The CM4 theorem shows that the measure object of a profinite space is solid. But an arbitrary condensed abelian group need not itself be a free group on a profinite space. Can we nevertheless assign it a solid object in a canonical way?
+
+The answer is an adjunction. Write $A^\square$ for the solidification of a condensed abelian group $A$. There is a natural map $\eta_A:A\to A^\square$ into a solid group, characterized by the bijection
+
+$$
+\mathrm{Hom}_{\mathrm{Solid}}(A^\square,B)
+  \cong \mathrm{Hom}_{\mathrm{Cond}}(A,B)
+  \qquad(B\text{ solid}).
+$$
+
+The bijection is given by precomposition with the actual map $\eta_A$. Every map from $A$ into a solid group factors through it, uniquely. Thus solidification is a universal way to impose the solid extension property; it is not defined as a metric completion or merely as a quotient.
+
+There is a constructive idea behind the existence proof. Regard a solid group as one into which every map from a free condensed group on a profinite space extends uniquely across the corresponding measure object. To turn an arbitrary group into a solid group, one can successively adjoin missing extensions and identify competing extensions. The two operations enforce existence and uniqueness. A sufficiently long iteration is justified by a presentability theorem: maps from each relevant source or target into a sufficiently filtered colimit are already represented at some earlier stage, and equalities between such maps are detected at a later stage.
+
+GCL's Lean proof uses a small family of genuine free groups on Stonean spaces, which are particularly well-behaved profinite test spaces. Maps out of such a free group are sections on that test. On the equivalent extensive-sheaf site, colimits of modules are computed pointwise, and the underlying module forgetful functor preserves filtered colimits. These free groups are therefore presentable. They form a strong generator: the coproduct of all such maps into a given object covers it. The ambient category is locally presentable, so mathlib's general orthogonal reflection construction gives the unconditional adjunction.
+
+For the earlier free object $F_S=\mathbb Z[S]$, the new reflector produces precisely the previously constructed $G_S=\mathbb Z[S]^\square$, up to a canonical isomorphism compatible with the original map from $F_S$. The equality of the mapping properties, not merely an abstract resemblance between objects, is the reason.
+
+This gives us a reusable categorical operation. Existing ambient limits of solid objects are solid. Colimits also exist within the solid category, by forming an ambient colimit and then reflecting it. It does **not** follow just from reflection that every ambient colimit of solid objects is already solid, or that solidification is exact. Those are separate mathematical questions.
+
+The integer-coefficient reflector and these mapping and limit statements have been checked in the pinned Lean environment. See the [formal mathematical record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_SOLIDIFICATION_REFLECTOR_001.md). The result does not establish general-ring, derived or liquid solidification, nor independent external certification.
+
 ## 8. From solid to liquid: why analysis needs estimates
 
 The ordinary extension property does not yet address higher homological obstructions. GCL's subsequent [derived reconstruction](dispatches/derived-mathematics-for-the-perplexed.md) treats a particular family of higher mapping comparisons.
