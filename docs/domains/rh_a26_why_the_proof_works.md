@@ -244,6 +244,28 @@ The intuition is that a large weight gap suppresses growth faster than the group
 
 [Weighted decay and folding reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/664) records the conventional derivations and their exact remaining premises. This is conditional analytic progress, not independent closure of all the Bessel hypotheses.
 
+### B continued. Why the decaying function is the actual coefficient
+
+The determinant calculation constructs an operator-valued function $\Psi_M$; the arithmetic proof needs a coefficient of a genuine representation. The source bridges them by embedding the compact lowest-K-type space into the right regular representation on $L^2(G)$:
+
+$$
+(Jv)(x)=\langle u,\Psi_M(x)v\rangle .
+$$
+
+Here $u$ is fixed and nonzero. Compact equivariance makes $J$ intertwine the compact group action. Continuity, Haar positivity and $\Psi_M(1)=I$ show $J$ is nonzero. Schur's lemma gives $J^*J=bI$ with $b>0$.
+
+The crucial rigidity input is a compact Casimir gap. Applying $m$ noncompact derivatives produces finite-dimensional layers; a highest vector in the new orthogonal layer has compact Casimir at least $c_K(\Lambda)+2m(h-n+1)$, with $\Lambda$ the lowest weight and $h-n+1>0$. Therefore the generated space contains no new highest vector of weight $\Lambda$. An analytic-vector estimate permits passage from these finite layers to the closed representation space.
+
+Orthogonally project a translated vector $R(g)Jv$ onto the original compact-type space, writing the projection as $Jq$. The source averages the orthogonal remainder against a compact matrix coefficient. Rigidity forces this average to vanish. It has a continuous representative, so evaluation at the identity and compact Schur orthogonality force $q=\Psi_M(g)v$. Thus $J^*R(g)J=b\Psi_M(g)$.
+
+In a direct sum of two representations with the same lowest compact type and Casimir value, the diagonal and anti-diagonal compact data are orthogonal. The same rigidity propagates that orthogonality to every translate. Their orbit Gram matrices agree, so the orbit-span map extends to a unitary equivalence $U$. Normalizing $j=b^{-1/2}UJ$ gives
+
+$$
+j^*\sigma(g)j=\Psi_M(g).
+$$
+
+This identifies the exact coefficient whose decay the preceding argument estimates. The conventional reconstruction is conditional on the source's Bochner layer bound, Casimir/Fock identity, smooth-vector estimates and compact highest-weight inputs; it does not yet establish these independently. [Coefficient identification audit](https://github.com/grandchallenge/MATHFORGE/pull/665).
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
@@ -297,7 +319,7 @@ For any hypothetical zero with real part $\beta>1/2$, choose $1/2<\theta<\beta$ 
 
 The mechanisms above are documented in protected MATHFORGE records. In particular, the finite-field density formula, discriminant gluing classification, symmetry-weighted mass transfer, scalar error algebra, frame dimension inequality and conditional derivative contradiction have conventional mathematical derivations. The numerical checks accompanying them are supplementary diagnostics, not proof of a universal theorem.
 
-The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the quantitative Bessel nonvanishing, differential-density, orbit-decay and coefficient-cap estimates, the actual lowest-K coefficient identification, Bessel packet nonvanishing, multiplicity-one, chart and arithmetic section inputs underlying the reconstructed weighted-decay and absolute-convergence implications, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
+The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the quantitative Bessel nonvanishing, differential-density, orbit-decay and coefficient-cap estimates, the Bochner, Casimir/Fock and smooth-vector premises of the reconstructed lowest-K coefficient identification, Bessel packet nonvanishing, multiplicity-one, chart and arithmetic section inputs underlying the reconstructed weighted-decay and absolute-convergence implications, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
 
 ## What GCL has actually checked
 
