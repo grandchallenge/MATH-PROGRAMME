@@ -166,6 +166,12 @@ Three lines can meet in two hidden coordinates. The field still lives on a line.
 
 The proof gives a rule for any finite arrangement of fixed affine lines or hyperplanes in the hidden variables. For the examples that pass, the whole collision record still composes under the same rule for negligible errors. In one worked calculation the finite answer is zero after two contractions. A third contraction gives a nonzero number. Add a moving distribution and an extra contraction, and the final answer is a nonzero multiple of that distribution. [Correlated power-law composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/accde1e6660702f1014d70a52f653feb6f7e7bb5/research/condensed-qft/EXT-015/CORRELATED_POWER_COLLISION_COMPOSITION_UC165.md)
 
+### What if the centers approach at different speeds?
+
+The earlier tests used positions that depend linearly on the source coordinates. The new proof allows fixed real-analytic position maps. It puts all the possible collisions in a finite calculation into a common set of coordinates and keeps each edge’s contribution there. The ordinary part of the Wick propagator survives this construction too.
+
+In one calculation the field slots sit at zero and at positions given by a square and a cube. The two sources concentrate at different rates, and the last pair meets along a cusp in the hidden coordinates. The first two contractions have zero finite coefficient together. The third gives a nonzero answer from the retained record. This theorem covers the controlled hidden densities described above. A smooth approach that is flat to every order can require a different type of expansion. [Analytic collision composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6fcd9186490aa08a10abe7868f8d91d29df40652/research/condensed-qft/EXT-015/ANALYTIC_COLLISION_QUANTUM_COMPOSITION_UC168.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
