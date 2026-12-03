@@ -144,7 +144,7 @@ In a coupled three-center channel the stationary cusp supplies a nonzero finite 
 
 Several primitive singular factors can now depend on the same hidden variables. On a fixed affine arrangement, the criterion at each nonempty intersection is its codimension plus the sum of the powers of every incident hyperplane. The sum must be strictly positive. The proof resolves both the primitive and regulator collision walls, retains finite distributional derivatives, and keeps the original rapid quotient and the actual Wick operations.
 
-Three lines in a two-dimensional hidden block give a finite term after the third contraction, although the second has finite coefficient zero. The same correlated source can also interact with an arbitrary moving distribution under the existing projection test. Three powers of minus three quarters give a countercheck: each line alone is integrable and their common intersection is not. [Correlated power-law composition](EXT-015/CORRELATED_POWER_COLLISION_COMPOSITION_UC165.md)
+Three lines in a two-dimensional hidden block give a finite term after the third contraction, although the second has finite coefficient zero. The same correlated source can also interact with an arbitrary moving distribution under the existing projection test. Three powers of minus three quarters give a countercheck: each line alone is integrable, and their combined density diverges at the common intersection. [Correlated power-law composition](EXT-015/CORRELATED_POWER_COLLISION_COMPOSITION_UC165.md)
 
 ### What the older support map can see
 
