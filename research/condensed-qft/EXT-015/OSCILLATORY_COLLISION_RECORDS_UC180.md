@@ -4,7 +4,7 @@
 
 ## 1. Real sources and scalar stages
 
-Use the qualifying geometries, actual compact coefficient stages, slot jets and parameter rows of [UC168](ANALYTIC_COLLISION_QUANTUM_COMPOSITION_UC168.md), blob cfdd38db882d56a205e199f31b4e239c17638873, and [UC177](RELATIVE_CURVED_COLLISION_COMPOSITION_UC177.md), blob ff7018032988350539c1ad6da1a4dcdd8c0bf477. The relative case retains the independent arbitrary compact distribution before the ordinary integration. Keep the strict UC165 intersection margins, placing on each primitive wall a finite real linear combination of powers of the following form:
+Use the qualifying geometries, actual compact coefficient stages, slot jets and parameter rows of [UC168](ANALYTIC_COLLISION_QUANTUM_COMPOSITION_UC168.md), blob cfdd38db882d56a205e199f31b4e239c17638873, and [UC177](RELATIVE_CURVED_COLLISION_COMPOSITION_UC177.md), blob ff7018032988350539c1ad6da1a4dcdd8c0bf477. In the relative case, keep the arbitrary variable free during ordinary integration, then pair the result with its independent compact distribution. Keep the strict UC165 intersection margins, placing on each primitive wall a finite real linear combination of powers of the following form:
 
 $$
 |\ell|^a(\log|\ell|)^k\cos(\tau\log|\ell|),
