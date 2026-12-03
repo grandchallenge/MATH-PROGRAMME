@@ -235,7 +235,7 @@ A source can contain a whole range of oscillation rates. In a worked example, th
 
 *The axes label the hidden source coordinates. The dots mark different distances from the meeting point that contribute in the crossing calculation.*
 
-The calculation keeps the full range of rates in one record. The proof covers this crossing, a single straight collision, and products of their scalar records when the regions are separated. A rule for reading a finite answer from every such record remains open. [The continuous range of rates](https://github.com/grandchallenge/MATH-PROGRAMME/blob/f2cd253e67290437b2a1a7edd24c4b501cbf75d3/research/condensed-qft/EXT-015/COMPACT_SPECTRAL_COLLISION_RECORDS_UC183.md)
+The calculation keeps the full range of rates in one record. The proof covers this crossing, a single straight collision, and products of their scalar records when the regions are separated. A rule for reading a finite answer from every such record remains open. [The continuous range of rates](https://github.com/grandchallenge/MATH-PROGRAMME/blob/553080fa34f3ea41a1290c4d4e91559745900de7/research/condensed-qft/EXT-015/COMPACT_SPECTRAL_COLLISION_RECORDS_UC183.md)
 
 
 ## Where the original programme stands
