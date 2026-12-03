@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC168, 2 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC171, 2 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -151,6 +151,12 @@ Three lines in a two-dimensional hidden block give a finite term after the third
 The controlled-density sector now allows fixed real-analytic slot maps. A common analytic modification lifts the earlier scalar stages and resolves all the regulator and edge-difference ideals in one history. The actual Gaussian and Wick factors have fixed scalar expansions on that space. The latter retain the nonlocal bulk contribution as well as its regulator-dependent correction. Positive vertical margins give strong joint readout, and the existing rapid estimates control successive operations on evaluated families.
 
 The three-center test has distinct square-root and cube-root scales and a cusp for the last edge. The second contraction has zero finite coefficient, and the third gives a nonzero scalar. Arbitrary separate hidden distributions still require a condition making their variables passive. [Analytic collision composition](EXT-015/ANALYTIC_COLLISION_QUANTUM_COMPOSITION_UC168.md)
+
+### Relative nonlinear collisions
+
+A resolution whose boundary strata are smooth over the arbitrary hidden variables gives the joint power/logarithmic readout before pairing their compact distributions. Its relative coordinates allow every required derivative in the arbitrary variables with the same strict vertical integrability orders. The original rapid relation and Wick operations compose on qualifying histories. This includes the simultaneous factorization test up to analytic units and planar arrangements with changing labelled directions that remain separated from the primitive axes after identical directions have been combined.
+
+The varying line example retains a nonzero multiple of any nonzero compact hidden distribution after four contractions. In the crossing example both projections are onto, including projection of the kernel of the first derivative at the crossing. A bounded compact coefficient gives persistent oscillation and no finite readout in the declared class. [Relative nonlinear collision composition and its boundary](EXT-015/RELATIVE_NONLINEAR_COLLISION_COMPOSITION_UC171.md)
 
 ### What the older support map can see
 
