@@ -20,6 +20,7 @@ EDITORIAL = ROOT / "governance/erdos_compendium/editorial"
 ACCEPTANCE = ROOT / "governance/erdos_compendium/EDITORIAL_ADMISSIONS.json"
 RENDER_AMENDMENTS = ROOT / "governance/erdos_compendium/EDITORIAL_RENDER_AMENDMENTS.json"
 STATUS_AMENDMENTS = ROOT / "governance/erdos_compendium/EDITORIAL_STATUS_AMENDMENTS.json"
+STATUS_0579_AMENDMENT = ROOT / "governance/erdos_compendium/EDITORIAL_STATUS_AMENDMENT_0579.json"
 EC005_TYPOGRAPHY_AMENDMENTS = ROOT / "governance/erdos_compendium/EDITORIAL_TYPOGRAPHY_AMENDMENTS_EC005.json"
 LEGACY25_TYPOGRAPHY_AMENDMENTS = ROOT / "governance/erdos_compendium/EDITORIAL_TYPOGRAPHY_AMENDMENTS_LEGACY25.json"
 FOUR_DISPLAY_AMENDMENTS = ROOT / "governance/erdos_compendium/EDITORIAL_DISPLAY_MATH_AMENDMENTS_FOUR.json"
@@ -551,6 +552,40 @@ def load_batch_admissions(path: Path = ACCEPTANCE) -> dict[int, dict]:
             "exposition_review_receipt": doc["critical_review"],
             "exposition_protected_patch": doc["protected_patch"],
         }
+    # #579 status-only correction: preserve the historical accepted digest and
+    # bind the successor to the exact reviewed manuscript, not a generic override.
+    if Path(path).resolve() == ACCEPTANCE.resolve() and STATUS_0579_AMENDMENT.exists():
+        doc = json.loads(STATUS_0579_AMENDMENT.read_text(encoding="utf-8"))
+        expected = {
+            "record_type": "ERDOS_COMPENDIUM_EDITORIAL_STATUS_AMENDMENT/1",
+            "revision_id": "EC-579-STATUS-20261203",
+            "scope": "EDITORIAL_STATUS_TEXT_ONLY_NO_THEOREM_CERTIFICATION",
+            "source_issue": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3610",
+            "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3610#issuecomment-7375341976",
+            "original_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3653",
+            "original_public_parity": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3610#issuecomment-7094147832",
+            "base_main_sha": "d81e20534a27d227d9a59341180be5ca4d2d76e1",
+            "entry": {
+                "problem_id": 579,
+                "batch_id": "EC-579-20261122-EDITORIAL",
+                "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3610#issuecomment-7063981009",
+                "previous_sha256": "568c99bcd9b7d26d9d0908da943556bae2b79e4fb69c48fffc5824a1b1f881c3",
+                "corrected_sha256": "4d4e6de0acd63a2ef420729bd677fb66ce1256e9b45afcb33af4194b85a944e4"
+            }
+        }
+        old = accepted.get(579)
+        entry = expected["entry"]
+        if (doc != expected or old is None
+                or old["batch_id"] != entry["batch_id"]
+                or old["source_check"] != entry["source_check"]
+                or old["source_sha256"] != entry["previous_sha256"]
+                or hashlib.sha256(manuscript(579).encode("utf-8")).hexdigest()
+                    != entry["corrected_sha256"]):
+            raise ValueError("Invalid or stale #579 editorial status amendment")
+        accepted[579] = {**old,
+                         "source_sha256": entry["corrected_sha256"],
+                         "status_amendment_id": doc["revision_id"],
+                         "status_amendment_review": doc["critical_review"]}
     return accepted
 
 
