@@ -286,6 +286,18 @@ Two contractions can use the same hidden source coordinate while resolving it at
 The proof gives a canonical way to average faster oscillations while retaining slower variation on a specified class. It also shows why the first leading answer alone cannot determine the result of the second operation. [Shared collision scales](https://github.com/grandchallenge/MATH-PROGRAMME/blob/52a2015de78a9b91d52caf7228475d13d449f9c2/research/condensed-qft/EXT-015/MIXED_SPECTRAL_READOUT_AND_SHARED_CONTRACTIONS_UC195.md)
 
 
+
+### What if the second collision closes more gently?
+
+Change the second edge so its separation vanishes to a higher power of the same hidden coordinate. A transverse edge samples the smallest separations in this example. A quadratic tangency samples a larger scale. Higher tangencies collect contributions from a range, plus terms at both ends.
+
+[![The transverse edge and quadratic tangency each probe one scale. A higher tangency probes a range and both endpoints.](../assets/reach/tangency-scale-tests.png)](../assets/reach/tangency-scale-tests.png)
+
+*The dots mark contributions at single scales. The band marks the range that also contributes for higher tangencies.*
+
+For this fixed source geometry, one calibrated transverse measurement recovers the whole range of oscillation rates in the source record. That information predicts the later tangency tests. In a derivative example the contribution from the range vanishes, and a term at an endpoint survives. [The transverse measurement and tangency tests](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6f47d610b13325aafb9300a9d8c1369f27a50a88/research/condensed-qft/EXT-015/TRANSVERSE_SPECTRAL_RECOVERY_UC198.md)
+
+
 ## Where the original programme stands
 
 | Question | Supported result |
