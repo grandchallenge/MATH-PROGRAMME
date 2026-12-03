@@ -60,6 +60,14 @@ class WP38Tests(unittest.TestCase):
         out,levels=s.hierarchy(m.PinnedRing(N,N//2,lam),lam,d,[3,5],f.solve,m.spectrum_upper,e.sqrt_bounds,t.gap_lower(N,N//2,lam),[1,2],cw)
         self.assertEqual([l[0] for l in levels],[3,5])
         self.assertTrue(all(x>=0 for a in out.values() for x in a))
+    def test_reused_calibration(self):
+        N=16;root=F(101,100);modes=[(1,'c'),(1,'s'),(2,'c')]
+        gap=t.gap_lower(N,N//2,root*root)
+        old=m.calibrate(N,root,modes,gap,e.sqrt_bounds)
+        new,energies,levels=s.calibrate_local(N,root,modes,gap,[3,5],f.solve,e.sqrt_bounds,m)
+        self.assertEqual((old[0],old[2],old[3]),(new[0],new[2],new[3]))
+        self.assertTrue(all(a<=b for a,b in zip(new[1],old[1])))
+        self.assertEqual(new[1][0],new[1][1])
     def test_policy_budget_and_support(self):
         paths=[(0,1),(0,2)];cost=[F(1,10)]*3
         self.assertEqual(s.path_budget(paths,cost),F(1,5))
