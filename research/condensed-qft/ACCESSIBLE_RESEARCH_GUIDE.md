@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC177, 3 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC180, 3 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -167,6 +167,13 @@ When positions are affine in the ordinary source coordinates with analytic depen
 Resolve the clean family of ordinary hypersurfaces over the arbitrary variables, including the factors of the edge differences and the primitive walls. The edge factors become monomials times units in the resulting relative charts. Their ideals with the regulator can then be principalized in the ordinary coordinates with the arbitrary variables passive. This gives strong joint readout and actual composition on qualifying finite tuples, including repeated factors and multi-branch differences.
 
 One four-edge channel has a finite coefficient proportional to the quadratic part of the last slot map. Its tangent arrangement is the same as that of the straight example. A second channel with two coordinate branches and one repeated factor has zero finite coefficient after one contraction and a nonzero result after two. [Curved and factored relative collisions](EXT-015/RELATIVE_CURVED_COLLISION_COMPOSITION_UC177.md)
+
+
+### Logarithmically oscillating collision records
+
+Fixed finite sets of logarithmic frequencies extend the controlled power-law primitive stages. The real powers still give the strict integrability margins. The resolved expansion keeps complex exponents in conjugate pairs, and its real output has an intrinsic constant coefficient. The coefficient is recovered by a logarithmic-scale average after subtracting the growing terms. The actual Gaussian/Wick operations preserve the same whole-family rapid relation.
+
+Two separated slope contractions can each have zero constant coefficient and a persisting oscillation. Multiplication over the common regulator gives a strictly positive constant coefficient from the opposite-frequency pair. A slower oscillation of a bounded compact density lies outside the declared stage. [Oscillatory collision records](EXT-015/OSCILLATORY_COLLISION_RECORDS_UC180.md)
 
 
 ### What the older support map can see
