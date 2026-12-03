@@ -37,6 +37,8 @@ LEGACY_PROMOTION_SHA256 = {
 MATH_DELIMITER_LEGACY = frozenset({1, 2, 3, 4})
 GENERATED = ROOT / "docs/erdos"
 EXPECTED_COUNT = 1221
+GENERATED_CATALOGUE_HEADING = "Catalogue and evidence provenance"
+GENERATED_PV_HEADING = "Recorded proof-verification evidence"
 REQUIRED_EDITORIAL_HEADINGS = (
     "## The question in plain language",
     "## A small example",
@@ -775,7 +777,7 @@ def reader_card(row: dict, curated: str | None, commit: str, *, pending: bool = 
             "",
         ])
     body.extend([
-        "## Catalogue and evidence provenance",
+        f"## {GENERATED_CATALOGUE_HEADING}",
         "",
         f"- **Pinned catalogue source:** [teorth/erdosproblems at `{commit[:12]}`]"
         f"(https://github.com/teorth/erdosproblems/blob/{commit}/data/problems.yaml).",
@@ -886,7 +888,7 @@ def pv_receipt_link(ref: str | None, label: str, revision: str = "main") -> str:
 def pv_public_detail(record: dict, admission: dict | None = None) -> str:
     item = record["row"]
     revision = record["revision"]
-    lines = ["## Recorded proof-verification evidence", "",
+    lines = [f"## {GENERATED_PV_HEADING}", "",
              "These are the ledger's recorded work states, not a fresh audit of GitHub or the literature. "
              "A checked auxiliary statement does not settle the original question. A missing record means "
              "not established in this ledger, not that no work exists.", "",
