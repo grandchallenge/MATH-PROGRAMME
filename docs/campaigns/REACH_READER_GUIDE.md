@@ -250,6 +250,18 @@ Two field positions can come together whenever any one of three hidden coordinat
 In the example, two contractions produce a new kind of slow divergence. The proof covers the stated clean families of simultaneous collisions, and preserves the rule for negligible errors when their records are combined. Reading a single finite number while the oscillation rates vary is a separate question. [Simultaneous collision records](https://github.com/grandchallenge/MATH-PROGRAMME/blob/9ed8c83b27cb730fe1a78b7387e5c6194140c927/research/condensed-qft/EXT-015/SIMULTANEOUS_SPECTRAL_COLLISION_COMPOSITION_UC186.md)
 
 
+
+### Can the finite answer change abruptly?
+
+Let the rate of oscillation vary smoothly through zero. In the Gaussian edge calculation, every fixed nonzero rate has finite answer zero. At exactly zero the answer is one. The jump comes from the rule that extracts a number after the regulator shrinks.
+
+[![The finite answer is zero at every nonzero rate and one at zero. A second panel shows a smooth wave when the rate is measured relative to the shrinking scale.](../assets/reach/variable-spectral-resonance.png)](../assets/reach/variable-spectral-resonance.png)
+
+*On the right, we zoom in on rates that approach zero as the regulator shrinks. The retained record gives a smooth wave across that smaller range.*
+
+The proof constructs boundary records at each chosen order and shows how they multiply. A contribution invisible in the leading record can still produce a finite answer after multiplication, so the calculation continues to use the whole record. [Boundary records and the finite-answer jump](https://github.com/grandchallenge/MATH-PROGRAMME/blob/45f0e6d812edc39d413a4b876ea1c9d9829d3ec5/research/condensed-qft/EXT-015/FILTERED_SPECTRAL_BOUNDARY_UC189.md)
+
+
 ## Where the original programme stands
 
 | Question | Supported result |

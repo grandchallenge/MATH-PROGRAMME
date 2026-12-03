@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC186, 3 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC189, 3 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -190,6 +190,14 @@ The same compact jump spectrum gives a decaying single-edge pairing and an itera
 The clean resolved Gaussian/Wick charts can integrate a compact joint frequency distribution against a coupled amplitude. At a common real regulator power, a compact simplex average carries the full range of frequencies through the integration. The construction also retains the uniformly rapid equivalence of the actual families under the legal quantum operations.
 
 In the three-branch control, two slope contractions applied to a compact jump spectrum have leading growth proportional to the logarithmic regulator scale times its logarithm. The separate even-rank control at frequency zero has a positive finite coefficient. The result covers the qualifying kernel-generated histories with independent fixed-stage frequency and hidden distributions. [Simultaneous compact spectra](EXT-015/SIMULTANEOUS_SPECTRAL_COLLISION_COMPOSITION_UC186.md)
+
+
+
+### A filtered boundary at spectral resonance
+
+Normalize each spectral coefficient by its assigned logarithmic order and take its bounded Fourier class modulo functions tending to zero. These symbols multiply under convolution on the graded stages. The continuous averaged symbol is intrinsic to the whole coefficient and respects scale translation.
+
+The actual narrow edge realizes symmetric point spectra that converge to the zero-frequency atom on a fixed distribution stage. The old finite answer nevertheless jumps there. A rescaled frequency chart keeps the continuous transition, and a separate product control detects information below a vanishing leading symbol. [Filtered spectral boundary](EXT-015/FILTERED_SPECTRAL_BOUNDARY_UC189.md)
 
 
 ### What the older support map can see
