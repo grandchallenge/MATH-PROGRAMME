@@ -10,6 +10,7 @@ These are supporting records, not necessarily current research instructions or c
 
 - [Mathematical developments — November 2026](../MATHEMATICAL_DEVELOPMENTS.md)
 - [Structural Capacity Calculus — illustrated active research chapter](../scc.md)
+- [Distributed Update Geometry — full illustrated executive research exposition](../dug/index.md)
 
 - [CSM-001 — Categorical Statistical Mechanics (active programme)](../campaigns/CSM_001.md)
 

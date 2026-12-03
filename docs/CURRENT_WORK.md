@@ -71,6 +71,12 @@ Why can one multiplication resolve sixty-four logical pairings while eight indep
 
 [**Read the illustrated research chapter: eight mathematical plates, worked proofs and obstructions**](scc.md) · [Follow the live SCC research tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309). The author-derived promotion and syzygy laws have bounded exact regression support; no unrestricted lower bound has been proved.
 
+## Distributed Update Geometry
+
+How much must independently situated intelligent systems know about one another to work together? DUG investigates whether the relational consequences of proposed changes can be learned, bounded and communicated more economically than their underlying information. Its initial research centres on persistent spectral subspaces, interaction certificates and measured coordination costs. No benchmark savings or mathematical certification are claimed.
+
+[**Read the full illustrated executive exposition**](dug/index.md) · [Follow the Grand Council research docket](https://github.com/grandchallenge/gcl-standards/issues/129).
+
 ## Other investigations worth following
 
 ### Condensed mathematics
