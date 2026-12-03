@@ -274,6 +274,18 @@ A regulated value can stay between zero and one while changing very slowly. Give
 This example uses one fixed bound on the frequency support and one fixed derivative order. The slowly varying records compose across separated regions. Their boundedness alone cannot supply a finite number by a fixed averaging rule. [Slow records and averaging](https://github.com/grandchallenge/MATH-PROGRAMME/blob/296b6d3a25bca7a914f97641a1c92b365955307c/research/condensed-qft/EXT-015/SLOW_COLLISION_RECORDS_AND_AVERAGING_UC192.md)
 
 
+
+### Can a second contraction recover a vanished signal?
+
+Two contractions can use the same hidden source coordinate while resolving it at different scales. In the worked example, the leading result after the first contraction is zero in every joint test. The second contraction probes a finer scale and a nonzero profile survives.
+
+[![The first contraction averages over a range of separations. The second probes a finer scale beyond that range.](../assets/reach/shared-contraction-scales.png)](../assets/reach/shared-contraction-scales.png)
+
+*The diagram shows the scales that contribute to the leading answer at each step. The full record keeps the smaller separations available for the second contraction.*
+
+The proof gives a canonical way to average faster oscillations while retaining slower variation on a specified class. It also shows why the first leading answer alone cannot determine the result of the second operation. [Shared collision scales](https://github.com/grandchallenge/MATH-PROGRAMME/blob/52a2015de78a9b91d52caf7228475d13d449f9c2/research/condensed-qft/EXT-015/MIXED_SPECTRAL_READOUT_AND_SHARED_CONTRACTIONS_UC195.md)
+
+
 ## Where the original programme stands
 
 | Question | Supported result |
