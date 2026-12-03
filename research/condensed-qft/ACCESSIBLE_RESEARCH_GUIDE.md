@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC183, 3 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC186, 3 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -182,6 +182,14 @@ Two separated slope contractions can each have zero constant coefficient and a p
 A compact distribution in the frequency variable is allowed in the scalar pairing. Its Fourier transform grows at most polynomially in the logarithmic scale. The analytic crossing resolves the zero-frequency denominator by distributional division with a canceling point-mass ambiguity. After the order-zero coefficient, the full real-power expansion has scalar coefficients. One-sided uniqueness and moderation preserve shared-regulator scalar exterior composition and the derivative-rapid relation on the generated domain.
 
 The same compact jump spectrum gives a decaying single-edge pairing and an iterated logarithmic divergence at the crossing. The calculation retains the entire compact spectrum. Chartwise closure and unrestricted finite readout are open. [Compact spectra at a crossing](EXT-015/COMPACT_SPECTRAL_COLLISION_RECORDS_UC183.md)
+
+
+
+### Compact spectra at simultaneous collisions
+
+The clean resolved Gaussian/Wick charts can integrate a compact joint frequency distribution against a coupled amplitude. At a common real regulator power, a compact simplex average carries the full range of frequencies through the integration. The construction also retains the uniformly rapid equivalence of the actual families under the legal quantum operations.
+
+In the three-branch control, two slope contractions applied to a compact jump spectrum have leading growth proportional to the logarithmic regulator scale times its logarithm. The separate even-rank control at frequency zero has a positive finite coefficient. The result covers the qualifying kernel-generated histories with independent fixed-stage frequency and hidden distributions. [Simultaneous compact spectra](EXT-015/SIMULTANEOUS_SPECTRAL_COLLISION_COMPOSITION_UC186.md)
 
 
 ### What the older support map can see
