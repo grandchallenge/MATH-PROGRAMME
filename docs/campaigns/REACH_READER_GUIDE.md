@@ -226,6 +226,18 @@ As the regulator shrinks, a controlled singular density can make the answer osci
 If you read off zero in each region first, you lose the positive contribution. The Gaussian/Wick rules keep the waves until the calculation is combined. This proof covers fixed logarithmic frequencies. An explicit slower oscillation lies outside the class. [Oscillating collision records](https://github.com/grandchallenge/MATH-PROGRAMME/blob/bb899a6598ad24dce13ae8b5a5a1fa8f037a53db/research/condensed-qft/EXT-015/OSCILLATORY_COLLISION_RECORDS_UC180.md)
 
 
+
+### What if oscillation rates crowd together?
+
+A source can contain a whole range of oscillation rates. In a worked example, the regulated answer tends to zero for a single collision line. Change the geometry to two lines that cross, and the same source produces a slow divergence. The contributions from different distances to the crossing accumulate even though each becomes small.
+
+[![On the left, one collision line is vertical and the signal tends to zero. On the right, two diagonal collision lines cross and the signal grows slowly.](../assets/reach/spectral-crossing.png)](../assets/reach/spectral-crossing.png)
+
+*The axes label the hidden source coordinates. The dots mark different distances from the meeting point that contribute in the crossing calculation.*
+
+The calculation keeps the full range of rates in one record. The proof covers this crossing, a single straight collision, and products of their scalar records when the regions are separated. A rule for reading a finite answer from every such record remains open. [The continuous range of rates](https://github.com/grandchallenge/MATH-PROGRAMME/blob/cb4cce720e5c02d51818c938024bc76194103ba8/research/condensed-qft/EXT-015/COMPACT_SPECTRAL_COLLISION_RECORDS_UC183.md)
+
+
 ## Where the original programme stands
 
 | Question | Supported result |
