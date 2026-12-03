@@ -1,0 +1,51 @@
+{
+  "record_type": "ERDOS_PV_A_PILOT_REUSE_RECONCILIATION/1",
+  "assignment_id": "ERDOS-PV-0249-A",
+  "problem_id": 249,
+  "source_issue": 1518,
+  "source_body_sha256": "ee53f235a0a0c9deefd17c26641cf5840d7eac492aa3cc098ef32f325696563f",
+  "source_issue_live_state": "CLOSED",
+  "claim_sha": "310062bab07a0b7a949c2c8cecad267a10bb0925",
+  "claim_actor": "fyremael",
+  "unique_result": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3214#issuecomment-7372040793",
+  "return_sha256": "62e2757d4cbbbf4a2c46e8c9a9878fb36563e39616ef3d3663541bedafb4dcd1",
+  "source_return": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1518#issuecomment-6134981825",
+  "provider": {
+    "repository": "google-deepmind/formal-conjectures",
+    "commit": "85f863718beeec7b58a3a1926ee92e3472bc2020",
+    "blob": "ed4650c870f58a7cbfbc9ec8c4bc4c35175b074a"
+  },
+  "pilot": {
+    "manifest": "governance/erdos_proof_verification/manifests/0249.json",
+    "manifest_blob": "b0870c4fecc6d73a902fbd10d773b644e50fe180",
+    "final_merge": "9b6a1cd72d82fa80a1ec84a774de44d7de2295f7",
+    "final_pr": 3448,
+    "closeout": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3205#issuecomment-6963347965",
+    "identical_historical_current_blob_count": 11,
+    "all_seven_manifest_stages": "PASS",
+    "scope": "Auxiliary T=sum_{m>=1} phi(2^m)/2^(2^m) irrational, dyadic denominator separation. Original full S remains OPEN; hostile full-S theorem application rejected. n=0 contributes zero.",
+    "lean_version": "4.35.0-rc3",
+    "mathlib_commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "proof_receipt": "governance/erdos_proof_verification/evidence/0249/LACUNARY_LEAN_GREEN_001.receipt.json",
+    "review": "governance/erdos_proof_verification/reviews/0249_SOURCE_CRITICAL_REVIEW_001.json",
+    "referee": "governance/erdos_proof_verification/adjudications/0249_REFEREE_ADJUDICATION_001.json",
+    "admission": "governance/erdos_proof_verification/admissions/0249_PROTECTED_EVIDENCE_ADMISSION_001.json"
+  },
+  "fresh_role_review": {
+    "logical_pass_id": "ERDOS-PV-0249-A-PILOT-REUSE-IDENTITY-001",
+    "actor": "fyremael",
+    "finding": "Exact source-body and provider locks, protected historical/current artifact identities, original theorem versus bounded verified scope compared; earlier review reused.",
+    "new_human_independence": false,
+    "new_kernel_replay": false
+  },
+  "certification": "NOT_SUBMITTED",
+  "original_problem_solved_by_this_operation": false,
+  "scope": "Auxiliary T=sum_{m>=1} phi(2^m)/2^(2^m) irrational, dyadic denominator separation. Original full S remains OPEN; hostile full-S theorem application rejected. n=0 contributes zero.",
+  "disposition": "REUSE_EXISTING_PILOT_WITHOUT_CERTIFICATION",
+  "next": "Bind A to actual new protected merge; release exact A lease. No redundant pilot B/C/D dispatch."
+}
