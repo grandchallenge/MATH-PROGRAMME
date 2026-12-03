@@ -43,6 +43,31 @@ class WP39Tests(unittest.TestCase):
                 gap=s.interval_gap(L,lam,m.cos_bounds)
                 self.assertGreater(gap,0)
                 self.assertLessEqual(gap,2*(1-m.cos_bounds(2*L,1)[0])/(1+max(lam,1/lam)))
+    def test_fiber_gap_psd(self):
+        # Exact rational PSD of Dirichlet minus g times variance on small fibers.
+        for L in (3,5):
+            for lam in (F(1,4),F(1),F(289,256),F(4)):
+                gap=s.interval_gap(L,lam,m.cos_bounds)
+                for left,right in product((0,1),repeat=2):
+                    for K in range(1,L):
+                        xs=[x for x in product((0,1),repeat=L) if sum(x)==K]
+                        w=[lam**sum(a*b for a,b in zip((left,*x),(*x,right))) for x in xs]
+                        p=[v/sum(w) for v in w];ix={x:i for i,x in enumerate(xs)}
+                        n=len(xs);A=[[gap*p[i]*p[j] for j in range(n)] for i in range(n)]
+                        for i,x in enumerate(xs):
+                            A[i][i]-=gap*p[i]
+                            for j in range(L-1):
+                                y=list(x);y[j],y[j+1]=y[j+1],y[j];k=ix[tuple(y)]
+                                if k!=i:
+                                    r=p[i]*w[k]/(w[i]+w[k]);A[i][i]+=r;A[i][k]-=r
+                        self.assertTrue(all(A[i][j]==A[j][i] for i in range(n) for j in range(n)))
+                        for i in range(n):
+                            self.assertGreaterEqual(A[i][i],0)
+                            if not A[i][i]:
+                                self.assertTrue(all(A[i][j]==0 for j in range(i,n)))
+                                continue
+                            for j in range(i+1,n):
+                                for k in range(i+1,n):A[j][k]-=A[j][i]*A[i][k]/A[i][i]
     def test_density_identity_exact(self):
         # N=6 cosine is rational, avoiding trigonometric floating comparisons.
         N=6;root=F(17,16);lam=root*root;_,d,D=g.half_density_static(root);c=(1-lam)/(2*(1+lam))
