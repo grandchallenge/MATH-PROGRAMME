@@ -1,12 +1,14 @@
 # EXT-015 follow-on / UC185 — compact-spectrum scalar acceptance ledger
 
-**Review disposition.** [UC183](COMPACT_SPECTRAL_COLLISION_RECORDS_UC183.md) passed its [distinct same-system non-author review](AGENT_CRITICAL_REVIEW_COMPACT_SPECTRAL_UC184.md) after the one derivative-bound correction. Protected admission and public pedagogy for this return are pending.
+**Review disposition.** [UC183](COMPACT_SPECTRAL_COLLISION_RECORDS_UC183.md) passed its [distinct same-system non-author review](AGENT_CRITICAL_REVIEW_COMPACT_SPECTRAL_UC184.md) after the one derivative-bound correction. The mathematical review, protected admission and live publication readbacks are separate evidence.
 
 | Evidence | Exact identity |
 | --- | --- |
 | Protected logarithmic-frequency baseline | a9b367ea1b82535e7930e3b11d52128689defb34 |
 | Reviewed proof commit | f2cd253e67290437b2a1a7edd24c4b501cbf75d3 |
 | Reviewed proof blob | 90ae44063567e27273a4254b38f2939245dc70f2 |
+| Reader source cut | e56ac4a8053755ef84bec2e1081cd707d75fbf93 |
+| Fourteen-page reader PDF SHA-256 | ae81af9ab713cc5cdf400c6981c6c4e1f0c7ae01fd92fe59961703cb055a885a |
 
 The scalar record keeps the Fourier transform of a compact distribution at each real regulator power. The crossing integrates through the zero-frequency resonance by division with a cancellation of its ambiguity. Shared-regulator exterior products compose with the original derivative-rapid relation on the generated moderate domain. The theorem leaves the full resolved-domain comparison, broader gluing and the original REACH verdict at their recorded dispositions.
 
