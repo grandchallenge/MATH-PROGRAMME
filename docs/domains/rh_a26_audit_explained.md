@@ -1813,7 +1813,17 @@ The transferred period-null subspace is Lie-invariant. Retain the exact source k
 
 [PR #683](https://github.com/grandchallenge/MATHFORGE/pull/683) reconstructs the final BesselNVG bridge from 30 archive-matched source files. In the Witt decomposition the middle space has signature $(k,1)$ and the negative vector has squared Hermitian norm $-T_z$. Normalize the target vector by $s=\sqrt{T_z/T_{z'}}$. For $v=z-sz'$ and $\alpha=v^*Hz\ne0$, the isometry $b=I-\alpha^{-1}vv^*H$ sends z to $sz'$ and fixes the outer basis. Its isometry identity uses $v^*Hv=\alpha+\bar\alpha$. When the denominator vanishes, compose the two reflections through the negative of the target vector; their denominators are nonzero. Set $\delta_r=s$ and $\delta_j=\delta_{j+1}c_j/c'_j$. The paired diagonal scaling d uses $\delta_j$ and $1/\bar\delta_j$, leaving the middle space fixed. Then $a=db$ conjugates the stabilizers, preserves the level-triangular radical and satisfies $c'_j\ell'_j(ama^{-1})=c_j\ell_j(m)$ for every character coordinate. The trivial radical is included.
 
-The transported compact frame is bg; the diagonal scaling commutes with its stabilizer. Any other admissible frame differs by an embedded U(k) element, so highest-weight uniqueness gives a unitary intertwiner U with $\pi'(aha^{-1})U=U\pi(h)$. Haar pushforwards are positive multiples $t_W\mu'_W,t_N\mu'_N$. The product-measure change of variables gives $A'(U\xi;x_0,x)=(t_Wt_N)^{-1}U A(\xi;a^{-1}x_0,a^{-1}x)$. The previous polynomial logarithm subgroup bound and coefficient decay give absolute integrability, including after fixed translations and Cayley conjugation. Cayley changes from $P_0$ to P right-multiply both observations by $P_0^{-1}P$. Equivalent compact realizations preserve the normalized coefficient via conjugation of the highest-line projector and compact average.
+The transported compact frame is bg; the diagonal scaling commutes with its stabilizer. Any other admissible frame differs by an embedded U(k) element, so highest-weight uniqueness gives a unitary intertwiner U with $\pi'(aha^{-1})U=U\pi(h)$. Haar pushforwards are positive multiples $t_W\mu'_W,t_N\mu'_N$. The product-measure change of variables gives
+
+$$
+\begin{aligned}
+A'(U\xi;x_0,x)
+&=\kappa U A(\xi;a^{-1}x_0,a^{-1}x),\\
+\kappa&=(t_Wt_N)^{-1}>0.
+\end{aligned}
+$$
+
+ The previous polynomial logarithm subgroup bound and coefficient decay give absolute integrability, including after fixed translations and Cayley conjugation. Cayley changes from $P_0$ to P right-multiply both observations by $P_0^{-1}P$. Equivalent compact realizations preserve the normalized coefficient via conjugation of the highest-line projector and compact average.
 
 The period is sesquilinear in its two lowest-type vectors. Bi-compact covariance absorbs independent compact translates into the two observations. The orbit span of any nonzero vector is the whole irreducible lowest type, so universal vanishing of its diagonal periods would imply vanishing of the transported pair witness. This proves BesselAll. For the actual signature, negative indices are $k,k+2,\ldots,k+2r$; the minimum adjacent b gap bounds every cross-sign gap. With $Q=r+1$ and $t\ge n+5$, the source bound $2(n+2Qt)^3+t+3$ dominates all three terms of hNeed (each at most $160Q^2n^2$). Thus GapBig supplies StepGap and GapLap.
 
