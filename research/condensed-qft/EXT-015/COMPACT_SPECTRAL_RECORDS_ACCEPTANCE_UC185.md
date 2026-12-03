@@ -7,9 +7,9 @@
 | Protected logarithmic-frequency baseline | a9b367ea1b82535e7930e3b11d52128689defb34 |
 | Reviewed proof commit | f2cd253e67290437b2a1a7edd24c4b501cbf75d3 |
 | Reviewed proof blob | 90ae44063567e27273a4254b38f2939245dc70f2 |
-| Published proof rendering blob | 14d8d4a43e3bc09d9b29edc1231d078ebe527012 |
-| Reader source cut | 2c60806fe17a62144b16cbdf47ed3d5d64666c13 |
-| Fourteen-page reader PDF SHA-256 | 82ac49bfee141532ad737a6e6fa1cdd7886d96ff2b0e76b5cd84840a959ff64d |
+| Published proof rendering blob | c78a4d532523ff6fbb6be960960e93404021efcb |
+| Reader source cut | f440d51af552dd5c5b7319e37d51e81463c6433c |
+| Fourteen-page reader PDF SHA-256 | 0cfed6d6101a1bcda8b6b1476bc1922bbd3579f1af1a52254d498c5f6a166682 |
 
 The scalar record keeps the Fourier transform of a compact distribution at each real regulator power. The crossing integrates through the zero-frequency resonance by division with a cancellation of its ambiguity. Shared-regulator exterior products compose with the original derivative-rapid relation on the generated moderate domain. The theorem leaves the full resolved-domain comparison, broader gluing and the original REACH verdict at their recorded dispositions.
 
