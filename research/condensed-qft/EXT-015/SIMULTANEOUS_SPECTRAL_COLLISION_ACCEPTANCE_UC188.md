@@ -1,6 +1,6 @@
 # EXT-015 follow-on / UC188 — simultaneous spectral collision acceptance ledger
 
-**Review disposition.** [UC186](SIMULTANEOUS_SPECTRAL_COLLISION_COMPOSITION_UC186.md) received an unchanged [distinct same-system non-author ACCEPT](AGENT_CRITICAL_REVIEW_SIMULTANEOUS_SPECTRAL_UC187.md) at 9ed8c83b27cb730fe1a78b7387e5c6194140c927, proof blob 214332dd651a15c023defb63ca19761a7b7bc9b0. The exact scalar dependency is UC183 proof blob c78a4d532523ff6fbb6be960960e93404021efcb. Protected admission and reader synchronization are pending for this return.
+**Review disposition.** [UC186](SIMULTANEOUS_SPECTRAL_COLLISION_COMPOSITION_UC186.md) received an unchanged [distinct same-system non-author ACCEPT](AGENT_CRITICAL_REVIEW_SIMULTANEOUS_SPECTRAL_UC187.md) at 9ed8c83b27cb730fe1a78b7387e5c6194140c927, proof blob 214332dd651a15c023defb63ca19761a7b7bc9b0. The exact scalar dependency is UC183 proof blob c78a4d532523ff6fbb6be960960e93404021efcb, read back at protected baseline 376c8c6f18e0262fea4f65f1182ceed626aa46ff. Protected admission and reader synchronization are pending for this return.
 
 There is a continuous pushforward on the fixed monomial chart stages for coupled smooth amplitudes with a compact joint frequency distribution. The proof extends the strong whole-family records and actual rapid congruence to finite qualifying kernel-generated clean Gaussian/Wick histories. In the three-branch control, an even number of Wick contractions detects a new divergence, and at zero frequency a smooth compact control has a nonzero finite coefficient.
 
