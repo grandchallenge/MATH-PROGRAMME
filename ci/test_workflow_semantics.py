@@ -59,6 +59,14 @@ def main() -> int:
     )
     assert any("unpinned pip install is forbidden" in error for error in errors(unpinned_install))
 
+    coupled_policy = copy.deepcopy(workflows)
+    coupled_policy["ci.yml"]["concurrency"]["group"] = "programme-policy-${{ github.event.pull_request.number || github.ref }}"
+    assert any("audit concurrency must be isolated" in error for error in errors(coupled_policy))
+
+    cancel_audit = copy.deepcopy(workflows)
+    cancel_audit["ci.yml"]["concurrency"]["cancel-in-progress"] = True
+    assert any("preserve transition cancellation and full audit execution" in error for error in errors(cancel_audit))
+
     missing_classifier = copy.deepcopy(workflows)
     for step in missing_classifier["ci.yml"]["jobs"]["impact"]["steps"]:
         if "policy_impact.py classify" in str(step.get("run", "")):
@@ -172,6 +180,10 @@ def main() -> int:
             step["with"]["retention-days"] = "2"
             break
     assert any("retention must be exactly one day" in error for error in errors(short_retention))
+
+    coupled_pages = copy.deepcopy(workflows)
+    coupled_pages["pages.yml"]["concurrency"]["group"] = "pages-${{ github.event.workflow_run.head_branch }}"
+    assert any("nonpublication workflow-run events must not share" in error for error in errors(coupled_pages))
 
     stale_pages = copy.deepcopy(workflows)
     stale_pages["pages.yml"]["concurrency"]["cancel-in-progress"] = "false"
