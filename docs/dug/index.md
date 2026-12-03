@@ -136,7 +136,7 @@ A representation may compress beautifully yet require constant replacement. DUG 
 <figcaption><strong>Plate IV.</strong> Constructed spectra, not measurements. Both rank-three approximations have the same operator-norm truncation error, but very different stability margins.</figcaption>
 </figure>
 
-The Davis–Kahan and Wedin perturbation theories make this distinction precise: with suitable spectral separation and sufficiently small perturbations, rotation of the relevant subspaces is bounded by a quantity proportional to perturbation size divided by the gap. The earlier GCL work on spectral alignment motivates this branch; its exact artifacts and source identities remain to be recovered.
+The Davis–Kahan and Wedin perturbation theories make this distinction precise: with suitable spectral separation and sufficiently small perturbations, rotation of the relevant subspaces is bounded by a quantity proportional to perturbation size divided by the gap. The earlier GCL work on spectral alignment has now been recovered at the exact [merged CPS revision](https://github.com/fyremael/CPS/pull/20). Seven pinned core tests passed, as did all ten acceptance gates of the reduced-sweep characterization. The implementation is a useful offline research instrument, not yet an economical distributed certificate: it reads complete matrices and calculates their singular decompositions.
 
 The intended benefit is not simply a smaller representation. It is the ability to retain a shared coordinate system while changing the interaction strengths within it.
 
@@ -215,7 +215,7 @@ The implications, if substantiated, could extend to distributed AI infrastructur
 
 COEXIST poses a distinct question: can agents with differing objectives cultivate one another's agency? A common mathematical interface may allow coordination without identical internal representations or compulsory consensus over objectives. Compression and payoff optimization do not by themselves guarantee privacy, consent, meaningful freedom or moral standing.
 
-The initiating [Update-Equivalence paper by Sokota et al.](https://arxiv.org/abs/2304.13138) motivates local policy refinement; it does not establish the proposed communication economics. The external source and earlier GCL spectral instrumentation remain candidates for exact reconstruction under WP00.
+The initiating [Update-Equivalence paper by Sokota et al.](https://arxiv.org/abs/2304.13138) motivates local policy refinement; it does not establish the proposed communication economics. WP00 has acquired and checksummed fourteen versioned research PDFs and replayed the recovered CPS implementation. The [WP00 source and evidence docket](https://github.com/grandchallenge/MATH-PROGRAMME/issues/3969) distinguishes imported mathematics, bounded regression evidence and open research claims. Original classical paper byte identities and deeper source concordance remain outstanding.
 
 ## VIII. Research spine, evidence and decision criteria
 
@@ -234,7 +234,7 @@ The initiating [Update-Equivalence paper by Sokota et al.](https://arxiv.org/abs
 
 Composition identity → identification and persistence → error certificate → matched-risk economic comparison. Intrinsic geometry runs in parallel. The Council's proposed targets are tenfold representational compression in two benchmark families, fivefold amortized communication reduction, 99% retained normalized cooperative utility at meaningful coverage and matched risk, and three-seed replay. These are preregistration targets, not attained results; exact coverage, risk and normalization must be fixed before held-out testing.
 
-**Trust boundary.** The collision example, spectrum comparison and payload calculations are exact finite arithmetic. The conditional bound is a real-analysis argument under the stated hypotheses. No Lean proof, independent mathematical certification, benchmark replication or deployment evidence is claimed. Foundation: finite-dimensional Euclidean block spaces and smooth real-valued objectives on update rectangles; other geometries and heterogeneous objectives require separate assumptions. Non-oracle residual estimation, source locking, identifiability, higher-order interactions, staleness and privacy remain open. The [Council docket](https://github.com/grandchallenge/gcl-standards/issues/129) records the debt and research direction.
+**Trust boundary.** The collision example, spectrum comparison and payload calculations are exact finite arithmetic. The conditional bound is a real-analysis argument under the stated hypotheses. No Lean proof, independent mathematical certification, benchmark replication or deployment evidence is claimed. Foundation: finite-dimensional Euclidean block spaces and smooth real-valued objectives on update rectangles; other geometries and heterogeneous objectives require separate assumptions. Non-oracle residual estimation, remaining primary-source locking and concordance, identifiability, higher-order interactions, staleness and privacy remain open. The [Council docket](https://github.com/grandchallenge/gcl-standards/issues/129) records the debt and research direction.
 
 ## IX. An entrance to the research
 
