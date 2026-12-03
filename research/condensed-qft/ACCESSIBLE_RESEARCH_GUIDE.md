@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC180, 3 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC183, 3 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -174,6 +174,14 @@ One four-edge channel has a finite coefficient proportional to the quadratic par
 Fixed finite sets of logarithmic frequencies extend the controlled power-law primitive stages. The real powers still give the strict integrability margins. The resolved expansion keeps complex exponents in conjugate pairs, and its real output has an intrinsic constant coefficient. The coefficient is recovered by a logarithmic-scale average after subtracting the growing terms. The actual Gaussian/Wick operations preserve the same whole-family rapid relation.
 
 Two separated slope contractions can each have zero constant coefficient and a persisting oscillation. Multiplication over the common regulator gives a strictly positive constant coefficient from the opposite-frequency pair. A slower oscillation of a bounded compact density lies outside the declared stage. [Oscillatory collision records](EXT-015/OSCILLATORY_COLLISION_RECORDS_UC180.md)
+
+
+
+### Compact spectra through a crossing
+
+A compact distribution in the frequency variable is allowed in the scalar pairing. Its Fourier transform grows at most polynomially in the logarithmic scale. The analytic crossing resolves the zero-frequency denominator by distributional division with a canceling point-mass ambiguity. After the order-zero coefficient, the full real-power expansion has scalar coefficients. One-sided uniqueness and moderation preserve shared-regulator scalar exterior composition and the derivative-rapid relation on the generated domain.
+
+The same compact jump spectrum gives a decaying single-edge pairing and an iterated logarithmic divergence at the crossing. The calculation retains the entire compact spectrum. Chartwise closure and unrestricted finite readout are open. [Compact spectra at a crossing](EXT-015/COMPACT_SPECTRAL_COLLISION_RECORDS_UC183.md)
 
 
 ### What the older support map can see
