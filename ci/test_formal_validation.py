@@ -98,7 +98,7 @@ def main() -> int:
         raise AssertionError("unregistered #2 formal source accepted")
     # The Mathlib-backed CRT density lane has its own bounded replay route.
     crt_root = "experiments/erdos_proof_verification/0027/"
-    for source in (crt_root + "Erdos27CRT.lean", crt_root + "Erdos27Weighted.lean", crt_root + "Erdos27Independence.lean", crt_root + "Erdos27Period.lean", crt_root + "Erdos27Sequence.lean", crt_root + "Erdos27Density.lean", crt_root + "Erdos27Split.lean", crt_root + "lakefile.toml",
+    for source in (crt_root + "Erdos27CRT.lean", crt_root + "Erdos27Weighted.lean", crt_root + "Erdos27Independence.lean", crt_root + "Erdos27Period.lean", crt_root + "Erdos27Sequence.lean", crt_root + "Erdos27Density.lean", crt_root + "Erdos27Split.lean", crt_root + "Erdos27Correlation.lean", crt_root + "lakefile.toml",
                    crt_root + "lean-toolchain", crt_root + "lake-manifest.json",
                    "ci/erdos_pv_0027_formal_replay.py", "tests/test_erdos27_crt_replay.py",
                    "governance/erdos_proof_verification/evidence/0027/C_LEAN_CRT_REPLAY_001.json"):
