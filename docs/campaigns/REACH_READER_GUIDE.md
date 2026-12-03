@@ -174,9 +174,9 @@ In one calculation the field slots sit at zero and at positions given by a squar
 
 ### Can the collision pattern itself change?
 
-It can. Think of four lines in the hidden source coordinates. Three point in fixed directions while the fourth turns as the hidden variable changes. The proof resolves the configuration as a family, so the Gaussian calculation is smooth enough in that variable to pair it with an arbitrary compact distribution. In the worked example, the last contraction carries that distribution into the remaining field slot, multiplied by a smooth positive factor.
+It can. Think of four lines in the hidden source coordinates. Three point in fixed directions while the fourth turns as the hidden variable changes. In this example it stays separated from the lines where the original density is singular. The proof resolves the configuration as a family, so the Gaussian calculation is smooth enough in that variable to pair it with an arbitrary compact distribution. In the worked example, the last contraction carries that distribution into the remaining field slot, multiplied by a smooth positive factor.
 
-The condition concerns how the full collision changes. In a second example, two crossing branches each project onto the hidden variable, and even the linearized equations allow it to vary. A bounded density still makes the answer oscillate as the regulator shrinks. This gives a concrete boundary for the power and logarithm subtraction rule. [Relative nonlinear collision composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/b8f0b46ed81ce7933ca93dc2a5614dea76fe731c/research/condensed-qft/EXT-015/RELATIVE_NONLINEAR_COLLISION_COMPOSITION_UC171.md)
+The condition concerns how the full collision changes. In a second example, two crossing branches each project onto the hidden variable, and even the linearized equations allow it to vary. A bounded density still makes the answer oscillate as the regulator shrinks. This gives a concrete boundary for the power and logarithm subtraction rule. [Relative nonlinear collision composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/2c9d47d200586cc08e51fa0b8b69d960b86ed837/research/condensed-qft/EXT-015/RELATIVE_NONLINEAR_COLLISION_COMPOSITION_UC171.md)
 
 ## Where the original programme stands
 
