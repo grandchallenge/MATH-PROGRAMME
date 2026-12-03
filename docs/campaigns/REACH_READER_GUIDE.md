@@ -172,6 +172,12 @@ The earlier tests used positions that depend linearly on the source coordinates.
 
 In one calculation the field slots sit at zero and at positions given by a square and a cube. The two sources concentrate at different rates, and the last pair meets along a cusp in the hidden coordinates. The first two contractions have zero finite coefficient together. The third gives a nonzero answer from the retained record. This theorem covers the controlled hidden densities described above. A smooth approach that is flat to every order can require a different type of expansion. [Analytic collision composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6fcd9186490aa08a10abe7868f8d91d29df40652/research/condensed-qft/EXT-015/ANALYTIC_COLLISION_QUANTUM_COMPOSITION_UC168.md)
 
+### Can the collision pattern itself change?
+
+It can. Think of four lines in the hidden source coordinates. Three point in fixed directions while the fourth turns as the hidden variable changes. The proof resolves the configuration as a family, so the Gaussian calculation is smooth enough in that variable to pair it with an arbitrary compact distribution. In the worked example, the last contraction carries that distribution into the remaining field slot, multiplied by a smooth positive factor.
+
+The condition concerns how the full collision changes. In a second example, two crossing branches each project onto the hidden variable, and even the linearized equations allow it to vary. A bounded density still makes the answer oscillate as the regulator shrinks. This gives a concrete boundary for the power and logarithm subtraction rule. [Relative nonlinear collision composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/b8f0b46ed81ce7933ca93dc2a5614dea76fe731c/research/condensed-qft/EXT-015/RELATIVE_NONLINEAR_COLLISION_COMPOSITION_UC171.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
