@@ -17,6 +17,9 @@ A scalar field associates one quantity with each place on a line. A local observ
 
 As two positions come together, part of a kernel can concentrate along their coincidence. The construction first controls that approach with a regulator. It then subtracts the singular terms and keeps a record of how they approached the collision. Further operations use the record. A separate readout gives the finite physical answer.
 
+[![Two Gaussian profiles on the same scale. The narrower profile has a taller peak at zero separation.](../assets/reach/gaussian-collision.png)](../assets/reach/gaussian-collision.png)
+
+*The Gaussian regulator concentrates near zero separation. The total area under the curve stays one as the peak grows taller and narrower. Select any figure to open it at full size.*
 For two positions $x_1,x_2$, let $c$ be their midpoint and $z=x_1-x_2$ their separation. The three pair-collision measurements use these tests:
 
 $$
@@ -45,6 +48,9 @@ Now take two disjoint intervals with relation coordinates $L_0,L_1,L_2$ and $R_0
 
 The union has **15 products** in this sector, at weight four and degree minus two. A cover by the separate intervals sees the six products confined to a single patch. It misses **all nine mixed products**. [Derived relations and the interval merger](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6d62912eae2c3f37004822513204d29864bc75d9/research/condensed-qft/EXT-015/AFFINE_READOUT_DERIVED_RELATIONS_UC108.md)
 
+[![Two separate intervals carry three relations each. A three-by-three grid shows the nine ways to pair a relation from the left interval with one from the right.](../assets/reach/mixed-overlap-products.png)](../assets/reach/mixed-overlap-products.png)
+
+*Each square pairs one relation from each interval. Looking at each interval on its own leaves all nine of these pairings out.*
 <details>
 <summary>Try it: what happens if both intervals sit inside one larger interval?</summary>
 <p>The two triples of pair relations map to one by addition. L0 and R0 now denote the same class, and likewise for indices 1 and 2. The three products with matching indices vanish because an exterior product of a class with itself is zero.</p>
@@ -172,10 +178,16 @@ The earlier tests used positions that depend linearly on the source coordinates.
 
 In one calculation the field slots sit at zero and at positions given by a square and a cube. The two sources concentrate at different rates, and the last pair meets along a cusp in the hidden coordinates. The first two contractions have zero finite coefficient together. The third gives a nonzero answer from the retained record. This theorem covers the controlled hidden densities described above. A smooth approach that is flat to every order can require a different type of expansion. [Analytic collision composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6fcd9186490aa08a10abe7868f8d91d29df40652/research/condensed-qft/EXT-015/ANALYTIC_COLLISION_QUANTUM_COMPOSITION_UC168.md)
 
+[![The curve where the square of v equals the cube of w forms a cusp. Two bars show that the square-root scale in v is narrower than the cube-root scale in w.](../assets/reach/quadratic-cubic-cusp.png)](../assets/reach/quadratic-cubic-cusp.png)
+
+*The square and cube bring the last two positions together along the cusp. The two widths show how the hidden coordinates concentrate at different rates.*
 ### Can the collision pattern itself change?
 
 It can. Think of four lines in the hidden source coordinates. Three point in fixed directions while the fourth turns as the hidden variable changes. In this example it stays separated from the lines where the original density is singular. The proof resolves the configuration as a family, so the Gaussian calculation is smooth enough in that variable to pair it with an arbitrary compact distribution. In the worked example, the last contraction carries that distribution into the remaining field slot, multiplied by a smooth positive factor.
 
+[![Three collision directions stay fixed between two panels. A fourth line turns, with its earlier direction marked by a dashed line in the second panel.](../assets/reach/turning-collision-lines.png)](../assets/reach/turning-collision-lines.png)
+
+*The turning line stays separated from the fixed directions in this example. The dashed line marks its earlier position.*
 The condition concerns how the full collision changes. In a second example, two crossing branches each project onto the hidden variable, and even the linearized equations allow it to vary. A bounded density still makes the answer oscillate as the regulator shrinks. This gives a concrete boundary for the power and logarithm subtraction rule. [Relative nonlinear collision composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/2c9d47d200586cc08e51fa0b8b69d960b86ed837/research/condensed-qft/EXT-015/RELATIVE_NONLINEAR_COLLISION_COMPOSITION_UC171.md)
 
 ### When can we check this in more hidden dimensions?
@@ -184,6 +196,9 @@ Count the independent collision equations in each group of edges, including the 
 
 In the three-coordinate example, the first three contractions force the entire source near the collision. After four contractions the finite answer is zero. A fifth carries a nonzero multiple of the arbitrary hidden distribution into the remaining field slot. [Relative affine arrangements](https://github.com/grandchallenge/MATH-PROGRAMME/blob/dd6d3f226ca98d019f1b2fc53855a08cb7df4645/research/condensed-qft/EXT-015/RELATIVE_AFFINE_ARRANGEMENTS_UC174.md)
 
+[![A term proportional to the regulator width remains in the record after four contractions. A factor proportional to the reciprocal width from the fifth contraction cancels that scale.](../assets/reach/retained-record.png)](../assets/reach/retained-record.png)
+
+*The diagram shows the scale factors. In the worked calculation, the finite result is a nonzero multiple of the hidden distribution.*
 ## Where the original programme stands
 
 | Question | Supported result |
