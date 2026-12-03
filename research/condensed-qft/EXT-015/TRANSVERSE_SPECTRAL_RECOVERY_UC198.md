@@ -1,6 +1,6 @@
 # EXT-015 follow-on / UC198 — a transverse record determines the tangency probes
 
-**Candidate theorem.** For the marked quadratic Gaussian/Wick crossing with a fixed compact frequency stage, one unaveraged transverse coefficient recovers the entire source spectrum. It therefore determines the full coefficient at the leading real regulator power for every positive integer tangency order of the second edge and every prescribed finite derivative of its normal test. In the higher-tangency regime the coefficient includes a range of logarithmic scales and two endpoint contributions. The endpoint terms can survive when the leading logarithmic window vanishes. These are strong joint comparisons on the stated actual histories.
+**Candidate theorem.** For the marked quadratic Gaussian/Wick crossing with a fixed compact frequency stage, one unaveraged transverse coefficient recovers the entire source spectrum. It therefore determines the full coefficient at a prescribed real regulator power for every positive integer tangency order of the second edge and every prescribed finite derivative of its normal test. In the higher-tangency regime the coefficient includes a range of logarithmic scales and two endpoint contributions. The endpoint terms can survive when the leading logarithmic window vanishes. These are strong joint comparisons on the stated actual histories.
 
 ## 1. Fixed input and normal tests
 
@@ -52,7 +52,7 @@ Indeed set $a=\epsilon^{1/2}x$, $v=\epsilon^{1/q}y$. The first kernel becomes $\
 
 The actual transverse second contraction uses $q=1,k=0,\chi=\kappa_1$. Then $B_{1,0}^{\kappa_1}=H(0)M$, with the nowhere zero Gaussian Mellin multiplier $M$ of UC195. On the scalar tests with $\varphi_0=1$, the whole coefficient at real regulator power zero of the normalized transverse output is the compact distribution $H(0)M\mu$. The exponential gap in the remainder exhibits it as that coefficient, and the one-sided uniqueness of [UC183](COMPACT_SPECTRAL_COLLISION_RECORDS_UC183.md), blob c78a4d532523ff6fbb6be960960e93404021efcb, gives its intrinsic identification. Thus division by the smooth nonzero factor recovers $\mu$ on every fixed support and finite-order stage. For the optional independent hidden block the coefficient measured in all tests is the corresponding joint tensor after its separated embedding. In that case divide on the frequency variable without requiring a recovery of the two factors individually. Ordinary cutoff functions and geometry are fixed throughout the comparison.
 
-A derivative-rapid perturbation in the actual admitted families is also rapid after this normalized tested operation. The second actual Gaussian multiplier and the compact slot test lose only fixed powers. For the additional fixed Schwartz normal test, every mixed derivative costs at most fixed powers of the regulator by rescaling, and on its compact tested support its adjoint has the same finite seminorm bounds. Hence the extraction and division are compatible with the old rapid quotient on this domain. Scalar leading symbols taken after a separate extra average need not have this recovery property.
+A derivative-rapid perturbation in the actual admitted families is also rapid after the physical transverse trace and the actual Gaussian operations at each stated tangency. The physical multipliers and compact slot tests lose only fixed powers. An additional Schwartz normal test in the transverse branch is a test of the actual retained physical difference $v$, with the same finite seminorm losses. For a higher tangency the physical difference is $v^q$. An arbitrary test in the hidden coordinate $v$ may fail to descend to that physical difference. The downstream formulas for arbitrary normal chart tests are maps of the spectrum recovered on the fixed transverse source branch. They require the common source stage and make no descent claim through arbitrary equivalent evaluated higher-tangency histories. Scalar symbols taken after a separate extra average need not have this recovery property.
 
 ## 3. Higher tangencies: a range of scales and the endpoint data
 
@@ -64,7 +64,7 @@ d_K(\tau)=\int_{\mathbb R}D_K(u)e^{-i\tau u}\,du,\qquad
 b_G(\tau)=\int_0^\infty G(r)r^{i\tau}\,dr .
 $$
 
-The two multiplier integrals have logarithmic moments of all fixed orders where needed. In the first use Schwartz decay at negative $u$ and a Taylor bound at positive $u$. In the second use boundedness of $G$ near zero and its integrable tail. With $\delta=\min(1/q,c)>0$, the full coefficient at the leading normalized real power is given by
+The two multiplier integrals have logarithmic moments of all fixed orders where needed. In the first use Schwartz decay at negative $u$ and a Taylor bound at positive $u$. In the second use boundedness of $G$ near zero and its integrable tail. With $\delta=\min(1/q,c)>0$, the full coefficient at the displayed normalized real power is given by
 
 $$
 \begin{aligned}
@@ -97,4 +97,4 @@ $$
 
 Here the integration-by-parts boundary terms vanish at both ends by $q>2$ and Gaussian decay, and the last substitution is $x=y^q$. This is a finite leading coefficient in a derivative chart control where the classical logarithmic window sees zero. No multiplication of overlapping singular counterterms is involved.
 
-The theorem concerns the fixed quadratic crossing with a compact spectral input and the stated downstream normal tests. It keeps the full coefficient at the leading real power for this family. Further comparison work includes variable source coefficients and cutoffs, simultaneous recovery over several radial and tangential charts, and stability under longer overlapping histories. Good control of the single trace in this geometry does not establish those general assertions.
+The theorem concerns the fixed quadratic crossing with a compact spectral input and the stated downstream normal tests. It keeps each full coefficient at its prescribed real power for this family. That coefficient may vanish, in which case later real powers can contribute. Further comparison work includes variable source coefficients and cutoffs, simultaneous recovery over several radial and tangential charts, and stability under longer overlapping histories. Good control of the single trace in this geometry does not establish those general assertions.
