@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC189, 3 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC192, 3 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -198,6 +198,14 @@ In the three-branch control, two slope contractions applied to a compact jump sp
 Normalize each spectral coefficient by its assigned logarithmic order and take its bounded Fourier class modulo functions tending to zero. These symbols multiply under convolution on the graded stages. The continuous averaged symbol is intrinsic to the whole coefficient and respects scale translation.
 
 The actual narrow edge realizes symmetric point spectra that converge to the zero-frequency atom on a fixed distribution stage. The old finite answer nevertheless jumps there. A rescaled frequency chart keeps the continuous transition, and a separate product control detects information below a vanishing leading symbol. [Filtered spectral boundary](EXT-015/FILTERED_SPECTRAL_BOUNDARY_UC189.md)
+
+
+
+### Slow records and the limits of averaging
+
+A compact cutoff in frequency realizes bounded slowly oscillating logarithmic-scale amplitudes on a single first-order spectral stage. The actual Gaussian narrow edge adds a mass-one convolution and hence preserves each slow class modulo functions tending to zero. Disjoint scalar products multiply these classes.
+
+For any prescribed escaping sequence of probability windows, choose slowly varying plateaus that give two different subsequential averages. The same actual edge realizes this obstruction. The original whole-family rapid relation is stronger than equality of the resulting bounded classes. [Slow records and averaging](EXT-015/SLOW_COLLISION_RECORDS_AND_AVERAGING_UC192.md)
 
 
 ### What the older support map can see

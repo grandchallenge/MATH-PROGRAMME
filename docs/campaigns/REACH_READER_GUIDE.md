@@ -262,6 +262,18 @@ Let the rate of oscillation vary smoothly through zero. In the Gaussian edge cal
 The proof constructs boundary records at each chosen order and shows how they multiply. A contribution invisible in the leading record can still produce a finite answer after multiplication, so the calculation continues to use the whole record. [Boundary records and the finite-answer jump](https://github.com/grandchallenge/MATH-PROGRAMME/blob/45f0e6d812edc39d413a4b876ea1c9d9829d3ec5/research/condensed-qft/EXT-015/FILTERED_SPECTRAL_BOUNDARY_UC189.md)
 
 
+
+### Can a bounded record defeat an average?
+
+A regulated value can stay between zero and one while changing very slowly. Given a proposed sequence of averaging windows, the Gaussian edge can produce a record that spends almost all of selected windows near zero and almost all of other windows near one. The averages then fail to settle.
+
+[![A bounded curve stays near zero in the first highlighted window, near one in the second, and near zero in the third.](../assets/reach/slow-averaging-windows.png)](../assets/reach/slow-averaging-windows.png)
+
+*The shaded regions mark selected averaging windows. The construction chooses the stretches near zero and one to suit the proposed windows.*
+
+This example uses one fixed bound on the frequency support and one fixed derivative order. The slowly varying records compose across separated regions. Their boundedness alone cannot supply a finite number by a fixed averaging rule. [Slow records and averaging](https://github.com/grandchallenge/MATH-PROGRAMME/blob/296b6d3a25bca7a914f97641a1c92b365955307c/research/condensed-qft/EXT-015/SLOW_COLLISION_RECORDS_AND_AVERAGING_UC192.md)
+
+
 ## Where the original programme stands
 
 | Question | Supported result |
