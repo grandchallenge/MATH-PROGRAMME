@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC171, 2 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC174, 2 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -157,6 +157,10 @@ The three-center test has distinct square-root and cube-root scales and a cusp f
 A resolution whose boundary strata are smooth over the arbitrary hidden variables gives the joint power/logarithmic readout before pairing their compact distributions. Its relative coordinates allow every required derivative in the arbitrary variables with the same strict vertical integrability orders. The original rapid relation and Wick operations compose on qualifying histories. This includes the simultaneous factorization test up to analytic units and planar arrangements with changing labelled directions that remain separated from the primitive axes after identical directions have been combined.
 
 The varying line example retains a nonzero multiple of any nonzero compact hidden distribution after four contractions. In the crossing example both projections are onto, including projection of the kernel of the first derivative at the crossing. A bounded compact coefficient gives persistent oscillation and no finite readout in the declared class. [Relative nonlinear collision composition and its boundary](EXT-015/RELATIVE_NONLINEAR_COLLISION_COMPOSITION_UC171.md)
+
+### Relative affine arrangements in higher dimension
+
+When positions are affine in the ordinary source coordinates with analytic dependence on the arbitrary variables, test every sublist of the combined edge and primitive equations for constant matrix rank and constant affine consistency. The resulting relative affine bundles admit clean intersection blowups with the arbitrary variables retained in all chart strata. This verifies the relative criterion in any finite ordinary dimension for the kernel-generated amplitudes. Earlier amplitude towers require the compatible lifts. The three-variable calculation gives a nonzero physical distribution after five contractions. [Relative affine arrangements](EXT-015/RELATIVE_AFFINE_ARRANGEMENTS_UC174.md)
 
 ### What the older support map can see
 

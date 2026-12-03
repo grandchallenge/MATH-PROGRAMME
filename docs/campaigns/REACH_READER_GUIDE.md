@@ -178,6 +178,12 @@ It can. Think of four lines in the hidden source coordinates. Three point in fix
 
 The condition concerns how the full collision changes. In a second example, two crossing branches each project onto the hidden variable, and even the linearized equations allow it to vary. A bounded density still makes the answer oscillate as the regulator shrinks. This gives a concrete boundary for the power and logarithm subtraction rule. [Relative nonlinear collision composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/2c9d47d200586cc08e51fa0b8b69d960b86ed837/research/condensed-qft/EXT-015/RELATIVE_NONLINEAR_COLLISION_COMPOSITION_UC171.md)
 
+### When can we check this in more hidden dimensions?
+
+Count the independent collision equations in each group of edges, including the equations for the original density’s singularities. As the hidden distribution variable changes, the group must keep both its number of independent equations and whether those equations can be satisfied together. For positions that are affine in the ordinary source coordinates, this gives a construction in any finite number of those coordinates.
+
+In the three-coordinate example, the first three contractions force the entire source near the collision. After four contractions the finite answer is zero. A fifth carries a nonzero multiple of the arbitrary hidden distribution into the remaining field slot. [Relative affine arrangements](https://github.com/grandchallenge/MATH-PROGRAMME/blob/dd6d3f226ca98d019f1b2fc53855a08cb7df4645/research/condensed-qft/EXT-015/RELATIVE_AFFINE_ARRANGEMENTS_UC174.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
