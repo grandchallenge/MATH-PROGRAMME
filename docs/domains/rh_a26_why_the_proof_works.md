@@ -364,6 +364,20 @@ $$
 
 Normalization at the identity follows from Schur averaging. Bi-compact equivariance follows from polar decomposition. In the actual large-gap regime, the previously reconstructed decay supplies square integrability, the smooth-vector bridge supplies genuine differentiated regular-representation vectors, and rigidity identifies the normalized coefficient $j^*\sigma(g)j=\Psi_M(g)$. This completes the conventional coefficient-identification chain under standard compact representation theory and the actual parameter inequalities; it is not a new kernel replay, proof of the sharp general Haar threshold, or proof that the Bessel projection is nonzero. [Differential Casimir reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/672).
 
+### B continued. Why the Gaussian seed cannot vanish
+
+The [Bessel seed reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/677) now connects the normalized coefficient to a nonzero integral. The lowest weights vary as $\Lambda_t=td+\Lambda_0$. A special Cayley frame is built from Lagrange interpolation; its signed moment identities match the phase of the unipotent character to the infinitesimal coefficient phase. This is why the conjugate character cancels the leading oscillation.
+
+The nilpotent exponential chart has a triangular polynomial multiplication law with Jacobian one. The preceding coefficient decay gives a uniform integrable majorant after scaling the Lie coordinates by $t^{-1/2}$. The signed Casimir bounds keep the lowering directions uniformly bounded; the centered infinitesimal action grows at most as $\sqrt t$. An integrating-factor argument for the coefficient ODE then gives the phase-corrected limit $f_t(Y/\sqrt t)\to e^{-B(Y,Y)}$.
+
+$$
+t^{\dim E/2}\int_E f_t(Y)\,dY\longrightarrow\int_E e^{-B(Y,Y)}\,dY\ne0.
+$$
+
+The real part of the quadratic form $B$ is strictly positive away from zero, forced by the same uniform majorant. Whitening this real part and diagonalizing the imaginary part reduce the limiting integral to a product of nonzero one-dimensional complex Gaussian integrals. Compact Schur orthogonality turns this scalar nonvanishing into the required vector-integral witness for every sufficiently large integer $t$.
+
+The interlacing walk from this seed to the arithmetic parameter preserves the cross-sign gaps and avoids the forbidden half-integer midpoints. However, nonvanishing survives that walk only if the actual Capelli unit-shift implications hold. Their evaluation and quotient arguments, shifted subgroup integrability and derivative estimates remain the next obligations. This is a reconstruction of the seed, not yet of the final Bessel nonvanishing theorem.
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
