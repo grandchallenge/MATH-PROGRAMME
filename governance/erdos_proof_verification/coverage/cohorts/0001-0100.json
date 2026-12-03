@@ -594,9 +594,12 @@
       "source_issue_live_state": "OPEN_RETURNED",
       "literature_status_current": "PUBLISHED_PROOF_SOURCE_CHECKED__EXTERNAL_HEADLINE_FORMAL_SOURCE_NOT_REPLAYED",
       "scope": "SOURCE_PROOF_OR_BOUNDED_RESULT",
-      "triage_decision": "PENDING",
+      "triage_decision": "SELECTED_WITH_MANIFEST",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2514#issuecomment-6379797924",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1275#issuecomment-7347960193"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0006-A",
@@ -609,7 +612,8 @@
             "governance/erdos_proof_verification/evidence/0006/A_SOURCE_SCOPE_RECONCILIATION_001.json",
             "governance/erdos_proof_verification/evidence/0006/A_SOURCE_AND_DRIFT_REVIEW_001.md",
             "governance/erdos_proof_verification/evidence/0006/A_RETURN_BINDING_001.json",
-            "governance/erdos_proof_verification/evidence/0006/A_PROTECTED_CUSTODY_BINDING_001.json"
+            "governance/erdos_proof_verification/evidence/0006/A_PROTECTED_CUSTODY_BINDING_001.json",
+            "governance/erdos_proof_verification/evidence/0006/A_CLAIM_RELEASE_001.json"
           ],
           "source_lock_receipt": "governance/erdos_proof_verification/evidence/0006/A_SOURCE_SCOPE_RECONCILIATION_001.json",
           "semantic_equivalence_receipt": "governance/erdos_proof_verification/evidence/0006/A_SOURCE_AND_DRIFT_REVIEW_001.md",
@@ -671,7 +675,8 @@
       "closure_status": "IN_PROGRESS",
       "mathcert_status": "NOT_SUBMITTED",
       "certification_ref": null,
-      "closure_evidence_refs": []
+      "closure_evidence_refs": [],
+      "triage_reason": "governance/erdos_proof_verification/triage/0006.json"
     },
     {
       "problem_id": 7,
