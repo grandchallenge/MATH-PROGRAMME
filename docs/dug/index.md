@@ -225,6 +225,30 @@ These are not incidental analogies. They are mechanisms that DUG should inherit 
 
 The expanded acquisition has recorded 49 PDF identities covering 48 distinct works. The [WP00 research docket](https://github.com/grandchallenge/MATH-PROGRAMME/issues/3969) tracks comparative extraction of the closest existing results. The source inventory is not a proof audit or a determination of novelty. The next mathematical phase will follow that comparison rather than presume the problem is new.
 
+### From compressed interactions to sufficient decisions
+
+The deeper source investigation has revealed a distinction that changes the way we approach coordination. An interaction can be complex while the decision based upon it is simple. Conversely, a simple interaction can demand precise communication.
+
+Consider two extreme examples. A publicly known full-rank matrix may assign positive interaction to every admissible pair of actions. If only the sign is consequential, no private input-dependent message is needed: the shared model already settles the decision. Now consider an agent holding an eight-bit number and another agent holding a private threshold. The decision is whether the number meets that threshold. The underlying interaction may be scalar, yet a deterministic one-way fixed-length code must distinguish all 256 possible numbers if it must answer every threshold exactly.
+
+There is another option. The first agent sends the most significant bit, then the next, and so on. The receiving agent stops the exchange as soon as the answer is known. For independent uniform eight-bit inputs, this protocol takes on average 1.9921875 forward bits. With one stop/continue bit returned for every bit received, the total is 3.984375 bits on average, against eight fixed-length one-way bits. Its worst case is sixteen bits. These are exact finite results for a deliberately constructed example; they omit framing, setup and latency and are not measurements of a real agent system.
+
+The [WP00 research record](https://github.com/grandchallenge/MATH-PROGRAMME/issues/3969) preserves an exact Python fixture across 87,380 threshold input pairs and tests the elementary refinement mechanism. Classical functional coding and comparison protocols already provide foundations for these observations.
+
+**The proposed research thread: Certified Relational Interfaces.** Seek the least costly evidence sufficient to establish a decision, not the most compressed numerical description irrespective of its use. When all states consistent with the available evidence are safe and beneficial under the declared objective and constraints, act. When their consequences differ in ways that matter, refine the evidence or defer. A model that is wrong outside the admitted domain must not be treated as a certificate inside it without a justified bound.
+
+### Persistence of decisions, not just coordinates
+
+Our spectral work can bound how much a relational coordinate system changes. But the more direct question is whether that change can reverse a consequential decision.
+
+An action with certified benefit 0.20 and possible error 0.05 remains beneficial despite that error. Another action with benefit 0.01 and the same error does not. Identical approximation quality can therefore warrant different levels of communication. We can exploit a large margin without refining an already sufficient approximation. This is an important reason to compare spectral monitoring against simpler direct error bounds and task-oriented communication.
+
+Today's decision is also not the whole story. Imagine three states of a shared service: two are presently safe, the third unsafe. If a particular transformation leaves one safe state unchanged but sends the other to the unsafe state, grouping the two safe states together is adequate for the current observation but fails for the subsequent action. The representation must preserve distinctions relevant to the intended continuation.
+
+This is the connection to established automata minimization and [approximate simulation and bisimulation](https://doi.org/10.1109/TAC.2007.895849). Girard and Pappas establish compositional approximation bounds under a specified synchronous composition rule. That antecedent helps us articulate a stronger DUG objective: acquire and maintain reliable information about the distinctions that matter for a specified horizon of transformations, under explicit constraints on observation, uncertainty, communication and total cost. There is no claim that these distinctions can always be learned cheaply.
+
+The literature intake now includes 52 PDF identities representing 51 distinct works. It is an expanding, auditable source base rather than a novelty verdict. The first substantive source comparison has located exact theorem statements from federated Hessian learning, event-triggered optimization, multi-agent trust regions, graph entropy, invariant confluence and control-contract synthesis. The remaining source-concordance obligations are still open.
+
 ## VIII. Research spine, evidence and decision criteria
 
 | Work package | Research obligation |
