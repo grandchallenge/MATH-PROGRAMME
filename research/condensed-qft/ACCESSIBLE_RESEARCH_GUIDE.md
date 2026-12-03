@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC198, 3 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC201, 3 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -222,6 +222,14 @@ The cosine of the square root of the logarithmic regulator scale gives zero firs
 The normalized actual transverse trace recovers the compact source spectrum via its full coefficient at the prescribed real regulator power. The multiplier is the product of the quartic Gaussian mass and the nonvanishing Gaussian Mellin factor. It is invertible on every fixed spectral support.
 
 The recovered spectrum determines the prescribed coefficients of the fixed downstream normal charts. Higher tangencies give a logarithmic interval and two endpoint terms at the same real power. An even derivative test has a zero interval contribution and a nonzero finite endpoint. Arbitrary hidden chart tests use the common source stage. Actual Gaussian operations retain their original rapid congruence. [Transverse spectral recovery](EXT-015/TRANSVERSE_SPECTRAL_RECOVERY_UC198.md)
+
+
+
+### Variable spectral coefficients and their local jets
+
+A physical transverse test obtained by twice integrating its prescribed Gaussian weight reads the surviving slope slots without introducing mixed product-rule terms. Its calibrated joint tests recover the compact spectral coefficients of every weighted normal derivative.
+
+A uniform Borel construction lifts the full jet array through fixed stages on profinite families. Equality of the jets gives a derivative-rapid difference for the tested doubly localized Gaussian histories. The quotient has explicit twisted changes of adapted joint coordinates. The first retained record still sees data along the ordinary branches away from the common collision. [Variable-source spectral jets](EXT-015/VARIABLE_SPECTRAL_JET_QUOTIENT_UC201.md)
 
 
 ### What the older support map can see

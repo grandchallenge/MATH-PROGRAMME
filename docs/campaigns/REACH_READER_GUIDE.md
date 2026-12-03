@@ -298,6 +298,18 @@ Change the second edge so its separation vanishes to a higher power of the same 
 For this fixed source geometry, one calibrated transverse measurement recovers the whole range of oscillation rates in the source record. That information predicts the later tangency tests. In a derivative example the contribution from the range vanishes, and a term at an endpoint survives. [The transverse measurement and tangency tests](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6f47d610b13325aafb9300a9d8c1369f27a50a88/research/condensed-qft/EXT-015/TRANSVERSE_SPECTRAL_RECOVERY_UC198.md)
 
 
+
+### What if the source changes as the slots approach?
+
+The source can vary across the collision as well as oscillate with the regulator. Calibrated tests of the transverse contraction recover all its derivatives at the meeting point. The tests act on the retained field slots and account for the derivatives carried by those slots.
+
+[![Three pairs of curves illustrate differences in value, slope and curvature at the collision point.](../assets/reach/source-derivatives-at-collision.png)](../assets/reach/source-derivatives-at-collision.png)
+
+*Equal values can hide different slopes. Equal values and slopes can hide different bends. The calculation keeps the corresponding data at every derivative order.*
+
+For the tested two-edge histories, sources with matching derivatives give differences that vanish faster than every power of the regulator. The first contraction alone can still see a source along a branch away from the meeting point. [Variable sources at the crossing](https://github.com/grandchallenge/MATH-PROGRAMME/blob/b30463a76fc28e66d31bd4ed595487be40ac97f7/research/condensed-qft/EXT-015/VARIABLE_SPECTRAL_JET_QUOTIENT_UC201.md)
+
+
 ## Where the original programme stands
 
 | Question | Supported result |
