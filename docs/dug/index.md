@@ -249,6 +249,26 @@ This is the connection to established automata minimization and [approximate sim
 
 The literature intake now includes 52 PDF identities representing 51 distinct works. It is an expanding, auditable source base rather than a novelty verdict. The first substantive source comparison has located exact theorem statements from federated Hessian learning, event-triggered optimization, multi-agent trust regions, graph entropy, invariant confluence and control-contract synthesis. The remaining source-concordance obligations are still open.
 
+### A first encounter with a standardized engineering model
+
+We have now examined the actual IEEE 14-bus data from the [PGLib-OPF benchmark](https://github.com/power-grid-lib/pglib-opf/blob/dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3/pglib_opf_case14_ieee.m). Two hypothetical agents hold private integer demand increments at different buses. Using a restricted, exact rational DC active-power model, a receiver must decide whether their combined values respect specified line and slack-generation bounds. This is an exploratory experiment on standardized network data with constructed inputs, not a live grid, AC power-flow or operational safety result.
+
+Every one of 16,384 input pairs was checked at each scenario horizon. Sending all seven bits of a private value solves the problem. Alternatively, the receiver can use public network inequalities to determine whether all values consistent with a partially disclosed binary prefix lead to the same decision. If so, it stops asking for more information. This interval computation does not require the exhaustive evaluation table used to check its answers.
+
+| Required decision vector | Distinct private-state classes | Mean adaptive payload, both directions |
+| --- | ---: | ---: |
+| Current condition | 112 | 4.37 bits |
+| Three upward-load scenarios | 112 | 4.82 bits |
+| Six upward-load scenarios | 112 | 5.23 bits |
+| Five signed-load scenarios | 117 | 5.08 bits |
+| Thirteen signed-load scenarios | 122 | 5.80 bits |
+
+The seven-bit fixed-length disclosure remains necessary in every case, because more than 64 distinct classes remain. The adaptive method resolves all requested labels exactly, but its worst-case payload is 15 bits. Its average advantage assumes independent uniform private inputs and excludes model setup, message framing, latency and computational cost. In fact a per-message overhead equivalent to one bit, under a separate-message cost model, would erase the payload advantage.
+
+The first upward-only scenario family did not split the current decision classes. A follow-up signed-load family did, demonstrating why the contemplated future transformations matter. These results are not a claim that a horizon of scenarios establishes a viable control policy. They are a precise example of consequential distinctions changing as decision requirements expand.
+
+Our next obligation is considerably harder: discover and certify the relevant inequalities when the interaction model is not already available, and compete against established cost-aware active learning, task-oriented communication and exact query methods. [WP00 research docket](https://github.com/grandchallenge/MATH-PROGRAMME/issues/3969).
+
 ## VIII. Research spine, evidence and decision criteria
 
 | Work package | Research obligation |
