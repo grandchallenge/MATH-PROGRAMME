@@ -5,11 +5,13 @@
 ## 1. Inputs and records
 
 Set $T=\log(1/\epsilon)$ and use a compact distribution $\mu$ in a real frequency variable $\tau$. Conjugation followed by reflection fixes $\mu$. On each stage its support lies in a fixed compact interval and it has a fixed finite derivative estimate $|\langle\mu,\phi\rangle|\le C\|\phi\|_{C^m}$ for tests on a fixed neighborhood. Use the source
+
 $$
 h(v)g(\log(1/|v|)),\qquad
 g(t)=\langle\mu,e^{-i\tau t}\rangle,
 $$
-with $h$ smooth, compact, even and equal to one on $[-d,d]$. It is real and locally integrable because $|g(t)|\le C'(1+|t|)^m$. The same estimate holds in each fixed $t$-derivative order, with a suitable constant.
+
+with $h$ smooth, compact, even and equal to one on $[-d,d]$. It is real and locally integrable because $|g(t)|\le C'(1+|t|)^m$. The same estimate holds in each fixed derivative in $t$ order, with a suitable constant.
 
 A record is an actual family with an expansion by real regulator powers $\alpha$ from an index set bounded below and finite below every real order. The coefficient at a real power has the form $\widehat{\mu_\alpha}(T)$ for a compact distribution, including derivatives of point masses. Remainders after all terms below a real threshold are bounded by that threshold's regulator power times a fixed polynomial in $T$; one can below any threshold trade the polynomial for an arbitrarily small loss in its real exponent. In this draft the remainder claim concerns scalar seminorm and uniform bounded subsets of a fixed input distribution stage. It does not assume strong joint outputs in extra integrated parameters.
 
@@ -20,37 +22,47 @@ The unsigned narrow-edge pairing with difference $v$ gives $\langle\mu,e^{-i\tau
 Use the difference $a^2-v^2$ and its UC171 parameter test, equal to one when $|a|$ is at most twice the radius of the support of $h$. Take the unsigned contraction, with the one fixed slope sign reinserted for the actual Wick contraction.
 
 For the UC171 profile $F(s)$, expansion of $(1+x/s^2)^{-1/2}$ through degree $2N+1$ on $|x|\le s^2/2$ gives
+
 $$
 F(s)=\sum_{n=0}^{N}c_n s^{-1-4n}+O(s^{-5-4N}),
 \qquad c_n={-1/2\choose 2n}\int x^{2n}\kappa_1(x)\,dx .
 $$
+
 Odd moments vanish. The positive discarded tail is Gaussian-small. The negative discarded tail has an integrable square-root singularity at $x=-s^2$, and its integral is bounded by $O(s)e^{-s^4/8}$. The coefficient $c_0=1$.
 
 Put $H_N(s)=F(s)-{\bf1}_{s\ge1}\sum_{n=0}^N c_n s^{-1-4n}$ and $B_N(\tau)=\int_0^\infty s^{i\tau}H_N(s)\,ds$. $B_N$ is smooth by absolute logarithmic moments at both ends. In the pairing with $\mu$, the cutoff in $a$ can first be omitted rapidly by the quartic Gaussian tail and the finite-order derivative estimates. Then rescaling $a$ and $v$ by $\sqrt\epsilon$ gives
+
 $$
 2\langle\mu,e^{-i\tau T/2}B_N(\tau)\rangle+
 2\sum_{n=0}^N c_n\epsilon^{2n}
 \left\langle\mu,\int_{\sqrt\epsilon}^\infty h(r)r^{i\tau-1-4n}dr\right\rangle
 +O\big(\epsilon^{2N+2}(1+T)^m\big).
 $$
+
 The error comes from replacing $h(\sqrt\epsilon s)$ by one in the $H_N$ integral. For $s\ge d/\sqrt\epsilon$, the tail bound $s^{-5-4N}$ integrates to $O(\epsilon^{2N+2})$, with at most $m$ powers of $1+T$ from differentiating $e^{-i\tau T/2}s^{i\tau}$.
 
 For $n\ge1$, put $\lambda_n=i\tau-4n$ and set $J_n(\tau)=\int_d^\infty h(r)r^{\lambda_n-1}\,dr$. Below $d$ the integral is elementary and yields
+
 $$
 2c_n\epsilon^{2n}\langle\mu,J_n+d^{\lambda_n}/\lambda_n\rangle-
 2c_n\langle\mu,e^{-i\tau T/2}/\lambda_n\rangle .
 $$
+
 The second term is absorbed into the order-zero coefficient. Indeed $B_N=B_0+\sum_{n=1}^N c_n/\lambda_n$ by direct integration. The successive truncations are thus compatible.
 
 At the resonance $n=0$, choose a real even smooth compact cutoff $\chi$ equal to one near zero. Define the compact distribution $\nu$ by
+
 $$
 \langle\nu,\phi\rangle=\left\langle\mu,\frac{\phi(\tau)-\phi(0)\chi(\tau)}{i\tau}\right\rangle .
 $$
+
 The divided smooth test is bounded in $C^m$ by $C^{m+1}$ on fixed compacts, by the integral Taylor remainder near zero and the inverse distance bound elsewhere. This construction is continuous between the declared stages, preserves the real conjugation condition, and $i\tau\nu=\mu$. Its support lies in ${\rm supp}\,\mu\cup\{0\}$. Any two choices differ by a multiple of $\delta_0$, since a test vanishing at zero is divisible by $\tau$. The resonance term is
+
 $$
 2\big\langle\nu,d^{i\tau}-e^{-i\tau T/2}\big\rangle
 +2\langle\mu,J_0\rangle .
 $$
+
 Here $J_0(\tau)=\int_d^\infty h(r)r^{i\tau-1}\,dr$. The choice of $\nu$ cancels in this expression. Including the $H_0$ term, the order-zero coefficient is a Fourier transform of a compact distribution under dilation by $1/2$, plus a constant. All higher terms $\epsilon^{2n}$ have the constant coefficient displayed above. This is a full real-power expansion in the declared sense, with the entire transformed distribution retained at power zero.
 
 ## 3. Uniqueness and exterior composition
