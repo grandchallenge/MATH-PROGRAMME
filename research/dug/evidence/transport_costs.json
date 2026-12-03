@@ -1,0 +1,67 @@
+{
+  "cached_raw_vector_bytes": 3833856,
+  "cached_signature_bytes": {
+    "exact_augmented": 774144,
+    "fixed_dense": 331776,
+    "fixed_events": 331776,
+    "fixed_signed": 331776,
+    "transport12": 11329536,
+    "transport16": 12816384,
+    "transport8": 8331264
+  },
+  "max_factor_svd_dim": 32,
+  "methods": {
+    "exact_augmented": {
+      "admitted_fraction_of_beneficial": 0.8328811594202898,
+      "cached_central_payload": 778248,
+      "cached_replicated_payload": 778248,
+      "continuous_admission_fraction": 0.9951388888888889,
+      "fresh_payload": 14454792
+    },
+    "fixed_dense": {
+      "admitted_fraction_of_beneficial": 0.8312347826086957,
+      "cached_central_payload": 335880,
+      "cached_replicated_payload": 335880,
+      "continuous_admission_fraction": 0.9888888888888889,
+      "fresh_payload": 8298504
+    },
+    "fixed_events": {
+      "admitted_fraction_of_beneficial": 0.807304347826087,
+      "cached_central_payload": 335880,
+      "cached_replicated_payload": 335880,
+      "continuous_admission_fraction": 0.9180555555555555,
+      "fresh_payload": 8298504
+    },
+    "fixed_signed": {
+      "admitted_fraction_of_beneficial": 0.8307246376811595,
+      "cached_central_payload": 335880,
+      "cached_replicated_payload": 335880,
+      "continuous_admission_fraction": 0.9861111111111112,
+      "fresh_payload": 8298504
+    },
+    "transport12": {
+      "admitted_fraction_of_beneficial": 0.8328579710144928,
+      "cached_central_payload": 19559880,
+      "cached_replicated_payload": 11333640,
+      "continuous_admission_fraction": 0.9951388888888889,
+      "fresh_payload": 20444616
+    },
+    "transport16": {
+      "admitted_fraction_of_beneficial": 0.8328811594202898,
+      "cached_central_payload": 22260600,
+      "cached_replicated_payload": 12820488,
+      "continuous_admission_fraction": 0.9951388888888889,
+      "fresh_payload": 23145336
+    },
+    "transport8": {
+      "admitted_fraction_of_beneficial": 0.8328579710144928,
+      "cached_central_payload": 14113800,
+      "cached_replicated_payload": 8335368,
+      "continuous_admission_fraction": 0.9951388888888889,
+      "fresh_payload": 14998536
+    }
+  },
+  "paths": 18,
+  "total_proposals": 57600,
+  "true_beneficial": 43125
+}
