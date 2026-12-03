@@ -13,4 +13,3 @@ The one-dimensional Gaussian/Wick model admits controlled sources with finitely 
 | Thirteen-page reader PDF SHA-256 | b78b85916245873746426d5f5bf046b41888f0fe7cdb78864ab172ed5db6d237 |
 
 The affected local checks use an isolated unpinned Windows evidence environment and external caches. Protected admission and deployed reader readback are distinct from mathematical review. The result does not supply arbitrary regulator asymptotics, and it leaves the qualified original REACH verdict unchanged.
-

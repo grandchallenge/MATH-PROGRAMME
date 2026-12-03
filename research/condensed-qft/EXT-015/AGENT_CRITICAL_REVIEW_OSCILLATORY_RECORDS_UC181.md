@@ -11,4 +11,3 @@
 | Slower oscillation | Averaging against any nonzero fixed frequency gives a vanishing result. The slower cosine has no limit, so it cannot be asymptotic to a finite sum of fixed-frequency exponentials. |
 
 The criterion applies to the stated fixed stages and qualifying retained histories. It keeps the original rapid relation on whole regulated families. Averaging offers no composable replacement for those families.
-
