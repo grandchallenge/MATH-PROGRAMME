@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC165, 2 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC168, 2 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -145,6 +145,12 @@ In a coupled three-center channel the stationary cusp supplies a nonzero finite 
 Several primitive singular factors can now depend on the same hidden variables. On a fixed affine arrangement, the criterion at each nonempty intersection is its codimension plus the sum of the powers of every incident hyperplane. The sum must be strictly positive. The proof resolves both the primitive and regulator collision walls, retains finite distributional derivatives, and keeps the original rapid quotient and the actual Wick operations.
 
 Three lines in a two-dimensional hidden block give a finite term after the third contraction, although the second has finite coefficient zero. The same correlated source can also interact with an arbitrary moving distribution under the existing projection test. Three powers of minus three quarters give a countercheck: each line alone is integrable, and their combined density diverges at the common intersection. [Correlated power-law composition](EXT-015/CORRELATED_POWER_COLLISION_COMPOSITION_UC165.md)
+
+### Analytic collision maps
+
+The controlled-density sector now allows fixed real-analytic slot maps. A common analytic modification lifts the earlier scalar stages and resolves all the regulator and edge-difference ideals in one history. The actual Gaussian and Wick factors have fixed scalar expansions on that space. The latter retain the nonlocal bulk contribution as well as its regulator-dependent correction. Positive vertical margins give strong joint readout, and the existing rapid estimates control successive operations on evaluated families.
+
+The three-center test has distinct square-root and cube-root scales and a cusp for the last edge. The second contraction has zero finite coefficient, and the third gives a nonzero scalar. Arbitrary separate hidden distributions still require a condition making their variables passive. [Analytic collision composition](EXT-015/ANALYTIC_COLLISION_QUANTUM_COMPOSITION_UC168.md)
 
 ### What the older support map can see
 
