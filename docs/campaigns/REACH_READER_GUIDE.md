@@ -238,6 +238,18 @@ A source can contain a whole range of oscillation rates. In a worked example, th
 The calculation keeps the full range of rates in one record. The proof covers this crossing, a single straight collision, and products of their scalar records when the regions are separated. A rule for reading a finite answer from every such record remains open. [The continuous range of rates](https://github.com/grandchallenge/MATH-PROGRAMME/blob/cb4cce720e5c02d51818c938024bc76194103ba8/research/condensed-qft/EXT-015/COMPACT_SPECTRAL_COLLISION_RECORDS_UC183.md)
 
 
+
+### What happens when three collision planes meet?
+
+Two field positions can come together whenever any one of three hidden coordinates is zero. Those three collision planes meet at a common point. The construction integrates over their scales together, keeping the oscillations even when several rates coincide.
+
+[![Three coordinate planes meet at the origin. The graph compares the leading growth after two contractions with linear growth on the logarithmic regulator scale.](../assets/reach/three-collision-planes.png)](../assets/reach/three-collision-planes.png)
+
+*Each plane makes the same edge length zero. The curve on the right shows the leading growth for the source with a range of oscillation rates. Moving right means making the regulator narrower.*
+
+In the example, two contractions produce a new kind of slow divergence. The proof covers the stated clean families of simultaneous collisions, and preserves the rule for negligible errors when their records are combined. Reading a single finite number while the oscillation rates vary is a separate question. [Simultaneous collision records](https://github.com/grandchallenge/MATH-PROGRAMME/blob/9ed8c83b27cb730fe1a78b7387e5c6194140c927/research/condensed-qft/EXT-015/SIMULTANEOUS_SPECTRAL_COLLISION_COMPOSITION_UC186.md)
+
+
 ## Where the original programme stands
 
 | Question | Supported result |
