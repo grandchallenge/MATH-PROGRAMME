@@ -6089,7 +6089,9 @@
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATHFORGE/pull/453"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0970-A",

@@ -3558,7 +3558,8 @@
         "https://github.com/grandchallenge/MATHSOLVE/blob/ca2d034eef13b004cce817f013f3f3b7e8746a50/contributions/ERDOS-OPEN-001/CATALOGUE_LOCAL_REPLAY_001/REVIEW_HANDOFF.md",
         "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2509",
         "https://github.com/grandchallenge/MATHSOLVE/blob/0b4600aee9b7764645ff2138d3838fc9f2d00da9/MathSolve/Erdos/LocalInterfaces.lean",
-        "https://github.com/grandchallenge/MATHSOLVE/blob/e7674e5109effc90bd6a00584143463b4cf7bf0c/contributions/ERDOS-OPEN-001/CATALOGUE_LOCAL_REPLAY_003/OPEN_FRONTIER_ATTACK.md"
+        "https://github.com/grandchallenge/MATHSOLVE/blob/e7674e5109effc90bd6a00584143463b4cf7bf0c/contributions/ERDOS-OPEN-001/CATALOGUE_LOCAL_REPLAY_003/OPEN_FRONTIER_ATTACK.md",
+        "https://github.com/grandchallenge/MATHSOLVE/pull/1053"
       ],
       "stage_work_items": {
         "A": {
@@ -4172,7 +4173,10 @@
       "scope": "SOURCE_PROOF_OR_BOUNDED_RESULT",
       "triage_decision": "SELECTED_WITH_MANIFEST",
       "existing_proof_issue": 3204,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATH-PROGRAMME/blob/3536374c4979c0756cdc657a584ce3ddd0b9bbc6/governance/erdos_proof_verification/admissions/0248_PROTECTED_EVIDENCE_ADMISSION_001.json",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3204#issuecomment-6948410400"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0248-A",
@@ -4260,7 +4264,10 @@
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
       "triage_decision": "SELECTED_WITH_MANIFEST",
       "existing_proof_issue": 3205,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATH-PROGRAMME/blob/3536374c4979c0756cdc657a584ce3ddd0b9bbc6/governance/erdos_proof_verification/admissions/0249_PROTECTED_EVIDENCE_ADMISSION_001.json",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3205#issuecomment-6963347965"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0249-A",
