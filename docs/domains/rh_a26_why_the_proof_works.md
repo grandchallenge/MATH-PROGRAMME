@@ -396,7 +396,27 @@ $$
 
 This is exactly what the interlacing walk keeps away from zero. The selected tensor therefore has nonzero period. The period-null space is Lie-invariant, and the source's shifted highest-line and quotient-highest-type lemmas ensure the shifted lowest type survives this null space. A square-integrable reproducing identity then recovers a nonzero period of a translated shifted reference coefficient.
 
-The analytic estimates are essential. The polynomial logarithm bounds nilpotent Haar sublevels, and a compactly supported kernel fixing the lowest compact type transfers differentiation to the kernel without sacrificing decay. These bounds justify differentiation and the final Fubini interchange. Both shift implications are thus reconstructed relative to the source K-type lemmas and the earlier rigidity results. The walk now reaches BesselNZ at the target parameter in this scope. Geometric transport to BesselAll and identification with the actual Bessel data remain open; no fresh independent formal verification is claimed.
+The analytic estimates are essential. The polynomial logarithm bounds nilpotent Haar sublevels, and a compactly supported kernel fixing the lowest compact type transfers differentiation to the kernel without sacrificing decay. These bounds justify differentiation and the final Fubini interchange. Both shift implications are thus reconstructed relative to the source K-type lemmas and the earlier rigidity results. The walk now reaches BesselNZ at the target parameter in this scope. The next section reconstructs geometric transport to BesselAll and identification with the actual Bessel data; the retained K-type premises remain in force.
+
+### B continued. Why the witness survives a change of Bessel data
+
+The [actual-data transport reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/683) removes the restriction to one specially chosen witness. Imagine the original Gaussian construction as a coordinate system in which nonvanishing can be demonstrated. The actual arithmetic problem may use a different frame, a different nonzero character and different Haar normalizations. We must show that these changes cannot erase the witness.
+
+A Hermitian rank-one isometry first takes the negative direction to a positive multiple of the target negative direction. A diagonal scaling of the paired isotropic directions then matches every character coefficient, including its complex phase. The recursion is explicit: if $s=\sqrt{T_z/T_{z'}}$, set
+
+$$
+\delta_r=s,\qquad \delta_j=\delta_{j+1}c_j/c'_j.
+$$
+
+Opposite isotropic directions are scaled by reciprocal conjugates, preserving the Hermitian form. The stabilizers are conjugate and the unipotent subgroup is preserved. The compact representation is transported by a unitary intertwiner U. Changing variables in the absolutely convergent period gives
+
+$$
+A'(U\xi;ax_0,ax)=\kappa U A(\xi;x_0,x),\qquad \kappa>0.
+$$
+
+The positive constant is the reciprocal product of the two Haar normalization factors. Changing the Cayley map and the realization of the lowest compact type also preserves the witness. A nonzero vector in an irreducible compact type spans the whole type under compact translates. If all diagonal periods for that vector vanished, bi-compact covariance and sesquilinearity would force every pair of coefficient vectors to give zero. This contradicts the witness.
+
+Finally the previous rigidity and normalized coefficient identity apply to the actual discrete series at the arithmetic parameter. The GapBig inequality supplies all the required gap margins. Evaluation of the actual operator-valued integral on a suitable compact test vector gives the nonzero transported period, so the operator itself is nonzero. This establishes the source BesselNVG conclusion relative to the retained K-type shift premises. It is not an assertion of gap-free nonvanishing or of certification of RH.
 
 ### C. Turn missing directions into a bound on growth
 
