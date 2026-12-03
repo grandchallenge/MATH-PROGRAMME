@@ -7082,14 +7082,21 @@
           "kind": "DOCUMENTARY_ADMISSION_AND_CLOSURE",
           "issue_number": 3256,
           "cohort_issue_number": 3256,
-          "work_status": "UNEXECUTED",
-          "review_status": "NOT_REVIEWED",
-          "evidence_refs": [],
-          "source_lock_receipt": null,
-          "semantic_equivalence_receipt": null,
-          "formal_replay_receipt": null,
-          "axiom_report_receipt": null,
-          "adversarial_review_receipt": null,
+          "work_status": "VERIFIED_BOUNDED",
+          "review_status": "PASS_EXISTING_DOCUMENTARY_AND_CERTIFICATE_SCOPE_REUSED",
+          "evidence_refs": [
+            "governance/erdos_proof_verification/evidence/0579/D_EXISTING_DOCUMENTARY_CLOSURE_001.json",
+            "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3256#issuecomment-7372069013",
+            "https://github.com/grandchallenge/MATHCERT/blob/ec218d87603bfa1ba835369e7006a377d9855c46/certificates/formal_sources/MC-ERDOS-579-LEVEL5-001.json",
+            "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3610#issuecomment-7094147832",
+            "https://github.com/grandchallenge/MATH-PROGRAMME/blob/435dfe587fddc28c61239554a0ca8c76c90028ba/governance/erdos_compendium/editorial/0579.md",
+            "https://github.com/grandchallenge/MATH-PROGRAMME/blob/435dfe587fddc28c61239554a0ca8c76c90028ba/governance/erdos_compendium/EDITORIAL_ADMISSIONS.json"
+          ],
+          "source_lock_receipt": "governance/erdos_proof_verification/evidence/0579/A_EXISTING_CERTIFICATE_RECONCILIATION_001.json",
+          "semantic_equivalence_receipt": "https://github.com/grandchallenge/MATHCERT/blob/ec218d87603bfa1ba835369e7006a377d9855c46/certificates/formal_sources/MC-ERDOS-579-LEVEL5-001.json",
+          "formal_replay_receipt": "https://github.com/grandchallenge/MATHCERT/blob/ec218d87603bfa1ba835369e7006a377d9855c46/certificates/formal_sources/MC-ERDOS-579-LEVEL5-001.json",
+          "axiom_report_receipt": "https://github.com/grandchallenge/MATHCERT/blob/ec218d87603bfa1ba835369e7006a377d9855c46/certificates/formal_sources/MC-ERDOS-579-LEVEL5-001.json",
+          "adversarial_review_receipt": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3610#issuecomment-7094147832",
           "protected_admission_ref": null,
           "blocker": null
         }
@@ -7103,7 +7110,9 @@
         "https://github.com/grandchallenge/MATHCERT/blob/84f0b27d00a2d1c8d032db469c8229d2611d9a7a/governance/certification_routes.json",
         "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1850#issuecomment-7035219464",
         "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1850#issuecomment-7062303366",
-        "governance/erdos_proof_verification/evidence/0579/A_CLAIM_RELEASE_001.json"
+        "governance/erdos_proof_verification/evidence/0579/A_CLAIM_RELEASE_001.json",
+        "governance/erdos_proof_verification/evidence/0579/D_EXISTING_DOCUMENTARY_CLOSURE_001.json",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3610#issuecomment-7094147832"
       ]
     },
     {
