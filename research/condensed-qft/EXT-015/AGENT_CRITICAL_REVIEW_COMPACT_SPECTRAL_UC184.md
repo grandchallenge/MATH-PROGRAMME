@@ -2,6 +2,8 @@
 
 **Disposition.** ACCEPT [UC183](COMPACT_SPECTRAL_COLLISION_RECORDS_UC183.md) at f2cd253e67290437b2a1a7edd24c4b501cbf75d3, proof blob 90ae44063567e27273a4254b38f2939245dc70f2. A distinct same-system non-author reviewer performed both passes. The UC171 and UC180 source blobs and the inherited rapid-relation source were checked.
 
+The editorial readback at 553080fa34f3ea41a1290c4d4e91559745900de7, source blob 14d8d4a43e3bc09d9b29edc1231d078ebe527012, verified that changing only TeX delimiters preserves the reviewed proof.
+
 The first pass found a material defect in frozen commit f81c2f23a5cbe7be369cd3db6761b56d0f6b0b2d, proof blob 2284cf72fedb6d7196767caeea7bc1527aa866f9. Multiplication of asymptotic values alone does not establish congruence for a relation that tests all regulator derivatives. The one correction pass restricted the rapid-congruence claim to the actual generated domain and proved every fixed regulator derivative is polynomially bounded there. It also kept the unsigned test pairings separate from the actual slope signs.
 
 | Reviewed claim | Finding |
