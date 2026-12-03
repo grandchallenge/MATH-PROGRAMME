@@ -268,7 +268,9 @@ def shard_impacts(paths: list[str]) -> tuple[list[str], list[str]]:
 
     for path in paths:
         lower = path.lower()
-        matched = False
+        # Declarative ownership is recognition for every owned source kind,
+        # not just tests. Keep all additive built-in routes and unknown fallback.
+        matched = path in declared_paths
         if path in CONTROL_PLANE_PATHS:
             active.add("contracts")
             matched = True
