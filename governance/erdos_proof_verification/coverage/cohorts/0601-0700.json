@@ -134,7 +134,10 @@
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATHSOLVE/blob/c545e11828e661df945e6588acbfbec62f85f893/research/ERDOS-602/README.md",
+        "https://github.com/grandchallenge/MATHSOLVE/pull/1299"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0602-A",

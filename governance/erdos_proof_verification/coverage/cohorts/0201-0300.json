@@ -3554,7 +3554,11 @@
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATHSOLVE/blob/ca2d034eef13b004cce817f013f3f3b7e8746a50/contributions/ERDOS-OPEN-001/CATALOGUE_LOCAL_REPLAY_001/REVIEW_HANDOFF.md",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2509",
+        "https://github.com/grandchallenge/MATHSOLVE/blob/0b4600aee9b7764645ff2138d3838fc9f2d00da9/MathSolve/Erdos/LocalInterfaces.lean"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0241-A",

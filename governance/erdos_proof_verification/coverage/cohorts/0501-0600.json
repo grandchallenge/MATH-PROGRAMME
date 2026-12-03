@@ -7000,7 +7000,11 @@
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATHCERT/blob/ec218d87603bfa1ba835369e7006a377d9855c46/certificates/formal_sources/MC-ERDOS-579-LEVEL5-001.json",
+        "https://github.com/grandchallenge/MATHCERT/blob/84f0b27d00a2d1c8d032db469c8229d2611d9a7a/governance/certification_routes.json",
+        "https://github.com/grandchallenge/MATHSOLVE/pull/1269"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0579-A",
