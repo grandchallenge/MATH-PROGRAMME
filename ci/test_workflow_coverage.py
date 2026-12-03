@@ -132,11 +132,21 @@ def main() -> int:
     )
     require_error(direct_pages_push, evidence, "triggered only by workflow_run", registry=registry)
 
-    bypass_success = dict(texts)
-    bypass_success["pages.yml"] = bypass_success["pages.yml"].replace(
-        "github.event.workflow_run.conclusion == 'success'", "true", 1
-    )
-    require_error(bypass_success, evidence, "missing publication gate", registry=registry)
+    # Mutate the actual build gate, not the same expression in concurrency.
+    # Leaving the concurrency marker present must not satisfy publication admission.
+    for clause in (
+        "github.event.workflow_run.conclusion == 'success'",
+        "github.event.workflow_run.head_branch == 'main'",
+        "github.event.workflow_run.event == 'push'",
+    ):
+        bypass_gate = dict(texts)
+        original_pages = texts["pages.yml"]
+        anchor = "\n      " + clause
+        assert original_pages.count(anchor) == 1, clause
+        bypass_gate["pages.yml"] = original_pages.replace(anchor, "\n      true", 1)
+        assert bypass_gate["pages.yml"] != original_pages
+        assert clause in bypass_gate["pages.yml"], "concurrency marker must remain"
+        require_error(bypass_gate, evidence, "missing publication gate " + clause, registry=registry)
 
     overprivileged_build = dict(texts)
     overprivileged_build["pages.yml"] = overprivileged_build["pages.yml"].replace(
