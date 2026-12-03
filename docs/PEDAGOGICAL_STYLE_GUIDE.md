@@ -60,6 +60,10 @@ archived release artifacts for layout. Choose by the reader's task, not a
 mechanical word-count cutoff. Verify rendered sidebar visibility, internal
 navigation and unchanged mathematical content before protected publication.
 
+## Preserve the full exposition before abridging
+
+Write and retain the complete pedagogical source before preparing an explicitly labelled executive summary or other abridgment. A command, connector, page or response length limit is a delivery constraint, not an editorial instruction: stage and reassemble losslessly, or divide the exposition into coherent linked sections with a complete source and a discoverable reading order. Never silently discard mathematical explanation, examples, visual plates, evidence boundaries or research on-ramps to satisfy a transport limit. Validate the assembled document and preserve its original scope. Any later abbreviation is an explicitly identified derivative.
+
 ## Voice
 
 Use a voice that is:
