@@ -1,6 +1,6 @@
 # EXT-015 follow-on / UC194 — slow record acceptance ledger
 
-**Review disposition.** [UC192](SLOW_COLLISION_RECORDS_AND_AVERAGING_UC192.md) received a [distinct same-system non-author ACCEPT](AGENT_CRITICAL_REVIEW_SLOW_RECORDS_UC193.md) at 296b6d3a25bca7a914f97641a1c92b365955307c, proof blob 48bf8039e5d34a35dae9603bf2ba5fdd84fc104e. Protected admission and public pedagogy for this return are pending.
+**Review disposition.** [UC192](SLOW_COLLISION_RECORDS_AND_AVERAGING_UC192.md) received a [distinct same-system non-author ACCEPT](AGENT_CRITICAL_REVIEW_SLOW_RECORDS_UC193.md) at 296b6d3a25bca7a914f97641a1c92b365955307c, proof blob 48bf8039e5d34a35dae9603bf2ba5fdd84fc104e. The filtered-boundary dependency was read back on protected main at 41127931823e7a83996403c5132a38e56d980a54. Protected admission and public pedagogy for this return are pending.
 
 The same compact support and first-order spectral stage realize the full bounded slowly oscillating boundary algebra. On actual disjoint products this slower information composes. For any one prescribed escaping sequence of probability windows there is an actual bounded record defeating its scalar limit.
 
