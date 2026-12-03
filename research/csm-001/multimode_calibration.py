@@ -153,3 +153,26 @@ def endpoint_budget(cal,indices,Ds=(1,1,1)):
     js=sorted(J[i] for i in indices);n=len(js)
     cubes=sum(j*((n-i)**3-(n-i-1)**3) for i,j in enumerate(js))
     return D1*sum(d[i] for i in indices)+D2*sum(B[i][j] for i in indices for j in indices)/2+D3*chi*cubes/6
+
+def weighted_endpoint_budget(cal,indices,measured,t,sqrt_bounds,Bs=(1,1,1,1)):
+    """Derivative-specific bound for f(target) times any signed word test.
+    measured is a set of representation-coordinate indices, not mode indices.
+    """
+    from collections import Counter
+    from math import factorial
+    chi,d,B,J=cal;t=F(t);Bs=tuple(map(F,Bs));n=len(indices);measured=set(measured)
+    if not 0<t<=1 or len(Bs)!=4 or min(Bs)<0 or any(not 0<=i<n for i in measured):
+        raise ValueError("invalid derivative contract")
+    if any(not 0<=i<len(d) for i in indices):raise ValueError("invalid mode")
+    a=2*t/3;v=t-t*t/9
+    ratio=a/sqrt_bounds(v)[0]
+    def D(coords):
+        counts=Counter(i for i in coords if i in measured);r=sum(counts.values())
+        norm=1
+        for m in counts.values():norm*=factorial(m)
+        return Bs[len(coords)-r]*ratio**r*sqrt_bounds(norm)[1]
+    p1=sum(D((i,))*d[indices[i]] for i in range(n))
+    p2=sum(D((i,j))*B[indices[i]][indices[j]] for i,j in product(range(n),repeat=2))/2
+    p3=chi*sum(D((i,j,k))*min(J[indices[i]],J[indices[j]],J[indices[k]])
+               for i,j,k in product(range(n),repeat=3))/6
+    return p1,p2,p3
