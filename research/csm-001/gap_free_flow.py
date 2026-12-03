@@ -10,24 +10,24 @@ def conditional_moments(ring,lam,d,L):
     if N%2 or K!=N//2 or L<3 or L%2==0 or L>=N or lam<=0:
         raise ValueError("invalid centered interval")
     h=L//2;p,q=lam.numerator,lam.denominator
-    out={};moment=F(0);mass=F(0)
+    out={};moment=F(0);mass=F(0);scale=2*d.denominator
     for a,b in product((0,1),repeat=2):
-        numerator=[F(0)]*(L+2)
+        numerator=[0]*(L+2)
         for x,y,z in product((0,1),repeat=3):
             w=F(int(x+y+z>=2))-F(1,2)-d*(F(y)-F(1,2))
             if not w:continue
-            edge=(p if x*y else q)*(p if y*z else q)
+            edge=int(w*scale)*(p if x*y else q)*(p if y*z else q)
             U=ring.paths[a][h][x];V=ring.paths[z][h][b]
             for i,u in enumerate(U):
                 if not u:continue
                 for j,v in enumerate(V):
-                    if v:numerator[i+j+y+z]+=w*edge*u*v
+                    if v:numerator[i+j+y+z]+=edge*u*v
         Z=ring.paths[a][L+1][b]
         G=ring.paths[b][N-L-1][a]
         for k in range(L+1):
             n=k+b;den=Z[n]
             if not den:continue
-            val=numerator[n]/den;out[a,b,k]=val
+            val=F(numerator[n],scale*den);out[a,b,k]=val
             if 0<=K-n<len(G):
                 prob=F(den*G[K-n],ring.z);mass+=prob;moment+=prob*val*val
     if mass!=1:raise ArithmeticError("fiber masses do not sum to one")
