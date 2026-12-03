@@ -9,7 +9,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages-${{ github.event.workflow_run.head_branch }}
+  # Skipped audit/PR/failed-run events must not cancel a real main publication.
+  group: pages-${{ github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success' && 'main' || format('nonpublication-{0}', github.run_id) }}
   cancel-in-progress: true
 
 jobs:

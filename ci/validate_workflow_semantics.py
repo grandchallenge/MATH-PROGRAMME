@@ -197,6 +197,11 @@ def workflow_semantic_errors(
 
     policy = workflows.get("ci.yml", {})
     policy_trigger = trigger(policy)
+    policy_concurrency = policy.get("concurrency", {})
+    if policy_concurrency.get("group") != "programme-policy-${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && format('audit-{0}-{1}', github.event_name, github.ref) || github.event.pull_request.number || github.ref }}":
+        errors.append("ci.yml: scheduled/manual audit concurrency must be isolated from transition validation")
+    if policy_concurrency.get("cancel-in-progress") != "${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}":
+        errors.append("ci.yml: concurrency must preserve transition cancellation and full audit execution")
     schedules = [
         str(item.get("cron"))
         for item in policy_trigger.get("schedule", [])
@@ -384,6 +389,8 @@ esac"""
 
     pages = workflows.get("pages.yml", {})
     concurrency = pages.get("concurrency", {})
+    if concurrency.get("group") != "pages-${{ github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success' && 'main' || format('nonpublication-{0}', github.run_id) }}":
+        errors.append("pages.yml: nonpublication workflow-run events must not share the protected main publication lock")
     if str(concurrency.get("cancel-in-progress", "")).lower() != "true":
         errors.append("pages.yml: concurrency must cancel stale in-progress publications")
     build = pages.get("jobs", {}).get("build", {})
