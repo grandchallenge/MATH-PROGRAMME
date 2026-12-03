@@ -6995,15 +6995,17 @@
         "graph theory",
         "turan number"
       ],
-      "source_issue_live_state": "NOT_RECONCILED",
-      "literature_status_current": "UNKNOWN_AWAITING_SOURCE_CHECK",
-      "scope": "OPEN_BOUNDED_LEMMA_ONLY",
-      "triage_decision": "PENDING",
+      "source_issue_live_state": "CLOSED",
+      "literature_status_current": "EXISTING_MATHCERT_LEVEL5_EXACT_DISPROOF__INTERNAL_ONLY__SEPARATE_COMPARATOR_INCOMPLETE",
+      "scope": "SOURCE_PROOF_OR_BOUNDED_RESULT",
+      "triage_decision": "REUSED_EXISTING_VERIFICATION",
       "existing_proof_issue": null,
       "prior_work_to_reconcile": [
         "https://github.com/grandchallenge/MATHCERT/blob/ec218d87603bfa1ba835369e7006a377d9855c46/certificates/formal_sources/MC-ERDOS-579-LEVEL5-001.json",
         "https://github.com/grandchallenge/MATHCERT/blob/84f0b27d00a2d1c8d032db469c8229d2611d9a7a/governance/certification_routes.json",
-        "https://github.com/grandchallenge/MATHSOLVE/pull/1269"
+        "https://github.com/grandchallenge/MATHSOLVE/pull/1269",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1850#issuecomment-7035219464",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1850#issuecomment-7062303366"
       ],
       "stage_work_items": {
         "A": {
@@ -7011,14 +7013,21 @@
           "kind": "SOURCE_SCOPE_RECONCILIATION",
           "issue_number": 3217,
           "cohort_issue_number": 3217,
-          "work_status": "UNEXECUTED",
-          "review_status": "NOT_REVIEWED",
-          "evidence_refs": [],
-          "source_lock_receipt": null,
-          "semantic_equivalence_receipt": null,
+          "work_status": "VERIFIED_BOUNDED",
+          "review_status": "PASS_PRIOR_SOURCE_ADJUDICATION_REUSED_AND_FRESH_ROLE_SCOPED_IDENTITY_REVIEW",
+          "evidence_refs": [
+            "governance/erdos_proof_verification/evidence/0579/A_EXISTING_CERTIFICATE_RECONCILIATION_001.json",
+            "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3217#issuecomment-7371382534",
+            "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1850#issuecomment-7035219464",
+            "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1850#issuecomment-7062303366",
+            "https://github.com/grandchallenge/MATHCERT/blob/ec218d87603bfa1ba835369e7006a377d9855c46/certificates/formal_sources/MC-ERDOS-579-LEVEL5-001.json",
+            "https://github.com/grandchallenge/MATHCERT/blob/84f0b27d00a2d1c8d032db469c8229d2611d9a7a/governance/certification_routes.json"
+          ],
+          "source_lock_receipt": "governance/erdos_proof_verification/evidence/0579/A_EXISTING_CERTIFICATE_RECONCILIATION_001.json",
+          "semantic_equivalence_receipt": "governance/erdos_proof_verification/evidence/0579/A_EXISTING_CERTIFICATE_RECONCILIATION_001.json",
           "formal_replay_receipt": null,
           "axiom_report_receipt": null,
-          "adversarial_review_receipt": null,
+          "adversarial_review_receipt": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1850#issuecomment-7035219464",
           "protected_admission_ref": null,
           "blocker": null
         },
@@ -7071,10 +7080,16 @@
           "blocker": null
         }
       },
-      "closure_status": "NOT_STARTED",
-      "mathcert_status": "NOT_SUBMITTED",
-      "certification_ref": null,
-      "closure_evidence_refs": []
+      "closure_status": "IN_PROGRESS",
+      "mathcert_status": "CERTIFIED",
+      "certification_ref": "https://github.com/grandchallenge/MATHCERT/blob/ec218d87603bfa1ba835369e7006a377d9855c46/certificates/formal_sources/MC-ERDOS-579-LEVEL5-001.json",
+      "closure_evidence_refs": [
+        "governance/erdos_proof_verification/evidence/0579/A_EXISTING_CERTIFICATE_RECONCILIATION_001.json",
+        "https://github.com/grandchallenge/MATHCERT/blob/ec218d87603bfa1ba835369e7006a377d9855c46/certificates/formal_sources/MC-ERDOS-579-LEVEL5-001.json",
+        "https://github.com/grandchallenge/MATHCERT/blob/84f0b27d00a2d1c8d032db469c8229d2611d9a7a/governance/certification_routes.json",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1850#issuecomment-7035219464",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1850#issuecomment-7062303366"
+      ]
     },
     {
       "problem_id": 580,
@@ -8415,7 +8430,12 @@
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATHSOLVE/blob/efefc591cafff022e2a201f3319ee381fe445182/MathSolve/Erdos/LocalInterfaces.lean",
+        "https://github.com/grandchallenge/MATHSOLVE/blob/e7674e5109effc90bd6a00584143463b4cf7bf0c/contributions/ERDOS-OPEN-001/CATALOGUE_LOCAL_REPLAY_003/OPEN_FRONTIER_ATTACK.md",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1866#issuecomment-6098889544",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2511"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0595-A",
