@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC201, 3 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC204, 3 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -230,6 +230,9 @@ The recovered spectrum determines the prescribed coefficients of the fixed downs
 A physical transverse test obtained by twice integrating its prescribed Gaussian weight reads the surviving slope slots without introducing mixed product-rule terms. Its calibrated joint tests recover the compact spectral coefficients of every weighted normal derivative.
 
 A uniform Borel construction lifts the full jet array through fixed stages on profinite families. Equality of the jets gives a derivative-rapid difference for the tested doubly localized Gaussian histories. The quotient has explicit twisted changes of adapted joint coordinates. The first retained record still sees data along the ordinary branches away from the common collision. [Variable-source spectral jets](EXT-015/VARIABLE_SPECTRAL_JET_QUOTIENT_UC201.md)
+
+The first contraction can see a source along either line away from the crossing. On the fixed spectral source stage, matching all the ordinary derivatives across both lines and the spectral derivatives at the crossing is exactly the rapid equivalence of the first record. The full approach on either line determines the spectral derivatives at the crossing. Convergence only on pieces bounded away from the crossing can lose them. [Branch and crossing comparison](EXT-015/BRANCH_AND_ORIGIN_RECORD_GLUING_UC204.md)
+
 
 
 ### What the older support map can see
