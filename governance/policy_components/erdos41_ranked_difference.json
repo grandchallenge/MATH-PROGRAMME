@@ -8,7 +8,10 @@
   "depends_on": [],
   "paths": {
     "exact": [
-      "tests/test_erdos41_ranked_difference_moment.py"
+      "tests/test_erdos41_ranked_difference_moment.py",
+      "research/erdos-41-density/MovingPrefixTransport.lean",
+      "research/erdos-41-density/MOVING_PREFIX_TRANSPORT.md",
+      "research/erdos-41-density/RANKED_DIFFERENCE_MOMENT_PACKING.md"
     ],
     "prefixes": [],
     "test_prefixes": []

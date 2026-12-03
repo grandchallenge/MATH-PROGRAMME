@@ -318,6 +318,21 @@ def main() -> int:
     assert declarative_oai["policy_shards"] == ["core", "contracts", "docs", "repository-regression"]
     assert declarative_oai["unknown_paths"] == []
 
+    # Non-test component ownership must count as a recognized route.
+    # The exact Lean source is otherwise falsely classified as unknown.
+    lean_source = "research/erdos-41-density/MovingPrefixTransport.lean"
+    note = "research/erdos-41-density/MOVING_PREFIX_TRANSPORT.md"
+    for event in ("pull_request", "merge_group", "push"):
+        routed = impact.classify_paths([lean_source, note], event_name=event)
+        assert routed["policy_shards"] == ["core", "docs", "repository-regression"]
+        assert routed["unknown_paths"] == []
+        assert not routed["queue_pickup"] and not routed["queue_erdos"]
+        hostile = impact.classify_paths([lean_source, "unregistered-domain/unknown.lean"], event_name=event)
+        assert hostile["policy_shards"] == list(impact.ALL_SHARDS)
+        assert hostile["unknown_paths"] == ["unregistered-domain/unknown.lean"]
+        assert hostile["queue_pickup"] and hostile["queue_erdos"]
+        control = impact.classify_paths([lean_source, "ci/policy_impact.py"], event_name=event)
+        assert control["policy_shards"] == list(impact.ALL_SHARDS)
     # Exact transition guard: unknown *new* Python test modules cannot enter
     # protected source unnoticed merely by falling back to full fanout.
     impact.validate_new_test_routing(["tests/test_oai26_compendium.py"])
