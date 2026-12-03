@@ -64,6 +64,11 @@ def window_covariance(ring,table,lam):
     if N<2*L:raise ValueError("ring too short for window covariance")
     den,G=window_poly(table,p,q);V={x:int(F(v)*den) for x,v in table.items()}
     mean=window_mean(ring,table,lam);row=[]
+    group={}
+    for (a,b,k),u in G.items():
+        for (c,e,h),v in G.items():
+            key=a,b,c,e,k+h
+            group[key]=group.get(key,0)+u*v
     for d in range(N//2+1):
         z=0
         if d<L:
@@ -77,11 +82,6 @@ def window_covariance(ring,table,lam):
                     z+=val*p**a*q**(L+d-1-a)*arc[k]
         else:
             # Group the two window polynomials before extracting the gap coefficient.
-            group={}
-            for (a,b,k),u in G.items():
-                for (c,e,h),v in G.items():
-                    key=a,b,c,e,k+h
-                    group[key]=group.get(key,0)+u*v
             for (a,b,c,e,h),v in group.items():
                 if not v:continue
                 U=ring.paths[b][d-L+1][c];W=ring.paths[e][N-d-L+1][a]
@@ -121,7 +121,7 @@ def policy_transport(cal,indices,measured,t,paths,sqrt_bounds,Bs=(1,1,1,1)):
     chi,d,B,J=cal;t=F(t);Bs=tuple(map(F,Bs));n=len(indices)
     measured=set(measured);sets=[set(p) for p in paths]
     if not sets or any(not s<=measured for s in sets):raise ValueError("invalid policy")
-    if not 0<t<=1:raise ValueError("invalid reveal")
+    if not 0<t<=1 or len(Bs)!=4 or min(Bs)<0:raise ValueError("invalid reveal or derivatives")
     if any(not 0<=i<n for i in measured) or any(not 0<=i<len(d) for i in indices):raise ValueError("invalid coordinate")
     ratio=(2*t/3)/sqrt_bounds(t-t*t/9)[0]
     def der(I):
@@ -133,3 +133,24 @@ def policy_transport(cal,indices,measured,t,paths,sqrt_bounds,Bs=(1,1,1,1)):
     return (sum(der((i,))*d[indices[i]] for i in range(n)),
             sum(der((i,j))*B[indices[i]][indices[j]] for i,j in product(range(n),repeat=2))/2,
             chi*sum(der((i,j,k))*min(J[indices[i]],J[indices[j]],J[indices[k]]) for i,j,k in product(range(n),repeat=3))/6)
+
+def calibrate_local(N,root,modes,gap,lengths,solve,sqrt_bounds,reference):
+    """Reuse WP37 covariance data once for both global and local budgets."""
+    from functools import lru_cache
+    root,gap=F(root),F(gap)
+    if root<=0 or gap<=0 or not modes or len(set(modes))!=len(modes):
+        raise ValueError("invalid calibration")
+    if any(not 1<=k<N/4 or a not in ('c','s') for k,a in modes):
+        raise ValueError("invalid mode")
+    lam=root*root;d=1+2/(1+root)**2;D=2/((1+root)*(1+lam));c=(1-lam)/(2*(1+lam))
+    mean,cw,cb=reference.local_covariances(N,lam,d)
+    chi=mean/(2*D)
+    @lru_cache(None)
+    def spec(k):return reference.spectrum_upper(cb,k)
+    ks=sorted({k for k,_ in modes})
+    a,levels=hierarchy(reference.PinnedRing(N,N//2,lam),lam,d,lengths,solve,reference.spectrum_upper,sqrt_bounds,gap,ks,cw)
+    omega={k:1-reference.cos_bounds(N,k)[0] for k in ks}
+    drift=[abs(c)*sqrt_bounds(2*omega[k]*min(a[k])/(N*D))[1] for k,_ in modes]
+    jump=[sqrt_bounds(4*omega[k]/N)[1] for k,_ in modes]
+    bracket=[[sqrt_bounds(reference.pair_variance(spec,j,k)/(4*D*D*N))[1] for k in modes] for j in modes]
+    return (chi,drift,bracket,jump),a,levels
