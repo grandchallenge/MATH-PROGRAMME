@@ -85,3 +85,9 @@ $$
 This is an explicit quantitative version of the coefficient tending to one under the short-prefix hypothesis; the real little-o notation is a written translation of the exact integer theorem. The geometric scalar relaxation is kernel-checked directly in `geometric_scalar_relaxation` for arbitrary finite admissible rank vectors, with the specified geometric population and diameter recurrences. The more general weighted Cauchy sufficient condition preceding that example remains a written auxiliary proof. The illustrative finite strict comparison retains its existing regression evidence.
 
 For the exact source digest, compiler replay and complete 125-declaration axiom audit, see Section 6 of [Moving-prefix transport](MOVING_PREFIX_TRANSPORT.md). These are bounded formalization results of already admitted research, not a solution to Erdős #41 or a certification claim.
+
+## 6. Real statement reconciliation (2026-12-03 UTC)
+
+[MovingPrefixBridge.lean](MovingPrefixBridge.lean) supersedes the remaining written-bridge qualifications in Section 5. `short_prefix_real_eventual` proves the eventual epsilon statement for every positive real epsilon from the eventual growth and vanishing normalized prefix-sum hypotheses. `weighted_scalar_sufficient` proves the general weighted Cauchy sufficient criterion for arbitrary finite indexed real rank, population and positive diameter data with integer retained count S, without assuming geometric scales. `strict_comparison_arithmetic` checks the exact numeric comparison in Section 2; the concrete carrier's B3 property retains the existing finite regression test, not a separately kernel-checked carrier proof.
+
+For exact source and audit identities and the new registration in the existing native replay lane registry, see Section 7 of [Moving-prefix transport](MOVING_PREFIX_TRANSPORT.md). No new research or certification claim.
