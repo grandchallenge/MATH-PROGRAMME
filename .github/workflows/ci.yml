@@ -14,7 +14,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: programme-policy-${{ github.event.pull_request.number || github.ref }}
+  # Full audits must never queue ahead of protected-main transition validation.
+  group: programme-policy-${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && format('audit-{0}-{1}', github.event_name, github.ref) || github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}
 
 jobs:
