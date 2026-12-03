@@ -18,7 +18,7 @@ def expect(paths: list[str], lanes: list[str]) -> None:
 def main() -> int:
     registry = formal.load_registry(ROOT)
     lane_ids = [lane["id"] for lane in registry["lanes"]]
-    assert len(lane_ids) == 20
+    assert len(lane_ids) == 21
     assert len(lane_ids) == len(set(lane_ids))
 
     # The live reproduction from PR #919 must instantiate exactly one substantive
@@ -109,6 +109,16 @@ def main() -> int:
         assert "unclassified executable/formal path" in str(exc)
     else:
         raise AssertionError("unregistered CRT formal source accepted")
+
+    # Existing #41 package: select the two actual theorem files, their exact
+    # environment, and no unrelated research or formal campaign.
+    erdos41 = "research/erdos-41-density/"
+    for source in ("MovingPrefixTransport.lean", "MovingPrefixBridge.lean",
+                   "lakefile.lean", "lake-manifest.json", "lean-toolchain"):
+        expect([erdos41 + source], ["erdos41-moving-prefix"])
+    expect([erdos41 + "MOVING_PREFIX_TRANSPORT.md"], [])
+    expect([erdos41 + "MovingPrefixBridge.lean", p3_point],
+           ["cmdg-cm4-p3", "erdos41-moving-prefix"])
 
     # Source additions under the managed Erdős proof root that are not
     # explicitly compiled by the registered Lake target must fail closed.
