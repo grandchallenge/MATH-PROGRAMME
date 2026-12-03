@@ -45,7 +45,10 @@
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATHSOLVE/pull/991",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2507"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0101-A",
@@ -7239,7 +7242,10 @@
       "scope": "SOURCE_PROOF_OR_BOUNDED_RESULT",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATHCERT/blob/18578b7f6917fec0bca4f9b5ea17fbb9541794e6/certificates/formal_sources/MC-OTP-I-RAMSEY-001.json",
+        "https://github.com/grandchallenge/MATHFORGE/blob/dbf3b099331a1807c4d3036e7a6a406711ea7cf3/sources/OPENAI-TEN-PROOFS-001/semantic/OTP-I-RAMSEY/audit_record.json"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0183-A",
