@@ -310,6 +310,16 @@ The source can vary across the collision as well as oscillate with the regulator
 For the tested two-edge histories, sources with matching derivatives give differences that vanish faster than every power of the regulator. The first contraction alone can still see a source along a branch away from the meeting point. [Variable sources at the crossing](https://github.com/grandchallenge/MATH-PROGRAMME/blob/b30463a76fc28e66d31bd4ed595487be40ac97f7/research/condensed-qft/EXT-015/VARIABLE_SPECTRAL_JET_QUOTIENT_UC201.md)
 
 
+### What does the first contraction keep?
+
+There are two ways for the first pair of field positions to meet in this example. Each draws a line in the diagram. A source concentrated on just one line can change the first contraction, even when it is zero along the other line and near their meeting point.
+
+[![Two collision lines meet at a point. A dot on one line marks a source that affects that branch alone.](../assets/reach/collision-branches.png)](../assets/reach/collision-branches.png)
+
+*The axes show the parameter and the separation of the still-retained pair. The colored lines mark where the first pair meets. At their crossing, the remaining pair meets as well.*
+
+For the specified Gaussian contraction, the full sequence of derivatives across each line, together with their controlled behavior at the crossing, determines the whole first record. The approach along either line determines the data at the crossing. Ordinary agreement at fixed distances away can still miss those data. [Proof for the first retained record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6c71c693691b6b5fd0f02fab73eaeef9be13eb5c/research/condensed-qft/EXT-015/BRANCH_AND_ORIGIN_RECORD_GLUING_UC204.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
