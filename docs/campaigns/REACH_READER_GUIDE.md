@@ -215,6 +215,17 @@ Two collision curves can have the same tangent at the meeting point. In the work
 The proof covers clean families of curved collision surfaces and edges that vanish along several smooth branches. In a second example, one branch vanishes to second order. The first contraction has zero finite coefficient, and the second gives a nonzero result. The estimates hold uniformly before pairing with the arbitrary hidden distribution, so the same rule for negligible regulator errors applies. [Curved and factored collisions](https://github.com/grandchallenge/MATH-PROGRAMME/blob/2c2bb0320fc6cbedad369798857537806c670810/research/condensed-qft/EXT-015/RELATIVE_CURVED_COLLISION_COMPOSITION_UC177.md)
 
 
+### Can two zero answers give a nonzero result?
+
+As the regulator shrinks, a controlled singular density can make the answer oscillate at a fixed rate in the logarithm of the regulator width. The answer keeps swinging above and below zero. Its average over a long stretch of that logarithmic scale still defines a finite coefficient.
+
+[![A single oscillation is centered on zero. Multiplying two copies at the same regulator width gives a nonnegative oscillation with a positive mean, marked by a dashed line.](../assets/reach/oscillation-product.png)](../assets/reach/oscillation-product.png)
+
+*Traveling to the right means shrinking the regulator. Each of two separated regions contributes the wave on the left. Combining their records at the same width produces the wave on the right.*
+
+If you read off zero in each region first, you lose the positive contribution. The Gaussian/Wick rules keep the waves until the calculation is combined. This proof covers fixed logarithmic frequencies. An explicit slower oscillation lies outside the class. [Oscillating collision records](https://github.com/grandchallenge/MATH-PROGRAMME/blob/bb899a6598ad24dce13ae8b5a5a1fa8f037a53db/research/condensed-qft/EXT-015/OSCILLATORY_COLLISION_RECORDS_UC180.md)
+
+
 ## Where the original programme stands
 
 | Question | Supported result |
