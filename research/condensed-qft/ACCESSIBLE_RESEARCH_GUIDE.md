@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC162, 2 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC165, 2 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -139,6 +139,12 @@ For one cusp density, the first slope contraction has zero finite coefficient an
 A qualifying joint history can carry both arbitrary compact hidden distributions and stationary power-law densities. Test the projection onto the arbitrary variables, using both scalar collision walls and active primitive density walls. The shear leaves the active primitive normals fixed, so the stationary integrability margins survive while the arbitrary variables become passive. The original uniform rapid relation and legal regrouping hold.
 
 In a coupled three-center channel the stationary cusp supplies a nonzero finite coefficient multiplying the moving distribution. The theorem covers this mixture without requiring the stronger projection onto all hidden directions. [Controlled and arbitrary collision composition](EXT-015/CONTROLLED_AND_ARBITRARY_COLLISION_COMPOSITION_UC162.md)
+
+### Correlated power-law densities
+
+Several primitive singular factors can now depend on the same hidden variables. On a fixed affine arrangement, the criterion at each nonempty intersection is its codimension plus the sum of the powers of every incident hyperplane. The sum must be strictly positive. The proof resolves both the primitive and regulator collision walls, retains finite distributional derivatives, and keeps the original rapid quotient and the actual Wick operations.
+
+Three lines in a two-dimensional hidden block give a finite term after the third contraction, although the second has finite coefficient zero. The same correlated source can also interact with an arbitrary moving distribution under the existing projection test. Three powers of minus three quarters give a countercheck: each line alone is integrable and their common intersection is not. [Correlated power-law composition](EXT-015/CORRELATED_POWER_COLLISION_COMPOSITION_UC165.md)
 
 ### What the older support map can see
 

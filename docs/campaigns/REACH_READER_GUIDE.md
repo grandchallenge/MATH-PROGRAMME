@@ -160,6 +160,12 @@ Yes. An arbitrary compact distribution can travel in the motion variable while a
 
 In the coupled example, the two-contraction channel has zero finite coefficient. The next contraction gives back the entire moving distribution with coefficient −1/(2π) per fixed matching. This is one calculation involving both kinds of source, with legal groupings agreeing and the same rule for negligible regulator errors. [Controlled and arbitrary collision composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/90483b588003d8157fe70515ea247ab4f531be9e/research/condensed-qft/EXT-015/CONTROLLED_AND_ARBITRARY_COLLISION_COMPOSITION_UC162.md)
 
+### What if the singularities share variables?
+
+Three lines can meet in two hidden coordinates. The field still lives on a line. The hidden coordinates label where the sources place their field slots. To see whether an integral converges, compare how fast the region around an intersection shrinks with how fast **all** the singular factors there grow. Checking each line separately can miss a divergence at their meeting point.
+
+The proof gives a rule for any finite arrangement of fixed affine lines or hyperplanes in the hidden variables. For the examples that pass, the whole collision record still composes under the same rule for negligible errors. In one worked calculation the finite answer is zero after two contractions. A third contraction gives a nonzero number. Add a moving distribution and an extra contraction, and the final answer is a nonzero multiple of that distribution. [Correlated power-law composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/accde1e6660702f1014d70a52f653feb6f7e7bb5/research/condensed-qft/EXT-015/CORRELATED_POWER_COLLISION_COMPOSITION_UC165.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
