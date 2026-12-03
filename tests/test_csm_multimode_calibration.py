@@ -89,6 +89,15 @@ class WP37Tests(unittest.TestCase):
             groups={}
             for w,z in zip(words,diff):groups[policy(w)]=groups.get(policy(w),0)+z
             self.assertLessEqual(sum(map(abs,groups.values())),sum(map(abs,diff)))
+    def test_weighted_budget(self):
+        N=24;root=F(101,100)
+        cal=s.calibrate(N,root,[(1,'c'),(1,'s'),(2,'c')],t.gap_lower(N,N//2,root*root),e.sqrt_bounds)
+        for idx,measured in (([0,1,2],{0,1}),([0,1],{0,1}),([0,0,1],{0,1})):
+            terms=s.weighted_endpoint_budget(cal,idx,measured,F(1,2),e.sqrt_bounds)
+            self.assertTrue(all(z>=0 for z in terms))
+            self.assertLess(sum(terms),s.endpoint_budget(cal,idx))
+            self.assertEqual(sum(s.weighted_endpoint_budget(cal,idx,set(),F(1,2),e.sqrt_bounds)),
+                             s.endpoint_budget(cal,idx))
     def test_rejections(self):
         with self.assertRaises(ValueError):s.PinnedRing(5,2,1)
         with self.assertRaises(ValueError):s.calibrate(12,1,[(3,'c')],1,e.sqrt_bounds)
