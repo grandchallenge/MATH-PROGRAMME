@@ -5337,7 +5337,16 @@
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
       "triage_decision": "SELECTED_WITH_MANIFEST",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3490",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3509",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3519",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/blob/559eb4649f57d24a38179941b64fbfcdd28bf946/research/erdos-561/ERDOS_561_FULL_422_431_PROOF.md",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/blob/983145f52ff89784395db35438d28932aa236289/research/erdos-561/STRUCTURAL_NO_GO_AND_REPLACEMENT.md",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/blob/b4d6f1c38b69e1dd534756643cd997b8ccd6a4f9/research/erdos-561/joint-general/ALL_S_BLUE_MATCHING_EVIDENCE.json",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/blob/1fe0ef3e80c790a50b46909806f37dd2c1a32538/research/erdos-561/joint-general/FACTORCRITICAL_COMPONENT_ORDER_EVIDENCE.json",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/blob/ad11429aac467bd59ad1d6134a0b6ab79c2fa26b/research/erdos-561/joint-general/RECURSIVE_VERTEX_BUDGET_CERTIFICATE_EVIDENCE.json"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0561-A",
