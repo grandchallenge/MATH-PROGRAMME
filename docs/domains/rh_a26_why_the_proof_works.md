@@ -332,6 +332,38 @@ For the resulting regular representation vector, the scalar fundamental theorem 
 
 [The smooth L² reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/670) establishes this analytic bridge under the finite compact-type and Casimir eigenfunction hypotheses. For the constructed function $\Psi_M$, its actual differential Casimir identity remains to be established independently; integrability alone does not supply it.
 
+### B continued. Why the constructed function has the same Casimir
+
+The remaining coefficient-identification premise is the differential Casimir of the constructed function itself. The source starts with the leading principal minors $\Delta_r$ and the integral weight $\mu=\lambda+\rho$:
+
+$$
+\Phi_\mu(z)=\prod_{r=1}^n\Delta_r(z)^{-(\mu_r-\mu_{r+1})},
+\qquad \mu_{n+1}=0.
+$$
+
+Lower triangular row operations preserve the off-diagonal minor factors, and diagonal row scaling differentiates with weight $-\mu$. The quadratic Casimir of this holomorphic function therefore has scalar
+
+$$
+\sum_a\mu_a^2+\sum_{b<a}(\mu_a-\mu_b)
+=\|\lambda\|^2-\|\rho\|^2.
+$$
+
+The compact average preserves this identity because conjugation preserves the trace-dual matrix-unit tensor that defines the Casimir. Compactness justifies differentiation under the integral on a neighborhood where every principal minor remains nonzero.
+
+The more delicate step is to extend the compact average from positive Hermitian matrices to the local formula on the indefinite unitary group. The scalar triangular derivative and the derivative of the compact highest-weight projection differ by a compact-root correction. Integration by parts on the compact group cancels that correction because $\mu-\Lambda=2\rho_C$. The resulting left and right compact differential identities extend holomorphically to a complex neighborhood of the positive cone. Integrating a short compact exponential path then gives the actual local formula
+
+$$
+\Psi_M(g)=\tau(k_0)S(g^{-1}k_0),
+$$
+
+where $S$ is the holomorphic compact average and $k_0$ is fixed in this neighborhood. A right derivative on the group becomes a negative left derivative on the holomorphic argument; two such signs cancel in the quadratic Casimir. Thus
+
+$$
+\mathcal C\Psi_M=(\|\lambda\|^2-\|\rho\|^2)\Psi_M.
+$$
+
+Normalization at the identity follows from Schur averaging. Bi-compact equivariance follows from polar decomposition. In the actual large-gap regime, the previously reconstructed decay supplies square integrability, the smooth-vector bridge supplies genuine differentiated regular-representation vectors, and rigidity identifies the normalized coefficient $j^*\sigma(g)j=\Psi_M(g)$. This completes the conventional coefficient-identification chain under standard compact representation theory and the actual parameter inequalities; it is not a new kernel replay, proof of the sharp general Haar threshold, or proof that the Bessel projection is nonzero. [Differential Casimir reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/672).
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
@@ -385,7 +417,7 @@ For any hypothetical zero with real part $\beta>1/2$, choose $1/2<\theta<\beta$ 
 
 The mechanisms above are documented in protected MATHFORGE records. In particular, the finite-field density formula, discriminant gluing classification, symmetry-weighted mass transfer, scalar error algebra, frame dimension inequality and conditional derivative contradiction have conventional mathematical derivations. The numerical checks accompanying them are supplementary diagnostics, not proof of a universal theorem.
 
-The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the quantitative Bessel nonvanishing, differential-density, orbit-decay and coefficient-cap estimates, the constructed operator function’s differential Casimir identity and its smoothness/equivariance inputs for the reconstructed lowest-K coefficient identification, Bessel packet nonvanishing, multiplicity-one, chart and arithmetic section inputs underlying the reconstructed weighted-decay and absolute-convergence implications, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
+The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the quantitative Bessel nonvanishing, differential-density, orbit-decay and coefficient-cap estimates, Bessel packet nonvanishing, multiplicity-one, chart and arithmetic section inputs underlying the reconstructed weighted-decay and absolute-convergence implications, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
 
 ## What GCL has actually checked
 
