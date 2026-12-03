@@ -476,6 +476,30 @@ for every map $d$ between generator sums. The earlier presentation and dimension
 
 See the [new formal record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_GENERATOR_SUM_ACYCLIC_003.md), the [preceding exact-closure record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_SOLID_EXACT_CLOSURE_002.md), and [Clausen and Scholze, Lectures on Condensed Mathematics, Theorem 5.8, Lemma 5.10 and Lecture VI](https://people.mpim-bonn.mpg.de/scholze/Condensed.pdf).
 
+### What the analytic kernels look like
+
+The kernel obstruction now has a concrete geometric description for a map between integer products. Lean verifies that every such condensed morphism is given by a row-finite integer matrix $A=(a_{ji})$: each output coordinate is a finite integer linear combination of input coordinates. The same matrix acts continuously on real and circle products, and commutes with the inclusion of the integers and the quotient of the reals by the integers.
+
+Let $V=\mathbb R^{(I)}$ be the real vector space of finite-support input vectors, and $W$ the span of the matrix rows. A point of the real kernel is a functional on $V$ annihilating $W$, equivalently a functional on $V/W$. Choosing a basis $L$ of this quotient gives an isomorphism
+
+$$
+\ker A_{\mathbb R}\cong\mathbb R^L.
+$$
+
+The two directions are continuous: evaluating a linear functional on any single vector uses only finitely many coordinates. In contrast the circle kernel is a closed subgroup of a compact product of circles, and hence compact. Both identifications are verified on the actual condensed objects, through their universal kernel property, not just on the groups of points.
+
+The induced sequence
+
+$$
+0\longrightarrow\ker A_{\mathbb Z}
+\longrightarrow\ker A_{\mathbb R}
+\longrightarrow\ker A_{\mathbb R/\mathbb Z}
+$$
+
+is left exact. It is not necessarily short exact: take multiplication by two on a single coordinate. The real and integer kernels are zero, whereas the circle kernel contains the class of $1/2$. The difference is essential for the next homological calculation.
+
+The remaining work is to establish the required cohomological bounds for the analytic kernels, extend the finite-subsum calculation to arbitrary generator sums, and justify the passage to connective complexes. These geometric identifications do not by themselves imply the outstanding degree-three Ext vanishing. See the [formal kernel geometry record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_KERNEL_GEOMETRY_004.md).
+
 ## 8. From solid to liquid: why analysis needs estimates
 
 The ordinary extension property does not yet address higher homological obstructions. GCL's subsequent [derived reconstruction](dispatches/derived-mathematics-for-the-perplexed.md) treats a particular family of higher mapping comparisons.
