@@ -8,7 +8,7 @@ description: An illustrated reader guide to collision information, renormalizati
 
 [Download the illustrated reader guide (PDF)](../assets/reach-reader-guide.pdf)
 
-!!! note "Research status · 2 December 2026"
+!!! note "Research status · 3 December 2026"
     The proofs cover the declared one-dimensional Gaussian/Wick model and its controlled singular kernels. They give a renormalized quantum structure, a liquid model that retains collision information, completed gluing, and effective gluing of complete coefficient systems on the affine overlaps and across Weiss covers of physical regions. The original support-stage equivalence fails in ZFC. The original strong completion criterion remains unmet.
 
 ## What happens when two slots meet?
@@ -203,6 +203,17 @@ In the three-coordinate example, the first three contractions force the entire s
 [![A term proportional to the regulator width remains in the record after four contractions. A factor proportional to the reciprocal width from the fifth contraction cancels that scale.](../assets/reach/retained-record.png)](../assets/reach/retained-record.png)
 
 *The diagram shows the scale factors. In the worked calculation, the finite result is a nonzero multiple of the hidden distribution.*
+
+### Can the finite answer detect curvature?
+
+Two collision curves can have the same tangent at the meeting point. In the worked calculation below, the fourth contraction gives zero for the straight edge and a nonzero multiple of the hidden distribution for the curved edge. The calculation uses the retained record of how the sources approach the collision.
+
+[![A straight line and a curved line touch with the same tangent. The straight edge has zero finite coefficient and the curved edge has a nonzero coefficient.](../assets/reach/curvature-tangent.png)](../assets/reach/curvature-tangent.png)
+
+*The dashed line and the solid curve have the same tangent at the marked point. Their finite answers differ after the fourth contraction.*
+
+The proof covers clean families of curved collision surfaces and edges that vanish along several smooth branches. In a second example, one branch vanishes to second order. The first contraction has zero finite coefficient, and the second gives a nonzero result. The estimates hold uniformly before pairing with the arbitrary hidden distribution, so the same rule for negligible regulator errors applies. [Curved and factored collisions](https://github.com/grandchallenge/MATH-PROGRAMME/blob/2c2bb0320fc6cbedad369798857537806c670810/research/condensed-qft/EXT-015/RELATIVE_CURVED_COLLISION_COMPOSITION_UC177.md)
+
 
 ## Where the original programme stands
 

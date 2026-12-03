@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC174, 2 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC177, 3 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -161,6 +161,13 @@ The varying line example retains a nonzero multiple of any nonzero compact hidde
 ### Relative affine arrangements in higher dimension
 
 When positions are affine in the ordinary source coordinates with analytic dependence on the arbitrary variables, test every sublist of the combined edge and primitive equations for constant matrix rank and constant affine consistency. The resulting relative affine bundles admit clean intersection blowups with the arbitrary variables retained in all chart strata. This verifies the relative criterion in any finite ordinary dimension for the kernel-generated amplitudes. Earlier amplitude towers require the compatible lifts. The three-variable calculation gives a nonzero physical distribution after five contractions. [Relative affine arrangements](EXT-015/RELATIVE_AFFINE_ARRANGEMENTS_UC174.md)
+
+### Curved and factored relative collisions
+
+Resolve the clean family of ordinary hypersurfaces over the arbitrary variables, including the factors of the edge differences and the primitive walls. The edge factors become monomials times units in the resulting relative charts. Their ideals with the regulator can then be principalized in the ordinary coordinates with the arbitrary variables passive. This gives strong joint readout and actual composition on qualifying finite tuples, including repeated factors and multi-branch differences.
+
+One four-edge channel has a finite coefficient proportional to the quadratic part of the last slot map. Its tangent arrangement is the same as that of the straight example. A second channel with two coordinate branches and one repeated factor has zero finite coefficient after one contraction and a nonzero result after two. [Curved and factored relative collisions](EXT-015/RELATIVE_CURVED_COLLISION_COMPOSITION_UC177.md)
+
 
 ### What the older support map can see
 
