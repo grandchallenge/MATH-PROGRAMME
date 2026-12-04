@@ -7,7 +7,7 @@ hide:
 
 !!! info "Research surface authority"
     **LIVE:** [HC-001 tracker #65](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65).  
-    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/c4066560032f74bfc12a0c5b4c25e9e173a5b187/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
+    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/229a76ee86899511974ed9d86ed7189d9995ecab/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
     **EXPOSITION:** this guide explains the admitted internal research and its limitations. It is not a certification or claim of a new Hodge case.
 
 ## 1. Status and reader orientation
@@ -16,11 +16,11 @@ hide:
 | --- | --- |
 | General rational Hodge conjecture | Open |
 | Restricted research target | HC-R021-A8-CM4-C2: Hodge-generic codimension-two classes in a specified degree-four CM/Weil abelian-eightfold deformation component |
-| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test |
-| Support class | Internal Solve geometric proofs L012–L022, with exact finite arithmetic companions; not MATHCERT-certified |
+| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test and L023 evaluates it: rank 22 for the general-position Serre family |
+| Support class | Internal Solve geometric proofs L012–L023, with exact finite arithmetic companions; not MATHCERT-certified |
 | Not claimed | Both mixed vanishing relations, rank 20, integral marked-moduli identification, all-orders transport, or a new Hodge case |
 | Foundation | Classical complex projective algebraic geometry, characteristic zero, rational cohomology; actual cycles and locally free sheaves |
-| First executable step | Evaluate the two section-dependent restriction-cokernel vectors of L022, then the remaining mixed obstruction if necessary |
+| First executable step | Seek a different rank-20 representative or advance the distinct equivariant route; general-position Serre members are excluded by L023 |
 
 ## Reader entry and prerequisites
 
@@ -200,9 +200,9 @@ The proof also distinguishes a nonsplit extension from an indecomposable bundle.
 
 A bundle can be indecomposable without having only scalar endomorphisms. Here the product of the small defining sections of the correction curves reveals exactly why. Write $s=5n_5+6n_6+7n_7$, and let $A=6H+sD$ denote the corresponding sum of small divisor classes, with actual line bundle $A_Y$ on $Y$. The product section $P$ vanishes on all of $Z$. It lifts through the Serre extension to an injective line-sheaf map
 
-$
+$$
 \tau:M=L\otimes A_Y^{-1}\longrightarrow F.
-$
+$$
 
 The class $S-2A$ is ample: its two real-multiplication weights are $k-2s-12a$ and $k-2s-12b$, both greater than $6T-30$. Thus $M$ has larger slope than $F$. This is not a direct-summand decomposition.
 
@@ -210,10 +210,10 @@ Wedge with $\tau$ defines a map $F\to A_Y$ that annihilates $\tau$. For every se
 
 Riemann–Roch on the ambient abelian fourfold gives the dimension of this subspace exactly:
 
-$
+$$
 h^0(Y,L\otimes A_Y^{-2})
 =\big[(k-2s)^2-12T(k-2s)+144\big]^2.
-$
+$$
 
 In the preceding arithmetic witness $s=802$, $k-2s=1078$, and the bracket is $554236$. Its square is $307177543696$; adding the identity gives $\dim\mathrm{End}(F)\ge307177543697$. The number is a theoretical lower bound, not an enumerated matrix calculation or a measurement on a specified Jacobian. It warns against attempting a dense global Ext matrix. The bundle is not simple, but Markman's Question 11.2.2 does not require simplicity. A later deformation theorem that does require it would need a different object or a justified extension.
 
@@ -229,15 +229,45 @@ Normalize $F_0=F\otimes L^{-1/2}$; the square root exists because $k$ is even. I
 
 Let $h_1,h_2\in H^1(Y,L)$ be the two contractions of $c_1(M\otimes L^{-1/2})$. Under the ambient connecting isomorphism to $H^2(X,\mathcal O_X)$ they are nonzero multiples of the independent block forms $y_1\wedge y_2$ and $y_3\wedge y_4$. Independence at this stage is not sufficient: the map induced by the actual product section $P$ may kill them. The relevant classes are
 
-$
+$$
 P_*h_i\in
 C=\mathrm{coker}\big[H^0(Y,L\otimes A_Y)
 \longrightarrow H^0(Z,(L\otimes A_Y)|_Z)\big].
-$
+$$
 
 The cokernel measures which sections on the curve union fail to extend to the whole divisor. For a Čech representative of $h_i$, solve the coboundary equation $\delta w_i=P h_i$ in $L\otimes A_Y$; ample vanishing makes this possible. Since $P$ vanishes on $Z$, the restriction $w_i|_Z$ is a global section and represents the required cokernel vector up to sign. The ambiguity in choosing $w_i$ is precisely the image of global sections. Thus this is a test of actual equations, not just Chern classes.
 
-If the two vectors span an $e$-dimensional subspace, then the characteristic obstruction rank is at least $20+e$. Rank two rules out this particular rank-20 object, rank one also excludes rank 20, and rank zero only passes this necessary test; the full mixed characteristic classes still need checking. The rank $e$ has not yet been evaluated. The exact arithmetic witness does not supply defining equations for a geometric member. Exploit the disjoint complete-intersection product resolution before considering a large numerical section matrix.
+If the two vectors span a subspace of dimension $e$, then the characteristic obstruction rank is at least $20+e$. Rank two rules out this particular rank-20 object, rank one also excludes rank 20, and rank zero only passes this necessary test; the full mixed characteristic classes still need checking. L023 evaluates this test by a uniform geometric argument for the general-position family, rather than by constructing a large numerical matrix.
+
+### The exact rank-22 obstruction (L023)
+
+The small divisors $D_j=(a_j=0)$ on $Y$ can be chosen smooth, with smooth reduced pairwise intersection curves and no shared intersection-curve components on a small divisor. These simultaneous general-position conditions are possible in the very ample systems of L018. Choose the complementary sections $b_j$ so the correction curves $Z_j=(a_j=b_j=0)$ are smooth and pairwise disjoint. Set $D_P=(P=0)$, the reduced union of the small divisors.
+
+The Cartier divisor sequence gives
+
+$$
+0\longrightarrow L\xrightarrow{P} I_Z(L\otimes A_Y)
+\longrightarrow I_{Z/D_P}(L\otimes A_Y)|_{D_P}
+\longrightarrow0.
+$$
+
+To prove injectivity on first cohomology, it is enough to lift every section of the last sheaf. Restrict such a section to $D_j$: it is $b_jt_j$ because it vanishes along $Z_j$. On the intersection curve $W_{jl}=D_j\cap D_l$ the restrictions must agree, so
+
+$$
+b_jt_j=b_lt_l.
+$$
+
+The two large sections have no common zero there, because the correction curves are disjoint. Thus $t_j$ is divisible by $b_l$ wherever the latter has zeros; if $b_l$ vanishes identically on a component, the equality forces $t_j=0$ there directly. The quotient is a section of class $A+A_j+A_l-S$. This class is antiample by the strict inequality $S-2A$ ample from L020. Its restriction to a projective curve has no nonzero sections. Consequently $t_j$ vanishes along every pairwise intersection. Distinct reduced intersection divisors force divisibility by their product, leaving a section of class $2A_j$ on $D_j$.
+
+Since $H^1(Y,A_j)=0$, that remaining section lifts to a section $U_j$ on $Y$. Writing $P_j=\prod_{l\ne j}a_l$, the sum
+
+$$
+\sum_j b_jP_jU_j
+$$
+
+vanishes on every correction curve and agrees with the given section on every small divisor. Because the union is reduced, this is a global lift of the original section. Hence the connecting homomorphism is zero and $P_*$ is injective.
+
+The two independent classes $h_1,h_2$ remain independent after multiplication. L022 now gives a lower bound of 22; L019 gives the upper bound of 22. Thus the actual characteristic obstruction rank is exactly 22, with precisely the six ordinary annihilator directions in its kernel. The general-position complementary disjoint complete-intersection construction cannot be a rank-20 solution. The proof does not exclude arbitrary degenerations with nonreduced small divisors, other smooth rank-two bundles, higher-rank representatives, alternative rays, or the separate equivariant route.
 
 ```text
 HC-R021: algebraic Weil component on the chosen deformation family
@@ -246,16 +276,16 @@ HC-R021: algebraic Weil component on the chosen deformation family
   -> L014/L015: exposed support / rank-one routes fail    Solve
   -> L016/L017: exact discriminant boundary               Solve
   -> L018/L019: actual rank-two bundle + 6 lifts           Solve
-  -> two mixed characteristic classes                     OPEN
   -> L020: nonsimplicity established                     Solve
   -> L021: pointwise rational isogeny bridge              Solve
-  -> L022: restriction-cokernel test (rank unevaluated)   Solve
-  -> first-order rank 20                                  OPEN
+  -> L022: restriction-cokernel test                     Solve
+  -> L023: both mixed classes independent; rank 22        Solve
+  -> different rank-20 representative / Route G           OPEN
   -> all-orders transport or an adequate alternative      OPEN
   -> algebraic Weil class on the target component         OPEN
 ```
 
-The rank-two representative changes the search from an existence problem for numerical Chern data into a specific test of an actual sheaf. It is not yet the rank-20 representative.
+The rank-two representative changes the search from an existence problem for numerical Chern data into a specific test of an actual sheaf. The general-position construction is not a rank-20 representative: L023 excludes it exactly.
 
 ## Claim boundary
 
@@ -265,7 +295,7 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 
 | Debt | Completion test |
 | --- | --- |
-| A3-MIX | Evaluate both L022 restriction-cokernel vectors; if zero, calculate both full mixed characteristic classes, including the global Ext filtration pieces |
+| A3-MIX | Negative for the general-position L018 construction by L023; test a different object or a special member outside the stated hypotheses |
 | A3-SIMPLE | Negative for the constructed family by L020; supply a substitute only if the applicable transport theorem requires simplicity |
 | A3-CM-MARK | Pointwise rational comparison supplied by L021; integral marking and global family coverage not claimed |
 | A2 | Establish the all-orders stability needed for algebraicity transport after positive first-order evidence |
@@ -273,7 +303,7 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 
 ## Trust quartet
 
-**Proved:** internally proved under the stated classical and source hypotheses: L012–L022, including the restricted construction, six object-level lifts, nonsimplicity, rational-isogeny comparison and necessary mixed test. Checked: exact finite arithmetic and protected review/readback. Open: actual evaluation of the two mixed obstruction classes, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
+**Proved:** internally proved under the stated classical and source hypotheses: L012–L023, including the restricted construction, six object-level lifts, nonsimplicity, rational-isogeny comparison and exact rank 22 for general-position Serre members. Checked: exact finite arithmetic and protected review/readback. Open: a different rank-20 object or separate equivariant route, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
 
 ## Challenge ladder
 
@@ -283,14 +313,16 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 | Exploration | Compute the trace of a commutator of finite matrices | Explain the exact contradiction over dual numbers when $c\ne0$ |
 | Fixture | Expand $D^2H,DH^2$ using the two blocks; replay the 122-piece example | Both rational coefficients agree, not merely a single degree |
 | Lemma candidate | Verify the normal determinant of an intersection of complementary divisors | Adjunction gives the required subcanonical condition |
-| Open direction | Use the relative Koszul/Čech presentation of the oriented Serre extension | Evaluate the two L022 vectors in the restriction cokernel; if zero, test the full mixed classes rather than their traces |
+| Open direction | Seek a different object or a special member not covered by L023 | Prove all eight actual annihilator relations, or establish a new exact obstruction |
 | Certification path | Package a precise claim and its dependencies for independent MATHCERT evidence when justified | No status promotion from CI or finite computations |
 
 ## First executable step
 
-The input is the oriented disjoint complete-intersection family in L018/L019 and its product section P. Compute the two L022 restriction-cokernel vectors with exact evidence. A nonzero vector excludes rank 20 for that member; two zero vectors require the remaining Ext calculation. Only vanishing of both full mixed characteristic classes would close the first-order rank test. Neither outcome alone closes all-orders transport or global family coverage.
+The general-position L018 construction has been excluded by L023. Select a genuinely different higher-rank representative, a special member outside the proven hypotheses, or the distinct equivariant route. For a proposed object, test all eight characteristic relations; for a special member, justify its relative Ext and obstruction maps rather than extrapolating from the general-position failure. A positive first-order result would still require all-orders transport and family coverage.
 
 ## Bibliography and source audit
+
+- [Exact general-position Serre rank-22 obstruction L023](https://github.com/grandchallenge/MATHSOLVE/blob/229a76ee86899511974ed9d86ed7189d9995ecab/work_packages/HC_R021_P4_SERRE_GENERAL_POSITION_RANK22.md).
 
 - [Serre bundle endomorphisms, rational-isogeny bridge and mixed restriction test L020–L022](https://github.com/grandchallenge/MATHSOLVE/blob/c4066560032f74bfc12a0c5b4c25e9e173a5b187/work_packages/HC_R021_P4_SERRE_ENDOMORPHISM_AND_MIXED_TEST.md).
 
@@ -299,6 +331,6 @@ The input is the oriented disjoint complete-intersection family in L018/L019 and
 - [Arbitrary-multiplicity local obstruction L014](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_MULTIPLICITY_TRACE_OBSTRUCTION.md), [smooth-divisor defect obstruction L015](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_DIVISOR_DEFECT_OBSTRUCTION.md).
 - Eyal Markman, [Secant sheaves on abelian n-folds with real multiplication and Weil classes on abelian 2n-folds with complex multiplication, v1](https://arxiv.org/abs/2509.23079v1), historical source lock; [v2](https://arxiv.org/abs/2509.23079v2), concordance for Question 11.2.2 and Example 11.2.7, Lemma 11.2.8.
 - E. Arrondo, *A home-made Hartshorne–Serre correspondence*, Rev. Mat. Complut. 20 (2007), 423–443; imported classical construction.
-- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/c4066560032f74bfc12a0c5b4c25e9e173a5b187/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/c4066560032f74bfc12a0c5b4c25e9e173a5b187/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7412353788).
+- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/229a76ee86899511974ed9d86ed7189d9995ecab/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/229a76ee86899511974ed9d86ed7189d9995ecab/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7412579782).
 
-**Reader's next move:** take the exact L018/L019 oriented extension and evaluate the L022 product-section restriction cokernel before computing any remaining global Ext filtration pieces. The remaining gap is now a property of a specific constructed geometric object, not just of its cohomological shadow.
+**Reader's next move:** study the L023 restriction-lifting obstruction and design a representative that does not admit the excluded general-position complementary product construction. Do not mistake an invariant Chern character for a deformable object.
