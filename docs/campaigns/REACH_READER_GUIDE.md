@@ -390,6 +390,16 @@ The same Gaussian record suffices for the actual Wick factors when the hidden se
 
 A more general test profile can detect fast oscillations that the same Gaussian observation loses. A Gaussian probe with a finer width keeps enough information for the stated rapidly decreasing profiles. That construction uses a different probe scale. [Proof and the two probe scales](https://github.com/grandchallenge/MATH-PROGRAMME/blob/38cec24f31d2cd626c6990318485be6258805ffc/research/condensed-qft/EXT-015/NONLINEAR_HIDDEN_WICK_OBSERVATION_UC225.md)
 
+### Can whole observables compose when their supports overlap?
+
+Yes on the record obtained by probing every physical field slot with a moving Gaussian. The construction joins the two inputs with independent source coordinates and applies the model's Wick contractions. Grouping several inputs in different ways gives the same result. The quantum differential obeys its usual identities on this record.
+
+[![Two panels compare Gaussian coupling of nearby pairs with forcing two positions to coincide exactly.](../assets/reach/wick-coupling-and-sharing.png)](../assets/reach/wick-coupling-and-sharing.png)
+
+*Each panel has one axis for each input position. The diagonal represents equal positions.*
+
+The distinction matters. With the actual Wick coupling, an error that is negligible in one input stays negligible in the product. In an example that directly forces both inputs to have the same source coordinate, an error can turn into a surviving contribution. The common Gaussian record keeps information about the approach to a collision even when a fixed test of the limit loses it. [Proof and the shared-coordinate example](https://github.com/grandchallenge/MATH-PROGRAMME/blob/87693f4a3306c065b163668b32285947828207e4/research/condensed-qft/EXT-015/GAUSSIAN_TESTED_QUANTUM_ALGEBRA_UC228.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
