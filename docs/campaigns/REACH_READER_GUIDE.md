@@ -380,6 +380,16 @@ Two sources can have the same total along a hidden coordinate and still respond 
 
 For the tested Wick factors, the full family of probe readings is enough to continue the calculation. It keeps the information these later operations can use, and the regularized source may still contain details the probes never detect. When a coordinate is no longer needed, it can be integrated out on that record. [Proof for the hidden-coordinate record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/96864d527f2e380d6048b8b70bd7846dac97825d/research/condensed-qft/EXT-015/HIDDEN_GAUSSIAN_WICK_RECORD_UC222.md)
 
+### What if the separation bends as the hidden coordinate moves?
+
+The same Gaussian record suffices for the actual Wick factors when the hidden separation is any fixed smooth function. This includes a curved contact where the separation touches zero without crossing it.
+
+[![One separation crosses zero and another curves back at zero. Both pass through the Gaussian's central band.](../assets/reach/hidden-wick-curved-contact.png)](../assets/reach/hidden-wick-curved-contact.png)
+
+*The blue and green curves show the separation as the hidden coordinate varies. The tinted band marks the range where the Gaussian is concentrated.*
+
+A more general test profile can detect fast oscillations that the same Gaussian observation loses. A Gaussian probe with a finer width keeps enough information for the stated rapidly decreasing profiles. That construction uses a different probe scale. [Proof and the two probe scales](https://github.com/grandchallenge/MATH-PROGRAMME/blob/38cec24f31d2cd626c6990318485be6258805ffc/research/condensed-qft/EXT-015/NONLINEAR_HIDDEN_WICK_OBSERVATION_UC225.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
