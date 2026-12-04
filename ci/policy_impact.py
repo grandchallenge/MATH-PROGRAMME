@@ -421,7 +421,7 @@ def classify_paths(
 
     if event_name == "schedule":
         changed = []
-        mode = "full_policy_sentinel" if schedule == full_cron else "unknown_schedule"
+        mode = "scheduled_policy_assurance" if schedule == full_cron else "unknown_schedule"
         unknown = [] if schedule == full_cron else [f"schedule:{schedule}"]
         shards = list(ALL_SHARDS)
     elif event_name == "workflow_dispatch":
@@ -433,9 +433,22 @@ def classify_paths(
             # Preserve the exact main-push validated-site artifact contract.
             shards = [shard for shard in ALL_SHARDS if shard in set(shards) | {"docs"}]
     pickup, erdos = queue_contract_impacts(changed, full=shards == list(ALL_SHARDS))
+    # Generic control validation/unknown-path fallback is not permission
+    # to run dormant scientific workloads. Preserve all other gates.
+    direct_oz = policy_audit.oz_direct_inputs(changed)
+    if event_name != "workflow_dispatch":
+        selected = set(shards) - {"oz"}
+        if event_name != "schedule" and direct_oz:
+            selected.add("oz")
+        shards = [shard for shard in ALL_SHARDS if shard in selected]
+    campaign_symbolic = event_name != "schedule" and (
+        direct_oz or policy_audit.oz_campaign_inputs(changed)
+        or "ci/campaign_replay_registry.json" in changed
+    )
     return {
         "event_mode": mode, "changed_paths": changed, "unknown_paths": unknown,
         "policy_shards": shards, "queue_pickup": pickup, "queue_erdos": erdos,
+        "campaign_symbolic": campaign_symbolic,
     }
 
 
@@ -581,6 +594,7 @@ def write_output(path: str | None, result: dict) -> None:
         "policy_execution_shards": json.dumps(policy_audit.execution_shards(
             result["policy_shards"], result["event_mode"], load_json(REGISTRY_PATH), ROOT
         ), separators=(",", ":")),
+        "campaign_symbolic": str(result["campaign_symbolic"]).lower(),
         "unknown_count": len(result["unknown_paths"]),
         "queue_pickup": str(result["queue_pickup"]).lower(),
         "queue_erdos": str(result["queue_erdos"]).lower(),
@@ -608,6 +622,10 @@ def validate_control() -> None:
         raise ImpactError("component schema contract drift")
     if control["classifier"]["unknown_path_behavior"] != "FULL_FANOUT":
         raise ImpactError("unknown policy path behavior must remain FULL_FANOUT")
+    if control["policy_dag"].get("scientific_replay_trigger") != "MATERIAL_CHANGE_OR_EXPLICIT_DISPATCH":
+        raise ImpactError("scientific replay trigger must be material or explicit")
+    if control["policy_dag"].get("scheduled_campaign_replay") != "REGISTRY_VALIDATION_ONLY":
+        raise ImpactError("scheduled campaign replay must be registry-only")
     if tuple(control["policy_dag"]["shards"]) != ALL_SHARDS:
         raise ImpactError("policy shard roster drift")
     if set(registry.get("shards", {})) != set(ALL_SHARDS):
