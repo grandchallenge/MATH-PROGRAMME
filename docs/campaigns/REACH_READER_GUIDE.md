@@ -410,6 +410,16 @@ Yes. Use a cover in which every finite set of field positions lies together in s
 
 Smooth cutoffs break each compact source into pieces that fit inside the cover. The overlaps keep track of how to recombine the pieces. This gives the same quantum record across all formal weights. The empty region still has the scalar vacuum, which enters the gluing calculation. [Proof for the completed gluing comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/2898eb421d47a2156dde444439f7c4024af615f2/research/condensed-qft/EXT-015/COMPLETED_WEISS_GAUSSIAN_TESTED_UC231.md)
 
+### Can finer probes recover the original rule for negligible errors?
+
+Yes. A single moving Gaussian can miss rapid changes in the source. Taking auxiliary probes at progressively narrower widths detects exactly the distinctions made by the original weak error rule. The Wick factors keep their original regulator.
+
+[![Two Gaussian probes of different widths test the same rapidly oscillating source.](../assets/reach/gaussian-widths.png)](../assets/reach/gaussian-widths.png)
+
+*The broad probe averages many oscillations. Finer probes resolve more of their variation.*
+
+The readings must satisfy a shared bound to come from one source. There is an example where every reading agrees with the next at the scales they share, yet the growth needed across all the readings is too large for any one controlled source. The theorem shows how to assemble a genuine source when the common bounds hold. [Proof and the growing-mode control](https://github.com/grandchallenge/MATH-PROGRAMME/blob/847dbd90f83b706b0f0241527f2ed28632f9e4bb/research/condensed-qft/EXT-015/BOUNDED_GAUSSIAN_OBSERVATION_TOWER_UC234.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
