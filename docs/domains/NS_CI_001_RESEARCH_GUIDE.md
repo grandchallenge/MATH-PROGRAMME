@@ -83,15 +83,15 @@ Rather than follow every Fourier mode of the fluid at once, the active research 
 
 Label the initial transverse position by $Z$ and its current position by $Y=\chi(s,Z)$. The Jacobian $J=\partial_Z\chi$ is the local ratio of current to initial length. A value below one means compression. If $F$ is the accumulated phase, $H=\partial_ZF$ measures how rapidly it changes with the original label. The actual scaled frequency in the moving physical coordinate is
 
-$
+$$
 \xi=H/J.
-$
+$$
 
 The squared amplitude $R=|A|^2$ decreases according to
 
-$
+$$
 R_s=-2\xi^2 R.
-$
+$$
 
 So two packets with the same original phase gradient may have quite different frequencies after deformation. The physical mass carried by a label is $JR\,dZ$, not just $R\,dZ$. This distinction is the heart of the latest result.
 
@@ -103,9 +103,9 @@ A frequency moment is a weighted average of frequency powers: the second moment 
 
 When the initial phase vanishes, the coupled equations yield an exact ledger:
 
-$
+$$
 C_2^-=Q_2(S)+C_2^+-P_{\rm tot}+2D_4.
-$
+$$
 
 Read the left side as accumulated compression weighted by the second-moment density. On the right, its effect can appear as terminal second-moment growth, compensating expansion, a signed phase source, or fourth-moment damping. Compression is accounted for, but no individual channel is forced to pay the desired physical selector cost. A balance identity is not yet a lower bound.
 
@@ -119,9 +119,9 @@ The exact abstract countermodel puts mass $L^{-4}$ at frequency $L$ and the rest
 
 A sixth moment penalizes the distant tail even more strongly. With positive integrated fourth moment and uniformly bounded sixth moment, Cauchy–Schwarz gives
 
-$
+$$
 D_4^2\le D_2D_6.
-$
+$$
 
 Thus $D_4\ge d>0$ and $D_6\le K$ force $D_2\ge d^2/K$. With upper mass control, the protected proof then extracts a time set of positive measure and an annulus containing a fixed positive amount of mass. The proof gives explicit bounds, not just a qualitative compactness claim.
 
@@ -131,9 +131,9 @@ Where might the required sixth-moment bound come from? The fourth-moment evoluti
 
 A vector whose length becomes very small can change direction abruptly, even when its components are smooth. But if the carrier is a nonvanishing trigonometric polynomial of finite degree $m$, its normalized direction $e=b/|b|$ cannot turn indefinitely around the sphere. Counting intersections with planes through the origin gives
 
-$
+$$
 \int_0^{2\pi}|e'|\,dY\le2\pi m.
-$
+$$
 
 Combining this with the angular-gradient identity gives a denominator-free weighted cubic-strain bound using $|b|^2$. An exact elliptically polarized periodic NSE shear shows that weaker powers of carrier amplitude cannot generally replace the square in this bound. The field's energy can stay bounded while its direction changes arbitrarily fast near a small amplitude.
 
@@ -145,15 +145,15 @@ If a spring is compressed and released repeatedly, the sum of the compression di
 
 The intrinsic amplitude law gives a better sufficient condition. Define the phase-amplification envelope
 
-$
+$$
 \mathcal V(Z)=\sup_{s\le S}\frac{|H(s,Z)|^4}{J(s,Z)^3}.
-$
+$$
 
 Because amplitude is only lost, the total sixth-moment damping plus the terminal fourth moment obeys
 
-$
+$$
 Q_4(S)+2D_6\le\int R(0,Z)\mathcal V(Z)\,dZ.
-$
+$$
 
 A smooth alternating compression–expansion scalar model makes the point exact. The instantaneous strain and occupation excess can diverge, while its frame tends to the identity, phase mixing stays nondegenerate and $D_6$ remains bounded. This shows why the absolute occupation budget is sufficient but not necessary. It is a model counterexample, not an actual selected whole-space NSE trajectory.
 
@@ -184,17 +184,17 @@ The smooth construction has bounded transport speed and a small phase source. Th
 
 There is a possible way forward. If $N$ is the base frequency, $h$ is the small critical-scale parameter and $\nu$ is viscosity, the L5-49 scaling suggests the escaping frequency and its duration are
 
-$
+$$
 \lambda_{\rm escape}\asymp\frac{N}{h\varepsilon},
 \qquad
 \Delta t\asymp\frac{h^2\varepsilon^2}{\nu N^2}.
-$
+$$
 
 Doubling frequency and quartering residence time leave the squared-frequency cost unchanged. Indeed,
 
-$
+$$
 \lambda_{\rm escape}^2\Delta t\asymp\frac1\nu.
-$
+$$
 
 But this becomes a genuine selector cost only if an actual physical frequency shell exceeds its viscous-scale amplitude threshold. As compression increases, the available mass decreases and the possible number of Fourier modes increases. An amplitude threshold cannot be inferred just from the frequency or its fourth moment.
 
@@ -209,7 +209,7 @@ Authority is `DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md`; LI
 
 ## 6. Debt audit
 
-Open debt includes the restricted A2 estimate, selected whole-space packet extraction, control of expansion and signed phase production, uniform finite-$h$ moment transfer, actual LP threshold reconstruction at fixed or escaping scales, non-overlapping episode selection, and the continuation/correspondence interfaces for the exact target class. The universal critical-integral estimate remains open.
+Open debt includes the restricted A2 estimate, selected whole-space packet extraction, control of expansion and signed phase production, uniform finite $h$ moment transfer, actual LP threshold reconstruction at fixed or escaping scales, non-overlapping episode selection, and the continuation/correspondence interfaces for the exact target class. The universal critical-integral estimate remains open.
 
 ## 7. Claim boundary
 
