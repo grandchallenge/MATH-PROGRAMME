@@ -51,6 +51,8 @@
     ],
     "final_aggregator": "validate-json",
     "full_policy_sentinel_cron": "43 8 * * *",
+    "scientific_replay_trigger": "MATERIAL_CHANGE_OR_EXPLICIT_DISPATCH",
+    "scheduled_campaign_replay": "REGISTRY_VALIDATION_ONLY",
     "irrelevant_shard_behavior": "VERIFIED_NO_OP",
     "protected_main_docs_build_required": true
   },

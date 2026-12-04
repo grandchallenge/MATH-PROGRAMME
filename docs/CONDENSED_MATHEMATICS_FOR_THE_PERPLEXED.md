@@ -448,17 +448,33 @@ where both $P_i$ are sums of free-solid objects.
 
 - For every such sum $P$, all positive extension groups $\mathrm{Ext}^n(F_T,P)$ vanish. The argument uses the actual Stonean cover resolution: a map from a compact free probe into a coproduct factors through a finite subsum. Coordinatewise extension then assembles into extension into the entire coproduct, and dimension shifting supplies higher-degree vanishing.
 
-The remaining formal task is correspondingly sharper. Write $K$ for a kernel of a map between two such generator sums. It is sufficient to prove
+### Ext vanishing for generator sums
+
+The next calculation has now been checked in Lean. For every profinite $T$ and every generator sum $P$ (at the formalized universe size), we have
 
 $$
-\mathrm{Ext}^i(G_T,P)=0\quad(i=1,2),
-\qquad
-\mathrm{Ext}^3(F_T,K)=\mathrm{Ext}^3(G_T,K)=0.
+\mathrm{Ext}^n(F_T,P)=\mathrm{Ext}^n(G_T,P)=0
+\qquad(n>0).
 $$
 
-Indeed, two successive short exact sequences associated with the presentation reduce degree-one vanishing into an arbitrary solid object to these degree-bounded tests. Once they are supplied, the checked exact-sequence arguments give general ambient cokernel and extension closure and an abelian-category structure.
+The key is finite **target** support. A higher extension class from a free condensed object on a compact Hausdorff space into a generator sum is represented on finitely many summands. The proof follows the exact profinite-cover Čech resolution and its connecting maps down to an ordinary morphism; finite support there follows from compact free probes. This permits a rigorous transfer of scalar calculations without assuming that arbitrary derived Hom commutes with sums.
 
-Clausen and Scholze's established theorem gives a stronger derived comparison; see [Lectures on Condensed Mathematics, Theorem 5.8 and Lemmas 5.9–5.10](https://people.mpim-bonn.mpg.de/scholze/Condensed.pdf). Our formal reconstruction has reached the sufficient criterion, not yet its unrestricted discharge. See the [mathematical record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_SOLID_EXACT_CLOSURE_002.md).
+Using the actual Breen–Deligne resolution, the circle-product calculation gives vanishing in degrees at least two. Connected real boxes give the real-product calculation in all degrees. The genuine real–circle sequence then transfers the result to the integer products representing $G_T$:
+
+$$
+0\longrightarrow \mathbb Z^I\longrightarrow \mathbb R^I
+\longrightarrow (\mathbb R/\mathbb Z)^I\longrightarrow 0.
+$$
+
+The **sole remaining sufficient degree-bounded criterion** for ordinary abelian closure is now
+
+$$
+\mathrm{Ext}^3(F_T,\ker d)=\mathrm{Ext}^3(G_T,\ker d)=0
+$$
+
+for every map $d$ between generator sums. The earlier presentation and dimension-shift arguments then establish the ambient cokernel and extension closures. This last kernel calculation is not yet proved: vanishing for the terms alone does not imply vanishing for an arbitrary unbounded complex.
+
+See the [new formal record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_GENERATOR_SUM_ACYCLIC_003.md), the [preceding exact-closure record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_SOLID_EXACT_CLOSURE_002.md), and [Clausen and Scholze, Lectures on Condensed Mathematics, Theorem 5.8, Lemma 5.10 and Lecture VI](https://people.mpim-bonn.mpg.de/scholze/Condensed.pdf).
 
 ## 8. From solid to liquid: why analysis needs estimates
 

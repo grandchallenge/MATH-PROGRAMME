@@ -156,7 +156,7 @@ def test_verified_effective_merge_scope() -> None:
         ] == routed["policy_shards"]
         assert impact.classify_paths(["ci/policy_impact.py"], event_name="pull_request")[
             "policy_shards"
-        ] == list(impact.ALL_SHARDS)
+        ] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
 
 
 def main() -> int:
@@ -328,11 +328,11 @@ def main() -> int:
         assert routed["unknown_paths"] == []
         assert not routed["queue_pickup"] and not routed["queue_erdos"]
         hostile = impact.classify_paths([lean_source, "unregistered-domain/unknown.lean"], event_name=event)
-        assert hostile["policy_shards"] == list(impact.ALL_SHARDS)
+        assert hostile["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
         assert hostile["unknown_paths"] == ["unregistered-domain/unknown.lean"]
         assert hostile["queue_pickup"] and hostile["queue_erdos"]
         control = impact.classify_paths([lean_source, "ci/policy_impact.py"], event_name=event)
-        assert control["policy_shards"] == list(impact.ALL_SHARDS)
+        assert control["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
     # Exact transition guard: unknown *new* Python test modules cannot enter
     # protected source unnoticed merely by falling back to full fanout.
     impact.validate_new_test_routing(["tests/test_oai26_compendium.py"])
@@ -363,7 +363,7 @@ def main() -> int:
     # Existing unclassified paths retain the original conservative fallback.
 
     unknown_test = impact.classify_paths(["tests/test_new_unclassified_research.py"])
-    assert unknown_test["policy_shards"] == list(impact.ALL_SHARDS)
+    assert unknown_test["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
     assert unknown_test["unknown_paths"] == ["tests/test_new_unclassified_research.py"]
 
     req = impact.classify_paths(["requirements/policy.txt"])
@@ -385,11 +385,11 @@ def main() -> int:
     assert not runner_control["unknown_paths"]
 
     classifier_control = impact.classify_paths(["ci/policy_impact.py", "ci/test_policy_impact.py"])
-    assert classifier_control["policy_shards"] == list(impact.ALL_SHARDS)
+    assert classifier_control["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
     assert not classifier_control["unknown_paths"]
 
     formal_control = impact.classify_paths(["ci/formal_validation.py"])
-    assert formal_control["policy_shards"] == list(impact.ALL_SHARDS)
+    assert formal_control["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
 
     visual = impact.classify_paths(["tools/render_visual_pedagogy_batch3_svg_candidates.py"])
     assert visual["policy_shards"] == ["core", "contracts", "docs"]
@@ -397,10 +397,10 @@ def main() -> int:
     assert not visual["unknown_paths"]
 
     full = impact.classify_paths([".github/workflows/ci.yml"])
-    assert full["policy_shards"] == list(impact.ALL_SHARDS)
+    assert full["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
 
     unknown = impact.classify_paths(["brand-new-policy-domain/data.bin"])
-    assert unknown["policy_shards"] == list(impact.ALL_SHARDS)
+    assert unknown["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
     assert unknown["unknown_paths"]
 
     assert impact.normalize_paths(["./docs/x.md"]) == ["docs/x.md"]
@@ -416,17 +416,36 @@ def main() -> int:
     sentinel = impact.classify_paths(
         [], event_name="schedule", schedule=control["policy_dag"]["full_policy_sentinel_cron"]
     )
-    assert sentinel["event_mode"] == "full_policy_sentinel"
-    assert sentinel["policy_shards"] == list(impact.ALL_SHARDS)
+    assert sentinel["event_mode"] == "scheduled_policy_assurance"
+    assert sentinel["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
 
     unknown_schedule = impact.classify_paths([], event_name="schedule", schedule="17 */6 * * *")
     assert unknown_schedule["event_mode"] == "unknown_schedule"
-    assert unknown_schedule["policy_shards"] == list(impact.ALL_SHARDS)
+    assert unknown_schedule["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
 
     manual = impact.classify_paths([], event_name="workflow_dispatch")
     assert manual["event_mode"] == "manual_full"
     assert manual["policy_shards"] == list(impact.ALL_SHARDS)
 
+    assert not sentinel["campaign_symbolic"]
+    assert not unknown_schedule["campaign_symbolic"]
+    for event in ("pull_request", "merge_group", "push"):
+        for paths in (
+            ["ci/policy_impact.py"],
+            ["docs/erdos/0001.md"],
+            ["campaigns/birch_swinnerton_dyer/README.md"],
+            ["unregistered-domain/unknown.bin"],
+        ):
+            routed = impact.classify_paths(paths, event_name=event)
+            assert "oz" not in routed["policy_shards"], routed
+            assert not routed["campaign_symbolic"], routed
+        routed = impact.classify_paths(["tests/test_oz_rt_bz_t3_011_g.py"], event_name=event)
+        assert "oz" in routed["policy_shards"] and routed["campaign_symbolic"]
+        routed = impact.classify_paths(["campaigns/odd_zeta/OZ_RT_BZ_T3_010/t3_011_g.py"], event_name=event)
+        assert "campaigns" in routed["policy_shards"] and routed["campaign_symbolic"]
+        assert "oz" not in routed["policy_shards"]
+        routed = impact.classify_paths(["requirements/oz_source_revision_delta.txt"], event_name=event)
+        assert "oz" in routed["policy_shards"] and routed["campaign_symbolic"]
     # A verified empty delta is distinct from a missing/malformed event:
     # the latter is rejected before classification.
     merge_group = impact.classify_paths([], event_name="merge_group")
@@ -445,7 +464,7 @@ def main() -> int:
         assert roster["queue_pickup"] and roster["queue_erdos"]
         for paths in (["unknown-domain/file.bin"], ["ci/policy_impact.py"]):
             full = impact.classify_paths(paths, event_name=event)
-            assert full["policy_shards"] == list(impact.ALL_SHARDS)
+            assert full["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
             assert full["queue_pickup"] and full["queue_erdos"]
     for full in (sentinel, unknown_schedule, manual):
         assert full["queue_pickup"] and full["queue_erdos"]
