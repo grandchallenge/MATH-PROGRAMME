@@ -692,11 +692,12 @@
       "source_issue_live_state": "OPEN_RETURNED",
       "literature_status_current": "SPECIAL_VERIFIABLE_OPEN__BOUNDED_EXTERNAL_FORMAL_SOURCE_NOT_REPLAYED",
       "scope": "SOURCE_PROOF_OR_BOUNDED_RESULT",
-      "triage_decision": "PENDING",
+      "triage_decision": "SELECTED_WITH_MANIFEST",
       "existing_proof_issue": null,
       "prior_work_to_reconcile": [
-        "https://github.com/grandchallenge/MATHSOLVE/blob/ca2d034eef13b004cce817f013f3f3b7e8746a50/contributions/ERDOS-OPEN-001/CATALOGUE_LOCAL_REPLAY_001/REVIEW_HANDOFF.md",
-        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2515"
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2515#issuecomment-6376968066",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1276#issuecomment-6376970724",
+        "https://github.com/grandchallenge/MATHSOLVE/pull/1052"
       ],
       "stage_work_items": {
         "A": {
@@ -710,7 +711,8 @@
             "governance/erdos_proof_verification/evidence/0007/A_SOURCE_SCOPE_RECONCILIATION_001.json",
             "governance/erdos_proof_verification/evidence/0007/A_SOURCE_AND_DRIFT_REVIEW_001.md",
             "governance/erdos_proof_verification/evidence/0007/A_RETURN_BINDING_001.json",
-            "governance/erdos_proof_verification/evidence/0007/A_PROTECTED_CUSTODY_BINDING_001.json"
+            "governance/erdos_proof_verification/evidence/0007/A_PROTECTED_CUSTODY_BINDING_001.json",
+            "governance/erdos_proof_verification/evidence/0007/A_CLAIM_RELEASE_001.json"
           ],
           "source_lock_receipt": "governance/erdos_proof_verification/evidence/0007/A_SOURCE_SCOPE_RECONCILIATION_001.json",
           "semantic_equivalence_receipt": "governance/erdos_proof_verification/evidence/0007/A_SOURCE_AND_DRIFT_REVIEW_001.md",
@@ -772,7 +774,8 @@
       "closure_status": "IN_PROGRESS",
       "mathcert_status": "NOT_SUBMITTED",
       "certification_ref": null,
-      "closure_evidence_refs": []
+      "closure_evidence_refs": [],
+      "triage_reason": "governance/erdos_proof_verification/triage/0007.json"
     },
     {
       "problem_id": 8,
