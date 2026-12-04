@@ -8,8 +8,8 @@ description: An illustrated reader guide to collision information, renormalizati
 
 [Download the illustrated reader guide (PDF)](../assets/reach-reader-guide.pdf)
 
-!!! note "Research status · 3 December 2026"
-    The proofs cover the declared one-dimensional Gaussian/Wick model and its controlled singular kernels. They give a renormalized quantum structure, a liquid model that retains collision information, completed gluing, and effective gluing of complete coefficient systems on the affine overlaps and across Weiss covers of physical regions. The original support-stage equivalence fails in ZFC. The original strong completion criterion remains unmet.
+!!! note "Research status · 4 December 2026"
+    The proofs cover the declared one-dimensional Gaussian/Wick model and its controlled singular kernels. They give a renormalized quantum structure, a liquid model that retains collision information, completed gluing, and effective gluing across Weiss covers. An explicit quantum model now preserves every collision class of the controlled sources and supports Wick products across overlapping regions. The original support-stage equivalence fails in ZFC. The original strong completion criterion remains unmet.
 
 ## What happens when two slots meet?
 
@@ -489,6 +489,16 @@ Yes, on a connected interval with controlled smooth parameter families. Test eac
 *Four field slots give 33 independent moment classes over the retained scalar. The five groupings shown here supply all of them.*
 
 The proof integrates along each group's center. It checks that this integration cannot create a new collision between two distinct centers. The check lets us use those integrals directly on the observed source. [Proof of the all-weight collision comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/48f06b5c971200106961481e741585fbbac80791/research/condensed-qft/EXT-015/PARTITIONWISE_GAUSSIAN_MOMENT_COMPARISON_UC255.md)
+
+### Can we compose overlapping calculations and keep all the collision classes?
+
+Yes. There is a concrete class of quantum records closed under the Wick product even when their physical supports overlap. Every collision class of the larger controlled model has a representative in it. The center of each true collision can vary independently of the centers in the other input.
+
+[![Two compact center profiles overlap on a physical line. Their possible pairs of center positions form a two-dimensional region with a marked coincidence line.](../assets/reach/overlap-independent-collision-centers.png)](../assets/reach/overlap-independent-collision-centers.png)
+
+*The coincidence line marks equal positions. The two independent center coordinates remain available to the Wick calculation.*
+
+The model uses smooth compact profiles on the centers and keeps the singularity in the derivatives across each collision. It computes all the original collision classes. The older, stricter demand for a product acting on every raw moving-source representative is obstructed. [Proof for the overlap-closed model](https://github.com/grandchallenge/MATH-PROGRAMME/blob/d3310beddbfc4d1eb84f229d9597e12be5ea3c2e/research/condensed-qft/EXT-015/OVERLAP_COHOMOLOGY_SMOOTH_CENTER_CORE_UC258.md)
 
 ## Where the original programme stands
 

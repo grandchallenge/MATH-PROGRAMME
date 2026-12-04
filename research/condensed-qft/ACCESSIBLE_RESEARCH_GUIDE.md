@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC255, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC258, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -266,6 +266,8 @@ The true pair diagonal at total weight two retains all three center moment class
 A marked Wick contraction deletes its two labels from the actual retained partition. This gives the crossing of two true pairs, and the same argument gives all unary Wick operations and legal separated Wick composition on the separately observed images. [Partitionwise Wick descent](EXT-015/PARTITIONWISE_GAUSSIAN_WICK_CONTRACTION_UC252.md)
 
 In the old joint center graph the compact primitive preserves normal regularity for each pair of distinct centers. The moment comparison therefore descends separately in every genuine Gaussian-tested collision partition and preserves the full quantum cohomology at every weight. [All collision moments](EXT-015/PARTITIONWISE_GAUSSIAN_MOMENT_COMPARISON_UC255.md)
+
+Smooth compact joint center kernels over the actual vacuum yield an explicit cochain model closed under overlapping products after Wick transport. Its inclusion preserves the complete collision moment cohomology and the existing separated products on all physical opens. [Overlap-closed collision model](EXT-015/OVERLAP_COHOMOLOGY_SMOOTH_CENTER_CORE_UC258.md)
 
 
 
