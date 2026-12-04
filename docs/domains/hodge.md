@@ -8,7 +8,7 @@ Many geometric shapes can be described using algebraic equations. The Hodge conj
 
 This is a question about a precise class of complex algebraic varieties and rational-number coefficients. Changing those conditions can turn the conjecture into a different statement.
 
-GCL has progressed from source normalization to a restricted algebraicity-transport programme. It has constructed a rank-two bundle with the desired source Chern character on a squareclass-preserving auxiliary ray and proved six of eight first-order obstruction relations. **What remains uncertain:** the two mixed relations, simplicity, the marked-family bridge and all-orders transport; no new case of the Hodge conjecture has been proved by this programme.
+GCL has progressed from source normalization to a restricted algebraicity-transport programme. It has constructed a rank-two bundle with the desired source Chern character on a squareclass-preserving auxiliary ray and proved six of eight first-order obstruction relations. **What remains uncertain:** the two mixed relations and all-orders transport, including global family coverage; no new case of the Hodge conjecture has been proved by this programme.
 
 ## Detailed research record
 
@@ -34,7 +34,7 @@ The campaign preserves the rational Hodge conjecture exactly. Integral variants,
 
 ## Programme posture
 
-The restricted internal research target is HC-R021-A8-CM4-C2, the selected Hodge-generic Weil-type abelian-eightfold component. Current L018/L019 construct an indecomposable rank-two source bundle with six genuine first-order lifts, narrowing the obstruction rank to 20–22. The construction preserves the abstract CM field by square scaling of the secant parameter; the exact marked polarized component, mixed vanishing and simplicity remain open. A reformulation is accepted only when category, coefficients, cycle-class map and quantifiers are preserved.
+The restricted internal research target is HC-R021-A8-CM4-C2, the selected Hodge-generic Weil-type abelian-eightfold component. Current L018/L019 construct an indecomposable rank-two source bundle with six genuine first-order lifts, narrowing the obstruction rank to 20–22. L020 shows that this bundle is unstable and nonsimple (although indecomposable). L021 supplies a pointwise rational-isogeny bridge under square scaling of the secant parameter. L022 isolates two section-dependent restriction-cokernel vectors whose rank has not yet been evaluated. Integral marking and global family coverage remain distinct from that bridge. A reformulation is accepted only when category, coefficients, cycle-class map and quantifiers are preserved.
 
 ## Canonical artifacts
 
