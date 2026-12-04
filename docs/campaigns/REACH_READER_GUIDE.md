@@ -8,8 +8,8 @@ description: An illustrated reader guide to collision information, renormalizati
 
 [Download the illustrated reader guide (PDF)](../assets/reach-reader-guide.pdf)
 
-!!! note "Research status · 3 December 2026"
-    The proofs cover the declared one-dimensional Gaussian/Wick model and its controlled singular kernels. They give a renormalized quantum structure, a liquid model that retains collision information, completed gluing, and effective gluing of complete coefficient systems on the affine overlaps and across Weiss covers of physical regions. The original support-stage equivalence fails in ZFC. The original strong completion criterion remains unmet.
+!!! note "Research status · 4 December 2026"
+    The proofs cover the declared one-dimensional Gaussian/Wick model and its controlled singular kernels. They give a renormalized quantum structure, a liquid model that retains collision information, completed gluing, and effective gluing across Weiss covers. An explicit quantum model now preserves every collision class of the controlled sources and supports Wick products across overlapping regions. The original support-stage equivalence fails in ZFC. The original strong completion criterion remains unmet.
 
 ## What happens when two slots meet?
 
@@ -449,6 +449,56 @@ The records can distinguish a collision from independent slots at every probe wi
 *This is a diagram of the supports. Both axes give physical positions.*
 
 The comparison accounts for the difference at every weight on one interval. At weight two the earlier graph has three additional classes coming from the pair collision. To keep those classes in a tested model, the next question is whether we can read the actual collision part separately and still apply the Wick rules. [Proof of the collision-class comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/40ef3bc8490e496e049ec7d0337e8a97864684bd/research/condensed-qft/EXT-015/OLDER_COLLISION_CLASSES_AMBIENT_COMPARISON_UC243.md)
+
+### Can we read the fine detail of a known collision separately?
+
+Yes. When the source belongs to a specified collision, its finitely many derivatives across the collision produce distinct Gaussian profiles. Tests across the collision can isolate each profile. What remains is an ordinary Gaussian reading along the collision line.
+
+[![A test crosses a known collision line. Three distinct profiles show a Gaussian and its first two derivatives.](../assets/reach/collision-normal-tests.png)](../assets/reach/collision-normal-tests.png)
+
+*The profiles illustrate how the first three contributions can be read separately. The proof works for any fixed finite number of derivatives.*
+
+The extraction preserves the original rule for errors at this probe width. The need to specify the collision is real. A sufficiently thin smooth layer can represent the same ambient class as an exact collision. [Proof of the extraction and the thin-layer example](https://github.com/grandchallenge/MATH-PROGRAMME/blob/62684201e635f46eeb2720d4e491f496ed194fe7/research/condensed-qft/EXT-015/FINITE_NORMAL_JET_GAUSSIAN_OBSERVATION_UC246.md)
+
+### Do the three pair-collision classes survive the quantum rules?
+
+Yes, in the separately observed two-slot diagonal sector. Three moments along the collision line distinguish its classes. At every auxiliary probe width all three survive, and the direct Wick contraction still lands in the same scalar vacuum.
+
+[![Three graphs show the constant, linear and quadratic tests used along a pair collision.](../assets/reach/pair-collision-moments.png)](../assets/reach/pair-collision-moments.png)
+
+*These tests measure the total, first moment and second moment along the collision line.*
+
+The calculation uses the actual Gaussian and propagator from the free field. It checks the source with one true pair and the vacuum it contracts into. [Proof for the three pair-collision classes](https://github.com/grandchallenge/MATH-PROGRAMME/blob/1dc43ba40fae9afedcf67d12ae438759149c229d/research/condensed-qft/EXT-015/PAIR_DIAGONAL_QUANTUM_GAUSSIAN_CLASSES_UC249.md)
+
+### What happens when a contraction crosses two collisions?
+
+Start with two genuine pairs of slots. A Wick contraction that uses one slot from each pair leaves two independent slots. A contraction inside one pair leaves the other pair intact. The distinction persists even when the remaining slots lie close to each other.
+
+[![A four-slot diagram compares a contraction across two collision pairs with a contraction inside the first pair.](../assets/reach/crossing-wick-contraction.png)](../assets/reach/crossing-wick-contraction.png)
+
+*Gold marks the two slots the contraction removes. The colored connections show which surviving slots still belong to a true pair.*
+
+The proof works for every finite collision partition. The operation restricts the actual partition to its surviving slots and respects the rule for negligible Gaussian errors on that output. Thus the separate collision records retain the quantum differential and the Wick product for separated regions. [Proof of the crossing and general deletion rule](https://github.com/grandchallenge/MATH-PROGRAMME/blob/22caa284d3bf4e3e66c99980b3b04e596d407f41/research/condensed-qft/EXT-015/PARTITIONWISE_GAUSSIAN_WICK_CONTRACTION_UC252.md)
+
+### Does separate testing keep every collision class?
+
+Yes, on a connected interval with controlled smooth parameter families. Test each genuine collision grouping separately. The resulting quantum calculation keeps all the old moment classes.
+
+[![Five drawings show the possible groupings of four slots. Their moment counts are five, eight, six, nine and five.](../assets/reach/four-slot-collision-moments.png)](../assets/reach/four-slot-collision-moments.png)
+
+*Four field slots give 33 independent moment classes over the retained scalar. The five groupings shown here supply all of them.*
+
+The proof integrates along each group's center. It checks that this integration cannot create a new collision between two distinct centers. The check lets us use those integrals directly on the observed source. [Proof of the all-weight collision comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/48f06b5c971200106961481e741585fbbac80791/research/condensed-qft/EXT-015/PARTITIONWISE_GAUSSIAN_MOMENT_COMPARISON_UC255.md)
+
+### Can we compose overlapping calculations and keep all the collision classes?
+
+Yes. There is a concrete class of quantum records closed under the Wick product even when their physical supports overlap. Every collision class of the larger controlled model has a representative in it. The center of each true collision can vary independently of the centers in the other input.
+
+[![Two compact center profiles overlap on a physical line. Their possible pairs of center positions form a two-dimensional region with a marked coincidence line.](../assets/reach/overlap-independent-collision-centers.png)](../assets/reach/overlap-independent-collision-centers.png)
+
+*The coincidence line marks equal positions. The two independent center coordinates remain available to the Wick calculation.*
+
+The model uses smooth compact profiles on the centers and keeps the singularity in the derivatives across each collision. It computes all the original collision classes. The older, stricter demand for a product acting on every raw moving-source representative is obstructed. [Proof for the overlap-closed model](https://github.com/grandchallenge/MATH-PROGRAMME/blob/d3310beddbfc4d1eb84f229d9597e12be5ea3c2e/research/condensed-qft/EXT-015/OVERLAP_COHOMOLOGY_SMOOTH_CENTER_CORE_UC258.md)
 
 ## Where the original programme stands
 

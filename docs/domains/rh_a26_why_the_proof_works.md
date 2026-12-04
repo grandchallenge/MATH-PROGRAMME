@@ -376,7 +376,7 @@ $$
 
 The real part of the quadratic form $B$ is strictly positive away from zero, forced by the same uniform majorant. Whitening this real part and diagonalizing the imaginary part reduce the limiting integral to a product of nonzero one-dimensional complex Gaussian integrals. Compact Schur orthogonality turns this scalar nonvanishing into the required vector-integral witness for every sufficiently large integer $t$.
 
-The interlacing walk from this seed to the arithmetic parameter preserves the cross-sign gaps and avoids the forbidden half-integer midpoints. However, nonvanishing survives that walk only if the actual Capelli unit-shift implications hold. The next section reconstructs their evaluation, quotient and analytic arguments, retaining the source K-type shift lemmas as premises. This is a reconstruction of the seed, not yet of the final Bessel nonvanishing theorem.
+The interlacing walk from this seed to the arithmetic parameter preserves the cross-sign gaps and avoids the forbidden half-integer midpoints. However, nonvanishing survives that walk only if the actual Capelli unit-shift implications hold. The next section reconstructs their evaluation, quotient and analytic arguments, initially retaining the source K-type shift lemmas as premises; these are reconstructed below.
 
 ### B continued. Why Capelli cofactors preserve nonvanishing
 
@@ -396,7 +396,7 @@ $$
 
 This is exactly what the interlacing walk keeps away from zero. The selected tensor therefore has nonzero period. The period-null space is Lie-invariant, and the source's shifted highest-line and quotient-highest-type lemmas ensure the shifted lowest type survives this null space. A square-integrable reproducing identity then recovers a nonzero period of a translated shifted reference coefficient.
 
-The analytic estimates are essential. The polynomial logarithm bounds nilpotent Haar sublevels, and a compactly supported kernel fixing the lowest compact type transfers differentiation to the kernel without sacrificing decay. These bounds justify differentiation and the final Fubini interchange. Both shift implications are thus reconstructed relative to the source K-type lemmas and the earlier rigidity results. The walk now reaches BesselNZ at the target parameter in this scope. The next section reconstructs geometric transport to BesselAll and identification with the actual Bessel data; the retained K-type premises remain in force.
+The analytic estimates are essential. The polynomial logarithm bounds nilpotent Haar sublevels, and a compactly supported kernel fixing the lowest compact type transfers differentiation to the kernel without sacrificing decay. These bounds justify differentiation and the final Fubini interchange. Both shift implications are thus reconstructed relative to the source K-type lemmas and the earlier rigidity results. The walk now reaches BesselNZ at the target parameter in this scope. The next section reconstructs geometric transport to BesselAll and identification with the actual Bessel data; the K-type premises are discharged in the subsequent highest-weight argument.
 
 ### B continued. Why the witness survives a change of Bessel data
 
@@ -416,7 +416,49 @@ $$
 
 The positive constant is the reciprocal product of the two Haar normalization factors. Changing the Cayley map and the realization of the lowest compact type also preserves the witness. A nonzero vector in an irreducible compact type spans the whole type under compact translates. If all diagonal periods for that vector vanished, bi-compact covariance and sesquilinearity would force every pair of coefficient vectors to give zero. This contradicts the witness.
 
-Finally the previous rigidity and normalized coefficient identity apply to the actual discrete series at the arithmetic parameter. The GapBig inequality supplies all the required gap margins. Evaluation of the actual operator-valued integral on a suitable compact test vector gives the nonzero transported period, so the operator itself is nonzero. This establishes the source BesselNVG conclusion relative to the retained K-type shift premises. It is not an assertion of gap-free nonvanishing or of certification of RH.
+Finally the previous rigidity and normalized coefficient identity apply to the actual discrete series at the arithmetic parameter. The GapBig inequality supplies all the required gap margins. Evaluation of the actual operator-valued integral on a suitable compact test vector gives the nonzero transported period, so the operator itself is nonzero. This establishes the source BesselNVG conclusion with the K-type premises discharged in the next section. It is not an assertion of gap-free nonvanishing or of certification of RH.
+
+### B continued. Why the shifted lowest type is forced
+
+The [K-type reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/686) discharges the remaining four shift premises. A Casimir eigenvalue by itself is not enough to distinguish representations: different weight vectors can have the same squared length. We need both an algebraic direction constraint and a length constraint.
+
+The holomorphic scalar model starts with a vector annihilated by all lower-triangular generators. Tensoring with the standard representation gives a descending flag, with one distinct Euler eigenvalue at each step. In its selected eigenspace every weight is obtained from the shifted starting weight by adding positive roots; the starting weight space has dimension at most one. A compact-equivariant free-word construction transfers this restriction to the material representation. The key is not that one scalar evaluation is injective, but that vanishing on a compact-stable subspace forces all differentiated matrix coefficients to vanish by the compact averaging formula. Signed reversal of the indices gives the dual shift.
+
+Every nonzero unitary image of the selected tensor contains a compact highest type. A polynomial spectral projection shows that the search can start from the finite tensor of the original lowest type. Among types with bounded weight prefix sums, choose one of minimum nonnegative root height. A negative first-layer component would give another highest type of strictly smaller height, contradicting minimality. Hence the negative first-layer sector vanishes. The earlier Fock-Dirac argument now fixes its Casimir without assuming it is already the desired lowest type.
+
+Let the intended shifted parameter be $\lambda^*=\lambda\pm e_s$. The cone constraint writes the candidate as $\ell=\lambda^*+\beta$, with $\beta$ a nonnegative integral sum of positive roots. Both Casimirs agree, so
+
+$$
+0=2\langle\lambda^*,\beta\rangle+\|\beta\|^2.
+$$
+
+Strict decreasing order makes the first term nonnegative. Consequently $\beta=0$. The desired shifted type exists in every nonzero intertwining image, and its source highest line is unique. This is what makes the earlier Capelli quotient-survival argument work. Combined with the Gaussian seed, nonresonant walk, analytic estimates and actual-data transport, it reconstructs BesselNVG under its stated large-gap assumptions. The next work concerns the passage from local Bessel data to the global arithmetic estimates, not another proof of the same nonvanishing statement.
+
+### B continued. Why the nonzero Bessel packet has finite mass
+
+The [packet reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/688) answers a different question from nonvanishing: does the nonzero local function have finite mass, and can its defining integral be safely interchanged with reproducing kernels?
+
+The nilpotent subgroup has an explicit block chart. In a paired basis the free coordinates are the strictly upper entries of a unitriangular block A, a rectangular block B, and a skew-Hermitian block K. Unitarity forces every other block. The inverse chart recovers K from the skew part of the product of two matrix blocks. Its coordinates therefore grow at most quadratically in the operator norm, not with the degree of a matrix logarithm.
+
+Left multiplication acts as successive translations of these coordinates, with earlier coordinates determining each translation. Its real Jacobian is one, so ordinary coordinate volume gives Haar measure up to a positive constant. If the real dimension is d and the prescribed exponent is $N_H=4n^2\sqrt{2(r+1)}$, the inverse bound is
+
+$$
+1+\|\Phi^{-1}(m)\|_\infty\le(r+2)\|m\|^2.
+$$
+
+Since $N_H/2>d$, the inverse power of the matrix norm is integrable. The coarser logarithmic coordinates used earlier would not alone suffice at this exponent.
+
+A compact kernel reproducing the lowest-type vector turns its weighted coefficient integral into a pointwise inverse-power bound. The absolute Bessel integral consequently grows at most like $\|x\|^{N_H}$. The same estimate is locally uniform, so dominated convergence gives continuity. A change of variables gives the required unitary equivariance.
+
+Unfolding on the subgroup quotient gives finite weighted first moment and finite squared norm. Nonvanishing gives a neighborhood of positive norm, so the squared norm is also strictly positive:
+
+$$
+0<\int_{S\backslash G}\|A(x)\|^2\,d\nu(x)<\infty.
+$$
+
+The packet can therefore be normalized. The absolute bound controls the joint integrand before the subgroup and reproducing-kernel integrals are exchanged. Both the compact reproducer and the formal-degree coefficient kernel reproduce the normalized packet. This establishes the local packet construction under the source's quotient-measure and representation hypotheses.
+
+It remains to identify the given local automorphic function with a Bessel map and then transfer the weighted bounds across places. A normalized reference packet is not by itself the required global arithmetic estimate.
 
 ### C. Turn missing directions into a bound on growth
 
