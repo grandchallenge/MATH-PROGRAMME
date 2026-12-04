@@ -7,7 +7,7 @@ hide:
 
 !!! info "Research surface authority"
     **LIVE:** [HC-001 tracker #65](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65).  
-    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/229a76ee86899511974ed9d86ed7189d9995ecab/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
+    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/4ff51c73e432a8a48ef5d59ef14e6004517c29fe/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
     **EXPOSITION:** this guide explains the admitted internal research and its limitations. It is not a certification or claim of a new Hodge case.
 
 ## 1. Status and reader orientation
@@ -16,11 +16,11 @@ hide:
 | --- | --- |
 | General rational Hodge conjecture | Open |
 | Restricted research target | HC-R021-A8-CM4-C2: Hodge-generic codimension-two classes in a specified degree-four CM/Weil abelian-eightfold deformation component |
-| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test and L023 evaluates it: rank 22 for the general-position Serre family |
-| Support class | Internal Solve geometric proofs L012–L023, with exact finite arithmetic companions; not MATHCERT-certified |
+| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test and L023 evaluates it: rank 22 for the general-position Serre family. L024 constructs a different intrinsic monad; L025 proves the incident-residue obstruction for the stated split monad family. |
+| Support class | Internal Solve geometric proofs L012–L025, with exact finite arithmetic companions; not MATHCERT-certified |
 | Not claimed | Both mixed vanishing relations, rank 20, integral marked-moduli identification, all-orders transport, or a new Hodge case |
 | Foundation | Classical complex projective algebraic geometry, characteristic zero, rational cohomology; actual cycles and locally free sheaves |
-| First executable step | Seek a different rank-20 representative or advance the distinct equivariant route; general-position Serre members are excluded by L023 |
+| First executable step | Seek an intrinsically coupled nonsplit complex or a different support, or advance the equivariant route; the tested Serre and split monad mechanisms are excluded |
 
 ## Reader entry and prerequisites
 
@@ -269,6 +269,51 @@ vanishes on every correction curve and agrees with the given section on every sm
 
 The two independent classes $h_1,h_2$ remain independent after multiplication. L022 now gives a lower bound of 22; L019 gives the upper bound of 22. Thus the actual characteristic obstruction rank is exactly 22, with precisely the six ordinary annihilator directions in its kernel. The general-position complementary disjoint complete-intersection construction cannot be a rank-20 solution. The proof does not exclude arbitrary degenerations with nonreduced small divisors, other smooth rank-two bundles, higher-rank representatives, alternative rays, or the separate equivariant route.
 
+### A different mechanism: intrinsic symplectic monads (L024/L025)
+
+Instead of encoding the correction in the intersections of many surfaces, a monad encodes a bundle in the kernel and image of maps between bundles. A complex with locally free middle cohomology can carry the required characteristic classes without presenting a distinguished correction curve.
+
+An October 2026 [research manuscript on Serre-duality obstructions to monads](https://rstation.ai/problems/hodge_conjecture/papers/7), Theorem 2.1 and Corollaries 2.2, 4.1–4.2, proves an obstruction for positive split monads whose maps form a complex on the ambient abelian variety. Its Section 6 identifies the intrinsic normal-translation sections on a divisor as a different possibility. This is research evidence, not certification or a novelty claim.
+
+Take the smooth divisor of class $S=kD$ and write $L=\mathcal O_Y(S)$. Define
+
+$$
+\begin{aligned}
+k&=24\ell^2q_0, &q&=144\ell^2q_0=6k,\\
+B&=(k/12-2T)D+6H,\\
+C&=(S+B)/2,& M&=(S-B)/2.
+\end{aligned}
+$$
+
+For $\ell^2q_0>T$, these are integral ample classes, and the relevant forward line bundles are very ample. Here $B$ is a line class, not the middle term. Form the symplectic complex
+
+$$
+\mathcal O_Y(-C)\xrightarrow{u}
+\mathcal O_Y^{\oplus2}\oplus
+\mathcal O_Y(M)\oplus\mathcal O_Y(-M)
+\xrightarrow{u^tJ}\mathcal O_Y(C).
+$$
+
+The alternating pairing $J$ makes the composition zero. If the four entries of $u$ have no common zero, the middle cohomology is a locally free rank-two bundle $V$ with trivial determinant. The entries are sections in the line classes $C,C,S,B$. One is chosen intrinsically: the normal component $p$ of a translation vector field on the divisor. The connecting homomorphism for the restriction sequence sends it to the nonzero class $\lambda$ given by contraction of $S$ with the invariant vector. Thus $p$ is not an ambient section. The other three entries can be chosen generally to avoid its zero locus.
+
+K-theory gives $c_2(V)=C^2-M^2=SB$. The preceding identities for the two RM blocks yield
+
+$$
+S^2B=S^3/12+(kq/3)H^3.
+$$
+
+Consequently $F=V\otimes L^{1/2}$ gives the target character $2k(D-qH^3/6)$. The six ordinary directions lift the polarized abelian deformation, the divisor, the translation field and the three ample ambient sections; the actual monad therefore lifts. Square scaling is covered by the rational isogeny bridge L021.
+
+A worked arithmetic example at trace $t=3$, $T=47$, $q_0=1$ and $\ell=7$ gives $k=1176$, $q=7056$, $B=4D+6H$, $C=590D+3H$ and $M=586D-3H$. The protected arithmetic companion checks both coefficients exactly, across 686 parameter instances in total (including this one). The construction is not inferred from those finite checks.
+
+**Why this different mechanism still fails.** A projector onto a line summand of a graded term of the monad need not commute with its maps. But multiplying it by a suitable class $\beta\in H^2(Y,\mathcal O_Y)$ can allow the projector to be completed to an actual degree-two endomorphism in the derived category. This produces a dual witness that pairs with the partial Atiyah class, the obstruction to a Hamiltonian partial connection. The completion works if the cup products with the connecting residues of all maps incident to the projector vanish, and the final degree-two Hom term has vanishing first cohomology. For the stated positive split rank-two family, the latter follows from $2C-S$ ample.
+
+The key distinction is *incident* rather than global: an intrinsic map elsewhere in the complex does not necessarily prevent a witness on the chosen summand. A nontrivial middle line summand has only two incident maps, with classes $C+M$ and $C-M$. At most one can be the normal line $S$, so the span of its nonambient connecting residues has dimension at most one. Then a nonzero $\beta$ can annihilate those residues while still detecting at least one mixed direction. When the residue has nonzero projections into both real-multiplication blocks, two independent witnesses detect both mixed directions. The exact rank is 22 for the generic L024 monad, and at least 21 for any nonzero normal residue in that construction.
+
+For the positive split rank-two RM monads of this form, including two potentially nontrivial middle line pairs, L025 rules out rank 20 under the stated ampleness hypotheses. The obstruction does not establish failure of nonsplit middle terms, other endpoint ranks, or other supports. Its silence is not a proof of mixed vanishing.
+
+The new design principle is therefore to construct a genuinely intrinsic coupled complex, with partial connections built into the object, not merely replace the old curve arrangement by an enlarged split monad. A partial connection along one Hamiltonian direction is not evidence for the second. Both actual mixed classes and all six ordinary relations must be tested.
+
 ```text
 HC-R021: algebraic Weil component on the chosen deformation family
   -> Markman source and nonzero Weil projection           imported
@@ -280,12 +325,14 @@ HC-R021: algebraic Weil component on the chosen deformation family
   -> L021: pointwise rational isogeny bridge              Solve
   -> L022: restriction-cokernel test                     Solve
   -> L023: both mixed classes independent; rank 22        Solve
-  -> different rank-20 representative / Route G           OPEN
+  -> L024: intrinsic monad, exact character + 6 lifts    Solve
+  -> L025: incident-residue obstruction, split family    Solve
+  -> intrinsically coupled rank-20 object / Route G       OPEN
   -> all-orders transport or an adequate alternative      OPEN
   -> algebraic Weil class on the target component         OPEN
 ```
 
-The rank-two representative changes the search from an existence problem for numerical Chern data into a specific test of an actual sheaf. The general-position construction is not a rank-20 representative: L023 excludes it exactly.
+The rank-two representative changes the search from an existence problem for numerical Chern data into a specific test of an actual sheaf. The general-position construction is not a rank-20 representative: L023 excludes it exactly. L024/L025 similarly construct and reject a distinct positive split monad mechanism; the next object must avoid both failures.
 
 ## Claim boundary
 
@@ -295,7 +342,7 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 
 | Debt | Completion test |
 | --- | --- |
-| A3-MIX | Negative for the general-position L018 construction by L023; test a different object or a special member outside the stated hypotheses |
+| A3-MIX | Negative for general-position L018 by L023 and the stated positive split monad family by L025; test an intrinsically coupled nonsplit object or different support |
 | A3-SIMPLE | Negative for the constructed family by L020; supply a substitute only if the applicable transport theorem requires simplicity |
 | A3-CM-MARK | Pointwise rational comparison supplied by L021; integral marking and global family coverage not claimed |
 | A2 | Establish the all-orders stability needed for algebraicity transport after positive first-order evidence |
@@ -303,7 +350,7 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 
 ## Trust quartet
 
-**Proved:** internally proved under the stated classical and source hypotheses: L012–L023, including the restricted construction, six object-level lifts, nonsimplicity, rational-isogeny comparison and exact rank 22 for general-position Serre members. Checked: exact finite arithmetic and protected review/readback. Open: a different rank-20 object or separate equivariant route, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
+**Proved:** internally proved under the stated classical and source hypotheses: L012–L025, including the restricted constructions, six object-level lifts, nonsimplicity of the Serre family, rational-isogeny comparison, exact rank 22 for general-position Serre members and the intrinsic incident-residue monad obstruction. Checked: exact finite arithmetic and protected review/readback. Open: a different rank-20 object or separate equivariant route, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
 
 ## Challenge ladder
 
@@ -313,14 +360,16 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 | Exploration | Compute the trace of a commutator of finite matrices | Explain the exact contradiction over dual numbers when $c\ne0$ |
 | Fixture | Expand $D^2H,DH^2$ using the two blocks; replay the 122-piece example | Both rational coefficients agree, not merely a single degree |
 | Lemma candidate | Verify the normal determinant of an intersection of complementary divisors | Adjunction gives the required subcanonical condition |
-| Open direction | Seek a different object or a special member not covered by L023 | Prove all eight actual annihilator relations, or establish a new exact obstruction |
+| Open direction | Seek a genuinely coupled intrinsic nonsplit object or different support outside L023/L025 | Construct both Hamiltonian partial connections and test the full eight annihilator relations, or establish a new exact obstruction |
 | Certification path | Package a precise claim and its dependencies for independent MATHCERT evidence when justified | No status promotion from CI or finite computations |
 
 ## First executable step
 
-The general-position L018 construction has been excluded by L023. Select a genuinely different higher-rank representative, a special member outside the proven hypotheses, or the distinct equivariant route. For a proposed object, test all eight characteristic relations; for a special member, justify its relative Ext and obstruction maps rather than extrapolating from the general-position failure. A positive first-order result would still require all-orders transport and family coverage.
+The general-position L018 construction is excluded by L023; the positive split rank-two monad family is excluded under the L025 hypotheses. Seek a genuinely intrinsic nonsplit coupled complex or another support, with both Hamiltonian partial operators built into the object. Apply the incident-residue witness test where it is applicable. Passing it is not sufficient. Test the two full mixed characteristic classes and six ordinary relations, or advance the distinct equivariant route. A positive first-order result would still require all-orders transport and family coverage.
 
 ## Bibliography and source audit
+
+- [Intrinsic monad construction and incident-residue obstruction L024/L025](https://github.com/grandchallenge/MATHSOLVE/blob/4ff51c73e432a8a48ef5d59ef14e6004517c29fe/work_packages/HC_R021_P4_INTRINSIC_MONAD_OBSTRUCTION.md); [exact arithmetic and projection replay](https://github.com/grandchallenge/MATHSOLVE/blob/4ff51c73e432a8a48ef5d59ef14e6004517c29fe/work_packages/HC_R021_P4_INTRINSIC_MONAD_REPLAY.py).
 
 - [Exact general-position Serre rank-22 obstruction L023](https://github.com/grandchallenge/MATHSOLVE/blob/229a76ee86899511974ed9d86ed7189d9995ecab/work_packages/HC_R021_P4_SERRE_GENERAL_POSITION_RANK22.md).
 
@@ -331,6 +380,6 @@ The general-position L018 construction has been excluded by L023. Select a genui
 - [Arbitrary-multiplicity local obstruction L014](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_MULTIPLICITY_TRACE_OBSTRUCTION.md), [smooth-divisor defect obstruction L015](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_DIVISOR_DEFECT_OBSTRUCTION.md).
 - Eyal Markman, [Secant sheaves on abelian n-folds with real multiplication and Weil classes on abelian 2n-folds with complex multiplication, v1](https://arxiv.org/abs/2509.23079v1), historical source lock; [v2](https://arxiv.org/abs/2509.23079v2), concordance for Question 11.2.2 and Example 11.2.7, Lemma 11.2.8.
 - E. Arrondo, *A home-made Hartshorne–Serre correspondence*, Rev. Mat. Complut. 20 (2007), 423–443; imported classical construction.
-- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/229a76ee86899511974ed9d86ed7189d9995ecab/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/229a76ee86899511974ed9d86ed7189d9995ecab/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7412579782).
+- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/4ff51c73e432a8a48ef5d59ef14e6004517c29fe/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/4ff51c73e432a8a48ef5d59ef14e6004517c29fe/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7413040370).
 
-**Reader's next move:** study the L023 restriction-lifting obstruction and design a representative that does not admit the excluded general-position complementary product construction. Do not mistake an invariant Chern character for a deformable object.
+**Reader's next move:** study the L023 restriction-lifting obstruction and the L025 incident-residue dual witness; design a representative with intrinsic coupling of both Hamiltonian directions, outside both excluded mechanisms. Do not mistake an invariant Chern character for a deformable object.
