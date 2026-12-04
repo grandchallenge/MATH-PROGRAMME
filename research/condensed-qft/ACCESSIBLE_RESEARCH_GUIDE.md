@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC213, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC216, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -238,6 +238,9 @@ For the same chart, the common retained pair supports finite sequences of ordina
 Two retained records in the same separation can now carry their own singular sources into a product. The negligible-error rule survives under a strict integrability margin, including for moving singularities that stay apart. At a merger the tested product can develop a cusp despite remaining integrable. No correction negligible at every regulator order can give this product the original smooth parameter bounds. [Products and the moving cusp](EXT-015/PRODUCTS_OF_SINGULAR_RETAINED_DENSITIES_UC210.md)
 
 When moving walls come together at a common rate, the retained record can follow their shared scale through the cusp. This gives a controlled parameter domain with a value at the merger, agreement with the earlier rapid law on ordinary smooth families, and an actual next Gaussian contraction. The original ordinary derivative at the cusp is still unavailable. [Moving merger graph and Gaussian test](EXT-015/CONORMAL_RETAINED_MOVING_MERGER_UC213.md)
+
+The moving singularities can also meet at different analytic rates. Testing each gap in its own coordinate gives uniform bounds through the merger, preserves the product rule, and distinguishes two actual Gaussian scales. This covers one external parameter and one retained separation with the stated margin at each cluster. [Different analytic wall rates](EXT-015/DIFFERENT_RATE_RETAINED_WALLS_UC216.md)
+
 
 
 
