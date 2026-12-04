@@ -41,7 +41,7 @@ A point on the projective line is the smallest example. Every point represents t
 Hodge theory identifies a distinguished kind of class, of type $(p,p)$ in degree $2p$. Every algebraic subvariety of codimension $p$ yields such a class. The Hodge conjecture asks for the converse with rational coefficients:
 
 $$
-\operatorname{cl}_{\mathbb Q}^{p}\bigl(\mathrm{CH}^p(X)\otimes\mathbb Q\bigr)
+\mathrm{cl}_{\mathbb Q}^{p}\bigl(\mathrm{CH}^p(X)\otimes\mathbb Q\bigr)
 =H^{2p}(X,\mathbb Q)\cap H^{p,p}(X).
 $$
 
@@ -71,7 +71,7 @@ Markman establishes the cohomological persistence and nonzero projection for the
 The characteristic obstruction map on the source fourfold is
 
 $$
-\mathrm{ob}_E:HT^2(X)\longrightarrow\operatorname{Ext}^2(E,E).
+\mathrm{ob}_E:HT^2(X)\longrightarrow\mathrm{Ext}^2(E,E).
 $$
 
 Here $HT^2$ comprises infinitesimal complex-structure changes, scalar twisting classes and bivectors. The target records failures to extend the object. There are 28 source directions. The Chern-character contraction map has rank 20 for the chosen ray. Semiregularity compatibility implies that any direction annihilating the object also annihilates its Chern character. Hence the object-specific map must have rank at least 20. Exactly eight characteristic directions remain to be tested. Rank 20 would be success at first order, not a proof of all-orders algebraicity transport.
@@ -83,7 +83,7 @@ A useful analogy is that the characteristic class is a shadow and the sheaf is t
 The target on the genus-four source $X$ has Chern character
 
 $$
-\operatorname{ch}(E)=N(D-qH^3/6),
+\mathrm{ch}(E)=N(D-qH^3/6),
 $$
 
 where $D=g^*\Theta$ and $H=(g^{-1})^*\Theta$ are principal polarization classes related by a nontrivial real-quadratic automorphism $g$. The degree-two part is divisorial; the degree-six part requires a curve-class correction.
@@ -127,10 +127,10 @@ $$
 Grothendieck–Riemann–Roch then gives
 
 $$
-\operatorname{ch}(i_*F)=2k(D-qH^3/6).
+\mathrm{ch}(i_*F)=2k(D-qH^3/6).
 $$
 
-The difficulty is that the required curve class has two independent coefficients. We cannot match only an intersection degree. The real multiplication splits the polarization into two two-dimensional blocks: $D=D_1+D_2$ and $H=aD_1+bD_2$, with $ab=1$ and $D_i^3=0$. Set $T=a+b=\operatorname{Tr}(f^4)$ for the source norm-one unit $f$. Direct expansion gives
+The difficulty is that the required curve class has two independent coefficients. We cannot match only an intersection degree. The real multiplication splits the polarization into two two-dimensional blocks: $D=D_1+D_2$ and $H=aD_1+bD_2$, with $ab=1$ and $D_i^3=0$. Set $T=a+b=\mathrm{Tr}(f^4)$ for the source norm-one unit $f$. Direct expansion gives
 
 $$
 D^2H=(TD^3+H^3)/3,\qquad
@@ -154,7 +154,7 @@ The protected proof supplies an explicit positive integer solution for every pre
 
 ### Inspect one arithmetic witness
 
-For $t=\operatorname{Tr}(f)=3$, $T=t^4-4t^2+2=47$, take $q_0=1$ and $\ell=20$.
+For $t=\mathrm{Tr}(f)=3$, $T=t^4-4t^2+2=47$, take $q_0=1$ and $\ell=20$.
 
 | Quantity | Value |
 | --- | ---: |
@@ -176,7 +176,7 @@ The [Wolfram Language companion](../assets/wolfram/hc_r021_serre_bundle_exhibit.
 The six ordinary directions are block-symmetric first-order complex deformations that preserve both $D$ and $H$. We can do more than verify that their contractions with the characteristic class vanish. Extend the defining line bundles, extend the sections by ample cohomology vanishing, extend the relative regular sequences and their orientations, then extend the original Hartshorne–Serre bundle by the same Ext construction. This proves that the specific object extends in each of those six directions. Hence
 
 $$
-20\leq\operatorname{rank}(\mathrm{ob}_{i_*F})\leq22.
+20\leq\mathrm{rank}(\mathrm{ob}_{i_*F})\leq22.
 $$
 
 The proof also distinguishes a nonsplit extension from an indecomposable bundle. If $F$ were a sum of two line bundles, their classes would be constrained by the six ordinary vanishings to be block scalar. The real-multiplication lattice and the index theorem force any such summands carrying effective nonempty divisors to be ample. Their common zero scheme would be connected by the Koszul sequence and cohomology vanishing. But our section has a disjoint union of nonempty curves as zero scheme. This rules out the decomposition. It does not rule out nonscalar nilpotent endomorphisms.
@@ -199,12 +199,12 @@ The rank-two representative changes the search from an existence problem for num
 
 ## 7. Support, debt and claim boundary
 
-For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext groups occur in degrees zero and one. The remaining global Ext degree two can receive contributions from $H^2(Y,\operatorname{End}F)$ and $H^1(Y,\operatorname{End}F\otimes L)$, subject to the local-to-global differential. In particular local splitting does not establish global vanishing. The mixed directions include a bivector component; extending a curve through an ordinary commutative deformation is not a test of this deformation.
+For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext groups occur in degrees zero and one. The remaining global Ext degree two can receive contributions from $H^2(Y,\mathrm{End}F)$ and $H^1(Y,\mathrm{End}F\otimes L)$, subject to the local-to-global differential. In particular local splitting does not establish global vanishing. The mixed directions include a bivector component; extending a curve through an ordinary commutative deformation is not a test of this deformation.
 
 | Debt | Completion test |
 | --- | --- |
 | A3-MIX | Calculate both mixed characteristic classes on the oriented extension, including both global Ext filtration pieces; prove they are zero or exhibit a nonzero class |
-| A3-SIMPLE | Determine $\operatorname{End}(E)$ or prove a substitute adequate for the relevant deformation theorem |
+| A3-SIMPLE | Determine $\mathrm{End}(E)$ or prove a substitute adequate for the relevant deformation theorem |
 | A3-CM-MARK | Construct at the exact prescribed parameter or identify the marked polarized component after square scaling |
 | A2 | Establish the all-orders stability needed for algebraicity transport after positive first-order evidence |
 | G3/G6 | Retain the distinct weak equivariant semiregularity route and bind explicit family coverage |
