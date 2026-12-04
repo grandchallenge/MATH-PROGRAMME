@@ -8,11 +8,11 @@ Many geometric shapes can be described using algebraic equations. The Hodge conj
 
 This is a question about a precise class of complex algebraic varieties and rational-number coefficients. Changing those conditions can turn the conjecture into a different statement.
 
-GCL has focused on identifying the exact mathematical formulation and comparing sources. **What remains uncertain:** no new case of the Hodge conjecture has been proved by this programme.
+GCL has progressed from source normalization to a restricted algebraicity-transport programme. It has constructed a rank-two bundle with the desired source Chern character on a squareclass-preserving auxiliary ray and proved six of eight first-order obstruction relations. **What remains uncertain:** a different rank-20 representative or an equivariant alternative, and all-orders transport including global family coverage; no new case of the Hodge conjecture has been proved by this programme.
 
 ## Detailed research record
 
-**Accessible research guide:** [HC-001 Research Guide](HC_001_RESEARCH_GUIDE.md)
+**Accessible research guide:** [HC-001: From Hodge Classes to Deformable Bundles](HC_001_RESEARCH_GUIDE.md) (updated 4 December 2026). This is the full current account of the object, successive failed constructions, actual rank-two construction, exact worked example and remaining proof debt.
 
 
 !!! info "Research surface authority"
@@ -34,7 +34,7 @@ The campaign preserves the rational Hodge conjecture exactly. Integral variants,
 
 ## Programme posture
 
-The authorized work is source, normalization, and equivalence control. A reformulation is accepted only when the ambient category, coefficient field, cycle-class map, and quantifiers are preserved. No theorem-strengthening claim is made.
+The restricted internal research target is HC-R021-A8-CM4-C2, the selected Hodge-generic Weil-type abelian-eightfold component. Current L018/L019 construct an indecomposable rank-two source bundle with six genuine first-order lifts, narrowing the obstruction rank to 20–22. L020 shows that this bundle is unstable and nonsimple (although indecomposable). L021 supplies a pointwise rational-isogeny bridge under square scaling of the secant parameter. L022 isolates two restriction-cokernel vectors. L023 proves both are independent for the general-position Serre construction, so its rank is exactly 22 and it cannot meet the rank-20 condition. L024 constructs a different intrinsic symplectic monad using a nonambient normal derivative, matching the character and six ordinary relations. L025 proves that the stated positive split rank-two monad family is still obstructed, even with intrinsic maps. L026/L027 give a presentation-independent necessary condition for smooth-divisor representatives: two nonextendable trace-free residues with equal Koszul boundary images. The next construction must realize these in its actual Atiyah class, or change support. No compatible bundle has yet been constructed. Integral marking and global family coverage remain distinct from that bridge. A reformulation is accepted only when category, coefficients, cycle-class map and quantifiers are preserved.
 
 ## Canonical artifacts
 
@@ -45,4 +45,4 @@ The authorized work is source, normalization, and equivalence control. A reformu
 
 ## Claim boundary
 
-The programme has not proved new algebraicity results, resolved a nontrivial special case, or produced a formal certificate of the conjecture. The current achievement is a governed source-normalized campaign boundary.
+The programme has not proved a new case of Hodge or produced a formal certificate of the conjecture. The current internal Solve-level achievement is a concrete alternative source object with a sharply restricted first-order obstruction problem; its remaining obligations are explicit in the research guide and protected theorem spine. Internal research adjudication is not mathematical certification.
