@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC228, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC231, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -248,6 +248,9 @@ A hidden coordinate can carry information that a later Wick step needs. The tota
 The same hidden Gaussian record supports the actual Wick factors when a hidden separation varies smoothly and nonlinearly. The proof includes tangencies. It also exhibits a rapidly decreasing scaled profile that sees an oscillation lost to the same-scale Gaussian. A finer Gaussian observation serves as a separate sufficient record for that broader class of profiles. [Nonlinear hidden Wick factors](EXT-015/NONLINEAR_HIDDEN_WICK_OBSERVATION_UC225.md)
 
 Testing every physical slot with a moving Gaussian gives an associative Wick product and the square-zero quantum differential at all formal weights. The composition works with overlapping supports when the input coordinates are independent. A hostile example shows why forcing the source coordinates to coincide exactly is a different operation. [Gaussian-tested quantum algebra](EXT-015/GAUSSIAN_TESTED_QUANTUM_ALGEBRA_UC228.md)
+
+The Gaussian-tested model also has completed Weiss descent. Compact source pieces can be localized in every finite arity. Their overlaps recover the global record through the split weight completion, and the empty region carries the retained scalar vacuum. The ordinary smooth parameter rows have the corresponding fixed-test differentiable comparison. [Completed gluing](EXT-015/COMPLETED_WEISS_GAUSSIAN_TESTED_UC231.md)
+
 
 
 
