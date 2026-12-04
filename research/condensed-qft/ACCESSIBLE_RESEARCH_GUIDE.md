@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC252, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC255, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -264,6 +264,8 @@ At a prescribed true collision, Gaussian observations can recover the center obs
 The true pair diagonal at total weight two retains all three center moment classes at each auxiliary width. Its actual Wick maps into the scalar vacuum preserve the separate observation relation. [Observed pair-diagonal comparison](EXT-015/PAIR_DIAGONAL_QUANTUM_GAUSSIAN_CLASSES_UC249.md)
 
 A marked Wick contraction deletes its two labels from the actual retained partition. This gives the crossing of two true pairs, and the same argument gives all unary Wick operations and legal separated Wick composition on the separately observed images. [Partitionwise Wick descent](EXT-015/PARTITIONWISE_GAUSSIAN_WICK_CONTRACTION_UC252.md)
+
+In the old joint center graph the compact primitive preserves normal regularity for each pair of distinct centers. The moment comparison therefore descends separately in every genuine Gaussian-tested collision partition and preserves the full quantum cohomology at every weight. [All collision moments](EXT-015/PARTITIONWISE_GAUSSIAN_MOMENT_COMPARISON_UC255.md)
 
 
 

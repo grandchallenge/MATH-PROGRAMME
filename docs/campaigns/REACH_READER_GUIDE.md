@@ -480,6 +480,16 @@ Start with two genuine pairs of slots. A Wick contraction that uses one slot fro
 
 The proof works for every finite collision partition. The operation restricts the actual partition to its surviving slots and respects the rule for negligible Gaussian errors on that output. Thus the separate collision records retain the quantum differential and the Wick product for separated regions. [Proof of the crossing and general deletion rule](https://github.com/grandchallenge/MATH-PROGRAMME/blob/22caa284d3bf4e3e66c99980b3b04e596d407f41/research/condensed-qft/EXT-015/PARTITIONWISE_GAUSSIAN_WICK_CONTRACTION_UC252.md)
 
+### Does separate testing keep every collision class?
+
+Yes, on a connected interval with controlled smooth parameter families. Test each genuine collision grouping separately. The resulting quantum calculation keeps all the old moment classes.
+
+[![Five drawings show the possible groupings of four slots. Their moment counts are five, eight, six, nine and five.](../assets/reach/four-slot-collision-moments.png)](../assets/reach/four-slot-collision-moments.png)
+
+*Four field slots give 33 independent moment classes over the retained scalar. The five groupings shown here supply all of them.*
+
+The proof integrates along each group's center. It checks that this integration cannot create a new collision between two distinct centers. The check lets us use those integrals directly on the observed source. [Proof of the all-weight collision comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/48f06b5c971200106961481e741585fbbac80791/research/condensed-qft/EXT-015/PARTITIONWISE_GAUSSIAN_MOMENT_COMPARISON_UC255.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
