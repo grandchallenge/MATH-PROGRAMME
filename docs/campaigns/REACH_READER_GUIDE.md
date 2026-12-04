@@ -350,6 +350,16 @@ For the case where the moving singularities close at one common rate, there is a
 
 This change in what we measure leaves the original rule for negligible errors intact on the smooth cases it already covered. The Gaussian test can also detect how the motion compares with the regulator. The ordinary derivative at the cusp remains undefined. [Proof for the common-rate merger](https://github.com/grandchallenge/MATH-PROGRAMME/blob/9ead5f6f16901566c3779dfad33fc3bc4084248f/research/condensed-qft/EXT-015/CONORMAL_RETAINED_MOVING_MERGER_UC213.md)
 
+### What if the singularities approach at different rates?
+
+Take three singular positions that meet at the same point. One is fixed. Another approaches with the motion parameter. The third approaches with its square, so it gets much closer to the fixed point. A regulator tuned to one gap sees a different pattern from a regulator tuned to the other.
+
+[![Two regulator windows show the fixed point and two moving points. In the narrower view the farther point lies outside the window.](../assets/reach/different-wall-rates.png)](../assets/reach/different-wall-rates.png)
+
+*In the wider view the close pair begins to look like one point. In the narrower view it is resolved, and the farther point lies outside the view.*
+
+The proof uses a coordinate for each gap. All the pieces agree on the value at the merger, so the calculation can keep the different approach rates while still multiplying records and taking the final Wick contraction. This result covers finitely many analytic motions in one parameter and one retained separation, with integrable products at each group of meeting points. [Proof and the two Gaussian scales](https://github.com/grandchallenge/MATH-PROGRAMME/blob/a8b174d3aa627d6c7270db3fc6e57ad37ba5d186/research/condensed-qft/EXT-015/DIFFERENT_RATE_RETAINED_WALLS_UC216.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
