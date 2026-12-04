@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC240, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC243, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -256,6 +256,8 @@ Auxiliary Gaussian observations of progressively finer widths recover the origin
 At each auxiliary Gaussian width, compact primitives show that the invisible differences are exact under the quantum differential. Every tested observable complex therefore has the same quantum cohomology as the original compact graph. The full tower still distinguishes more raw records than one width can distinguish. [Compact primitive comparison](EXT-015/GAUSSIAN_TESTED_QUANTUM_COHOMOLOGY_UC237.md)
 
 For two opens of the line, the actual derived Wick product over the algebra on their intersection gives the algebra on their union. This follows from the componentwise affine moment model and the acyclic interval overlap graph. When the intersection is empty the common base is the actual vacuum with one shared quantum variable. [Multiplicative excision](EXT-015/MULTIPLICATIVE_EXCISION_GAUSSIAN_WICK_UC240.md)
+
+On a single connected interval, the actual map from the older controlled histories to the ambient graph sends each collision block to its joint affine moments. Once the scalar coefficients are matched, the excess partition classes are the entire fibre. An explicit pair-diagonal difference is visible at every Gaussian width but is a boundary in the ambient quantum complex. [Comparison of older collision classes](EXT-015/OLDER_COLLISION_CLASSES_AMBIENT_COMPARISON_UC243.md)
 
 
 

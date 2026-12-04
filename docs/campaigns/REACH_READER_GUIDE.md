@@ -440,6 +440,16 @@ Yes, for the compact Gaussian/Wick model on the line. Combine the algebras of th
 
 The proof uses the two affine moments per interval. On the line the pattern of overlaps has no cycles, so matching the moments across the overlap gives the moments of the union. The calculation includes the higher consistency check needed for a derived tensor product. For an empty intersection the shared algebra is the vacuum. [Proof of the two-region product](https://github.com/grandchallenge/MATH-PROGRAMME/blob/eeff7652b485849585ec55456ade3e0c49d60fe5/research/condensed-qft/EXT-015/MULTIPLICATIVE_EXCISION_GAUSSIAN_WICK_UC240.md)
 
+### Can the larger calculation still tell which slots collided?
+
+The records can distinguish a collision from independent slots at every probe width. There is nevertheless a pair of records with the same affine moments that become equivalent under the quantum differential on the larger source class. The earlier controlled class keeps their difference as a separate collision class.
+
+[![One plot shows support on the diagonal where the two field positions agree. The other shows a square of possible independent positions.](../assets/reach/collision-classes-and-moments.png)](../assets/reach/collision-classes-and-moments.png)
+
+*This is a diagram of the supports. Both axes give physical positions.*
+
+The comparison accounts for the difference at every weight on one interval. At weight two the earlier graph has three additional classes coming from the pair collision. To keep those classes in a tested model, the next question is whether we can read the actual collision part separately and still apply the Wick rules. [Proof of the collision-class comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/40ef3bc8490e496e049ec7d0337e8a97864684bd/research/condensed-qft/EXT-015/OLDER_COLLISION_CLASSES_AMBIENT_COMPARISON_UC243.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
