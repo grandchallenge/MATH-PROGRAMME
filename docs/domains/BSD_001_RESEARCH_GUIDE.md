@@ -7,6 +7,8 @@
 
 ## 1. Status
 
+For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
+
 The Birch–Swinnerton-Dyer conjecture remains open. WP00–WP04 have normalized the source and statement lattice, built false-proof and theorem ledgers, audited computational/formal substrate, and selected restricted target `BSD-R2-A1`. That target remains unproved.
 
 ## 2. Plain object
@@ -99,8 +101,114 @@ Finite point enumeration is independently replayable. Any arithmetic/analytic ra
 | [Tracker #66](https://github.com/grandchallenge/MATH-PROGRAMME/issues/66) | LIVE stage routing | No theorem authority |
 | Classical Mordell–Weil and BSD literature (source ledger in master plan) | Mathematical prerequisites | Imported; not proved by the toy code |
 
-**First executable step / completion test:** Reproduce the finite enumeration, verify its pairing property, and write the exact `BSD-R2-A1` hypotheses and missing proof node before considering a solver.
+**Introductory exercise / completion test:** Reproduce the finite enumeration, verify its pairing property, and write the exact `BSD-R2-A1` hypotheses and missing proof node before considering a solver.
 
-## 8. First executable step
+## 8. Historical selection-stage step
 
 Construct the Solve-owned `BSD-R2-A1` proof package from the protected target contract. Do not promote finite examples, statistics, or nonvacuity witnesses.
+
+## 9. Current research: approaching 53a1 along a critical refinement
+
+!!! info "Result status — 4 December 2026"
+    **Locally proved / conditional.** The protected CURVE-01–19 results include exact arithmetic on 53a1, coefficient-control and obstruction lemmas, and conditional reductions for rational globalization. They do not prove the existence of the required compatible family class. The integral comparison and BSD-R2-A1 remain open. See [live investigation #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396) and [protected CURVE-16–19](https://github.com/grandchallenge/MATHSOLVE/blob/58e6b149afe24f22ca8700adaaf7e0a64ccba866/work_packages/BSD_R5_CW_P2_CURVE/05_53A1_TAME_AND_FINITE_SHEAF_CONTROL.md). New candidate results in [#1420](https://github.com/grandchallenge/MATHSOLVE/pull/1420) are not the authority for this protected baseline; follow that PR for their admission state.
+
+### The arithmetic object and the reason to study it
+
+The rank-one refined BSD formula compares two quantities that are defined in completely different ways. The derivative of an analytic function at its central zero is related to a regulator (the height of a generator of the rational points), a real period, local Tamagawa numbers and the size of the Tate–Shafarevich group. The latter measures local solutions that do not assemble into a global one. In our restricted problem, the comparison concerns the power of 2 in those quantities. With odd rational torsion, the desired equality is
+
+$$
+v_2\!\left(\frac{L'(E,1)}{\Omega_E R_E}\right)
+=
+v_2|\Sha(E/\mathbb Q)|+\sum_{\ell\mid N}v_2(c_\ell).
+$$
+
+The exact hypotheses and finiteness obligations belong to the protected target contract; the formula is not a new claim of this guide. The normalization of the Kato class matters because a comparison that knows only a rational line cannot measure its integral generator. A residual Kato nonvanishing statement is one possible way into that comparison, not by itself a proof of the displayed formula.
+
+### Start with a curve one can calculate
+
+Take $E:y^2+xy+y=x^3-x^2$, conductor 53, discriminant $-53$. Reduction modulo 2 gives three affine solutions $(0,0),(0,1),(1,0)$ and the point at infinity. Therefore $a_2=2+1-4=-1$. The two refinements of its weight-two form are encoded by
+
+$$
+X^2+X+2=(X-\alpha)(X-\beta),
+\qquad v_2(\alpha)=0,\quad v_2(\beta)=1.
+$$
+
+The two roots label different choices of the local Hecke eigenvalue for the same unrefined representation; they are not different elliptic curves. The unit-root choice gives the ordinary branch, which keeps the local characteristic-zero representation reducible. That fails to supply the locally irreducible classical points used in the direct comparison. The slope-one choice is critical at weight two, but the same slope at higher weights is strictly below the classicality threshold. This is the structural reason for changing the refinement.
+
+Choose the candidate classical weights $k_j=2+2^j$ for large $j$. Their difference from 2 has valuation $j$, so they converge in weight space while growing as ordinary integers. On a correctly matched normalized branch of slope one, the higher-weight, trivial-character, 2-old forms would have crystalline Newton slopes $1,k_j-2$, whereas the Hodge degrees are $0,k_j-1$. A reducible crystalline representation would have a rank-one crystalline constituent; its Newton slope and Hodge degree would agree. Neither slope is a permitted degree. This is the conditional irreducibility mechanism, not proof of the actual family chart.
+
+The second local prime, 53, behaves differently. The discriminant has odd valuation there. Multiplicative reduction gives a nontrivial residual inertial transvection; on the proposed restricted family the same residual entry is a unit. At classical conductor-one points inertia is unipotent, so density forces its nilpotent part $J$ to satisfy $J^2=0$ throughout the coefficient quotient. In a suitable basis,
+
+$$
+J=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+\rho(\tau^a)=I+aJ.
+$$
+
+A unit entry cannot vanish at any characteristic-zero specialization. Thus the tame monodromy cannot disappear on the actual quotient if its dense classical points meet the specified hypotheses. This conditional theorem is not an assertion about every deformation of 53a1. It fixes the tame test vector at a uniform principal level $53^2$.
+
+### Why many observations can replace a large space
+
+A family can be thought of as a single object with a variable parameter, not as an unstructured collection of examples. In a coordinate disc with parameter $t$, take $f(t)\in\mathbb Z_2[[t]]$. Suppose $f\ne0$. Write $f=t^m g$, where $g(0)\ne0$. At $t=2^j$, the nonconstant terms of $g$ have increasingly large valuation; eventually the constant term dominates, so $f(2^j)\ne0$. The evaluation ideals therefore intersect in zero. Notice that all these evaluation points are identical modulo 2: it is characteristic-zero information, not more mod-2 samples, that distinguishes them.
+
+The actual family carries functionals on local representations rather than just scalar series. Colmez–Wang's exceptional residual case gives a dual inclusion into a larger local sheaf; it does not give an integral equality. The local sheaf can be described on two disjoint charts of the projective line. A candidate improvement in #1420 is to use a nonzero coefficient of a nonzero functional on either chart, then choose a classical evaluation that detects it. If the actual dual inclusion and topology have the required coefficient compatibility, this proves density of the classical vectors even in the exceptional case. A full factorization over all deformations, or equality with the whole exceptional sheaf, is unnecessary for this particular argument. The finite-level comparison of the actual maps remains open.
+
+A smaller exact failure explains why one must be careful with duals: for $M=\mathbb Z_2$ and ideal $(2)$, every $\mathbb Z_2$-valued functional killed by 2 is zero, yet $M/2M\ne0$. Treating these two operations as interchangeable loses the distinction between torsion and its saturation. The coefficient-detection argument avoids that inference. It does not eliminate the need to verify the actual family specialization maps.
+
+### The route and the obstruction that survives
+
+| Spine node | What must be conveyed | Current support |
+| --- | --- | --- |
+| Restricted target BSD-R2-A1 | Exact rank-one, 2-primary leading term | Open |
+| R5-RES / R5-PRIM | Residual nonvanishing / integral primitivity | Open |
+| CH15 / CURVE-01–08 | If classical fibers detect the obstruction, a rational global class can be lifted | Bounded proofs with explicit arithmetic interfaces |
+| CURVE-09–15 | Full-Hecke descent, no division by two in trace reconstruction, forward rather than full factorization | Bounded proofs and conditional reductions |
+| CURVE-16–19 | 53a1 exact arithmetic, conditional stable Steinberg monodromy, affine restriction | Protected |
+| CURVE-20–22 | Exceptional-dual separation, fixed-slice comparison, uniqueness on the canonical period submodule | Track [#1420](https://github.com/grandchallenge/MATHSOLVE/pull/1420); not assumed by the protected baseline |
+| Actual local Iwasawa class | Specialization recovers the normalized classical Kato class | Open |
+| Integral comparison at $(2)$ | Preserve the precise power of 2 in the normalization | Open |
+
+The original Chapter 15 proof excludes $p=2$. Its proof of factorization also uses classical density. The restricted approach aims to reconstruct only the forward map on the selected locus; it is not an application of the entire odd-prime theorem. The local construction is intended to take a modular-symbol functional, restrict it to the affine chart, and obtain a class fixed by the operator $\psi$. The missing compatibility is whether this operation on the actual exceptional dual commutes with classical specialization. An equality of characteristic-zero representations is not an equality of integral coefficient maps.
+
+Even if the family produces a rational global class, the final obstacle is integral. In the simplest possible lattice $M=\mathbb Z_2 e$, $e$ and $2e$ generate the same rational line in $\mathbb Q_2e$ but reduce to different elements of $M/2M$. One is primitive and the other is not. Clearing denominators may therefore erase exactly the information needed for BSD at 2. No rational globalization result, by itself, resolves this.
+
+### Replayable first fixture (Wolfram Language)
+
+This self-contained companion uses exact arithmetic. It checks the finite point count, Hensel residues, and a concrete coefficient-detection example; it is not a universal proof or a simulation of a family. Run in a Wolfram Language kernel or replace the arithmetic with independent exact integer calculations. No specialized package is required.
+
+~~~wolfram
+pts = Select[Tuples[Range[0, 1], 2],
+  Mod[#[[2]]^2 + #[[1]] #[[2]] + #[[2]] -
+    #[[1]]^3 + #[[1]]^2, 2] == 0 &];
+a2 = 3 - (Length[pts] + 1);
+lift[b_, n_] := First@Select[{b, b + 2^(n - 1)},
+  Mod[#^2 + # + 2, 2^n] == 0 &];
+roots = FoldList[lift, 0, Range[32]];
+residues = roots[[{5, 9, 17, 33}]];
+tvals = 2^Range[1, 6];
+f[t_] := t^2 (2 + t);
+valuation[n_] := IntegerExponent[n, 2];
+checks = {a2 == -1, Length[pts] == 3,
+  residues == {10, 90, 24666, 3461111898},
+  And @@ Table[Mod[roots[[n + 1]]^2 + roots[[n + 1]] + 2,
+    2^n] == 0, {n, 1, 32}],
+  (valuation /@ (f /@ Rest[tvals])) == (2 Range[2, 6] + 1),
+  Mod[1, 2] != Mod[2, 2]};
+If[And @@ checks, "PASS", "FAIL"]
+~~~
+
+Expected: all six checks are true, output PASS. The residues and point count were independently checked in Python in the protected CURVE-16 record. The Wolfram code here is a replayable reader fixture, not a claim of a Wolfram kernel replay. Resource budget: 32 integer Hensel lifts and six evaluations; no expensive search.
+
+### Proof boundary, foundations and next test
+
+**Proved:** the bounded abstract lemmas under their displayed hypotheses, and the 53a1 exact arithmetic. **Checked:** protected source identities, arithmetic replay and internal admission receipts. **Open:** actual normalized branch and compatible family local symbol, specialization of the exceptional dual, rational comparison, integral denominator removal, R5-RES/R5-PRIM and BSD-R2-A1. **External verification:** the precise arithmetic interfaces to Fontaine modules, local Langlands and classical Kato reciprocity at 2, followed by independent certification.
+
+The carrier is a rank-two Galois representation over a complete Noetherian local coefficient algebra; the local period construction uses continuous representations, Fontaine's relative Laurent modules and nonarchimedean Banach duality. The reasoning is classical, not a Lean kernel proof. Pathology risk: nonflat base change, exceptional characteristic-two residual extensions, a weight-map ramification point, and factors of 2 hidden by rationalization.
+
+The next executable test has a concrete input and output. Take the finite-coefficient construction of the dual local representation in Colmez–Wang §3.3, and the residue pairing on the two-chart sheaf. Verify that taking the affine restriction after coefficient specialization equals specializing the affine restriction before applying the Iwasawa comparison. Preserve the Tate-dual conventions and the actual maps, not just isomorphism classes. The completion test is a commutative square for the selected locally irreducible classical points or an explicit obstruction to that square. Only then is the previously proved rational globalization mechanism applicable.
+
+### Source trail and continuation
+
+- [Colmez–Wang, author PDF](https://webusers.imj-prg.fr/~pierre.colmez/KE.pdf), especially §3.3, Theorem 10.1, §13.3, §14.3 and Chapter 15. Locked SHA-256: 2e8ca214f3682dc54b3563b7527e4c3de953a858b12b1db9beffa21e1623693e.
+- [Protected MATHFORGE source audit](https://github.com/grandchallenge/MATHFORGE/blob/eacfc2c9bf5652e9d09755dc88e5069e4be191fb/sources/BSD-001/CRITICAL_REFINEMENT_P2_CLASSICALITY_AND_EXCEPTIONAL_SYMBOL_SOURCE_AUDIT.md); [Howe, slope classicality](https://arxiv.org/abs/2111.15576); [Colmez, local sheaf construction](https://webusers.imj-prg.fr/~pierre.colmez/kirilov.pdf), §II.2. These supply source interfaces, not automatic application to our curve.
+- [Protected restricted-cohomology package](https://github.com/grandchallenge/MATHSOLVE/blob/31e435da76c4f26b75db850e74e05f186c8ddeef/work_packages/BSD_R5_CW_P2_CURVE/02_POITOU_TATE_AND_FORMAL_CURVE_MODEL.md), [restricted Kirillov map](https://github.com/grandchallenge/MATHSOLVE/blob/2bdd2d36fad0a8146ab5716c0019c2da99fa501c/work_packages/BSD_R5_CW_P2_CURVE/04_RESTRICTED_KIRILLOV_CLOSED_IMAGE.md), [53a1 control](https://github.com/grandchallenge/MATHSOLVE/blob/58e6b149afe24f22ca8700adaaf7e0a64ccba866/work_packages/BSD_R5_CW_P2_CURVE/05_53A1_TAME_AND_FINITE_SHEAF_CONTROL.md).
+- [Live investigation #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396) governs the next mathematical work. [Canonical BSD tracker #66](https://github.com/grandchallenge/MATH-PROGRAMME/issues/66) is the programme-level entry. The public guide projects protected work; it does not certify it.
