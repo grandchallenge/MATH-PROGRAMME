@@ -7,7 +7,7 @@
 
 ## 1. Status
 
-For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
+For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
 
 The Birch–Swinnerton-Dyer conjecture remains open. WP00–WP04 have normalized the source and statement lattice, built false-proof and theorem ledgers, audited computational/formal substrate, and selected restricted target `BSD-R2-A1`. That target remains unproved.
 
@@ -285,6 +285,105 @@ Expected: PASS. This checks a finite illustration of a bounded defect; it does n
 
 The foundational setting remains classical continuous arithmetic over a complete Noetherian coefficient ring, with Fontaine's finite-coefficient equivalence and topological duality. A pointwise isogeny after inverting 2 cannot determine the lost integral factor, and does not supply a uniform bound over the curve. The finite fixture is deliberately bounded; no expensive computation is needed.
 
-**First executable step:** identify the actual normalized slope-one chart at tame level 53, the induced coefficient quotient, and the canonical classical period embeddings on its locally irreducible points. Check the normalization of Colmez–Wang Corollary 13.10 and the direct irreducible comparison in Theorem 14.18, including the full cyclotomic group at 2. The completion test is a normalized classical local-class identity compatible with the finite-dual affine square, or an explicit failed source hypothesis. No BSD-R2-A1 promotion follows from the new lemmas alone.
+**Previous executable step (advanced in Section 11):** identify the actual normalized slope-one chart at tame level 53, the induced coefficient quotient, and the canonical classical period embeddings on its locally irreducible points. Check the normalization of Colmez–Wang Corollary 13.10 and the direct irreducible comparison in Theorem 14.18, including the full cyclotomic group at 2. The completion test is a normalized classical local-class identity compatible with the finite-dual affine square, or an explicit failed source hypothesis. No BSD-R2-A1 promotion follows from the new lemmas alone.
 
 Sources: [Colmez, pp.31–32, 52–53, 55–62](https://webusers.imj-prg.fr/~pierre.colmez/kirilov.pdf), especially I.2.2, I.3.3–4, II.1.13 and II.2.2–15; [Colmez–Wang, §3.3](https://webusers.imj-prg.fr/~pierre.colmez/KE.pdf). The exact source hashes, conditional theorem statements and debt register are in the [protected CURVE-23–25 package](https://github.com/grandchallenge/MATHSOLVE/blob/81168ed38d8b3fe39e472c54b26e61e0371f1a30/work_packages/BSD_R5_CW_P2_CURVE/07_FINITE_DUAL_TATE_SPECIALIZATION.md). Continue through [issue #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
+
+## 11. Classical points and uniqueness of the measured class
+
+!!! info "Result status — 4 December 2026"
+    **Locally proved under stated theorem interfaces.** [CURVE-26–28](https://github.com/grandchallenge/MATHSOLVE/blob/3c78886ab02f9453b22b8dd56ec3901ab90abf4a/work_packages/BSD_R5_CW_P2_CURVE/08_CLASSICAL_POINTS_AND_RECIPROCITY_UNIQUENESS.md) develops the existence of a normalized branch through the critical refinement of 53a1, the resulting classical accumulation and Hecke trace descent, and a lowest-critical-moment uniqueness theorem at the prime 2. The existence argument uses the standard eigencurve and newform theorems; no explicit Fredholm equation has been computed. The actual canonical family period map and its normalized reciprocity formula remain to be established. BSD-R2-A1 is unproved.
+
+### The object and the reason for measuring it
+
+Our object is a local Iwasawa cohomology class, a compatible system of arithmetic classes as the cyclotomic precision increases. The Kato class is one such system. A modular-symbol construction produces another candidate system. Equality of their numerical measurements is not automatically equality of the systems: the measurement operation might have a nontrivial kernel.
+
+The immediate objective is therefore an injectivity question. If the normalized special-value measurements of the difference vanish, is the difference zero? This is a much more specific question than proving the BSD formula. It is useful because, at the locally irreducible classical points, an affirmative answer can replace a direct comparison of two complicated classes by an exact comparison of their measured values.
+
+### Classical accumulation at the critical refinement
+
+The two roots of the weight-two Hecke polynomial of 53a1 have valuations zero and one. Select the slope-one root. At the center, slope one equals the strict classicality threshold. On the reduced cuspidal eigencurve at tame level 53, with the trivial finite tame character and the weight-two sign component fixed, the normalized local branch is a smooth disc after a finite coefficient extension and shrinking. We use the standard finite, flat local weight-map architecture, not the weight-one smoothness result of Bellaïche–Dimitrov.
+
+With local parameter $t$ on the normalized branch, write the weight-coordinate difference as
+
+$$
+w(t)-w(0)=ct^e u(t),\qquad c\ne0,\quad u(0)=1.
+$$
+
+Here $e$ may exceed one: the original weight map may be ramified. Shrinking the disc makes the leading term dominate. The map is then finite onto a small weight disc, and every sufficiently close noncentral weight has a point above it, possibly over a larger finite field. This is an existence argument using rigid analytic geometry. It does not select a numerical branch equation or imply that all points lie in one fixed finite coefficient field.
+
+Take weights $K_n=2+2^n$ for sufficiently large $n\geq2$. Their differences from weight two tend to zero in the 2-adic weight space. Continuity keeps the selected slope equal to one. Howe's strict classicality theorem applies at small tame level, followed by characteristic-zero descent to the original tame invariants, using the usual positive-weight normalization of the Hecke operator.
+
+| Weight | Slope of selected branch | Strict classicality threshold | Slope of a 2-new eigenform |
+| --- | --- | --- | --- |
+| 2 | 1 | 1 | 0 |
+| 6 | 1 | 5 | 2 |
+| 10 | 1 | 9 | 4 |
+| 18 | 1 | 17 | 8 |
+| 34 | 1 | 33 | 16 |
+
+The table illustrates the inequalities; existence is asserted only for sufficiently large indices on the shrunk chart. At these higher weights the slope-one eigensystem cannot be 2-new: the classical Atkin–Lehner relation gives the last column for trivial character and conductor exponent one. Thus its underlying form is 2-old. The crystalline Frobenius slopes are 1 and $K_n-2$, and the Hodge degrees are 0 and $K_n-1$ in the matching convention. Neither Newton slope equals either Hodge degree. A rank-one crystalline constituent would require equality by weak admissibility. This excludes reducibility even after finite coefficient extension.
+
+This is the source-level mechanism giving locally absolutely irreducible accumulation, under the standard theorem inputs. The continuous analytic trace on the branch also supplies the coefficient substitution for the completed Hecke algebra: a relation among its away-prime generators vanishes on all these classical specializations, hence on the disc. The exact cohomological trace convention and maximal-ideal completion interface still require binding before constructing the family period map. No universal deformation density theorem is invoked.
+
+### Why a single critical moment can determine the class
+
+For a fixed cohomological weight, write Colmez–Wang's indices as $(k+2,j+1)$; here $k=2^n$ and $j$ is a fixed Tate index. The lowest critical moment is $r=1-j$. The local representation has Hodge–Tate weights $j,j-k-1$ in their direct definition; twisting by $r$ gives
+
+$$
+1,\ -k.
+$$
+
+An absolutely irreducible representation with these weights has no nonzero subrepresentation with all weights positive. It has no invariants under the kernel of the cyclotomic character either: such an invariant subspace would be stable under the whole local Galois group, and if it were the whole representation, the representation would factor through an abelian quotient.
+
+Now take the difference of two local Iwasawa classes with equal normalized reciprocity measurements on the full test domain of that critical moment. At a finite cyclotomic layer, those measurements are trace pairings of a coefficient with the dual exponential of the projected class. The two parity choices for the test functions matter. Colmez–Wang's Propositions 14.12 and 14.15 quantify over arbitrary Betti vectors, not just a matching sign vector. Thus, for each fixed vector, both parity tests can be combined. Nondegeneracy of the field trace in characteristic zero forces the finite-layer dual exponential to vanish.
+
+The kernel of the dual exponential is the de Rham local cohomology condition, denoted $H^1_g$. Berger's universal-norm theorem describes classes whose projections belong to that kernel at every layer. His theorem is stated for arbitrary prime and the full cyclotomic extension. Under our irreducibility and weight hypotheses its universal-norm submodule is zero. Applying it to the twisted difference and untwisting proves equality of the two original classes.
+
+The important qualification is that one moment means one critical exponent with *all* its finite-layer tests, not a single special value. The actual modular-symbol family must be shown to satisfy the full normalized classical formulas. The argument supplies uniqueness, not the formula itself.
+
+### A small trace-pairing fixture
+
+Consider the quadratic extension of the 2-adic field obtained by adjoining $i$, with $i^2=-1$. Conjugation fixes 1 and negates $i$. For $z=a+bi$,
+
+$$
+\operatorname{Tr}(z)=2a,\qquad
+\operatorname{Tr}(iz)=-2b.
+$$
+
+One trace alone misses a nonzero direction; the two jointly detect every rational class in this example. The determinant of the trace matrix in the basis $(1,i)$ is -4, nonzero in characteristic zero but not a unit at 2. This is why the rational argument cannot establish integral primitivity.
+
+~~~wolfram
+m = {{2, 0}, {0, -2}};
+weights = 2 + 2^Range[2, 8];
+checks = {
+  Det[m] == -4,
+  MatrixRank[m] == 2,
+  MatrixRank[Mod[m, 2]] == 0,
+  And @@ ((1 < # - 1 && 1 < (# - 2)/2) & /@ weights),
+  And @@ (DisjointQ[{1, # - 2}, {0, # - 1}] & /@ weights)
+};
+If[And @@ checks, "PASS", "FAIL"]
+~~~
+
+Expected: PASS. This is an exact arithmetic illustration of trace detection and the slope inequalities, not a computation of an eigencurve or a proof of Berger's theorem. The example requires only a two-by-two matrix and seven weight values.
+
+### Current dependency spine
+
+| Node | Supported result | Boundary |
+| --- | --- | --- |
+| CURVE-26 | Normalized critical branch and classical accumulation argument | Named standard eigencurve and crystalline theorem interfaces |
+| CURVE-27 | Hecke trace descent | Actual cohomological trace and completion convention |
+| CURVE-28 | Full-test lowest-moment injectivity at literal 2 | Normalized moment formulas must hold for the actual family |
+| CURVE-23–25 | Finite-dual and Tate specialization | Actual compatible family sheaf and period map |
+| CURVE-21 / CURVE-11 | Forward local map and fixed-point class | Classical period embedding and normalized reciprocity |
+| CURVE-01–08 | Rational global obstruction lift | Actual interpolation and central comparison |
+| R5-RES / R5-PRIM | Integral nonvanishing and primitivity | Exact valuation at the prime ideal generated by 2 |
+
+**Proved:** the geometric existence argument under named standard inputs, the conditional Hecke descent and the full-test uniqueness implication. **Checked:** source statements and the critical weight choice. **Open:** actual canonical family period identification and full classical reciprocity comparison, global lift, integral comparison and BSD-R2-A1. **External verification:** source applicability and independent certification.
+
+The setting is classical rigid analytic geometry, crystalline representations, local Tate duality and Berger's de Rham universal-norm theorem. The proof is not kernel-formalized. The main pathology risk is substituting equality of a few special values for equality on the full test domain, or replacing a rational trace comparison by an integral unit statement.
+
+**First executable step:** bind the actual reduced Hecke quotient and canonical classical period embedding to Colmez–Wang Corollary 13.10, then verify the normalized modular-symbol formula (Proposition 14.15) on the full arbitrary-vector test domain at the locally irreducible classical points. The completion test is the actual normalized local-class identity at these points, compatible with the finite-dual specialization square, or a precisely identified failed source hypothesis.
+
+Sources: [Bellaïche–Dimitrov §5](https://arxiv.org/abs/1301.0712), [Howe Theorem 1 and §2](https://arxiv.org/abs/2111.15576), [Berger Theorem A, pp.602, 613–614](https://www.numdam.org/item/BSMF_2005__133_4_601_0.pdf), [Colmez–Wang Remark 2.4, §7.2.1, §14.3](https://webusers.imj-prg.fr/~pierre.colmez/KE.pdf). Exact source identities and proof debt appear in the [protected CURVE-26–28 package](https://github.com/grandchallenge/MATHSOLVE/blob/3c78886ab02f9453b22b8dd56ec3901ab90abf4a/work_packages/BSD_R5_CW_P2_CURVE/08_CLASSICAL_POINTS_AND_RECIPROCITY_UNIQUENESS.md). Continue via [issue #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
