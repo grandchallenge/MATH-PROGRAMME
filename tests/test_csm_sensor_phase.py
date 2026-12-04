@@ -33,7 +33,7 @@ class WP40Tests(unittest.TestCase):
         for N,k in ((64,1),(96,2),(128,3),(384,1),(384,2)):
             M=N//math.gcd(N,k)
             for j in range(101):
-                A=.5+(M/32-.5)*j/100
+                A=.5+(M/20-.5)*j/100
                 for shift in (0.,.321,math.pi/2):
                     H=sum(math.sin(A*math.cos(2*math.pi*k*i/N+shift))**2 for i in range(N))
                     self.assertGreaterEqual(17*H/18,N/22)
