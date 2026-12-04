@@ -28,6 +28,8 @@ GCL has assembled the definitions, historical results and common weaknesses in a
 
 **Accessible research guide:** [RH-001 Research Guide](RH_001_RESEARCH_GUIDE.md)
 
+**Comparative research and continuation:** [Beyond the critical line: from exclusion to spectral realization](rh_beyond_zero_location.md). This separates the original unconditional spectral route, the external RH-A26 verification evidence, and proposed future RH-conditional and capacity-calculus investigations.
+
 ## Canonical challenge
 
 Every nontrivial zero of the meromorphically continued Riemann zeta function should have real part `1/2`, with zeros counted using the campaign's fixed multiplicity and range conventions.
