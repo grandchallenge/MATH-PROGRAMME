@@ -7,7 +7,7 @@
 
 ## 1. Status
 
-For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
+For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
 
 The Birch–Swinnerton-Dyer conjecture remains open. WP00–WP04 have normalized the source and statement lattice, built false-proof and theorem ledgers, audited computational/formal substrate, and selected restricted target `BSD-R2-A1`. That target remains unproved.
 
@@ -204,7 +204,7 @@ Expected: all six checks are true, output PASS. The residues and point count wer
 
 The carrier is a rank-two Galois representation over a complete Noetherian local coefficient algebra; the local period construction uses continuous representations, Fontaine's relative Laurent modules and nonarchimedean Banach duality. The reasoning is classical, not a Lean kernel proof. Pathology risk: nonflat base change, exceptional characteristic-two residual extensions, a weight-map ramification point, and factors of 2 hidden by rationalization.
 
-**First executable step:** The next executable test has a concrete input and output. Take the finite-coefficient construction of the dual local representation in Colmez–Wang §3.3, and the residue pairing on the two-chart sheaf. Verify that taking the affine restriction after coefficient specialization equals specializing the affine restriction before applying the Iwasawa comparison. Preserve the Tate-dual conventions and the actual maps, not just isomorphism classes. The completion test is a commutative square for the selected locally irreducible classical points or an explicit obstruction to that square. Only then is the previously proved rational globalization mechanism applicable.
+**Previous executable step (advanced in Section 10):** The finite-level specialization test has a concrete input and output. Take the finite-coefficient construction of the dual local representation in Colmez–Wang §3.3, and the residue pairing on the two-chart sheaf. Verify that taking the affine restriction after coefficient specialization equals specializing the affine restriction before applying the Iwasawa comparison. Preserve the Tate-dual conventions and the actual maps, not just isomorphism classes. The completion test is a commutative square for the selected locally irreducible classical points or an explicit obstruction to that square. Only then is the previously proved rational globalization mechanism applicable.
 
 ### Source trail and continuation
 
@@ -212,3 +212,79 @@ The carrier is a rank-two Galois representation over a complete Noetherian local
 - [Protected MATHFORGE source audit](https://github.com/grandchallenge/MATHFORGE/blob/eacfc2c9bf5652e9d09755dc88e5069e4be191fb/sources/BSD-001/CRITICAL_REFINEMENT_P2_CLASSICALITY_AND_EXCEPTIONAL_SYMBOL_SOURCE_AUDIT.md); [Howe, slope classicality](https://arxiv.org/abs/2111.15576); [Colmez, local sheaf construction](https://webusers.imj-prg.fr/~pierre.colmez/kirilov.pdf), §II.2. These supply source interfaces, not automatic application to our curve.
 - [Protected restricted-cohomology package](https://github.com/grandchallenge/MATHSOLVE/blob/31e435da76c4f26b75db850e74e05f186c8ddeef/work_packages/BSD_R5_CW_P2_CURVE/02_POITOU_TATE_AND_FORMAL_CURVE_MODEL.md), [restricted Kirillov map](https://github.com/grandchallenge/MATHSOLVE/blob/2bdd2d36fad0a8146ab5716c0019c2da99fa501c/work_packages/BSD_R5_CW_P2_CURVE/04_RESTRICTED_KIRILLOV_CLOSED_IMAGE.md), [53a1 control](https://github.com/grandchallenge/MATHSOLVE/blob/58e6b149afe24f22ca8700adaaf7e0a64ccba866/work_packages/BSD_R5_CW_P2_CURVE/05_53A1_TAME_AND_FINITE_SHEAF_CONTROL.md).
 - [Live investigation #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396) governs the next mathematical work. [Canonical BSD tracker #66](https://github.com/grandchallenge/MATH-PROGRAMME/issues/66) is the programme-level entry. The public guide projects protected work; it does not certify it.
+
+## 10. Specialization through finite duality
+
+!!! info "Result status — 4 December 2026"
+    **Locally proved under explicit source hypotheses.** [CURVE-23–25](https://github.com/grandchallenge/MATHSOLVE/blob/81168ed38d8b3fe39e472c54b26e61e0371f1a30/work_packages/BSD_R5_CW_P2_CURVE/07_FINITE_DUAL_TATE_SPECIALIZATION.md) derives the affine specialization square through the finite sharp-quotient construction and its Tate module. At an absolutely irreducible classical point, the sharp/natural discrepancy admits a uniform bound across reduction levels. The actual 53a1 branch, canonical classical period comparison, local reciprocity at 2 and integral primitivity remain open.
+
+### Why an injection is not enough
+
+The object is a functional on a local representation. We want to obtain a local cohomology class by restricting the functional to an affine chart, and require that evaluating its family coefficient before or after restriction produce the same result.
+
+A small example shows exactly what can go wrong with a quotient construction. Embed the cyclic group of order 2 in the cyclic group of order 4 by sending 1 to 2. In the second group, identify 0 with 2 by quotienting by the subgroup generated by 2. The original injection becomes the zero map. Thus an injection of coefficients does not imply an injection of the local representations constructed by taking quotients.
+
+The useful alternative is to describe a functional on a quotient as a functional vanishing on its defining submodule. If a map preserves the submodules, its transpose carries the corresponding annihilator to the appropriate annihilator even when the quotient map has a kernel.
+
+### The arithmetic mechanism
+
+At a finite coefficient level, the actual Colmez–Wang construction is the quotient of a projective-line sheaf by its sharp lattice. Colmez's residue pairing identifies the dual of this quotient with the annihilator of that lattice in the Tate-dual sheaf. The affine pairing is a residue of the ordinary evaluation pairing, with the specified cyclotomic twist. Consequently, for compatible coefficient maps,
+
+$$
+\{f^\dagger x,y\}=\{x,fy\}.
+$$
+
+The projective line is partitioned into two disjoint compact charts. Its residue pairing is the sum of the two chart pairings, so the same identity holds globally. Taking the affine restriction commutes with the coefficient map; one need not prove that the two exceptional lattices are equal.
+
+There is a further potential failure when passing to infinite precision. A Tate module retains compatible towers of torsion points. A finite group can contain nonzero torsion and yet have a zero Tate module. We therefore need to show that the discrete torsion module in this particular construction is divisible.
+
+The new argument dualizes the finite quotients first. Their compact inverse-limit dual embeds into the full relative Laurent sheaf. That sheaf has no 2-torsion when the coefficient ring has no 2-torsion and the relative module is free. Thus the inverse-limit dual has no 2-torsion either, and duality implies divisibility of the original discrete torsion module. The Tate module then recovers its compact dual canonically. In terms of a compatible sequence $b=(b_n)$ with $2b_{n+1}=b_n$, its pairing with a compact dual element $u$ is specified by the compatible residues
+
+$$
+\langle u,b\rangle\bmod 2^n=2^n u(b_n)\bmod 2^n.
+$$
+
+This is an actual map-level construction under the stated finite-sheaf and coefficient hypotheses. It is not an assertion that formation of the whole exceptional local representation commutes with arbitrary nonflat base change.
+
+### A bounded discrepancy rather than an exact lattice equality
+
+At a locally absolutely irreducible characteristic-zero point, choose finitely many elements of the kernel of local abelianization whose common invariant space is zero. The map $F$ collecting their differences from the identity is injective over the coefficient field. A rational left inverse becomes integral after multiplying by a fixed power of 2. Consequently,
+
+$$
+F(v)\equiv0\pmod{2^n}
+\quad\Longrightarrow\quad
+2^c v\equiv0\pmod{2^n},
+$$
+
+where the same $c$ works for every reduction level $n$. Colmez's lattice-duality identities then bound the sharp/natural discrepancy at this particular irreducible point. The quotient comparison is a rational isomorphism with a canonical return map after multiplication by a power of 2.
+
+Here is a finite illustration of the distinction. The equation $4v=0$ in the ring of integers modulo $2^n$ has four solutions for every $n\geq2$. Their values change as the precision changes, but all are annihilated by 4. The defect is uniformly bounded in exponent, not necessarily zero.
+
+~~~wolfram
+checks = Table[
+  sol = Select[Range[0, 2^n - 1], Mod[4 #, 2^n] == 0 &];
+  Length[sol] == 4 && And @@ (Mod[4 #, 2^n] == 0 & /@ sol),
+  {n, 2, 10}];
+If[And @@ checks, "PASS", "FAIL"]
+~~~
+
+Expected: PASS. This checks a finite illustration of a bounded defect; it does not establish a uniform bound across the actual arithmetic family. The proof of the bound in the protected package is linear algebra and finite-level duality, not enumeration.
+
+### Revised theorem spine and remaining boundary
+
+| Node | Supported result | Boundary |
+| --- | --- | --- |
+| CURVE-23 | Residue adjunction on the finite sharp quotient | Actual compatible central-character and sheaf interfaces |
+| CURVE-24 | Canonical Tate pairing and affine coefficient square | Relative free Fontaine module on the selected quotient |
+| CURVE-25 | Pointwise bounded sharp/natural discrepancy | Canonical classical period identification |
+| CURVE-21 and CURVE-11 | Forward map, then a fixed-point local class | Actual branch, normalized modular symbol and local reciprocity |
+| CURVE-01–08 | Rational global obstruction lift | Actual interpolation and central specialization |
+| R5-RES/R5-PRIM | Integral residual witness and primitivity | Comparison at the prime ideal generated by 2 remains open |
+
+**Proved:** the adjunction, Tate-pairing and discrepancy statements under their precise hypotheses. **Checked:** the source identities and protected arithmetic/control dependencies. **Open:** the actual normalized critical-refinement chart and its classical period normalization, then local reciprocity, rational globalization and integral comparison. **External verification:** source applicability and independent certification.
+
+The foundational setting remains classical continuous arithmetic over a complete Noetherian coefficient ring, with Fontaine's finite-coefficient equivalence and topological duality. A pointwise isogeny after inverting 2 cannot determine the lost integral factor, and does not supply a uniform bound over the curve. The finite fixture is deliberately bounded; no expensive computation is needed.
+
+**First executable step:** identify the actual normalized slope-one chart at tame level 53, the induced coefficient quotient, and the canonical classical period embeddings on its locally irreducible points. Check the normalization of Colmez–Wang Corollary 13.10 and the direct irreducible comparison in Theorem 14.18, including the full cyclotomic group at 2. The completion test is a normalized classical local-class identity compatible with the finite-dual affine square, or an explicit failed source hypothesis. No BSD-R2-A1 promotion follows from the new lemmas alone.
+
+Sources: [Colmez, pp.31–32, 52–53, 55–62](https://webusers.imj-prg.fr/~pierre.colmez/kirilov.pdf), especially I.2.2, I.3.3–4, II.1.13 and II.2.2–15; [Colmez–Wang, §3.3](https://webusers.imj-prg.fr/~pierre.colmez/KE.pdf). The exact source hashes, conditional theorem statements and debt register are in the [protected CURVE-23–25 package](https://github.com/grandchallenge/MATHSOLVE/blob/81168ed38d8b3fe39e472c54b26e61e0371f1a30/work_packages/BSD_R5_CW_P2_CURVE/07_FINITE_DUAL_TATE_SPECIALIZATION.md). Continue through [issue #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
