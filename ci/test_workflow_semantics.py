@@ -81,6 +81,13 @@ def main() -> int:
             break
     assert any("full-history checkout" in error for error in errors(shallow_policy_classifier))
 
+    unpartitioned_audit = copy.deepcopy(workflows)
+    unpartitioned_audit["ci.yml"]["jobs"]["policy-shard"]["strategy"]["matrix"]["shard"] = "${{ fromJSON(needs.impact.outputs.policy_shards) }}"
+    assert any("classifier-produced dynamic shard matrix" in error for error in errors(unpartitioned_audit))
+    missing_audit_output = copy.deepcopy(workflows)
+    missing_audit_output["ci.yml"]["jobs"]["impact"]["outputs"].pop("policy_execution_shards")
+    assert any("physical audit partition matrix" in error for error in errors(missing_audit_output))
+
     static_policy_matrix = copy.deepcopy(workflows)
     static_policy_matrix["ci.yml"]["jobs"]["policy-shard"]["strategy"]["matrix"]["shard"] = ["core"]
     assert any("classifier-produced dynamic shard matrix" in error for error in errors(static_policy_matrix))
