@@ -43,7 +43,7 @@ SHARDS = (
     "docs",
     "repository-regression",
 )
-DYNAMIC_SHARD_MATRIX = "${{ fromJSON(needs.impact.outputs.policy_shards) }}"
+DYNAMIC_SHARD_MATRIX = "${{ fromJSON(needs.impact.outputs.policy_execution_shards) }}"
 DYNAMIC_FORMAL_MATRIX = "${{ fromJSON(needs.impact.outputs.formal_matrix) }}"
 REPOSITORY_REGRESSION_COMMAND = (
     "python3 ci/run_unittest_modules.py --discover-root tests --pattern test_*.py "
@@ -217,7 +217,12 @@ def workflow_semantic_errors(
     if len(checkouts) != 1 or str(checkouts[0].get("with", {}).get("fetch-depth", "")) != "0":
         errors.append("ci.yml:impact must use one full-history checkout for exact transition diffing")
 
+    if impact.get("outputs", {}).get("policy_execution_shards") != "${{ steps.classify.outputs.policy_execution_shards }}":
+        errors.append("ci.yml: missing classifier-produced physical audit partition matrix")
     shard_job = policy.get("jobs", {}).get("policy-shard", {})
+    symbolic = [step for step in shard_job.get("steps", []) if step.get("name") == "Install Odd Zeta symbolic dependencies"]
+    if len(symbolic) != 1 or symbolic[0].get("if") != "matrix.shard == 'oz' || matrix.shard == 'campaigns' || startsWith(matrix.shard, 'audit-oz-') || startsWith(matrix.shard, 'audit-campaigns-')":
+        errors.append("ci.yml: audit partitions must retain governed symbolic dependencies")
     matrix = shard_job.get("strategy", {}).get("matrix", {}).get("shard", "")
     if str(matrix) != DYNAMIC_SHARD_MATRIX:
         errors.append("ci.yml:policy-shard must use the classifier-produced dynamic shard matrix")
