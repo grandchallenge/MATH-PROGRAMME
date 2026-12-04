@@ -22,13 +22,17 @@ hide:
 | Foundation | Classical complex projective algebraic geometry, characteristic zero, rational cohomology; actual cycles and locally free sheaves |
 | First executable step | Compute the two mixed characteristic classes of the oriented Serre extension, decide simplicity, and establish the fixed marked-component bridge |
 
+## Reader entry and prerequisites
+
+**Audience:** educated readers, mathematical collaborators and researchers. **Time to first example:** 10 minutes. **Time to first fixture:** 10 minutes.
+
 A reader need not know deformation theory to follow the main argument. The first sections introduce the original geometric question; the later sections give a precise path into the research.
 
 | Entry level | Prerequisites |
 | --- | --- |
-| Educated reader | Equations, dimension, intersections, linear algebra |
-| Mathematical reader | Cohomology, complex projective varieties, divisors, vector bundles |
-| Research collaborator | Hodge decomposition, Chern classes, Ext, Atiyah classes, first-order deformation, Riemann–Roch |
+| Required | Equations, dimension, intersections, linear algebra |
+| Helpful | Cohomology, complex projective varieties, divisors, vector bundles |
+| Deferred | Hodge decomposition, Chern classes, Ext, Atiyah classes, first-order deformation, Riemann–Roch |
 
 For the original geometric motivation, read [The Geometry of Hidden Harmony](../documentaries/hodge.md). The present guide is the current research successor; the documentary remains a stable introduction.
 
@@ -36,7 +40,9 @@ For the original geometric motivation, read [The Geometry of Hidden Harmony](../
 
 A complex projective variety is a space cut out by polynomial equations in complex projective space. An algebraic subvariety gives a cohomology class: a global record of how the subvariety sits inside the ambient space. A class generally forgets many details of its representative.
 
-A point on the projective line is the smallest example. Every point represents the same generator of $H^2(\mathbb P^1,\mathbb Q)$. The class does not record which point we chose. This loss of information is part of the utility of cohomology, not a defect.
+## Core bridge and first examples by hand
+
+**Friendly example:** A point on the projective line is the smallest example. Every point represents the same generator of $H^2(\mathbb P^1,\mathbb Q)$. The class does not record which point we chose. This loss of information is part of the utility of cohomology, not a defect.
 
 Hodge theory identifies a distinguished kind of class, of type $(p,p)$ in degree $2p$. Every algebraic subvariety of codimension $p$ yields such a class. The Hodge conjecture asks for the converse with rational coefficients:
 
@@ -47,13 +53,18 @@ $$
 
 The question is not whether we can recognize the Hodge type. It is whether we can produce actual algebraic representatives. The rational coefficient field and smooth projective complex category are part of the statement. Integral or unrestricted compact-Kähler variants are different, false conjectures.
 
-Divisors are known through Lefschetz $(1,1)$; together with hard Lefschetz they establish the classical dimension-at-most-three boundary. The first residual unrestricted case is dimension four, codimension two. The following indexing fixture makes only that indexing observation, not a proof of a new case:
+Divisors are known through Lefschetz $(1,1)$; together with hard Lefschetz they establish the classical dimension-at-most-three boundary. **Boundary example:** The first residual unrestricted case is dimension four, codimension two; divisor-class surjectivity does not prove surjectivity in this middle degree.
+
+## First computation or fixture
+
+The following indexing fixture makes only that indexing observation, not a proof of a new case. **Support route:** exact finite regression of the index boundary. **Limitation:** it computes no cohomology group:
 
 ```python
 def internal_codimensions(n):
     return [p for p in range(n+1) if p not in {0,1,n-1,n}]
 for n in range(1,5):
     print(n, internal_codimensions(n))
+# Expected output:
 # 1 []
 # 2 []
 # 3 []
@@ -106,7 +117,9 @@ For a locally free sheaf on a smooth divisor, the exposed curve argument no long
 
 This progression is why the next construction uses a nonsplit vector bundle rather than a more intricate gluing.
 
-## 5. Restricted constructive result: putting the curve inside the bundle
+## First theorem or local proposition
+
+### Restricted constructive result: putting the curve inside the bundle
 
 Let $Y$ be a smooth divisor in $X$ of class $S=kD$. Its canonical line bundle $L=K_Y$ is the restriction of $\mathcal O_X(Y)$ by adjunction. We construct a rank-two vector bundle $F$ on $Y$ by a classical Hartshorne–Serre extension
 
@@ -171,7 +184,9 @@ The balanced contribution before multiplication by $k$ is exactly $2\,145\,612$.
 
 The [Wolfram Language companion](../assets/wolfram/hc_r021_serre_bundle_exhibit.wl) recomputes these identities and includes self-checks. It was evaluated in a Wolfram kernel. The [standalone Python replay](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_SERRE_BUNDLE_REPLAY.py) verifies 686 finite arithmetic instances. Neither replay asserts that an illustrative trace value instantiates a specified Jacobian, nor replaces the general geometric argument in [L018/L019](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_SERRE_BUNDLE_CONSTRUCTION.md).
 
-## 6. Theorem-spine location: from eight tests to two
+## Certification path and continuation graph
+
+### Theorem-spine location: from eight tests to two
 
 The six ordinary directions are block-symmetric first-order complex deformations that preserve both $D$ and $H$. We can do more than verify that their contractions with the characteristic class vanish. Extend the defining line bundles, extend the sections by ample cohomology vanishing, extend the relative regular sequences and their orientations, then extend the original Hartshorne–Serre bundle by the same Ext construction. This proves that the specific object extends in each of those six directions. Hence
 
@@ -197,7 +212,9 @@ HC-R021: algebraic Weil component on the chosen deformation family
 
 The rank-two representative changes the search from an existence problem for numerical Chern data into a specific test of an actual sheaf. It is not yet the rank-20 representative.
 
-## 7. Support, debt and claim boundary
+## Claim boundary
+
+### Support route and debt audit
 
 For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext groups occur in degrees zero and one. The remaining global Ext degree two can receive contributions from $H^2(Y,\mathrm{End}F)$ and $H^1(Y,\mathrm{End}F\otimes L)$, subject to the local-to-global differential. In particular local splitting does not establish global vanishing. The mixed directions include a bivector component; extending a curve through an ordinary commutative deformation is not a test of this deformation.
 
@@ -209,22 +226,26 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 | A2 | Establish the all-orders stability needed for algebraicity transport after positive first-order evidence |
 | G3/G6 | Retain the distinct weak equivariant semiregularity route and bind explicit family coverage |
 
-**Trust quartet:** internally proved under the stated classical and source hypotheses: L012–L019, including the restricted constructive result and six object-level lifts. Checked: exact finite arithmetic and protected review/readback. Open: two mixed obstructions, simplicity, marked-component correspondence, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
+## Trust quartet
 
-## 8. Challenge ladder and first executable step
+**Proved:** internally proved under the stated classical and source hypotheses: L012–L019, including the restricted constructive result and six object-level lifts. Checked: exact finite arithmetic and protected review/readback. Open: two mixed obstructions, simplicity, marked-component correspondence, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
+
+## Challenge ladder
 
 | Stage | Exercise or research duty | Completion test |
 | --- | --- | --- |
-| First example | Compare the point class on $\mathbb P^1$ with the middle-degree question on a fourfold | Explain why a divisor theorem is not a codimension-two theorem |
-| First local model | Compute the trace of a commutator of finite matrices | Explain the exact contradiction over dual numbers when $c\ne0$ |
-| Arithmetic fixture | Expand $D^2H,DH^2$ using the two blocks; replay the 122-piece example | Both rational coefficients agree, not merely a single degree |
-| First geometric proposition | Verify the normal determinant of an intersection of complementary divisors | Adjunction gives the required subcanonical condition |
-| Research test | Write the relative Koszul/Čech presentation of the oriented Serre extension | Identify the two mixed characteristic classes, and test their actual vanishing rather than their traces |
+| Exercise | Compare the point class on $\mathbb P^1$ with the middle-degree question on a fourfold | Explain why a divisor theorem is not a codimension-two theorem |
+| Exploration | Compute the trace of a commutator of finite matrices | Explain the exact contradiction over dual numbers when $c\ne0$ |
+| Fixture | Expand $D^2H,DH^2$ using the two blocks; replay the 122-piece example | Both rational coefficients agree, not merely a single degree |
+| Lemma candidate | Verify the normal determinant of an intersection of complementary divisors | Adjunction gives the required subcanonical condition |
+| Open direction | Write the relative Koszul/Čech presentation of the oriented Serre extension | Identify the two mixed characteristic classes, and test their actual vanishing rather than their traces |
 | Certification path | Package a precise claim and its dependencies for independent MATHCERT evidence when justified | No status promotion from CI or finite computations |
+
+## First executable step
 
 The mathematical input for the next step is the explicit family in L018/L019, not an unspecified vector bundle. The output must be an exact obstruction calculation, with the surviving or vanishing classes exhibited. Both zero classes would close the first-order rank test. A nonzero class would identify which geometric construction needs to change. Neither outcome alone closes the all-orders or fixed-family obligations.
 
-## 9. Bibliography and authoritative continuation
+## Bibliography and source audit
 
 - [Current protected construction L018/L019](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_SERRE_BUNDLE_CONSTRUCTION.md) and [exact arithmetic replay](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_SERRE_BUNDLE_REPLAY.py).
 - [Global partial-connection result L016/L017](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_GLOBAL_PARTIAL_CONNECTION.md), [internal adjudication and source crosswalk](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_INTERNAL_ADJUDICATION_20261203.md).
