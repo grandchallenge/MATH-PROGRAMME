@@ -347,8 +347,8 @@ The important qualification is that one moment means one critical exponent with 
 Consider the quadratic extension of the 2-adic field obtained by adjoining $i$, with $i^2=-1$. Conjugation fixes 1 and negates $i$. For $z=a+bi$,
 
 $$
-\operatorname{Tr}(z)=2a,\qquad
-\operatorname{Tr}(iz)=-2b.
+\mathrm{Tr}(z)=2a,\qquad
+\mathrm{Tr}(iz)=-2b.
 $$
 
 One trace alone misses a nonzero direction; the two jointly detect every rational class in this example. The determinant of the trace matrix in the basis $(1,i)$ is -4, nonzero in characteristic zero but not a unit at 2. This is why the rational argument cannot establish integral primitivity.
