@@ -66,7 +66,7 @@ $$
 E_n(z)=\frac{\cos(nz)}{2\cosh(n/2)}.
 $$
 
-Each $E_n$ has only real zeros and $E_n(i/2)=1/2$. Yet for every strict interior substrip $|\operatorname{Im}z|\le\delta<1/2$,
+Each $E_n$ has only real zeros and $E_n(i/2)=1/2$. Yet for every strict interior substrip $|\Im z|\le\delta<1/2$,
 
 $$
 |E_n(z)|\le e^{-n(1/2-\delta)}\longrightarrow 0.
@@ -85,7 +85,7 @@ $$
 The corresponding normalized transform obeys
 
 $$
-\sup_{|\operatorname{Im}z|\le\delta}|F_f(z)|
+\sup_{|\Im z|\le\delta}|F_f(z)|
 \le \frac12\kappa_\delta(f).
 $$
 
@@ -103,7 +103,7 @@ $$
 S_\chi(y)=\sum_{n\le y}\Lambda(n)\chi(n)(y/n-1)
 $$
 
-collects prime-power information, weighted by the character and the von Mangoldt function $\Lambda$. For $\operatorname{Re}s>1$, absolute convergence gives
+collects prime-power information, weighted by the character and the von Mangoldt function $\Lambda$. For $\Re s>1$, absolute convergence gives
 
 $$
 \int_1^\infty S_\chi(y)y^{-s-1}\,dy
@@ -134,24 +134,24 @@ There is a real mathematical affinity between the two programmes, but not a theo
 
 Both must control which directions carry information, the relation of local calculations to global objects, and the fate of errors as dimensions or arithmetic scales increase.
 
-Consider maps $A_i$ into a $D$-dimensional Hilbert space, and the positive frame operator
+Consider maps $A_i$ into a Hilbert space of dimension $D$, and the positive frame operator
 
 $$
 Q=\sum_i A_iA_i^*,\qquad
-\bar q=\operatorname{tr}(Q)/D>0.
+\bar q=\mathrm{tr}(Q)/D>0.
 $$
 
 The RH-A26 frame argument measures a normalized defect from uniform coverage:
 
 $$
-\eta_Q=\frac{D\operatorname{tr}(Q^2)}{(\operatorname{tr}Q)^2}-1
+\eta_Q=\frac{D\mathrm{tr}(Q^2)}{(\mathrm{tr}Q)^2}-1
 =\frac{\|Q-\bar qI\|_{\rm HS}^2}{D\bar q^2}.
 $$
 
 This quantity distinguishes having many inputs from having many independent directions. If $Q$ has rank $r$, Cauchy–Schwarz applied to its nonzero eigenvalues gives
 
 $$
-(\operatorname{tr}Q)^2\le r\operatorname{tr}(Q^2),
+(\mathrm{tr}Q)^2\le r\mathrm{tr}(Q^2),
 \qquad
 \frac{D-r}{D}\le\frac{\eta_Q}{1+\eta_Q}.
 $$
@@ -161,18 +161,18 @@ This elementary finite-dimensional inequality is an explanatory special case, no
 For example, take two four-dimensional diagonal matrices with equal trace $4$:
 
 $$
-Q_{\rm redundant}=\operatorname{diag}(2,2,0,0),
+Q_{\rm redundant}=\mathrm{diag}(2,2,0,0),
 \qquad
 Q_{\rm balanced}=I_4.
 $$
 
-The first has $\eta_Q=1$ and misses half the directions; the second has $\eta_Q=0$ and misses none. The rank bound is exact in both examples. If $Q=\operatorname{diag}(4-3t,t,t,t)$ with $0<t<1$, rank is always four but the smallest eigenvalue tends to zero as $t$ tends to zero. Rank alone cannot measure robust coverage.
+The first has $\eta_Q=1$ and misses half the directions; the second has $\eta_Q=0$ and misses none. The rank bound is exact in both examples. If $Q=\mathrm{diag}(4-3t,t,t,t)$ with $0<t<1$, rank is always four but the smallest eigenvalue tends to zero as $t$ tends to zero. Rank alone cannot measure robust coverage.
 
 ![Separated source labels and frame energy across target directions.](../assets/rh-a26-bridge-a.svg)
 
 *The actual RH-A26 coverage construction uses separated arithmetic labels and quantified overlap estimates. The diagonal example above demonstrates only the elementary trace-rank mechanism.*
 
-There is a useful contrast with Davis–Kahan perturbation theory. A spectral gap and a suitable operator-norm bound can control the rotation of a selected invariant subspace. The trace defect instead controls missing dimensions collectively. A small average defect need not control the worst eigenvalue. For example, $Q=\operatorname{diag}(0,D/(D-1),\ldots,D/(D-1))$ has one missing direction but $\eta_Q=1/(D-1)$, which vanishes as $D$ grows. Neither result replaces the other.
+There is a useful contrast with Davis–Kahan perturbation theory. A spectral gap and a suitable operator-norm bound can control the rotation of a selected invariant subspace. The trace defect instead controls missing dimensions collectively. A small average defect need not control the worst eigenvalue. For example, $Q=\mathrm{diag}(0,D/(D-1),\ldots,D/(D-1))$ has one missing direction but $\eta_Q=1/(D-1)$, which vanishes as $D$ grows. Neither result replaces the other.
 
 The submitted arithmetic argument requires the right normalization and errors scaled by the quantity they multiply. An estimate tending to zero without a rate can be useless if the scale grows more rapidly.
 
