@@ -34,7 +34,7 @@ $$
 
 Here $s$ is critical time, $Y$ is a periodic transverse coordinate, $v_h$ is transport, $G_h$ is real phase production, and $r_h$ is a residual. The symbols $r$ and $r_h$ have different meanings. The scalar equation is a **conditional reduction**, not a representation theorem for arbitrary three-dimensional flows.
 
-The route to this model was itself an investigation. L5-31 verifies the mechanism in exact unforced periodic coherent heat shears with a fixed finite profile; L5-32 shows that accumulated phase, not instantaneous profile freezing, is what matters. L5-33 finds the $O(h^3)$ direction-defect corridor under uniformly nondegenerate coupling when the defect is treated as a residual. L5-34 absorbs arbitrary spatially uniform direction motion by translation, but rapid translation can average the phase away. L5-35 incorporates spatially varying direction motion as a characteristic diffeomorphism under bounded smooth geometry. L5-38 identifies a far-low raw derivative budget and the amplitude-denominator problem; L5-39 shows that a small carrier amplitude can create large normalized direction gradients even in an exact periodic NSE solution. L5-40 through L5-43 narrow the issue to packet occupation and intrinsic, packet-weighted compression. The six results below address the actual evolving moment densities.
+The route to this model was itself an investigation. [L5-31](https://github.com/grandchallenge/MATHSOLVE/blob/e5ceb53cf89c125cb6b6d3ffdf8c2d15081c3724/work_packages/NS_CI_R014_A2_L5_31_C2_GENERAL_SHEAR_PROFILE.md) verifies the mechanism in exact unforced periodic coherent heat shears with a fixed finite profile; L5-32 shows that accumulated phase, not instantaneous profile freezing, is what matters. L5-33 finds the $O(h^3)$ direction-defect corridor under uniformly nondegenerate coupling when the defect is treated as a residual. L5-34 absorbs arbitrary spatially uniform direction motion by translation, but rapid translation can average the phase away. [L5-35](https://github.com/grandchallenge/MATHSOLVE/blob/e5ceb53cf89c125cb6b6d3ffdf8c2d15081c3724/work_packages/NS_CI_R014_A2_L5_35_C2_DIRECTION_DEFORMED_FRAME.md) incorporates spatially varying direction motion as a characteristic diffeomorphism under bounded smooth geometry. L5-38 identifies a far-low raw derivative budget and the amplitude-denominator problem; L5-39 shows that a small carrier amplitude can create large normalized direction gradients even in an exact periodic NSE solution. L5-40 through L5-43 narrow the issue to packet occupation and intrinsic, packet-weighted compression. The six results below address the actual evolving moment densities.
 
 ### Follow the packet rather than the coordinate grid
 
@@ -124,7 +124,7 @@ $$
 |E|\ge\frac{L^2}{4MB}>0.
 $$
 
-On this time set the low frequencies cannot carry all the second moment and the high frequencies cannot carry it either. Indeed, after the stated finite-$h$ transfer, assume $M_{0,h}\le2M$, $Q_{2,h}\ge m/2$, $Q_{4,h}\le2T_*$. Choose $a^2=m/(16M)$ and $b^2=16T_*/m$. Each excluded tail carries at most $m/8$ of second moment. Thus
+On this time set the low frequencies cannot carry all the second moment and the high frequencies cannot carry it either. Indeed, after the stated finite $h$ transfer, assume $M_{0,h}\le2M$, $Q_{2,h}\ge m/2$, $Q_{4,h}\le2T_*$. Choose $a^2=m/(16M)$ and $b^2=16T_*/m$. Each excluded tail carries at most $m/8$ of second moment. Thus
 
 $$
 \sum_{a\le|hn|\le b}|c_n^{(h)}|^2\ge \frac{m}{4b^2}.
@@ -295,7 +295,7 @@ $$
 \le a^{-2}(D_2+\varepsilon)\to0.
 $$
 
-This is a conditional finite-$h$ scalar PDE result. It is not a uniform convergence theorem over degenerating frames, nor an actual whole-space Navier–Stokes trajectory.
+This is a conditional finite $h$ scalar PDE result. It is not a uniform convergence theorem over degenerating frames, nor an actual whole-space Navier–Stokes trajectory.
 
 **Support:** exact smooth construction, continuum inequalities, and fixed-frame transfer followed by a diagonal choice. [Protected L5-49](https://github.com/grandchallenge/MATHSOLVE/blob/71a2c94d6ef0c6fe41589e32227168e874fbe098/work_packages/NS_CI_R014_A2_L5_49_C2_COUPLED_COMPRESSION_ESCAPE.md).
 
@@ -339,7 +339,7 @@ This exact finite scale fixture is not a computation of Navier–Stokes or a tes
 | --- | --- | --- |
 | Selected unforced whole-space packet extraction | Open | Derive the scalar coefficients, normalizations and residual from actual selected dynamics, or prove a different whole-space mechanism |
 | Compression ledger | Exact within the frame | Control expansion and signed phase source, or show that their absorption incurs another cost |
-| Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite-$h$ transfer and measurable-time LP reconstruction |
+| Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Exact scalar obstruction; charge open | Actual threshold-violating LP amplitude with duration and constants uniform in the escape parameter |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
@@ -347,4 +347,4 @@ This exact finite scale fixture is not a computation of Navier–Stokes or a tes
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures and Fourier analysis. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** take the L5-49 plateau and its finite-$h$ profile as the bounded input. Derive a varying-scale Fourier mass-to-coefficient bound that retains the dependence on $\varepsilon,h$ and carrier amplitude. The completion test is a uniform threshold inequality for a reconstructed physical shell on a set of times of the required measure, or an explicit separator showing which additional normalization or packet structure is indispensable. Only then is a scale-independent charge available for the later selected-PDE and packing obligations. No A2 or regularity claim is made.
+**First executable step:** take the L5-49 plateau and its finite $h$ profile as the bounded input. Derive a varying-scale Fourier mass-to-coefficient bound that retains the dependence on $\varepsilon,h$ and carrier amplitude. The completion test is a uniform threshold inequality for a reconstructed physical shell on a set of times of the required measure, or an explicit separator showing which additional normalization or packet structure is indispensable. Only then is a scale-independent charge available for the later selected-PDE and packing obligations. No A2 or regularity claim is made.
