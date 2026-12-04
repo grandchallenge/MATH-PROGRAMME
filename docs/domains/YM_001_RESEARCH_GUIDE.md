@@ -171,6 +171,78 @@ The primary source is Magnen, Rivasseau and Sénéor, [Construction of YM4 with 
 
 **First executable step:** use the actual MRS quadratic and quartic counterterm conventions to enumerate the explicit and implicit mass derivatives and project them onto the local quadratic mass coefficient. Completion requires an exact list of additional terms with their shell coefficients, or a precisely identified missing normalization datum, without counting the explicit bare term twice.
 
+
+## Current D003 research: from local response to uniform scale transport
+
+!!! info "Result status: conditional transport theorem, not closure of C4"
+    **Conditional on:** a uniformly expanding scalar relevant block, slower marginal block, slowly varying coupling weights, and weighted off-diagonal estimates. Full marginal boundary control also requires bounded reference marginal evolution. **Strongest supported claim:** the accumulated coupled correction to the mass multiplier is bounded above and away from zero after diagonal normalization, uniformly in depth when the squared coupling weights are summable. **Not claimed:** actual MRS bounds, root existence without an admissible bracket, continuum convergence or physical mass gap. **Support route:** analytic conditional theorem, supported by exact finite verification. **Foundation:** finite-dimensional real normed linear algebra; constructive source and anisotropic estimates deferred. **Certification:** provisional native research.
+    **Evidence:** [protected weighted transport theorem](https://github.com/grandchallenge/MATHSOLVE/blob/5b12582fbb3735798380a019d63847a66107173b/work_packages/YM_D003_MRS_R002_R2P1_C4_WEIGHTED_TRANSPORT.md).
+
+### The two directions of calibration
+
+A mass adjustment influences the other coefficients of the local action; those coefficients in turn influence the mass. The [forward response calculation](https://github.com/grandchallenge/MATHSOLVE/blob/e45ecd95e51c5d62a43d24ddecf89824aba6e59f/work_packages/YM_D003_MRS_R002_R2P1_C4_COUPLED_RESPONSE.md) made this chain rule explicit. Bounded coefficients alone do not control their derivatives: the function $a(t)=g^4\sin(t/(g^2 k^2))$ stays within $g^4$ in magnitude, but $k^2a'(0)=g^2$. A small dial can be extremely sensitive.
+
+The [reverse response calculation](https://github.com/grandchallenge/MATHSOLVE/blob/007ee10e4ecfcf8a1abafd75f06145ade1ed7c67/work_packages/YM_D003_MRS_R002_R2P1_C4_REVERSE_RESPONSE.md) supplies the leading explicit mass-to-marginal slopes in a smooth isotropic Feynman-gauge reference sector. A mass insertion replaces a propagator by minus its square. This gives an extra inverse momentum-scale squared in a marginal local projection. The two quadratic slopes are bounded by constants times $g^2/k^2$, the two independent quartic slopes by $g^4/k^2$, and the cubic coupling slope by $g^3/k^2$ (power counting only for the last). The independent quartic tensors are distinguished by probing a single color direction and two noncommuting color directions, rather than reducing the gauge theory to a scalar. The exact coefficients, cutoff derivatives and signs belong to the linked derivation. These are local reference increments; they are not yet derivatives of the cumulative MRS running parameters.
+
+### Following the expanding direction
+
+Write $x_i$ for a dimensionless mass perturbation and $y_i$ for the weighted marginal perturbations. The linearized scale evolution is
+
+$$
+x_{i+1}=A_i x_i+B_i y_i,\qquad
+y_{i+1}=C_i x_i+D_i y_i.
+$$
+
+The relevant multiplier $A_i$ is scalar. The remaining blocks act on a finite-dimensional marginal space. The weighted variables are important: the quartic variations are divided by the reference $g_i^2$, and the cubic variation by $g_i$; the quadratic variations are unscaled. These are reference linearization weights, not a nonlinear field redefinition. In these coordinates the preceding ordinary-gauge estimates motivate two off-diagonal bounds of order $g_i^2$. They do not prove those bounds for MRS.
+
+Start from a pure mass variation, $x_0=1$, $y_0=0$. Define $r_i=y_i/x_i$. The exact recurrence is
+
+$$
+h_i=A_i+B_i r_i,\qquad
+r_{i+1}=\frac{C_i+D_i r_i}{h_i}.
+$$
+
+Put $\epsilon_i=g_i^2$. Suppose $A_i\geq\lambda>1$, $\|D_i\|\leq d$, $\|B_i\|\leq b\epsilon_i$, $\|C_i\|\leq c\epsilon_i$, and $\epsilon_i/\epsilon_{i+1}\leq R$, $\epsilon_i\leq\epsilon_*$. A sufficient threshold is $Rd<\lambda$ and existence of $L>0$ such that
+
+$$
+\lambda_*=\lambda-bL\epsilon_*^2>1,\qquad
+R(c+dL)\leq L\lambda_*.
+$$
+
+Induction gives $\|r_i\|\leq L\epsilon_i$ and $h_i\geq\lambda_*$. Thus $|h_i/A_i-1|\leq bL\epsilon_i^2/\lambda$. If the last bound is at most $1/2$, the logarithm inequality yields
+
+$$
+\exp(-2bLS_N/\lambda)
+\leq\frac{x_N}{\prod_{i<N}A_i}
+\leq\exp(2bLS_N/\lambda),\qquad
+S_N=\sum_{i<N}\epsilon_i^2.
+$$
+
+The entire feedback loop has two small factors, one for each direction. This is why its order is $g_i^4$ rather than $g_i^2$, even after repeated transport. For $g_i^2$ bounded by a harmonic sequence (in either orientation), $S_N$ is uniformly bounded. The intrinsic mass multiplier has deliberately not been thrown away: its potentially nonsummable leading behavior belongs in the normalization.
+
+**Working example:** take $A=2$, $D=1$, $B=C=\epsilon$. The first step gives $r_1=\epsilon/2$. The next multiplier is $2+\epsilon^2/2$, not $2+\epsilon$. Constant $\epsilon$ over infinitely many steps does not satisfy square summability, so this example illustrates the mechanism without proving the infinite-scale result.
+
+### What the marginal sector still needs
+
+Define $w_i=y_i-r_i x_i$. Then $w_{i+1}=(D_i-r_{i+1}B_i)w_i$, and $x_{i+1}=h_i x_i+B_iw_i$. This triangularization is exact. It gives a forward marginal solve and backward mass solve for mixed boundary data: the initial marginal variation and terminal mass variation. The inverse relevant evolution is geometrically decaying. The correction to the marginal transition is summable under the same coupling hypotheses, so bounded products of the reference $D_i$ survive the coupling (by discrete Gronwall).
+
+But bounded reference products are a separate requirement. In the decoupled example $A_i=2$, $B_i=C_i=0$, $D_i=1+1/(i+8)$, the marginal product equals $(N+8)/8$; at $N=1000$ it is $126$. No feedback is present, yet arbitrary marginal perturbations grow. The result cannot replace a source-specific marginal stability argument.
+
+If a nonlinear admissible interval of initial mass values exists and a positive path-independent diagonal normalization controls the product of the $A_i$, the normalized terminal mass map has a derivative bounded away from zero. An endpoint sign bracket then yields a unique root on that interval. These are separate hypotheses; a derivative estimate by itself does not prove root existence or compatibility of the chosen counterterm with the MRS background stability analysis.
+
+### Spine and trust quartet
+
+D003 → MRS-R002 → MT1-A1 → C4-MARK → C4-FLOW. This tranche connects the local forward and reverse reference calculations to a conditional transport theorem. It does not close C4.
+
+| Question | Answer |
+| --- | --- |
+| What is proved? | Reference-sector local slopes and conditional invariant-slope, product and mixed-boundary transport estimates. |
+| What is checked? | 1,458 rational derivative/trace checks, 3,888 tensor component checks and 72 quartic direction evaluations in the preceding tranches; 747 exact transport steps in 48 signed systems in this tranche. |
+| What remains open? | Actual MRS anisotropic marked moments, weighted Jacobian, marginal reference products, normalization, admissible interval and Section VI compatibility. |
+| What requires external verification? | Independent analytic scrutiny and exact source-semantic transfer before any claim promotion. |
+
+**First executable step:** derive time and space second moments for the actual anisotropic mass-marked two-point activity using the full local Taylor projector and mixed-slice estimates. Completion requires a uniform weighted block estimate or an explicit failed inequality showing which vertical reserve is missing. The isotropic reference calculation cannot be silently substituted for that estimate.
+
 ## 9. First executable step
 
 Read #164, then re-fetch the current protected Solve handoff for the smallest surviving D003 proof-completeness node. Work only against protected source locks and return an exact theorem, falsification, or blocker.
