@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC222, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC225, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -244,6 +244,9 @@ The moving singularities can also meet at different analytic rates. Testing each
 Several independent analytic motions can now share a single retained separation. The resolved charts fit together on the actual physical values, and the negligible-error quotient is independent of the resolving atlas on common sources. The same Gaussian test distinguishes two paths into a triple meeting, including one with a persistent pair collision. [Resolved motion charts](EXT-015/RESOLVED_RETAINED_PARAMETER_FAMILIES_UC219.md)
 
 A hidden coordinate can carry information that a later Wick step needs. The total from integrating it can lose that information. A moving Gaussian probe per hidden coordinate now suffices for the stated continuation factors, whose differences depend affinely on those hidden coordinates. Partial integration preserves the record for coordinates that are still in use. [Hidden-coordinate Gaussian record](EXT-015/HIDDEN_GAUSSIAN_WICK_RECORD_UC222.md)
+
+The same hidden Gaussian record supports the actual Wick factors when a hidden separation varies smoothly and nonlinearly. The proof includes tangencies. It also exhibits a rapidly decreasing scaled profile that sees an oscillation lost to the same-scale Gaussian. A finer Gaussian observation serves as a separate sufficient record for that broader class of profiles. [Nonlinear hidden Wick factors](EXT-015/NONLINEAR_HIDDEN_WICK_OBSERVATION_UC225.md)
+
 
 
 
