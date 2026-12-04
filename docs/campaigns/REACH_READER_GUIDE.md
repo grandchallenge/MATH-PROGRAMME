@@ -400,6 +400,16 @@ Yes on the record obtained by probing every physical field slot with a moving Ga
 
 The distinction matters. With the actual Wick coupling, an error that is negligible in one input stays negligible in the product. In an example that directly forces both inputs to have the same source coordinate, an error can turn into a surviving contribution. The common Gaussian record keeps information about the approach to a collision even when a fixed test of the limit loses it. [Proof and the shared-coordinate example](https://github.com/grandchallenge/MATH-PROGRAMME/blob/87693f4a3306c065b163668b32285947828207e4/research/condensed-qft/EXT-015/GAUSSIAN_TESTED_QUANTUM_ALGEBRA_UC228.md)
 
+### Can local Gaussian-tested calculations be glued?
+
+Yes. Use a cover in which every finite set of field positions lies together in some member. The local calculation then sees every tuple of positions, including tuples spread across disconnected parts of the region.
+
+[![Two marked positions lie in disconnected intervals. A single cover member contains both of them.](../assets/reach/weiss-cover-tuple.png)](../assets/reach/weiss-cover-tuple.png)
+
+*The two gold marks form one tuple. The green cover member contains both.*
+
+Smooth cutoffs break each compact source into pieces that fit inside the cover. The overlaps keep track of how to recombine the pieces. This gives the same quantum record across all formal weights. The empty region still has the scalar vacuum, which enters the gluing calculation. [Proof for the completed gluing comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/2898eb421d47a2156dde444439f7c4024af615f2/research/condensed-qft/EXT-015/COMPLETED_WEISS_GAUSSIAN_TESTED_UC231.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
