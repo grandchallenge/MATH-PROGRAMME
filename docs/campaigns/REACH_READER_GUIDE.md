@@ -360,6 +360,16 @@ Take three singular positions that meet at the same point. One is fixed. Another
 
 The proof uses a coordinate for each gap. All the pieces agree on the value at the merger, so the calculation can keep the different approach rates while still multiplying records and taking the final Wick contraction. This result covers finitely many analytic motions in one parameter and one retained separation, with integrable products at each group of meeting points. [Proof and the two Gaussian scales](https://github.com/grandchallenge/MATH-PROGRAMME/blob/a8b174d3aa627d6c7270db3fc6e57ad37ba5d186/research/condensed-qft/EXT-015/DIFFERENT_RATE_RETAINED_WALLS_UC216.md)
 
+### What if there are two independent directions of motion?
+
+In the example the singular positions are zero and the two motion parameters. The gray lines mark where a pair meets. Along one path two positions stay together. Along another they stay apart until all three meet.
+
+[![The motion plane shows three pair-collision lines and two paths toward the triple meeting point.](../assets/reach/two-parameter-paths.png)](../assets/reach/two-parameter-paths.png)
+
+*These axes describe the two motions. The field still lives on a line.*
+
+The construction describes the gaps in charts that stay valid near all these meetings. The actual quantum calculation and the rule for negligible errors agree across the charts. Along the two paths, the same Gaussian test sees different profiles. The result covers finitely many analytic motions with one retained physical separation and integrable combined powers. [Proof and the two motion paths](https://github.com/grandchallenge/MATH-PROGRAMME/blob/26d8654b73e64ef259f9eddee0c2f93c4ab9b6a1/research/condensed-qft/EXT-015/RESOLVED_RETAINED_PARAMETER_FAMILIES_UC219.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
