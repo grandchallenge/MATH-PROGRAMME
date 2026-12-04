@@ -340,6 +340,16 @@ Yes for the tested shared coordinate when the combined singularity is mild enoug
 
 When two moving singularities meet, integrability can survive while smooth dependence on the motion fails. The cusp cannot be removed by a correction that vanishes faster than every regulator power and leaves the original derivative bounds intact. That makes the behavior of the motion itself part of the collision problem. [Proof of the product rule and the moving example](https://github.com/grandchallenge/MATH-PROGRAMME/blob/7bc4193179db39d90042873b661e8d8ad9898131/research/condensed-qft/EXT-015/PRODUCTS_OF_SINGULAR_RETAINED_DENSITIES_UC210.md)
 
+### Can the next contraction use a record with a cusp?
+
+For the case where the moving singularities close at one common rate, there is a way to keep the cusp and still do the next Wick contraction. The calculation tracks how the motion and the retained separation shrink together. It has a well-defined value at the meeting point.
+
+[![Two collision lines remain aligned as the motion and separation shrink together toward their meeting point.](../assets/reach/following-the-merger.png)](../assets/reach/following-the-merger.png)
+
+*The nested squares show two scales of the same collision. The arrow follows a single approach as both coordinates shrink.*
+
+This change in what we measure leaves the original rule for negligible errors intact on the smooth cases it already covered. The Gaussian test can also detect how the motion compares with the regulator. The ordinary derivative at the cusp remains undefined. [Proof for the common-rate merger](https://github.com/grandchallenge/MATH-PROGRAMME/blob/9ead5f6f16901566c3779dfad33fc3bc4084248f/research/condensed-qft/EXT-015/CONORMAL_RETAINED_MOVING_MERGER_UC213.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
