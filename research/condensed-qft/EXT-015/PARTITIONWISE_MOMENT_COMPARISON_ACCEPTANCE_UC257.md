@@ -1,0 +1,7 @@
+# EXT-015 follow-on / UC257 — full partitionwise moment comparison acceptance ledger
+
+**Review disposition.** [UC255](PARTITIONWISE_GAUSSIAN_MOMENT_COMPARISON_UC255.md) received unchanged [distinct same-system non-author ACCEPT](AGENT_CRITICAL_REVIEW_PARTITIONWISE_MOMENTS_UC256.md) at 48f06b5c971200106961481e741585fbbac80791, proof blob 0dffd742d400cde61dd5099ab607e19f0ea2e73a. Protected admission and reader synchronization remain pending.
+
+The partitionwise Gaussian-observed original source has the original quantum cohomology at every weight on the connected interval. The compact primitive preserves actual normal regularity among all distinct centers, so its observed comparison retains every block moment. The construction uses the actual separated maps and all marked contractions of UC252.
+
+The next construction is an actual overlap-closed cochain sector of smooth joint center coefficients over the retained vacuum. Test whether it computes the full old moment model by the same primitives, and whether its product over actual overlapping opens gives an excision equivalence.

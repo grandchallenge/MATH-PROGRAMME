@@ -1,0 +1,5 @@
+# EXT-015 follow-on / UC256 — critical review of all observed collision moments
+
+**Verdict.** ACCEPT [UC255](PARTITIONWISE_GAUSSIAN_MOMENT_COMPARISON_UC255.md) at 48f06b5c971200106961481e741585fbbac80791, proof blob 0dffd742d400cde61dd5099ab607e19f0ea2e73a. All nine frozen inputs match and the whitespace check passed. Distinct non-author logical review in the same Codex system.
+
+The old source lift exists before the optional output projector. In anchored coordinates the primitive acts by one convolution in the normal difference. The compact near part takes derivatives on the input; the far part has a kernel with uniform fixed Sobolev test bounds. A primitive in a spectator coordinate acts only tangentially. Thus the primitive preserves every distinct-center flag before observation. The smooth cutoff and partial moment operations preserve the joint Gaussian relation at the stated fixed widths. The block chain comparisons, scalar moment sections, symmetry, finite Wick map and total-weight completion carry as stated.
