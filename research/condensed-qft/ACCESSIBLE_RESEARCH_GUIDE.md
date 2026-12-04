@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC237, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC240, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -254,6 +254,8 @@ The Gaussian-tested model also has completed Weiss descent. Compact source piece
 Auxiliary Gaussian observations of progressively finer widths recover the original full weak rapid law. A compatible sequence represents one actual source exactly when it has common supports, testing orders and growth exponents row by row. The unrestricted limit is larger. [Bounded observation towers](EXT-015/BOUNDED_GAUSSIAN_OBSERVATION_TOWER_UC234.md)
 
 At each auxiliary Gaussian width, compact primitives show that the invisible differences are exact under the quantum differential. Every tested observable complex therefore has the same quantum cohomology as the original compact graph. The full tower still distinguishes more raw records than one width can distinguish. [Compact primitive comparison](EXT-015/GAUSSIAN_TESTED_QUANTUM_COHOMOLOGY_UC237.md)
+
+For two opens of the line, the actual derived Wick product over the algebra on their intersection gives the algebra on their union. This follows from the componentwise affine moment model and the acyclic interval overlap graph. When the intersection is empty the common base is the actual vacuum with one shared quantum variable. [Multiplicative excision](EXT-015/MULTIPLICATIVE_EXCISION_GAUSSIAN_WICK_UC240.md)
 
 
 

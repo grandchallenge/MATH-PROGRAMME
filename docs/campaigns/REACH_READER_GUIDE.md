@@ -430,6 +430,16 @@ A probe can erase a difference between raw source records. On these compact sour
 
 Integrating twice in one physical coordinate can leave a constant or a slope outside the source. The two moment tests detect those tails. When both tests vanish in each interval, the integrated source stays compact. That construction works in every field slot and passes through the Wick map. [Proof of the quantum comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/255f92ea1febf1e2b96969a326efae5067c98c45/research/condensed-qft/EXT-015/GAUSSIAN_TESTED_QUANTUM_COHOMOLOGY_UC237.md)
 
+### Can calculations on overlapping regions be combined?
+
+Yes, for the compact Gaussian/Wick model on the line. Combine the algebras of the two regions over the algebra of their intersection. This identifies the two copies of what can be calculated on the overlap and recovers the algebra of the union, at every weight.
+
+[![Two blue intervals both overlap one green interval. The incidence graph is a path through the green interval.](../assets/reach/two-open-excision.png)](../assets/reach/two-open-excision.png)
+
+*The blue intervals belong to one region. The green interval belongs to the other. Each gold connection represents one overlap.*
+
+The proof uses the two affine moments per interval. On the line the pattern of overlaps has no cycles, so matching the moments across the overlap gives the moments of the union. The calculation includes the higher consistency check needed for a derived tensor product. For an empty intersection the shared algebra is the vacuum. [Proof of the two-region product](https://github.com/grandchallenge/MATH-PROGRAMME/blob/eeff7652b485849585ec55456ade3e0c49d60fe5/research/condensed-qft/EXT-015/MULTIPLICATIVE_EXCISION_GAUSSIAN_WICK_UC240.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
