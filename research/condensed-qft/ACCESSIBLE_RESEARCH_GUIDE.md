@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC231, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC234, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -250,6 +250,9 @@ The same hidden Gaussian record supports the actual Wick factors when a hidden s
 Testing every physical slot with a moving Gaussian gives an associative Wick product and the square-zero quantum differential at all formal weights. The composition works with overlapping supports when the input coordinates are independent. A hostile example shows why forcing the source coordinates to coincide exactly is a different operation. [Gaussian-tested quantum algebra](EXT-015/GAUSSIAN_TESTED_QUANTUM_ALGEBRA_UC228.md)
 
 The Gaussian-tested model also has completed Weiss descent. Compact source pieces can be localized in every finite arity. Their overlaps recover the global record through the split weight completion, and the empty region carries the retained scalar vacuum. The ordinary smooth parameter rows have the corresponding fixed-test differentiable comparison. [Completed gluing](EXT-015/COMPLETED_WEISS_GAUSSIAN_TESTED_UC231.md)
+
+Auxiliary Gaussian observations of progressively finer widths recover the original full weak rapid law. A compatible sequence represents one actual source exactly when it has common supports, testing orders and growth exponents row by row. The unrestricted limit is larger. [Bounded observation towers](EXT-015/BOUNDED_GAUSSIAN_OBSERVATION_TOWER_UC234.md)
+
 
 
 
