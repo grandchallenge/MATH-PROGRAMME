@@ -32,10 +32,10 @@ def cdf_budget(N,k,S,sqrt_bounds):
     S=F(S)
     if N<6 or N%2 or not 1<=k<N/4 or S<0:raise ValueError("invalid mode")
     M=N//gcd(N,k)
-    if M<16:return None
+    if M<10:return None
     lo=F(5,8)/N+sqrt_bounds(S)[1]/(8*N)
-    tail=F(4,3)*exp_upper(F(N,22))*log_upper(F(M,16))
-    T=sqrt_bounds(2*N)[0]*M/32
+    tail=F(4,3)*exp_upper(F(N,22))*log_upper(F(M,10))
+    T=sqrt_bounds(2*N)[0]*M/20
     smooth=5/T
     return lo,tail,smooth
 
