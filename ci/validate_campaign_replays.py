@@ -333,6 +333,9 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check-only", action="store_true")
     args = parser.parse_args()
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        args.check_only = True
+        print("CAMPAIGN_REPLAY_NOOP reason=scheduled-registry-assurance-only", flush=True)
 
     registry = load_json(REGISTRY_PATH)
     errors = registry_errors(registry)

@@ -49,17 +49,21 @@ class PolicyShardRuntimeTests(unittest.TestCase):
         groups = policy_audit.campaign_partitions(registry)
         self.assertEqual([m for g in groups.values() for m in g], [row["id"] for row in registry["entries"]])
         for name, (shard, part) in aliases.items():
-            actual_shard, actual_part, commands = policy_audit.command_partition(data, name, "schedule")
+            actual_shard, actual_part, commands = policy_audit.command_partition(data, name, "workflow_dispatch")
             self.assertEqual((actual_shard, actual_part), (shard, part))
             expected = list(enumerate(data["shards"][shard], 1))
             if shard == "campaigns":
                 expected = [(i,c) for i,c in expected if (c != policy_audit.CAMPAIGN_COMMAND) == (part == "rest")]
             self.assertEqual(commands, expected)
-            with self.assertRaisesRegex(RuntimeError, "forbidden"):
-                policy_audit.command_partition(data, name, "pull_request")
+            for event in ("pull_request", "schedule"):
+                with self.assertRaisesRegex(RuntimeError, "forbidden"):
+                    policy_audit.command_partition(data, name, event)
         for bad in ("audit-oz-missing", "audit-campaigns-missing", "oz", "campaigns"):
             with self.assertRaises(RuntimeError):
-                policy_audit.command_partition(data, bad, "schedule")
+                policy_audit.command_partition(data, bad, "workflow_dispatch")
+        with self.assertRaisesRegex(RuntimeError, "scheduled scientific"):
+            policy_audit.command_partition(data, "oz", "schedule")
+        self.assertEqual(policy_audit.command_partition(data, "campaigns", "schedule")[0:2], ("campaigns", None))
         with self.assertRaises(RuntimeError):
             policy_audit.execution_shards(logical[:-1], "manual_full", data)
         with self.assertRaises(RuntimeError):

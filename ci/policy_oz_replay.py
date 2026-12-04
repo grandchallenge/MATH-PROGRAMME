@@ -2,8 +2,8 @@
 """Route expensive Odd Zeta computational replays by material input closure.
 
 Fast OZ tests always run when this router owns the transition. Retained
-computational modules replay only when their material inputs change. Scheduled
-and manual sentinels replay every retained computational module. Producer and
+computational modules replay only when their material inputs change. Explicit
+manual audits replay every retained computational module; schedules do not. Producer and
 verifier state is never shared; this module changes routing only.
 """
 from __future__ import annotations
@@ -268,7 +268,8 @@ def _material(module: str, path: str) -> bool:
 
 
 def select_heavy(changed: list[str] | None) -> list[str]:
-    if changed is None:
+    from policy_audit import OZ_RUNTIME_INPUTS
+    if changed is None or set(changed) & OZ_RUNTIME_INPUTS:
         return list(HEAVY_MODULES)
     normalized = _normalize(changed)
     return [
@@ -369,10 +370,21 @@ def main() -> int:
     parser.add_argument("--report-json", default="oz-test-timing.json")
     args = parser.parse_args()
     try:
+        from policy_audit import oz_direct_inputs, oz_campaign_inputs
         event, changed = _changed_paths()
         partition = os.environ.get("GCL_POLICY_AUDIT_PARTITION")
-        if partition is not None and args.mode != "routed":
-            raise RuntimeError("OZ audit partition outside full routed sentinel")
+        if partition is not None and (event != "workflow_dispatch" or args.mode != "routed" or changed is not None):
+            raise RuntimeError("OZ audit partition outside explicitly dispatched full audit")
+        if event == "schedule":
+            if args.mode == "routed":
+                raise RuntimeError("scheduled OZ scientific replay forbidden")
+            print("OZ_CAMPAIGN_ROUTE_NOOP reason=scheduled-registry-assurance-only", flush=True)
+            _write_report(args.report_json, [], event, changed, [])
+            return 0
+        if changed is not None and not (oz_direct_inputs(changed) or oz_campaign_inputs(changed)):
+            print("OZ_REPLAY_NOOP reason=no-odd-zeta-material-change", flush=True)
+            _write_report(args.report_json, [], event, changed, [])
+            return 0
         if args.mode == "campaign":
             if changed is None:
                 print(
@@ -382,7 +394,7 @@ def main() -> int:
                 )
                 _write_report(args.report_json, [], event, changed, [])
                 return 0
-            if any(path.startswith("tests/test_oz") for path in changed):
+            if oz_direct_inputs(changed):
                 print(
                     "OZ_CAMPAIGN_ROUTE_NOOP reason=oz-shard-already-selected",
                     flush=True,

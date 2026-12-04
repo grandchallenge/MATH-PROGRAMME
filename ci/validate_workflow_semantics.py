@@ -219,9 +219,11 @@ def workflow_semantic_errors(
 
     if impact.get("outputs", {}).get("policy_execution_shards") != "${{ steps.classify.outputs.policy_execution_shards }}":
         errors.append("ci.yml: missing classifier-produced physical audit partition matrix")
+    if impact.get("outputs", {}).get("campaign_symbolic") != "${{ steps.classify.outputs.campaign_symbolic }}":
+        errors.append("ci.yml: missing material campaign symbolic dependency route")
     shard_job = policy.get("jobs", {}).get("policy-shard", {})
     symbolic = [step for step in shard_job.get("steps", []) if step.get("name") == "Install Odd Zeta symbolic dependencies"]
-    if len(symbolic) != 1 or symbolic[0].get("if") != "matrix.shard == 'oz' || matrix.shard == 'campaigns' || startsWith(matrix.shard, 'audit-oz-') || startsWith(matrix.shard, 'audit-campaigns-')":
+    if len(symbolic) != 1 or symbolic[0].get("if") != "matrix.shard == 'oz' || (matrix.shard == 'campaigns' && needs.impact.outputs.campaign_symbolic == 'true') || startsWith(matrix.shard, 'audit-oz-') || startsWith(matrix.shard, 'audit-campaigns-')":
         errors.append("ci.yml: audit partitions must retain governed symbolic dependencies")
     matrix = shard_job.get("strategy", {}).get("matrix", {}).get("shard", "")
     if str(matrix) != DYNAMIC_SHARD_MATRIX:

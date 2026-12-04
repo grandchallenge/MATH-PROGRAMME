@@ -5,8 +5,22 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-AUDIT_EVENTS = {"schedule", "workflow_dispatch"}
-AUDIT_MODES = {"full_policy_sentinel", "unknown_schedule", "manual_full"}
+# Scientific estate replay is explicitly requested, never clock-triggered.
+AUDIT_EVENTS = {"workflow_dispatch"}
+AUDIT_MODES = {"manual_full"}
+OZ_RUNTIME_INPUTS = {
+    "requirements/oz_source_revision_delta.txt",
+    ".python-version", "pyproject.toml", "sitecustomize.py", "usercustomize.py",
+}
+
+def oz_direct_inputs(paths):
+    """Inputs owned by the dedicated OZ test lane, not generic CI changes."""
+    return any(path.startswith(("tests/test_oz", "governance/odd_zeta/"))
+               or path in OZ_RUNTIME_INPUTS for path in paths)
+
+def oz_campaign_inputs(paths):
+    return any(path.startswith("campaigns/odd_zeta/") for path in paths)
+
 LATE_STAGE = re.compile(r"^OZ-RT-BZ-T3-0[1-9][0-9](?:-[A-Z])?(?=-)")
 LATE_SCRIPT = re.compile(r"^campaigns/odd_zeta/OZ_RT_BZ_T3_0[1-9][0-9](?:_[A-Z])?/")
 OZ_COMMAND = ["python3", "ci/policy_oz_replay.py", "--mode", "routed", "--report-json", "oz-test-timing.json"]
@@ -99,6 +113,8 @@ def command_partition(data, physical, event, root=ROOT):
             commands = [(i, cmd) for i, cmd in commands
                         if (cmd != CAMPAIGN_COMMAND) == (partition == "rest")]
         return logical, partition, commands
+    if event == "schedule" and physical == "oz":
+        raise RuntimeError("scheduled scientific OZ execution forbidden")
     if event in AUDIT_EVENTS and physical in {"oz", "campaigns"}:
         raise RuntimeError("full audit requires the partitioned execution matrix")
     commands = data.get("shards", {}).get(physical)
