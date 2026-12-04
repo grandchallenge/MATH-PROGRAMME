@@ -31,28 +31,49 @@ def geometry(N,modes,t,S,sqrt_bounds,phase):
     if p*T02<U2:return None
     return dict(p=p,M=M,K=K,D=D,special=special,Q=Q,mean=mean,alias=eps,v=v,a=a,A=A,B2=B2,E=E,U2=U2,T02=T02)
 
-def parts(N,modes,cuts,t,S,R,r,q,sqrt_bounds,phase,old,previous,pair):
-    R,r,q=map(F,(R,r,q));S=F(S);p=len(modes)
-    if not 0<r<R or not 0<q<=1 or len(cuts)!=p or any(not isinstance(b,int) or b<0 for b in cuts):
-        raise ValueError("invalid comparison parameters")
+def setup(N,modes,cuts,t,S,sqrt_bounds,phase,old,previous,pair):
+    if len(cuts)!=len(modes) or any(not isinstance(b,int) or b<0 for b in cuts):
+        raise ValueError("invalid cuts")
     g=geometry(N,modes,t,S,sqrt_bounds,phase)
     if g is None:return None
+    p=len(modes);S=F(S)
+    L=(g['A']**2*previous.radial_moment(p,4,g['a'],sqrt_bounds)+S*g['B2']*previous.radial_moment(p,3,g['a'],sqrt_bounds))/N**2
+    atoms=4*sum(b*pair.scalar_cdf(N,k,t,S,sqrt_bounds,phase,old,previous) for (k,_),b in zip(modes,cuts) if b)
+    return g,L,atoms,phase.exp_upper(2*g['E']),sum(cuts)
+
+def width(data,q,sqrt_bounds,previous):
+    g,L,atoms,tail,b=data;p=g['p']
     T02=g['T02']*q*q;T0=sqrt_bounds(T02)[0]
     if p*T02<g['U2'] or not T0:return None
-    L=(g['A']**2*previous.radial_moment(p,4,g['a'],sqrt_bounds)+S*g['B2']*previous.radial_moment(p,3,g['a'],sqrt_bounds))/N**2
-    H=4*previous.half_power(T02/9,p,sqrt_bounds)*phase.exp_upper(2*g['E'])
-    density=previous.half_power(2*R,p,sqrt_bounds)*sqrt_bounds(L+H)[1]
+    H=4*previous.half_power(T02/9,p,sqrt_bounds)*tail
+    return T02,sqrt_bounds(L+H)[1],7*b/(sqrt_bounds(g['v'])[0]*T0),atoms
+
+def box_parts(data,w,R,r,sqrt_bounds,phase,previous):
+    p=data[0]['p'];T02,norm,crossing,atoms=w
+    density=previous.half_power(2*R,p,sqrt_bounds)*norm
     outside=4*p*phase.exp_upper((R-r)**2/2)+24*p/(T02*r*r)
-    crossing=7*sum(cuts)/(sqrt_bounds(g['v'])[0]*T0)
-    atoms=4*sum(b*pair.scalar_cdf(N,k,t,S,sqrt_bounds,phase,old,previous) for (k,_),b in zip(modes,cuts))
     return density,outside,crossing,atoms
+
+def parts(N,modes,cuts,t,S,R,r,q,sqrt_bounds,phase,old,previous,pair):
+    R,r,q=map(F,(R,r,q))
+    if not 0<r<R or not 0<q<=1:raise ValueError("invalid comparison parameters")
+    data=setup(N,modes,cuts,t,S,sqrt_bounds,phase,old,previous,pair)
+    if data is None:return None
+    w=width(data,q,sqrt_bounds,previous)
+    return None if w is None else box_parts(data,w,R,r,sqrt_bounds,phase,previous)
 
 def choose(N,modes,cuts,t,S,grid,sqrt_bounds,phase,old,previous,pair):
     if not grid:raise ValueError("empty grid")
-    best=None
+    data=setup(N,modes,cuts,t,S,sqrt_bounds,phase,old,previous,pair)
+    if data is None:return None
+    best=None;cache={}
     for R,r,q in grid:
-        z=parts(N,modes,cuts,t,S,R,r,q,sqrt_bounds,phase,old,previous,pair)
-        if z is None:continue
+        R,r,q=map(F,(R,r,q))
+        if not 0<r<R or not 0<q<=1:raise ValueError("invalid comparison parameters")
+        if q not in cache:cache[q]=width(data,q,sqrt_bounds,previous)
+        w=cache[q]
+        if w is None:continue
+        z=box_parts(data,w,R,r,sqrt_bounds,phase,previous)
         cost=min(F(2),sum(z)) if sum(cuts) else F(0)
-        if best is None or cost<best[0]:best=(cost,F(R),F(r),F(q),z)
+        if best is None or cost<best[0]:best=(cost,R,r,q,z)
     return best
