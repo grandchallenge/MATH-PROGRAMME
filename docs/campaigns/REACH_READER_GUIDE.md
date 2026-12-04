@@ -320,6 +320,16 @@ There are two ways for the first pair of field positions to meet in this example
 
 For the specified Gaussian contraction, the full sequence of derivatives across each line, together with their controlled behavior at the crossing, determines the whole first record. The approach along either line determines the data at the crossing. Ordinary agreement at fixed distances away can still miss those data. [Proof for the first retained record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6c71c693691b6b5fd0f02fab73eaeef9be13eb5c/research/condensed-qft/EXT-015/BRANCH_AND_ORIGIN_RECORD_GLUING_UC204.md)
 
+### What if several Wick factors share these separations?
+
+In this example each Wick factor uses one of two separations. Some factors stay nonzero away from a collision. Others concentrate there as the regulator shrinks. The kind of information the calculation keeps depends on which separations have a concentrating factor.
+
+[![Four diagrams show the whole source, two crossing lines, one wall and the meeting point.](../assets/reach/mixed-wick-regions.png)](../assets/reach/mixed-wick-regions.png)
+
+*Each panel shows where the source information is needed. Along a line or at a point, the calculation keeps derivatives describing how the source approaches it.*
+
+Any finite sequence of the prescribed factors can use the same retained pair. If two records differ by an error that vanishes faster than every power of the regulator, adding another factor preserves that agreement. This includes errors that become negligible through cancellation between terms. The same rule carries through the final contraction of the retained pair. [Proof for the mixed Wick sequences](https://github.com/grandchallenge/MATH-PROGRAMME/blob/c729aadf4169ed7e09e7fc72e817df5022d6fef6/research/condensed-qft/EXT-015/MIXED_WICK_WORDS_WITH_RETAINED_PAIR_UC207.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
