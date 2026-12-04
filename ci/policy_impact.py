@@ -19,6 +19,7 @@ from typing import Iterable
 
 import jsonschema
 
+import policy_audit
 import formal_validation as formal
 import math_markdown_gate as math_source
 
@@ -51,6 +52,7 @@ FULL_FANOUT_PATHS = {
     "ci/formal_validation.py",
     "ci/test_formal_validation.py",
     "ci/policy_impact.py",
+    "ci/policy_audit.py",
     "ci/test_policy_impact.py",
     "ci/validate_policy_reachability.py",
     "ci/test_policy_reachability.py",
@@ -576,6 +578,9 @@ def write_output(path: str | None, result: dict) -> None:
     values = {
         "event_mode": result["event_mode"],
         "policy_shards": json.dumps(result["policy_shards"], separators=(",", ":")),
+        "policy_execution_shards": json.dumps(policy_audit.execution_shards(
+            result["policy_shards"], result["event_mode"], load_json(REGISTRY_PATH), ROOT
+        ), separators=(",", ":")),
         "unknown_count": len(result["unknown_paths"]),
         "queue_pickup": str(result["queue_pickup"]).lower(),
         "queue_erdos": str(result["queue_erdos"]).lower(),
@@ -682,6 +687,7 @@ def main() -> int:
         return 0
     except (
         ImpactError,
+        RuntimeError,
         formal.FormalValidationError,
         OSError,
         json.JSONDecodeError,

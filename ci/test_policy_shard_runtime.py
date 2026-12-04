@@ -12,6 +12,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 import run_policy_shard
+import policy_audit
+import policy_oz_replay
 import run_unittest_modules
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +33,49 @@ class PolicyShardRuntimeTests(unittest.TestCase):
             timeout, reason = overrides[key]
             self.assertEqual(timeout, 1680.0)
             self.assertGreaterEqual(len(reason), 20)
+
+    def test_full_audit_partitions_preserve_registry_and_transition_coverage(self):
+        data = self.registry()
+        logical = list(data["shards"])
+        aliases = policy_audit.audit_aliases(data)
+        for mode in policy_audit.AUDIT_MODES:
+            physical = policy_audit.execution_shards(logical, mode, data)
+            self.assertEqual(len(physical), len(set(physical)))
+            self.assertEqual(set(physical), (set(logical) - {"oz", "campaigns"}) | set(aliases))
+        self.assertEqual(policy_audit.execution_shards(logical, "transition", data), logical)
+        oz_groups = policy_audit.oz_partitions(policy_oz_replay.HEAVY_MODULES)
+        self.assertEqual([m for g in oz_groups.values() for m in g], list(policy_oz_replay.HEAVY_MODULES))
+        registry = json.loads((ROOT / "ci/campaign_replay_registry.json").read_text())
+        groups = policy_audit.campaign_partitions(registry)
+        self.assertEqual([m for g in groups.values() for m in g], [row["id"] for row in registry["entries"]])
+        for name, (shard, part) in aliases.items():
+            actual_shard, actual_part, commands = policy_audit.command_partition(data, name, "schedule")
+            self.assertEqual((actual_shard, actual_part), (shard, part))
+            expected = list(enumerate(data["shards"][shard], 1))
+            if shard == "campaigns":
+                expected = [(i,c) for i,c in expected if (c != policy_audit.CAMPAIGN_COMMAND) == (part == "rest")]
+            self.assertEqual(commands, expected)
+            with self.assertRaisesRegex(RuntimeError, "forbidden"):
+                policy_audit.command_partition(data, name, "pull_request")
+        for bad in ("audit-oz-missing", "audit-campaigns-missing", "oz", "campaigns"):
+            with self.assertRaises(RuntimeError):
+                policy_audit.command_partition(data, bad, "schedule")
+        with self.assertRaises(RuntimeError):
+            policy_audit.execution_shards(logical[:-1], "manual_full", data)
+        with self.assertRaises(RuntimeError):
+            policy_audit.oz_partitions(["duplicate", "duplicate"])
+        hostile = copy.deepcopy(registry)
+        hostile["entries"].append(hostile["entries"][0])
+        with self.assertRaises(RuntimeError):
+            policy_audit.campaign_partitions(hostile)
+        hostile = copy.deepcopy(registry)
+        hostile["entries"][-1]["timeout_seconds"] = 1201
+        with self.assertRaisesRegex(RuntimeError, "exceeds partition envelope"):
+            policy_audit.campaign_partitions(hostile)
+        hostile = copy.deepcopy(data)
+        hostile["shards"]["oz"][0].append("--drift")
+        with self.assertRaisesRegex(RuntimeError, "identity drift"):
+            policy_audit.audit_aliases(hostile)
 
     def test_execution_policy_rejects_override_command_drift(self) -> None:
         data = copy.deepcopy(self.registry())
