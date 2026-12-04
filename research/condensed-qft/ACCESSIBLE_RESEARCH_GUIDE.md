@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC207, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC210, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -234,6 +234,9 @@ A uniform Borel construction lifts the full jet array through fixed stages on pr
 The first contraction can see a source along either line away from the crossing. On the fixed spectral source stage, matching all the ordinary derivatives across both lines and the spectral derivatives at the crossing is exactly the rapid equivalence of the first record. The full approach on either line determines the spectral derivatives at the crossing. Convergence only on pieces bounded away from the crossing can lose them. [Branch and crossing comparison](EXT-015/BRANCH_AND_ORIGIN_RECORD_GLUING_UC204.md)
 
 For the same chart, the common retained pair supports finite sequences of ordinary Wick factors and their localized derivatives. The two choices of separation give four source requirements, from the whole source when neither factor group localizes to the crossing derivatives when both do. The actual operation on summed records preserves negligible errors even when the summands cancel. It also gives the final contraction of the retained slopes. [Mixed Wick sequences](EXT-015/MIXED_WICK_WORDS_WITH_RETAINED_PAIR_UC207.md)
+
+Two retained records in the same separation can now carry their own singular sources into a product. The negligible-error rule survives under a strict integrability margin, including for moving singularities that stay apart. At a merger the tested product can develop a cusp despite remaining integrable. No correction negligible at every regulator order can give this product the original smooth parameter bounds. [Products and the moving cusp](EXT-015/PRODUCTS_OF_SINGULAR_RETAINED_DENSITIES_UC210.md)
+
 
 
 

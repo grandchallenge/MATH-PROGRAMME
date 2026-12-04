@@ -330,6 +330,16 @@ In this example each Wick factor uses one of two separations. Some factors stay 
 
 Any finite sequence of the prescribed factors can use the same retained pair. If two records differ by an error that vanishes faster than every power of the regulator, adding another factor preserves that agreement. This includes errors that become negligible through cancellation between terms. The same rule carries through the final contraction of the retained pair. [Proof for the mixed Wick sequences](https://github.com/grandchallenge/MATH-PROGRAMME/blob/c729aadf4169ed7e09e7fc72e817df5022d6fef6/research/condensed-qft/EXT-015/MIXED_WICK_WORDS_WITH_RETAINED_PAIR_UC207.md)
 
+### Can two singular records be multiplied?
+
+Yes for the tested shared coordinate when the combined singularity is mild enough to integrate. The proof allows both records to carry singular source information. Changing either record by a negligible error leaves the product unchanged at the same level of accuracy. This holds for moving singularities that stay apart.
+
+[![Two paths meet as the parameter varies. The tested product forms a cusp at the meeting point.](../assets/reach/moving-source-cusp.png)](../assets/reach/moving-source-cusp.png)
+
+*In the example each singularity moves smoothly on its own. Their product remains integrable at the meeting point. The graph on the right sketches the sharp point in the product after testing.*
+
+When two moving singularities meet, integrability can survive while smooth dependence on the motion fails. The cusp cannot be removed by a correction that vanishes faster than every regulator power and leaves the original derivative bounds intact. That makes the behavior of the motion itself part of the collision problem. [Proof of the product rule and the moving example](https://github.com/grandchallenge/MATH-PROGRAMME/blob/7bc4193179db39d90042873b661e8d8ad9898131/research/condensed-qft/EXT-015/PRODUCTS_OF_SINGULAR_RETAINED_DENSITIES_UC210.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
