@@ -1,6 +1,6 @@
 # EXT-015 follow-on / UC242 — two-open Gaussian/Wick excision acceptance ledger
 
-**Review disposition.** [UC240](MULTIPLICATIVE_EXCISION_GAUSSIAN_WICK_UC240.md) received an unchanged [distinct same-system non-author ACCEPT](AGENT_CRITICAL_REVIEW_GAUSSIAN_EXCISION_UC241.md) at eeff7652b485849585ec55456ade3e0c49d60fe5, proof blob 8a720b80a0952371f0f4fd39d93f16f123839dba. Protected admission and reader synchronization remain pending.
+**Review disposition.** [UC240](MULTIPLICATIVE_EXCISION_GAUSSIAN_WICK_UC240.md) received an unchanged [distinct same-system non-author ACCEPT](AGENT_CRITICAL_REVIEW_GAUSSIAN_EXCISION_UC241.md) at eeff7652b485849585ec55456ade3e0c49d60fe5, proof blob 8a720b80a0952371f0f4fd39d93f16f123839dba. The Gaussian-tested cohomology proof and synchronized reader sources were read back on protected main at aa118088a347acb2fcba3e99c43e3ae68026f7d2. The protected admission and live edition of this return are checked separately.
 
 
 | Reader evidence | Exact identity |
