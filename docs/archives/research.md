@@ -41,6 +41,7 @@ These are supporting records, not necessarily current research instructions or c
 - [YM-001 Research Guide](../domains/YM_001_RESEARCH_GUIDE.md)
 - [PNP-001 Research Guide](../domains/PNP_001_RESEARCH_GUIDE.md)
 - [RH-001 Research Guide](../domains/RH_001_RESEARCH_GUIDE.md)
+- [Beyond the critical line — comparative exposition and continuation roadmap](../domains/rh_beyond_zero_location.md)
 - [RH-A26 — Why the proof works: four illustrated plates](../domains/rh_a26_why_the_proof_works.md)
 
 ## Research dispatches
