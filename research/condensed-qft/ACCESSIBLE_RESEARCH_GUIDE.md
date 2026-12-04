@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC258, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC261, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -268,6 +268,8 @@ A marked Wick contraction deletes its two labels from the actual retained partit
 In the old joint center graph the compact primitive preserves normal regularity for each pair of distinct centers. The moment comparison therefore descends separately in every genuine Gaussian-tested collision partition and preserves the full quantum cohomology at every weight. [All collision moments](EXT-015/PARTITIONWISE_GAUSSIAN_MOMENT_COMPARISON_UC255.md)
 
 Smooth compact joint center kernels over the actual vacuum yield an explicit cochain model closed under overlapping products after Wick transport. Its inclusion preserves the complete collision moment cohomology and the existing separated products on all physical opens. [Overlap-closed collision model](EXT-015/OVERLAP_COHOMOLOGY_SMOOTH_CENTER_CORE_UC258.md)
+
+The overlap model satisfies the derived relative product over the true intersection algebra and the derived algebra Čech comparison of any ordinary physical cover. Every collision-block generator occurs in the component incidence calculation. This algebra gluing uses products and differs from the linear Weiss augmentation. [Full collision-moment gluing](EXT-015/COLLISION_MOMENT_MULTIPLICATIVE_DESCENT_UC261.md)
 
 
 

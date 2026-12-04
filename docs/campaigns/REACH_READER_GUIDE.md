@@ -500,6 +500,16 @@ Yes. There is a concrete class of quantum records closed under the Wick product 
 
 The model uses smooth compact profiles on the centers and keeps the singularity in the derivatives across each collision. It computes all the original collision classes. The older, stricter demand for a product acting on every raw moving-source representative is obstructed. [Proof for the overlap-closed model](https://github.com/grandchallenge/MATH-PROGRAMME/blob/d3310beddbfc4d1eb84f229d9597e12be5ea3c2e/research/condensed-qft/EXT-015/OVERLAP_COHOMOLOGY_SMOOTH_CENTER_CORE_UC258.md)
 
+### Can an ordinary cover assemble the collision-preserving algebra?
+
+Yes. Take the quantum calculations available on each local region and identify what they share on overlaps. The derived algebra of the cover recovers the algebra of the whole line region, with every collision class intact.
+
+[![Two overlapping cover members each see one collision pair. The combined algebra retains both pairs.](../assets/reach/ordinary-cover-multiplicative-gluing.png)](../assets/reach/ordinary-cover-multiplicative-gluing.png)
+
+*Neither cover member contains both pairs. The combined algebra forms their product from one pair in each member.*
+
+This is a calculation with products. A linear gluing argument still needs a Weiss cover, which puts every finite tuple of field positions in one member. The proof of the algebra calculation uses the simple pattern of intersecting intervals on the line. [Proof of multiplicative gluing](https://github.com/grandchallenge/MATH-PROGRAMME/blob/a75b1ee87fc988efa880bb925d821f9c80a95b9a/research/condensed-qft/EXT-015/COLLISION_MOMENT_MULTIPLICATIVE_DESCENT_UC261.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
