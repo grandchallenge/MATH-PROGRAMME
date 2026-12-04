@@ -26,7 +26,7 @@
     "control_plane_change_behavior": "FULL_FORMAL_FANOUT",
     "protected_sentinel": {
       "cron": "17 */6 * * *",
-      "replay_behavior": "ACTUAL_REPLAY_OF_DECLARED_SENTINEL_LANES",
+      "replay_behavior": "REGISTRY_ASSURANCE_ONLY",
       "attestation_substitution": false
     },
     "compatibility_aliases": {

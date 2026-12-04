@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Fail-open dependency proof for *existing* non-formal workflow contracts.
 
-Only the precisely enumerated workflow contract scripts can avoid re-running
-Lean. All changes to the material router, workflows, toolchain, registry and
-unrecognised scripts retain the original full-fanout behavior.
+Policy-only files are excluded from the hosted formal runtime itself.
+Formal router, executor, projection, registry and toolchain changes retain
+conservative full-fanout. Static import scanning alone is not authority.
 """
 from __future__ import annotations
 import ast
@@ -11,15 +11,10 @@ import json
 import subprocess
 from pathlib import Path
 
+from formal_runtime_projection import POLICY_ONLY_FILES
+
 # No wildcards: a newly named validator cannot silently inherit an exception.
-CONTRACT_FILES = frozenset({
-    'ci/validate_workflow_coverage.py',
-    'ci/validate_workflow_coverage_v2.py',
-    'ci/test_workflow_coverage.py',
-    'ci/test_workflow_coverage_v2.py',
-    'ci/validate_workflow_semantics.py',
-    'ci/test_workflow_semantics.py',
-})
+CONTRACT_FILES = POLICY_ONLY_FILES
 CONTRACT_REQUIRED_COMMANDS = frozenset({
     'ci/validate_workflow_coverage_v2.py', 'ci/test_workflow_coverage_v2.py',
     'ci/test_workflow_coverage.py', 'ci/validate_workflow_semantics.py',
@@ -34,7 +29,7 @@ KNOWN_IMPORTLIB_SOURCES = {
 }
 KNOWN_PYTHON_SPAWN = frozenset({
     'ci/formal_validation.py', 'ci/validate_pc_wp04_fixture.py',
-    'ci/test_pc_wp04_fixture.py', 'ci/formal_contract_dependency.py',
+    'ci/test_pc_wp04_fixture.py', 'ci/formal_contract_dependency.py', 'ci/formal_runtime_projection.py',
     # Exact source-scoped Lean core replay, reached only by the governed
     # erdos-pv-0560-core formal lane. Unknown future subprocesses still fail.
     'ci/erdos_pv_0560_formal_replay.py',
@@ -167,7 +162,7 @@ def audited_code_paths(root: Path, registry: dict) -> set[str]:
                     modules.extend(node.module + '.' + a.name for a in node.names)
             for module in modules:
                 parts = module.split('.')
-                if any(part in {Path(name).stem for name in CONTRACT_FILES} for part in parts):
+                if any(part in {Path(name).stem for name in CONTRACT_FILES if name.endswith(".py")} for part in parts):
                     raise DependencyUnproved('formal validator imports contract code: ' + relative + ':' + module)
                 stack.extend(local_modules(module, relative))
                 if module.split('.')[0] == 'runpy' or (module.split('.')[0] == 'importlib' and relative not in KNOWN_IMPORTLIB_SOURCES):
@@ -186,10 +181,15 @@ def audited_code_paths(root: Path, registry: dict) -> set[str]:
 
 
 def contract_only_safe(root: Path, registry: dict) -> tuple[bool, str]:
-    """Do not exempt contract-file changes while runtime independence is unproved.
-
-    An authorized formal subprocess can construct a guarded script name from
-    fragments without importing it. Static import tracing is not a safety
-    proof. Keep the existing routing API but require all formal lanes.
-    """
-    return False, "CONTRACT_NONINTERFERENCE_UNPROVED__FULL_FORMAL_REPLAY"
+    """Require the actual runtime boundary, not an import-only guess."""
+    try:
+        _check_policy_contracts(root)
+        source = (root / "ci/formal_validation.py").read_text()
+        if source.count("projection = prepare_hosted_projection(ROOT)") != 1:
+            raise DependencyUnproved("formal execution projection binding missing")
+        # The exact projection module and formal runner themselves are
+        # full-fanout control inputs. Exempt only the enumerated omitted files.
+        audited_code_paths(root, registry)
+        return True, "POLICY_ONLY_FILES_EXCLUDED_FROM_FORMAL_RUNTIME"
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+        return False, "FORMAL_RUNTIME_BOUNDARY_UNPROVED__FULL_FORMAL_REPLAY:" + str(exc)
