@@ -32,10 +32,9 @@ There are two ways to try to explain this.
 
 These are not logically interchangeable research tasks. A successful exclusion argument need not construct an operator. A real spectrum alone does not establish correspondence with zeta zeros.
 
-<figure>
-  <img src="../assets/rh-a26-critical-line.svg" alt="The critical strip and its middle line, the locus of nontrivial zeros asserted by RH.">
-  <figcaption>The location question concerns every nontrivial zero. The realization question asks for the independently defined mathematical object that generates the spectral data. The diagram is schematic.</figcaption>
-</figure>
+![The critical strip and its middle line, the locus of nontrivial zeros asserted by RH.](../assets/rh-a26-critical-line.svg)
+
+*The location question concerns every nontrivial zero. The realization question asks for the independently defined mathematical object that generates the spectral data. The diagram is schematic.*
 
 ## 2. What our spectral investigation achieved
 
@@ -115,10 +114,9 @@ A zero of multiplicity $m$ produces a pole with residue $-m/[\rho(\rho-1)]$, awa
 
 The arithmetic work is formidable. BOdd bounds the surviving free-rank directions of a filtered homological family, not the entire homology or its torsion. Lemma K bounds a relevant finite cohomology group's size uniformly in field and twist parameters, including torsion, local and global duality inputs. Representation theory, local-to-global mass normalization and slope estimates then supply simultaneous windows for the required character families.
 
-<figure>
-  <img src="../assets/rh-a26-why-3.svg" alt="Three exceptional ranges leave an illustrative simultaneous interval on a logarithmic scale.">
-  <figcaption>An exact illustrative interval selection from the existing RH-A26 guide. The actual theorem constructs arbitrarily large windows under its specified arithmetic hypotheses, not merely a single favorable scale.</figcaption>
-</figure>
+![Three exceptional ranges leave an illustrative simultaneous interval on a logarithmic scale.](../assets/rh-a26-why-3.svg)
+
+*An exact illustrative interval selection from the existing RH-A26 guide. The actual theorem constructs arbitrarily large windows under its specified arithmetic hypotheses, not merely a single favorable scale.*
 
 On those windows the source obtains a one-sided arithmetic bound. If a zero has real part $\beta>1/2$, choose $1/2<\theta<\beta$. The normalized derivatives of the Mellin transform can be expressed using a weight proportional to $u^j e^{-\sigma u}$ with $u=\log y$. Its maximum is near $j/\sigma$; the source's choice of derivative order and center localizes the relevant integral, with quantitative tail control. A hypothetical nearer pole at distance $d<\sigma-\theta$ forces derivatives with relative rate exceeding the window-based ceiling:
 
@@ -170,10 +168,9 @@ $$
 
 The first has $\eta_Q=1$ and misses half the directions; the second has $\eta_Q=0$ and misses none. The rank bound is exact in both examples. If $Q=\operatorname{diag}(4-3t,t,t,t)$ with $0<t<1$, rank is always four but the smallest eigenvalue tends to zero as $t$ tends to zero. Rank alone cannot measure robust coverage.
 
-<figure>
-  <img src="../assets/rh-a26-bridge-a.svg" alt="Separated source labels and frame energy across target directions.">
-  <figcaption>The actual RH-A26 coverage construction uses separated arithmetic labels and quantified overlap estimates. The diagonal example above demonstrates only the elementary trace-rank mechanism.</figcaption>
-</figure>
+![Separated source labels and frame energy across target directions.](../assets/rh-a26-bridge-a.svg)
+
+*The actual RH-A26 coverage construction uses separated arithmetic labels and quantified overlap estimates. The diagonal example above demonstrates only the elementary trace-rank mechanism.*
 
 There is a useful contrast with Davis–Kahan perturbation theory. A spectral gap and a suitable operator-norm bound can control the rotation of a selected invariant subspace. The trace defect instead controls missing dimensions collectively. A small average defect need not control the worst eigenvalue. For example, $Q=\operatorname{diag}(0,D/(D-1),\ldots,D/(D-1))$ has one missing direction but $\eta_Q=1/(D-1)$, which vanishes as $D$ grows. Neither result replaces the other.
 
