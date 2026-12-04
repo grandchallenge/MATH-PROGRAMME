@@ -420,6 +420,16 @@ Yes. A single moving Gaussian can miss rapid changes in the source. Taking auxil
 
 The readings must satisfy a shared bound to come from one source. There is an example where every reading agrees with the next at the scales they share, yet the growth needed across all the readings is too large for any one controlled source. The theorem shows how to assemble a genuine source when the common bounds hold. [Proof and the growing-mode control](https://github.com/grandchallenge/MATH-PROGRAMME/blob/847dbd90f83b706b0f0241527f2ed28632f9e4bb/research/condensed-qft/EXT-015/BOUNDED_GAUSSIAN_OBSERVATION_TOWER_UC234.md)
 
+### Can a Gaussian probe change the quantum answer?
+
+A probe can erase a difference between raw source records. On these compact sources, every difference it erases can be produced by applying the quantum differential to another source. Quantum cohomology already treats such differences as equivalent, so the answer is independent of the probe width.
+
+[![Three point contributions with weights plus one, minus two and plus one give a triangular curve after integrating twice. Both ends of the curve are zero.](../assets/reach/compact-primitive.png)](../assets/reach/compact-primitive.png)
+
+*The three contributions have zero total mass and zero first moment. The curve's slope jumps by the same three amounts.*
+
+Integrating twice in one physical coordinate can leave a constant or a slope outside the source. The two moment tests detect those tails. When both tests vanish in each interval, the integrated source stays compact. That construction works in every field slot and passes through the Wick map. [Proof of the quantum comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/255f92ea1febf1e2b96969a326efae5067c98c45/research/condensed-qft/EXT-015/GAUSSIAN_TESTED_QUANTUM_COHOMOLOGY_UC237.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
