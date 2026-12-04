@@ -1,0 +1,327 @@
+{
+  "by_regime": {
+    "diffuse": {
+      "methods": {
+        "combined": {
+          "fallback_bytes": 15193728,
+          "payload": 19654272,
+          "resolved": 148,
+          "setup_bytes": 1437696,
+          "signature_bytes": 3022848,
+          "violations": 0,
+          "wrong": 0
+        },
+        "direct_probe": {
+          "fallback_bytes": 15193728,
+          "payload": 17921664,
+          "resolved": 148,
+          "setup_bytes": 958464,
+          "signature_bytes": 1769472,
+          "violations": 0,
+          "wrong": 0
+        },
+        "learn_patch": {
+          "fallback_bytes": 15409152,
+          "payload": 19630080,
+          "resolved": 0,
+          "setup_bytes": 1198080,
+          "signature_bytes": 3022848,
+          "violations": 0,
+          "wrong": 0
+        },
+        "reconstruct_patch": {
+          "fallback_bytes": 12418464,
+          "payload": 19450920,
+          "resolved": 1945,
+          "setup_bytes": 3935880,
+          "signature_bytes": 3096576,
+          "violations": 0,
+          "wrong": 0
+        },
+        "reference_patch": {
+          "fallback_bytes": 15409152,
+          "payload": 19630080,
+          "resolved": 0,
+          "setup_bytes": 1198080,
+          "signature_bytes": 3022848,
+          "violations": 0,
+          "wrong": 0
+        },
+        "reference_probe": {
+          "fallback_bytes": 15409152,
+          "payload": 18137088,
+          "resolved": 0,
+          "setup_bytes": 958464,
+          "signature_bytes": 1769472,
+          "violations": 0,
+          "wrong": 0
+        }
+      },
+      "proposals": 9216,
+      "raw_query_bytes": 15409152
+    },
+    "null": {
+      "methods": {
+        "combined": {
+          "fallback_bytes": 10590016,
+          "payload": 15050560,
+          "resolved": 2884,
+          "setup_bytes": 1437696,
+          "signature_bytes": 3022848,
+          "violations": 0,
+          "wrong": 0
+        },
+        "direct_probe": {
+          "fallback_bytes": 10590016,
+          "payload": 13317952,
+          "resolved": 2884,
+          "setup_bytes": 958464,
+          "signature_bytes": 1769472,
+          "violations": 0,
+          "wrong": 0
+        },
+        "learn_patch": {
+          "fallback_bytes": 11556864,
+          "payload": 15777792,
+          "resolved": 2304,
+          "setup_bytes": 1198080,
+          "signature_bytes": 3022848,
+          "violations": 0,
+          "wrong": 0
+        },
+        "reconstruct_patch": {
+          "fallback_bytes": 4856352,
+          "payload": 11888808,
+          "resolved": 5853,
+          "setup_bytes": 3935880,
+          "signature_bytes": 3096576,
+          "violations": 0,
+          "wrong": 0
+        },
+        "reference_patch": {
+          "fallback_bytes": 5780832,
+          "payload": 8269152,
+          "resolved": 5759,
+          "setup_bytes": 718848,
+          "signature_bytes": 1769472,
+          "violations": 0,
+          "wrong": 0
+        },
+        "reference_probe": {
+          "fallback_bytes": 5780832,
+          "payload": 8269152,
+          "resolved": 5759,
+          "setup_bytes": 718848,
+          "signature_bytes": 1769472,
+          "violations": 0,
+          "wrong": 0
+        }
+      },
+      "proposals": 9216,
+      "raw_query_bytes": 15409152
+    },
+    "rank1": {
+      "methods": {
+        "combined": {
+          "fallback_bytes": 10651088,
+          "payload": 15111632,
+          "resolved": 2790,
+          "setup_bytes": 1437696,
+          "signature_bytes": 3022848,
+          "violations": 0,
+          "wrong": 0
+        },
+        "direct_probe": {
+          "fallback_bytes": 13549408,
+          "payload": 16277344,
+          "resolved": 1094,
+          "setup_bytes": 958464,
+          "signature_bytes": 1769472,
+          "violations": 0,
+          "wrong": 0
+        },
+        "learn_patch": {
+          "fallback_bytes": 10972032,
+          "payload": 15192960,
+          "resolved": 2595,
+          "setup_bytes": 1198080,
+          "signature_bytes": 3022848,
+          "violations": 0,
+          "wrong": 0
+        },
+        "reconstruct_patch": {
+          "fallback_bytes": 5809392,
+          "payload": 12841848,
+          "resolved": 5738,
+          "setup_bytes": 3935880,
+          "signature_bytes": 3096576,
+          "violations": 0,
+          "wrong": 0
+        },
+        "reference_patch": {
+          "fallback_bytes": 5178784,
+          "payload": 7948192,
+          "resolved": 6096,
+          "setup_bytes": 778752,
+          "signature_bytes": 1990656,
+          "violations": 0,
+          "wrong": 0
+        },
+        "reference_probe": {
+          "fallback_bytes": 14355456,
+          "payload": 16873728,
+          "resolved": 672,
+          "setup_bytes": 748800,
+          "signature_bytes": 1769472,
+          "violations": 0,
+          "wrong": 0
+        }
+      },
+      "proposals": 9216,
+      "raw_query_bytes": 15409152
+    },
+    "rank4": {
+      "methods": {
+        "combined": {
+          "fallback_bytes": 10218880,
+          "payload": 14679424,
+          "resolved": 2944,
+          "setup_bytes": 1437696,
+          "signature_bytes": 3022848,
+          "violations": 0,
+          "wrong": 0
+        },
+        "direct_probe": {
+          "fallback_bytes": 13544464,
+          "payload": 16272400,
+          "resolved": 1127,
+          "setup_bytes": 958464,
+          "signature_bytes": 1769472,
+          "violations": 0,
+          "wrong": 0
+        },
+        "learn_patch": {
+          "fallback_bytes": 10621872,
+          "payload": 14842800,
+          "resolved": 2659,
+          "setup_bytes": 1198080,
+          "signature_bytes": 3022848,
+          "violations": 0,
+          "wrong": 0
+        },
+        "reconstruct_patch": {
+          "fallback_bytes": 5498640,
+          "payload": 12531096,
+          "resolved": 5933,
+          "setup_bytes": 3935880,
+          "signature_bytes": 3096576,
+          "violations": 0,
+          "wrong": 0
+        },
+        "reference_patch": {
+          "fallback_bytes": 4831520,
+          "payload": 8223008,
+          "resolved": 6305,
+          "setup_bytes": 958464,
+          "signature_bytes": 2433024,
+          "violations": 0,
+          "wrong": 0
+        },
+        "reference_probe": {
+          "fallback_bytes": 14125056,
+          "payload": 16733184,
+          "resolved": 768,
+          "setup_bytes": 838656,
+          "signature_bytes": 1769472,
+          "violations": 0,
+          "wrong": 0
+        }
+      },
+      "proposals": 9216,
+      "raw_query_bytes": 15409152
+    }
+  },
+  "cells": 72,
+  "full_matrix_query_bytes": 14785056,
+  "norm_checks": 576,
+  "norm_checks_pass": 576,
+  "per_event_delta": 1.736111111111111e-05,
+  "proposals": 36864,
+  "raw_query_bytes": 61636608,
+  "scope": "Known compact center; unknown constructed out-of-dictionary residual; source-pinned network sensitivities; float64 diagnostic",
+  "summary": {
+    "combined": {
+      "admit": 4406,
+      "fallback_bytes": 46653712,
+      "payload": 64495888,
+      "reject": 4360,
+      "resolved": 8766,
+      "setup_bytes": 5750784,
+      "signature_bytes": 12091392,
+      "unresolved": 28098,
+      "violations": 0,
+      "wrong": 0
+    },
+    "direct_probe": {
+      "admit": 2635,
+      "fallback_bytes": 52877616,
+      "payload": 63789360,
+      "reject": 2618,
+      "resolved": 5253,
+      "setup_bytes": 3833856,
+      "signature_bytes": 7077888,
+      "unresolved": 31611,
+      "violations": 0,
+      "wrong": 0
+    },
+    "learn_patch": {
+      "admit": 3801,
+      "fallback_bytes": 48559920,
+      "payload": 65443632,
+      "reject": 3757,
+      "resolved": 7558,
+      "setup_bytes": 4792320,
+      "signature_bytes": 12091392,
+      "unresolved": 29306,
+      "violations": 0,
+      "wrong": 0
+    },
+    "reconstruct_patch": {
+      "admit": 9759,
+      "fallback_bytes": 28582848,
+      "payload": 56712672,
+      "reject": 9710,
+      "resolved": 19469,
+      "setup_bytes": 15743520,
+      "signature_bytes": 12386304,
+      "unresolved": 17395,
+      "violations": 0,
+      "wrong": 0
+    },
+    "reference_patch": {
+      "admit": 9113,
+      "fallback_bytes": 31200288,
+      "payload": 44070432,
+      "reject": 9047,
+      "resolved": 18160,
+      "setup_bytes": 3654144,
+      "signature_bytes": 9216000,
+      "unresolved": 18704,
+      "violations": 0,
+      "wrong": 0
+    },
+    "reference_probe": {
+      "admit": 3600,
+      "fallback_bytes": 49670496,
+      "payload": 60013152,
+      "reject": 3599,
+      "resolved": 7199,
+      "setup_bytes": 3264768,
+      "signature_bytes": 7077888,
+      "unresolved": 29665,
+      "violations": 0,
+      "wrong": 0
+    }
+  },
+  "union_failure_budget": 0.01
+}
