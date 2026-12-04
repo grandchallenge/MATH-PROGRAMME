@@ -508,7 +508,7 @@ Yes. Take the quantum calculations available on each local region and identify w
 
 *Neither cover member contains both pairs. The combined algebra forms their product from one pair in each member.*
 
-This is a calculation with products. A linear gluing argument still needs a Weiss cover, which puts every finite tuple of field positions in one member. The proof of the algebra calculation uses the simple pattern of intersecting intervals on the line. [Proof of multiplicative gluing](https://github.com/grandchallenge/MATH-PROGRAMME/blob/a75b1ee87fc988efa880bb925d821f9c80a95b9a/research/condensed-qft/EXT-015/COLLISION_MOMENT_MULTIPLICATIVE_DESCENT_UC261.md)
+This is a calculation with products. The separate linear Weiss proof uses a cover that puts every finite tuple of field positions in one member. The proof of the algebra calculation uses the simple pattern of intersecting intervals on the line. [Proof of multiplicative gluing](https://github.com/grandchallenge/MATH-PROGRAMME/blob/a75b1ee87fc988efa880bb925d821f9c80a95b9a/research/condensed-qft/EXT-015/COLLISION_MOMENT_MULTIPLICATIVE_DESCENT_UC261.md)
 
 ## Where the original programme stands
 
