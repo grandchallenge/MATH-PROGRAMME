@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC246, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC249, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -260,6 +260,8 @@ For two opens of the line, the actual derived Wick product over the algebra on t
 On a single connected interval, the actual map from the older controlled histories to the ambient graph sends each collision block to its joint affine moments. Once the scalar coefficients are matched, the excess partition classes are the entire fibre. An explicit pair-diagonal difference is visible at every Gaussian width but is a boundary in the ambient quantum complex. [Comparison of older collision classes](EXT-015/OLDER_COLLISION_CLASSES_AMBIENT_COMPARISON_UC243.md)
 
 At a prescribed true collision, Gaussian observations can recover the center observation of every finite normal jet coefficient. Compact tests dual to the normal Gaussian derivatives isolate the coefficients with fixed testing losses. A thin smooth layer can agree with a true pair jet modulo ambient rapid errors, so the extraction needs the prescribed collision sector. [Finite normal jet extraction](EXT-015/FINITE_NORMAL_JET_GAUSSIAN_OBSERVATION_UC246.md)
+
+The true pair diagonal at total weight two retains all three center moment classes at each auxiliary width. Its actual Wick maps into the scalar vacuum preserve the separate observation relation. [Observed pair-diagonal comparison](EXT-015/PAIR_DIAGONAL_QUANTUM_GAUSSIAN_CLASSES_UC249.md)
 
 
 
