@@ -119,7 +119,7 @@ The rank-one refined BSD formula compares two quantities that are defined in com
 $$
 v_2\!\left(\frac{L'(E,1)}{\Omega_E R_E}\right)
 =
-v_2|\Sha(E/\mathbb Q)|+\sum_{\ell\mid N}v_2(c_\ell).
+v_2|\mathrm{Sha}(E/\mathbb Q)|+\sum_{\ell\mid N}v_2(c_\ell).
 $$
 
 The exact hypotheses and finiteness obligations belong to the protected target contract; the formula is not a new claim of this guide. The normalization of the Kato class matters because a comparison that knows only a rational line cannot measure its integral generator. A residual Kato nonvanishing statement is one possible way into that comparison, not by itself a proof of the displayed formula.
@@ -150,9 +150,9 @@ A unit entry cannot vanish at any characteristic-zero specialization. Thus the t
 
 A family can be thought of as a single object with a variable parameter, not as an unstructured collection of examples. In a coordinate disc with parameter $t$, take $f(t)\in\mathbb Z_2[[t]]$. Suppose $f\ne0$. Write $f=t^m g$, where $g(0)\ne0$. At $t=2^j$, the nonconstant terms of $g$ have increasingly large valuation; eventually the constant term dominates, so $f(2^j)\ne0$. The evaluation ideals therefore intersect in zero. Notice that all these evaluation points are identical modulo 2: it is characteristic-zero information, not more mod-2 samples, that distinguishes them.
 
-The actual family carries functionals on local representations rather than just scalar series. Colmez–Wang's exceptional residual case gives a dual inclusion into a larger local sheaf; it does not give an integral equality. The local sheaf can be described on two disjoint charts of the projective line. The bounded separation lemma in [#1420](https://github.com/grandchallenge/MATHSOLVE/pull/1420) uses a nonzero coefficient of a nonzero functional on either chart, then choose a classical evaluation that detects it. If the actual dual inclusion and topology have the required coefficient compatibility, this proves density of the classical vectors even in the exceptional case. A full factorization over all deformations, or equality with the whole exceptional sheaf, is unnecessary for this particular argument. The finite-level comparison of the actual maps remains open.
+The actual family carries functionals on local representations rather than just scalar series. Colmez–Wang's exceptional residual case gives a dual inclusion into a larger local sheaf; it does not give an integral equality. The local sheaf can be described on two disjoint charts of the projective line. The bounded separation lemma in [#1420](https://github.com/grandchallenge/MATHSOLVE/pull/1420) uses a nonzero coefficient of a nonzero functional on either chart, then chooses a classical evaluation that detects it. If the actual dual inclusion and topology have the required coefficient compatibility, this proves density of the classical vectors even in the exceptional case. A full factorization over all deformations, or equality with the whole exceptional sheaf, is unnecessary for this particular argument. The finite-level comparison of the actual maps remains open.
 
-A smaller exact failure explains why one must be careful with duals: for $M=\mathbb Z_2$ and ideal $(2)$, every $\mathbb Z_2$-valued functional killed by 2 is zero, yet $M/2M\ne0$. Treating these two operations as interchangeable loses the distinction between torsion and its saturation. The coefficient-detection argument avoids that inference. It does not eliminate the need to verify the actual family specialization maps.
+A smaller exact failure explains why one must be careful with duals: for $M=\mathbb Z_2$ and ideal $(2)$, every functional with values in $\mathbb Z_2$ killed by 2 is zero, yet $M/2M\ne0$. Treating these two operations as interchangeable loses the distinction between torsion and its saturation. The coefficient-detection argument avoids that inference. It does not eliminate the need to verify the actual family specialization maps.
 
 ### The route and the obstruction that survives
 
