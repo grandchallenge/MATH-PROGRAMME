@@ -36,6 +36,7 @@ These are supporting records, not necessarily current research instructions or c
 
 - [UC-001 Research Guide](../domains/UC_001_RESEARCH_GUIDE.md)
 - [NS-CI-001 Research Guide](../domains/NS_CI_001_RESEARCH_GUIDE.md)
+- [NS-CI-001 — Where does the compression go? Full L5 packet dynamics](../domains/NS_CI_001_PACKET_DYNAMICS.md)
 - [HC-001 Research Guide](../domains/HC_001_RESEARCH_GUIDE.md)
 - [BSD-001 Research Guide](../domains/BSD_001_RESEARCH_GUIDE.md)
 - [YM-001 Research Guide](../domains/YM_001_RESEARCH_GUIDE.md)
