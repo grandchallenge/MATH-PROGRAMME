@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC234, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC237, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -252,6 +252,8 @@ Testing every physical slot with a moving Gaussian gives an associative Wick pro
 The Gaussian-tested model also has completed Weiss descent. Compact source pieces can be localized in every finite arity. Their overlaps recover the global record through the split weight completion, and the empty region carries the retained scalar vacuum. The ordinary smooth parameter rows have the corresponding fixed-test differentiable comparison. [Completed gluing](EXT-015/COMPLETED_WEISS_GAUSSIAN_TESTED_UC231.md)
 
 Auxiliary Gaussian observations of progressively finer widths recover the original full weak rapid law. A compatible sequence represents one actual source exactly when it has common supports, testing orders and growth exponents row by row. The unrestricted limit is larger. [Bounded observation towers](EXT-015/BOUNDED_GAUSSIAN_OBSERVATION_TOWER_UC234.md)
+
+At each auxiliary Gaussian width, compact primitives show that the invisible differences are exact under the quantum differential. Every tested observable complex therefore has the same quantum cohomology as the original compact graph. The full tower still distinguishes more raw records than one width can distinguish. [Compact primitive comparison](EXT-015/GAUSSIAN_TESTED_QUANTUM_COHOMOLOGY_UC237.md)
 
 
 
