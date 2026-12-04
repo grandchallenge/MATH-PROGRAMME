@@ -434,6 +434,32 @@ $$
 
 Strict decreasing order makes the first term nonnegative. Consequently $\beta=0$. The desired shifted type exists in every nonzero intertwining image, and its source highest line is unique. This is what makes the earlier Capelli quotient-survival argument work. Combined with the Gaussian seed, nonresonant walk, analytic estimates and actual-data transport, it reconstructs BesselNVG under its stated large-gap assumptions. The next work concerns the passage from local Bessel data to the global arithmetic estimates, not another proof of the same nonvanishing statement.
 
+### B continued. Why the nonzero Bessel packet has finite mass
+
+The [packet reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/688) answers a different question from nonvanishing: does the nonzero local function have finite mass, and can its defining integral be safely interchanged with reproducing kernels?
+
+The nilpotent subgroup has an explicit block chart. In a paired basis the free coordinates are the strictly upper entries of a unitriangular block A, a rectangular block B, and a skew-Hermitian block K. Unitarity forces every other block. The inverse chart recovers K from the skew part of the product of two matrix blocks. Its coordinates therefore grow at most quadratically in the operator norm, not with the degree of a matrix logarithm.
+
+Left multiplication acts as successive translations of these coordinates, with earlier coordinates determining each translation. Its real Jacobian is one, so ordinary coordinate volume gives Haar measure up to a positive constant. If the real dimension is d and the prescribed exponent is $N_H=4n^2\sqrt{2(r+1)}$, the inverse bound is
+
+$$
+1+\|\Phi^{-1}(m)\|_\infty\le(r+2)\|m\|^2.
+$$
+
+Since $N_H/2>d$, the inverse power of the matrix norm is integrable. The coarser logarithmic coordinates used earlier would not alone suffice at this exponent.
+
+A compact kernel reproducing the lowest-type vector turns its weighted coefficient integral into a pointwise inverse-power bound. The absolute Bessel integral consequently grows at most like $\|x\|^{N_H}$. The same estimate is locally uniform, so dominated convergence gives continuity. A change of variables gives the required unitary equivariance.
+
+Unfolding on the subgroup quotient gives finite weighted first moment and finite squared norm. Nonvanishing gives a neighborhood of positive norm, so the squared norm is also strictly positive:
+
+$$
+0<\int_{S\backslash G}\|A(x)\|^2\,d\nu(x)<\infty.
+$$
+
+The packet can therefore be normalized. The absolute bound controls the joint integrand before the subgroup and reproducing-kernel integrals are exchanged. Both the compact reproducer and the formal-degree coefficient kernel reproduce the normalized packet. This establishes the local packet construction under the source's quotient-measure and representation hypotheses.
+
+It remains to identify the given local automorphic function with a Bessel map and then transfer the weighted bounds across places. A normalized reference packet is not by itself the required global arithmetic estimate.
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
