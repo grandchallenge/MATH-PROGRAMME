@@ -63,15 +63,14 @@ def joint_parts(N,modes,cuts,t,S,delta,R,sqrt_bounds,phase,old):
     return density,outside,boundary,atom
 
 def joint_bound(N,modes,cuts,t,S,delta,R,sqrt_bounds,phase,old,old_joint):
-    if not sum(cuts):return F(0)
     parts=joint_parts(N,modes,cuts,t,S,delta,R,sqrt_bounds,phase,old)
-    return min(F(2),sum(parts),old_joint(N,[len(modes)],sum(cuts),t,delta))
+    return min(F(2),sum(parts),old_joint(N,[len(modes)],sum(cuts),t,delta)) if sum(cuts) else F(0)
 
 def choose_joint(N,modes,cuts,t,S,grid,sqrt_bounds,phase,old,old_joint):
     if not grid:raise ValueError("empty grid")
     best=None
     for delta,R in grid:
         parts=joint_parts(N,modes,cuts,t,S,delta,R,sqrt_bounds,phase,old)
-        cost=min(F(2),sum(parts),old_joint(N,[len(modes)],sum(cuts),t,delta))
+        cost=min(F(2),sum(parts),old_joint(N,[len(modes)],sum(cuts),t,delta)) if sum(cuts) else F(0)
         if best is None or cost<best[0]:best=(cost,delta,R,parts)
     return best
