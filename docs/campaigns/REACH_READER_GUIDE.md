@@ -470,6 +470,16 @@ Yes, in the separately observed two-slot diagonal sector. Three moments along th
 
 The calculation uses the actual Gaussian and propagator from the free field. It checks the source with one true pair and the vacuum it contracts into. [Proof for the three pair-collision classes](https://github.com/grandchallenge/MATH-PROGRAMME/blob/1dc43ba40fae9afedcf67d12ae438759149c229d/research/condensed-qft/EXT-015/PAIR_DIAGONAL_QUANTUM_GAUSSIAN_CLASSES_UC249.md)
 
+### What happens when a contraction crosses two collisions?
+
+Start with two genuine pairs of slots. A Wick contraction that uses one slot from each pair leaves two independent slots. A contraction inside one pair leaves the other pair intact. The distinction persists even when the remaining slots lie close to each other.
+
+[![A four-slot diagram compares a contraction across two collision pairs with a contraction inside the first pair.](../assets/reach/crossing-wick-contraction.png)](../assets/reach/crossing-wick-contraction.png)
+
+*Gold marks the two slots the contraction removes. The colored connections show which surviving slots still belong to a true pair.*
+
+The proof works for every finite collision partition. The operation restricts the actual partition to its surviving slots and respects the rule for negligible Gaussian errors on that output. Thus the separate collision records retain the quantum differential and the Wick product for separated regions. [Proof of the crossing and general deletion rule](https://github.com/grandchallenge/MATH-PROGRAMME/blob/22caa284d3bf4e3e66c99980b3b04e596d407f41/research/condensed-qft/EXT-015/PARTITIONWISE_GAUSSIAN_WICK_CONTRACTION_UC252.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |

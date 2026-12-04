@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC249, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC252, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -262,6 +262,8 @@ On a single connected interval, the actual map from the older controlled histori
 At a prescribed true collision, Gaussian observations can recover the center observation of every finite normal jet coefficient. Compact tests dual to the normal Gaussian derivatives isolate the coefficients with fixed testing losses. A thin smooth layer can agree with a true pair jet modulo ambient rapid errors, so the extraction needs the prescribed collision sector. [Finite normal jet extraction](EXT-015/FINITE_NORMAL_JET_GAUSSIAN_OBSERVATION_UC246.md)
 
 The true pair diagonal at total weight two retains all three center moment classes at each auxiliary width. Its actual Wick maps into the scalar vacuum preserve the separate observation relation. [Observed pair-diagonal comparison](EXT-015/PAIR_DIAGONAL_QUANTUM_GAUSSIAN_CLASSES_UC249.md)
+
+A marked Wick contraction deletes its two labels from the actual retained partition. This gives the crossing of two true pairs, and the same argument gives all unary Wick operations and legal separated Wick composition on the separately observed images. [Partitionwise Wick descent](EXT-015/PARTITIONWISE_GAUSSIAN_WICK_CONTRACTION_UC252.md)
 
 
 
