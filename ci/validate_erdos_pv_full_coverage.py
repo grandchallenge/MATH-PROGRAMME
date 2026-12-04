@@ -939,6 +939,36 @@ def validate_0006_selection(row,root=ROOT):
         if st['work_status']!='UNEXECUTED':
             ensure(prior['work_status']=='PROTECTED_ADMITTED' and re.fullmatch(r'grandchallenge/MATH-PROGRAMME@[0-9a-f]{40}',prior['protected_admission_ref'] or ''),'6: stage advanced without protected predecessor')
 
+def validate_0007_selection(row,root=ROOT):
+    if row['problem_id']!=7 or row['triage_decision']!='SELECTED_WITH_MANIFEST':return
+    p='governance/erdos_proof_verification/triage/0007.json'
+    d=read(p,root);a=row['stage_work_items']['A'];lock=d['source_lock'];src=read(lock,root);rr=read(d['source_release_receipt'],root)
+    ensure(row['triage_reason']==p and d['problem_id']==7 and d['source_audit_issue']==1276 and d['prior_review_issue']==2515
+           and d['prior_review_disposition']=='REVISE' and d['selection']=='SELECTED_WITH_MANIFEST'
+           and d['scope']=='BOUNDED_LCM_EXCLUSION_THROUGH_10000_AND_NATIVE_STATEMENT_CORRESPONDENCE'
+           and d['published_status']=='SPECIAL_VERIFIABLE_OPEN' and d['source_issue_body_sha256']==row['source_issue_body_sha256']==src['source_issue_body_sha256']
+           and a['work_status']=='PROTECTED_ADMITTED' and a['protected_admission_ref']==d['source_protected_admission']=='grandchallenge/MATH-PROGRAMME@e5d5cfe71e0103810387613e6a21ec4865b353aa'
+           and lock in a['evidence_refs'] and d['source_lock_sha256']==hashlib.sha256((root/lock).read_bytes()).hexdigest()
+           and d['source_release_receipt'] in a['evidence_refs'] and rr['released_claim_sha']=='d9d22c820e582d686c19504b190e13c8632788a9'
+           and rr['protected_custody_merge']==d['source_custody_merge']=='e53c3dfb8d5b6eb0c8bed0284754f9e632e93d8a'
+           and rr['post_release_lease_claim_sha'] is None and rr['release_command_status']=='RELEASED_AFTER_PROTECTED_READBACK','7: source selection lacks protected release')
+    ensure(d['sources']==src['sources'] and d['external_targets']==src['external_targets']
+           and d['external_toolchain']==src['toolchain']=='leanprover/lean4:v4.30.0'
+           and d['external_mathlib_commit']==src['mathlib_commit']=='c5ea00351c28e24afc9f0f84379aa41082b1188f'
+           and d['native_toolchain']=='leanprover/lean4:v4.27.0' and d['native_mathlib_commit']=='a3a10db0e9d66acbebf76c5e6a135066525ac900'
+           and set(d['nonclaims'])=={'global_solution','native_provider_bridge_compiled','external_kernel_replayed','november_preprint_proof_verified','mathcert_certified','colab_job_authorized','independent_human_review'}
+           and all(v is False for v in d['nonclaims'].values()),'7: source or replay scope drift')
+    pf=d['preflight'];f=root/pf['receipt'];q=read(pf['receipt'],root)
+    ensure(pf['receipt']=='governance/erdos_proof_verification/evidence/0007/A_CAPACITY_PREFLIGHT_001.json'
+           and hashlib.sha256(f.read_bytes()).hexdigest()==pf['receipt_sha256'] and q['kernel_replayed'] is False and pf['kernel_replayed'] is False
+           and q['status']=='PREPARATORY_ARITHMETIC_CHECK_ONLY' and len(q['certificates'])==pf['strict_capacity_certificates']==23
+           and min(x['strict_deficit'] for x in q['certificates'])==75,'7: preflight receipt mismatch')
+    for phase,prev in (('B','A'),('C','B'),('D','C')):
+        st=row['stage_work_items'][phase];prior=row['stage_work_items'][prev]
+        ensure(d['phase_'+phase]['task']==st['task_id'],'7: wrong selected phase')
+        if st['work_status']!='UNEXECUTED':
+            ensure(prior['work_status']=='PROTECTED_ADMITTED' and re.fullmatch(r'grandchallenge/MATH-PROGRAMME@[0-9a-f]{40}',prior['protected_admission_ref'] or ''),'7: stage advanced without protected predecessor')
+
 def validate_row(row,source,phase_issues,root=ROOT):
     n=source['problem_id'];tag=f'problem {n}'
     ensure(row['problem_id']==n,tag+': wrong ID')
@@ -984,6 +1014,7 @@ def validate_row(row,source,phase_issues,root=ROOT):
     else:ensure(row['closure_status'] in ('NOT_STARTED','IN_PROGRESS','BLOCKED_WITH_EVIDENCE'),tag+': invalid closure status')
     validate_five_source_scope(row,root)
     validate_0006_selection(row,root)
+    validate_0007_selection(row,root)
 
 def validate(root=ROOT):
     registry=read(REG,root);source_path=root/SRC;source=read(SRC,root)

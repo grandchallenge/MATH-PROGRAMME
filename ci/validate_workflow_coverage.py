@@ -227,7 +227,7 @@ def workflow_coverage_errors(
         policy_text = texts["ci.yml"]
         for marker in (
             "ci/policy_impact.py classify",
-            "fromJSON(needs.impact.outputs.policy_shards)",
+            "fromJSON(needs.impact.outputs.policy_execution_shards)",
             "ci/run_policy_shard.py --shard",
             "name: validated-site",
             "validated-site.tar.gz.sha256",

@@ -11,6 +11,8 @@ import threading
 import time
 from pathlib import Path
 
+import policy_audit
+
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "governance/policy_shard_registry.json"
 TIMEOUT_EXIT = 124
@@ -149,18 +151,20 @@ def main() -> int:
         data = json.loads(REGISTRY.read_text(encoding="utf-8"))
         if data.get("registry_id") != "MP-POLICY-SHARDS-001":
             raise RuntimeError("policy shard registry identity drift")
-        commands = data.get("shards", {}).get(args.shard)
-        if not isinstance(commands, list) or not commands:
-            raise RuntimeError(f"unknown or empty policy shard: {args.shard}")
+        logical, partition, commands = policy_audit.command_partition(
+            data, args.shard, os.environ.get("GITHUB_EVENT_NAME", ""), ROOT
+        )
+        if not commands:
+            raise RuntimeError("empty physical shard")
         default_timeout, overrides = _execution_policy(data)
         log = Path(args.log) if args.log else ROOT / f"policy-shard-{args.shard}.log"
         shard_started = time.perf_counter()
         with log.open("w", encoding="utf-8") as handle:
-            for index, entry in enumerate(commands, 1):
+            for index, entry in commands:
                 cmd = _command(entry)
                 rendered = " ".join(cmd)
-                timeout, reason = overrides.get((args.shard, index), (default_timeout, "default"))
-                source = "override" if (args.shard, index) in overrides else "default"
+                timeout, reason = overrides.get((logical, index), (default_timeout, "default"))
+                source = "override" if (logical, index) in overrides else "default"
                 prefix = f"[{args.shard} {index}/{len(commands)}] {rendered}"
                 print(prefix, flush=True)
                 print(
@@ -175,7 +179,10 @@ def main() -> int:
                 handle.write("$ " + rendered + "\n")
                 handle.flush()
                 child_env = os.environ.copy()
-                child_env["GCL_POLICY_SHARD"] = args.shard
+                child_env["GCL_POLICY_SHARD"] = logical
+                child_env.pop("GCL_POLICY_AUDIT_PARTITION", None)
+                if partition and partition != "rest":
+                    child_env["GCL_POLICY_AUDIT_PARTITION"] = partition
                 child_env["GCL_POLICY_SHARD_OPERATION"] = str(index)
                 started = time.perf_counter()
                 returncode, timed_out = _stream_command(
