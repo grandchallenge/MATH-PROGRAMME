@@ -450,6 +450,16 @@ The records can distinguish a collision from independent slots at every probe wi
 
 The comparison accounts for the difference at every weight on one interval. At weight two the earlier graph has three additional classes coming from the pair collision. To keep those classes in a tested model, the next question is whether we can read the actual collision part separately and still apply the Wick rules. [Proof of the collision-class comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/40ef3bc8490e496e049ec7d0337e8a97864684bd/research/condensed-qft/EXT-015/OLDER_COLLISION_CLASSES_AMBIENT_COMPARISON_UC243.md)
 
+### Can we read the fine detail of a known collision separately?
+
+Yes. When the source belongs to a specified collision, its finitely many derivatives across the collision produce distinct Gaussian profiles. Tests across the collision can isolate each profile. What remains is an ordinary Gaussian reading along the collision line.
+
+[![A test crosses a known collision line. Three distinct profiles show a Gaussian and its first two derivatives.](../assets/reach/collision-normal-tests.png)](../assets/reach/collision-normal-tests.png)
+
+*The profiles illustrate how the first three contributions can be read separately. The proof works for any fixed finite number of derivatives.*
+
+The extraction preserves the original rule for errors at this probe width. The need to specify the collision is real. A sufficiently thin smooth layer can represent the same ambient class as an exact collision. [Proof of the extraction and the thin-layer example](https://github.com/grandchallenge/MATH-PROGRAMME/blob/62684201e635f46eeb2720d4e491f496ed194fe7/research/condensed-qft/EXT-015/FINITE_NORMAL_JET_GAUSSIAN_OBSERVATION_UC246.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
