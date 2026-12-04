@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC219, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC222, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -242,6 +242,9 @@ When moving walls come together at a common rate, the retained record can follow
 The moving singularities can also meet at different analytic rates. Testing each gap in its own coordinate gives uniform bounds through the merger, preserves the product rule, and distinguishes two actual Gaussian scales. This covers one external parameter and one retained separation with the stated margin at each cluster. [Different analytic wall rates](EXT-015/DIFFERENT_RATE_RETAINED_WALLS_UC216.md)
 
 Several independent analytic motions can now share a single retained separation. The resolved charts fit together on the actual physical values, and the negligible-error quotient is independent of the resolving atlas on common sources. The same Gaussian test distinguishes two paths into a triple meeting, including one with a persistent pair collision. [Resolved motion charts](EXT-015/RESOLVED_RETAINED_PARAMETER_FAMILIES_UC219.md)
+
+A hidden coordinate can carry information that a later Wick step needs. The total from integrating it can lose that information. A moving Gaussian probe per hidden coordinate now suffices for the stated continuation factors, whose differences depend affinely on those hidden coordinates. Partial integration preserves the record for coordinates that are still in use. [Hidden-coordinate Gaussian record](EXT-015/HIDDEN_GAUSSIAN_WICK_RECORD_UC222.md)
+
 
 
 

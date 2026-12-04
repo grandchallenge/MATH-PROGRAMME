@@ -370,6 +370,16 @@ In the example the singular positions are zero and the two motion parameters. Th
 
 The construction describes the gaps in charts that stay valid near all these meetings. The actual quantum calculation and the rule for negligible errors agree across the charts. Along the two paths, the same Gaussian test sees different profiles. The result covers finitely many analytic motions with one retained physical separation and integrable combined powers. [Proof and the two motion paths](https://github.com/grandchallenge/MATH-PROGRAMME/blob/26d8654b73e64ef259f9eddee0c2f93c4ab9b6a1/research/condensed-qft/EXT-015/RESOLVED_RETAINED_PARAMETER_FAMILIES_UC219.md)
 
+### What should we keep before integrating a hidden coordinate?
+
+Two sources can have the same total along a hidden coordinate and still respond differently to a Wick factor. In the diagram the probe overlaps one source much more than the other. Moving the probe tells us how the different locations contribute.
+
+[![A broad Gaussian probe overlaps the first of two equal-area source curves more strongly than the second.](../assets/reach/hidden-gaussian-probe.png)](../assets/reach/hidden-gaussian-probe.png)
+
+*The colored source curves have equal area. Integrating them immediately gives the same total.*
+
+For the tested Wick factors, the full family of probe readings is enough to continue the calculation. It keeps the information these later operations can use, and the regularized source may still contain details the probes never detect. When a coordinate is no longer needed, it can be integrated out on that record. [Proof for the hidden-coordinate record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/96864d527f2e380d6048b8b70bd7846dac97825d/research/condensed-qft/EXT-015/HIDDEN_GAUSSIAN_WICK_RECORD_UC222.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
