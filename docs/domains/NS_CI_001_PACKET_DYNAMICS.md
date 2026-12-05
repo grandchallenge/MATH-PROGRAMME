@@ -7,8 +7,8 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 5 December 2026 · through L5-51"
-    **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem for actual finite-energy whole-space Navier–Stokes. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
+!!! info "Research status · 5 December 2026 · through L5-52"
+    **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
 
@@ -581,7 +581,141 @@ The next target is a **local, moving-frame signed interference criterion** which
 **Support:** conditional classical whole-space nonlinear persistence theorem and finite-energy constructions; [Protected L5-51](https://github.com/grandchallenge/MATHSOLVE/blob/65f32d165644a34c1d1a05d55bae73aeefa76daa/work_packages/NS_CI_R014_A2_L5_51_C2_WHOLE_SPACE_COHERENCE_STABILITY.md). No independent certification.
 
 
-## 11. What would count as success?
+## 11. L5-52: a moving probe for the actual nonlinear stress
+
+The initial coherence theorem of L5-51 places a strong restriction on the entire velocity's Fourier decomposition. We can remove that restriction from a different result: an equation-level **persistence-or-loss-charge dichotomy** for one moving signed annular observation. It applies even to the weakly continuous finite-energy Leray–Hopf solution, without presupposing its classical continuation.
+
+### An observer that moves and compensates for viscosity
+
+Fix a starting time $t_0$ and a target physical frequency $\lambda\ge4$. The observation window $J$ has length $\tau=1/(\nu\lambda^2)$ and must lie inside the solution's domain. Let $m$ be a real even smooth radial annular multiplier, equal to one for $3/4\le|k|\le5/4$, supported in $1/2<|k|<2$, and between zero and one. At a point $X_0$ choose a real unit direction $e$ with initial signed readout
+
+$$
+A=e\cdot[m(D/\lambda)u(t_0)](X_0)>0,\qquad R=A/(\nu\lambda).
+$$
+
+Here $D$ in a Fourier multiplier denotes the frequency variable. This $R$ is the normalized readout amplitude, not the squared scalar amplitude of the earlier characteristic model. Use a smooth low-pass $S_b$ equal to one at frequencies at most $b$ and zero at frequencies at least $2b$. Set $\kappa=\lambda/16$, choose $0<\mu\le\kappa$, and decompose
+
+$$
+v=S_\mu u,\qquad M=(S_\kappa-S_\mu)u,\qquad H=(1-S_\kappa)u.
+$$
+
+The $H$ in this section denotes the high-frequency velocity, not a label derivative of phase. The observer follows $\dot X=b(t)=v(t,X(t))$, $X(t_0)=X_0$. Energy and Bernstein bounds make the low-pass velocity bounded and spatially Lipschitz, so this trajectory is defined without assuming the full velocity has pointwise trajectories.
+
+Construct a divergence-free vector test $\phi_\lambda$ by its spatial Fourier multiplier
+
+$$
+\widehat\phi_\lambda(t,k)=e^{-ik\cdot X(t)}e^{\nu(t-t_0)|k|^2}
+m(k/\lambda)\mathbb P_k e.
+$$
+
+The inverse-heat factor cancels linear heat attenuation only on the compact annulus. It is bounded together with its rescaled derivatives over the specified parabolic time; this is not an attempt to invert heat evolution on arbitrary frequencies. In physical space,
+
+$$
+(\partial_t+\nu\Delta+b\cdot\nabla)\phi_\lambda=0.
+$$
+
+The signed readout $C(t)=\int u\cdot\phi_\lambda\,dx$ is $A$ at the initial time. The multiplier's kernel is integrable uniformly in both time and frequency on $J$. Only a bounded number of physical Littlewood–Paley blocks at frequencies comparable to $\lambda$ contribute. Thus $C(t)\ge A/2$ implies at least one such block has amplitude $\ge cA$. If $R$ exceeds a fixed activation constant, the actual selector satisfies $\Lambda(t)\ge c\lambda$.
+
+### The exact signed identity
+
+The weak Navier–Stokes equation gives
+
+$$
+\boxed{
+C'(t)=\mathcal S(t)=
+\int_{\mathbb R^3}(u-b)\otimes(u-b):\nabla\phi_\lambda\,dx.
+}
+$$
+
+To derive it, pair the equation with the test. Its time derivative cancels the viscous term and subtracts transport at velocity $b$. Pressure pairs to zero by solenoidality. The other constant cross term vanishes by incompressibility of $u$, and the constant tensor contributes zero because the integral of a derivative of the test is zero. This removes uniform sweeping, not spatially varying strain.
+
+The identity also holds for Leray–Hopf solutions: the smooth annular test is rapidly decaying in space, has bounded relevant time and space norms, and is Lipschitz in time along the low-pass trajectory. Write a Schwartz vector potential for it, cut off that potential, take its curl, and smooth in time to approximate by compact solenoidal tests. The finite-energy bounds justify the resulting pairings with $u$ and $u\otimes u$; weak $L^2$ continuity supplies the endpoints. In particular $C$ is absolutely continuous and the identity is valid in integrated form at every endpoint.
+
+The low-low term has Fourier support at frequencies at most $4\kappa=\lambda/4$, whereas the differentiated test is supported at frequencies above $\lambda/2$. It is therefore **exactly zero**, even in the presence of the constant transport velocity. The stress that survives is
+
+$$
+\mathcal S=\int
+[H\otimes H+H\otimes M+M\otimes H
++H\otimes(v-b)+(v-b)\otimes H]:\nabla\phi_\lambda\,dx.
+$$
+
+Every surviving term contains a frequency component at least of order $\lambda$ (possibly much higher); the far-low component enters only by its change across the observation region. The identity retains its sign.
+
+### A localized stress charge
+
+Define the integrable spatial weight $W_\lambda(t,x)=\lambda^3(1+\lambda|x-X(t)|)^{-8}$, local root-mean-square amplitudes $B_H^2=\int W_\lambda|H|^2dx$, $B_M^2=\int W_\lambda|M|^2dx$, and low strain $L=\|\nabla v\|_\infty$. The uniformly smooth rescaled multiplier implies
+
+$$
+|\nabla\phi_\lambda|\le C\lambda^4(1+\lambda|x-X|)^{-9}.
+$$
+
+Consequently both $|\nabla\phi_\lambda|\le C\lambda W_\lambda$ and $|x-X||\nabla\phi_\lambda|\le CW_\lambda$. Since $|v-b|\le L|x-X|$, Cauchy–Schwarz gives
+
+$$
+|\mathcal S|\le C[\lambda B_H(B_H+B_M)+LB_H].
+$$
+
+Define the episode charge
+
+$$
+K(J')=\int_{J'} B_H(B_H+B_M)\,dt
+$$
+
+for a subinterval $J'$ of $J$. This has the scaling of velocity squared times time. Under fixed-viscosity Navier–Stokes scaling, velocity gains one power of inverse length and time loses two, so the charge is scale-invariant when the probe, cutoffs and trajectory are scaled together. It is not itself a selector integral or a dissipative energy integral.
+
+Let $E=\sup_J\|u\|_2$. Bernstein gives $L\le CE\mu^{5/2}$, and Young's inequality bounds $LB_H$ by $\lambda B_H^2/2+L^2/(2\lambda)$. Integrate over $[t_0,t]\subset J$ to obtain
+
+$$
+|C(t)-A|\le C\lambda K([t_0,t])
++\frac{CE^2\mu^5}{\nu\lambda^3}.
+$$
+
+For $R\ge R_*$, choose a fixed sufficiently small constant $c_*$ and the episode's far-low cutoff
+
+$$
+\mu=\min\left(\frac{\lambda}{16},
+\left(\frac{c_*\nu^2 R_*}{E^2}\right)^{1/5}\lambda^{4/5}\right).
+$$
+
+The last term is then at most $A/4$ after choosing $c_*$ small enough. This cutoff follows from energy and the observation duration, not from differentiating a moving selector index. The exponent $4/5$ is sufficient here, not claimed sharp.
+
+There are now two alternatives for the actual equation:
+
+1. If $C$ stays above $A/2$ throughout $J$, the selector stays activated at comparable frequency almost everywhere and $\int_J\Lambda^2dt\ge c/\nu$.
+2. If $C$ first reaches $A/2$ at $t_1\in J$, the signed identity gives $-\int_{t_0}^{t_1}\mathcal S\,dt=A/2$, and the estimates force
+
+$$
+\boxed{K([t_0,t_1])\ge c A/\lambda=c\nu R.}
+$$
+
+There may also be a selector charge before the first crossing. The crossing of one signed probe is not synonymous with complete loss of phase coherence or global shell inactivity: the wave can rotate, move relative to the chosen low-pass centre, or transfer to another readout or frequency. The alternative is a precise necessary cost for loss of the specified observation.
+
+### Why the new cost is not yet a closed budget
+
+The Leray budget is $\nu\int\|\nabla u\|_2^2dt$. The high-pass component satisfies $\|H\|_2\le C\lambda^{-1}\|\nabla u\|_2$, while $\|M\|_2\le C\mu^{-1}\|\nabla u\|_2$. Using $W_\lambda\le\lambda^3$, this gives
+
+$$
+K(J')\le C\frac{\lambda^2}{\mu}\int_{J'}\|\nabla u\|_2^2dt.
+$$
+
+The loss branch thus forces dissipative energy of at least $c\nu^2R\mu/\lambda^2$. Even at the largest permitted $\mu$ this lower bound can shrink like $R/\lambda$. For a separate probe with fixed fractional cutoff $\mu=\lambda/16$, one can estimate the low strain by $L^2\le C\mu^3\|\nabla u\|_2^2$ instead of absorbing it by the energy supremum. The resulting unconditional first-crossing dissipation bound is $c\nu^2R/\lambda$. Neither comparison supplies a uniformly positive physical energy cost for arbitrarily fine episodes.
+
+There is a stronger-looking but circular comparison. Since $\|W_\lambda\|_{3/2}\le C\lambda$, Hölder gives $B_H^2+B_M^2\le C\lambda\|u\|_6^2$, and Cauchy–Schwarz in time gives
+
+$$
+K(J')\le C\nu^{-1/2}\left(\int_{J'}\|u\|_6^4dt\right)^{1/2}.
+$$
+
+So loss forces a critical integral of at least $c\nu^3R^2$. But finiteness of that integral is precisely the research objective; assuming it would beg the question.
+
+The earlier scalar turnover ledger illustrates the gap. For $\nu=1$, take $R_n=2^n$, $\lambda_n=R_n^4$, amplitude $R_n\lambda_n$ and episode length $1/(R_n\lambda_n^2)$. A model high-tail amplitude equal to the episode amplitude gives $K_n=R_n$, while the selector and dissipative energy costs can be $R_n^{-1}$ and $R_n^{-3}$. Both latter sums converge, whereas the mixed stress charge does not. This is a scaling separator, not an actual Navier–Stokes loss trajectory or a proof that the signed stress takes those values.
+
+The frontier is now the signed, genuinely high-frequency stress. We should seek either a controlled sum of its destructive contribution on selected episodes or a different probe that follows harmless rotations and phase changes while charging true transfers to other scales. The A2 hypothesis has not yet supplied this estimate, and packing the episodes remains essential.
+
+**Support:** exact weak-equation identity and conditional charge alternatives for finite-energy whole-space solutions; [Protected L5-52](https://github.com/grandchallenge/MATHSOLVE/blob/50f015f9efb54e75867c83ba8cc1a15de4fcc305/work_packages/NS_CI_R014_A2_L5_52_C2_MOVING_PROBE_STRESS_CHARGE.md). No independent certification.
+
+
+## 12. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -590,9 +724,10 @@ The next target is a **local, moving-frame signed interference criterion** which
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
+| Local nonlinear interference | Exact moving-probe signed identity and local mixed tail charge on first crossing | Prove a summable destructive stress estimate or charge transfers between probes and scales under A2 |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** construct a local moving frequency probe for the actual selected velocity, separating lower-mode transport from signed destructive interference. Derive a sufficient local persistence inequality with scale-independent constants and test whether the selected dynamics force it, or whether its failure pays another charge. The global coherence corridor is sufficient but not established by selection. Competing ledger channels and episode packing remain open. No A2 or general regularity claim is made.
+**First executable step:** refine the signed annular observable to follow harmless changes of phase and polarization, or bound its negative nonlinear stress after splitting the near-active and strict-high interactions. The completion test is an equation-derived estimate for the destructive contribution from the surviving high-frequency terms, or a quantitative transfer charge compatible with the actual A2 and Leray budgets. The local mixed stress lower bound is not yet summable under those budgets; episode packing remains open. No A2 or general regularity claim is made.
