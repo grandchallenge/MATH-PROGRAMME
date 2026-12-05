@@ -712,7 +712,7 @@ The earlier scalar turnover ledger illustrates the gap. For $\nu=1$, take $R_n=2
 
 The frontier is now the signed, genuinely high-frequency stress. We should seek either a controlled sum of its destructive contribution on selected episodes or a different probe that follows harmless rotations and phase changes while charging true transfers to other scales. The A2 hypothesis has not yet supplied this estimate, and packing the episodes remains essential.
 
-**Support:** exact weak-equation identity and conditional charge alternatives for finite-energy whole-space solutions; [L5-52 mathematical argument](https://github.com/grandchallenge/MATHSOLVE/pull/1459). No independent certification.
+**Support:** exact weak-equation identity and conditional charge alternatives for finite-energy whole-space solutions; [Protected L5-52](https://github.com/grandchallenge/MATHSOLVE/blob/50f015f9efb54e75867c83ba8cc1a15de4fcc305/work_packages/NS_CI_R014_A2_L5_52_C2_MOVING_PROBE_STRESS_CHARGE.md). No independent certification.
 
 
 ## 12. What would count as success?
