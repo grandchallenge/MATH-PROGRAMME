@@ -19,7 +19,8 @@ class AdaptivePhaseTests(unittest.TestCase):
                 c=[math.sqrt(2/N)*trig(6*math.pi*k*i/N) for i in range(N)]
                 self.assertAlmostEqual(2*N*sum(z*x**3 for z,x in zip(sig,b)),sum(z*(3*x+sign*y) for z,x,y in zip(sig,b,c)),places=12)
     def test_bracket_and_jump(self):
-        N=64;sp=lambda k:F(N,N-1);mu=F(N,2*(N-1));rows=s.physical_constants(N,2,sp,mu,m.cos_bounds,e.sqrt_bounds)
+        N=64;sp=lambda k:F(N,N-1);mu=F(N,4*(N-1));rows=s.physical_constants(N,2,sp,mu,m.cos_bounds,e.sqrt_bounds)
+        self.assertEqual(s.mean_activity(m.PinnedRing(N,N//2,F(1)),F(1)),mu)
         for k,(var,G,mean,J) in enumerate(rows,1):
             self.assertEqual(var,10*F(N,N-1))
             self.assertEqual(mean,mu*G)
@@ -60,7 +61,7 @@ class AdaptivePhaseTests(unittest.TestCase):
         # Uniform canonical exact symbolic spectra and activity; fixed horizon.
         vals=[]
         for N in (10**4,10**6,10**8):
-            rows=s.physical_constants(N,1,lambda k:F(N,N-1),F(N,2*(N-1)),m.cos_bounds,e.sqrt_bounds)
+            rows=s.physical_constants(N,1,lambda k:F(N,N-1),F(N,4*(N-1)),m.cos_bounds,e.sqrt_bounds)
             z=s.sensor_budget(N,1,1,rows,F(1,10),grids,e.sqrt_bounds,p,r.up,e.scalar_sensor_bound)
             vals.append(z[0]*N)
         self.assertLess(max(vals),10)
