@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC261, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC273, 5 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -292,6 +292,8 @@ This is an exact image calculation on the connected support stages and the full 
 ### The original REACH verdict
 
 The declared renormalized model, its quantum identities and its correctly typed gluing have proofs in the usual ZFC axioms of set theory. The original proposed equivalence between the support-stage and observable diagrams already fails at the vacuum. In the old diagram, a larger stage admits coefficient functions supported outside the smaller interval. In the model's vacuum, all stages have the same scalar algebra and identity transitions. The separate degree-two liquid question asks whether every global extension class is already represented at some bounded support stage. In ZFC the classes represented at bounded stages remain distinct in the global group. The continuum hypothesis gives a global class outside every bounded stage. The partition principle PH1 instead guarantees that every global class has a bounded-stage representative. The CH class survives in the intermediate smooth extension group and vanishes under the actual observable evaluation. The original strong criterion remains unmet. These degree-two classes belong to a different comparison from the degree-minus-one collision relations in the worked example. [Qualified closeout and foundation assumptions](EXT-015/REACH_QUALIFIED_CLOSEOUT_UC088.md) · [Exact comparison diagram](EXT-015/ORIGINAL_TYPED_INTEGRATION_VERDICT_UC085.md)
+
+The strengthened negative result covers the case $\mathfrak d=\aleph_1$, including models without CH. Every single-coordinate degree-two group and the bounded-stage source colimit vanish. The global group has real dimension $2^{\aleph_1}$. The proof constructs its large subspace from compatible arrays modulo finite corrections and proves exactly which such arrays represent zero. [Sharp conditional support result](EXT-015/R3_DOMINATING_NUMBER_PHANTOM_SIZE_UC273.md)
 
 Use the accepted result and its evidence ledger to refresh the affected example and scope here and in the [public reader edition](https://grandchallenge.ai/MATH-PROGRAMME/campaigns/REACH_READER_GUIDE/) when a new REACH milestone is recorded.
 
