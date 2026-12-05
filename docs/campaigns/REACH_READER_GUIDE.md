@@ -520,6 +520,16 @@ Hold one point source at zero and slide a second past it. Each input is allowed.
 
 Every proposed formula has a bound on how fast its collision term can change. We can move the second source too little for that term to change appreciably, then use a test narrow enough to tell the two settings apart. The whole product changes by one unit under that test. A sufficiently fine Gaussian probe detects the discrepancy for each proposed formula. How fine it needs to be can depend on the formula. [Proof with shrinking probes](https://github.com/grandchallenge/MATH-PROGRAMME/blob/ab5b3a672ee66239fe9194abd6889e6419ad8943/research/condensed-qft/EXT-015/OVERLAPPING_DELTA_PATH_SOURCE_OBSTRUCTION_UC276.md)
 
+### What if the Gaussian width is chosen in advance?
+
+Choose any of the Gaussian test widths used in this model, including the original width. The moving point product still has no formula in the original source class that works through the collision. The proof allows a different proposed formula for every width.
+
+[![Two separated groups of vertices each include a retained point and nearby hidden points. Translating a group moves all of its points together and leaves its internal distances unchanged.](../assets/reach/gaussian-probe-cluster-translations.png)](../assets/reach/gaussian-probe-cluster-translations.png)
+
+*Moving a group as a unit keeps its internal separations fixed. The calculation can use this even when a proposed formula includes hidden vertices.*
+
+At a small nonzero separation, collect the nearby vertices into groups. Moving one group together leaves its internal collisions undisturbed. That gives enough control to build a test that stays within the chosen Gaussian resolution. It still sees the moving point product and exposes the mismatch with the proposed formula. The broader Gaussian-tested model does represent the product. This result locates the gap between that model and the original collision-preserving source rules. [Proof for a prescribed Gaussian width](https://github.com/grandchallenge/MATH-PROGRAMME/blob/e49fb9acae97cd12f29889d3e472b46df2149a25/research/condensed-qft/EXT-015/PRESCRIBED_GAUSSIAN_WIDTH_POINT_PRODUCT_UC279.md)
+
 ### How can every column agree while the whole comparison fails?
 
 The original liquid support test asks whether a global answer can be represented inside one bounded support stage. It organizes the data into columns. Each column can be corrected on its own. The global comparison requires a correction that changes only finitely many columns at each stage.
