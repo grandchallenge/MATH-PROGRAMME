@@ -703,7 +703,7 @@ The seven nonidentity products are not squares even modulo 8. A square root of a
 
 ### From one exact calculation to all cyclotomic layers
 
-Let $\mathbb Q_\infty$ be the real cyclotomic $\mathbb Z_2$-extension, with Galois group $\Gamma$. The residual splitting field has group $S_3$ and unique quadratic subfield $\mathbb Q(\sqrt{-53})$, which is imaginary. Consequently the residual representation remains globally irreducible over the real cyclotomic tower; in particular there are no global fixed vectors.
+Let $\mathbb Q_\infty$ be the real cyclotomic extension with Galois group isomorphic to $\mathbb Z_2$, with Galois group $\Gamma$. The residual splitting field has group $S_3$ and unique quadratic subfield $\mathbb Q(\sqrt{-53})$, which is imaginary. Consequently the residual representation remains globally irreducible over the real cyclotomic tower; in particular there are no global fixed vectors.
 
 Locally the quadratic field $K$ is not the first quadratic extension $\mathbb Q_2(\sqrt2)$. Thus the local quadratic field is disjoint from the real tower. Its square-class kernel upon restriction to the tower is exactly the line represented by 2: a nonsquare can become square only if the corresponding quadratic extension lies inside the tower, which has just one quadratic subextension.
 
