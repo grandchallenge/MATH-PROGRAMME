@@ -411,7 +411,7 @@ $$
 
 This is an actual geometric realization of the coupled residue equation. The common boundary is zero; the residue classes are not zero. It proves that the criterion admits nontrivial geometric solutions, but does not realize the exact secant character or establish full mixed vanishing, and the rational factor planes are not the irrational RM planes of the target.
 
-For the target character an ambient rank-$r$ determinant-trivial bundle would have to satisfy
+For the target character an ambient determinant-trivial bundle of rank $r$ would have to satisfy
 
 $$
 S c_2(G)=rS^3/24+NqH^3/6,\qquad N=rk.
@@ -423,13 +423,13 @@ The split control fixes its bundles first and then chooses $k$ large for the coh
 
 The target real-quadratic action divides the real tangent of the fourfold into two parallel four-real-dimensional blocks, each complex two-dimensional. Unlike the split comparison, neither block corresponds to a rational abelian factor. The nontrivial quadratic Galois automorphism exchanges them. A rational cohomology class entirely in one pure positive-degree exterior block must therefore be zero, since it would have to lie in both distinct blocks.
 
-This is not merely a problem with drawing a product diagram. It has a strong consequence for stable ambient bundles. Suppose a $D$-stable bundle $G$ on the genuine RM source has rational first Chern class zero and
+This is not merely a problem with drawing a product diagram. It has a strong consequence for stable ambient bundles. Suppose a bundle $G$ stable with respect to $D$ on the genuine RM source has rational first Chern class zero and
 
 $$
 c_2(G)\in\mathrm{span}_{\mathbb C}\{D_1^2,D_2^2\}.
 $$
 
-Donaldson–Uhlenbeck–Yau supplies the unitary Hermitian–Einstein connection. Its mean curvature and trace curvature vanish. In each local skew-Hermitian coefficient, the curvature is a real primitive $(1,1)$-form, with Hermitian matrix $H$ of trace zero. Pairing its square with $D_1D_2$ retains exactly the cross-block determinants
+Donaldson–Uhlenbeck–Yau supplies the unitary Hermitian–Einstein connection. Its mean curvature and trace curvature vanish. In each local skew-Hermitian coefficient, the curvature is a real primitive form of type $(1,1)$, with Hermitian matrix $H$ of trace zero. Pairing its square with $D_1D_2$ retains exactly the cross-block determinants
 
 $$
 \sum_{a\in P_1,\ b\in P_2}
