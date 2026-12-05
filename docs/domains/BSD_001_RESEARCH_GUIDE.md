@@ -7,7 +7,7 @@
 
 ## 1. Status
 
-For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
+For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class), then [Section 12: canonical periods, the local class and the tame multiplier](#12-canonical-periods-the-local-class-and-the-tame-multiplier) and [Section 13: the ordinary center and the integral saturation test](#13-the-ordinary-center-and-the-integral-saturation-test). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
 
 The Birch–Swinnerton-Dyer conjecture remains open. WP00–WP04 have normalized the source and statement lattice, built false-proof and theorem ledgers, audited computational/formal substrate, and selected restricted target `BSD-R2-A1`. That target remains unproved.
 
@@ -384,6 +384,246 @@ Expected: PASS. This is an exact arithmetic illustration of trace detection and 
 
 The setting is classical rigid analytic geometry, crystalline representations, local Tate duality and Berger's de Rham universal-norm theorem. The proof is not kernel-formalized. The main pathology risk is substituting equality of a few special values for equality on the full test domain, or replacing a rational trace comparison by an integral unit statement.
 
-**First executable step:** bind the actual reduced Hecke quotient and canonical classical period embedding to Colmez–Wang Corollary 13.10, then verify the normalized modular-symbol formula (Proposition 14.15) on the full arbitrary-vector test domain at the locally irreducible classical points. The completion test is the actual normalized local-class identity at these points, compatible with the finite-dual specialization square, or a precisely identified failed source hypothesis.
+**Previous executable step (advanced conditionally in Section 12):** bind the actual reduced Hecke quotient and canonical classical period embedding to Colmez–Wang Corollary 13.10, then verify the normalized modular-symbol formula (Proposition 14.15) on the full arbitrary-vector test domain at the locally irreducible classical points. The completion test is the actual normalized local-class identity at these points, compatible with the finite-dual specialization square, or a precisely identified failed source hypothesis.
 
 Sources: [Bellaïche–Dimitrov §5](https://arxiv.org/abs/1301.0712), [Howe Theorem 1 and §2](https://arxiv.org/abs/2111.15576), [Berger Theorem A, pp.602, 613–614](https://www.numdam.org/item/BSMF_2005__133_4_601_0.pdf), [Colmez–Wang Remark 2.4, §7.2.1, §14.3](https://webusers.imj-prg.fr/~pierre.colmez/KE.pdf). Exact source identities and proof debt appear in the [protected CURVE-26–28 package](https://github.com/grandchallenge/MATHSOLVE/blob/3c78886ab02f9453b22b8dd56ec3901ab90abf4a/work_packages/BSD_R5_CW_P2_CURVE/08_CLASSICAL_POINTS_AND_RECIPROCITY_UNIQUENESS.md). Continue via [issue #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
+
+## 12. Canonical periods, the local class and the tame multiplier
+
+!!! info "Result status — 4 December 2026"
+    **Conditional source-level comparison; exact tame arithmetic.** [CURVE-29–32](https://github.com/grandchallenge/MATHSOLVE/blob/788e7162c2ee16f99a8e042848967176edaf7ab2/work_packages/BSD_R5_CW_P2_CURVE/09_CANONICAL_PERIOD_AND_NORMALIZED_CLASS.md) assembles the previous transport and uniqueness results into a normalized interpolation formula under named eigencurve, finite-family and reciprocity interfaces. It also proves that the tame Euler multiplier for 53a1 is a nonzero divisor modulo 2. Source realization and the ordinary-center comparison remain open; no residual witness or BSD-R2-A1 proof is claimed.
+
+### Why the period identification must be canonical
+
+The arithmetic class is defined by a pairing of a modular symbol with a local representation and its global Galois factor. A choice of basis in one of these spaces is not itself a mathematical obstruction. If a vector is multiplied by a nonzero scalar and the corresponding dual vector by its inverse, their pairing is unchanged. But if the functional alone is rescaled, the arithmetic class changes. Multiplication by 2 would be particularly damaging: a primitive integral class can then become zero modulo 2.
+
+The aim is to establish compatibility of the actual maps, rather than compare isomorphism classes of the representations up to a freely chosen scalar at every classical point.
+
+### Constructing the coefficient quotient without a large deformation-space theorem
+
+The selected normalized critical branch gives a continuous analytic Galois trace. The natural residual representation of 53a1 is absolutely irreducible with image the group of invertible two-by-two matrices over the field with two elements. Four suitable residual matrices form a basis of the full matrix algebra.
+
+At the family level, the trace pairing on that basis has an invertible Gram matrix. Therefore the traces of products of three basis elements determine the multiplication table, and the traces against the four basis elements determine the matrix coordinates of each Galois element. All the required algebra identities hold at the accumulating classical evaluations. Since their kernels intersect in zero, the identities also hold in the coefficient ring. Lifting a rank-one idempotent and its matrix units realizes the algebra as a full matrix algebra over the complete local coefficient ring. This constructs the representation from the trace without dividing by 2.
+
+To obtain the completed Hecke map, use the universal ring representing residual Galois deformations. On the selected residual lane its traces generate the ring topologically: the preceding matrix construction can be carried out over the closed trace subalgebra, and uniqueness of the universal deformation implies that this subalgebra is the whole ring. The fixed-level completed Hecke ring is a quotient of this universal ring by the source's trace and determinant generators. No equality between these two rings is needed. The analytic family and the Hecke quotient have the same traces at the dense classical points, so the analytic deformation factors through the Hecke quotient. This is a source-level construction under the named standard representability and fixed-level inputs; it is not a computed presentation of the coefficient ring.
+
+### Comparing the actual classical periods
+
+Colmez–Wang first construct their period inclusion and prove the classical Kirillov comparison (Theorem 13.7 and Corollary 13.10). Only later do they invoke ambient density to establish the full factorization (Theorem 13.11). Our restricted argument uses the first comparison, not the latter theorem.
+
+The pointwise identification of the Galois representation is unique up to a scalar, but its dual identification has the inverse scalar, so the tensor comparison is canonical. At finite coefficient level the period inclusion is characterized by its restriction to a canonical period submodule: two equivariant extensions agreeing there have a difference that factors through a unipotent-trivial quotient, and the target has no such invariant vectors. Under the finite sharp-quotient and relative period interfaces of the source, this gives coefficient naturality. The resulting common Kirillov functions have the same canonical classical periods. The source factor is $(-1)^{k-j}$ in cohomological weight $(k+2,j+1)$. Fix $j=0$ and even $k$, so the factor is one throughout the selected branch. The closed-image argument of Section 9 then extends the forward map on the fixed tame slice. No density of the ambient deformation space is invoked.
+
+### One normalization must be made explicit
+
+The source's Proposition 2.2 defines the Iwasawa image using the affine restriction $y$ of the modular-symbol functional. Proposition 2.10, which computes its normalized reciprocity measurements, instead uses the affine restriction after the involution corresponding to the cyclotomic element -1. Its proof cancels that involution against the one in the residue pairing. We make the convention explicit:
+
+$$
+\mathrm{Exp}^{*}(z_{\mathrm{rec}})=\sigma_{-1}y.
+$$
+
+The correction is multiplication by the group-ring element corresponding to -1, not multiplication by the scalar -1. The group element is a unit with square one. Over characteristic zero it acts by opposite signs on the two cyclotomic factors; integrally no division by 2 or sign projector is required. It commutes with specialization and with cyclotomic Euler multipliers. This is our explicit normalization for applying the source's reciprocity formula, not a claim of a published erratum.
+
+At an irreducible classical point, the canonical reference functional using the classical newvector has the normalized measurements of Kato's class by the source's reciprocity identities and the full-test uniqueness theorem of Section 11. Replacing that reference vector by the actual tame unit indicator introduces precisely the Euler multiplier, through the diagonal-action formula for the modular symbol. The fixed Tate twist is removed using the source's moment-shift formula, with the twist carried on both classes. In this way the conditional family identity is
+
+$$
+(z^S_{\mathcal Q})_x =
+P_{53,x}([\sigma_{53}^{-1}])
+\,\mathrm{loc}_2(z_{\mathrm{Kato},x}).
+$$
+
+The notation includes the Betti-dual factor. No pointwise scalar has been selected to force the identity. The remaining hypotheses are the literal-2 finite-family sheaf, canonical period and reciprocity interfaces; this is not yet an unconditional arithmetic construction. The rational classical reciprocity statement of Kato Theorem 12.5(1) must not be confused with the integral theorem in part (4), which explicitly excludes 2.
+
+### An exact calculation at the tame prime
+
+At the bad prime 53, count points of the singular reduction of the Weierstrass model in Section 9. There are 54 affine points and one point at infinity. Thus $a_{53}=-1$, corresponding to nonsplit multiplicative reduction. In the dual convention of the cohomological representation the Euler polynomial is
+
+$$
+P_{53}(X)=1+\frac{X}{53}.
+$$
+
+The unit group at 2 is the product of its order-two sign group and the procyclic group generated topologically by 5. Write $1+U=[5]$ and $53=5^m$. Since 53 is 5 modulo 8, $m$ is odd. Therefore the tame multiplier modulo 2 is
+
+$$
+1+(1+U)^{-m}=U\,u(U),\qquad u(0)=1.
+$$
+
+This power series is nonzero and is a nonzero divisor in the full integral group ring modulo 2, because that ring is free of rank two over the formal power series ring in $U$ over the field of two elements. In particular it is a unit after localization at the prime ideal generated by 2. It need not be a unit before localization; at $U=0$ it vanishes modulo 2.
+
+This removes one concrete possible source of a missing factor of 2. It does not remove the period, lattice, or global-lifting denominators, and it does not prove that the residual Kato class is nonzero.
+
+### Replayable arithmetic fixture
+
+~~~wolfram
+p = 53;
+pts = Select[Tuples[Range[0, p - 1], 2],
+  Mod[#[[2]]^2 + #[[1]] #[[2]] + #[[2]] -
+    #[[1]]^3 + #[[1]]^2, p] == 0 &];
+a53 = p + 1 - (Length[pts] + 1);
+checks = {
+  Length[pts] == 54,
+  a53 == -1,
+  PowerMod[297, (p - 1)/2, p] == p - 1,
+  Mod[p, 8] == 5,
+  IntegerExponent[p - 1, 2] == 2,
+  And @@ Table[OddQ[Binomial[m, 1]], {m, 1, 31, 2}]
+};
+If[And @@ checks, "PASS", "FAIL"]
+~~~
+
+Expected: PASS. The fixture is an exact finite illustration of the point count, nonsplit sign and odd-exponent linear coefficient. It is not a proof of the entire family comparison or a uniform denominator bound. The universal nonzero-divisor argument is the power-series proof above, not the finite enumeration. Resource budget: 2809 affine pairs and sixteen odd exponents.
+
+### Current dependency spine
+
+| Node | Supported result | Remaining boundary |
+| --- | --- | --- |
+| CURVE-29 | Trace-coordinate construction and conditional Hecke quotient descent | Named standard eigencurve and fixed-level inputs |
+| CURVE-30 | Canonical restricted period comparison | Finite-family source interfaces |
+| CURVE-31 | Conditional normalized local interpolation formula | Literal-2 reciprocity and actual relative-family realization |
+| CURVE-32 | Exact tame multiplier nonzero divisor modulo 2 | Other integral factors not controlled |
+| CURVE-01–08 | Global obstruction lift | Apply to the actual family class on both rational cyclotomic factors |
+| Ordinary center | Desired normalized local comparison at weight two | Rank-one global uniqueness and specialized localization |
+| R5-RES / R5-PRIM | Residual witness and integral primitivity | Remaining denominator at the prime ideal generated by 2 |
+| BSD-R2-A1 | Restricted leading-term equality | Unproved |
+
+**Proved:** the trace algebra construction under stated trace hypotheses, the normalization correction and the concrete tame arithmetic. **Checked:** source identities, their rational scope and the point count. **Open:** literal-2 family source realization, actual ordinary-center comparison, integral denominator removal and BSD-R2-A1. **External verification:** independent source-semantic and mathematical scrutiny. The foundational setting is classical arithmetic, continuous Galois representations, complete local rings and nonarchimedean duality, not a kernel-checked proof.
+
+**Previous executable step (advanced conditionally in Section 13):** bind the remaining finite-family source interfaces and carry the normalized local class through the Poitou–Tate obstruction calculation of CURVE-01–08 on both rational cyclotomic factors. At the ordinary weight-two center verify the classical period inclusion and specialized localization injectivity, then compare the two classes within the rank-one global image. The completion test is an actual rational normalized center identity or a specific failed hypothesis. Integral primitivity is a separate subsequent test.
+
+Sources: [Colmez–Wang, §3.3, Corollary 13.10, Propositions 2.2 and 2.10, Corollary 14.4 and §14.3](https://webusers.imj-prg.fr/~pierre.colmez/KE.pdf); [Kato Theorem 12.5](https://www.numdam.org/article/AST_2004__295__117_0.pdf). Exact source hashes and all conditional interfaces are recorded in [CURVE-29–32](https://github.com/grandchallenge/MATHSOLVE/blob/788e7162c2ee16f99a8e042848967176edaf7ab2/work_packages/BSD_R5_CW_P2_CURVE/09_CANONICAL_PERIOD_AND_NORMALIZED_CLASS.md). Continue through [issue #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
+
+## 13. The ordinary center and the integral saturation test
+
+!!! info "Result status — 4 December 2026"
+    **Conditional rational center comparison; proved bounded local control and saturation criterion.** [CURVE-33–36](https://github.com/grandchallenge/MATHSOLVE/blob/f3d1d2b17db3cb90f70d75baa22b2cb0ccccba2a/work_packages/BSD_R5_CW_P2_CURVE/10_ORDINARY_CENTER_AND_INTEGRAL_SATURATION.md) establishes the ordinary-root and local torsion calculation, global rank-one detection with classical character measurements, and the conditional central comparison assembled from the previous sections. The actual family-source and central period interfaces remain open. The residual localization test and integral period lattice have not been discharged. BSD-R2-A1 remains unproved.
+
+### Why rank one does not immediately imply equality
+
+Our nearby classical points have locally irreducible representations. The weight-two center has an ordinary, reducible local representation, so the earlier uniqueness argument cannot be applied there unchanged. Instead we use global rigidity.
+
+Two vectors in a one-dimensional vector space are proportional, but they need not be equal. The proportionality between two global Iwasawa classes can be a function of the cyclotomic parameter, not just a number. One measurement is not enough to determine this function.
+
+The remedy is to compare all finite-character measurements, on both rational cyclotomic sign factors, and use nonvanishing of the reference class. This is where the global rank theorem of Kato and the classical nonvanishing theorem of Rohrlich enter. Neither asserts integral primitivity at 2.
+
+### Concrete control at the ordinary point
+
+For 53a1, the unit root of the Hecke polynomial at 2 satisfies
+
+$$
+\alpha^2+\alpha+2=0,\qquad
+(\alpha-1)(\alpha+2)=-4.
+$$
+
+Since the second factor is a unit, the valuation of the first is exactly 2. In particular the unit root is not 1 or -1.
+
+The standard good-ordinary Tate module exact sequence has a connected character and an unramified quotient character. On the kernel of the cyclotomic character their values on an unramified Frobenius lift are the unit root and its inverse. The determinant of the difference between this Frobenius action and the identity is therefore
+
+$$
+(\alpha-1)(\alpha^{-1}-1)\ne0.
+$$
+
+Its valuation is 4. The same calculation applies to the dual cohomological representation and its fixed Tate twist. It does not require the ordinary extension to be nonsplit. It also excludes the source's exceptional characteristic-zero shape in which the two characters have cyclotomic ratio.
+
+This elementary arithmetic gives a useful cohomological consequence: on each rational sign branch the local Iwasawa module has no torsion. If a class were annihilated by a nonzero power series, the exact coefficient sequence would make it arise from an invariant vector in the quotient coefficient module. The Frobenius difference just computed is invertible after inverting 2, and thus that invariant vector vanishes rationally.
+
+There is a separate integral check for 2-torsion: take a local Galois element with cyclotomic image 5 and a positive power of it acting trivially on the finite residual representation. Its difference from the identity acts on the residual coefficient module by a nonzero power series in the procyclic variable. Multiplication by that series is injective even in the full residual sign algebra. Hence residual invariants of the coefficient module vanish, and the integral local Iwasawa cohomology has no 2-torsion. This is not the assertion that the residual representation by itself has no fixed vectors.
+
+### Global rigidity from character measurements
+
+Kato's rational rank theorem applies to the full cyclotomic algebra, including the two sign components at 2. The open-S global cohomology has rank one on each rational sign branch, since the additional away-prime localization terms are torsion by the earlier calculation. Its global residual order-three element ensures torsion-freeness. We need these two properties rather than an integral rank-one basis.
+
+For every sufficiently ramified character of 2-power conductor, Kato's normalized critical reciprocity measurement is nonzero on an appropriate Betti sign vector: the twisted central L-value is nonzero outside a finite set by Rohrlich, and the relevant period and Gauss sum are nonzero. There are infinitely many such characters on each sign branch.
+
+Suppose a global class has zero measurements at all these characters. On a fixed rational sign branch, the rank-one property lets us clear a fraction-field relation to write
+
+$$
+a d=c z_{\mathrm{Kato}},\qquad a\ne0.
+$$
+
+Evaluation at a character for which the Kato measurement is nonzero forces the corresponding evaluation of the power series $c$ to be zero. There are infinitely many distinct such evaluations. Weierstrass preparation says a nonzero element of the bounded-denominator Iwasawa power series ring has only finitely many zeros in the open unit disc. Thus $c=0$, and torsion-freeness gives $d=0$.
+
+This establishes injectivity of localization and of the normalized measurements on its global image. It is not injectivity of the measurement map on arbitrary local classes at the reducible ordinary point. For the Betti-dual tensor, perform the argument separately on each Betti vector.
+
+### The conditional central equality
+
+Assume the actual family-source and canonical period interfaces in Section 12. Its normalized local class then specializes at the nearby irreducible classical points to the specified Euler multiples of Kato. The restricted Poitou–Tate obstruction criterion gives a global lift after multiplication by a nonzero two-variable power series, separately on the two rational sign branches.
+
+If the denominator vanishes identically at the ordinary center, divide out the finite power of the curve parameter. Global localization injectivity at the center and local torsion-freeness justify these divisions. The resulting multiplier at the center is nonzero. Compare the resulting global class with that multiplier times the Kato class, using the actual central period formulas. The global rigidity argument identifies them. Local torsion-freeness cancels the remaining multiplier rationally.
+
+The resulting conditional identity is
+
+$$
+z_0=P_{53,0}([\sigma_{53}^{-1}])
+\,\mathrm{loc}_2(z_{\mathrm{Kato},0}).
+$$
+
+The ordinary-center rank ambiguity and cancellation are now resolved under the stated hypotheses. We still need the actual relative family construction and its literal-2 source compatibility, including the full central normalized measurements. No powers of 2 have been removed integrally by this argument.
+
+### The integral sign algebra: a precise correction
+
+In the full cyclotomic group ring, write $s$ for the sign generator of order two and $U$ for the procyclic variable. The coefficient ring is
+
+$$
+\Lambda=\mathbb Z_2[[U]][s]/(s^2-1).
+$$
+
+After inverting 2 it is a product of two sign factors. Before inverting 2 it is not that product. Reduction modulo 2 gives
+
+$$
+\Lambda/2=\mathbb F_2[[U]][\epsilon]/(\epsilon^2),
+\qquad \epsilon=s-1.
+$$
+
+In particular the ideal generated by 2 is not prime in the full integral ring. The unique height-one prime above 2 is $(2,s-1)$. References in earlier sections to comparison at $(2)$ refer to this localization in the full ring, or to the prime generated by 2 in the procyclic subring. It is not legitimate to apply a discrete valuation ring argument directly to the full sign algebra.
+
+At this height-one prime, the residue algebra before quotienting by its maximal ideal is the two-dimensional algebra over $\mathbb F_2((U))$ with a square-zero generator. For example, $1+s$ evaluates to 2 and 0 on the two rational sign factors. Its reduction modulo 2 is nonzero and square-zero. Neither the two independent rational sign projections nor just the residue field captures this integral direction.
+
+### A sufficient residual localization test for saturation
+
+The full residual coefficient module is an extension of two copies of the single procyclic residual coefficient module. The submodule is multiplication by the square-zero sign generator, and the quotient is reduction by that generator. The action on both subquotients is the same, since the sign character becomes trivial in characteristic 2.
+
+For global and local degree-one cohomology the resulting sequences have an injective first arrow and are exact in the middle, because the degree-zero coefficient invariants vanish as above. Extension to the fraction field of the residual procyclic power series ring preserves that exactness. If localization is injective on the single procyclic residual module over this fraction field, a kernel element on the full sign module projects to zero in the quotient and then must vanish in the submodule as well.
+
+This is a sufficient condition for 2-saturation of the integral global localization image at the height-one prime. To see why, let an integral global class have localization divisible by 2. Its reduction is zero locally; injectivity of residual localization and the exact coefficient sequence make its global reduction zero. Thus the global class itself is divisible by 2. Iterate this argument, using absence of 2-torsion, to remove any power-of-two denominator of a rational global lift whose localization is integral.
+
+The remaining test is consequently concrete: determine the kernel of residual procyclic localization for the actual representation of 53a1. The test is not yet passed. Independently, the local normalized symbol must belong to the required integral lattice. Even saturation at the height-one prime would not establish that the base-field class at augmentation is nonzero.
+
+### Replayable arithmetic illustration
+
+~~~wolfram
+roots = Table[
+  Select[Range[0, 2^n - 1],
+    OddQ[#] && Mod[#^2 + # + 2, 2^n] == 0 &],
+  {n, 4, 10}];
+signElement = 1 + s;
+checks = {
+  And @@ (Length[#] == 1 & /@ roots),
+  And @@ (Mod[First[#] - 1, 8] == 4 & /@ roots),
+  Expand[signElement /. s -> 1] == 2,
+  Expand[signElement /. s -> -1] == 0,
+  PolynomialRemainder[signElement, s^2 - 1, s,
+    Modulus -> 2] != 0,
+  PolynomialRemainder[signElement^2, s^2 - 1, s,
+    Modulus -> 2] == 0
+};
+If[And @@ checks, "PASS", "FAIL"]
+~~~
+
+Expected: PASS. The finite root residues illustrate the unit-root valuation calculation, and the sign calculation illustrates why reduction and rational sign decomposition are different. The proofs of torsion-freeness and saturation are the cohomological arguments above, not the finite fixture. The resource budget is fewer than 2048 residue tests and two polynomial reductions.
+
+### Current dependency spine
+
+| Node | Supported result | Remaining boundary |
+| --- | --- | --- |
+| CURVE-33 | Ordinary-center nonpathology and local torsion control | Standard ordinary Tate module interface |
+| CURVE-34 | Global rank-one rigidity at 2 | Classical rank and reciprocity theorem inputs |
+| CURVE-35 | Conditional rational central equality | Actual finite-family source realization and canonical central moments |
+| CURVE-36 | Full-sign saturation criterion | Residual procyclic localization injectivity |
+| Integral normalized symbol | Required integral local class | Period and lattice normalization at the height-one prime |
+| R5-RES / R5-PRIM | Actual base residual witness and primitivity | Not implied by rational comparison or saturation alone |
+| BSD-R2-A1 | Restricted leading-term equality | Unproved |
+
+**Proved:** bounded ordinary-root control, rank-one detection under the stated Kato/Rohrlich inputs, conditional center comparison, and the sufficient full-sign saturation criterion. **Checked:** Kato's literal-2 coefficient algebra and rational theorem scope; the earlier Section 12 deployment. **Open:** actual relative source realization, residual localization, integral period lattice and base witness. **External verification:** source-semantic and independent mathematical scrutiny. The foundational setting remains classical arithmetic and continuous Galois cohomology, not a kernel-checked proof.
+
+**First executable step:** verify the actual finite-family source and period realization, then determine the residual procyclic localization kernel for 53a1 over the fraction field of the characteristic-two Iwasawa power series ring. Use its residual S3 field and finite cyclotomic cohomology with exact control. A bounded finite-level computation without a theorem connecting it to the tower is not a completion test. In parallel, identify the exact integral period lattice; a nonzero localized residual class is not yet a base-field witness.
+
+Sources: [Colmez–Wang, Remark 14.19 and Proposition 15.28](https://webusers.imj-prg.fr/~pierre.colmez/KE.pdf), [Kato, §§12.1, 12.4–5, 13.5–7, 13.12](https://www.numdam.org/article/AST_2004__295__117_0.pdf). Exact source identities and detailed proof debt are in the [protected CURVE-33–36 package](https://github.com/grandchallenge/MATHSOLVE/blob/f3d1d2b17db3cb90f70d75baa22b2cb0ccccba2a/work_packages/BSD_R5_CW_P2_CURVE/10_ORDINARY_CENTER_AND_INTEGRAL_SATURATION.md). Continue via [issue #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
