@@ -540,6 +540,16 @@ After contracting the two points, no field slots remain. The answer is a scalar 
 
 The old scalar family cannot reproduce either transition through the crossing. We enlarged it to keep the profiles and proved that finite lists of analytic moving points now compose, even on overlapping regions. Further contractions obey the quantum rules and preserve the same negligible-error test. When several pairs move at different rates, the scalar records keep the corresponding joint limits. [Proof of the moving-point construction](https://github.com/grandchallenge/MATH-PROGRAMME/blob/aaeb2d461bfedbb368ec5a95c1e52c19f408d277/research/condensed-qft/EXT-015/MOVING_POINT_WICK_VACUUM_AND_COMPOSITION_UC282.md)
 
+### Can the original mixed sources compose in one enlarged model?
+
+Yes. Keep each independent singular input on its own list of field slots, even when their positions overlap. Combine the lists before applying the regulated Wick rules. The enlarged model accepts every original mixed source, preserves its rule for negligible errors, and lets the resulting calculations glue locally.
+
+[![A spread-out input and a point-supported input overlap on the line. The joint calculation keeps their two coordinates, with a band indicating the Wick test near coincidence.](../assets/reach/factorized-whole-history-composition.png)](../assets/reach/factorized-whole-history-composition.png)
+
+*The inputs remain independent until the actual contraction tests how close their positions are.*
+
+The extension needs a larger scalar family even for stationary inputs. In the proof, a spread-out source places mass arbitrarily close to a fixed point. The contracted result changes more slowly with the regulator than the old power-and-log expansion can describe. The new class keeps the whole scalar. There is also a precise limit on the old collision labels. Two point sources at the same location give exactly the same distribution as one joined point history. A label rule that always calls their product separate would assign different answers to the same calculation. [Proof of the enlarged whole-history algebra](https://github.com/grandchallenge/MATH-PROGRAMME/blob/b2a0b11e02da83c9d2cf32e9cbad52e3df6c2ba8/research/condensed-qft/EXT-015/FACTORIZED_WHOLE_HISTORY_QUANTUM_ALGEBRA_UC285.md)
+
 ### How can every column agree while the whole comparison fails?
 
 The original liquid support test asks whether a global answer can be represented inside one bounded support stage. It organizes the data into columns. Each column can be corrected on its own. The global comparison requires a correction that changes only finitely many columns at each stage.

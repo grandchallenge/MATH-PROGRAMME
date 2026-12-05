@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC282, 5 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC285, 5 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -298,6 +298,8 @@ The declared renormalized model, its quantum identities and its correctly typed 
 **Prescribed Gaussian width.** The stage-dependent detection statement strengthens to every fixed auxiliary width prescribed in advance, including the physical same-regulator test. Cluster translations preserve all relevant scalar heat weights on each local patch. The original joined-partition cone exclusion and the controlled Gaussian inverse on a frequency cutoff detect a failed original witness. [Prescribed-width acceptance](EXT-015/PRESCRIBED_GAUSSIAN_POINT_ACCEPTANCE_UC281.md)
 
 **Moving-point Wick algebra.** Finite analytic point histories have a common actual scalar image closed under the Gaussian and Wick contractions, products on overlapping regions and the original rapid quotient. The scalar profiles retain transitions on the simultaneous parameter and regulator scales. The class includes the old scalar on its common domain. [Acceptance and exact scope](EXT-015/MOVING_POINT_WICK_VACUUM_ACCEPTANCE_UC284.md)
+
+**Factorized whole-history algebra.** The explicit enlargement contains the entire original mixed source class, gives overlapping independent-input Wick products and preserves the original rapid equivalence and completed linear gluing. A stationary contraction forces nonpolyhomogeneous scalars. The joined-point example excludes a universal all-overlap concatenation rule for the old partitions. [Acceptance and exact scope](EXT-015/FACTORIZED_WHOLE_HISTORY_ACCEPTANCE_UC287.md)
 
 The strengthened negative result covers the case $\mathfrak d=\aleph_1$, including models without CH. Every single-coordinate degree-two group and the bounded-stage source colimit vanish. The global group has real dimension $2^{\aleph_1}$. The proof constructs its large subspace from compatible arrays modulo finite corrections and proves exactly which such arrays represent zero. [Sharp conditional support result](EXT-015/R3_DOMINATING_NUMBER_PHANTOM_SIZE_UC273.md)
 
