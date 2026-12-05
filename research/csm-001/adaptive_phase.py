@@ -69,3 +69,38 @@ def reference(N,K,B,H,root,grids,m,phase,e,rect,frequency):
     mu=mean_activity(ring,F(root)**2)
     rows=physical_constants(N,K,spec,mu,m.cos_bounds,e.sqrt_bounds)
     return sensor_budget(N,K,B,rows,H,grids,e.sqrt_bounds,phase,rect.up,e.scalar_sensor_bound),mu,rows
+
+def score_moments(L,pmax,r2):
+    """Second-moment envelope for ordered Gaussian likelihood derivative tensors."""
+    from math import comb, factorial
+    r2=F(r2)
+    if type(L) is not int or L<0 or type(pmax) is not int or pmax<0 or r2<0:
+        raise ValueError("invalid score envelope")
+    A=[F(1)]+[F(0)]*pmax
+    for _ in range(L):
+        A=[sum(comb(p,j)**2*factorial(j)*r2**j*A[p-j] for j in range(p+1))
+           for p in range(pmax+1)]
+    return tuple(A)
+
+def score_bounds(L,t,sqrt_bounds):
+    """Dimension/menu-independent Frobenius derivative bounds of bounded tests."""
+    from math import factorial
+    t=F(t)
+    if type(L) is not int or L<0 or not 0<t<=1:raise ValueError("invalid likelihood contract")
+    r2=(2*t/3)**2/(t-t*t/9)
+    return tuple(sqrt_bounds(factorial(p)*(L*r2)**p)[1] for p in (1,2,3))
+
+def integrated_power_budget(ell,half_reveal=True):
+    """WP48 grid exponents, direct likelihood derivatives; log factor separate."""
+    ell=F(ell)
+    if not 0<=ell<F(1,4):raise ValueError("proved depth regime is 0<=ell<1/4")
+    a=(1-ell)/3
+    return a,{
+        "sensor": (1 if half_reveal else F(1,2))-ell,
+        "rounding": (a-ell)/2,
+        "jump_modulus": F(3,2)-ell/2,
+        "drift": (1-a-ell)/2,
+        "bracket": F(1,2)-a-ell,
+        "cubic": F(3,2)*(1-a-ell),
+        "continuum": 2-a-ell,
+    }
