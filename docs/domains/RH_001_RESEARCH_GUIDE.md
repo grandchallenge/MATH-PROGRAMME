@@ -31,6 +31,8 @@ The active routes are:
 
 Protected Solve lineage includes direct local simple-even control through RH-R054, quantitative Herglotz continuation through RH-R055, canonical determinant normalization through RH-R056, the RH-R077 correction/reframing of the downstream Route C architecture, and RH-R080 signed-projective normality. R080 proves that pointwise positivity is not required for the abstract C4 normal-family implication: on each strict substrip, uniform control of the signed-projective ratio `kappa_delta` is sufficient. Actual CCM `kappa_delta` control remains open. Later work must respect the R077/R080 corrections rather than revive withdrawn R071/R074 claims.
 
+A later [Route C interior-anchor and incidence result](https://github.com/grandchallenge/MATHSOLVE/pull/1464) proves, in the admissible real-zero order-one class, that a uniform positive interior anchor is equivalent to bounded R059 paired-zero energy. This simultaneously gives entire normality and noncollapse. The divergent-energy sector excludes every scalar renormalization on the strip. R065's strict interlacing argument explicitly assumes its positive-residue sign premise; the universal divergence wording cannot be used without that premise. A viable cofinal family must satisfy the new coefficient-incidence necessary bound. The actual family, anchor, C3/C5 shape and limit identity remain open. See [Three tests of necessity](../research/three_tests_of_necessity.md).
+
 ## 5. Restricted claim
 
 What is supported is a structured theorem-development programme with protected intermediate results and explicit remaining gates.

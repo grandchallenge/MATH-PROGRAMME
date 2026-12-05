@@ -232,6 +232,8 @@ First classify the exact invariant, the operation that changes it, its bound, th
 
 The immediate proposed fixture is the trace-rank inequality above and its failure as a smallest-eigenvalue guarantee. Compare it with the existing SCC quotient and syzygy accounting, which concerns algebraic information acquired by a charged gate. Establish a nontrivial bridge or demonstrate why no such bridge follows from the chosen assumptions. Do not activate a new SCC task by this exposition.
 
+**Continuation readback, 5 December 2026:** [Three tests of necessity](../research/three_tests_of_necessity.md) records the three protected research advances: rank-zero flag-minor integrability under source Haar inputs, the spectral interior-anchor equivalence and coefficient-sign necessity, and a robust common-isotropic multi-output capacity bound. The roadmap remains distinct from a theorem claim. The spectral argument also qualifies the premise of the earlier R065 divergence result; no actual cofinal family or single-output complexity bound is claimed.
+
 ## 6. A reproducible reading exercise
 
 The exact finite examples can be checked in Wolfram Language without accessing zeros, training a model, or allocating a large computation. They illustrate the distinction between rank, average defect and worst-case direction. The companion below is a self-checking symbolic exhibit, not a verification of either RH proof.

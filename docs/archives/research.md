@@ -10,6 +10,8 @@ These are supporting records, not necessarily current research instructions or c
 
 - [The Architecture of Impossibility — foundational GCL essay on necessary structure and constrained capacity](../research/architecture_of_impossibility.md)
 
+- [Three tests of necessity — three-track research continuation, exact mechanisms and boundaries](../research/three_tests_of_necessity.md)
+
 ## Projects and campaigns
 
 - [Mathematical developments — November 2026](../MATHEMATICAL_DEVELOPMENTS.md)

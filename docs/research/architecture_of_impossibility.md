@@ -275,6 +275,8 @@ Prerequisites: elementary linear algebra, Boolean arithmetic and the meaning of 
 
 The first four are elementary exact exercises. The fifth is a source-sensitive research task, whose outcome must be tied to the actual statement and reviewed through the existing mathematical route. They separate the known proof instruments from the open research thesis. The foundational setting for the examples is ordinary classical finite-dimensional algebra and complex analysis; no new foundations, witness principle or universal conservation law are asserted.
 
+[Three tests of necessity](three_tests_of_necessity.md) applies these principles to the next protected research tranche: compact averaging for the RH-A26 flag-minor bases, interior-anchor spectral compactness and sign incidence, and a robust common-isotropic capacity fixture.
+
 ## VIII. Beyond the proof
 
 Our immediate research priority remains the genuine local-to-global RH-A26 bridge, as documented in the [continuation roadmap](../domains/rh_beyond_zero_location.md). As the proof spine advances, extract the mathematical role of each bridge and record which hypotheses it consumes, which information it preserves and which failure it prevents. The first deliverable is a source-bound mechanism analysis of one actual arithmetic bridge, together with its quantitative dependencies and a small failure case. A transferable statement requires its own proof or counterexample.
