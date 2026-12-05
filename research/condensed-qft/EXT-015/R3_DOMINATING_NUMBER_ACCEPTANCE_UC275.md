@@ -9,6 +9,12 @@
 | Scientific dependencies | Exact five source blobs in UC273. The original positive PH1 result retains its stated hypotheses. |
 | Dispositions | The completed qualified investigation and both terminal bounded checkpoints retain their dispositions. The original unconditional degree-two requirement and the strong exit remain unmet. |
 
+
+| Reader evidence | Exact identity |
+| --- | --- |
+| Reader source cut | 894a9fe9c6237e6391728e01bf24861202572004 |
+| Forty-one-page reader PDF SHA-256 | 96c313e380146286772f0af6696e85f02795e4e571ebc7af759bdbb91b26e924 |
+
 The proof supplies a family of genuine cocycles, with the exact kernel given by countable support. This controls all possible boundary and bounded-support corrections. The cardinal calculation concerns dimension of the entire group. The explicit family gives a subspace of that dimension. Exact finite illustrations depict compatibility of restrictions. The conclusions about infinite families and the conditional foundation comparison use the written proof and distinct review.
 
 ## Consequence for the intermediate smooth comparison
