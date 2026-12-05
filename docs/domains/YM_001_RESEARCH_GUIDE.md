@@ -7,7 +7,7 @@
 
 ## 1. Status
 
-Yang–Mills existence and mass gap remain open. GCL has a promoted source-normalized baseline, an executable false-proof layer, a theorem/dependency ledger, and bounded source-completeness work. No protected record constructs the full four-dimensional theory or proves the physical mass gap.
+The full Yang–Mills existence-and-mass-gap target remains open. The externally assessed October 2026 Wilson construction provides subsequential existence at its reviewed scope; GCL has not independently certified it. GCL has a promoted source-normalized baseline, an executable false-proof layer, a theorem/dependency ledger, and bounded source-completeness work. No protected record constructs the full four-dimensional theory or proves the physical mass gap.
 
 ## 2. Plain object
 
@@ -25,7 +25,7 @@ The theorem has two inseparable trunks: construct the interacting four-dimension
 
 ## 3. Current obstruction
 
-The present residual is not merely ultraviolet control. Protected work recognizes bounded four-dimensional UV/large-field input, but the route still requires infrared/infinite-volume removal, uniqueness or full continuum identification, complete Osterwalder–Schrader reconstruction, and physical scale identification before a mass-gap theorem can be claimed.
+For the independent historical MRS route, the residual is not merely ultraviolet control. Protected work recognizes bounded four-dimensional UV/large-field input, but that route still requires infrared/infinite-volume removal, uniqueness or full continuum identification, complete Osterwalder–Schrader reconstruction, and physical scale identification before a mass-gap theorem can be claimed.
 
 ## 4. Working model
 
@@ -73,7 +73,7 @@ LIVE coordination:
 
 ## 7. Debt audit
 
-Open debt includes the full continuum/reconstruction bridge, theorem-grade convergence on the downstream-required domain, uniformity sufficient for a Schwinger hierarchy, preservation of Slavnov identities in the limit, and the physical mass-gap implication.
+For the independent MRS route, open debt includes the full continuum/reconstruction bridge, theorem-grade convergence on the downstream-required domain, uniformity sufficient for a Schwinger hierarchy, preservation of Slavnov identities in the limit, and the physical mass-gap implication.
 
 ## 8. Claim boundary
 
@@ -97,7 +97,7 @@ The finite-matrix lemma is independently provable but not a YM certificate. Nati
 
 ## Trust quartet
 
-**Proved:** elementary vanishing-gap lemma, and only bounded source claims protected by GCL. **Checked:** rational matrix fixture and closed historical D003 returns. **Open:** construction, full reconstruction, spectral gap. **External verification:** convergence and reconstruction in actual primary sources, not the finite toy model.
+**Proved:** elementary vanishing-gap lemma, and only bounded source claims protected by GCL. **Checked:** rational matrix fixture and closed historical D003 returns. **Open:** MRS construction/reconstruction and physical spectral gap; external Wilson existence scope is recorded below. **External verification:** convergence and reconstruction in actual primary sources, not the finite toy model.
 
 ## Bibliography and source audit
 
@@ -243,6 +243,107 @@ D003 → MRS-R002 → MT1-A1 → C4-MARK → C4-FLOW. This tranche connects the 
 
 **First executable step:** derive time and space second moments for the actual anisotropic mass-marked two-point activity using the full local Taylor projector and mixed-slice estimates. Completion requires a uniform weighted block estimate or an explicit failed inequality showing which vertical reserve is missing. The isotropic reference calculation cannot be silently substituted for that estimate.
 
+## From the mass counterterm to the physical spectrum (December 5, 2026)
+
+!!! info "Result status: qualified source audit and conditional physical spectral reduction"
+    **Conditional on:** the exact Wilson existence interface, dense phase-specific physical words and phase-compatible lattice Gram limits; the block criterion additionally needs coarse/fine coercivity and small cross-coupling. **Strongest supported claim:** one fixed physical-time contraction on a dense centered state space implies a positive spectral gap. The first actual finite Wilson electric-transfer estimate is uniform in spatial volume, but the global magnetic comparison is not. **Not claimed:** MRS closure, equivalence of MRS and Wilson, uniform Wilson contraction, physical mass gap, independent GCL certification or novelty. **Support route:** source-relative audit, analytic lemmas and finite regression checks. **Foundation:** spectral calculus, positive transfer operators, gauge-invariant Hilbert spaces, Haar integration and Peter–Weyl decomposition. **Certification:** provisional native research.
+    **Evidence:** [MRS proof-spine audit](https://github.com/grandchallenge/MATHSOLVE/blob/bfc80fde64ea4ad928a7ead33c106c2a3b7071f8/work_packages/YM_D003_MRS_SPINE_WILSON_RECONCILIATION.md) and [physical gap derivation](https://github.com/grandchallenge/MATHSOLVE/blob/bfc80fde64ea4ad928a7ead33c106c2a3b7071f8/work_packages/YM_D003_WILSON_PHYSICAL_GAP_REDUCTION.md).
+
+### What has become of the MRS investigation?
+
+The preceding transport result does not require symmetric smallness of the two feedback directions. With forward and reverse bounds proportional to $\epsilon_i$ and $\eta_i$, the relative mass correction is controlled by $\sum_i\epsilon_i\eta_i$ under the corresponding invariant-slope and adjacent-weight assumptions. A temporal Taylor moment in an elongated box can cost $M^{2(i-\alpha)}$ while one graph reserve pays only $M^{-(i-\alpha)}$. The finite temporal window can leave a factor of order $\ell_i^{-1}(1+|\log\ell_i|)$, where $\ell_i$ is the window parameter, not automatically the running coupling. If it is comparable to $g_i$, reverse response of order $g_i(1+|\log g_i|)$ and forward response of order $g_i^2$ suffice for summability when $g_i=O(i^{-1/2})$. This is a target, not an actual MRS estimate.
+
+The subsequent work investigated whether that anisotropic cost is even present. For two overlapping temporal cutoff labels, if $w_++w_-=1$ and $w_\pm=1/2\pm Lp$ locally, summing every pair gives 1; summing only equal labels gives $1/2+2L^2p^2$. The restricted expression has second derivative $4L^2$, despite translation invariance. Mayer translation invariance does not itself prove the label cancellations needed before absolute moments. For surviving restrictions, a proved retained large-field exponential may absorb polynomial marked losses; the same reserve cannot be spent twice.
+
+The background determinant is different. A four-dimensional continuum inverse quadratic spectral zero is integrable. A discrete resonant momentum contributes its full inverse eigenvalue and cannot be replaced by an integral without comparison. For rectangular momentum mesh $h_0\le h$ and positive spectral floor $\sigma^2$, the finite-volume estimate includes ordinary contribution of order $(R+h)^2$ and isolated-mode costs of order $h^3/\sigma+h^3h_0/\sigma^2$. An auxiliary positive floor permits a two-sided mass interval, but exact compensation in an unrestricted quadratic integral restores the original pole.
+
+The restricted SU(2) resonant curvature energy reduces to $\alpha|X\wedge Y|^2$. Write $X=rn$, $Y=tn+z$ with $z$ perpendicular to $n$. Curvature sees $r^2|z|^2$, not $t$. The transverse volume shrinks like $r^{-(d-1)}$ while radial measure grows like $r^{d-1}$ and the parallel interval like $r$; the remaining integral behaves like $\int r\,dr$ and diverges. A norm quartic $\beta S^2$, $S=|X|^2+|Y|^2$, stabilizes the isolated integral. For $\mu\ge-K\sqrt\beta$, its normalized mass response has order $(\sqrt\beta+\max(\mu,0))^{-1}$. A background-induced quadratic term can help. None of this identifies the actual MRS residual measure or retention of that quartic after subtraction.
+
+Full derivations and checks: [anisotropic moments and asymmetric transport](https://github.com/grandchallenge/MATHSOLVE/pull/1429), [marked forest and ancestor reserve](https://github.com/grandchallenge/MATHSOLVE/pull/1435), [integrated determinant mark](https://github.com/grandchallenge/MATHSOLVE/pull/1439), [finite-volume response](https://github.com/grandchallenge/MATHSOLVE/pull/1444), [interacting resonant valley](https://github.com/grandchallenge/MATHSOLVE/pull/1449).
+
+### The critical self-audit
+
+C0 defines a finite record and operations, not an amplitude-preserving map of every actual history. C1–C2 require all histories and incompatibilities to obey a common rooted activity budget, not just a per-box factor and abstract convergence criterion. For example, $N$ histories on one support, each of weight $\epsilon$, have total $N\epsilon$; the number of boxes has not changed. A finite cutoff does not imply a finite perturbation series.
+
+C3 needs a complete Taylor jet, not just a projection onto a tensor basis. The translation- and parity-invariant kernel $K(p)=p_0^2 I$ differs at temporal and spatial momenta of the same length when tested on the same transverse spatial polarization. It cannot have degree-two form $c p^2 I+d pp^T$. Unless symmetry or recombination removes such terms, subtracting the source quadratic counterterms leaves a second-order remainder. Weighted diameter control needs an actual weighted Mayer-tree sum and common metric for vertical displacement. C4 needs actual differentiated activities, coupled Jacobian, marginal stability and admissible tuning interval.
+
+The smallest upstream missing bridge is amplitude-preserving grouping of the actual decoupled low-leg histories into activities $z_i(P)$, followed by
+
+$$
+\sup_{\Delta}\sum_{P\ni\Delta} e^{\eta |P|}|z_i(P)|\leq\epsilon_i,
+$$
+
+uniform in UV depth and sufficiently small for actual incompatibility. Exact grouped cancellations may precede absolute values; unproved cancellations and repeated use of smallness reserves may not. Historical controller C3-closed/C4-authorized is not a certificate of this bridge. Further reference resonance models are deferred pending actual source correspondence.
+
+### What changes with the Wilson existence result?
+
+The [October 28 submission](https://github.com/yang-mills-group/OpenAI-YM-20261028/tree/3456e5e75cf8d4cd558955a5c7638fba2d68f464) and [November 10 external assessment](https://alexisdpc.github.io/yang-mills/references/assessment-1-2026-11-10.pdf) give an independent existence route at the assessed scope: one Wilson family per admitted group, subsequential continuum and infinite-volume correlations, phase reconstruction and Wightman axioms, registered local fields and short-distance checks. Stronger acceptance tests passed; the [November 25 statement](https://www.kitp.ucsb.edu/sites/default/files/4th-Statement-About-Quantum-YangMills-Theory_Nov-25.pdf) distinguishes reviewed from unassessed material and notes attribution debt. GCL inspected the pinned Lean statements, not a fresh rebuild. The positive-energy and vacuum statements do not exclude arbitrarily small positive energies. The review's `TwoPointScale.MassLimit` is a positive finite correlation-root limit for a fixed probe, not a physical spectral gap. MRS mass tuning is bypassed, not proved; equivalence, uniqueness, gap and area law remain open at the relevant scope.
+
+### One time step suffices, if every physical direction contracts
+
+Imagine the physical Hilbert space as the space of all ways to excite the vacuum with gauge-invariant observations. Euclidean time acts as a filter: an energy $E$ is attenuated by $e^{-TE}$. We need universal attenuation for all states perpendicular to the vacuum, including combinations of local words.
+
+Let $H$ be the nonnegative physical Hamiltonian, $\Omega$ its vacuum and $\mathcal D_0$ a dense centered word space. At ONE fixed physical time $T>0$, seek
+
+$$
+\langle v,e^{-TH}v\rangle\leq q\|v\|^2,
+\qquad v\in\mathcal D_0,\qquad 0<q<1.
+$$
+
+By boundedness the inequality extends to the entire vacuum-orthogonal space. If a spectral projection onto energies strictly below $-\log(q)/T$ were nonzero there, a vector in its range would violate the inequality. Conversely, spectral support above the threshold gives it. Thus the gap is at least $\Delta=-\log(q)/T$, and all centered cross correlations decay at least as $e^{-\Delta t}\|v\|\|w\|$. This is conditional on proving the contraction, not an inference from existence.
+
+On the Wilson refinement, take finite lists of centered positive-time word representatives. Their reflection Gram matrix $G$ records squared norms of every linear combination; the shifted Gram matrix $K(T)$ records time-filtered inner products. A uniform matrix inequality $K(T)\preceq qG$ passes to the continuum by entrywise convergence of each finite list to the same phase-specific matrices. This needs word/density and phase correspondence, separated support or justified contact prescriptions, and $T_a\to T$ in physical units. A slow state may be orthogonal to one probe, and a mixed phase may retain between-phase variance. A finite periodic time trace is not automatically a ground-state expectation.
+
+### How the coupled coercivity idea can help
+
+Fix a positive normalized physical transfer in its ground-state stationary representation. Split centered functions into coarse functions of gauge-invariant block holonomies and the fine residual orthogonal to them. With conditional expectation $P$ onto the coarse variables and $Q=I-P$, write the transfer blocks as $A=PKP$, $D=QKQ$ and $B=QKP$. The off-diagonal blocks are adjoints, unlike the mass-tuning Jacobian. Suppose the actual estimates satisfy
+
+$$
+I-A\succeq\delta_c I,\qquad I-D\succeq\delta_f I,\qquad
+\|B\|\le b,\qquad b^2<\delta_c\delta_f.
+$$
+
+For $u=v+w$ in the orthogonal sectors, Cauchy–Schwarz on the cross term and $2xy\le x^2+y^2$ with weights given by the square roots of the diagonal slacks yield
+
+$$
+\langle u,(I-K)u\rangle\ge
+\left(1-\frac b{\sqrt{\delta_c\delta_f}}\right)
+(\delta_c\|v\|^2+\delta_f\|w\|^2).
+$$
+
+The coarse transfer is the actual two-time marginal, not a guessed effective action. The cross block measures how much the prediction of a future coarse observable changes when fine initial information is revealed. This is a precise conditional-influence target. The product criterion is the descendant of our asymmetric transport mathematics; no original coupling powers transfer automatically. We must prove both diagonal coercivities and a leakage budget on the actual Wilson family.
+
+### First actual finite Wilson estimate, and why it is insufficient
+
+On a finite spatial SU(2) graph without loops or parallel edges and with girth at least four, the normalized one-link electric convolution has kernel proportional to $\exp[-\beta(1-\mathrm{Re}\,\mathrm{Tr}(U)/2)]$. Its character expansion has positive coefficients: powers of the fundamental character decompose into representations with nonnegative multiplicities. Subtracting a constant Haar kernel of size $e^{-2\beta}$ leaves a positive multiple of a probability convolution, so every nontrivial representation eigenvalue is bounded by $r=1-e^{-2\beta}$.
+
+Gauge invariance eliminates a nontrivial representation support with a degree-one vertex: averaging its lone nontrivial representation over the vertex gauge group annihilates it. A nonempty invariant support must contain a cycle; at least four nontrivial edges are needed on this graph. Thus the electric transfer on the physical Haar-centered space is bounded by $r^4$, uniformly in the number of links.
+
+The full Wilson transfer multiplies the electric kernel on both sides by the positive square root of the spatial plaquette weight. Global min-max comparison yields
+
+$$
+\frac{\lambda_1}{\lambda_0}\le
+\min\{1,e^{2\beta N_p}(1-e^{-2\beta})^4\},
+$$
+
+where $N_p$ counts spatial plaquettes. The volume penalty is fatal to a continuum bound. This is not evidence that the theory is gapless. It identifies why the naive comparison fails. Known fixed-spacing strong-coupling gap results do not solve the weak-coupling continuum trajectory; the actual reviewed bare coupling grows logarithmically with inverse mesh. The next attempt must localize magnetic comparison using the actual coarse marginal.
+
+### Spine, controls and trust quartet
+
+MRS lane: source histories and rooted budget → weighted and marked summability → actual local jet → coupled tuning. Wilson lane: external existence interface → dense phase-centered Gram criterion → actual two-slab coarse/fine estimates → spectral bound. The lanes are not asserted equivalent.
+
+| Question | Answer |
+| --- | --- |
+| What is proved? | Abstract one-time gap equivalence, block coercivity inequality and actual finite spatial SU(2) electric bound in its specified chart; global magnetic comparison loses uniformity. |
+| What is checked? | Exact source identities, 4,095 support subsets, 32 SU(2) tensor powers, 3,179 rational Schur form tests and anisotropic Taylor falsifier. |
+| What remains open? | MRS source bridge, Wilson phase-compatible Gram convergence, uniform coarse/fine coercivity and leakage, physical gap. |
+| What requires external verification? | Independent mathematical scrutiny, external theorem replay and semantic transfer, eventual certification. |
+
+**Working control:** take $H_n=\mathrm{diag}(0,1/n,1)$. A probe in the last direction sees a unit gap; the first excited direction violates every uniform contraction at fixed time. The inequality must cover all dense word combinations, not a chosen probe.
+
+**First executable step:** derive the actual joint law of coarse block holonomies across two Wilson time slabs with fixed boundary convention. Compute one layer or patch by character integration, account for induced nonlocal terms, and seek local conditional influence control without the extensive plaquette penalty. No new reference models absent source correspondence, and no assumption of a gap or exponential clustering.
+
+
 ## 9. First executable step
 
-Read #164, then re-fetch the current protected Solve handoff for the smallest surviving D003 proof-completeness node. Work only against protected source locks and return an exact theorem, falsification, or blocker.
+Read #164 and the protected audit and physical-gap reduction above. The MRS lane requires the first actual rooted source activity bridge; the Wilson lane targets the exact two-slab marginal and phase-compatible physical Gram estimate. Work against protected source locks and return an exact theorem, falsification, or named blocker.
