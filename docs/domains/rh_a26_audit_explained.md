@@ -2067,9 +2067,9 @@ Thus the mixed-period convergence does not require the stronger universal decay 
 
 [MATHFORGE #698](https://github.com/grandchallenge/MATHFORGE/pull/698) reconstructs both rank-zero induction bases under their source Haar inputs GNIntSharp and NBase. For the actual group of signature $(k,1)$ and sole flag exponent $0<s<k$, a complex unit-sphere coordinate $Z$ gives the finite uniform constant
 
-$
+$$
 C_{k,s}=\sup_{0\le t\le1}\mathbb E|1-tZ|^{-s}.
-$
+$$
 
 The circle case uses one-dimensional angular integrability and the disk case uses the density $(1-|z|^2)^{k-2}$. Two independent compact rotations yield a uniform double average of the inverse minor bounded by $2^s C_{k,s}^2$. Both rotations preserve the Frobenius norm weight, so the source GNIntSharp exponent is sufficient without additional decay loss. The rank-zero nilpotent subgroup is a singleton; the other base follows from finite compact mass.
 
