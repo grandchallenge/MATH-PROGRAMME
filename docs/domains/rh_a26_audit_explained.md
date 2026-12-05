@@ -2023,7 +2023,47 @@ $$
 
 Fix a nonzero entry on the left and divide: the scalar period matrix is an outer product, giving the requisite minors. This last implication is conditional. No claim that the regularized-limit hypotheses follow from Schur orthogonality is made.
 
-**Present mathematical boundary:** `RH_A26_BESSEL_BETA_LIMIT_BRIDGE_OPEN`. Independently reconstruct XiExists, LemmaBFromXi, StepRegBound/StepRegAverage, StBetaInf and JCont with the actual kernels, coefficient classes and gap estimates. Then apply the rank-one criterion. General Bounded and DecInf remain separate where required; the actual reproduced L2 route bypasses them. LatCount, OmCover and SinfSection remain downstream. No certification or new original-source Lean replay is claimed.
+## 66. The regularization and flag-majorant bridge
+
+[Detailed reconstruction, Forge #696](https://github.com/grandchallenge/MATHFORGE/pull/696), with 49 byte-matched source identities. This is conventional mathematical reconstruction, not an additional original-source Lean replay.
+
+For the two subgroup dilation parameters, write the compactly supported averaged integrand as $B_p(t)$. The Jacobian exponent for each dilation is
+
+$$
+\kappa=\sum_{i=0}^{r-1}2(2(r-i)+k)(r-i).
+$$
+
+This follows by counting the real weights of the triangular, rectangular and skew-Hermitian coordinates. It agrees with the cell-weight scaling. Applying $(1-\partial_1^2)(1-\partial_2^2)$ and integrating by parts gives the two inverse-square character weights. Under CoefBound and XiInt these dominate the regularized integral uniformly on compact positive parameter sets.
+
+Frequency averaging is performed before the potentially nonabsolute double subgroup integration. With the source IntFormula normalization, unfolding the averaged squared orbital norm gives the regularized pairing. Fatou's lemma and continuity give a bounded orbital map at every positive parameter. The fifth derivative controls dilation differences in the fourth-derivative norm. Taking a sequence from the full-measure equality set and polarizing proves
+
+$$
+\beta_\tau(F,F')=\beta_{\infty,\tau}(F,F').
+$$
+
+When the unregularized group coefficient integrand is integrable, its continuous Fourier integral has the same test averages. This identifies the regularization at the required character parameter without an unproved pointwise convergence assumption.
+
+The scalar CH and TailFin induction is driven by the exact identity (with $K$ the radial integral on the complex plane)
+
+$$
+\begin{gathered}
+\mathrm{TailInt}(p,m,\alpha,\nu)\\
+=K(2+\alpha+2\sum_i\nu_i)
+ \mathrm{CHInt}(p,m,\nu+\alpha e_0).
+\end{gathered}
+$$
+
+Completing the square in one complex coordinate and rescaling the remaining coordinates yields this identity, including its critical exponents. Polynomial sublevel bounds, the singular kernel estimate, and a slowly varying weight bound establish the source's OS scalar estimate. Ordinary Gram–Schmidt on an isotropic flag gives the exact prefix-volume factors in TLeft and TBoth. Exterior-power bounds then establish CoefStep from AAt; compact conjugation establishes XiIntStep from BAt.
+
+For the actual mixed periods, Schur orthogonality loses $b=n^2+1$ from the available exponent $a=N_H$. The remaining decay still exceeds the quadratic inverse-chart Haar threshold:
+
+$$
+a-b>n^2>2\dim_{\mathbb R}N.
+$$
+
+Thus the mixed-period convergence does not require the stronger universal decay premise. The outstanding geometric work is AAt/AStep and BAt/inner_bound, including exact one-step Haar and flag determinant identities. IntFormula and IntNormB remain normalization premises in this reconstruction. No claim of unconditional Bessel uniqueness or of the full general adjointness package is made.
+
+**Present mathematical boundary:** `RH_A26_XI_FLAG_MINOR_GEOMETRY_OPEN`. Reconstruct the AAt/AStep and BAt/inner_bound geometric recursions, the exact one-step Haar and flag determinant identities and the IntFormula/IntNormB normalization. Then apply the already reconstructed rank-one criterion. LatCount, OmCover and SinfSection remain downstream. No certification or new original-source Lean replay is claimed.
 
 
 
