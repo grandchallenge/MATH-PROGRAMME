@@ -65,7 +65,7 @@ Input $\alpha=1/3$; operation checks the elementary criterion $\int_0^1t^{-\beta
 
 ## From the river to the critical scale
 
-**Research edition · 4 December 2026 · L5-50.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results are exact within their stated scalar and geometric models; extraction of those models from selected whole-space Navier–Stokes is still open. No global regularity, finite-time breakdown, or certification claim is made.
+**Research edition · 5 December 2026 · L5-51.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results include scalar and geometric models and, at L5-51, a sufficient coherence theorem for actual whole-space Navier–Stokes. Deriving its hypotheses from selected dynamics remains open. No global regularity, finite-time breakdown, or certification claim is made.
 
 For the complete mathematical development, including the estimates, the smooth compression construction and their exact sources, read [Where does the compression go?](NS_CI_001_PACKET_DYNAMICS.md). This guide is its accessible companion, not a replacement for the full derivation.
 
@@ -227,6 +227,30 @@ For the explicitly reconstructed periodic carrier of amplitude $A_{\rm car}=\nu 
 
 For the full derivative estimates, filter proof, and physical threshold calculation, see [L5-50 in the mathematical development](NS_CI_001_PACKET_DYNAMICS.md#9-l5-50-recover-the-wave-rather-than-count-its-coefficients).
 
+### Can the actual fluid retain coherence? (L5-51)
+
+L5-50 recovered the amplitude of a prescribed compressed wave. L5-51 takes a different step: it proves persistence of an initially coherent high-frequency component under the actual unforced whole-space Navier–Stokes equation, accounting for all newly generated nonlinear modes.
+
+Two distinct geometries suppress self-interaction. First, if the wavevectors point in nearly the same or opposite directions, incompressibility makes the velocity nearly perpendicular to the directions of oscillation. Second, if vorticity is nearly a common signed multiple of velocity, the nonlinear force is largely a gradient absorbed into pressure. This second geometry is associated with common helicity and nearly Beltrami fields; it need not have a narrow angular direction.
+
+At a normalized target frequency, suppose the coherent component has amplitude $R$, its Fourier absolute-integral norm is at most $MR$, its spectral width is $\delta$, and the remaining velocity has Fourier norm at most $\eta R$. In either geometry the projected nonlinear forcing of the heat-evolving coherent reference is at most $C_M\delta R^2$. A stability estimate for the exact nonlinear equation proves that a sufficient condition for small interference over one viscous time is
+
+$$
+\delta+\eta\le c_M e^{-B_MR^2}.
+$$
+
+This is an initial-snapshot condition, not an assumption about the future evolution. It is restrictive and conservative; its optimality is not asserted. Under it, the actual solution retains a physical shell whose amplitude is comparable to the initial coherent amplitude. For large enough normalized amplitude, the selector remains activated at a frequency comparable to $\lambda$ for a physical time $1/(\nu\lambda^2)$. Thus the actual solution incurs the charge
+
+$$
+\int_0^{1/(\nu\lambda^2)}\Lambda(t)^2\,dt\ge c/\nu.
+$$
+
+The proof includes smooth, finite-energy whole-space examples satisfying uniform energy and dissipation budgets. This is not simply a periodic shear or an infinite plane wave. It does not show that the escaping packet forms in actual NSE, or that arbitrary selected packets have this global spectral coherence. A local wave may coexist with many other strong components, even if it is coherent at its own location.
+
+The central problem has therefore sharpened. **Can we replace the small global interference condition by a local, signed interference bound along a moving frequency probe?** Transport by lower modes should not be counted as destruction of the packet. Distortion and destructive interference must either be controlled, or shown to incur another physical charge. The [full mathematical development](NS_CI_001_PACKET_DYNAMICS.md#10-l5-51-coherence-in-the-actual-whole-space-equation) explains the two geometric mechanisms, the nonlinear stability proof, and this remaining selection problem.
+
+
+
 For the exact hypotheses and derivations, including the finite positive-time reconstruction constants, the angular-length proof, the signed envelope, and the smooth escape construction, continue to [Where does the compression go?](NS_CI_001_PACKET_DYNAMICS.md).
 
 
@@ -256,7 +280,7 @@ No regularity theorem, universal critical-integrability theorem, undecidability 
 
 Finite scalar checks are independently replayable. The real PDE theorem would require a source-normalized analytic proof of the critical estimate and its continuation/correspondence bridge, followed by independent review—not a finite simulation.
 
-`scalar exponent fixture → critical scaling → conditional packet model → moment ledger → fixed-band tightness OR coherent variable-scale charge [CONDITIONAL] → selected NSE and packing [OPEN] → A2 [OPEN] → continuation / Cert handoff`
+`scalar exponent fixture → critical scaling → conditional packet model → moment ledger → fixed-band tightness OR coherent variable-scale charge and whole-space persistence [CONDITIONAL] → selected NSE and packing [OPEN] → A2 [OPEN] → continuation / Cert handoff`
 
 ## Trust quartet
 
@@ -274,4 +298,4 @@ Finite scalar checks are independently replayable. The real PDE theorem would re
 
 ## 8. First executable step
 
-Use a selected physical packet with its phase, amplitude and residual as input. Derive coherent local band reconstruction with explicit scale and time dependence, or an exact separator of its missing hypothesis. The completion test is a physical threshold inequality for the selected velocity on a time set of the required measure, not simply for the prescribed scalar carrier. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.
+Construct a localized moving frequency probe for the selected physical velocity. Separate the transport of its centre from actual changes in phase and signed amplitude; derive a scale-independent persistence bound, or an exact obstruction to the proposed local criterion. The existing global initial-coherence theorem does not establish selected extraction or episode packing. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.
