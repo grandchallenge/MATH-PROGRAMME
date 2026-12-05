@@ -7,20 +7,20 @@ hide:
 
 !!! info "Research surface authority"
     **LIVE:** [HC-001 tracker #65](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65).  
-    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/41ea6fc2a370f59ecf5140b8d5c86fc9677f318f/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
+    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/98f7932cbe8c240e9756585f5581978d8c5243d6/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
     **EXPOSITION:** this guide explains the admitted internal research and its limitations. It is not a certification or claim of a new Hodge case.
 
 ## 1. Status and reader orientation
 
-| Question | Answer as of 4 December 2026 |
+| Question | Answer as of 5 December 2026 |
 | --- | --- |
 | General rational Hodge conjecture | Open |
 | Restricted research target | HC-R021-A8-CM4-C2: Hodge-generic codimension-two classes in a specified degree-four CM/Weil abelian-eightfold deformation component |
-| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test and L023 evaluates it: rank 22 for the general-position Serre family. L024 constructs a different intrinsic monad; L025 proves the incident-residue obstruction for the stated split monad family. L026/L027 identify the coupled residue criterion. L028 realizes it on a split geometric control; L029 excludes a stable ambient-restriction mechanism on the genuine irrational RM source under stated cohomology hypotheses. |
-| Support class | Internal Solve geometric proofs L012–L029, with exact finite arithmetic companions; not MATHCERT-certified |
+| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test and L023 evaluates it: rank 22 for the general-position Serre family. L024 constructs a different intrinsic monad; L025 proves the incident-residue obstruction for the stated split monad family. L026/L027 identify the coupled residue criterion. L028 realizes it on a split geometric control; L029 excludes a stable ambient-restriction mechanism under stated hypotheses. L030–L032 give a relational extension calculus, an actual intrinsic single-direction control on genuine RM with nonzero conormal boundary, and the two-level line-family obstruction. |
+| Support class | Internal Solve geometric proofs L012–L032, with exact finite arithmetic companions; not MATHCERT-certified |
 | Not claimed | Both mixed vanishing relations, rank 20, integral marked-moduli identification, all-orders transport, or a new Hodge case |
 | Foundation | Classical complex projective algebraic geometry, characteristic zero, rational cohomology; actual cycles and locally free sheaves |
-| First executable step | Realize the compatible nonzero residues on the genuine RM source with the exact character; seek an intrinsic bundle or an ambient mechanism outside L029, or pursue the equivariant route |
+| First executable step | Choose higher-rank graded constituents with target-compatible character, solve the two extension composition systems with a common extension class, and test both upper residuals and full characteristic obstructions |
 
 ## Reader entry and prerequisites
 
@@ -451,6 +451,85 @@ Thus the stable ambient-restriction mechanism with the stated cohomology hypothe
 
 The [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/41ea6fc2a370f59ecf5140b8d5c86fc9677f318f/work_packages/HC_R021_P4_AMBIENT_RESIDUE_REPLAY.py) checks the two-dimensional kernel in the 36-dimensional exterior space and the cross-block energy identities. These finite checks support, but do not substitute for, the geometric and holonomy proofs.
 
+### Relational reconstruction on the genuine RM source (L030–L032)
+
+The canonical research target has not changed. For every abelian variety in the specified Hodge-generic CM/Weil component, every rational codimension-two Hodge class must be represented by a rational algebraic cycle with precisely that class. A deformation criterion is an intermediate construction route, not a replacement for this quantifier.
+
+The immediate change in method is to construct the relations defining a deformable object, rather than to construct an object with the correct numerical character and then hope its operators exist.
+
+Consider a locally free extension
+
+$$
+0\to P\to V\to Q\to0
+$$
+
+with extension class $e\in H^1(Y,\mathrm{Hom}(Q,P))$. A smooth splitting presents this holomorphic bundle by a triangular Dolbeault operator whose upper entry is a representative of $e$. This is a relation between the two graded bundles, not merely their direct sum. A partial differential operator in a prescribed Hamiltonian direction $v_i$ can have a reverse component $b_i:P\to Q\otimes L$. The diagonal entries of its Dolbeault correction are determined by the compositions $eb_i$ and $b_ie$.
+
+Let $h_{P,i},h_{Q,i}$ denote the contracted Atiyah classes of the two graded terms after subtracting the common scalar trace of the total bundle. The necessary composition equations are
+
+$$
+h_{P,i}+eb_i=0,\qquad h_{Q,i}-b_ie=0.
+$$
+
+They are cohomology equations in the two endomorphism bundles tensored by $L$. The lower error says exactly that $b_i$ must be holomorphic. Once the diagonal errors are canceled by smooth corrections, the remaining upper error is a closed form in $\mathrm{Hom}(Q,P)\otimes L$. It must be removable by an upper correction, for some choice of the lower map and diagonal corrections. In particular, if
+
+$$
+H^1(Y,\mathrm{Hom}(Q,P)\otimes L)=0,
+$$
+
+the displayed equations are sufficient for the actual projective partial operator. This follows by writing the Dolbeault differential of the correction matrix: its lower entry is the derivative of the reverse map, its diagonal entries are the two compositions, and its upper entry is the remaining correction. The criterion is independent of the chosen smooth splitting because it tests the actual trace-free Atiyah class. It does not give integrability or full mixed characteristic vanishing.
+
+**A genuine intrinsic control.** Choose even $k$ and the actual half-normal line $M=L^{1/2}$. For an extension
+
+$$
+0\to M\to V_e\to M^{-1}\to0,
+\qquad e\in H^1(Y,L),
+$$
+
+the determinant is trivial. The two line Atiyah contractions $h_i=v_i\lrcorner c_1(M)$ are independent: the restriction connecting isomorphism $H^1(Y,L)\simeq H^2(X,\mathcal O_X)$ sends them to nonzero multiples of the two distinct within-block exterior forms. Here the reverse map is a constant scalar and the upper group $H^1(Y,L^2)$ vanishes by Kodaira. Thus for nonzero $e$,
+
+$$
+v\lrcorner\mathrm{At}_0(V_e)=0
+\quad\Longleftrightarrow\quad
+h(v)\in\mathbb C e.
+$$
+
+Choosing $e=h_1$ constructs the actual determinant-preserving Hamiltonian partial operator in the first direction on the genuine irrational RM divisor. The second independent direction fails. Choosing $e=h_2$ reverses the roles. Unlike the split control, this construction is intrinsic even to first order in the normal direction.
+
+To see this, let $2Y$ be the first infinitesimal neighbourhood and let $L_{(1)}$ denote the restriction of the ambient normal line to it. The sequence $0\to\mathcal O_Y\to L_{(1)}\to L\to0$ has connecting isomorphism
+
+$$
+\epsilon:H^1(Y,L)\to H^2(Y,\mathcal O_Y)
+$$
+
+by ambient ample and antiample cohomology vanishing. The upper triangular endomorphism filtration of $V_e$, tensored by $L^{-1}$, gives an injection $j:H^2(Y,\mathcal O_Y)\to H^2(Y,\mathrm{End}_0(V_e)\otimes L^{-1})$: the two successive quotient lines are $L^{-1}$ and $L^{-2}$, with vanishing first cohomology. Lift the triangular transition matrices of the extension to $2Y$. Their triple-overlap defect is precisely the upper-entry class $j(\epsilon(e))$, up to sign. Because the injection holds in the full trace-free endomorphism bundle, arbitrary corrections, not merely triangular corrections, cannot remove it.
+
+The standard Atiyah–Illusie square-zero obstruction formula identifies this defect with the conormal boundary of the Atiyah class. In the diagrams of L026/L027 both projected Koszul boundaries equal that same conormal boundary. They are nonzero. For $e=h_1$, however, only the first projection comes from an actual residue; the second projection has nonzero contraction and is not in its residue connecting image. This is a realization of one side of the coupled nonzero-boundary requirement, not the simultaneous pair.
+
+The six ordinary directions preserving the polarization lift the actual extension through the relative restriction isomorphism with the abelian variety's second structure-sheaf cohomology. But the supported, normalized control has character
+
+$$
+\mathrm{ch}(i_*(V_e\otimes M))
+=\exp(S)-\exp(-S)=2S+S^3/3.
+$$
+
+This is not the required secant character; in particular the second Chern class of $V_e$ is negative in the normal-line square direction. The control establishes an intrinsic operator construction and an exact nonzero normal obstruction, not a solution of the target.
+
+**Why multiplicities cannot fix this mechanism.** Take two ambient line types, restricted to $Y$, and form an extension of constant copies of one by constant copies of the other. Assume their rational first Chern class difference is block-scalar. Equal numerical types give zero discriminant, which misses the target. For a nonzero difference, its two RM weights are nonzero. Each corresponding line Atiyah contraction is nonzero and they are independent.
+
+If a nonsplit extension exists, the abelian index theorem and the restriction sequence force its coefficient line, minus the normal class, either to have mixed index two or to be the actual trivial line. In the mixed case the reverse maps vanish by cohomology, so they cannot cancel the diagonal obstruction. In the exceptional case the coefficient line is the actual normal line $L$. Write $p,q_r$ for the dimensions of the two constant multiplicity spaces and $r=p+q_r$. The two equations become
+
+$$
+e b_i=-(q_r/r)h_i^{\mathrm{diff}}I_p,\qquad
+b_i e=-(p/r)h_i^{\mathrm{diff}}I_{q_r}.
+$$
+
+Applying a linear functional of value one on the nonzero cohomological direction gives two nonzero scalar identity matrix products. Both multiplicity spaces must have the same dimension and the reverse map must be invertible. The original equation then forces $e$ to be the tensor of that one cohomological direction with an invertible matrix. The same extension cannot be proportional to two independent cohomological directions. In the exceptional case every successful one-direction extension is, after a constant basis change, a direct sum of the rank-two relation, up to a common line twist.
+
+Thus L032 excludes the entire two-level block-scalar ambient line-type family, even with arbitrary multiplicity, not all higher-rank graded bundles or general filtrations. Increasing the number of identical line components is not a new relational construction.
+
+The next executable construction problem is to choose actual higher-rank graded constituents $P,Q$ with target-compatible summed character, one common extension $e$, and two reverse maps $b_1,b_2$ satisfying the two diagonal systems and both upper residuals. Only after both projective partial operators exist do we test the actual residue pair, two full mixed characteristic classes, and six ordinary lifts. The [exact finite replay](https://github.com/grandchallenge/MATHSOLVE/blob/98f7932cbe8c240e9756585f5581978d8c5243d6/work_packages/HC_R021_P4_RELATIONAL_EXTENSION_REPLAY.py) checks the scalar and matrix composition identities and the control character, not the continuum lifting proof.
+
 ```text
 HC-R021: algebraic Weil component on the chosen deformation family
   -> Markman source and nonzero Weil projection           imported
@@ -468,7 +547,10 @@ HC-R021: algebraic Weil component on the chosen deformation family
   -> L027: exact coupled boundary equation               Solve
   -> L028: actual nonzero paired residues, split control Solve
   -> L029: stable ambient RM flatness obstruction         Solve
-  -> genuine RM residue realization / Route G            OPEN
+  -> L030: exact relative operator composition calculus   Solve
+  -> L031: genuine RM one-direction intrinsic control     Solve
+  -> L032: two-level line family excluded                 Solve
+  -> simultaneous genuine RM target / Route G             OPEN
   -> all-orders transport or an adequate alternative      OPEN
   -> algebraic Weil class on the target component         OPEN
 ```
@@ -483,7 +565,7 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 
 | Debt | Completion test |
 | --- | --- |
-| A3-MIX | Split residue realization L028 succeeds, but is not the target; L029 excludes the stated stable ambient mechanism. Construct an intrinsic genuine-RM bundle or another candidate outside L029 and test both full mixed classes |
+| A3-MIX | L031 realizes one direction with nonzero intrinsic boundary but wrong character; L032 excludes the two-level line family. Solve both relative extension systems of L030 for genuinely higher-rank terms, then test both full mixed classes |
 | A3-SIMPLE | Negative for the constructed family by L020; supply a substitute only if the applicable transport theorem requires simplicity |
 | A3-CM-MARK | Pointwise rational comparison supplied by L021; integral marking and global family coverage not claimed |
 | A2 | Establish the all-orders stability needed for algebraicity transport after positive first-order evidence |
@@ -491,7 +573,7 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 
 ## Trust quartet
 
-**Proved:** internally proved under the stated classical and source hypotheses: L012–L029, including the restricted constructions, six object-level lifts, nonsimplicity of the Serre family, rational-isogeny comparison, exact rank 22 for general-position Serre members, the incident-residue monad obstruction, the coupled residue criterion, positive split-control realization and the stable ambient RM exclusion. Checked: exact finite arithmetic and protected review/readback. Open: a different rank-20 object or separate equivariant route, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
+**Proved:** internally proved under the stated classical and source hypotheses: L012–L032, including the restricted constructions and six object-level lifts, nonsimplicity, rational-isogeny comparison, Serre and monad obstructions, coupled residue criterion, split-control realization, stable ambient RM exclusion, relative extension operator calculus, intrinsic one-direction control and two-level line-family exclusion. Checked: exact finite arithmetic and protected review/readback. Open: a different rank-20 object or separate equivariant route, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
 
 ## Challenge ladder
 
@@ -501,14 +583,17 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 | Exploration | Compute the trace of a commutator of finite matrices | Explain the exact contradiction over dual numbers when $c\ne0$ |
 | Fixture | Expand $D^2H,DH^2$ using the two blocks; replay the 122-piece example | Both rational coefficients agree, not merely a single degree |
 | Lemma candidate | Verify the normal determinant of an intersection of complementary divisors | Adjunction gives the required subcanonical condition |
-| Open direction | Transfer the residue realization to the genuine RM target via an intrinsic construction or a regime outside L029 | Identify the actual Atiyah class, exact character and all eight characteristic relations, or establish a new exact obstruction |
+| Open direction | Choose genuinely higher-rank graded terms with target-compatible character and one common extension relation | Solve both operator composition systems and upper residuals, then test actual residue and full characteristic classes, or prove a new exact obstruction |
 | Certification path | Package a precise claim and its dependencies for independent MATHCERT evidence when justified | No status promotion from CI or finite computations |
 
 ## First executable step
 
-The tested Serre, positive split monad and stable ambient-restriction mechanisms are excluded under their respective hypotheses. L028 gives a geometric split control, not a target solution. Construct a genuine-RM intrinsic bundle realizing compatible nonzero residues, potentially with nonzero common Koszul boundary, or investigate an ambient regime outside L029. Test its exact character, actual Atiyah class, two full mixed classes and six ordinary relations. Other supports and the distinct equivariant route remain open. A positive first-order result would still require all-orders transport and family coverage.
+L030 gives the exact relative extension calculus; L031 realizes a genuine RM one-direction control with nonzero conormal boundary, but the wrong character. L032 excludes two-level block-scalar line types with arbitrary multiplicity. Choose actual higher-rank graded constituents with target-compatible summed character, one extension and two reverse maps; solve both diagonal systems and upper residuals, then identify the actual residue pair and two full mixed and six ordinary relations. Other supports and the distinct equivariant route remain open. A positive first-order result would still require all-orders transport and family coverage.
 
 ## Bibliography and source audit
+
+- [L030–L032: relational extension calculus and genuine RM intrinsic control](https://github.com/grandchallenge/MATHSOLVE/blob/98f7932cbe8c240e9756585f5581978d8c5243d6/work_packages/HC_R021_P4_RELATIONAL_EXTENSION_REALIZATION.md); [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/98f7932cbe8c240e9756585f5581978d8c5243d6/work_packages/HC_R021_P4_RELATIONAL_EXTENSION_REPLAY.py).
+- Illusie, Atiyah–conormal square-zero lifting obstruction; explicit statement and proof in [Deformations of modules and of their morphisms, Theorem 3.10](https://openmaths.org/courses/cotangent-complexes-and-deformations-in-ringed-topoi/deformations-of-modules-and-of-their-morphisms.html). Imported obstruction formula, not independent certification of the extension-specific deduction.
 
 - [L028/L029: ambient residue realization and stable RM exclusion](https://github.com/grandchallenge/MATHSOLVE/blob/41ea6fc2a370f59ecf5140b8d5c86fc9677f318f/work_packages/HC_R021_P4_AMBIENT_RESIDUE_REALIZATION.md); [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/41ea6fc2a370f59ecf5140b8d5c86fc9677f318f/work_packages/HC_R021_P4_AMBIENT_RESIDUE_REPLAY.py).
 - Huybrechts–Lehn, *The Geometry of Moduli Spaces of Sheaves*, Theorem 5.1.6; Uhlenbeck–Yau, CPAM 39 (1986), S257–S293; Ambrose–Singer, Trans. AMS 75 (1953), 428–443. Imported stable-bundle and holonomy inputs.
@@ -527,6 +612,6 @@ The tested Serre, positive split monad and stable ambient-restriction mechanisms
 - [Arbitrary-multiplicity local obstruction L014](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_MULTIPLICITY_TRACE_OBSTRUCTION.md), [smooth-divisor defect obstruction L015](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_DIVISOR_DEFECT_OBSTRUCTION.md).
 - Eyal Markman, [Secant sheaves on abelian n-folds with real multiplication and Weil classes on abelian 2n-folds with complex multiplication, v1](https://arxiv.org/abs/2509.23079v1), historical source lock; [v2](https://arxiv.org/abs/2509.23079v2), concordance for Question 11.2.2 and Example 11.2.7, Lemma 11.2.8.
 - E. Arrondo, *A home-made Hartshorne–Serre correspondence*, Rev. Mat. Complut. 20 (2007), 423–443; imported classical construction.
-- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/41ea6fc2a370f59ecf5140b8d5c86fc9677f318f/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/41ea6fc2a370f59ecf5140b8d5c86fc9677f318f/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7429093490).
+- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/98f7932cbe8c240e9756585f5581978d8c5243d6/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/98f7932cbe8c240e9756585f5581978d8c5243d6/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7436052093).
 
-**Reader's next move:** use the split geometric realization and stable ambient exclusion in L028/L029 to design a genuinely intrinsic representative with compatible nonzero residues on the irrational RM source; determine its exact character, actual Atiyah class and all eight obstruction relations. Do not mistake an invariant Chern character for a deformable object.
+**Reader's next move:** use the relative extension equations of L030–L032 to construct a genuinely coupled higher-rank object; require the exact character, both operators with the same extension relation, actual residue data, and all eight characteristic relations. Do not mistake an invariant Chern character for a deformable object.
