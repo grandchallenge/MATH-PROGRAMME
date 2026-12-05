@@ -1012,7 +1012,7 @@ $$
 P=m^{-1}b_*
 $$
 
-is a comparison map integral at 2. Every Manin path on the level-$X_0$ curve lifts to the level-$X_1$ curve with the same upper-half-plane endpoints. Optimality and the odd isogeny then give surjectivity onto the actual integral elliptic lattice. The rational Hecke quotient isolates the newform, so the same map identifies the source lattice with the actual elliptic lattice. This is the reconstructed literal-2 comparison, not an invocation of Wuthrich's odd-prime integrality theorem.
+is a comparison map integral at 2. Every Manin path on the curve $X_0$ lifts to the curve $X_1$ with the same upper-half-plane endpoints. Optimality and the odd isogeny then give surjectivity onto the actual integral elliptic lattice. The rational Hecke quotient isolates the newform, so the same map identifies the source lattice with the actual elliptic lattice. This is the reconstructed literal-2 comparison, not an invocation of Wuthrich's odd-prime integrality theorem.
 
 If $q^*\omega=a\omega_f$, the de Rham trace sends $\omega_f$ to $(\deg q)/a$ times $\omega$ under $P$. That scalar can be even. It is retained in the map on both sides of the Betti/de Rham period identity, rather than inserted a second time as an arbitrary normalization of the input. For the actual connected real elliptic curve, the projected period has two equal coordinates $\Omega/2$ in the dual exchanged basis. A primitive input with odd coordinate sum has projected coordinates $v/2$ with $v$ odd. Their ratio is therefore $v/\Omega$. The explicit source path is the image of the path from zero to infinity under the matrix with rows $(1,0)$ and $(8,1)$. Its primitive plus-symbol value is odd, as checked in Section 16.
 
