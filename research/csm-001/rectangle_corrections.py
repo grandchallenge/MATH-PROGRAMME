@@ -4,6 +4,10 @@ from fractions import Fraction as F
 L4=-F(43,5184)
 P3=F(1,81)
 
+def up(x,scale=10**40):
+    x=F(x)
+    return F((x*scale).__ceil__(),scale)
+
 def leading_bound(N,modes,S,sqrt_bounds):
     p=len(modes);S=F(S);v=F(17,36)
     if N<6 or p<1 or S<0:raise ValueError("invalid leading correction")
@@ -19,6 +23,7 @@ def prepare(N,modes,cuts,S,sqrt_bounds,phase,old,previous,pair,distinct):
     data=distinct.setup(N,modes,cuts,F(1,2),S,sqrt_bounds,phase,old,previous,pair)
     if data is None:return None
     g,_,atoms,tail,b=data;p=g['p'];Q=g['Q'];S=F(S);v=g['v'];a=g['a'];A=g['A']
+    S=up(S);Q=up(Q);A=up(A)
     B=sqrt_bounds(S*g['B2'])[1]
     C=sqrt_bounds(Q)[1]/63
     # L2 in equilibrium of each residual CF term; integrate with Minkowski.
@@ -27,11 +32,11 @@ def prepare(N,modes,cuts,S,sqrt_bounds,phase,old,previous,pair,distinct):
            (7,A*B/N**2),
            (5,sqrt_bounds(S*(2*p)**3*Q)[1]/(300*N*N)),
            (6,C*B/(2*N*sqrt_bounds(N)[0]))]
-    low=sum(coef*sqrt_bounds(previous.radial_moment(p,j,a,sqrt_bounds))[1] for j,coef in terms)
+    low=up(sum(up(coef)*sqrt_bounds(previous.radial_moment(p,j,a,sqrt_bounds))[1] for j,coef in terms))
     # Tail of the leading Gaussian derivative polynomial beyond U.
-    lead_tail=phase.exp_upper(v*g['U2']/4)*(abs(L4)*Q*sqrt_bounds(previous.radial_moment(p,4,v/2,sqrt_bounds))[1]+P3*sqrt_bounds(S*2*p*Q)[1]*sqrt_bounds(previous.radial_moment(p,3,v/2,sqrt_bounds))[1])/N
+    lead_tail=up(phase.exp_upper(v*g['U2']/4))*(abs(L4)*Q*sqrt_bounds(previous.radial_moment(p,4,v/2,sqrt_bounds))[1]+P3*sqrt_bounds(S*2*p*Q)[1]*sqrt_bounds(previous.radial_moment(p,3,v/2,sqrt_bounds))[1])/N
     leading=leading_bound(N,modes,S,sqrt_bounds)
-    return g,low,lead_tail,phase.exp_upper(g['E']),atoms,b,leading
+    return g,low,up(lead_tail),up(phase.exp_upper(g['E'])),up(atoms),b,tuple(map(up,leading))
 
 def width(data,q,sqrt_bounds,previous):
     g,low,lead_tail,tail,atoms,b,leading=data;p=g['p']
@@ -39,12 +44,12 @@ def width(data,q,sqrt_bounds,previous):
     if p*T02<g['U2'] or not T0:return None
     # sqrt of 4(T0/pi)^p, with pi>3; half_power bounds outward.
     high=2*sqrt_bounds(previous.half_power(T02/9,p,sqrt_bounds))[1]*tail
-    return T02,low+high+lead_tail,7*b/(sqrt_bounds(g['v'])[0]*T0),atoms,sum(leading)
+    return T02,up(low+high+lead_tail),up(7*b/(sqrt_bounds(g['v'])[0]*T0)),atoms,sum(leading)
 
 def box_parts(data,w,R,r,sqrt_bounds,phase,previous):
     p=data[0]['p'];T02,residual,crossing,atoms,leading=w
     density=previous.half_power(2*R,p,sqrt_bounds)*residual
-    outside=4*p*phase.exp_upper((R-r)**2/2)+24*p/(T02*r*r)
+    outside=up(4*p*phase.exp_upper((R-r)**2/2))+up(24*p/(T02*r*r))
     return leading,density,outside,crossing,atoms
 
 def choose(N,modes,cuts,S,grid,sqrt_bounds,phase,old,previous,pair,distinct):
