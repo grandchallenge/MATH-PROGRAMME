@@ -14,4 +14,10 @@ $$
 
 The class is nonzero by testing against a compact function equal to one near the joined point. The old joined projector must fix it. If an all-overlap product had the disjoint-union-of-input-partitions rule for every independent product, the same input would have zero joined projection, since it is a product of two singletons. Even-slot averaging leaves this input fixed, and Wick corrections do not affect its top arity. Thus those two specifications cannot hold together in the enlarged actual algebra. The previously proved separated partition maps, the original actual-family inclusion and collision-sensitive tests retain their scopes. This rules out one proposed universal label rule without asserting the failure of every possible enriched projection.
 
+
+| Reader evidence | Exact identity |
+| --- | --- |
+| Reader source cut | c07054d85323b0d940c25a42bbdadd50980ccfbd |
+| Forty-five-page reader PDF SHA-256 | 24c3cae4dde2ee7580ae358d95c8e8b372e25fde82019338287bbb089499386d |
+
 The partition-sensitive comparison on added terms and the enlarged derived relative product remain open. The old unconditional liquid support comparison retains its separate status. The review is distinct same-system criticism. The public guide uses the isolated, unpinned Windows evidence environment and external caches.
