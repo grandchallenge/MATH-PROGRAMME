@@ -751,8 +751,8 @@ The inverse-heat factor cancels viscosity as before. This equation is justified 
 At a differentiability time and any maximizing point and labels, write $q=Z/|Z|$. Then
 
 $$
-\mathcal A_\lambda'=\operatorname{Re}(\bar q\cdot F),\qquad
-\operatorname{Re}(\bar q\cdot\partial_j Z)=0.
+\mathcal A_\lambda'=\Re(\bar q\cdot F),\qquad
+\Re(\bar q\cdot\partial_j Z)=0.
 $$
 
 The first equality follows because the fixed maximizing response touches the envelope from below at that instant, so their derivatives coincide. The second is stationarity at the spatial maximum. We never differentiate a maximizing point, orientation or scale label. Tangential forcing, including common phase and norm-preserving polarization rotation of the response, has zero radial contribution.
@@ -768,7 +768,7 @@ $$
 At any maximizer $x$, subtract the spatially constant vector $b=v(t,x)$ inside the stress. The resulting force differs from $F$ by $b\cdot\nabla Z$, whose radial part vanishes at the maximum. The low-low tensor has Fourier support below $4\kappa$, disjoint from the filter. Therefore the exact radial equation is
 
 $$
-\mathcal A_\lambda'=\operatorname{Re}[\bar q\cdot(F_{\rm mix}+F_{\rm low})],
+\mathcal A_\lambda'=\Re[\bar q\cdot(F_{\rm mix}+F_{\rm low})],
 $$
 
 where
