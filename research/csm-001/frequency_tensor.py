@@ -19,6 +19,23 @@ def strip_geometry(N,modes,g,beta,sqrt_bounds,phase,up):
     if p*T02<g['U2']:return None
     return dict(g,E=min(F(17,18)*N*mean,g['v']*N/(4*p)),T02=T02,mean=mean,alias=eps)
 
+def spin_spectrum(row,cos_bounds):
+    """Reuse exact cosine enclosures across all residues and spectral indices."""
+    N=len(row)
+    if N<2 or sum(row)!=0:raise ValueError("canonical spin covariance row required")
+    @lru_cache(None)
+    def cosine(k):return cos_bounds(N,k)
+    @lru_cache(None)
+    def spec(k):
+        k=k%N
+        if k==0:return F(0)
+        z=F(0)
+        for i,c in enumerate(row):
+            l,h=cosine(min(k*i%N,(-k*i)%N))
+            z+=c*(h if c>=0 else l)
+        return max(F(0),z)
+    return spec
+
 def pair_spectral(N,spec,sqrt_bounds):
     """Exact harmonic coefficients of cubic tensors for first/second cosine.
     spec(k) must upper-bound the nonnegative spin covariance spectrum.
