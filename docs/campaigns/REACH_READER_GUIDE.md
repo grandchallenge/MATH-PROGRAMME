@@ -514,7 +514,9 @@ This is a calculation with products. The separate linear Weiss proof uses a cove
 
 The original liquid support test asks whether a global answer can be represented inside one bounded support stage. It organizes the data into columns. Each column can be corrected on its own. The global comparison requires a correction that changes only finitely many columns at each stage.
 
-![Two views of the support test. One entry in their shared rows moves from column 2 to column 3, so the change uses two columns. The later view adds two rows.](../assets/reach/liquid-support-coordinate-views.png)
+[![Two views of the support test. One entry in their shared rows moves from column 2 to column 3, so the change uses two columns. The later view adds two rows.](../assets/reach/liquid-support-coordinate-views.png)](../assets/reach/liquid-support-coordinate-views.png)
+
+*A finite illustration of the restriction rule. The two views differ in columns 2 and 3 on their shared rows.*
 
 In the illustration the shared rows differ in just two columns. The proof arranges this kind of finite difference across an uncountable chain of stages. A single global correction would have to place nonzero entries in uncountably many rows. The requirement of finite column changes at each stage forces such a correction to account for only countably many rows.
 
