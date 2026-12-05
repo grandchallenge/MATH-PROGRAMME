@@ -65,7 +65,7 @@ Input $\alpha=1/3$; operation checks the elementary criterion $\int_0^1t^{-\beta
 
 ## From the river to the critical scale
 
-**Research edition · 5 December 2026 · L5-51.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results include scalar and geometric models and, at L5-51, a sufficient coherence theorem for actual whole-space Navier–Stokes. Deriving its hypotheses from selected dynamics remains open. No global regularity, finite-time breakdown, or certification claim is made.
+**Research edition · 5 December 2026 · L5-52.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results include scalar and geometric models a sufficient coherence theorem for actual whole-space Navier–Stokes, and an exact moving-probe loss-charge dichotomy for Leray–Hopf dynamics. Controlling the destructive stress on selected episodes remains open. No global regularity, finite-time breakdown, or certification claim is made.
 
 For the complete mathematical development, including the estimates, the smooth compression construction and their exact sources, read [Where does the compression go?](NS_CI_001_PACKET_DYNAMICS.md). This guide is its accessible companion, not a replacement for the full derivation.
 
@@ -249,6 +249,36 @@ The proof includes smooth, finite-energy whole-space examples satisfying uniform
 
 The central problem has therefore sharpened. **Can we replace the small global interference condition by a local, signed interference bound along a moving frequency probe?** Transport by lower modes should not be counted as destruction of the packet. Distortion and destructive interference must either be controlled, or shown to incur another physical charge. The [full mathematical development](NS_CI_001_PACKET_DYNAMICS.md#10-l5-51-coherence-in-the-actual-whole-space-equation) explains the two geometric mechanisms, the nonlinear stability proof, and this remaining selection problem.
 
+### Follow the wave rather than watch a fixed point (L5-52)
+
+A strong wave can pass a stationary observer and appear to vanish. Ordinary viscous decay can also be confused with interference. L5-52 creates an observer that moves with the far-low velocity and compensates for the linear viscous attenuation of a fixed frequency band. The compensation acts only within a smooth annular filter and over one viscous time, so its norm is uniformly bounded.
+
+Let $C(t)$ be the signed amplitude registered by the observer, initially $A>0$. The moving centre is $X(t)$ and the probe $\phi_\lambda(t,x)$ is divergence-free. Directly from the weak Navier–Stokes equation,
+
+$$
+C'(t)=\int (u-\dot X)\otimes(u-\dot X):\nabla\phi_\lambda\,dx.
+$$
+
+Pressure, uniform transport and linear diffusion no longer appear as independent loss terms. Low-frequency interactions whose combined frequencies cannot reach the observed band cancel exactly. What remains is a signed nonlinear stress, containing at least one velocity component with frequency comparable to or greater than the observed frequency.
+
+Call the local root-mean-square amplitudes of this high component and the intermediate-frequency component $B_H$ and $B_M$. Their weights decay away from the moving observer over a distance of order $\lambda^{-1}$. With a suitable far-low cutoff justified by the energy bound, the actual equation forces one of two outcomes for a sufficiently large normalized initial amplitude $R=A/(\nu\lambda)$:
+
+- If the readout remains above half its initial value for one viscous time $1/(\nu\lambda^2)$, an actual physical shell stays activated and the selector charge is at least $c/\nu$.
+- If the readout first falls to half its initial value at $t_1$, the mixed stress charge satisfies
+
+$$
+K([t_0,t_1])=
+\int_{t_0}^{t_1}B_H(B_H+B_M)\,dt\ge c\nu R.
+$$
+
+The second cost is independent of the length scale when the normalized amplitude is held fixed. This is a necessary charge for loss of this observation, not necessarily the destruction of the entire wave. Its phase or polarization might have rotated, or it might have transferred to another frequency or location.
+
+**What has changed:** no global Fourier alignment or small residual is required for this alternative. The exact equation supplies the stress identity and a quantitative loss charge. **What remains open:** the new stress charge is not known to be summable from the A2 and Leray budgets. The global dissipation estimate still allows it to become large at increasingly fine scales, and invoking finiteness of the very critical integral we seek would be circular.
+
+The [full mathematical development](NS_CI_001_PACKET_DYNAMICS.md#11-l5-52-a-moving-probe-for-the-actual-nonlinear-stress) gives the weak-equation justification, spectral cancellation, cutoff choice and budget comparison. The next challenge is to distinguish harmless changes of the observer's readout from genuinely destructive interference, and control or charge the latter across selected episodes.
+
+
+
 
 
 For the exact hypotheses and derivations, including the finite positive-time reconstruction constants, the angular-length proof, the signed envelope, and the smooth escape construction, continue to [Where does the compression go?](NS_CI_001_PACKET_DYNAMICS.md).
@@ -298,4 +328,4 @@ Finite scalar checks are independently replayable. The real PDE theorem would re
 
 ## 8. First executable step
 
-Construct a localized moving frequency probe for the selected physical velocity. Separate the transport of its centre from actual changes in phase and signed amplitude; derive a scale-independent persistence bound, or an exact obstruction to the proposed local criterion. The existing global initial-coherence theorem does not establish selected extraction or episode packing. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.
+Refine the moving annular probe to account for harmless changes of phase and polarization, or estimate its signed destructive stress after separating near-active and strict-high interactions. The completion test is a new charge or bound for the actual selected velocity compatible with the A2 and Leray budgets. The local mixed stress charge is not yet summable, and episode packing remains open. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.
