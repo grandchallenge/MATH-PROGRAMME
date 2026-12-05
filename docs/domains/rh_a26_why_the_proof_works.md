@@ -510,6 +510,18 @@ The remaining rank identity is approached through the source's regular-cell symm
 
 That limiting comparison is the remaining obstruction. Positivity and symmetry alone do not imply rank one. The audit now isolates the tail-integral majorants, regularized averaging and normalization identities required to complete this implication.
 
+#### Why the regularized integral has the right value
+
+The [regularization reconstruction (Forge #696)](https://github.com/grandchallenge/MATHFORGE/pull/696) explains how to compare the orbital norm with the group pairing without interchanging divergent integrals.
+
+First introduce a compact dilation average. Two integrations by parts in each dilation variable replace the oscillating phase by an absolutely integrable expression, provided the specified flag-volume majorant is integrable. Averaging over character parameters then gives the same result as the unfolded orbital norm. Fatou's lemma bounds the norm at every positive parameter, not just almost everywhere. Dilation continuity of the coefficient functions removes the remaining exceptional parameter set.
+
+$$
+\beta_\tau(F,F')=\beta_{\infty,\tau}(F,F').
+$$
+
+This is an equality under the stated majorant and measure-normalization premises. The proof reconstructs the scalar tail bounds and the flag-translation identities needed to assemble the majorant. The remaining task is to connect those scalar bounds to the exact group and unipotent flag minors by the source's one-step geometric recursions. The rank-one Bessel conclusion is not yet unconditional.
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
