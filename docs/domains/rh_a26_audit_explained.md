@@ -1954,7 +1954,76 @@ The words are from a fixed real Lie algebra basis, including the empty word. The
 
 Apply the same construction to the reference packet from section 63. Proportionality by the source BesselMultOne theorem now transfers weighted integrability and the compact reproducer. This step is conditional: #660 identified the source UniqGap route through OrbitMult.uniq_of but explicitly retained independent stMFix, bounded, CutLim, decay and smooth-density obligations. Those are not discharged by the projector proof. The finite product of local L2 masses is one up to the specified positive finite quotient factor, hence each local mass is positive and finite. Global reproduction splits into local reproduction up to nonzero scalars; the local Hilbert projection identity forces each such scalar to be one. The earlier frame and Cayley changes transfer the weighted norms and kernels, with their Haar factors. Tonelli on the specified product quotient gives the global estimate, and Bochner Fubini transfers compact reproduction. This removes the BesselOfW dependency of that implication, but not the independent uniqueness or arithmetic section dependencies. No unconditional WuDecayOfGap, FoldOK or certification claim is made.
 
-**Present mathematical boundary:** `RH_A26_BESSEL_MULT_ONE_AND_ARITHMETIC_SECTIONS_OPEN`. Independently reconstruct Bessel multiplicity one in the actual gap regime, then LatCount, OmCover and SinfSection. Retain the separate stronger DecInf/DecLow and period identities where required elsewhere in the chain.
+## 65. The positive kernel and regular-cell symmetry
+
+The [source-locked reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/692) matches 49 original files and separates uniqueness for the actual reproduced L2 functions from the stronger statement for all smooth Bessel maps. For orbit vectors u and v define the absolutely convergent period operator
+
+$$
+T(u,v)=\int_S\langle v,\sigma(s)u\rangle\rho(s)^*\,ds.
+$$
+
+The established coefficient decay and quadratic subgroup chart dominate this integral locally uniformly on pairs of orbit vectors. Adjoint and Haar changes give its Hermitian symmetry and covariance. With the same formal degree d as the previous section, put $K(x,y)=dT(\sigma(x)w,\sigma(y)w)$. Each column $K_y\eta=K(\cdot,y)\eta$ is an actual continuous, reproduced, square-integrable function by the packet construction. Unfolding absolute reproduction of W and using inversion in S proves
+
+$$
+\begin{aligned}
+W(x)&=\int_{S\backslash G}K(x,y)W(y)\,d\nu(y),\\
+\langle K_x\eta,W\rangle_{L^2}&=\langle\eta,W(x)\rangle.
+\end{aligned}
+$$
+
+In particular,
+
+$$
+\langle\eta,K(x,y)\xi\rangle
+=\langle K_x\eta,K_y\xi\rangle_{L^2}.
+$$
+
+These scalar coefficients form positive semidefinite Gram matrices. The columns detect every reproduced function, and at least one is nonzero by the established nonvanishing. Vanishing of all two-by-two minors is equivalent to multiplicity at most one for this space, by equality in Cauchy-Schwarz followed by the evaluation identity. Compactly smoothed orbit vectors approximate the required period coefficients: joint continuity and a compact-uniform absolute subgroup majorant justify Fubini and passage to the orbit limit. Hilbert-space convergence alone would not suffice for this step.
+
+The general smooth-vector extension leaves are also separated out. Finite Lie derivative seminorms give a bounded linear map on a finite derivative graph; extend to its closure and precompose with orthogonal projection to obtain the finite derivative factorization. For smooth cyclic density, first smooth by a compact approximate identity, then approximate the vector in Hilbert norm, then approximate its compactly supported orbit integral by finite sums in each required derivative seminorm. The cutoff argument uses derivatives of a compact ambient bump scaled by R; nonempty cutoff derivatives vanish at the origin. Dominated convergence gives the required derivative convergence under the source L1 coefficient and bounded-orbit hypotheses. Those hypotheses themselves are not asserted here.
+
+For the regular-cell argument, choose a middle Hermitian frame E taking the last negative unit vector to the normalized z. In that frame set
+
+$$
+b(g)=E\overline{E^{-1}gE}E^{-1},
+\qquad \theta(g)=b(g)^{-1}.
+$$
+
+The automorphism b preserves the subgroup data and its Haar measure by involutivity; theta is an anti-involution. Diagonal scaling of paired flags normalizes the nonzero simple-root coefficients, after which the purely imaginary standard coefficient gives character invariance under theta. For a regular cell with complex middle parameter d0 of modulus greater than one, the middle two-direction block is
+
+$$
+\begin{pmatrix}
+-\overline{d_0}&\sqrt{|d_0|^2-1}\\
+-\sqrt{|d_0|^2-1}&d_0
+\end{pmatrix}.
+$$
+
+This preserves the Hermitian form of signature (1,1), and its complex conjugate is its inverse. Together with the outer paired swaps it gives a theta-fixed representative. The compact subgroup U fixing the positive boost direction commutes with that representative. In the adapted frame, if a unitary block M is diagonalized by V and a is the real fixed direction, let x be V-star times a. Choose each phase p to be the conjugate of the corresponding x divided by x, using one for a zero coordinate. The unitary conjugator is
+
+$$
+L=\overline V\,\mathrm{diag}(p_j)V^*.
+$$
+
+It fixes a and conjugates M to its transpose. Thus theta sends each compact element to a conjugate by an element of U, not just by an unrestricted compact element.
+
+Under absolute orbital integrability, the involution and exchange of subgroup variables change the compact matrix factor from pi(h) to pi(theta(h)) with the same scalar factor. Both orbital operators commute with pi(U). If Y is their difference, trace cyclicity gives
+
+$$
+\mathrm{tr}(Y^*\pi(\theta(h)))=\mathrm{tr}(Y^*\pi(h)).
+$$
+
+Integration yields $\mathrm{tr}(Y^*Y)=0$. This proves equality of the operator integrals without assuming scalarity. Compact covariance transports the identity to the regular section. The exceptional boundary circle has measure zero, so the identity gives the weighted beta symmetry once the source absolute integrability condition JCont is established.
+
+Finally the ordinary group coefficient integral is evaluated by Schur orthogonality, with absolute double-subgroup integrability following from the product of the two absolute period integrals. The conjugate-representation dichotomy gives either orthogonality or an antiunitary swapping coefficient vectors. If the source limit bridge identifies beta with a nonzero multiple of betaInf and betaInf with that unregularized integral, the symmetry transfers to products of period operators. Compact Schur orthogonality then yields either zero or a separability identity of the form
+
+$$
+\kappa(A,B)\overline{\kappa(E,F)}
+=\alpha(A,F)\gamma(B,E).
+$$
+
+Fix a nonzero entry on the left and divide: the scalar period matrix is an outer product, giving the requisite minors. This last implication is conditional. No claim that the regularized-limit hypotheses follow from Schur orthogonality is made.
+
+**Present mathematical boundary:** `RH_A26_BESSEL_BETA_LIMIT_BRIDGE_OPEN`. Independently reconstruct XiExists, LemmaBFromXi, StepRegBound/StepRegAverage, StBetaInf and JCont with the actual kernels, coefficient classes and gap estimates. Then apply the rank-one criterion. General Bounded and DecInf remain separate where required; the actual reproduced L2 route bypasses them. LatCount, OmCover and SinfSection remain downstream. No certification or new original-source Lean replay is claimed.
 
 
 
