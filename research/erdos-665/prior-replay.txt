@@ -1,0 +1,20 @@
+=== erdos665_concurrency.py ===
+PG(2,2): 17 odd subsets passed
+PG(2,3): 19 odd subsets passed
+PG(2,5): 31 odd subsets passed
+PG(2,7): 79 odd subsets passed
+PG(2,11): 56 odd subsets passed
+PG(2,13): 58 odd subsets passed
+PG(2,17): 62 odd subsets passed
+PG(2,19): 64 odd subsets passed
+PG(2,23): 68 odd subsets passed
+Total geometric cases: 454; 498 symbolic-moment counterfixtures passed
+q=15 valid moments+congruence: (226, 450, 420, 280) mutated: (226, 450, 420, 279)
+=== erdos665_local_relaxation.py ===
+q=15, modulus=27, dimension=241, non-Boolean entries=54903: all identities passed
+q=15, modulus=125, dimension=241, non-Boolean entries=57834: all identities passed
+q=15, modulus=3375, dimension=241, non-Boolean entries=58079: all identities passed
+=== erdos665_partial_incidence.py ===
+q=15, modulus=27: both Gram equations, both sum equations, 3615 prescribed Boolean entries and degree-two arc verified; non-Boolean entries=50370
+q=15, modulus=125: both Gram equations, both sum equations, 3615 prescribed Boolean entries and degree-two arc verified; non-Boolean entries=54033
+q=15, modulus=3375: both Gram equations, both sum equations, 3615 prescribed Boolean entries and degree-two arc verified; non-Boolean entries=54455
