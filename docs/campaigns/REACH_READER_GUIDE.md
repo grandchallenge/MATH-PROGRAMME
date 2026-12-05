@@ -510,6 +510,16 @@ Yes. Take the quantum calculations available on each local region and identify w
 
 This is a calculation with products. The separate linear Weiss proof uses a cover that puts every finite tuple of field positions in one member. The proof of the algebra calculation uses the simple pattern of intersecting intervals on the line. [Proof of multiplicative gluing](https://github.com/grandchallenge/MATH-PROGRAMME/blob/a75b1ee87fc988efa880bb925d821f9c80a95b9a/research/condensed-qft/EXT-015/COLLISION_MOMENT_MULTIPLICATIVE_DESCENT_UC261.md)
 
+### Can a narrower probe expose a failed lift?
+
+Hold one point source at zero and slide a second past it. Each input is allowed. Their product at a single setting also makes sense. The harder question is whether one allowed formula can describe the whole motion while respecting the rule for negligible errors.
+
+[![A narrow test window centred at zero separation sees the two sources when they coincide. At a nearby setting the point representing their separation lies outside the same window.](../assets/reach/moving-point-collision.png)](../assets/reach/moving-point-collision.png)
+
+*The window is chosen after the proposed formula gives its bounds. It distinguishes the exact collision from an arbitrarily close separation.*
+
+Every proposed formula has a bound on how fast its collision term can change. We can move the second source too little for that term to change appreciably, then use a test narrow enough to tell the two settings apart. The whole product changes by one unit under that test. A sufficiently fine Gaussian probe detects the discrepancy for each proposed formula. How fine it needs to be can depend on the formula. [Proof with shrinking probes](https://github.com/grandchallenge/MATH-PROGRAMME/blob/ab5b3a672ee66239fe9194abd6889e6419ad8943/research/condensed-qft/EXT-015/OVERLAPPING_DELTA_PATH_SOURCE_OBSTRUCTION_UC276.md)
+
 ### How can every column agree while the whole comparison fails?
 
 The original liquid support test asks whether a global answer can be represented inside one bounded support stage. It organizes the data into columns. Each column can be corrected on its own. The global comparison requires a correction that changes only finitely many columns at each stage.
