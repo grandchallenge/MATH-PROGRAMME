@@ -460,6 +460,34 @@ The packet can therefore be normalized. The absolute bound controls the joint in
 
 It remains to identify the given local automorphic function with a Bessel map and then transfer the weighted bounds across places. A normalized reference packet is not by itself the required global arithmetic estimate.
 
+### B continued. Why the given Bessel function belongs to the representation
+
+The [projector reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/691) identifies the given local function, rather than only constructing a reference packet. It uses a shorter argument than the original infinitesimal-decay route.
+
+Let w be a unit vector of the lowest compact type of the discrete-series representation sigma. Its formal-degree kernel is
+
+$$
+P(g)=d_\sigma\overline{\langle w,\sigma(g)w\rangle}.
+$$
+
+This kernel is absolutely integrable in the actual large-gap regime. Schur orthogonality implies the convolution identity
+
+$$
+P*\delta_t*P=\langle w,\sigma(t)w\rangle P.
+$$
+
+Here the point mass at t represents translation by t. The convolution operator is a projection. It selects the lowest-vector line in each copy of the representation, not necessarily a single line in the entire quotient space. That distinction is the multiplicity question.
+
+The given square-integrable function W is already reproduced by P. Its translates therefore have the same Gram matrix as the translates of w, up to the factor $\|W\|_2^2$. Matching these two sets of translates extends to a bounded representation embedding. Local Sobolev estimates make evaluation at a point legitimate on smooth vectors of that embedding, even though evaluation is not continuous on arbitrary square-integrable functions. This gives a Bessel map B with
+
+$$
+W(x)=B(\sigma(x)w).
+$$
+
+The normalized reference packet has the same kind of Bessel map. If the two maps are proportional by the source multiplicity-one theorem, the given function inherits the reference packet's weighted integrability and compact reproducing kernel. The finite product over real places then inherits the global weighted estimate through the quotient product formula.
+
+The distinction matters for the audit: the identification of W is reconstructed without the source's general infinitesimal-decay estimate, but an independent reconstruction of multiplicity one still requires the analytic leaves identified earlier. We retain that theorem as an input rather than silently treating it as established. The remaining arithmetic counting and section estimates are also separate.
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
@@ -513,7 +541,7 @@ For any hypothetical zero with real part $\beta>1/2$, choose $1/2<\theta<\beta$ 
 
 The mechanisms above are documented in protected MATHFORGE records. In particular, the finite-field density formula, discriminant gluing classification, symmetry-weighted mass transfer, scalar error algebra, frame dimension inequality and conditional derivative contradiction have conventional mathematical derivations. The numerical checks accompanying them are supplementary diagnostics, not proof of a universal theorem.
 
-The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the quantitative Bessel nonvanishing, differential-density, orbit-decay and coefficient-cap estimates, Bessel packet nonvanishing, multiplicity-one, chart and arithmetic section inputs underlying the reconstructed weighted-decay and absolute-convergence implications, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
+The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the differential-density, orbit-decay and coefficient-cap estimates, multiplicity-one and arithmetic section inputs underlying the reconstructed weighted-decay and absolute-convergence implications, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
 
 ## What GCL has actually checked
 
