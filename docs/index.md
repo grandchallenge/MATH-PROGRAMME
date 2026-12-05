@@ -8,8 +8,8 @@ hide:
   <div class="home-hero__inner">
     <p class="home-hero__eyebrow">Grand Challenge Labs · Research in mathematics</p>
     <h1>Mathematics Programme</h1>
-    <p class="home-hero__thesis">Investigating difficult mathematical questions through proof, computation and formal verification.</p>
-    <p class="home-hero__summary">Explore the questions we pursue, the results we can support, and the obstacles that stand between a promising idea and a theorem.</p>
+    <p class="home-hero__thesis">The enduring purpose of mathematical inquiry is not merely to establish what is true, but to discover the structures that make truth necessary.</p>
+    <p class="home-hero__summary">Investigating difficult mathematical questions through proof, computation and formal verification. Explore the questions we pursue, the results we can support, and the obstacles that stand between a promising idea and a theorem.</p>
     <div class="home-hero__actions">
       <a class="home-action home-action--primary" href="#mathematical-developments">Recent mathematical developments</a>
       <a class="home-action" href="erdos/">Erdős Compendium</a>
