@@ -1,0 +1,5 @@
+# EXT-015 follow-on / UC250 — critical review of the observed pair diagonal
+
+**Verdict.** ACCEPT [UC249](PAIR_DIAGONAL_QUANTUM_GAUSSIAN_CLASSES_UC249.md) at 1dc43ba40fae9afedcf67d12ae438759149c229d, proof blob b53ce47dfd74057217692940e0340e09af4d5ab1. Distinct non-author logical review in the same Codex system. All eight frozen dependencies match and the whitespace check passes.
+
+The genuine pair contractions are finite regulated derivatives at the normal origin times center masses. Rapid center observations give rapid scalar masses, so both Wick operators descend to the retained vacuum. The Wick exponential on this weight has its stated triangular inverse. The invariant squarefree quotient gives the cubic center derivative since the sum of the two normal formal derivatives has square twice their product. The finite polynomial comparison preserves the joint admissible Gaussian relation. The compact cubic primitive has a vanishing tail after subtracting the three center moments, and the cutoff operations preserve the observed relation. The three pair classes and the actual scalar survive; no higher-weight Wick or product closure is used.

@@ -8,11 +8,17 @@ The Navier–Stokes equations describe the movement of fluids, including water a
 
 GCL studies a narrower test involving the size of a solution over time. Even a successful estimate for that test would need further reasoning before it settled the general smoothness problem.
 
-**What remains uncertain:** the central three-dimensional problem is unsolved. Results about related equations or computer simulations cannot automatically be transferred to the exact Navier–Stokes equations.
+**What remains uncertain in this campaign:** the distinct unforced critical-integrability question is open. Results about related equations or computer simulations cannot automatically be transferred to the exact Navier–Stokes equations.
 
 ## Detailed research record
 
-**Accessible research guide:** [NS-CI-001 Research Guide](NS_CI_001_RESEARCH_GUIDE.md)
+**Accessible research guide:** [NS-CI-001 Research Guide](NS_CI_001_RESEARCH_GUIDE.md) · **Full mathematical development:** [Where does the compression go?](NS_CI_001_PACKET_DYNAMICS.md)
+
+### Current frontier · 4 December 2026
+
+The L5 programme has established an exact compression ledger in a conditional moving-packet model. Higher-frequency damping can stay large while mass escapes every fixed frequency band; the latest L5-49 result constructs this obstruction within smooth coupled characteristic dynamics, not merely an abstract distribution. Even bounded transport speed and a small phase source do not prevent it. This is not a whole-space Navier–Stokes counterexample.
+
+The next question is whether the escaping frequency itself pays a scale-independent cost. A finer scale and a shorter residence time can balance in the squared-wavenumber integral, but only if a physical frequency block actually exceeds the activation threshold. The full exposition traces the geometric estimates, the limitations of absolute strain, and the signed damping envelope leading to this frontier. The restricted A2 theorem and the universal estimate remain open; certification is interface-only.
 
 
 !!! info "Research surface authority"

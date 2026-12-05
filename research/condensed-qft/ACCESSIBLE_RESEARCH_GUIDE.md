@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC228, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC261, 4 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -248,6 +248,30 @@ A hidden coordinate can carry information that a later Wick step needs. The tota
 The same hidden Gaussian record supports the actual Wick factors when a hidden separation varies smoothly and nonlinearly. The proof includes tangencies. It also exhibits a rapidly decreasing scaled profile that sees an oscillation lost to the same-scale Gaussian. A finer Gaussian observation serves as a separate sufficient record for that broader class of profiles. [Nonlinear hidden Wick factors](EXT-015/NONLINEAR_HIDDEN_WICK_OBSERVATION_UC225.md)
 
 Testing every physical slot with a moving Gaussian gives an associative Wick product and the square-zero quantum differential at all formal weights. The composition works with overlapping supports when the input coordinates are independent. A hostile example shows why forcing the source coordinates to coincide exactly is a different operation. [Gaussian-tested quantum algebra](EXT-015/GAUSSIAN_TESTED_QUANTUM_ALGEBRA_UC228.md)
+
+The Gaussian-tested model also has completed Weiss descent. Compact source pieces can be localized in every finite arity. Their overlaps recover the global record through the split weight completion, and the empty region carries the retained scalar vacuum. The ordinary smooth parameter rows have the corresponding fixed-test differentiable comparison. [Completed gluing](EXT-015/COMPLETED_WEISS_GAUSSIAN_TESTED_UC231.md)
+
+Auxiliary Gaussian observations of progressively finer widths recover the original full weak rapid law. A compatible sequence represents one actual source exactly when it has common supports, testing orders and growth exponents row by row. The unrestricted limit is larger. [Bounded observation towers](EXT-015/BOUNDED_GAUSSIAN_OBSERVATION_TOWER_UC234.md)
+
+At each auxiliary Gaussian width, compact primitives show that the invisible differences are exact under the quantum differential. Every tested observable complex therefore has the same quantum cohomology as the original compact graph. The full tower still distinguishes more raw records than one width can distinguish. [Compact primitive comparison](EXT-015/GAUSSIAN_TESTED_QUANTUM_COHOMOLOGY_UC237.md)
+
+For two opens of the line, the actual derived Wick product over the algebra on their intersection gives the algebra on their union. This follows from the componentwise affine moment model and the acyclic interval overlap graph. When the intersection is empty the common base is the actual vacuum with one shared quantum variable. [Multiplicative excision](EXT-015/MULTIPLICATIVE_EXCISION_GAUSSIAN_WICK_UC240.md)
+
+On a single connected interval, the actual map from the older controlled histories to the ambient graph sends each collision block to its joint affine moments. Once the scalar coefficients are matched, the excess partition classes are the entire fibre. An explicit pair-diagonal difference is visible at every Gaussian width but is a boundary in the ambient quantum complex. [Comparison of older collision classes](EXT-015/OLDER_COLLISION_CLASSES_AMBIENT_COMPARISON_UC243.md)
+
+At a prescribed true collision, Gaussian observations can recover the center observation of every finite normal jet coefficient. Compact tests dual to the normal Gaussian derivatives isolate the coefficients with fixed testing losses. A thin smooth layer can agree with a true pair jet modulo ambient rapid errors, so the extraction needs the prescribed collision sector. [Finite normal jet extraction](EXT-015/FINITE_NORMAL_JET_GAUSSIAN_OBSERVATION_UC246.md)
+
+The true pair diagonal at total weight two retains all three center moment classes at each auxiliary width. Its actual Wick maps into the scalar vacuum preserve the separate observation relation. [Observed pair-diagonal comparison](EXT-015/PAIR_DIAGONAL_QUANTUM_GAUSSIAN_CLASSES_UC249.md)
+
+A marked Wick contraction deletes its two labels from the actual retained partition. This gives the crossing of two true pairs, and the same argument gives all unary Wick operations and legal separated Wick composition on the separately observed images. [Partitionwise Wick descent](EXT-015/PARTITIONWISE_GAUSSIAN_WICK_CONTRACTION_UC252.md)
+
+In the old joint center graph the compact primitive preserves normal regularity for each pair of distinct centers. The moment comparison therefore descends separately in every genuine Gaussian-tested collision partition and preserves the full quantum cohomology at every weight. [All collision moments](EXT-015/PARTITIONWISE_GAUSSIAN_MOMENT_COMPARISON_UC255.md)
+
+Smooth compact joint center kernels over the actual vacuum yield an explicit cochain model closed under overlapping products after Wick transport. Its inclusion preserves the complete collision moment cohomology and the existing separated products on all physical opens. [Overlap-closed collision model](EXT-015/OVERLAP_COHOMOLOGY_SMOOTH_CENTER_CORE_UC258.md)
+
+The overlap model satisfies the derived relative product over the true intersection algebra and the derived algebra Čech comparison of any ordinary physical cover. Every collision-block generator occurs in the component incidence calculation. This algebra gluing uses products and differs from the linear Weiss augmentation. [Full collision-moment gluing](EXT-015/COLLISION_MOMENT_MULTIPLICATIVE_DESCENT_UC261.md)
+
+
 
 
 

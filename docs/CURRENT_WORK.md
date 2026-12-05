@@ -91,11 +91,11 @@ The REACH study uses liquid mathematics to retain collision data in a renormaliz
 
 ### The mathematics of fluid flow
 
-The Navier–Stokes equations describe fluid motion. A major unresolved question is whether their three-dimensional solutions can develop singularities from smooth starting conditions.
+The Navier–Stokes equations describe fluid motion. Their three-dimensional smoothness and breakdown questions motivate a distinct GCL investigation of unforced critical integrability.
 
-GCL is examining a narrower question involving how certain measures of a solution's size behave over time. Establishing an estimate for that restricted setting would be useful, but it would not by itself prove smoothness for all three-dimensional flows.
+GCL is examining a narrower unforced question about the time-integrability of a solution. As of 4 December 2026, the L5-49 work constructs a smooth scalar moving-packet model in which strong frequency-weighted damping coexists with vanishing mass in every fixed spectral band. The next step is to establish a physical amplitude threshold at the escaping scale, rather than force the mass back into a fixed band. This is a precise obstruction and a new conditional direction, not a global smoothness or breakdown result.
 
-[Follow the Navier–Stokes investigation](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) · [Explore the research area](domains/navier_stokes.md)
+[Read the research guide](domains/NS_CI_001_RESEARCH_GUIDE.md) · [Follow the full mathematical development](domains/NS_CI_001_PACKET_DYNAMICS.md) · [Follow the live investigation](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) · [Explore the research area](domains/navier_stokes.md)
 
 ## Following the evidence
 

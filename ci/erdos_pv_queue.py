@@ -77,6 +77,12 @@ def permitted(row,phase):
         prior=s[{'B':'A','C':'B','D':'C'}[phase]]
         if prior['work_status']!='PROTECTED_ADMITTED' or not (prior['protected_admission_ref'] or '').startswith('grandchallenge/MATH-PROGRAMME@'):
             return False
+    if row['problem_id']==7:
+        from validate_erdos_pv_full_coverage import validate_0007_selection
+        validate_0007_selection(row)
+        prior=s[{'B':'A','C':'B','D':'C'}[phase]]
+        if prior['work_status']!='PROTECTED_ADMITTED' or not (prior['protected_admission_ref'] or '').startswith('grandchallenge/MATH-PROGRAMME@'):
+            return False
     prev={'B':'A','C':'B','D':'C'}[phase]
     if s[prev]['work_status'] not in READY:return False
     if phase in ('C','D') and row['triage_decision']=='PENDING':return False
