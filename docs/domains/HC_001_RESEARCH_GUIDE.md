@@ -7,7 +7,7 @@ hide:
 
 !!! info "Research surface authority"
     **LIVE:** [HC-001 tracker #65](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65).  
-    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/84ec82cbf40863c47938b53af373af81bf967cd8/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
+    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/41ea6fc2a370f59ecf5140b8d5c86fc9677f318f/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
     **EXPOSITION:** this guide explains the admitted internal research and its limitations. It is not a certification or claim of a new Hodge case.
 
 ## 1. Status and reader orientation
@@ -16,11 +16,11 @@ hide:
 | --- | --- |
 | General rational Hodge conjecture | Open |
 | Restricted research target | HC-R021-A8-CM4-C2: Hodge-generic codimension-two classes in a specified degree-four CM/Weil abelian-eightfold deformation component |
-| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test and L023 evaluates it: rank 22 for the general-position Serre family. L024 constructs a different intrinsic monad; L025 proves the incident-residue obstruction for the stated split monad family. L026/L027 identify a presentation-independent two-residue criterion and its exact coupling law. |
-| Support class | Internal Solve geometric proofs L012–L027, with exact finite arithmetic companions; not MATHCERT-certified |
+| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test and L023 evaluates it: rank 22 for the general-position Serre family. L024 constructs a different intrinsic monad; L025 proves the incident-residue obstruction for the stated split monad family. L026/L027 identify the coupled residue criterion. L028 realizes it on a split geometric control; L029 excludes a stable ambient-restriction mechanism on the genuine irrational RM source under stated cohomology hypotheses. |
+| Support class | Internal Solve geometric proofs L012–L029, with exact finite arithmetic companions; not MATHCERT-certified |
 | Not claimed | Both mixed vanishing relations, rank 20, integral marked-moduli identification, all-orders transport, or a new Hodge case |
 | Foundation | Classical complex projective algebraic geometry, characteristic zero, rational cohomology; actual cycles and locally free sheaves |
-| First executable step | Construct a bundle realizing the compatible nonzero residue classes of L026/L027, or pursue a different support or equivariant route |
+| First executable step | Realize the compatible nonzero residues on the genuine RM source with the exact character; seek an intrinsic bundle or an ambient mechanism outside L029, or pursue the equivariant route |
 
 ## Reader entry and prerequisites
 
@@ -366,6 +366,91 @@ The word residue here refers to a precise coherent-cohomology quotient, not a to
 
 The new construction interface is therefore to realize a compatible nonzero residue pair in the actual Atiyah class of a bundle with the target character, then test its full mixed Ext obstructions and six ordinary directions. A compatible abstract pair alone does not construct the bundle.
 
+### Realizing the coupled equation: a split geometric control (L028)
+
+The coupled residue criterion is not merely formal. We can construct actual bundles satisfying it on a comparison fourfold whose two tangent planes are rational.
+
+Take two principally polarized abelian surfaces $X_1,X_2$, let $X_0=X_1\times X_2$, and choose slope-stable rank-two bundles $G_j$ with trivial determinants and positive second Chern numbers $m_j$. The classical stable-bundle existence theorem on projective surfaces provides such bundles for sufficiently large $m_j$ (Huybrechts–Lehn, The Geometry of Moduli Spaces of Sheaves, Theorem 5.1.6). Stability and Serre duality on an abelian surface give $H^2(X_j,\mathrm{End}_0G_j)=0$: its dual group consists of trace-free endomorphisms, and stability says all endomorphisms are scalar.
+
+Form the rank-four tensor product
+
+$$
+G=p_1^*G_1\otimes p_2^*G_2.
+$$
+
+Fix these bundles first and take a sufficiently ample smooth divisor $Y$ of even class $S=kD$ in $X_0$, where $D=D_1+D_2$ is the product polarization. The two ambient tangent planes now come from the two factors.
+
+**The ambient-to-Hamiltonian bridge.** Let $A_X=\mathrm{End}_0G$, $A=A_X|Y$. A normal displacement section $n_t$ of $L$ on $Y$ has connecting image $t\lrcorner S$, up to a common sign, in $H^1(X,\mathcal O_X)$. Write the ambient trace-free Atiyah class in the invariant basis as $\sum_j x_j\otimes u_j$ with $u_j\in H^1(X,A_X)$. For the block bivector $t_a\wedge t_b$, the contracted class of the restricted bundle is
+
+$$
+c_i=n_{t_a}u_b|Y-n_{t_b}u_a|Y.
+$$
+
+In the restriction sequence for $A_X(S)$, its connecting image is, up to a common sign,
+
+$$
+\partial c_i=k(y_a\cup u_b-y_b\cup u_a).
+$$
+
+The right-hand side is the ordinary ambient Atiyah obstruction in the skew-block Kodaira–Spencer direction. If $H^1(X,A_X(S))=0$, the connecting map is injective, so these obstruction conditions are equivalent. This vanishing holds for sufficiently large $k$ once the ambient bundle is fixed. The tensor product's first block obstruction factors through $H^2(X_1,\mathrm{End}_0G_1)=0$; the second similarly. Hence both Hamiltonian partial connections exist on $G|Y$.
+
+The six ordinary symmetric-block directions also lift the actual bundles, divisor and half-normal twist. But this is not yet a calculation of the two full mixed Ext classes of the divisor-supported object.
+
+The rank-four tensor product satisfies
+
+$$
+c_2(G)=m_1 D_1^2+m_2 D_2^2.
+$$
+
+For the restriction, the discriminant pairings with the complementary block polarizations are $32km_1$ and $32km_2$, respectively, both strictly positive. Thus both Atiyah projections are nonzero by the same complementary-block argument as L026. Both corresponding residues are nonzero. Since the Atiyah class lifts from the ambient constant cotangent bundle, each Koszul boundary individually vanishes:
+
+$$
+\rho_1\ne0,\qquad\rho_2\ne0,\qquad
+\kappa_1(\rho_1)=\kappa_2(\rho_2)=0.
+$$
+
+This is an actual geometric realization of the coupled residue equation. The common boundary is zero; the residue classes are not zero. It proves that the criterion admits nontrivial geometric solutions, but does not realize the exact secant character or establish full mixed vanishing, and the rational factor planes are not the irrational RM planes of the target.
+
+For the target character an ambient rank-$r$ determinant-trivial bundle would have to satisfy
+
+$$
+S c_2(G)=rS^3/24+NqH^3/6,\qquad N=rk.
+$$
+
+The split control fixes its bundles first and then chooses $k$ large for the cohomology vanishing, so it makes no claim to that exact numerical relation.
+
+### The irrational-plane obstruction (L029)
+
+The target real-quadratic action divides the real tangent of the fourfold into two parallel four-real-dimensional blocks, each complex two-dimensional. Unlike the split comparison, neither block corresponds to a rational abelian factor. The nontrivial quadratic Galois automorphism exchanges them. A rational cohomology class entirely in one pure positive-degree exterior block must therefore be zero, since it would have to lie in both distinct blocks.
+
+This is not merely a problem with drawing a product diagram. It has a strong consequence for stable ambient bundles. Suppose a $D$-stable bundle $G$ on the genuine RM source has rational first Chern class zero and
+
+$$
+c_2(G)\in\mathrm{span}_{\mathbb C}\{D_1^2,D_2^2\}.
+$$
+
+Donaldson–Uhlenbeck–Yau supplies the unitary Hermitian–Einstein connection. Its mean curvature and trace curvature vanish. In each local skew-Hermitian coefficient, the curvature is a real primitive $(1,1)$-form, with Hermitian matrix $H$ of trace zero. Pairing its square with $D_1D_2$ retains exactly the cross-block determinants
+
+$$
+\sum_{a\in P_1,\ b\in P_2}
+(H_{aa}H_{bb}-|H_{ab}|^2)
+=-(\mathrm{tr}H_{11})^2-\sum_{a,b}|H_{ab}|^2.
+$$
+
+The sign in the Chern–Weil formula for trace-free unitary curvature reverses this negative sum. Hence the vanishing of $\int_X c_2(G)D_1D_2$ forces all mixed curvature and both individual block traces to vanish pointwise. Each remaining block has anti-self-dual curvature.
+
+The holonomy argument then uses the actual irrational geometry. On the universal cover the mixed-zero curvature makes parallel transport around a rectangle formed by paths in the two different blocks flat. The connected slice holonomies commute. Their Lie algebra bundles descend to the torus because deck translations preserve the two blocks. The adjoint curvature on each such bundle lies entirely in its own block. Its second Chern class is rational and pure-block, so it vanishes by the Galois argument. The anti-self-dual energy identity then forces the adjoint curvature to vanish. Ambrose–Singer implies that the restricted holonomy algebra is abelian.
+
+The remaining scalar curvature is eliminated using stability: the weight spaces for the compact torus closure of restricted holonomy are permuted transitively by full holonomy. Passing to a finite torus cover makes them actual parallel subbundles. Deck translations act trivially on rational cohomology, so their first Chern classes are all equal and sum to zero. Their scalar primitive curvature forms are harmonic, and their zero cohomology classes force them to be zero. The original connection is flat.
+
+**Application to the eight relations.** For a determinant-trivial stable ambient bundle restricted and twisted by the half-normal line, assume additionally $H^2(X,A_X(-S))=0$. The six ordinary annihilators of the supported object would imply the six ambient ordinary annihilators: its line-supported factor lifts, and its global two-term resolution splits its degree-two self-Ext groups into the two divisor-cohomology terms. The displayed vanishing makes restriction of the ambient degree-two obstruction injective. The two mixed vanishings imply the two additional skew-block ambient annihilators by the connecting map, regardless of whether its converse holds.
+
+Together these eight ordinary ambient directions include all elementary matrices within each block. A degree-four $(2,2)$ class killed by all of them must have both holomorphic and antiholomorphic indices in one block, so the common kernel is exactly the two pure block squares. The stable-bundle flatness theorem would now give $c_2(G)=0$, contradicting the required nonzero target discriminant.
+
+Thus the stable ambient-restriction mechanism with the stated cohomology hypotheses cannot realize the target. Intrinsic bundles, ambient bundles outside those hypotheses, different support geometries, and Route G remain open. The positive split model and the ambient bridge are retained. A useful intrinsic design target is a pair of nonzero residues with a nonzero common Koszul boundary, because such an Atiyah class cannot lift from the ambient constant cotangent bundle. This is not a proven universal necessity.
+
+The [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/41ea6fc2a370f59ecf5140b8d5c86fc9677f318f/work_packages/HC_R021_P4_AMBIENT_RESIDUE_REPLAY.py) checks the two-dimensional kernel in the 36-dimensional exterior space and the cross-block energy identities. These finite checks support, but do not substitute for, the geometric and holonomy proofs.
+
 ```text
 HC-R021: algebraic Weil component on the chosen deformation family
   -> Markman source and nonzero Weil projection           imported
@@ -381,7 +466,9 @@ HC-R021: algebraic Weil component on the chosen deformation family
   -> L025: incident-residue obstruction, split family    Solve
   -> L026: both nonextendable residues necessary         Solve
   -> L027: exact coupled boundary equation               Solve
-  -> actual residue-realizing rank-20 object / Route G   OPEN
+  -> L028: actual nonzero paired residues, split control Solve
+  -> L029: stable ambient RM flatness obstruction         Solve
+  -> genuine RM residue realization / Route G            OPEN
   -> all-orders transport or an adequate alternative      OPEN
   -> algebraic Weil class on the target component         OPEN
 ```
@@ -396,7 +483,7 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 
 | Debt | Completion test |
 | --- | --- |
-| A3-MIX | Negative for the tested Serre and split monad families; realize the compatible nonzero L026/L027 residues and test both full mixed classes, or change support |
+| A3-MIX | Split residue realization L028 succeeds, but is not the target; L029 excludes the stated stable ambient mechanism. Construct an intrinsic genuine-RM bundle or another candidate outside L029 and test both full mixed classes |
 | A3-SIMPLE | Negative for the constructed family by L020; supply a substitute only if the applicable transport theorem requires simplicity |
 | A3-CM-MARK | Pointwise rational comparison supplied by L021; integral marking and global family coverage not claimed |
 | A2 | Establish the all-orders stability needed for algebraicity transport after positive first-order evidence |
@@ -404,7 +491,7 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 
 ## Trust quartet
 
-**Proved:** internally proved under the stated classical and source hypotheses: L012–L027, including the restricted constructions, six object-level lifts, nonsimplicity of the Serre family, rational-isogeny comparison, exact rank 22 for general-position Serre members, the incident-residue monad obstruction and the presentation-independent coupled residue criterion. Checked: exact finite arithmetic and protected review/readback. Open: a different rank-20 object or separate equivariant route, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
+**Proved:** internally proved under the stated classical and source hypotheses: L012–L029, including the restricted constructions, six object-level lifts, nonsimplicity of the Serre family, rational-isogeny comparison, exact rank 22 for general-position Serre members, the incident-residue monad obstruction, the coupled residue criterion, positive split-control realization and the stable ambient RM exclusion. Checked: exact finite arithmetic and protected review/readback. Open: a different rank-20 object or separate equivariant route, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
 
 ## Challenge ladder
 
@@ -414,14 +501,18 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 | Exploration | Compute the trace of a commutator of finite matrices | Explain the exact contradiction over dual numbers when $c\ne0$ |
 | Fixture | Expand $D^2H,DH^2$ using the two blocks; replay the 122-piece example | Both rational coefficients agree, not merely a single degree |
 | Lemma candidate | Verify the normal determinant of an intersection of complementary divisors | Adjunction gives the required subcanonical condition |
-| Open direction | Realize the two nonextendable residue classes with matching Koszul boundaries in an actual bundle, or change support | Identify the actual Atiyah class and test all eight characteristic relations, or establish a new exact obstruction |
+| Open direction | Transfer the residue realization to the genuine RM target via an intrinsic construction or a regime outside L029 | Identify the actual Atiyah class, exact character and all eight characteristic relations, or establish a new exact obstruction |
 | Certification path | Package a precise claim and its dependencies for independent MATHCERT evidence when justified | No status promotion from CI or finite computations |
 
 ## First executable step
 
-The general-position L018 construction and stated positive split monad family are excluded. For a smooth-divisor candidate calculate the two restriction cokernels and coupled Koszul boundaries of L026/L027. Reject surjective restriction or Gauss-only candidates; a compatible pair is necessary but not sufficient. Construct a bundle realizing that pair in its actual Atiyah class and evaluate the two full mixed classes and six ordinary relations. Other supports and the distinct equivariant route remain open. A positive first-order result would still require all-orders transport and family coverage.
+The tested Serre, positive split monad and stable ambient-restriction mechanisms are excluded under their respective hypotheses. L028 gives a geometric split control, not a target solution. Construct a genuine-RM intrinsic bundle realizing compatible nonzero residues, potentially with nonzero common Koszul boundary, or investigate an ambient regime outside L029. Test its exact character, actual Atiyah class, two full mixed classes and six ordinary relations. Other supports and the distinct equivariant route remain open. A positive first-order result would still require all-orders transport and family coverage.
 
 ## Bibliography and source audit
+
+- [L028/L029: ambient residue realization and stable RM exclusion](https://github.com/grandchallenge/MATHSOLVE/blob/41ea6fc2a370f59ecf5140b8d5c86fc9677f318f/work_packages/HC_R021_P4_AMBIENT_RESIDUE_REALIZATION.md); [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/41ea6fc2a370f59ecf5140b8d5c86fc9677f318f/work_packages/HC_R021_P4_AMBIENT_RESIDUE_REPLAY.py).
+- Huybrechts–Lehn, *The Geometry of Moduli Spaces of Sheaves*, Theorem 5.1.6; Uhlenbeck–Yau, CPAM 39 (1986), S257–S293; Ambrose–Singer, Trans. AMS 75 (1953), 428–443. Imported stable-bundle and holonomy inputs.
+- [Recent rStation manuscript 127](https://rstation.ai/problems/hodge_conjecture/papers/127) reports exclusion of full semiregularity on RM secant classes. It explicitly leaves the weak/restricted condition open; not certification or a substitute for our target test.
 
 - [Presentation-independent Hamiltonian residue coupling L026/L027](https://github.com/grandchallenge/MATHSOLVE/blob/84ec82cbf40863c47938b53af373af81bf967cd8/work_packages/HC_R021_P4_HAMILTONIAN_RESIDUE_COUPLING.md); [exact exterior algebra replay](https://github.com/grandchallenge/MATHSOLVE/blob/84ec82cbf40863c47938b53af373af81bf967cd8/work_packages/HC_R021_P4_HAMILTONIAN_RESIDUE_REPLAY.py).
 
@@ -436,6 +527,6 @@ The general-position L018 construction and stated positive split monad family ar
 - [Arbitrary-multiplicity local obstruction L014](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_MULTIPLICITY_TRACE_OBSTRUCTION.md), [smooth-divisor defect obstruction L015](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_DIVISOR_DEFECT_OBSTRUCTION.md).
 - Eyal Markman, [Secant sheaves on abelian n-folds with real multiplication and Weil classes on abelian 2n-folds with complex multiplication, v1](https://arxiv.org/abs/2509.23079v1), historical source lock; [v2](https://arxiv.org/abs/2509.23079v2), concordance for Question 11.2.2 and Example 11.2.7, Lemma 11.2.8.
 - E. Arrondo, *A home-made Hartshorne–Serre correspondence*, Rev. Mat. Complut. 20 (2007), 423–443; imported classical construction.
-- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/84ec82cbf40863c47938b53af373af81bf967cd8/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/84ec82cbf40863c47938b53af373af81bf967cd8/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7413723380).
+- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/41ea6fc2a370f59ecf5140b8d5c86fc9677f318f/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/41ea6fc2a370f59ecf5140b8d5c86fc9677f318f/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7429093490).
 
-**Reader's next move:** use L026/L027 to design a representative with two nonextendable trace-free residues and matching Koszul boundary classes; determine whether its actual Atiyah class and all eight obstruction relations meet the required condition. Do not mistake an invariant Chern character for a deformable object.
+**Reader's next move:** use the split geometric realization and stable ambient exclusion in L028/L029 to design a genuinely intrinsic representative with compatible nonzero residues on the irrational RM source; determine its exact character, actual Atiyah class and all eight obstruction relations. Do not mistake an invariant Chern character for a deformable object.
