@@ -14,11 +14,11 @@ GCL studies a narrower test involving the size of a solution over time. Even a s
 
 **Accessible research guide:** [NS-CI-001 Research Guide](NS_CI_001_RESEARCH_GUIDE.md) · **Full mathematical development:** [Where does the compression go?](NS_CI_001_PACKET_DYNAMICS.md)
 
-### Current frontier · 4 December 2026
+### Current frontier · 5 December 2026
 
 The L5 programme has established an exact compression ledger in a conditional moving-packet model. Higher-frequency damping can stay large while mass escapes every fixed frequency band; the L5-49 result constructs this obstruction within smooth coupled characteristic dynamics, not merely an abstract distribution. Even bounded transport speed and a small phase source do not prevent it. This is not a whole-space Navier–Stokes counterexample.
 
-L5-50 establishes a scale-independent selector cost for the reconstructed periodic carrier in a sufficient two-parameter regime. A smooth frequency projection recovers order-one local amplitude despite diminishing global spectral mass, and the physical frequency and residence time cancel in the squared-wavenumber cost. The full selected whole-space Navier–Stokes dynamics must still supply the required coherent reconstruction; the periodic reconstructed field is not asserted to solve unforced NSE. The full exposition traces the geometric estimates, the limitations of absolute strain, and the signed damping envelope leading to this frontier. The restricted A2 theorem and the universal estimate remain open; certification is interface-only.
+L5-50 establishes a scale-independent selector cost for the reconstructed periodic carrier in a sufficient two-parameter regime. A smooth frequency projection recovers order-one local amplitude despite diminishing global spectral mass, and the physical frequency and residence time cancel in the squared-wavenumber cost. L5-51 goes further: for a sufficiently coherent initial Fourier packet, the actual unforced finite-energy whole-space equation preserves an activated frequency shell for one viscous time, despite all generated modes. Directional or helical geometry suppresses nonlinear forcing. Its global small-interference condition is restrictive and not derived from selected dynamics; the next target is a local moving-frame criterion. The periodic reconstructed field of L5-50 itself is not asserted to solve unforced NSE. The full exposition traces the geometric estimates, the limitations of absolute strain, and the signed damping envelope leading to this frontier. The restricted A2 theorem and the universal estimate remain open; certification is interface-only.
 
 
 !!! info "Research surface authority"

@@ -7,8 +7,8 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 4 December 2026 · through L5-50"
-    **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; an exact periodic Navier–Stokes shear used as a calibration. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
+!!! info "Research status · 5 December 2026 · through L5-51"
+    **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem for actual finite-energy whole-space Navier–Stokes. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
 
@@ -465,7 +465,123 @@ The mechanism works whenever a coherent local oscillation has surviving amplitud
 **Support:** continuum proof of a uniform two-parameter scalar approximation and filter estimate, with conditional periodic physical reconstruction. [Protected L5-50](https://github.com/grandchallenge/MATHSOLVE/blob/60b8b9d20cd7514e11cbfab43e94c230d6bf399c/work_packages/NS_CI_R014_A2_L5_50_C2_COHERENT_ESCAPE_RECONSTRUCTION.md). No independent certification.
 
 
-## 10. What would count as success?
+## 10. L5-51: coherence in the actual whole-space equation
+
+The previous theorem controlled a prescribed scalar wave and its reconstructed periodic carrier. Can a coherent high-frequency component survive its own nonlinear interactions in the actual unforced, finite-energy equation on three-dimensional Euclidean space? For a restricted but nonempty initial-data class, yes.
+
+### Two geometries that suppress nonlinear forcing
+
+Normalize viscosity and the candidate frequency to one. In the Fourier convention $f(x)=\int e^{ik\cdot x}\widehat f(k)\,dk$, let $\|f\|_{\mathcal A}=\int|\widehat f(k)|\,dk$. This Wiener norm bounds the spatial supremum and turns products into convolution estimates. Suppose the initial velocity is $f+g$, with both components real, divergence-free and smooth of finite energy. Let $R=\|f\|_\infty\ge1$, $\|f\|_{\mathcal A}\le MR$, and $\|g\|_{\mathcal A}\le\eta R$. The coherent component is confined to the thin frequency annulus $1-\delta\le |k|\le1+\delta$, with $0<\delta\le1/4$. There is no frequency restriction on the interfering component $g$.
+
+Use the heat evolution $w=e^{t\Delta}f$ as reference on $0\le t\le1$. It has $\|w\|_{\mathcal A}\le MR$ and differs from $e^{-t}f$ by at most $C\delta MR$ in that norm.
+
+**Directional coherence.** If the initial Fourier support lies in two balls of radius $\delta$ about opposite unit vectors $n,-n$, two interacting wavevectors $k,\ell$ in these balls have signs $s_k,s_\ell$ indicating their respective centres. Incompressibility gives
+
+$$
+|\widehat w(k)\cdot\ell|
+=|\widehat w(k)\cdot(\ell-s_ks_\ell k)|
+\le 2\delta|\widehat w(k)|.
+$$
+
+Thus the velocity is nearly perpendicular to both oscillation directions. The convolution formula, with Leray projection $\mathbb P$, implies
+
+$$
+\|\mathbb P[(w\cdot\nabla)w]\|_{\mathcal A}
+\le2\delta M^2 R^2.
+$$
+
+**Helical coherence.** Alternatively, allow every angular direction but assume one common helicity sign $\sigma\in\{-1,1\}$:
+
+$$
+ik\times\widehat f(k)=\sigma|k|\widehat f(k).
+$$
+
+The heat evolution preserves this polarization, and $\|\nabla\times w-\sigma w\|_{\mathcal A}\le\delta MR$. Using the vector identity $(w\cdot\nabla)w=\nabla(|w|^2/2)-w\times(\nabla\times w)$, the gradient disappears under the pressure projection. The remaining term is controlled by $w\times(\nabla\times w-\sigma w)$ and hence has Wiener norm at most $\delta M^2R^2$.
+
+These are distinct depletion mechanisms. Neither assumes that the actual solution stays in the original caps or helicity class. A nonzero exact plane wave or single-radius Beltrami field cannot itself be used as a finite-energy whole-space velocity; the finite-width construction below avoids that problem.
+
+### Stability under all generated modes
+
+Write the exact solution as $U=w+z$. Then
+
+$$
+z(t)=e^{t\Delta}g
+-\int_0^t e^{(t-s)\Delta}\mathbb P[(w\cdot\nabla)w](s)\,ds
+-\int_0^t e^{(t-s)\Delta}\mathbb P\nabla\cdot
+(w\otimes z+z\otimes w+z\otimes z)(s)\,ds.
+$$
+
+The heat semigroup contracts the Wiener norm. The operator $e^{t\Delta}\mathbb P\nabla\cdot$ on tensors has norm bounded by $Ct^{-1/2}$, by maximizing the magnitude of the Fourier multiplier. Put $F=2\delta M^2R^2$. On a bootstrap interval where $\|z\|_{\mathcal A}\le R$,
+
+$$
+\|z(t)\|_{\mathcal A}
+\le\eta R+Ft+C(2M+1)R\int_0^t(t-s)^{-1/2}\|z(s)\|_{\mathcal A}\,ds.
+$$
+
+An exponentially weighted norm is useful because the convolution kernel becomes integrable with an arbitrarily small mass:
+
+$$
+Y_\beta(t)=\sup_{0\le s\le t}e^{-\beta s}\|z(s)\|_{\mathcal A},
+\qquad
+\int_0^\infty r^{-1/2}e^{-\beta r}\,dr=\sqrt{\pi/\beta}.
+$$
+
+Choose $\beta=B_MR^2$ with $B_M$ sufficiently large that the convolution coefficient is at most $1/2$. Multiplying the preceding inequality by $e^{-\beta t}$ and using $te^{-\beta t}\le1/\beta$ gives
+
+$$
+Y_\beta(t)\le2(\eta R+F/\beta),
+\qquad
+\sup_{0\le t\le1}\|z(t)\|_{\mathcal A}
+\le2e^\beta(\eta R+F/\beta).
+$$
+
+For any fixed small tolerance $\alpha>0$, there is a sufficient corridor
+
+$$
+\boxed{\delta+\eta\le c_{M,\alpha}e^{-B_MR^2}}
+$$
+
+in which $\sup_{0\le t\le1}\|z(t)\|_{\mathcal A}\le\alpha R$. Choosing $\alpha<1$ closes the bootstrap. Local classical existence for sufficiently smooth finite-energy data starts the argument; the Wiener bound controls the velocity supremum. The usual Sobolev product estimate gives $d\|U\|_{H^m}^2/dt+\|\nabla U\|_{H^m}^2\le C_m\|U\|_\infty^2\|U\|_{H^m}^2$ for integer $m\ge3$, so the smooth solution continues through time one. This is a sufficient initial-data result, not an assumption that coherence persists. The exponential width is very conservative; no sharpness claim is made.
+
+### The actual physical charge
+
+A smooth annular filter $T$ with multiplier between zero and one, equal to one on $3/4\le|k|\le5/4$ and supported in $1/2<|k|<2$, leaves the heat reference unchanged. The correction is bounded in supremum by its Wiener norm. For sufficiently small fixed $\alpha$ and $\delta$,
+
+$$
+\|TU(t)\|_\infty\ge e^{-t}R-C\delta MR-\alpha R
+\ge e^{-1}R/2
+$$
+
+throughout the unit time interval. In physical variables $u(t,x)=\nu\lambda U(\nu\lambda^2t,\lambda x)$, where $\lambda\ge4$, the filter retains amplitude at least $c\nu\lambda R$ at physical frequency comparable to $\lambda$. It intersects only a bounded number of Littlewood–Paley blocks and has a uniformly integrable convolution kernel after scaling. At least one physical block has that same order of amplitude. For large enough $R$, this exceeds the fixed viscous activation threshold; the strict-high convention gives $\Lambda(t)\ge c\lambda$ for every time in the interval. Thus
+
+$$
+\boxed{\int_0^{1/(\nu\lambda^2)}\Lambda(t)^2\,dt\ge c/\nu.}
+$$
+
+The solution is now an actual unforced finite-energy whole-space Navier–Stokes solution, not a scalar approximation. The bound is conditional on the initial Fourier coherence and small complementary component, not on the desired future activation. No arbitrary selected-packet persistence or packet creation theorem is asserted.
+
+### Nonvacuity under the energy budget
+
+Take two conjugate smooth compactly supported Fourier bumps in the opposite caps and project their vector amplitudes onto the plane perpendicular to $k$. The inverse transform is a real divergence-free Schwartz field. For example, take a unit vector $e$ perpendicular to $n$, a nonnegative even unit-mass smooth bump $b$ supported within radius $1/2$, and $b_\delta(k)=\delta^{-3}b(k/\delta)$. Set
+
+$$
+\widehat f(k)=a_R[b_\delta(k-n)+b_\delta(k+n)]\mathbb P_k e.
+$$
+
+At the origin the component in direction $e$ is at least $2a_R(1-C\delta^2)$, whereas the Wiener norm is at most $2a_R$. Normalize $a_R$ so that $\|f\|_\infty=R$. This supplies a fixed ratio bound $M=2$ and energy at most $CR^2\delta^{-3}$. The initial remainder can be zero. The helical class has similar finite-energy examples by applying the helical projector $(\mathbb P_k+\sigma ik\times/|k|)/2$ to reflected smooth bumps away from the origin.
+
+For the directional example, rescaling to a large enough physical frequency $\lambda$ makes $\|u(0)\|_2^2=\nu^2\lambda^{-1}\|f\|_2^2$ uniformly bounded even as $R$ grows and $\delta$ becomes tiny. The energy identity then supplies the uniform Leray energy and dissipation budgets over the smooth interval. The charge survives this scaling. This constructs separate initial-data families, not infinitely many charged episodes on a single trajectory.
+
+### The remaining selection problem
+
+If a selected escaping packet at scale $\lambda=N/(h\varepsilon)$ satisfies the stated initial coherence and interference corridor, the physical charge follows directly from the actual equation. But L5-50 does not imply that corridor. A large local filtered amplitude does not prove global Fourier alignment, a small complementary Wiener norm, or common helicity. Other strong bands may be present, and low-frequency advection may transport the packet without destroying it.
+
+The next target is a **local, moving-frame signed interference criterion** which can be derived from the actual selected dynamics, or a charge when the criterion fails. In particular, it should distinguish transport by lower modes from genuine distortion or destructive interference. No claim that the required geometry is forced by the A2 hypothesis is made.
+
+**Support:** conditional classical whole-space nonlinear persistence theorem and finite-energy constructions; [Protected L5-51](https://github.com/grandchallenge/MATHSOLVE/blob/65f32d165644a34c1d1a05d55bae73aeefa76daa/work_packages/NS_CI_R014_A2_L5_51_C2_WHOLE_SPACE_COHERENCE_STABILITY.md). No independent certification.
+
+
+## 11. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -473,10 +589,10 @@ The mechanism works whenever a coherent local oscillation has surviving amplitud
 | Compression ledger | Exact within the frame | Control expansion and signed phase source, or show that their absorption incurs another cost |
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
-| Escape at varying scales | Uniform scalar filtered amplitude and periodic reconstructed-field charge in a sufficient corridor | Selected whole-space local coherence, physical LP transfer without destructive cancellation, uniform scale/time control |
+| Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
-The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures and Fourier analysis. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
+The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** take a selected packet extraction with its actual phase, amplitude and projection residual as input. Derive a uniform local band-projection bound retaining the dependence on both small scales, carrier amplitude and duration, or give an exact separator to the proposed coherence hypothesis. The completion test is a physical threshold lower bound for the selected velocity (not just its scalar model), or a precisely stated missing hypothesis. Competing ledger channels and episode packing remain open. No A2 or regularity claim is made.
+**First executable step:** construct a local moving frequency probe for the actual selected velocity, separating lower-mode transport from signed destructive interference. Derive a sufficient local persistence inequality with scale-independent constants and test whether the selected dynamics force it, or whether its failure pays another charge. The global coherence corridor is sufficient but not established by selection. Competing ledger channels and episode packing remain open. No A2 or general regularity claim is made.
