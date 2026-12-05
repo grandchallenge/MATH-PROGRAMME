@@ -308,7 +308,10 @@
       "existing_proof_issue": null,
       "prior_work_to_reconcile": [
         "grandchallenge/MATHSOLVE:work_packages/GCL_ERDOS3/FRONTIER.json",
-        "https://github.com/grandchallenge/MATHFORGE/issues/329"
+        "https://github.com/grandchallenge/MATHFORGE/issues/329",
+        "https://github.com/grandchallenge/MATHSOLVE/blob/240589bd2ad8ccc59f44a7c7e97c5ac7975be8a1/work_packages/GCL_ERDOS3/FRONTIER.json",
+        "https://github.com/grandchallenge/MATHSOLVE/blob/240589bd2ad8ccc59f44a7c7e97c5ac7975be8a1/work_packages/GCL_ERDOS3/CAMPAIGN.json",
+        "https://github.com/grandchallenge/MATHFORGE/issues/329#issuecomment-7219842518"
       ],
       "stage_work_items": {
         "A": {
@@ -591,28 +594,33 @@
       "source_issue_live_state": "OPEN_RETURNED",
       "literature_status_current": "PUBLISHED_PROOF_SOURCE_CHECKED__EXTERNAL_HEADLINE_FORMAL_SOURCE_NOT_REPLAYED",
       "scope": "SOURCE_PROOF_OR_BOUNDED_RESULT",
-      "triage_decision": "PENDING",
+      "triage_decision": "SELECTED_WITH_MANIFEST",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2514#issuecomment-6379797924",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1275#issuecomment-7347960193"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0006-A",
           "kind": "SOURCE_SCOPE_RECONCILIATION",
           "issue_number": 3212,
           "cohort_issue_number": 3212,
-          "work_status": "VERIFIED_BOUNDED",
+          "work_status": "PROTECTED_ADMITTED",
           "review_status": "ROLE_SCOPED_CRITICAL_PASS",
           "evidence_refs": [
             "governance/erdos_proof_verification/evidence/0006/A_SOURCE_SCOPE_RECONCILIATION_001.json",
             "governance/erdos_proof_verification/evidence/0006/A_SOURCE_AND_DRIFT_REVIEW_001.md",
-            "governance/erdos_proof_verification/evidence/0006/A_RETURN_BINDING_001.json"
+            "governance/erdos_proof_verification/evidence/0006/A_RETURN_BINDING_001.json",
+            "governance/erdos_proof_verification/evidence/0006/A_PROTECTED_CUSTODY_BINDING_001.json",
+            "governance/erdos_proof_verification/evidence/0006/A_CLAIM_RELEASE_001.json"
           ],
           "source_lock_receipt": "governance/erdos_proof_verification/evidence/0006/A_SOURCE_SCOPE_RECONCILIATION_001.json",
           "semantic_equivalence_receipt": "governance/erdos_proof_verification/evidence/0006/A_SOURCE_AND_DRIFT_REVIEW_001.md",
           "formal_replay_receipt": null,
           "axiom_report_receipt": null,
           "adversarial_review_receipt": "governance/erdos_proof_verification/evidence/0006/A_SOURCE_AND_DRIFT_REVIEW_001.md",
-          "protected_admission_ref": null,
+          "protected_admission_ref": "grandchallenge/MATH-PROGRAMME@299a9165f62cafd4bb8de23160f6a5b55e9e7316",
           "blocker": "EXACT_EXTERNAL_IMPORT_CLOSURE_AND_KERNEL_REPLAY_REQUIRED__HEADLINE_ONLY"
         },
         "B": {
@@ -667,7 +675,8 @@
       "closure_status": "IN_PROGRESS",
       "mathcert_status": "NOT_SUBMITTED",
       "certification_ref": null,
-      "closure_evidence_refs": []
+      "closure_evidence_refs": [],
+      "triage_reason": "governance/erdos_proof_verification/triage/0006.json"
     },
     {
       "problem_id": 7,
@@ -680,28 +689,38 @@
         "number theory",
         "covering systems"
       ],
-      "source_issue_live_state": "NOT_RECONCILED",
-      "literature_status_current": "UNKNOWN_AWAITING_SOURCE_CHECK",
+      "source_issue_live_state": "OPEN_RETURNED",
+      "literature_status_current": "SPECIAL_VERIFIABLE_OPEN__BOUNDED_EXTERNAL_FORMAL_SOURCE_NOT_REPLAYED",
       "scope": "SOURCE_PROOF_OR_BOUNDED_RESULT",
-      "triage_decision": "PENDING",
+      "triage_decision": "SELECTED_WITH_MANIFEST",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2515#issuecomment-6376968066",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1276#issuecomment-6376970724",
+        "https://github.com/grandchallenge/MATHSOLVE/pull/1052"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0007-A",
           "kind": "SOURCE_SCOPE_RECONCILIATION",
           "issue_number": 3212,
           "cohort_issue_number": 3212,
-          "work_status": "UNEXECUTED",
-          "review_status": "NOT_REVIEWED",
-          "evidence_refs": [],
-          "source_lock_receipt": null,
-          "semantic_equivalence_receipt": null,
+          "work_status": "PROTECTED_ADMITTED",
+          "review_status": "ROLE_SCOPED_CRITICAL_PASS",
+          "evidence_refs": [
+            "governance/erdos_proof_verification/evidence/0007/A_SOURCE_SCOPE_RECONCILIATION_001.json",
+            "governance/erdos_proof_verification/evidence/0007/A_SOURCE_AND_DRIFT_REVIEW_001.md",
+            "governance/erdos_proof_verification/evidence/0007/A_RETURN_BINDING_001.json",
+            "governance/erdos_proof_verification/evidence/0007/A_PROTECTED_CUSTODY_BINDING_001.json",
+            "governance/erdos_proof_verification/evidence/0007/A_CLAIM_RELEASE_001.json"
+          ],
+          "source_lock_receipt": "governance/erdos_proof_verification/evidence/0007/A_SOURCE_SCOPE_RECONCILIATION_001.json",
+          "semantic_equivalence_receipt": "governance/erdos_proof_verification/evidence/0007/A_SOURCE_AND_DRIFT_REVIEW_001.md",
           "formal_replay_receipt": null,
           "axiom_report_receipt": null,
-          "adversarial_review_receipt": null,
-          "protected_admission_ref": null,
-          "blocker": null
+          "adversarial_review_receipt": "governance/erdos_proof_verification/evidence/0007/A_SOURCE_AND_DRIFT_REVIEW_001.md",
+          "protected_admission_ref": "grandchallenge/MATH-PROGRAMME@e5d5cfe71e0103810387613e6a21ec4865b353aa",
+          "blocker": "NATIVE_PROVIDER_BRIDGE_AND_EXACT_EXTERNAL_KERNEL_REPLAY_REQUIRED"
         },
         "B": {
           "task_id": "ERDOS-PV-0007-B",
@@ -752,10 +771,11 @@
           "blocker": null
         }
       },
-      "closure_status": "NOT_STARTED",
+      "closure_status": "IN_PROGRESS",
       "mathcert_status": "NOT_SUBMITTED",
       "certification_ref": null,
-      "closure_evidence_refs": []
+      "closure_evidence_refs": [],
+      "triage_reason": "governance/erdos_proof_verification/triage/0007.json"
     },
     {
       "problem_id": 8,
@@ -862,7 +882,10 @@
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATHSOLVE/blob/ca2d034eef13b004cce817f013f3f3b7e8746a50/contributions/ERDOS-OPEN-001/CATALOGUE_LOCAL_REPLAY_001/REVIEW_HANDOFF.md",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2516"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0009-A",
@@ -951,7 +974,10 @@
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATHSOLVE/blob/ca2d034eef13b004cce817f013f3f3b7e8746a50/contributions/ERDOS-OPEN-001/CATALOGUE_LOCAL_REPLAY_001/REVIEW_HANDOFF.md",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2517"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0010-A",
@@ -1303,7 +1329,9 @@
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
       "prior_work_to_reconcile": [
-        "grandchallenge/MATH-PROGRAMME#2702"
+        "grandchallenge/MATH-PROGRAMME#2702",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/blob/acd4b55b2af9839411856aa7bea6dfad5ecbd741/governance/source_erdos_critical_005/ERDOS_014_KERNEL_REPLAY_RECEIPT.json",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3266#issuecomment-7368033063"
       ],
       "stage_work_items": {
         "A": {
@@ -2447,7 +2475,13 @@
       "existing_proof_issue": null,
       "prior_work_to_reconcile": [
         "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1296#issuecomment-6121316701",
-        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1296#issuecomment-6762158786"
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1296#issuecomment-6762158786",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3968",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/blob/535b96b84472e8a54fac3a8474d6d2d8da87fe17/experiments/erdos_proof_verification/0027/Erdos27Correlation.lean",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/blob/535b96b84472e8a54fac3a8474d6d2d8da87fe17/governance/erdos_proof_verification/evidence/0027/CORRELATION_KERNEL_REPLAY_001.json",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/47073270506/job/144138156474",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3728",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/blob/f4ad57e25f268f7ac18a10a4056cf978b6aa9286/governance/erdos_proof_verification/evidence/0027/LEMMA32_ELEMENTARY_ANALYTIC_INPUTS_001.md"
       ],
       "stage_work_items": {
         "A": {
@@ -3723,7 +3757,9 @@
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3954"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0041-A",
@@ -8831,7 +8867,10 @@
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATHSOLVE/pull/989",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2506"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0099-A",

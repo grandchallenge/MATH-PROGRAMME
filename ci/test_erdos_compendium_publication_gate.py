@@ -69,6 +69,42 @@ def historical_reviewed_count(current_total: int) -> int:
 
 
 class EditorialGateTests(unittest.TestCase):
+    def test_0579_status_amendment_exact_and_fail_closed(self):
+        from erdos_compendium import STATUS_0579_AMENDMENT
+        doc = json.loads(STATUS_0579_AMENDMENT.read_text(encoding="utf-8"))
+        ledger = json.loads(ACCEPTANCE.read_text(encoding="utf-8"))
+        history = next(e for b in ledger["batches"] for e in b["entries"]
+                       if e["problem_id"] == 579)
+        self.assertEqual(history["source_sha256"], "568c99bcd9b7d26d9d0908da943556bae2b79e4fb69c48fffc5824a1b1f881c3")
+        accepted = load_batch_admissions(ACCEPTANCE)[579]
+        self.assertEqual(accepted["source_sha256"], "4d4e6de0acd63a2ef420729bd677fb66ce1256e9b45afcb33af4194b85a944e4")
+        self.assertEqual(accepted["status_amendment_id"], "EC-579-STATUS-20261203")
+        self.assertEqual(hashlib.sha256(manuscript(579).encode()).hexdigest(),
+                         accepted["source_sha256"])
+        self.assertNotIn("pending Compendium editorial admission", manuscript(579))
+        self.assertIn("internal exact-claim use only", manuscript(579))
+        self.assertIn("neither establishes the sharp value", manuscript(579))
+        self.assertIn("did not complete", manuscript(579))
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "bad.json"
+            for field, value in (("problem_id", 578), ("batch_id", "fake"),
+                                 ("previous_sha256", "0"*64), ("corrected_sha256", "1"*64),
+                                 ("source_check", "https://example.invalid")):
+                bad = json.loads(json.dumps(doc))
+                bad["entry"][field] = value
+                path.write_text(json.dumps(bad), encoding="utf-8")
+                with patch("erdos_compendium.STATUS_0579_AMENDMENT", path):
+                    with self.assertRaisesRegex(ValueError, "Invalid or stale #579"):
+                        load_batch_admissions(ACCEPTANCE)
+            with patch("erdos_compendium.manuscript", wraps=manuscript) as fn:
+                fn.side_effect = lambda n: "tampered" if n == 579 else manuscript(n)
+                with self.assertRaisesRegex(ValueError, "Invalid or stale #579"):
+                    load_batch_admissions(ACCEPTANCE)
+            with patch("erdos_compendium.STATUS_0579_AMENDMENT", Path(td) / "absent.json"):
+                self.assertEqual(load_batch_admissions(ACCEPTANCE)[579]["source_sha256"],
+                                 history["source_sha256"])
+
+
     def _build(self, admissions):
         with tempfile.TemporaryDirectory() as root:
             root = Path(root)

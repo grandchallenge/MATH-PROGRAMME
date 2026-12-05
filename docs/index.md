@@ -8,8 +8,8 @@ hide:
   <div class="home-hero__inner">
     <p class="home-hero__eyebrow">Grand Challenge Labs · Research in mathematics</p>
     <h1>Mathematics Programme</h1>
-    <p class="home-hero__thesis">Investigating difficult mathematical questions through proof, computation and formal verification.</p>
-    <p class="home-hero__summary">Explore the questions we pursue, the results we can support, and the obstacles that stand between a promising idea and a theorem.</p>
+    <p class="home-hero__thesis">The enduring purpose of mathematical inquiry is not merely to establish what is true, but to discover the structures that make truth necessary.</p>
+    <p class="home-hero__summary">Investigating difficult mathematical questions through proof, computation and formal verification. Explore the questions we pursue, the results we can support, and the obstacles that stand between a promising idea and a theorem.</p>
     <div class="home-hero__actions">
       <a class="home-action home-action--primary" href="#mathematical-developments">Recent mathematical developments</a>
       <a class="home-action" href="erdos/">Erdős Compendium</a>
@@ -18,6 +18,19 @@ hide:
     <p class="home-edition">Research snapshot · 28 November 2026</p>
   </div>
 </div>
+
+## Foundations of inquiry
+
+<article class="dispatch-feature">
+<div class="dispatch-feature__text">
+<p class="home-kicker">Foundational essay · December 2026</p>
+<h3><a href="research/architecture_of_impossibility/">The Architecture of Impossibility</a></h3>
+<p>What must an object possess in order to exist, and what does its governing structure permit? Explore how representation, invariance, necessity, capacity and composition expose mathematical impossibility.</p>
+<p class="home-research-status">Methodological thesis · Exact elementary examples · Open research calculus</p>
+<p class="home-card-links"><a href="research/architecture_of_impossibility/">Read the foundational essay</a> · <a href="domains/rh_beyond_zero_location/">RH case study</a> · <a href="scc/">Structural Capacity Calculus</a></p>
+</div>
+<img src="assets/impossibility/architecture.svg" alt="Separate necessity and capacity derivations converge on an incompatible comparison" width="800" height="470">
+</article>
 
 ## Research dispatches
 

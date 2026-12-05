@@ -26,6 +26,8 @@
       "ci/formal_validation.py",
       "ci/test_formal_validation.py",
       "ci/formal_contract_dependency.py",
+      "ci/formal_runtime_projection.py",
+      "ci/test_formal_runtime_projection.py",
       "ci/test_formal_contract_dependency.py",
       "ci/programme_formal_context_migration.py",
       "tests/test_programme_formal_context_migration.py",
@@ -63,7 +65,12 @@
   },
   "sentinels": {
     "legacy_formal_cron": "17 */6 * * *",
-    "legacy_formal_lanes": ["log-gcd", "pc-wp04", "union-closed-mathcert"],
+    "scheduled_replay_behavior": "REGISTRY_ASSURANCE_ONLY",
+    "legacy_formal_lanes": [
+      "log-gcd",
+      "pc-wp04",
+      "union-closed-mathcert"
+    ],
     "cmdg_full_replay_workflow": ".github/workflows/cmdg-postmerge.yml",
     "cmdg_full_replay_cron": "47 11 * * *"
   },
@@ -82,10 +89,24 @@
         "ci/test_log_gcd_publication.py"
       ],
       "validator_commands": [
-        ["python3", "ci/validate_log_gcd_fixture.py", "fixtures/formal/LOG-GCD-001"],
-        ["python3", "ci/test_log_gcd_fixture.py"],
-        ["python3", "ci/validate_log_gcd_publication.py", "fixtures/formal/LOG-GCD-001"],
-        ["python3", "ci/test_log_gcd_publication.py"]
+        [
+          "python3",
+          "ci/validate_log_gcd_fixture.py",
+          "fixtures/formal/LOG-GCD-001"
+        ],
+        [
+          "python3",
+          "ci/test_log_gcd_fixture.py"
+        ],
+        [
+          "python3",
+          "ci/validate_log_gcd_publication.py",
+          "fixtures/formal/LOG-GCD-001"
+        ],
+        [
+          "python3",
+          "ci/test_log_gcd_publication.py"
+        ]
       ],
       "development_targets": [],
       "formal_sources": []
@@ -103,8 +124,15 @@
         "ci/test_pc_wp04_fixture.py"
       ],
       "validator_commands": [
-        ["python3", "ci/validate_pc_wp04_fixture.py", "fixtures/formal/PC-WP04"],
-        ["python3", "ci/test_pc_wp04_fixture.py"]
+        [
+          "python3",
+          "ci/validate_pc_wp04_fixture.py",
+          "fixtures/formal/PC-WP04"
+        ],
+        [
+          "python3",
+          "ci/test_pc_wp04_fixture.py"
+        ]
       ],
       "development_targets": [],
       "formal_sources": []
@@ -116,7 +144,9 @@
       "package_dir": "external/MATHCERT",
       "external_repository": "grandchallenge/MATHCERT",
       "external_ref": "d59173899dcd1a67dbe8f31de0b9f0917cd1459a",
-      "material_patterns": ["evidence/UC-WP02-MATHCERT.json"],
+      "material_patterns": [
+        "evidence/UC-WP02-MATHCERT.json"
+      ],
       "validator_commands": [],
       "development_targets": [],
       "formal_sources": []
@@ -127,10 +157,29 @@
       "execution_kind": "cmdg-lean-closure",
       "package_dir": "fixtures/formal/CMDG-NAT-CONCORDANCE-001",
       "promotion_workflow": ".github/workflows/cmdg-nat-concordance.yml",
-      "material_patterns": ["fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGNatConcordance.lean", "ci/validate_cmdg_nat_concordance.py", "tests/test_cmdg_nat_concordance.py"],
-      "validator_commands": [["python3", "ci/validate_cmdg_nat_concordance.py"], ["python", "-m", "unittest", "tests.test_cmdg_nat_concordance"]],
-      "development_targets": ["CMDGNatConcordance.lean"],
-      "formal_sources": ["CMDGNatConcordance.lean"]
+      "material_patterns": [
+        "fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGNatConcordance.lean",
+        "ci/validate_cmdg_nat_concordance.py",
+        "tests/test_cmdg_nat_concordance.py"
+      ],
+      "validator_commands": [
+        [
+          "python3",
+          "ci/validate_cmdg_nat_concordance.py"
+        ],
+        [
+          "python",
+          "-m",
+          "unittest",
+          "tests.test_cmdg_nat_concordance"
+        ]
+      ],
+      "development_targets": [
+        "CMDGNatConcordance.lean"
+      ],
+      "formal_sources": [
+        "CMDGNatConcordance.lean"
+      ]
     },
     {
       "id": "cmdg-euclid-bridge",
@@ -138,10 +187,29 @@
       "execution_kind": "cmdg-lean-closure",
       "package_dir": "fixtures/formal/CMDG-NAT-CONCORDANCE-001",
       "promotion_workflow": ".github/workflows/cmdg-euclid-bridge.yml",
-      "material_patterns": ["fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGEuclidBridge.lean", "ci/validate_cmdg_euclid_bridge.py", "tests/test_cmdg_euclid_bridge.py"],
-      "validator_commands": [["python3", "ci/validate_cmdg_euclid_bridge.py"], ["python", "-m", "unittest", "tests.test_cmdg_euclid_bridge"]],
-      "development_targets": ["CMDGEuclidBridge.lean"],
-      "formal_sources": ["CMDGEuclidBridge.lean"]
+      "material_patterns": [
+        "fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGEuclidBridge.lean",
+        "ci/validate_cmdg_euclid_bridge.py",
+        "tests/test_cmdg_euclid_bridge.py"
+      ],
+      "validator_commands": [
+        [
+          "python3",
+          "ci/validate_cmdg_euclid_bridge.py"
+        ],
+        [
+          "python",
+          "-m",
+          "unittest",
+          "tests.test_cmdg_euclid_bridge"
+        ]
+      ],
+      "development_targets": [
+        "CMDGEuclidBridge.lean"
+      ],
+      "formal_sources": [
+        "CMDGEuclidBridge.lean"
+      ]
     },
     {
       "id": "cmdg-vertical-spine-v0",
@@ -149,10 +217,29 @@
       "execution_kind": "cmdg-lean-closure",
       "package_dir": "fixtures/formal/CMDG-NAT-CONCORDANCE-001",
       "promotion_workflow": ".github/workflows/cmdg-vertical-spine-v0.yml",
-      "material_patterns": ["fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGVerticalSpineV0.lean", "ci/validate_cmdg_vertical_spine_v0.py", "tests/test_cmdg_vertical_spine_v0.py"],
-      "validator_commands": [["python3", "ci/validate_cmdg_vertical_spine_v0.py"], ["python", "-m", "unittest", "tests.test_cmdg_vertical_spine_v0"]],
-      "development_targets": ["CMDGVerticalSpineV0.lean"],
-      "formal_sources": ["CMDGVerticalSpineV0.lean"]
+      "material_patterns": [
+        "fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGVerticalSpineV0.lean",
+        "ci/validate_cmdg_vertical_spine_v0.py",
+        "tests/test_cmdg_vertical_spine_v0.py"
+      ],
+      "validator_commands": [
+        [
+          "python3",
+          "ci/validate_cmdg_vertical_spine_v0.py"
+        ],
+        [
+          "python",
+          "-m",
+          "unittest",
+          "tests.test_cmdg_vertical_spine_v0"
+        ]
+      ],
+      "development_targets": [
+        "CMDGVerticalSpineV0.lean"
+      ],
+      "formal_sources": [
+        "CMDGVerticalSpineV0.lean"
+      ]
     },
     {
       "id": "cmdg-cm1",
@@ -160,10 +247,32 @@
       "execution_kind": "cmdg-lean-closure",
       "package_dir": "fixtures/formal/CMDG-NAT-CONCORDANCE-001",
       "promotion_workflow": ".github/workflows/cmdg-condensed-cm1.yml",
-      "material_patterns": ["fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM1.lean", "fixtures/cmdg/condensed_cm1_001/**", "governance/cmdg_condensed_cm1_001.json", "schemas/cmdg_condensed_cm1.schema.json", "ci/validate_cmdg_condensed_cm1.py", "tests/test_cmdg_condensed_cm1.py"],
-      "validator_commands": [["python3", "ci/validate_cmdg_condensed_cm1.py"], ["python", "-m", "unittest", "tests.test_cmdg_condensed_cm1"]],
-      "development_targets": ["CMDGCondensedCM1.lean"],
-      "formal_sources": ["CMDGCondensedCM1.lean"]
+      "material_patterns": [
+        "fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM1.lean",
+        "fixtures/cmdg/condensed_cm1_001/**",
+        "governance/cmdg_condensed_cm1_001.json",
+        "schemas/cmdg_condensed_cm1.schema.json",
+        "ci/validate_cmdg_condensed_cm1.py",
+        "tests/test_cmdg_condensed_cm1.py"
+      ],
+      "validator_commands": [
+        [
+          "python3",
+          "ci/validate_cmdg_condensed_cm1.py"
+        ],
+        [
+          "python",
+          "-m",
+          "unittest",
+          "tests.test_cmdg_condensed_cm1"
+        ]
+      ],
+      "development_targets": [
+        "CMDGCondensedCM1.lean"
+      ],
+      "formal_sources": [
+        "CMDGCondensedCM1.lean"
+      ]
     },
     {
       "id": "cmdg-cm2",
@@ -171,10 +280,32 @@
       "execution_kind": "cmdg-lean-closure",
       "package_dir": "fixtures/formal/CMDG-NAT-CONCORDANCE-001",
       "promotion_workflow": ".github/workflows/cmdg-condensed-cm2.yml",
-      "material_patterns": ["fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM2.lean", "fixtures/cmdg/condensed_cm2_001/**", "governance/cmdg_condensed_cm2_001.json", "schemas/cmdg_condensed_cm2.schema.json", "ci/validate_cmdg_condensed_cm2.py", "tests/test_cmdg_condensed_cm2.py"],
-      "validator_commands": [["python3", "ci/validate_cmdg_condensed_cm2.py"], ["python", "-m", "unittest", "tests.test_cmdg_condensed_cm2"]],
-      "development_targets": ["CMDGCondensedCM2.lean"],
-      "formal_sources": ["CMDGCondensedCM2.lean"]
+      "material_patterns": [
+        "fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM2.lean",
+        "fixtures/cmdg/condensed_cm2_001/**",
+        "governance/cmdg_condensed_cm2_001.json",
+        "schemas/cmdg_condensed_cm2.schema.json",
+        "ci/validate_cmdg_condensed_cm2.py",
+        "tests/test_cmdg_condensed_cm2.py"
+      ],
+      "validator_commands": [
+        [
+          "python3",
+          "ci/validate_cmdg_condensed_cm2.py"
+        ],
+        [
+          "python",
+          "-m",
+          "unittest",
+          "tests.test_cmdg_condensed_cm2"
+        ]
+      ],
+      "development_targets": [
+        "CMDGCondensedCM2.lean"
+      ],
+      "formal_sources": [
+        "CMDGCondensedCM2.lean"
+      ]
     },
     {
       "id": "cmdg-cm3",
@@ -182,10 +313,32 @@
       "execution_kind": "cmdg-lean-closure",
       "package_dir": "fixtures/formal/CMDG-NAT-CONCORDANCE-001",
       "promotion_workflow": ".github/workflows/cmdg-condensed-cm3.yml",
-      "material_patterns": ["fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM3.lean", "fixtures/cmdg/condensed_cm3_001/**", "governance/cmdg_condensed_cm3_001.json", "schemas/cmdg_condensed_cm3.schema.json", "ci/validate_cmdg_condensed_cm3.py", "tests/test_cmdg_condensed_cm3.py"],
-      "validator_commands": [["python3", "ci/validate_cmdg_condensed_cm3.py"], ["python", "-m", "unittest", "tests.test_cmdg_condensed_cm3"]],
-      "development_targets": ["CMDGCondensedCM3.lean"],
-      "formal_sources": ["CMDGCondensedCM3.lean"]
+      "material_patterns": [
+        "fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM3.lean",
+        "fixtures/cmdg/condensed_cm3_001/**",
+        "governance/cmdg_condensed_cm3_001.json",
+        "schemas/cmdg_condensed_cm3.schema.json",
+        "ci/validate_cmdg_condensed_cm3.py",
+        "tests/test_cmdg_condensed_cm3.py"
+      ],
+      "validator_commands": [
+        [
+          "python3",
+          "ci/validate_cmdg_condensed_cm3.py"
+        ],
+        [
+          "python",
+          "-m",
+          "unittest",
+          "tests.test_cmdg_condensed_cm3"
+        ]
+      ],
+      "development_targets": [
+        "CMDGCondensedCM3.lean"
+      ],
+      "formal_sources": [
+        "CMDGCondensedCM3.lean"
+      ]
     },
     {
       "id": "cmdg-solid-c05",
@@ -193,10 +346,31 @@
       "execution_kind": "cmdg-lean-closure",
       "package_dir": "fixtures/formal/CMDG-NAT-CONCORDANCE-001",
       "promotion_workflow": ".github/workflows/cmdg-solid-c05.yml",
-      "material_patterns": ["fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGSolidC05.lean", "governance/cmdg_solid_c05_001.json", "schemas/cmdg_solid_c05.schema.json", "ci/validate_cmdg_solid_c05.py", "tests/test_cmdg_solid_c05.py"],
-      "validator_commands": [["python3", "ci/validate_cmdg_solid_c05.py"], ["python", "-m", "unittest", "tests.test_cmdg_solid_c05"]],
-      "development_targets": ["CMDGSolidC05.lean"],
-      "formal_sources": ["CMDGSolidC05.lean"]
+      "material_patterns": [
+        "fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGSolidC05.lean",
+        "governance/cmdg_solid_c05_001.json",
+        "schemas/cmdg_solid_c05.schema.json",
+        "ci/validate_cmdg_solid_c05.py",
+        "tests/test_cmdg_solid_c05.py"
+      ],
+      "validator_commands": [
+        [
+          "python3",
+          "ci/validate_cmdg_solid_c05.py"
+        ],
+        [
+          "python",
+          "-m",
+          "unittest",
+          "tests.test_cmdg_solid_c05"
+        ]
+      ],
+      "development_targets": [
+        "CMDGSolidC05.lean"
+      ],
+      "formal_sources": [
+        "CMDGSolidC05.lean"
+      ]
     },
     {
       "id": "cmdg-cm4",
@@ -204,10 +378,31 @@
       "execution_kind": "cmdg-lean-closure",
       "package_dir": "fixtures/formal/CMDG-NAT-CONCORDANCE-001",
       "promotion_workflow": ".github/workflows/cmdg-condensed-cm4.yml",
-      "material_patterns": ["fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM4Blocker.lean", "governance/cmdg_condensed_cm4_001.json", "schemas/cmdg_condensed_cm4.schema.json", "ci/validate_cmdg_condensed_cm4.py", "tests/test_cmdg_condensed_cm4.py"],
-      "validator_commands": [["python3", "ci/validate_cmdg_condensed_cm4.py"], ["python", "-m", "unittest", "tests.test_cmdg_condensed_cm4"]],
-      "development_targets": ["CMDGCondensedCM4Blocker.lean"],
-      "formal_sources": ["CMDGCondensedCM4Blocker.lean"]
+      "material_patterns": [
+        "fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM4Blocker.lean",
+        "governance/cmdg_condensed_cm4_001.json",
+        "schemas/cmdg_condensed_cm4.schema.json",
+        "ci/validate_cmdg_condensed_cm4.py",
+        "tests/test_cmdg_condensed_cm4.py"
+      ],
+      "validator_commands": [
+        [
+          "python3",
+          "ci/validate_cmdg_condensed_cm4.py"
+        ],
+        [
+          "python",
+          "-m",
+          "unittest",
+          "tests.test_cmdg_condensed_cm4"
+        ]
+      ],
+      "development_targets": [
+        "CMDGCondensedCM4Blocker.lean"
+      ],
+      "formal_sources": [
+        "CMDGCondensedCM4Blocker.lean"
+      ]
     },
     {
       "id": "cmdg-cm4-p2",
@@ -215,10 +410,31 @@
       "execution_kind": "cmdg-lean-closure",
       "package_dir": "fixtures/formal/CMDG-NAT-CONCORDANCE-001",
       "promotion_workflow": ".github/workflows/cmdg-condensed-cm4-p2.yml",
-      "material_patterns": ["fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM4P2Blocker.lean", "governance/cmdg_condensed_cm4_p2_001.json", "schemas/cmdg_condensed_cm4_p2.schema.json", "ci/validate_cmdg_condensed_cm4_p2.py", "tests/test_cmdg_condensed_cm4_p2.py"],
-      "validator_commands": [["python3", "ci/validate_cmdg_condensed_cm4_p2.py"], ["python", "-m", "unittest", "tests.test_cmdg_condensed_cm4_p2"]],
-      "development_targets": ["CMDGCondensedCM4P2Blocker.lean"],
-      "formal_sources": ["CMDGCondensedCM4P2Blocker.lean"]
+      "material_patterns": [
+        "fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM4P2Blocker.lean",
+        "governance/cmdg_condensed_cm4_p2_001.json",
+        "schemas/cmdg_condensed_cm4_p2.schema.json",
+        "ci/validate_cmdg_condensed_cm4_p2.py",
+        "tests/test_cmdg_condensed_cm4_p2.py"
+      ],
+      "validator_commands": [
+        [
+          "python3",
+          "ci/validate_cmdg_condensed_cm4_p2.py"
+        ],
+        [
+          "python",
+          "-m",
+          "unittest",
+          "tests.test_cmdg_condensed_cm4_p2"
+        ]
+      ],
+      "development_targets": [
+        "CMDGCondensedCM4P2Blocker.lean"
+      ],
+      "formal_sources": [
+        "CMDGCondensedCM4P2Blocker.lean"
+      ]
     },
     {
       "id": "cmdg-cm4-p2-d",
@@ -226,10 +442,31 @@
       "execution_kind": "cmdg-lean-closure",
       "package_dir": "fixtures/formal/CMDG-NAT-CONCORDANCE-001",
       "promotion_workflow": ".github/workflows/cmdg-condensed-cm4-p2-d.yml",
-      "material_patterns": ["fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM4P2D.lean", "governance/cmdg_condensed_cm4_p2_d_001.json", "schemas/cmdg_condensed_cm4_p2_d.schema.json", "ci/validate_cmdg_condensed_cm4_p2_d.py", "tests/test_cmdg_condensed_cm4_p2_d.py"],
-      "validator_commands": [["python3", "ci/validate_cmdg_condensed_cm4_p2_d.py"], ["python", "-m", "unittest", "tests.test_cmdg_condensed_cm4_p2_d"]],
-      "development_targets": ["CMDGCondensedCM4P2D.lean"],
-      "formal_sources": ["CMDGCondensedCM4P2D.lean"]
+      "material_patterns": [
+        "fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM4P2D.lean",
+        "governance/cmdg_condensed_cm4_p2_d_001.json",
+        "schemas/cmdg_condensed_cm4_p2_d.schema.json",
+        "ci/validate_cmdg_condensed_cm4_p2_d.py",
+        "tests/test_cmdg_condensed_cm4_p2_d.py"
+      ],
+      "validator_commands": [
+        [
+          "python3",
+          "ci/validate_cmdg_condensed_cm4_p2_d.py"
+        ],
+        [
+          "python",
+          "-m",
+          "unittest",
+          "tests.test_cmdg_condensed_cm4_p2_d"
+        ]
+      ],
+      "development_targets": [
+        "CMDGCondensedCM4P2D.lean"
+      ],
+      "formal_sources": [
+        "CMDGCondensedCM4P2D.lean"
+      ]
     },
     {
       "id": "cmdg-cm4-p2-e",
@@ -237,10 +474,33 @@
       "execution_kind": "cmdg-lean-closure",
       "package_dir": "fixtures/formal/CMDG-NAT-CONCORDANCE-001",
       "promotion_workflow": ".github/workflows/cmdg-condensed-cm4-p2-e.yml",
-      "material_patterns": ["fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM4P2E*.lean", "governance/cmdg_condensed_cm4_p2_e_001.json", "schemas/cmdg_condensed_cm4_p2_e.schema.json", "ci/validate_cmdg_condensed_cm4_p2_e.py", "tests/test_cmdg_condensed_cm4_p2_e.py"],
-      "validator_commands": [["python3", "ci/validate_cmdg_condensed_cm4_p2_e.py"], ["python", "-m", "unittest", "tests.test_cmdg_condensed_cm4_p2_e"]],
-      "development_targets": ["CMDGCondensedCM4P2E.lean", "CMDGCondensedCM4P2EAlgebraic.lean", "CMDGCondensedCM4P2EInternalHom.lean"],
-      "formal_sources": ["CMDGCondensedCM4P2E*.lean"]
+      "material_patterns": [
+        "fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM4P2E*.lean",
+        "governance/cmdg_condensed_cm4_p2_e_001.json",
+        "schemas/cmdg_condensed_cm4_p2_e.schema.json",
+        "ci/validate_cmdg_condensed_cm4_p2_e.py",
+        "tests/test_cmdg_condensed_cm4_p2_e.py"
+      ],
+      "validator_commands": [
+        [
+          "python3",
+          "ci/validate_cmdg_condensed_cm4_p2_e.py"
+        ],
+        [
+          "python",
+          "-m",
+          "unittest",
+          "tests.test_cmdg_condensed_cm4_p2_e"
+        ]
+      ],
+      "development_targets": [
+        "CMDGCondensedCM4P2E.lean",
+        "CMDGCondensedCM4P2EAlgebraic.lean",
+        "CMDGCondensedCM4P2EInternalHom.lean"
+      ],
+      "formal_sources": [
+        "CMDGCondensedCM4P2E*.lean"
+      ]
     },
     {
       "id": "cmdg-cm4-p3",
@@ -248,10 +508,32 @@
       "execution_kind": "cmdg-lean-closure",
       "package_dir": "fixtures/formal/CMDG-NAT-CONCORDANCE-001",
       "promotion_workflow": ".github/workflows/cmdg-condensed-cm4-p3.yml",
-      "material_patterns": ["fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM4P3*.lean", "governance/cmdg_condensed_cm4_p3_001.json", "governance/CMDG-CONDENSED-CM4-P3-001.md", "schemas/cmdg_condensed_cm4_p3.schema.json", "ci/validate_cmdg_condensed_cm4_p3.py", "tests/test_cmdg_condensed_cm4_p3.py"],
-      "validator_commands": [["python3", "ci/validate_cmdg_condensed_cm4_p3.py"], ["python", "-m", "unittest", "tests.test_cmdg_condensed_cm4_p3"]],
-      "development_targets": ["CMDGCondensedCM4P3GPointFunctional.lean"],
-      "formal_sources": ["CMDGCondensedCM4P3*.lean"],
+      "material_patterns": [
+        "fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM4P3*.lean",
+        "governance/cmdg_condensed_cm4_p3_001.json",
+        "governance/CMDG-CONDENSED-CM4-P3-001.md",
+        "schemas/cmdg_condensed_cm4_p3.schema.json",
+        "ci/validate_cmdg_condensed_cm4_p3.py",
+        "tests/test_cmdg_condensed_cm4_p3.py"
+      ],
+      "validator_commands": [
+        [
+          "python3",
+          "ci/validate_cmdg_condensed_cm4_p3.py"
+        ],
+        [
+          "python",
+          "-m",
+          "unittest",
+          "tests.test_cmdg_condensed_cm4_p3"
+        ]
+      ],
+      "development_targets": [
+        "CMDGCondensedCM4P3GPointFunctional.lean"
+      ],
+      "formal_sources": [
+        "CMDGCondensedCM4P3*.lean"
+      ],
       "protected_inputs": {
         "CMDGCondensedCM4P2D.lean": "7515583c1b56308bbd48c2c690addd3b432eba09",
         "CMDGCondensedCM4P2EE3.lean": "24913aa4c1b2616fea244e2d73d912f99aae5921"
@@ -364,6 +646,9 @@
         "experiments/erdos_proof_verification/0027/Erdos27Sequence.lean",
         "experiments/erdos_proof_verification/0027/Erdos27Density.lean",
         "experiments/erdos_proof_verification/0027/Erdos27Split.lean",
+        "experiments/erdos_proof_verification/0027/Erdos27Correlation.lean",
+        "governance/erdos_proof_verification/evidence/0027/CORRELATION_KERNEL_*",
+        "governance/erdos_proof_verification/evidence/0027/check_correlation_lean.py",
         "governance/erdos_proof_verification/evidence/0027/SPLIT_*",
         "governance/erdos_proof_verification/evidence/0027/check_split_lean.py",
         "governance/erdos_proof_verification/evidence/0027/check_split.py",
@@ -470,6 +755,16 @@
         [
           "python3",
           "governance/erdos_proof_verification/evidence/0027/check_split.py"
+        ],
+        [
+          "python3",
+          "governance/erdos_proof_verification/evidence/0027/check_correlation_lean.py",
+          "--cache-root",
+          "experiments/erdos_proof_verification/0027",
+          "--lean",
+          "lean",
+          "--output",
+          ".formal-validation/erdos-pv-0027-crt/correlation"
         ]
       ],
       "development_targets": [
@@ -479,7 +774,8 @@
         "Erdos27Period.lean",
         "Erdos27Sequence.lean",
         "Erdos27Density.lean",
-        "Erdos27Split.lean"
+        "Erdos27Split.lean",
+        "Erdos27Correlation.lean"
       ],
       "formal_sources": [
         "Erdos27CRT.lean",
@@ -488,7 +784,8 @@
         "Erdos27Period.lean",
         "Erdos27Sequence.lean",
         "Erdos27Density.lean",
-        "Erdos27Split.lean"
+        "Erdos27Split.lean",
+        "Erdos27Correlation.lean"
       ]
     },
     {
@@ -516,6 +813,28 @@
       ],
       "formal_sources": [
         "Erdos2Periodicity.lean"
+      ]
+    },
+    {
+      "id": "erdos41-moving-prefix",
+      "family": "ERDOS41",
+      "execution_kind": "lake-build",
+      "package_dir": "research/erdos-41-density",
+      "material_patterns": [
+        "research/erdos-41-density/MovingPrefixTransport.lean",
+        "research/erdos-41-density/MovingPrefixBridge.lean",
+        "research/erdos-41-density/lakefile.lean",
+        "research/erdos-41-density/lake-manifest.json",
+        "research/erdos-41-density/lean-toolchain"
+      ],
+      "validator_commands": [],
+      "development_targets": [
+        "MovingPrefixTransport.lean",
+        "MovingPrefixBridge.lean"
+      ],
+      "formal_sources": [
+        "MovingPrefixTransport.lean",
+        "MovingPrefixBridge.lean"
       ]
     }
   ]

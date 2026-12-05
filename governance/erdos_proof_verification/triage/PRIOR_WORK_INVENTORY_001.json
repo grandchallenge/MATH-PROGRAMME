@@ -1,0 +1,115 @@
+{
+  "record_type": "ERDOS_PV_PRIOR_WORK_DISCOVERY_INVENTORY/1",
+  "governing_issue": 3266,
+  "protected_base": "3536374c4979c0756cdc657a584ce3ddd0b9bbc6",
+  "method": "Paginated all-state issue and PR title/body scan, ascending creation order, exact numeric Erdos identifier extraction and candidate review; generic catalogue entries and multi-ID bulk records excluded from candidate shortlist, not from pagination census.",
+  "counts": {
+    "MATH-PROGRAMME": 3962,
+    "MATHSOLVE": 1394,
+    "MATHCERT": 375,
+    "MATHFORGE": 678,
+    "total": 6409
+  },
+  "candidate_ids_mathsolve": [
+    3,
+    7,
+    9,
+    10,
+    41,
+    99,
+    101,
+    138,
+    183,
+    241,
+    470,
+    579,
+    593,
+    595,
+    602,
+    1052
+  ],
+  "candidate_ids_mathcert": [
+    183,
+    579
+  ],
+  "programme_non_catalogue_candidate_count": 90,
+  "limitations": [
+    "Non-atomic scan; repositories may change during pagination.",
+    "Identifier matching can miss implicit or differently named proof material and yield false positives.",
+    "Issue comments, all branch trees and all artifacts were not exhaustively scanned; no negative claim that other work does not exist.",
+    "Prior-work pointers are discovery/reuse leads, not source-lock admissions or proof-state promotions."
+  ],
+  "reconciliation": [
+    {
+      "problem_id": 3,
+      "pr": 3961,
+      "scope": "Native campaign and OAI26 source mapping; source conflict remains."
+    },
+    {
+      "problem_id": 579,
+      "prs": [
+        3961,
+        3962
+      ],
+      "scope": "Exact internal-only existing Level 5 disproof reused, A custody released; D remains unexecuted."
+    },
+    {
+      "problem_id": 595,
+      "pr": 3961,
+      "scope": "Finite bipartite cover interfaces and counterexample; original infinite triangle-free cover problem remains open."
+    }
+  ],
+  "new_prior_work_pointer_ids": [
+    41,
+    99,
+    101,
+    183,
+    241,
+    248,
+    249,
+    436,
+    440,
+    595,
+    821,
+    970,
+    1052,
+    1087
+  ],
+  "qualified_findings": [
+    {
+      "problem_id": 41,
+      "merge": "5fcc4a8c9d45f4720ba7e1d0a6e6dcfd8a71983b",
+      "scope": "Bounded density and packing correspondence, not solution."
+    },
+    {
+      "problem_id": 183,
+      "scope": "MC-OTP-I-RAMSEY-QUAL-001, qualified four-target formal work, mathematical_target_proved=false; no whole-chapter equivalence or new certification."
+    },
+    {
+      "problem_id": 248,
+      "merge": "2e45f988f3db166ec7cc19d9d9ec02c057db19b3",
+      "scope": "Protected distinct-prime omega result only, verified without certification; published Omega multiplicity theorem and author map excluded."
+    },
+    {
+      "problem_id": 249,
+      "merge": "9b6a1cd72d82fa80a1ec84a774de44d7de2295f7",
+      "scope": "Protected auxiliary lacunary totient sum irrationality only; original full sum S remains open; verified without certification."
+    },
+    {
+      "problem_id": 821,
+      "scope": "External proof intake and partial adapters; independent full replay must be checked against current state."
+    },
+    {
+      "problem_id": 970,
+      "merge": "0dffac4b22da840ddd85605ece784d88d1b6bbde",
+      "scope": "Hardened comparator success for exact indexed declaration; source semantics and certification not inferred."
+    }
+  ],
+  "remaining": [
+    "Pilot 248/249 native A source readback before downstream reuse status reconciliation.",
+    "579 documentary closure subject to existing internal-only authority.",
+    "Remaining candidate-level source/evidence adjudication, including nonmatching comments, branch trees and artifacts.",
+    "No duplicate research dispatch or certification based on pointer alone."
+  ],
+  "global_inventory_exhaustively_adjudicated": false
+}

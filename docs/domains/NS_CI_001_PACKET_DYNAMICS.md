@@ -1,0 +1,733 @@
+---
+hide:
+  - navigation
+---
+
+# Where does the compression go?
+ 
+*The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
+
+!!! info "Research status · 5 December 2026 · through L5-52"
+    **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
+
+## 1. A small structure carrying a large frequency
+
+A fluid can transfer activity to finer scales without increasing total kinetic energy. The research question is whether such activity must consume a finite budget in a way that rules out an unending sequence of increasingly fine, dangerous episodes.
+
+We work under the **restricted** A2 hypothesis that the squared dissipation wavenumber is time-integrable:
+
+$$
+\int_0^T\Lambda(t)^2\,dt<\infty.
+$$
+
+In the programme's Littlewood–Paley convention, $\Lambda=\lambda_Q$ marks the transition to shells above the active threshold. At strict-high indices $p>Q$, the viscous-scale threshold is satisfied; a reconstructed violating shell forces $Q\ge p$. The goal is to obtain the critical $L_t^4 L_x^6$ estimate from this assumption together with the Leray–Hopf energy budget, without assuming regularity in advance. The original universal NS-CI question does not include A2 as a given.
+
+Consider a carrier of amplitude $A_{\mathrm{car}}=R_{\mathrm{car}}\nu N$, base frequency $N$, effective shear Reynolds parameter $r\le R_{\mathrm{car}}$, and small parameter $h=r^{-1/3}$. The conditional model for its transverse profile is
+
+$$
+\partial_s\Phi_h+v_h\partial_Y\Phi_h
++ih^{-1}G_h\Phi_h
+=h^2(\partial_Y^2-1)\Phi_h+r_h,
+\qquad
+dt=\frac{h^2}{\nu N^2}\,ds.
+$$
+
+Here $s$ is critical time, $Y$ is a periodic transverse coordinate, $v_h$ is transport, $G_h$ is real phase production, and $r_h$ is a residual. The symbols $r$ and $r_h$ have different meanings. The scalar equation is a **conditional reduction**, not a representation theorem for arbitrary three-dimensional flows.
+
+The route to this model was itself an investigation. [L5-31](https://github.com/grandchallenge/MATHSOLVE/blob/e5ceb53cf89c125cb6b6d3ffdf8c2d15081c3724/work_packages/NS_CI_R014_A2_L5_31_C2_GENERAL_SHEAR_PROFILE.md) verifies the mechanism in exact unforced periodic coherent heat shears with a fixed finite profile; L5-32 shows that accumulated phase, not instantaneous profile freezing, is what matters. L5-33 finds the $O(h^3)$ direction-defect corridor under uniformly nondegenerate coupling when the defect is treated as a residual. L5-34 absorbs arbitrary spatially uniform direction motion by translation, but rapid translation can average the phase away. [L5-35](https://github.com/grandchallenge/MATHSOLVE/blob/e5ceb53cf89c125cb6b6d3ffdf8c2d15081c3724/work_packages/NS_CI_R014_A2_L5_35_C2_DIRECTION_DEFORMED_FRAME.md) incorporates spatially varying direction motion as a characteristic diffeomorphism under bounded smooth geometry. L5-38 identifies a far-low raw derivative budget and the amplitude-denominator problem; L5-39 shows that a small carrier amplitude can create large normalized direction gradients even in an exact periodic NSE solution. L5-40 through L5-43 narrow the issue to packet occupation and intrinsic, packet-weighted compression. The six results below address the actual evolving moment densities.
+
+### Follow the packet rather than the coordinate grid
+
+Write $Y=\chi(s,Z)$, where $Z$ labels the initial transverse position, $\chi_s=v\circ\chi$, and $J=\partial_Z\chi>0$. In the smooth limiting frame let
+
+$$
+F_s=G\circ\chi,\quad H=\partial_ZF,\quad
+\xi=\frac{H}{J},\quad R=|A|^2,\quad \rho=JR.
+$$
+
+Here $A$ is the limiting demodulated amplitude, not the physical carrier amplitude. The exact chain rule turns $\partial_Y^2$ into $J^{-2}\partial_Z^2-J^{-3}J_Z\partial_Z$. Removing the rapidly oscillating phase gives the leading amplitude law $A_s=-\xi^2 A$. Put $\alpha=v_Y\circ\chi$ and $g=G_Y\circ\chi$. The resulting system is
+
+$$
+J_s=\alpha J,\qquad H_s=Jg,\qquad
+\xi_s=g-\alpha\xi,\qquad R_s=-2\xi^2R.
+$$
+
+Compression means $\alpha<0$; it reduces $J$ and raises the frequency of a previously accumulated phase. The physical measure is $dY=J\,dZ$, so large local frequency does not imply large physical mass.
+
+We use the unnormalized circle measure $dZ$ of total length $2\pi$ in the following models, and a consistent Parseval normalization. Define
+
+$$
+Q_{2k}(s)=\int \rho|\xi|^{2k}\,dZ,\qquad
+M_0=Q_0,\qquad D_{2k}=\int_0^S Q_{2k}(s)\,ds.
+$$
+
+Under the fixed smooth bi-Lipschitz frame, accumulated-phase convergence, initial profile and small semiclassical residual hypotheses of L5-35, $M_0,Q_2,Q_4$ are limits of the physical scaled Fourier moments $\sum_n|c_n^{(h)}|^2$, $h^2\sum_n n^2|c_n^{(h)}|^2$, and $h^4\sum_n n^4|c_n^{(h)}|^2$. The sixth moment below is a limiting-frame auxiliary moment; no sixth-order Fourier transfer is assumed. Moment transfer for a family of degenerating frames needs additional uniform evidence.
+
+## 2. L5-44: the exact ledger
+
+Let $q_j=\rho|\xi|^j$ for even $j$. Differentiation, using the equations above, gives
+
+$$
+(q_2)_s=\alpha_-q_2-\alpha_+q_2
++2H g R-2q_4,
+\qquad
+\alpha_\pm=(\pm\alpha)_+.
+$$
+
+Set $C_2^\pm=\int_0^S\int\alpha_\pm q_2\,dZ\,ds$ and $P_{\rm tot}=\int_0^S\int 2HgR\,dZ\,ds$. When $H(0)=0$,
+
+$$
+\boxed{C_2^-=Q_2(S)+C_2^+-P_{\rm tot}+2D_4.}
+$$
+
+Every term has a meaning. Compression adds second moment; expansion removes it; phase production can have either sign; viscosity drains it through the fourth moment. Persistent compression cannot disappear from this account. But the account is not yet a proof of physical cost: the expansion and signed source channels can compete, and the moment terms must still be related to actual activated shells.
+
+**Support:** exact continuum identity under the limiting-frame hypotheses. [Protected L5-44](https://github.com/grandchallenge/MATHSOLVE/blob/e5ceb53cf89c125cb6b6d3ffdf8c2d15081c3724/work_packages/NS_CI_R014_A2_L5_44_C2_DIRECTION_CRITICAL_DENSITY_BALANCE.md).
+
+## 3. L5-45: a large moment can hide in a tiny tail
+
+Imagine distributing unit mass between zero frequency and one remote frequency $L$. Give the remote frequency mass $L^{-4}$. Then the fourth moment is 1, the second moment is $L^{-2}$, and the mass on any fixed annulus away from zero vanishes for large $L$. More generally, with a nonnegative bounded profile $w$ satisfying $w(0)=0$ and $\int_0^S w\,ds=1$, put mass $K w(s)/L^4$ at $L$ and the remaining mass at zero. This gives $D_4=K$ and $\sup_s Q_2(s)\to0$.
+
+This refutes the moment-only implication. It does not construct an NSE packet. The order of differentiation also matters: $D_4$ is one differential order above the finite Leray dissipation budget. In the spatial and amplitude normalization used in L5-45, $\|u\|_2^2\asymp N^{-1}M_0$; the physical dissipation scales as $N^{-1}D_2$, whereas the corresponding second-derivative dissipation scales as $Nh^{-2}D_4$.
+
+**Support:** exact moment counterexample and scaling audit. The stronger proposed necessity of a particular kurtosis ratio was not admitted. [Protected L5-45](https://github.com/grandchallenge/MATHSOLVE/blob/e5ceb53cf89c125cb6b6d3ffdf8c2d15081c3724/work_packages/NS_CI_R014_A2_L5_45_C2_D4_MOMENT_SEPARATOR.md).
+
+## 4. L5-46: use a higher moment to keep the tail honest
+
+The fourth-moment density obeys
+
+$$
+(q_4)_s=-3\alpha q_4+4\rho\xi^3g-2q_6.
+$$
+
+For $a=\alpha_-$ and $y=\xi^2\ge0$, the identity $(y-4a)^2(y+2a)/2=y^3/2-3ay^2+16a^3$ shows that $3ay^2\le y^3/2+16a^3$. The square inequality gives $4|\xi|^3|g|\le|\xi|^6/2+8|g|^2$. Spending these two halves of sixth-moment damping leaves
+
+$$
+\boxed{Q_4(S)+D_6\le
+\int_0^S\int \rho(16\alpha_-^3+8|g|^2)\,dZ\,ds.}
+$$
+
+This is a sufficient budget, not a consequence already derived from A2.
+
+Suppose on a fixed critical-time cylinder $M_0(s)\le M$, $D_4\ge d>0$, and $D_6\le K$. Cauchy–Schwarz in spacetime implies $D_4^2\le D_2 D_6$, so $D_2\ge L=d^2/K$. Hölder gives $D_4\le B=(MS)^{1/3}K^{2/3}$, and pointwise $Q_2^2\le M Q_4$ implies $\int_0^S Q_2^2\,ds\le MB$.
+
+Define $m=L/(4S)$, $T_*=16MB^2/L^2$ and the set of times
+
+$$
+E=\{s: Q_2(s)\ge m,\ Q_4(s)\le T_*\}.
+$$
+
+The integral of $Q_2$ on $\{Q_2<m\}$ is at most $L/4$. The integral on $\{Q_4>T_*\}$ is also at most $L/4$, by Markov and Cauchy–Schwarz. Consequently
+
+$$
+\int_E Q_2\,ds\ge L/2,\qquad
+|E|\ge\frac{L^2}{4MB}>0.
+$$
+
+On this time set the low frequencies cannot carry all the second moment and the high frequencies cannot carry it either. Indeed, after the stated finite $h$ transfer, assume $M_{0,h}\le2M$, $Q_{2,h}\ge m/2$, $Q_{4,h}\le2T_*$. Choose $a^2=m/(16M)$ and $b^2=16T_*/m$. Each excluded tail carries at most $m/8$ of second moment. Thus
+
+$$
+\sum_{a\le|hn|\le b}|c_n^{(h)}|^2\ge \frac{m}{4b^2}.
+$$
+
+For a fixed limit the successful time set has at least half the guaranteed measure for small enough $h$; varying limits require uniform-in-measure transfer. Positive measure is not necessarily a connected interval. A uniform pointwise physical threshold reconstruction on that set would then give selector cost of order $1/\nu$; neither extraction nor that reconstruction follows from this moment lemma alone.
+
+**Support:** conditional continuum inequality, with explicit constants. [Protected L5-46](https://github.com/grandchallenge/MATHSOLVE/blob/e5ceb53cf89c125cb6b6d3ffdf8c2d15081c3724/work_packages/NS_CI_R014_A2_L5_46_C2_WEIGHTED_SIXTH_MOMENT_RECONSTRUCTION.md).
+
+## 5. L5-47: the geometry of a turning carrier
+
+Suppose a nonvanishing real vector trigonometric polynomial $b(Y)$ has degree at most $m$ and write $e=b/|b|$. Near a small amplitude, its unit direction can turn very rapidly. But the entire spherical curve cannot turn without limit:
+
+$$
+\int_0^{2\pi}|e'(Y)|\,dY\le 2\pi m.
+$$
+
+To see why, take a cyclic partition of the circle and choose a uniformly random hyperplane through the origin. For unit vectors $p,q$, the probability that the hyperplane separates them is their angle divided by $\pi$. For almost every normal $n$, the real scalar trigonometric polynomial $n\cdot b$ has at most $2m$ zeros, because multiplication by the appropriate power of the complex circle coordinate makes it a polynomial of degree at most $2m$. The expected number of sign changes bounds the sum of successive spherical angles by $2\pi m$. Refining partitions gives the spherical length bound.
+
+Since $|b|^2|e'|^2\le|b'|^2$, it follows that
+
+$$
+\boxed{\int |b|^2|e'|^3\,dY
+\le 2\pi m\|b'\|_\infty^2.}
+$$
+
+The constant does not depend on a positive lower amplitude bound, but the carrier must be nonvanishing; no extension through exact zeros is asserted.
+
+For the explicit direction model $v=\beta(s)\ell(s)\cdot e$, where $|\ell|\le1$ and $\ell$ is spatially constant, the natural weight is carrier amplitude squared. The actual physical packet weight, however, is $w=R\circ\chi^{-1}$. The change of variables shows
+
+$$
+\int \rho\alpha_-^3\,dZ=\int w(-v_Y)_+^3\,dY.
+$$
+
+Introduce the mismatch $\mathcal E_C=\int_0^S\int(w-C|b|^2)_+(-v_Y)_+^3\,dY\,ds$. Then
+
+$$
+K_\alpha=\int_0^S\int\rho\alpha_-^3\,dZ\,ds
+\le2\pi m C\int_0^S|\beta|^3\|b_Y\|_\infty^2\,ds+\mathcal E_C.
+$$
+
+For a phase profile $G$ of degree at most $\ell_0$ with $\|G\|_\infty\le L(s)$, Fourier coefficient bounds also give $\|G_Y\|_\infty\le\ell_0(\ell_0+1)L(s)$, hence a sufficient weighted source bound using $\int M_0 L(s)^2\,ds$. These estimates need actual extraction and occupation information.
+
+**Exact shear calibration.** The periodic unforced velocity $u=a_0e^{-\nu k^2t}(0,\varepsilon\cos(kx),\sin(kx))$ is divergence-free and has zero advective term, so solves the heat equation and NSE. Its energy, dissipation and shell-supremum envelopes remain bounded independently of $\varepsilon$ at fixed $a_0,k,\nu$. The normalized carrier $b=(\varepsilon\cos Y,\sin Y)$ has $r_b^2=\varepsilon^2\cos^2Y+\sin^2Y$. For $B=\sin Y/r_b$,
+
+$$
+B'=\frac{\varepsilon^2\cos Y}{r_b^3}.
+$$
+
+On $|Y-\pi|\le\varepsilon$, $r_b\asymp\varepsilon$ and the negative derivative is at least a constant times $\varepsilon^{-1}$. The integral of $r_b^p(-B')_+^3$ diverges at least as $\varepsilon^{p-2}$ for $0\le p<2$. The exponent two is sharp in this family for the absolute cubic mechanism. The scalar transport $v=B$ is an imposed model, **not** the actual transverse transport of the shear, whose $x$ velocity is zero. With zero phase source it can have $w=1$, illustrating the occupation gap.
+
+**Support:** exact geometric theorem and exact periodic calibration; the occupation interface remains conditional. [Protected L5-47](https://github.com/grandchallenge/MATHSOLVE/blob/e5ceb53cf89c125cb6b6d3ffdf8c2d15081c3724/work_packages/NS_CI_R014_A2_L5_47_C2_CARRIER_WEIGHTED_ANGULAR_OCCUPATION.md).
+
+## 6. L5-48: use the damping history, not the sum of all strain
+
+A spring can be compressed and released many times without accumulating the displacement obtained by adding all its compression distances. Similarly, the signed history of the frame matters more than an unsigned strain total.
+
+Let
+
+$$
+\mathcal V(Z)=\sup_{s\le S}\frac{|H(s,Z)|^4}{J(s,Z)^3}
+=\sup_{s\le S}J(s,Z)|\xi(s,Z)|^4.
+$$
+
+The identity $2\rho|\xi|^6=-J|\xi|^4 R_s$ permits integration against the positive measure $-dR$. That measure has mass $R(0,Z)-R(S,Z)$, and the terminal fourth moment is bounded by $\mathcal V R(S,Z)$. Adding the two contributions gives
+
+$$
+\boxed{Q_4(S)+2D_6\le\int R(0,Z)\mathcal V(Z)\,dZ.}
+$$
+
+The damped amplitude cannot be consumed repeatedly without replenishment. The remaining envelope is geometric and source-dependent. Since $H(s)=\int_0^s J(t)g(t)\,dt$ and $J(t)/J(s)=\exp(-\int_t^s\alpha)$, it retains the signed compression and expansion history. Even replacing the source by its absolute value preserves this signed integrating factor:
+
+$$
+\mathcal V(Z)\le
+\sup_{s\le S}\left[
+\int_0^s J(t,Z)^{1/4}
+e^{-\frac34\int_t^s\alpha(\sigma,Z)\,d\sigma}
+|g(t,Z)|\,dt\right]^4.
+$$
+
+This bound does not require the absolute occupation excess to be controlled.
+
+**A nondegenerate countermodel to necessity.** Reuse the elliptic $B_\varepsilon$ above but prescribe $v_\varepsilon=\sin(\omega_\varepsilon s)B_\varepsilon(Y)$ and $G=\sin Y$. If $\psi_\varepsilon$ is the autonomous flow of $B_\varepsilon$, the characteristic is exactly
+
+$$
+\chi_\varepsilon(s,Z)=\psi_\varepsilon((1-\cos(\omega_\varepsilon s))/\omega_\varepsilon,Z).
+$$
+
+For each fixed $\varepsilon$ the autonomous flow tends to the identity in $C^4$ as its flow time tends to zero. Choose $\omega_\varepsilon$ large enough to make $\chi_\varepsilon$ converge in spatial $C^4$ uniformly in $s$. Then $J_\varepsilon\to1$, $\xi_\varepsilon\to s\cos Z$ and $R_\varepsilon\to\exp(-2s^3\cos^2Z/3)$ uniformly. The fourth integrated moment remains positive and the sixth remains bounded. Yet on a positive fraction of times and the arc of length $2\varepsilon$, the negative strain is at least a constant times $\varepsilon^{-1}$, and $w$ stays bounded below. Therefore $\mathcal E_C$ diverges like at least $\varepsilon^{-2}$ for every fixed $C$. This is a prescribed scalar family, not a trajectory of the exact periodic shear. It shows absolute occupation control is not necessary even with nonzero mixing; it does not prove the signed envelope is controlled by selected NSE.
+
+**Support:** exact continuum inequality and smooth limiting-frame countermodel. [Protected L5-48](https://github.com/grandchallenge/MATHSOLVE/blob/e5ceb53cf89c125cb6b6d3ffdf8c2d15081c3724/work_packages/NS_CI_R014_A2_L5_48_C2_SIGNED_PHASE_AMPLIFICATION_DAMPING.md).
+
+## 7. L5-49: construct actual escape within the coupled frame
+
+The earlier abstract two-point distribution was not constrained by the frame equations. Can the exact scalar dynamics realize its obstruction? Yes.
+
+Take $S=4$, a fixed label arc $I$ near zero where $\cos Z\ge1/2$, and a smooth periodic function $k$ with $k'\ge-1$ everywhere and $k'=-1$ on $I$. A smooth bump equal to one on $I$ and with mean strictly between zero and one, rescaled to give derivative of mean zero, constructs such a $k$.
+
+Let $L(s)=\min(1,\max(0,2-s))$. Smooth it by convolution with a positive unit-integral smooth kernel supported in $[-\delta,\delta]$, where $\delta=\varepsilon^2/4$. Write the smoothed function as $L_\varepsilon$. Put
+
+$$
+j(s)=\varepsilon^2+(1-\varepsilon^2)L_\varepsilon(s),
+\quad
+\chi(s,Z)=Z+(1-j(s))k(Z),
+\quad
+J=1+(1-j)k'.
+$$
+
+For $0<\varepsilon\le1/2$, the lift is an orientation-preserving degree-one circle diffeomorphism: $J\ge j>0$, $J=j$ on $I$, and the initial map is identity. The induced velocity $v=-j'k\circ\chi^{-1}$ has uniformly bounded amplitude because $|j'|\le1$. Its spatial derivatives need not be uniformly bounded.
+
+Generate phase before compression: choose smooth nonnegative $\eta$ supported in $(0,1/2)$ with integral one, and $G=\varepsilon\eta(s)\sin Y$. During that support the map is identity. Thus $H=\varepsilon\cos Z\int_0^s\eta(t)\,dt$, with $|H|\le\varepsilon$ and $H=\varepsilon\cos Z$ afterwards. The source derivative is small. Define
+
+$$
+\xi=H/J,\qquad R(s,Z)=\exp\left(-2\int_0^s|\xi(t,Z)|^2dt\right).
+$$
+
+These solve the characteristic equations exactly; $M_0=\int JR\le2\pi$.
+
+### Why the packet survives long enough
+
+For the middle part of the compression ramp, $1-\delta\le s\le2-\delta$, monotonicity of the unsmoothed ramp implies $j(s)\ge\varepsilon^2+(1-\varepsilon^2)(2-s-\delta)$. Hence
+
+$$
+\int_{1-\delta}^{2-\delta}\xi^2\,ds
+\le\int_0^1\frac{\varepsilon^2\,dz}
+{[\varepsilon^2+(1-\varepsilon^2)z]^2}=1.
+$$
+
+The smoothed end costs at most $1/2$ because it lasts $2\delta$ and $\xi^2\le\varepsilon^{-2}$. Before the ramp the cost is at most $\varepsilon^2$. Over the first $\varepsilon^2$ of the plateau starting at $s_*=2+\delta$, an additional cost of at most one gives $R\ge e^{-6}$. On $I$ in that plateau, $J=\varepsilon^2$ and $|H|\ge\varepsilon/2$.
+
+| Quantity on the compressed arc during this plateau | Scale |
+| --- | --- |
+| physical length of the arc | $\varepsilon^2|I|$ |
+| phase derivative in label coordinates | $\varepsilon$ |
+| local physical scaled frequency | $\varepsilon^{-1}$ |
+| amplitude squared | bounded below independently of $\varepsilon$ |
+| fourth-moment density per label | $\varepsilon^{-2}$ |
+| sixth-moment density per label | $\varepsilon^{-4}$ |
+| plateau duration used in lower bound | $\varepsilon^2$ |
+
+This is a scaling table for the analytic construction, not simulation data. It explains the coexistence of a small physical region, a very fine phase, and a finite surviving local amplitude.
+
+Consequently
+
+$$
+D_4\ge |I|e^{-6}/16,\qquad
+D_6\ge |I|e^{-6}/(64\varepsilon^2).
+$$
+
+Moreover $H^2/J\le1$ and $2\rho\xi^4=-(H^2/J)R_s$, so $D_4\le\pi$. Split the second moment into $J>\varepsilon$ (where $\rho\xi^2\le\varepsilon$) and $J\le\varepsilon$ (where $2\rho\xi^2=-JR_s\le-\varepsilon R_s$). This gives
+
+$$
+D_2\le2\pi S\varepsilon+\pi\varepsilon\to0.
+$$
+
+Define $\mu_s$ as the pushforward of $JR\,dZ$ by $\xi$. If $|\xi|\ge a>0$, then $J\le\varepsilon/a$. Therefore, at every time,
+
+$$
+\mu_s(\{|\xi|\ge a\})\le2\pi\varepsilon/a.
+$$
+
+**The coupled escape result:** $D_4$ remains bounded and bounded away from zero, $D_6$ and $\int R(0)\mathcal V$ diverge, $D_2\to0$, and mass in every fixed annulus disappears. The signed phase envelope from L5-48 is at least $1/(16\varepsilon^2)$ on $I$.
+
+For each fixed $\varepsilon$ the smooth frame and phase satisfy the fixed-frame hypotheses of L5-35 with constants depending on $\varepsilon$. Set $v_h=v$, $G_h=G$, initial $\Phi_h=1$, residual zero. First take $h\to0$ at fixed $\varepsilon$; then choose a diagonal $h_\varepsilon\to0$ so that the integrated second and fourth Fourier moments approximate $D_2,D_4$ within $\varepsilon$. Markov gives
+
+$$
+\int_0^S\sum_{a\le|h_\varepsilon n|\le b}|c_n(s)|^2\,ds
+\le a^{-2}(D_2+\varepsilon)\to0.
+$$
+
+This is a conditional finite $h$ scalar PDE result. It is not a uniform convergence theorem over degenerating frames, nor an actual whole-space Navier–Stokes trajectory.
+
+**Support:** exact smooth construction, continuum inequalities, and fixed-frame transfer followed by a diagonal choice. [Protected L5-49](https://github.com/grandchallenge/MATHSOLVE/blob/71a2c94d6ef0c6fe41589e32227168e874fbe098/work_packages/NS_CI_R014_A2_L5_49_C2_COUPLED_COMPRESSION_ESCAPE.md).
+
+## 8. Follow the escaping scale: the question posed by L5-49
+
+The obstruction suggests changing the target rather than insisting on a predetermined annulus. For the constructed plateau the candidate physical frequency and physical duration scale as
+
+$$
+\lambda_{\rm escape}\asymp\frac{N}{h\varepsilon},
+\qquad
+\Delta t\asymp\frac{h^2\varepsilon^2}{\nu N^2}.
+$$
+
+The product $\lambda_{\rm escape}^2\Delta t\asymp1/\nu$ is independent of the compression parameter. This is a promising **conditional scaling observation**, not a selector lower-bound theorem. A high-frequency wave can be too weak to violate the threshold $c_0\nu\lambda_p$ for any physical block $u_p$. A large fourth moment measures frequency-weighted squared mass, not an automatic $L^\infty$ amplitude.
+
+In the earlier fixed-band bridge, mass in $O(h^{-1})$ modes supplies one Fourier coefficient of size at least a constant times $h^{1/2}$; the reconstruction contract converts that into physical block amplitude. With escaping scales, both the number of modes and the lower mass can change. One must prove a quantitative amplitude bound at the actual escaping frequency and keep the duration and physical reconstruction uniform. There is no permission to charge all frequencies as if they were activated.
+
+### A hand-replayable scale fixture
+
+Let $\varepsilon=1/8$, $h=1/32$, $N=\nu=1$. Then the nominal escaping frequency is 256 and duration is $1/65536$, so their product in the squared-frequency budget is 1. This example checks only the exponents and units. A replayable Wolfram Language companion uses exact rational arithmetic:
+
+~~~wolfram
+eps = {1/2, 1/4, 1/8, 1/16};
+h = 1/32; n0 = 1; nu = 1;
+rows = Table[
+  {e, n0/(h e), h^2 e^2/(nu n0^2),
+   (n0/(h e))^2 h^2 e^2/(nu n0^2)},
+  {e, eps}
+];
+rows
+And @@ (# == 1/nu & /@ rows[[All, 4]])
+(* Expected: {{1/2,64,1/4096,1}, {1/4,128,1/16384,1},
+   {1/8,256,1/65536,1}, {1/16,512,1/262144,1}}; True *)
+~~~
+
+This exact finite scale fixture is not a computation of Navier–Stokes or a test of threshold violation; the expected outputs are derived by arithmetic, not a reported Wolfram execution.
+
+## 9. L5-50: recover the wave, rather than count its coefficients
+
+The previous section posed a physical amplitude problem. L5-50 resolves it in a uniform parameter corridor for the exact prescribed L5-49 scalar equation and its periodic reconstructed carrier. The new observation is that diminishing total spectral mass need not imply diminishing **local shell amplitude**.
+
+### The distinction between mass and amplitude
+
+If a band of $O((h\varepsilon)^{-1})$ Fourier modes carries mass of order $\varepsilon^2$, the mass-to-single-coefficient argument guarantees only a coefficient of order at least $h^{1/2}\varepsilon^{3/2}$. Under the carrier normalization $A_{\rm car}=\nu N R_{\rm car}$, the corresponding lower bound for block amplitude divided by viscous threshold scale is proportional to $R_{\rm car}h^{3/2}\varepsilon^{5/2}$. This estimate loses powers through the count of modes. It does not imply the full shell is that weak.
+
+A concentrated oscillating wave is better measured by a filter that reassembles all the Fourier modes belonging to its frequency band. A small physical region can have a small integrated squared amplitude yet a substantial maximum amplitude. The dissipation selector tests the latter.
+
+### Uniform approximation of the scalar wave
+
+Keep the exact smooth L5-49 family, with $\varepsilon$ in $(0,1/2]$. In physical transverse coordinates write $f=F\circ\chi^{-1}$ and $a=A_0\circ\chi^{-1}$, where $A_0=\exp(-\int_0^s\xi^2\,dt)$. The approximation is
+
+$$
+U_h=a e^{-if/h}.
+$$
+
+The phase and amplitude obey $(\partial_s+v\partial_Y)f=G$ and $(\partial_s+v\partial_Y)a=-f_Y^2a$. In particular $f_Y=\xi\circ\chi^{-1}$, and $U_h(0)=1$.
+
+The scalar equation itself has the exact coefficients of L5-49, zero residual and initial profile one:
+
+$$
+\partial_s\Phi_h+v\partial_Y\Phi_h+iG\Phi_h/h
+=h^2(\partial_Y^2-1)\Phi_h.
+$$
+
+We need estimates that remain valid while the frame degenerates, rather than a separate convergence constant for each fixed compression. Since $J\ge\varepsilon^2$, the label derivatives of $J$ are bounded and the label derivatives of $H$ are of order $\varepsilon$, differentiation of $\xi=H/J$ gives
+
+$$
+|\xi|\le\varepsilon^{-1},\quad
+|\xi_Z|\le C\varepsilon^{-3},\quad
+|\xi_{ZZ}|\le C\varepsilon^{-5}.
+$$
+
+Differentiating the exponent $\int_0^s\xi^2\,dt$ bounds its first and second label derivatives by $C\varepsilon^{-4}$ and $C\varepsilon^{-6}$ respectively. Differentiating the exponential then gives bounds $C\varepsilon^{-4}$ and $C\varepsilon^{-8}$ for the corresponding derivatives of $A_0$. The physical derivative is $J^{-1}\partial_Z$. Thus
+
+$$
+|f_{YY}|\le C\varepsilon^{-5},\quad
+|a_Y|\le C\varepsilon^{-6},\quad
+|a_{YY}|\le C\varepsilon^{-12}.
+$$
+
+For example, the second physical amplitude derivative contains both $J^{-2}(A_0)_{ZZ}$ and $-J^{-3}J_Z(A_0)_Z$. Neither is dropped.
+
+Substitution gives the exact residual of $U_h$:
+
+$$
+e^{-if/h}
+\left[-h^2(a_{YY}-a)+ih(2f_Ya_Y+f_{YY}a)\right].
+$$
+
+The real leading damping terms cancel. The error $\Phi_h-U_h$ starts at zero and satisfies the same real-drift, imaginary-potential scalar equation with the negative of this residual as forcing. Taking the modulus removes the imaginary potential from the growth estimate; diffusion and the scalar maximum principle bound the accumulated error without a uniform bound on $v_Y$. Consequently
+
+$$
+\sup_{s\le S}\|\Phi_h-U_h\|_\infty
+\le C(h\varepsilon^{-7}+h^2\varepsilon^{-12}).
+$$
+
+The constants depend on the fixed construction and time interval, not on the two small parameters.
+
+### A band filter reads the local frequency
+
+Take a real even smooth multiplier $m$ equal to one on $1/2\le|q|\le1$ and zero outside $1/4<|q|<2$. Define $T_d$ by the Fourier multiplier $m(dn)$ with $d=h\varepsilon$. Its kernel $K$ is the inverse Fourier transform of $m$, a rapidly decreasing integrable function. On periodic profiles the exact convolution formula is
+
+$$
+T_dU_h(Y)=\int_{\mathbb R}K(t)U_h(Y-dt)\,dt.
+$$
+
+Expand $f(Y-dt)$ to first order. The leading oscillation in the convolution is $\exp(i\varepsilon t f_Y(Y))$, so Fourier inversion returns the multiplier value $m(-\varepsilon f_Y)$. The amplitude variation costs at most $d|t|\|a_Y\|_\infty$, and the phase Taylor remainder divided by $h$ costs at most $d^2t^2\|f_{YY}\|_\infty/(2h)$. Both kernel moments are finite. It follows that
+
+$$
+\|T_dU_h-m(-\varepsilon f_Y)U_h\|_\infty
+\le C(h\varepsilon^{-5}+h\varepsilon^{-3}).
+$$
+
+The filter has uniformly bounded supremum operator norm, at most $\|K\|_1$. Combining with the scalar error estimate produces
+
+$$
+\|T_d\Phi_h-m(-\varepsilon f_Y)U_h\|_\infty
+\le C(h\varepsilon^{-7}+h^2\varepsilon^{-12}).
+$$
+
+On the compressed L5-49 label arc and damping plateau, $1/2\le\varepsilon f_Y\le1$ and $a\ge e^{-3}$. Choose a fixed sufficiently small $c_*>0$. Then for all $0<h\le c_*\varepsilon^7$ the error is less than half the surviving amplitude, because $h\varepsilon^{-7}\le c_*$ and $h^2\varepsilon^{-12}\le c_*^2\varepsilon^2$. Thus
+
+$$
+\boxed{|T_{h\varepsilon}\Phi_h|\ge e^{-3}/2}
+$$
+
+there, uniformly in both parameters. The seventh-power corridor is conservative and sufficient, not claimed necessary or optimal. Unlike the earlier diagonal argument, this theorem explicitly supplies a simultaneous parameter regime.
+
+### The periodic reconstructed carrier pays the charge
+
+On the standard physical torus, with integer $N>0$, form the real vertical carrier
+
+$$
+z(t,x)=A_{\rm car}\,\mathrm{Re}\,[e^{iNx_1}\Phi_h(s,Nx_2)],
+\qquad A_{\rm car}=\nu N R_{\rm car}.
+$$
+
+Taking the maximum over the horizontal phase gives $\|T_d z\|_\infty=A_{\rm car}\|T_d\Phi_h\|_\infty$ (the physical filter acts on transverse modes $Nn$ via the normalized index $n$). Because the filter is even, this identity also holds for the real carrier. Its support lies at physical frequencies comparable to $N/(h\varepsilon)$ and intersects only a bounded number of dyadic blocks. The partition of unity and bounded filter operator norm imply
+
+$$
+A_{\rm car}e^{-3}/2\le
+\|K\|_1\sum_{p\ {\rm intersecting}}\|\Delta_p z\|_\infty.
+$$
+
+One such block must therefore have amplitude at least $cA_{\rm car}$. In the isolated reconstructed vector field $(0,0,z)$, the same lower bound holds for the physical velocity block. More generally this requires preservation of the projected carrier in the physical field; arbitrary additional components or interference are not covered.
+
+At that block,
+
+$$
+\frac{\|\Delta_p z\|_\infty}{\nu\lambda_p}
+\ge c R_{\rm car}h\varepsilon
+\ge c\varepsilon/h^2
+$$
+
+when $R_{\rm car}\ge h^{-3}$, the earlier carrier normalization. The right side exceeds the fixed activation threshold in the sufficient corridor. As $p\le Q$, the reconstructed-field selector satisfies $\Lambda\ge cN/(h\varepsilon)$ on the entire plateau of critical duration $\varepsilon^2$. Physical time then gives the lower bound
+
+$$
+\boxed{\int_{t(P_\varepsilon)}\Lambda(t)^2\,dt\ge c/\nu.}
+$$
+
+This is now an actual selector estimate for the specified periodic reconstructed field, not merely a scaling observation. **The field is not asserted to solve the unforced Navier–Stokes equations.** Its scalar transport and phase source are prescribed; the equation governing the full selected three-dimensional velocity has not been derived. The result proves neither an NSE realization of the escape geometry nor a universal charge theorem.
+
+### A precise local criterion for the next bridge
+
+The mechanism works whenever a coherent local oscillation has surviving amplitude bounded below, a phase gradient in the varying passband, and a projection error controlled relative to that amplitude. In the scalar proof the error quantities are $h\varepsilon\|a_Y\|_\infty$ and $h\varepsilon^2\|f_{YY}\|_\infty$, together with the scalar approximation error. To move to selected whole-space packets one must establish such coherence and control after physical projection, not assume them from an energy moment. One must also retain the carrier amplitude and time-set scaling.
+
+**Support:** continuum proof of a uniform two-parameter scalar approximation and filter estimate, with conditional periodic physical reconstruction. [Protected L5-50](https://github.com/grandchallenge/MATHSOLVE/blob/60b8b9d20cd7514e11cbfab43e94c230d6bf399c/work_packages/NS_CI_R014_A2_L5_50_C2_COHERENT_ESCAPE_RECONSTRUCTION.md). No independent certification.
+
+
+## 10. L5-51: coherence in the actual whole-space equation
+
+The previous theorem controlled a prescribed scalar wave and its reconstructed periodic carrier. Can a coherent high-frequency component survive its own nonlinear interactions in the actual unforced, finite-energy equation on three-dimensional Euclidean space? For a restricted but nonempty initial-data class, yes.
+
+### Two geometries that suppress nonlinear forcing
+
+Normalize viscosity and the candidate frequency to one. In the Fourier convention $f(x)=\int e^{ik\cdot x}\widehat f(k)\,dk$, let $\|f\|_{\mathcal A}=\int|\widehat f(k)|\,dk$. This Wiener norm bounds the spatial supremum and turns products into convolution estimates. Suppose the initial velocity is $f+g$, with both components real, divergence-free and smooth of finite energy. Let $R=\|f\|_\infty\ge1$, $\|f\|_{\mathcal A}\le MR$, and $\|g\|_{\mathcal A}\le\eta R$. The coherent component is confined to the thin frequency annulus $1-\delta\le |k|\le1+\delta$, with $0<\delta\le1/4$. There is no frequency restriction on the interfering component $g$.
+
+Use the heat evolution $w=e^{t\Delta}f$ as reference on $0\le t\le1$. It has $\|w\|_{\mathcal A}\le MR$ and differs from $e^{-t}f$ by at most $C\delta MR$ in that norm.
+
+**Directional coherence.** If the initial Fourier support lies in two balls of radius $\delta$ about opposite unit vectors $n,-n$, two interacting wavevectors $k,\ell$ in these balls have signs $s_k,s_\ell$ indicating their respective centres. Incompressibility gives
+
+$$
+|\widehat w(k)\cdot\ell|
+=|\widehat w(k)\cdot(\ell-s_ks_\ell k)|
+\le 2\delta|\widehat w(k)|.
+$$
+
+Thus the velocity is nearly perpendicular to both oscillation directions. The convolution formula, with Leray projection $\mathbb P$, implies
+
+$$
+\|\mathbb P[(w\cdot\nabla)w]\|_{\mathcal A}
+\le2\delta M^2 R^2.
+$$
+
+**Helical coherence.** Alternatively, allow every angular direction but assume one common helicity sign $\sigma\in\{-1,1\}$:
+
+$$
+ik\times\widehat f(k)=\sigma|k|\widehat f(k).
+$$
+
+The heat evolution preserves this polarization, and $\|\nabla\times w-\sigma w\|_{\mathcal A}\le\delta MR$. Using the vector identity $(w\cdot\nabla)w=\nabla(|w|^2/2)-w\times(\nabla\times w)$, the gradient disappears under the pressure projection. The remaining term is controlled by $w\times(\nabla\times w-\sigma w)$ and hence has Wiener norm at most $\delta M^2R^2$.
+
+These are distinct depletion mechanisms. Neither assumes that the actual solution stays in the original caps or helicity class. A nonzero exact plane wave or single-radius Beltrami field cannot itself be used as a finite-energy whole-space velocity; the finite-width construction below avoids that problem.
+
+### Stability under all generated modes
+
+Write the exact solution as $U=w+z$. Then
+
+$$
+z(t)=e^{t\Delta}g
+-\int_0^t e^{(t-s)\Delta}\mathbb P[(w\cdot\nabla)w](s)\,ds
+-\int_0^t e^{(t-s)\Delta}\mathbb P\nabla\cdot
+(w\otimes z+z\otimes w+z\otimes z)(s)\,ds.
+$$
+
+The heat semigroup contracts the Wiener norm. The operator $e^{t\Delta}\mathbb P\nabla\cdot$ on tensors has norm bounded by $Ct^{-1/2}$, by maximizing the magnitude of the Fourier multiplier. Put $F=2\delta M^2R^2$. On a bootstrap interval where $\|z\|_{\mathcal A}\le R$,
+
+$$
+\|z(t)\|_{\mathcal A}
+\le\eta R+Ft+C(2M+1)R\int_0^t(t-s)^{-1/2}\|z(s)\|_{\mathcal A}\,ds.
+$$
+
+An exponentially weighted norm is useful because the convolution kernel becomes integrable with an arbitrarily small mass:
+
+$$
+Y_\beta(t)=\sup_{0\le s\le t}e^{-\beta s}\|z(s)\|_{\mathcal A},
+\qquad
+\int_0^\infty r^{-1/2}e^{-\beta r}\,dr=\sqrt{\pi/\beta}.
+$$
+
+Choose $\beta=B_MR^2$ with $B_M$ sufficiently large that the convolution coefficient is at most $1/2$. Multiplying the preceding inequality by $e^{-\beta t}$ and using $te^{-\beta t}\le1/\beta$ gives
+
+$$
+Y_\beta(t)\le2(\eta R+F/\beta),
+\qquad
+\sup_{0\le t\le1}\|z(t)\|_{\mathcal A}
+\le2e^\beta(\eta R+F/\beta).
+$$
+
+For any fixed small tolerance $\alpha>0$, there is a sufficient corridor
+
+$$
+\boxed{\delta+\eta\le c_{M,\alpha}e^{-B_MR^2}}
+$$
+
+in which $\sup_{0\le t\le1}\|z(t)\|_{\mathcal A}\le\alpha R$. Choosing $\alpha<1$ closes the bootstrap. Local classical existence for sufficiently smooth finite-energy data starts the argument; the Wiener bound controls the velocity supremum. The usual Sobolev product estimate gives $d\|U\|_{H^m}^2/dt+\|\nabla U\|_{H^m}^2\le C_m\|U\|_\infty^2\|U\|_{H^m}^2$ for integer $m\ge3$, so the smooth solution continues through time one. This is a sufficient initial-data result, not an assumption that coherence persists. The exponential width is very conservative; no sharpness claim is made.
+
+### The actual physical charge
+
+A smooth annular filter $T$ with multiplier between zero and one, equal to one on $3/4\le|k|\le5/4$ and supported in $1/2<|k|<2$, leaves the heat reference unchanged. The correction is bounded in supremum by its Wiener norm. For sufficiently small fixed $\alpha$ and $\delta$,
+
+$$
+\|TU(t)\|_\infty\ge e^{-t}R-C\delta MR-\alpha R
+\ge e^{-1}R/2
+$$
+
+throughout the unit time interval. In physical variables $u(t,x)=\nu\lambda U(\nu\lambda^2t,\lambda x)$, where $\lambda\ge4$, the filter retains amplitude at least $c\nu\lambda R$ at physical frequency comparable to $\lambda$. It intersects only a bounded number of Littlewood–Paley blocks and has a uniformly integrable convolution kernel after scaling. At least one physical block has that same order of amplitude. For large enough $R$, this exceeds the fixed viscous activation threshold; the strict-high convention gives $\Lambda(t)\ge c\lambda$ for every time in the interval. Thus
+
+$$
+\boxed{\int_0^{1/(\nu\lambda^2)}\Lambda(t)^2\,dt\ge c/\nu.}
+$$
+
+The solution is now an actual unforced finite-energy whole-space Navier–Stokes solution, not a scalar approximation. The bound is conditional on the initial Fourier coherence and small complementary component, not on the desired future activation. No arbitrary selected-packet persistence or packet creation theorem is asserted.
+
+### Nonvacuity under the energy budget
+
+Take two conjugate smooth compactly supported Fourier bumps in the opposite caps and project their vector amplitudes onto the plane perpendicular to $k$. The inverse transform is a real divergence-free Schwartz field. For example, take a unit vector $e$ perpendicular to $n$, a nonnegative even unit-mass smooth bump $b$ supported within radius $1/2$, and $b_\delta(k)=\delta^{-3}b(k/\delta)$. Set
+
+$$
+\widehat f(k)=a_R[b_\delta(k-n)+b_\delta(k+n)]\mathbb P_k e.
+$$
+
+At the origin the component in direction $e$ is at least $2a_R(1-C\delta^2)$, whereas the Wiener norm is at most $2a_R$. Normalize $a_R$ so that $\|f\|_\infty=R$. This supplies a fixed ratio bound $M=2$ and energy at most $CR^2\delta^{-3}$. The initial remainder can be zero. The helical class has similar finite-energy examples by applying the helical projector $(\mathbb P_k+\sigma ik\times/|k|)/2$ to reflected smooth bumps away from the origin.
+
+For the directional example, rescaling to a large enough physical frequency $\lambda$ makes $\|u(0)\|_2^2=\nu^2\lambda^{-1}\|f\|_2^2$ uniformly bounded even as $R$ grows and $\delta$ becomes tiny. The energy identity then supplies the uniform Leray energy and dissipation budgets over the smooth interval. The charge survives this scaling. This constructs separate initial-data families, not infinitely many charged episodes on a single trajectory.
+
+### The remaining selection problem
+
+If a selected escaping packet at scale $\lambda=N/(h\varepsilon)$ satisfies the stated initial coherence and interference corridor, the physical charge follows directly from the actual equation. But L5-50 does not imply that corridor. A large local filtered amplitude does not prove global Fourier alignment, a small complementary Wiener norm, or common helicity. Other strong bands may be present, and low-frequency advection may transport the packet without destroying it.
+
+The next target is a **local, moving-frame signed interference criterion** which can be derived from the actual selected dynamics, or a charge when the criterion fails. In particular, it should distinguish transport by lower modes from genuine distortion or destructive interference. No claim that the required geometry is forced by the A2 hypothesis is made.
+
+**Support:** conditional classical whole-space nonlinear persistence theorem and finite-energy constructions; [Protected L5-51](https://github.com/grandchallenge/MATHSOLVE/blob/65f32d165644a34c1d1a05d55bae73aeefa76daa/work_packages/NS_CI_R014_A2_L5_51_C2_WHOLE_SPACE_COHERENCE_STABILITY.md). No independent certification.
+
+
+## 11. L5-52: a moving probe for the actual nonlinear stress
+
+The initial coherence theorem of L5-51 places a strong restriction on the entire velocity's Fourier decomposition. We can remove that restriction from a different result: an equation-level **persistence-or-loss-charge dichotomy** for one moving signed annular observation. It applies even to the weakly continuous finite-energy Leray–Hopf solution, without presupposing its classical continuation.
+
+### An observer that moves and compensates for viscosity
+
+Fix a starting time $t_0$ and a target physical frequency $\lambda\ge4$. The observation window $J$ has length $\tau=1/(\nu\lambda^2)$ and must lie inside the solution's domain. Let $m$ be a real even smooth radial annular multiplier, equal to one for $3/4\le|k|\le5/4$, supported in $1/2<|k|<2$, and between zero and one. At a point $X_0$ choose a real unit direction $e$ with initial signed readout
+
+$$
+A=e\cdot[m(D/\lambda)u(t_0)](X_0)>0,\qquad R=A/(\nu\lambda).
+$$
+
+Here $D$ in a Fourier multiplier denotes the frequency variable. This $R$ is the normalized readout amplitude, not the squared scalar amplitude of the earlier characteristic model. Use a smooth low-pass $S_b$ equal to one at frequencies at most $b$ and zero at frequencies at least $2b$. Set $\kappa=\lambda/16$, choose $0<\mu\le\kappa$, and decompose
+
+$$
+v=S_\mu u,\qquad M=(S_\kappa-S_\mu)u,\qquad H=(1-S_\kappa)u.
+$$
+
+The $H$ in this section denotes the high-frequency velocity, not a label derivative of phase. The observer follows $\dot X=b(t)=v(t,X(t))$, $X(t_0)=X_0$. Energy and Bernstein bounds make the low-pass velocity bounded and spatially Lipschitz, so this trajectory is defined without assuming the full velocity has pointwise trajectories.
+
+Construct a divergence-free vector test $\phi_\lambda$ by its spatial Fourier multiplier
+
+$$
+\widehat\phi_\lambda(t,k)=e^{-ik\cdot X(t)}e^{\nu(t-t_0)|k|^2}
+m(k/\lambda)\mathbb P_k e.
+$$
+
+The inverse-heat factor cancels linear heat attenuation only on the compact annulus. It is bounded together with its rescaled derivatives over the specified parabolic time; this is not an attempt to invert heat evolution on arbitrary frequencies. In physical space,
+
+$$
+(\partial_t+\nu\Delta+b\cdot\nabla)\phi_\lambda=0.
+$$
+
+The signed readout $C(t)=\int u\cdot\phi_\lambda\,dx$ is $A$ at the initial time. The multiplier's kernel is integrable uniformly in both time and frequency on $J$. Only a bounded number of physical Littlewood–Paley blocks at frequencies comparable to $\lambda$ contribute. Thus $C(t)\ge A/2$ implies at least one such block has amplitude $\ge cA$. If $R$ exceeds a fixed activation constant, the actual selector satisfies $\Lambda(t)\ge c\lambda$.
+
+### The exact signed identity
+
+The weak Navier–Stokes equation gives
+
+$$
+\boxed{
+C'(t)=\mathcal S(t)=
+\int_{\mathbb R^3}(u-b)\otimes(u-b):\nabla\phi_\lambda\,dx.
+}
+$$
+
+To derive it, pair the equation with the test. Its time derivative cancels the viscous term and subtracts transport at velocity $b$. Pressure pairs to zero by solenoidality. The other constant cross term vanishes by incompressibility of $u$, and the constant tensor contributes zero because the integral of a derivative of the test is zero. This removes uniform sweeping, not spatially varying strain.
+
+The identity also holds for Leray–Hopf solutions: the smooth annular test is rapidly decaying in space, has bounded relevant time and space norms, and is Lipschitz in time along the low-pass trajectory. Write a Schwartz vector potential for it, cut off that potential, take its curl, and smooth in time to approximate by compact solenoidal tests. The finite-energy bounds justify the resulting pairings with $u$ and $u\otimes u$; weak $L^2$ continuity supplies the endpoints. In particular $C$ is absolutely continuous and the identity is valid in integrated form at every endpoint.
+
+The low-low term has Fourier support at frequencies at most $4\kappa=\lambda/4$, whereas the differentiated test is supported at frequencies above $\lambda/2$. It is therefore **exactly zero**, even in the presence of the constant transport velocity. The stress that survives is
+
+$$
+\mathcal S=\int
+[H\otimes H+H\otimes M+M\otimes H
++H\otimes(v-b)+(v-b)\otimes H]:\nabla\phi_\lambda\,dx.
+$$
+
+Every surviving term contains a frequency component at least of order $\lambda$ (possibly much higher); the far-low component enters only by its change across the observation region. The identity retains its sign.
+
+### A localized stress charge
+
+Define the integrable spatial weight $W_\lambda(t,x)=\lambda^3(1+\lambda|x-X(t)|)^{-8}$, local root-mean-square amplitudes $B_H^2=\int W_\lambda|H|^2dx$, $B_M^2=\int W_\lambda|M|^2dx$, and low strain $L=\|\nabla v\|_\infty$. The uniformly smooth rescaled multiplier implies
+
+$$
+|\nabla\phi_\lambda|\le C\lambda^4(1+\lambda|x-X|)^{-9}.
+$$
+
+Consequently both $|\nabla\phi_\lambda|\le C\lambda W_\lambda$ and $|x-X||\nabla\phi_\lambda|\le CW_\lambda$. Since $|v-b|\le L|x-X|$, Cauchy–Schwarz gives
+
+$$
+|\mathcal S|\le C[\lambda B_H(B_H+B_M)+LB_H].
+$$
+
+Define the episode charge
+
+$$
+K(J')=\int_{J'} B_H(B_H+B_M)\,dt
+$$
+
+for a subinterval $J'$ of $J$. This has the scaling of velocity squared times time. Under fixed-viscosity Navier–Stokes scaling, velocity gains one power of inverse length and time loses two, so the charge is scale-invariant when the probe, cutoffs and trajectory are scaled together. It is not itself a selector integral or a dissipative energy integral.
+
+Let $E=\sup_J\|u\|_2$. Bernstein gives $L\le CE\mu^{5/2}$, and Young's inequality bounds $LB_H$ by $\lambda B_H^2/2+L^2/(2\lambda)$. Integrate over $[t_0,t]\subset J$ to obtain
+
+$$
+|C(t)-A|\le C\lambda K([t_0,t])
++\frac{CE^2\mu^5}{\nu\lambda^3}.
+$$
+
+For $R\ge R_*$, choose a fixed sufficiently small constant $c_*$ and the episode's far-low cutoff
+
+$$
+\mu=\min\left(\frac{\lambda}{16},
+\left(\frac{c_*\nu^2 R_*}{E^2}\right)^{1/5}\lambda^{4/5}\right).
+$$
+
+The last term is then at most $A/4$ after choosing $c_*$ small enough. This cutoff follows from energy and the observation duration, not from differentiating a moving selector index. The exponent $4/5$ is sufficient here, not claimed sharp.
+
+There are now two alternatives for the actual equation:
+
+1. If $C$ stays above $A/2$ throughout $J$, the selector stays activated at comparable frequency almost everywhere and $\int_J\Lambda^2dt\ge c/\nu$.
+2. If $C$ first reaches $A/2$ at $t_1\in J$, the signed identity gives $-\int_{t_0}^{t_1}\mathcal S\,dt=A/2$, and the estimates force
+
+$$
+\boxed{K([t_0,t_1])\ge c A/\lambda=c\nu R.}
+$$
+
+There may also be a selector charge before the first crossing. The crossing of one signed probe is not synonymous with complete loss of phase coherence or global shell inactivity: the wave can rotate, move relative to the chosen low-pass centre, or transfer to another readout or frequency. The alternative is a precise necessary cost for loss of the specified observation.
+
+### Why the new cost is not yet a closed budget
+
+The Leray budget is $\nu\int\|\nabla u\|_2^2dt$. The high-pass component satisfies $\|H\|_2\le C\lambda^{-1}\|\nabla u\|_2$, while $\|M\|_2\le C\mu^{-1}\|\nabla u\|_2$. Using $W_\lambda\le\lambda^3$, this gives
+
+$$
+K(J')\le C\frac{\lambda^2}{\mu}\int_{J'}\|\nabla u\|_2^2dt.
+$$
+
+The loss branch thus forces dissipative energy of at least $c\nu^2R\mu/\lambda^2$. Even at the largest permitted $\mu$ this lower bound can shrink like $R/\lambda$. For a separate probe with fixed fractional cutoff $\mu=\lambda/16$, one can estimate the low strain by $L^2\le C\mu^3\|\nabla u\|_2^2$ instead of absorbing it by the energy supremum. The resulting unconditional first-crossing dissipation bound is $c\nu^2R/\lambda$. Neither comparison supplies a uniformly positive physical energy cost for arbitrarily fine episodes.
+
+There is a stronger-looking but circular comparison. Since $\|W_\lambda\|_{3/2}\le C\lambda$, Hölder gives $B_H^2+B_M^2\le C\lambda\|u\|_6^2$, and Cauchy–Schwarz in time gives
+
+$$
+K(J')\le C\nu^{-1/2}\left(\int_{J'}\|u\|_6^4dt\right)^{1/2}.
+$$
+
+So loss forces a critical integral of at least $c\nu^3R^2$. But finiteness of that integral is precisely the research objective; assuming it would beg the question.
+
+The earlier scalar turnover ledger illustrates the gap. For $\nu=1$, take $R_n=2^n$, $\lambda_n=R_n^4$, amplitude $R_n\lambda_n$ and episode length $1/(R_n\lambda_n^2)$. A model high-tail amplitude equal to the episode amplitude gives $K_n=R_n$, while the selector and dissipative energy costs can be $R_n^{-1}$ and $R_n^{-3}$. Both latter sums converge, whereas the mixed stress charge does not. This is a scaling separator, not an actual Navier–Stokes loss trajectory or a proof that the signed stress takes those values.
+
+The frontier is now the signed, genuinely high-frequency stress. We should seek either a controlled sum of its destructive contribution on selected episodes or a different probe that follows harmless rotations and phase changes while charging true transfers to other scales. The A2 hypothesis has not yet supplied this estimate, and packing the episodes remains essential.
+
+**Support:** exact weak-equation identity and conditional charge alternatives for finite-energy whole-space solutions; [Protected L5-52](https://github.com/grandchallenge/MATHSOLVE/blob/50f015f9efb54e75867c83ba8cc1a15de4fcc305/work_packages/NS_CI_R014_A2_L5_52_C2_MOVING_PROBE_STRESS_CHARGE.md). No independent certification.
+
+
+## 12. What would count as success?
+
+| Dependency | State | What would discharge the remaining debt? |
+| --- | --- | --- |
+| Selected unforced whole-space packet extraction | Open | Derive the scalar coefficients, normalizations and residual from actual selected dynamics, or prove a different whole-space mechanism |
+| Compression ledger | Exact within the frame | Control expansion and signed phase source, or show that their absorption incurs another cost |
+| Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
+| Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
+| Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
+| Local nonlinear interference | Exact moving-probe signed identity and local mixed tail charge on first crossing | Prove a summable destructive stress estimate or charge transfers between probes and scales under A2 |
+| Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
+| A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
+
+The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
+
+**First executable step:** refine the signed annular observable to follow harmless changes of phase and polarization, or bound its negative nonlinear stress after splitting the near-active and strict-high interactions. The completion test is an equation-derived estimate for the destructive contribution from the surviving high-frequency terms, or a quantitative transfer charge compatible with the actual A2 and Leray budgets. The local mixed stress lower bound is not yet summable under those budgets; episode packing remains open. No A2 or general regularity claim is made.

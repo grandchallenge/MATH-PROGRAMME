@@ -41,6 +41,29 @@ The reader should always be able to tell whether a statement is exploratory,
 audited, exactly computed, certificate-replayed, formally proved, rejected,
 superseded, or still open.
 
+## Focused mathematical reading
+
+For substantial self-contained mathematical expositions, research guides, proof
+narratives, and explanatory verification articles, use the page-local MkDocs
+Material metadata `hide: [navigation]` (or its equivalent YAML list). Keep the
+article table of contents, header, and navigation tree intact. Preserve
+existing front matter and mathematical text. For existing or evidence-locked
+articles, use the explicit `extra.focused_reading_pages` list in `mkdocs.yml`;
+the presentation hook sets the same metadata at render time without editing
+source bytes. Never rewrite a documentary receipt for a layout change.
+
+Retain the left navigation on indexes, campaign landing pages, dashboards,
+evidence ledgers, reference and governance pages, where browsing across
+documents is part of the task. Bespoke documentary readers retain their own
+contents and focus controls; do not hand-edit generated source mirrors or
+archived release artifacts for layout. Choose by the reader's task, not a
+mechanical word-count cutoff. Verify rendered sidebar visibility, internal
+navigation and unchanged mathematical content before protected publication.
+
+## Preserve the full exposition before abridging
+
+Write and retain the complete pedagogical source before preparing an explicitly labelled executive summary or other abridgment. A command, connector, page or response length limit is a delivery constraint, not an editorial instruction: stage and reassemble losslessly, or divide the exposition into coherent linked sections with a complete source and a discoverable reading order. Never silently discard mathematical explanation, examples, visual plates, evidence boundaries or research on-ramps to satisfy a transport limit. Validate the assembled document and preserve its original scope. Any later abbreviation is an explicitly identified derivative.
+
 ## Voice
 
 Use a voice that is:

@@ -35,6 +35,26 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(first['closure_status'], 'ADMITTED_BOUNDED_COMPLETE')
         self.assertEqual(first['mathcert_status'], 'NOT_SUBMITTED')
         self.assertFalse(v.read('governance/erdos_proof_verification/coverage/cohorts/0001-0100.json')['fully_verified'])
+    def test_0006_selected_exact_source_predecessor_and_manifest(self):
+        cohort=v.read('governance/erdos_proof_verification/coverage/cohorts/0001-0100.json');row=cohort['items'][5]
+        v.validate_row(row,self.source[5],cohort['phase_issues'])
+        for field,value in [('protected_admission_ref','main@forged'),('work_status','VERIFIED_BOUNDED'),('evidence_refs',[])]:
+            bad=copy.deepcopy(row);bad['stage_work_items']['A'][field]=value
+            with self.assertRaises(ValueError):v.validate_row(bad,self.source[5],cohort['phase_issues'])
+        bad=copy.deepcopy(row);bad['triage_reason']='nonexistent.json'
+        with self.assertRaises(ValueError):v.validate_row(bad,self.source[5],cohort['phase_issues'])
+        bad=copy.deepcopy(row);bad['stage_work_items']['C'].update(work_status='IN_PROGRESS')
+        with self.assertRaises(ValueError):v.validate_row(bad,self.source[5],cohort['phase_issues'])
+
+    def test_0007_selection_requires_exact_release_and_predecessor(self):
+        cohort=v.read('governance/erdos_proof_verification/coverage/cohorts/0001-0100.json');row=cohort['items'][6]
+        v.validate_row(row,self.source[6],cohort['phase_issues'])
+        for field,value in [('protected_admission_ref','main@forged'),('work_status','VERIFIED_BOUNDED'),('evidence_refs',[])]:
+            bad=copy.deepcopy(row);bad['stage_work_items']['A'][field]=value
+            with self.assertRaises(ValueError):v.validate_row(bad,self.source[6],cohort['phase_issues'])
+        bad=copy.deepcopy(row);bad['stage_work_items']['C']['work_status']='IN_PROGRESS'
+        with self.assertRaises(ValueError):v.validate_row(bad,self.source[6],cohort['phase_issues'])
+
     def test_wrong_source_issue(self):self.reject(lambda x:x.__setitem__('source_audit_issue',3201))
     def test_wrong_source_body_sha(self):self.reject(lambda x:x.__setitem__('source_issue_body_sha256','0'*64))
     def test_status_at_lock_is_not_rewritable(self):self.reject(lambda x:x.__setitem__('catalogue_status_at_lock','proved'))

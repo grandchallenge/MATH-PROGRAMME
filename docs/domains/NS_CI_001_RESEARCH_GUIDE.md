@@ -15,7 +15,7 @@ The campaign asks whether every relevant Leray–Hopf solution satisfies $\int_0
 
 ## Reader entry and prerequisites
 
-**Status:** open analytic estimate, conditional regularity interface only. **Audience:** graduate PDE students, analysts, formalization collaborators. **Time to first example:** 10 minutes. **Time to first fixture:** 10 minutes.
+**Status:** open analytic estimate, conditional regularity interface only. **Audience:** educated general readers, graduate PDE students, analysts, formalization collaborators. **Time to first example:** 10 minutes. **Time to first fixture:** 10 minutes.
 
 | Level | Concepts |
 | --- | --- |
@@ -62,13 +62,235 @@ Input $\alpha=1/3$; operation checks the elementary criterion $\int_0^1t^{-\beta
 
 **Finite-interval embedding.** For finite $T$, $\|f\|_{L^2(0,T)}\le T^{1/4}\|f\|_{L^4(0,T)}$. Hölder applied to $\int |f|^2\cdot1$ proves this. The reverse inference is not valid, as the edge example shows.
 
+
+## From the river to the critical scale
+
+**Research edition · 5 December 2026 · L5-52.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results include scalar and geometric models a sufficient coherence theorem for actual whole-space Navier–Stokes, and an exact moving-probe loss-charge dichotomy for Leray–Hopf dynamics. Controlling the destructive stress on selected episodes remains open. No global regularity, finite-time breakdown, or certification claim is made.
+
+For the complete mathematical development, including the estimates, the smooth compression construction and their exact sources, read [Where does the compression go?](NS_CI_001_PACKET_DYNAMICS.md). This guide is its accessible companion, not a replacement for the full derivation.
+
+### Why energy alone does not settle the matter
+
+Imagine a fixed amount of motion organized into progressively smaller whorls. Its kinetic energy need not increase, yet its gradients can grow. Viscosity opposes those gradients. The mathematical question is not simply whether viscosity acts, but whether the equation forces every potentially dangerous concentration to consume enough of a finite budget.
+
+The narrower active A2 investigation starts with an additional hypothesis: the time integral of the square of the dissipation wavenumber $\Lambda(t)$ is finite. Think of $\Lambda$ as the frequency marking the upper end of the potentially active part of the spectrum in the programme's threshold convention. A larger value corresponds to activity at a finer length scale. If one can show that every sufficiently dangerous episode consumes a fixed positive amount of $\int\Lambda^2\,dt$, and that the episodes can be selected without double counting, infinitely many such episodes are incompatible with this hypothesis.
+
+This is a restricted question, not the original universal critical-integrability theorem. A2 does not assert that the additional hypothesis always holds.
+
+### The packet and its moving frame
+
+Rather than follow every Fourier mode of the fluid at once, the active research examines a conditional model of a small oscillating packet transported across a shear. Two processes interact: the direction field moves and deforms the packet, while phase production creates oscillations. Viscosity damps those oscillations.
+
+Label the initial transverse position by $Z$ and its current position by $Y=\chi(s,Z)$. The Jacobian $J=\partial_Z\chi$ is the local ratio of current to initial length. A value below one means compression. If $F$ is the accumulated phase, $H=\partial_ZF$ measures how rapidly it changes with the original label. The actual scaled frequency in the moving physical coordinate is
+
+$$
+\xi=H/J.
+$$
+
+The squared amplitude $R=|A|^2$ decreases according to
+
+$$
+R_s=-2\xi^2 R.
+$$
+
+So two packets with the same original phase gradient may have quite different frequencies after deformation. The physical mass carried by a label is $JR\,dZ$, not just $R\,dZ$. This distinction is the heart of the latest result.
+
+The model is derived under smooth characteristic-frame, phase and residual hypotheses. It is not yet a general reduction of the three-dimensional unforced equation.
+
+### A ledger for compression (L5-44)
+
+A frequency moment is a weighted average of frequency powers: the second moment $Q_2$ measures squared frequency times mass, the fourth moment $Q_4$ weights the same mass by frequency to the fourth power. Their time integrals are denoted $D_2,D_4$.
+
+When the initial phase vanishes, the coupled equations yield an exact ledger:
+
+$$
+C_2^-=Q_2(S)+C_2^+-P_{\rm tot}+2D_4.
+$$
+
+Read the left side as accumulated compression weighted by the second-moment density. On the right, its effect can appear as terminal second-moment growth, compensating expansion, a signed phase source, or fourth-moment damping. Compression is accounted for, but no individual channel is forced to pay the desired physical selector cost. A balance identity is not yet a lower bound.
+
+### The first obstruction: large moment, small mass (L5-45)
+
+Put mass one millionth at frequency $\sqrt{1000}$ and the remaining mass at zero. The remote contribution to the fourth moment is one, but the second moment is only one thousandth. Moving the small mass farther out and reducing it appropriately keeps the fourth moment fixed while the second moment tends to zero.
+
+The exact abstract countermodel puts mass $L^{-4}$ at frequency $L$ and the rest at zero. Its fourth moment stays one, its second moment is $L^{-2}$, and every fixed frequency band away from zero eventually contains no mass. The failure is not a calculation error: high moments reward remote frequencies disproportionately. Nor is fourth-moment damping the same as the finite first-derivative dissipation budget of Leray–Hopf.
+
+### The first repair: control the sixth moment (L5-46)
+
+A sixth moment penalizes the distant tail even more strongly. With positive integrated fourth moment and uniformly bounded sixth moment, Cauchy–Schwarz gives
+
+$$
+D_4^2\le D_2D_6.
+$$
+
+Thus $D_4\ge d>0$ and $D_6\le K$ force $D_2\ge d^2/K$. With upper mass control, the protected proof then extracts a time set of positive measure and an annulus containing a fixed positive amount of mass. The proof gives explicit bounds, not just a qualitative compactness claim.
+
+Where might the required sixth-moment bound come from? The fourth-moment evolution supplies a sufficient weighted budget involving cubic compressive strain and squared phase-gradient production. This is a conditional result; neither that budget nor the physical transfer from scalar moments to active shells is automatically supplied by A2.
+
+### Why direction geometry helps, and why it is insufficient (L5-47)
+
+A vector whose length becomes very small can change direction abruptly, even when its components are smooth. But if the carrier is a nonvanishing trigonometric polynomial of finite degree $m$, its normalized direction $e=b/|b|$ cannot turn indefinitely around the sphere. Counting intersections with planes through the origin gives
+
+$$
+\int_0^{2\pi}|e'|\,dY\le2\pi m.
+$$
+
+Combining this with the angular-gradient identity gives a denominator-free weighted cubic-strain bound using $|b|^2$. An exact elliptically polarized periodic NSE shear shows that weaker powers of carrier amplitude cannot generally replace the square in this bound. The field's energy can stay bounded while its direction changes arbitrarily fast near a small amplitude.
+
+But the actual packet is not obliged to live where the carrier is strong. Its physical weight is $w=R\circ\chi^{-1}$, not $|b|^2$. The difference creates an occupation excess $\mathcal E_C$. Bounding that excess is an additional dynamical obligation, not a consequence of the geometric theorem.
+
+### Reversible compression changes the question (L5-48)
+
+If a spring is compressed and released repeatedly, the sum of the compression distances can become large while its actual displacement stays small. The same issue occurs in the moving packet: counting all instantaneous negative strain discards cancellation by expansion.
+
+The intrinsic amplitude law gives a better sufficient condition. Define the phase-amplification envelope
+
+$$
+\mathcal V(Z)=\sup_{s\le S}\frac{|H(s,Z)|^4}{J(s,Z)^3}.
+$$
+
+Because amplitude is only lost, the total sixth-moment damping plus the terminal fourth moment obeys
+
+$$
+Q_4(S)+2D_6\le\int R(0,Z)\mathcal V(Z)\,dZ.
+$$
+
+A smooth alternating compression–expansion scalar model makes the point exact. The instantaneous strain and occupation excess can diverge, while its frame tends to the identity, phase mixing stays nondegenerate and $D_6$ remains bounded. This shows why the absolute occupation budget is sufficient but not necessary. It is a model counterexample, not an actual selected whole-space NSE trajectory.
+
+### A more serious obstruction: coupled escape (L5-49)
+
+The previous abstract distribution could have been dismissed as impossible under packet dynamics. L5-49 answers that objection within the scalar frame equations.
+
+First, generate a small phase gradient of order $\varepsilon$ on a fixed interval of labels. Then compress that interval until the Jacobian is of order $\varepsilon^2$. The resulting frequency is of order $\varepsilon^{-1}$, while the physical interval has shrunk by $\varepsilon^2$. A plateau lasting $\varepsilon^2$ in critical time is short enough that the amplitude remains bounded below.
+
+The following table gives the scaling of the exact construction, not measurements from a simulation.
+
+| Quantity | Behaviour |
+| --- | --- |
+| Jacobian on the compressed labels | $\varepsilon^2$ |
+| Local scaled frequency | order $\varepsilon^{-1}$ |
+| Physical length carrying that frequency | order $\varepsilon^2$ |
+| Time spent on the initial damping plateau | $\varepsilon^2$ |
+| Integrated fourth moment | bounded above and away from zero |
+| Integrated sixth moment | diverges |
+| Integrated second moment | tends to zero |
+| Mass in any fixed annulus away from zero | tends to zero |
+
+The smooth construction has bounded transport speed and a small phase source. The velocity gradients and inverse frame derivatives need not remain uniformly bounded. The protected proof also transfers the obstruction to a diagonal family of scalar advection-diffusion equations, first taking the semiclassical limit in a fixed smooth frame and then selecting a sequence as compression increases. It does **not** prove a uniform transfer theorem for all degenerating frames.
+
+**What we learned:** positive fourth-moment damping does not by itself force fixed-band mass, even under the coupled scalar evolution. That proposed inference is closed. What we have not learned is whether selected whole-space NSE can realize this geometry, or whether the escaping frequencies themselves incur the required physical charge.
+
+### Follow the escaping scale instead
+
+There is a possible way forward. If $N$ is the base frequency, $h$ is the small critical-scale parameter and $\nu$ is viscosity, the L5-49 scaling suggests the escaping frequency and its duration are
+
+$$
+\lambda_{\rm escape}\asymp\frac{N}{h\varepsilon},
+\qquad
+\Delta t\asymp\frac{h^2\varepsilon^2}{\nu N^2}.
+$$
+
+Doubling frequency and quartering residence time leave the squared-frequency cost unchanged. Indeed,
+
+$$
+\lambda_{\rm escape}^2\Delta t\asymp\frac1\nu.
+$$
+
+But this becomes a genuine selector cost only if an actual physical frequency shell exceeds its viscous-scale amplitude threshold. As compression increases, the available mass decreases and the possible number of Fourier modes increases. An amplitude threshold cannot be inferred just from the frequency or its fourth moment.
+
+The L5-49 next step was therefore **variable-scale reconstruction**: prove a mass-to-amplitude estimate at the actual escaping frequency, retain the time-set and scale dependence, and derive the physical threshold without presupposing it. Then resolve the selected whole-space extraction and the selection of distinct episodes needed to use the finite budget. L5-50 now supplies that reconstruction within the specified scalar corridor, as explained next; the selected whole-space bridge remains open.
+
+### Recover the coherent wave (L5-50)
+
+The amplitude question has now been answered in a specified scalar model and parameter regime. A compressed region may have a very small contribution to total energy while retaining substantial amplitude at its own location. The distinction is like a thin, sharply focused beam: less total illuminated area need not mean a weaker intensity at its centre.
+
+Counting individual Fourier coefficients loses that information. Instead, use a smooth filter which retains the entire escaping frequency band. The filter reassembles the oscillations of a coherent packet.
+
+Let $U_h=a e^{-if/h}$ be the scalar wave formed from the accumulated phase $f$ and surviving amplitude $a$. For the exact prescribed L5-49 scalar equation, L5-50 proves a uniform approximation estimate
+
+$$
+\|\Phi_h-U_h\|_\infty
+\le C(h\varepsilon^{-7}+h^2\varepsilon^{-12}).
+$$
+
+The filter $T_{h\varepsilon}$ selects transverse frequencies of order $(h\varepsilon)^{-1}$. Its action on the coherent wave is close to multiplication by the filter's value at the local scaled frequency $-\varepsilon f_Y$. On the compressed region this frequency lies in the passband and $a\ge e^{-3}$. If $h\le c_*\varepsilon^7$, for a sufficiently small fixed constant, the actual scalar solution therefore satisfies
+
+$$
+|T_{h\varepsilon}\Phi_h|\ge e^{-3}/2
+$$
+
+throughout the damping plateau on the compressed arc. The bound does not shrink with the size of the compressed region. The seventh-power condition is sufficient, not asserted necessary.
+
+For the explicitly reconstructed periodic carrier of amplitude $A_{\rm car}=\nu N R_{\rm car}$, only a bounded number of physical frequency shells intersect the filter. At least one of them retains amplitude of order $A_{\rm car}$, at frequency of order $N/(h\varepsilon)$. When $R_{\rm car}\ge h^{-3}$, the ratio to the viscous threshold scale is at least a fixed multiple of $\varepsilon/h^2$; it exceeds the activation threshold within the sufficient corridor. The plateau then incurs a scale-independent selector charge of at least $c/\nu$.
+
+**What has changed:** the variable-scale charge is no longer merely a dimensional suggestion. It is proved for this scalar equation and the explicit periodic reconstructed field. **What has not changed:** this field is not proved to be a selected whole-space unforced NSE solution. The actual three-dimensional dynamics must supply the coherent phase, surviving amplitude, and small projection errors. Otherwise destructive interference or unresolved scales can obstruct the transfer.
+
+For the full derivative estimates, filter proof, and physical threshold calculation, see [L5-50 in the mathematical development](NS_CI_001_PACKET_DYNAMICS.md#9-l5-50-recover-the-wave-rather-than-count-its-coefficients).
+
+### Can the actual fluid retain coherence? (L5-51)
+
+L5-50 recovered the amplitude of a prescribed compressed wave. L5-51 takes a different step: it proves persistence of an initially coherent high-frequency component under the actual unforced whole-space Navier–Stokes equation, accounting for all newly generated nonlinear modes.
+
+Two distinct geometries suppress self-interaction. First, if the wavevectors point in nearly the same or opposite directions, incompressibility makes the velocity nearly perpendicular to the directions of oscillation. Second, if vorticity is nearly a common signed multiple of velocity, the nonlinear force is largely a gradient absorbed into pressure. This second geometry is associated with common helicity and nearly Beltrami fields; it need not have a narrow angular direction.
+
+At a normalized target frequency, suppose the coherent component has amplitude $R$, its Fourier absolute-integral norm is at most $MR$, its spectral width is $\delta$, and the remaining velocity has Fourier norm at most $\eta R$. In either geometry the projected nonlinear forcing of the heat-evolving coherent reference is at most $C_M\delta R^2$. A stability estimate for the exact nonlinear equation proves that a sufficient condition for small interference over one viscous time is
+
+$$
+\delta+\eta\le c_M e^{-B_MR^2}.
+$$
+
+This is an initial-snapshot condition, not an assumption about the future evolution. It is restrictive and conservative; its optimality is not asserted. Under it, the actual solution retains a physical shell whose amplitude is comparable to the initial coherent amplitude. For large enough normalized amplitude, the selector remains activated at a frequency comparable to $\lambda$ for a physical time $1/(\nu\lambda^2)$. Thus the actual solution incurs the charge
+
+$$
+\int_0^{1/(\nu\lambda^2)}\Lambda(t)^2\,dt\ge c/\nu.
+$$
+
+The proof includes smooth, finite-energy whole-space examples satisfying uniform energy and dissipation budgets. This is not simply a periodic shear or an infinite plane wave. It does not show that the escaping packet forms in actual NSE, or that arbitrary selected packets have this global spectral coherence. A local wave may coexist with many other strong components, even if it is coherent at its own location.
+
+The central problem has therefore sharpened. **Can we replace the small global interference condition by a local, signed interference bound along a moving frequency probe?** Transport by lower modes should not be counted as destruction of the packet. Distortion and destructive interference must either be controlled, or shown to incur another physical charge. The [full mathematical development](NS_CI_001_PACKET_DYNAMICS.md#10-l5-51-coherence-in-the-actual-whole-space-equation) explains the two geometric mechanisms, the nonlinear stability proof, and this remaining selection problem.
+
+### Follow the wave rather than watch a fixed point (L5-52)
+
+A strong wave can pass a stationary observer and appear to vanish. Ordinary viscous decay can also be confused with interference. L5-52 creates an observer that moves with the far-low velocity and compensates for the linear viscous attenuation of a fixed frequency band. The compensation acts only within a smooth annular filter and over one viscous time, so its norm is uniformly bounded.
+
+Let $C(t)$ be the signed amplitude registered by the observer, initially $A>0$. The moving centre is $X(t)$ and the probe $\phi_\lambda(t,x)$ is divergence-free. Directly from the weak Navier–Stokes equation,
+
+$$
+C'(t)=\int (u-\dot X)\otimes(u-\dot X):\nabla\phi_\lambda\,dx.
+$$
+
+Pressure, uniform transport and linear diffusion no longer appear as independent loss terms. Low-frequency interactions whose combined frequencies cannot reach the observed band cancel exactly. What remains is a signed nonlinear stress, containing at least one velocity component with frequency comparable to or greater than the observed frequency.
+
+Call the local root-mean-square amplitudes of this high component and the intermediate-frequency component $B_H$ and $B_M$. Their weights decay away from the moving observer over a distance of order $\lambda^{-1}$. With a suitable far-low cutoff justified by the energy bound, the actual equation forces one of two outcomes for a sufficiently large normalized initial amplitude $R=A/(\nu\lambda)$:
+
+- If the readout remains above half its initial value for one viscous time $1/(\nu\lambda^2)$, an actual physical shell stays activated and the selector charge is at least $c/\nu$.
+- If the readout first falls to half its initial value at $t_1$, the mixed stress charge satisfies
+
+$$
+K([t_0,t_1])=
+\int_{t_0}^{t_1}B_H(B_H+B_M)\,dt\ge c\nu R.
+$$
+
+The second cost is independent of the length scale when the normalized amplitude is held fixed. This is a necessary charge for loss of this observation, not necessarily the destruction of the entire wave. Its phase or polarization might have rotated, or it might have transferred to another frequency or location.
+
+**What has changed:** no global Fourier alignment or small residual is required for this alternative. The exact equation supplies the stress identity and a quantitative loss charge. **What remains open:** the new stress charge is not known to be summable from the A2 and Leray budgets. The global dissipation estimate still allows it to become large at increasingly fine scales, and invoking finiteness of the very critical integral we seek would be circular.
+
+The [full mathematical development](NS_CI_001_PACKET_DYNAMICS.md#11-l5-52-a-moving-probe-for-the-actual-nonlinear-stress) gives the weak-equation justification, spectral cancellation, cutoff choice and budget comparison. The next challenge is to distinguish harmless changes of the observer's readout from genuinely destructive interference, and control or charge the latter across selected episodes.
+
+
+
+
+
+For the exact hypotheses and derivations, including the finite positive-time reconstruction constants, the angular-length proof, the signed envelope, and the smooth escape construction, continue to [Where does the compression go?](NS_CI_001_PACKET_DYNAMICS.md).
+
+
 ## 5. Theorem-spine location
 
 Authority is `DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md`; LIVE state is tracker #55. The MATHCERT qualification is interface-only and leaves the analytic predicates and continuation bridge obligations explicit.
 
 ## 6. Debt audit
 
-Open debt includes the direct critical-integral estimate, any required weak–strong uniqueness/correspondence interfaces for the exact target class, and source-normalized closure of imported analytic predicates used downstream.
+Open debt includes the restricted A2 estimate, selected whole-space packet extraction, control of expansion and signed phase production, uniform finite $h$ moment transfer, actual LP threshold reconstruction at fixed or escaping scales, non-overlapping episode selection, and the continuation/correspondence interfaces for the exact target class. The universal critical-integral estimate remains open.
 
 ## 7. Claim boundary
 
@@ -88,11 +310,11 @@ No regularity theorem, universal critical-integrability theorem, undecidability 
 
 Finite scalar checks are independently replayable. The real PDE theorem would require a source-normalized analytic proof of the critical estimate and its continuation/correspondence bridge, followed by independent review—not a finite simulation.
 
-`scalar exponent fixture → Hölder lemma → critical scaling → L5 PDE-specific estimate [OPEN] → continuation theorem → Cert handoff`
+`scalar exponent fixture → critical scaling → conditional packet model → moment ledger → fixed-band tightness OR coherent variable-scale charge and whole-space persistence [CONDITIONAL] → selected NSE and packing [OPEN] → A2 [OPEN] → continuation / Cert handoff`
 
 ## Trust quartet
 
-**Proved:** the elementary embedding. **Checked:** the scalar exponent fixture. **Open:** universal critical integrability for the true viscous equation. **External verification:** imported analytic continuation/weak–strong theorems and any proposed nonlinear estimate.
+**Proved within stated models:** the elementary embedding, moment identities, conditional reconstruction inequalities, geometric angular bound and scalar escape obstruction. **Checked:** scalar exponent fixture; exact proof packages admitted through protected MATHSOLVE review and repository checks. **Open:** the selected whole-space PDE bridge, A2 and universal critical integrability. **External verification:** imported analytic continuation/weak–strong theorems and any promoted nonlinear estimate.
 
 ## Bibliography and source audit
 
@@ -102,8 +324,8 @@ Finite scalar checks are independently replayable. The real PDE theorem would re
 | [Campaign tracker #55](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) | LIVE routing | Mutable, not proof authority |
 | Primary LPS and Leray–Hopf results (source ledger in master plan) | Imported continuation and regularity tools | Must preserve source hypotheses |
 
-**First executable step / completion test:** Replay both scalar integrals and produce an exact restricted L5 estimate statement naming the missing PDE-specific term without asserting it has been proved.
+**First executable learning step:** Replay both scalar integrals, then reproduce the fixed fourth-moment / vanishing second-moment example and the cancellation of the escaping frequency against its residence time. For the research completion test see the next section.
 
 ## 8. First executable step
 
-Continue the L5 lane only with an equation-specific estimate that survives the existing false-proof controls. Do not reopen L4 or elevate WP06 evidence without a new protected bridge theorem.
+Refine the moving annular probe to account for harmless changes of phase and polarization, or estimate its signed destructive stress after separating near-active and strict-high interactions. The completion test is a new charge or bound for the actual selected velocity compatible with the A2 and Leray budgets. The local mixed stress charge is not yet summable, and episode packing remains open. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.

@@ -7,7 +7,7 @@
 
 ## 1. Status
 
-The classical Riemann Hypothesis remains open. GCL has a qualified statement/interface baseline and an active Solve-owned spectral programme, but no protected result proves RH or supplies an all-zero Hilbert–Pólya operator.
+This guide preserves the original GCL spectral programme and its unconditional claim boundary. The November 2026 Alpöge–Claude submission has external formal-verification evidence; GCL has not certified RH or completed its independent reconstruction. No original RH-001 protected result proves RH or supplies an all-zero Hilbert–Pólya operator. See [Beyond the critical line: from exclusion to spectral realization](rh_beyond_zero_location.md) for the comparative exposition and proposed continuation roadmap.
 
 At the protected Solve state read for this guide (`e3c15b95722048be5ff0f186d85d24b41fd57a81`), three forward routes are active in parallel. RH-R080 is now protected on Route C via MATHSOLVE PR #1014.
 

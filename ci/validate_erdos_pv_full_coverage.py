@@ -899,6 +899,76 @@ def validate_five_source_scope(row, root=ROOT):
             ensure(v['protected_admission_ref'] is None,
                    f'problem {n}: protected admission claimed before merge')
 
+def validate_0006_selection(row,root=ROOT):
+    if row['problem_id']!=6 or row['triage_decision']!='SELECTED_WITH_MANIFEST':
+        return
+    path='governance/erdos_proof_verification/triage/0006.json'
+    doc=read(path,root);a=row['stage_work_items']['A'];lock=doc['source_lock'];src=read(lock,root)
+    release=doc['source_release_receipt'];rr=read(release,root)
+    ensure(row['triage_reason']==path and doc['record_type']=='GCL-ERDOS-0006-BOUNDED-VERIFICATION-TRIAGE/1'
+           and doc['problem_id']==6 and doc['source_audit_issue']==1275 and doc['prior_review_issue']==2514
+           and doc['selection']=='SELECTED_WITH_MANIFEST' and doc['phase_B_issue']==3225 and doc['phase_C_issue']==3238 and doc['phase_D_issue']==3251
+           and doc['scope']=='HEADLINE_THREE_CONSECUTIVE_GAP_INFINITUDE_ONLY'
+           and doc['source_issue_body_sha256']==row['source_issue_body_sha256']==src['source_issue_body_sha256']
+           and doc['published_status']=='PROVED' and row['mathcert_status']=='NOT_SUBMITTED'
+           and a['work_status']=='PROTECTED_ADMITTED'
+           and a['protected_admission_ref']==doc['source_protected_admission']=='grandchallenge/MATH-PROGRAMME@299a9165f62cafd4bb8de23160f6a5b55e9e7316'
+           and lock=='governance/erdos_proof_verification/evidence/0006/A_SOURCE_SCOPE_RECONCILIATION_001.json'
+           and lock in a['evidence_refs'] and doc['source_lock_sha256']==hashlib.sha256((root/lock).read_bytes()).hexdigest()
+           and release=='governance/erdos_proof_verification/evidence/0006/A_CLAIM_RELEASE_001.json' and release in a['evidence_refs']
+           and rr['released_claim_sha']=='79baaba6fa3af95596185173bee68ec9e47183e9'
+           and rr['protected_custody_merge']==doc['source_custody_merge']=='35e3685b4c4eb6fa354c05e81793fddd5086dfad'
+           and rr['post_release_lease_claim_sha'] is None and rr['release_command_status']=='RELEASED_AFTER_PROTECTED_READBACK',
+           '6: selected without exact protected source and release')
+    ensure(doc['external_target']==src['external_target']=='Erdos6.erdos_6'
+           and doc['external_headline_proof']==src['external_headline_proof']
+           and doc['external_headline_proof']['commit']=='8822f7ddef30fadbd92e1c6ab4ed897af356af5e'
+           and doc['external_headline_proof']['blob']=='f6dd1fdfd7d2ab4115ddb9e4694b3251ee6418bb'
+           and doc['external_git_dependencies']==src['external_git_dependencies']
+           and doc['external_git_dependencies']['mathlib']=='db584cd6d46c92f209a44c0f1c829460d327499d'
+           and doc['external_path_dependencies']==src['external_path_dependencies']
+           and doc['external_toolchain']==src['external_toolchain']
+           and doc['external_manifest']==src['external_manifest']
+           and doc['external_prime_gap_definition']==src['external_prime_gap_definition']
+           and doc['role_scoped_critical_pass']['distinct_human_identity'] is False
+           and set(doc['nonclaims'])=={'kernel_replay_completed','analytic_reconstruction_completed','arbitrary_length_variants_kernel_verified','mathcert_certified','new_original_proof','colab_job_authorized'}
+           and all(v is False for v in doc['nonclaims'].values()),'6: external target or triage claim scope drift')
+    for phase,prev in (('B','A'),('C','B'),('D','C')):
+        st=row['stage_work_items'][phase];prior=row['stage_work_items'][prev]
+        ensure(doc['phase_'+phase]['task']==st['task_id'],'6: wrong selected phase')
+        if st['work_status']!='UNEXECUTED':
+            ensure(prior['work_status']=='PROTECTED_ADMITTED' and re.fullmatch(r'grandchallenge/MATH-PROGRAMME@[0-9a-f]{40}',prior['protected_admission_ref'] or ''),'6: stage advanced without protected predecessor')
+
+def validate_0007_selection(row,root=ROOT):
+    if row['problem_id']!=7 or row['triage_decision']!='SELECTED_WITH_MANIFEST':return
+    p='governance/erdos_proof_verification/triage/0007.json'
+    d=read(p,root);a=row['stage_work_items']['A'];lock=d['source_lock'];src=read(lock,root);rr=read(d['source_release_receipt'],root)
+    ensure(row['triage_reason']==p and d['problem_id']==7 and d['source_audit_issue']==1276 and d['prior_review_issue']==2515
+           and d['prior_review_disposition']=='REVISE' and d['selection']=='SELECTED_WITH_MANIFEST'
+           and d['scope']=='BOUNDED_LCM_EXCLUSION_THROUGH_10000_AND_NATIVE_STATEMENT_CORRESPONDENCE'
+           and d['published_status']=='SPECIAL_VERIFIABLE_OPEN' and d['source_issue_body_sha256']==row['source_issue_body_sha256']==src['source_issue_body_sha256']
+           and a['work_status']=='PROTECTED_ADMITTED' and a['protected_admission_ref']==d['source_protected_admission']=='grandchallenge/MATH-PROGRAMME@e5d5cfe71e0103810387613e6a21ec4865b353aa'
+           and lock in a['evidence_refs'] and d['source_lock_sha256']==hashlib.sha256((root/lock).read_bytes()).hexdigest()
+           and d['source_release_receipt'] in a['evidence_refs'] and rr['released_claim_sha']=='d9d22c820e582d686c19504b190e13c8632788a9'
+           and rr['protected_custody_merge']==d['source_custody_merge']=='e53c3dfb8d5b6eb0c8bed0284754f9e632e93d8a'
+           and rr['post_release_lease_claim_sha'] is None and rr['release_command_status']=='RELEASED_AFTER_PROTECTED_READBACK','7: source selection lacks protected release')
+    ensure(d['sources']==src['sources'] and d['external_targets']==src['external_targets']
+           and d['external_toolchain']==src['toolchain']=='leanprover/lean4:v4.30.0'
+           and d['external_mathlib_commit']==src['mathlib_commit']=='c5ea00351c28e24afc9f0f84379aa41082b1188f'
+           and d['native_toolchain']=='leanprover/lean4:v4.27.0' and d['native_mathlib_commit']=='a3a10db0e9d66acbebf76c5e6a135066525ac900'
+           and set(d['nonclaims'])=={'global_solution','native_provider_bridge_compiled','external_kernel_replayed','november_preprint_proof_verified','mathcert_certified','colab_job_authorized','independent_human_review'}
+           and all(v is False for v in d['nonclaims'].values()),'7: source or replay scope drift')
+    pf=d['preflight'];f=root/pf['receipt'];q=read(pf['receipt'],root)
+    ensure(pf['receipt']=='governance/erdos_proof_verification/evidence/0007/A_CAPACITY_PREFLIGHT_001.json'
+           and hashlib.sha256(f.read_bytes()).hexdigest()==pf['receipt_sha256'] and q['kernel_replayed'] is False and pf['kernel_replayed'] is False
+           and q['status']=='PREPARATORY_ARITHMETIC_CHECK_ONLY' and len(q['certificates'])==pf['strict_capacity_certificates']==23
+           and min(x['strict_deficit'] for x in q['certificates'])==75,'7: preflight receipt mismatch')
+    for phase,prev in (('B','A'),('C','B'),('D','C')):
+        st=row['stage_work_items'][phase];prior=row['stage_work_items'][prev]
+        ensure(d['phase_'+phase]['task']==st['task_id'],'7: wrong selected phase')
+        if st['work_status']!='UNEXECUTED':
+            ensure(prior['work_status']=='PROTECTED_ADMITTED' and re.fullmatch(r'grandchallenge/MATH-PROGRAMME@[0-9a-f]{40}',prior['protected_admission_ref'] or ''),'7: stage advanced without protected predecessor')
+
 def validate_row(row,source,phase_issues,root=ROOT):
     n=source['problem_id'];tag=f'problem {n}'
     ensure(row['problem_id']==n,tag+': wrong ID')
@@ -943,6 +1013,8 @@ def validate_row(row,source,phase_issues,root=ROOT):
         ensure(all(stages[p]['work_status'] in admitted for p in PHASES),tag+': terminal stages not actually reviewed')
     else:ensure(row['closure_status'] in ('NOT_STARTED','IN_PROGRESS','BLOCKED_WITH_EVIDENCE'),tag+': invalid closure status')
     validate_five_source_scope(row,root)
+    validate_0006_selection(row,root)
+    validate_0007_selection(row,root)
 
 def validate(root=ROOT):
     registry=read(REG,root);source_path=root/SRC;source=read(SRC,root)

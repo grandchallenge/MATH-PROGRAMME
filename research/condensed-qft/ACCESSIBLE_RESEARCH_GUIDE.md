@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC159, 2 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC288, 5 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -134,6 +134,155 @@ The affine model now admits independent compact power/logarithmic center densiti
 
 For one cusp density, the first slope contraction has zero finite coefficient and the second has coefficient $1/(2\pi)$ per fixed matching. The two-density simultaneous test gives zero after three contractions and a nonzero finite coefficient after four. [Stationary power-law composition](EXT-015/STATIONARY_POWER_COLLISION_COMPOSITION_UC159.md)
 
+### Combining controlled and arbitrary coefficients
+
+A qualifying joint history can carry both arbitrary compact hidden distributions and stationary power-law densities. Test the projection onto the arbitrary variables, using both scalar collision walls and active primitive density walls. The shear leaves the active primitive normals fixed, so the stationary integrability margins survive while the arbitrary variables become passive. The original uniform rapid relation and legal regrouping hold.
+
+In a coupled three-center channel the stationary cusp supplies a nonzero finite coefficient multiplying the moving distribution. The theorem covers this mixture without requiring the stronger projection onto all hidden directions. [Controlled and arbitrary collision composition](EXT-015/CONTROLLED_AND_ARBITRARY_COLLISION_COMPOSITION_UC162.md)
+
+### Correlated power-law densities
+
+Several primitive singular factors can now depend on the same hidden variables. On a fixed affine arrangement, the criterion at each nonempty intersection is its codimension plus the sum of the powers of every incident hyperplane. The sum must be strictly positive. The proof resolves both the primitive and regulator collision walls, retains finite distributional derivatives, and keeps the original rapid quotient and the actual Wick operations.
+
+Three lines in a two-dimensional hidden block give a finite term after the third contraction, although the second has finite coefficient zero. The same correlated source can also interact with an arbitrary moving distribution under the existing projection test. Three powers of minus three quarters give a countercheck: each line alone is integrable, and their combined density diverges at the common intersection. [Correlated power-law composition](EXT-015/CORRELATED_POWER_COLLISION_COMPOSITION_UC165.md)
+
+### Analytic collision maps
+
+The controlled-density sector now allows fixed real-analytic slot maps. A common analytic modification lifts the earlier scalar stages and resolves all the regulator and edge-difference ideals in one history. The actual Gaussian and Wick factors have fixed scalar expansions on that space. The latter retain the nonlocal bulk contribution as well as its regulator-dependent correction. Positive vertical margins give strong joint readout, and the existing rapid estimates control successive operations on evaluated families.
+
+The three-center test has distinct square-root and cube-root scales and a cusp for the last edge. The second contraction has zero finite coefficient, and the third gives a nonzero scalar. Arbitrary separate hidden distributions still require a condition making their variables passive. [Analytic collision composition](EXT-015/ANALYTIC_COLLISION_QUANTUM_COMPOSITION_UC168.md)
+
+### Relative nonlinear collisions
+
+A resolution whose boundary strata are smooth over the arbitrary hidden variables gives the joint power/logarithmic readout before pairing their compact distributions. Its relative coordinates allow every required derivative in the arbitrary variables with the same strict vertical integrability orders. The original rapid relation and Wick operations compose on qualifying histories. This includes the simultaneous factorization test up to analytic units and planar arrangements with changing labelled directions that remain separated from the primitive axes after identical directions have been combined.
+
+The varying line example retains a nonzero multiple of any nonzero compact hidden distribution after four contractions. In the crossing example both projections are onto, including projection of the kernel of the first derivative at the crossing. A bounded compact coefficient gives persistent oscillation and no finite readout in the declared class. [Relative nonlinear collision composition and its boundary](EXT-015/RELATIVE_NONLINEAR_COLLISION_COMPOSITION_UC171.md)
+
+### Relative affine arrangements in higher dimension
+
+When positions are affine in the ordinary source coordinates with analytic dependence on the arbitrary variables, test every sublist of the combined edge and primitive equations for constant matrix rank and constant affine consistency. The resulting relative affine bundles admit clean intersection blowups with the arbitrary variables retained in all chart strata. This verifies the relative criterion in any finite ordinary dimension for the kernel-generated amplitudes. Earlier amplitude towers require the compatible lifts. The three-variable calculation gives a nonzero physical distribution after five contractions. [Relative affine arrangements](EXT-015/RELATIVE_AFFINE_ARRANGEMENTS_UC174.md)
+
+### Curved and factored relative collisions
+
+Resolve the clean family of ordinary hypersurfaces over the arbitrary variables, including the factors of the edge differences and the primitive walls. The edge factors become monomials times units in the resulting relative charts. Their ideals with the regulator can then be principalized in the ordinary coordinates with the arbitrary variables passive. This gives strong joint readout and actual composition on qualifying finite tuples, including repeated factors and multi-branch differences.
+
+One four-edge channel has a finite coefficient proportional to the quadratic part of the last slot map. Its tangent arrangement is the same as that of the straight example. A second channel with two coordinate branches and one repeated factor has zero finite coefficient after one contraction and a nonzero result after two. [Curved and factored relative collisions](EXT-015/RELATIVE_CURVED_COLLISION_COMPOSITION_UC177.md)
+
+
+### Logarithmically oscillating collision records
+
+Fixed finite sets of logarithmic frequencies extend the controlled power-law primitive stages. The real powers still give the strict integrability margins. The resolved expansion keeps complex exponents in conjugate pairs, and its real output has an intrinsic constant coefficient. The coefficient is recovered by a logarithmic-scale average after subtracting the growing terms. The actual Gaussian/Wick operations preserve the same whole-family rapid relation.
+
+Two separated slope contractions can each have zero constant coefficient and a persisting oscillation. Multiplication over the common regulator gives a strictly positive constant coefficient from the opposite-frequency pair. A slower oscillation of a bounded compact density lies outside the declared stage. [Oscillatory collision records](EXT-015/OSCILLATORY_COLLISION_RECORDS_UC180.md)
+
+
+
+### Compact spectra through a crossing
+
+A compact distribution in the frequency variable is allowed in the scalar pairing. Its Fourier transform grows at most polynomially in the logarithmic scale. The analytic crossing resolves the zero-frequency denominator by distributional division with a canceling point-mass ambiguity. After the order-zero coefficient, the full real-power expansion has scalar coefficients. One-sided uniqueness and moderation preserve shared-regulator scalar exterior composition and the derivative-rapid relation on the generated domain.
+
+The same compact jump spectrum gives a decaying single-edge pairing and an iterated logarithmic divergence at the crossing. The calculation retains the entire compact spectrum. Chartwise closure and unrestricted finite readout are open. [Compact spectra at a crossing](EXT-015/COMPACT_SPECTRAL_COLLISION_RECORDS_UC183.md)
+
+
+
+### Compact spectra at simultaneous collisions
+
+The clean resolved Gaussian/Wick charts can integrate a compact joint frequency distribution against a coupled amplitude. At a common real regulator power, a compact simplex average carries the full range of frequencies through the integration. The construction also retains the uniformly rapid equivalence of the actual families under the legal quantum operations.
+
+In the three-branch control, two slope contractions applied to a compact jump spectrum have leading growth proportional to the logarithmic regulator scale times its logarithm. The separate even-rank control at frequency zero has a positive finite coefficient. The result covers the qualifying kernel-generated histories with independent fixed-stage frequency and hidden distributions. [Simultaneous compact spectra](EXT-015/SIMULTANEOUS_SPECTRAL_COLLISION_COMPOSITION_UC186.md)
+
+
+
+### A filtered boundary at spectral resonance
+
+Normalize each spectral coefficient by its assigned logarithmic order and take its bounded Fourier class modulo functions tending to zero. These symbols multiply under convolution on the graded stages. The continuous averaged symbol is intrinsic to the whole coefficient and respects scale translation.
+
+The actual narrow edge realizes symmetric point spectra that converge to the zero-frequency atom on a fixed distribution stage. The old finite answer nevertheless jumps there. A rescaled frequency chart keeps the continuous transition, and a separate product control detects information below a vanishing leading symbol. [Filtered spectral boundary](EXT-015/FILTERED_SPECTRAL_BOUNDARY_UC189.md)
+
+
+
+### Slow records and the limits of averaging
+
+A compact cutoff in frequency realizes bounded slowly oscillating logarithmic-scale amplitudes on a single first-order spectral stage. The actual Gaussian narrow edge adds a mass-one convolution and hence preserves each slow class modulo functions tending to zero. Disjoint scalar products multiply these classes.
+
+For any prescribed escaping sequence of probability windows, choose slowly varying plateaus that give two different subsequential averages. The same actual edge realizes this obstruction. The original whole-family rapid relation is stronger than equality of the resulting bounded classes. [Slow records and averaging](EXT-015/SLOW_COLLISION_RECORDS_AND_AVERAGING_UC192.md)
+
+
+
+### Mixed readout and shared collision scales
+
+The closed mixed algebra generated by slow profiles and compact measure spectra has a canonical bounded linear projection to its slow profiles by fixed translation windows followed by increasing the window size. The result on one marked quadratic crossing is a cumulative average of the slow profile. An actual second transverse contraction sharing its hidden coordinate instead samples a finer scale and recovers a nonzero multiple of the slow profile.
+
+The cosine of the square root of the logarithmic regulator scale gives zero first normalized joint output and a nonzero second output. An equal-difference control retains the cumulative average. The full regulated histories still compose with their original rapid relation. [Shared spectral contractions](EXT-015/MIXED_SPECTRAL_READOUT_AND_SHARED_CONTRACTIONS_UC195.md)
+
+
+
+### Transverse recovery and higher tangency
+
+The normalized actual transverse trace recovers the compact source spectrum via its full coefficient at the prescribed real regulator power. The multiplier is the product of the quartic Gaussian mass and the nonvanishing Gaussian Mellin factor. It is invertible on every fixed spectral support.
+
+The recovered spectrum determines the prescribed coefficients of the fixed downstream normal charts. Higher tangencies give a logarithmic interval and two endpoint terms at the same real power. An even derivative test has a zero interval contribution and a nonzero finite endpoint. Arbitrary hidden chart tests use the common source stage. Actual Gaussian operations retain their original rapid congruence. [Transverse spectral recovery](EXT-015/TRANSVERSE_SPECTRAL_RECOVERY_UC198.md)
+
+
+
+### Variable spectral coefficients and their local jets
+
+A physical transverse test obtained by twice integrating its prescribed Gaussian weight reads the surviving slope slots without introducing mixed product-rule terms. Its calibrated joint tests recover the compact spectral coefficients of every weighted normal derivative.
+
+A uniform Borel construction lifts the full jet array through fixed stages on profinite families. Equality of the jets gives a derivative-rapid difference for the tested doubly localized Gaussian histories. The quotient has explicit twisted changes of adapted joint coordinates. The first retained record still sees data along the ordinary branches away from the common collision. [Variable-source spectral jets](EXT-015/VARIABLE_SPECTRAL_JET_QUOTIENT_UC201.md)
+
+The first contraction can see a source along either line away from the crossing. On the fixed spectral source stage, matching all the ordinary derivatives across both lines and the spectral derivatives at the crossing is exactly the rapid equivalence of the first record. The full approach on either line determines the spectral derivatives at the crossing. Convergence only on pieces bounded away from the crossing can lose them. [Branch and crossing comparison](EXT-015/BRANCH_AND_ORIGIN_RECORD_GLUING_UC204.md)
+
+For the same chart, the common retained pair supports finite sequences of ordinary Wick factors and their localized derivatives. The two choices of separation give four source requirements, from the whole source when neither factor group localizes to the crossing derivatives when both do. The actual operation on summed records preserves negligible errors even when the summands cancel. It also gives the final contraction of the retained slopes. [Mixed Wick sequences](EXT-015/MIXED_WICK_WORDS_WITH_RETAINED_PAIR_UC207.md)
+
+Two retained records in the same separation can now carry their own singular sources into a product. The negligible-error rule survives under a strict integrability margin, including for moving singularities that stay apart. At a merger the tested product can develop a cusp despite remaining integrable. No correction negligible at every regulator order can give this product the original smooth parameter bounds. [Products and the moving cusp](EXT-015/PRODUCTS_OF_SINGULAR_RETAINED_DENSITIES_UC210.md)
+
+When moving walls come together at a common rate, the retained record can follow their shared scale through the cusp. This gives a controlled parameter domain with a value at the merger, agreement with the earlier rapid law on ordinary smooth families, and an actual next Gaussian contraction. The original ordinary derivative at the cusp is still unavailable. [Moving merger graph and Gaussian test](EXT-015/CONORMAL_RETAINED_MOVING_MERGER_UC213.md)
+
+The moving singularities can also meet at different analytic rates. Testing each gap in its own coordinate gives uniform bounds through the merger, preserves the product rule, and distinguishes two actual Gaussian scales. This covers one external parameter and one retained separation with the stated margin at each cluster. [Different analytic wall rates](EXT-015/DIFFERENT_RATE_RETAINED_WALLS_UC216.md)
+
+Several independent analytic motions can now share a single retained separation. The resolved charts fit together on the actual physical values, and the negligible-error quotient is independent of the resolving atlas on common sources. The same Gaussian test distinguishes two paths into a triple meeting, including one with a persistent pair collision. [Resolved motion charts](EXT-015/RESOLVED_RETAINED_PARAMETER_FAMILIES_UC219.md)
+
+A hidden coordinate can carry information that a later Wick step needs. The total from integrating it can lose that information. A moving Gaussian probe per hidden coordinate now suffices for the stated continuation factors, whose differences depend affinely on those hidden coordinates. Partial integration preserves the record for coordinates that are still in use. [Hidden-coordinate Gaussian record](EXT-015/HIDDEN_GAUSSIAN_WICK_RECORD_UC222.md)
+
+The same hidden Gaussian record supports the actual Wick factors when a hidden separation varies smoothly and nonlinearly. The proof includes tangencies. It also exhibits a rapidly decreasing scaled profile that sees an oscillation lost to the same-scale Gaussian. A finer Gaussian observation serves as a separate sufficient record for that broader class of profiles. [Nonlinear hidden Wick factors](EXT-015/NONLINEAR_HIDDEN_WICK_OBSERVATION_UC225.md)
+
+Testing every physical slot with a moving Gaussian gives an associative Wick product and the square-zero quantum differential at all formal weights. The composition works with overlapping supports when the input coordinates are independent. A hostile example shows why forcing the source coordinates to coincide exactly is a different operation. [Gaussian-tested quantum algebra](EXT-015/GAUSSIAN_TESTED_QUANTUM_ALGEBRA_UC228.md)
+
+The Gaussian-tested model also has completed Weiss descent. Compact source pieces can be localized in every finite arity. Their overlaps recover the global record through the split weight completion, and the empty region carries the retained scalar vacuum. The ordinary smooth parameter rows have the corresponding fixed-test differentiable comparison. [Completed gluing](EXT-015/COMPLETED_WEISS_GAUSSIAN_TESTED_UC231.md)
+
+Auxiliary Gaussian observations of progressively finer widths recover the original full weak rapid law. A compatible sequence represents one actual source exactly when it has common supports, testing orders and growth exponents row by row. The unrestricted limit is larger. [Bounded observation towers](EXT-015/BOUNDED_GAUSSIAN_OBSERVATION_TOWER_UC234.md)
+
+At each auxiliary Gaussian width, compact primitives show that the invisible differences are exact under the quantum differential. Every tested observable complex therefore has the same quantum cohomology as the original compact graph. The full tower still distinguishes more raw records than one width can distinguish. [Compact primitive comparison](EXT-015/GAUSSIAN_TESTED_QUANTUM_COHOMOLOGY_UC237.md)
+
+For two opens of the line, the actual derived Wick product over the algebra on their intersection gives the algebra on their union. This follows from the componentwise affine moment model and the acyclic interval overlap graph. When the intersection is empty the common base is the actual vacuum with one shared quantum variable. [Multiplicative excision](EXT-015/MULTIPLICATIVE_EXCISION_GAUSSIAN_WICK_UC240.md)
+
+On a single connected interval, the actual map from the older controlled histories to the ambient graph sends each collision block to its joint affine moments. Once the scalar coefficients are matched, the excess partition classes are the entire fibre. An explicit pair-diagonal difference is visible at every Gaussian width but is a boundary in the ambient quantum complex. [Comparison of older collision classes](EXT-015/OLDER_COLLISION_CLASSES_AMBIENT_COMPARISON_UC243.md)
+
+At a prescribed true collision, Gaussian observations can recover the center observation of every finite normal jet coefficient. Compact tests dual to the normal Gaussian derivatives isolate the coefficients with fixed testing losses. A thin smooth layer can agree with a true pair jet modulo ambient rapid errors, so the extraction needs the prescribed collision sector. [Finite normal jet extraction](EXT-015/FINITE_NORMAL_JET_GAUSSIAN_OBSERVATION_UC246.md)
+
+The true pair diagonal at total weight two retains all three center moment classes at each auxiliary width. Its actual Wick maps into the scalar vacuum preserve the separate observation relation. [Observed pair-diagonal comparison](EXT-015/PAIR_DIAGONAL_QUANTUM_GAUSSIAN_CLASSES_UC249.md)
+
+A marked Wick contraction deletes its two labels from the actual retained partition. This gives the crossing of two true pairs, and the same argument gives all unary Wick operations and legal separated Wick composition on the separately observed images. [Partitionwise Wick descent](EXT-015/PARTITIONWISE_GAUSSIAN_WICK_CONTRACTION_UC252.md)
+
+In the old joint center graph the compact primitive preserves normal regularity for each pair of distinct centers. The moment comparison therefore descends separately in every genuine Gaussian-tested collision partition and preserves the full quantum cohomology at every weight. [All collision moments](EXT-015/PARTITIONWISE_GAUSSIAN_MOMENT_COMPARISON_UC255.md)
+
+Smooth compact joint center kernels over the actual vacuum yield an explicit cochain model closed under overlapping products after Wick transport. Its inclusion preserves the complete collision moment cohomology and the existing separated products on all physical opens. [Overlap-closed collision model](EXT-015/OVERLAP_COHOMOLOGY_SMOOTH_CENTER_CORE_UC258.md)
+
+The overlap model satisfies the derived relative product over the true intersection algebra and the derived algebra Čech comparison of any ordinary physical cover. Every collision-block generator occurs in the component incidence calculation. This algebra gluing uses products and differs from the linear Weiss augmentation. [Full collision-moment gluing](EXT-015/COLLISION_MOMENT_MULTIPLICATIVE_DESCENT_UC261.md)
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### What the older support map can see
 
 The explicit map applies an operator to a fixed test tensor and keeps only two real measurements of the output at each positive weight, its integral and its first moment. The other slots carry fixed affine moments. At weight zero it keeps just the integral as a real multiple of the vacuum unit.
@@ -143,6 +292,18 @@ This is an exact image calculation on the connected support stages and the full 
 ### The original REACH verdict
 
 The declared renormalized model, its quantum identities and its correctly typed gluing have proofs in the usual ZFC axioms of set theory. The original proposed equivalence between the support-stage and observable diagrams already fails at the vacuum. In the old diagram, a larger stage admits coefficient functions supported outside the smaller interval. In the model's vacuum, all stages have the same scalar algebra and identity transitions. The separate degree-two liquid question asks whether every global extension class is already represented at some bounded support stage. In ZFC the classes represented at bounded stages remain distinct in the global group. The continuum hypothesis gives a global class outside every bounded stage. The partition principle PH1 instead guarantees that every global class has a bounded-stage representative. The CH class survives in the intermediate smooth extension group and vanishes under the actual observable evaluation. The original strong criterion remains unmet. These degree-two classes belong to a different comparison from the degree-minus-one collision relations in the worked example. [Qualified closeout and foundation assumptions](EXT-015/REACH_QUALIFIED_CLOSEOUT_UC088.md) · [Exact comparison diagram](EXT-015/ORIGINAL_TYPED_INTEGRATION_VERDICT_UC085.md)
+
+**Moving point product and Gaussian detection.** A fixed and a moving one-slot delta give a uniform shrinking-probe obstruction to realizing the whole exterior family in the original rapid quotient. This gives a quantitative proof on the narrower literal-product contract in the obstruction family of UC150. Every proposed complete output stage fails at a sufficiently fine Gaussian width, including near the parameter collision. The width may depend on the stage. [The test and exact comparison](EXT-015/MOVING_POINT_PROBE_ACCEPTANCE_UC278.md)
+
+**Prescribed Gaussian width.** The stage-dependent detection statement strengthens to every fixed auxiliary width prescribed in advance, including the physical same-regulator test. Cluster translations preserve all relevant scalar heat weights on each local patch. The original joined-partition cone exclusion and the controlled Gaussian inverse on a frequency cutoff detect a failed original witness. [Prescribed-width acceptance](EXT-015/PRESCRIBED_GAUSSIAN_POINT_ACCEPTANCE_UC281.md)
+
+**Moving-point Wick algebra.** Finite analytic point histories have a common actual scalar image closed under the Gaussian and Wick contractions, products on overlapping regions and the original rapid quotient. The scalar profiles retain transitions on the simultaneous parameter and regulator scales. The class includes the old scalar on its common domain. [Acceptance and exact scope](EXT-015/MOVING_POINT_WICK_VACUUM_ACCEPTANCE_UC284.md)
+
+**Factorized whole-history algebra.** The explicit enlargement contains the entire original mixed source class, gives overlapping independent-input Wick products and preserves the original rapid equivalence and completed linear gluing. A stationary contraction forces nonpolyhomogeneous scalars. The joined-point example excludes a universal all-overlap concatenation rule for the old partitions. [Acceptance and exact scope](EXT-015/FACTORIZED_WHOLE_HISTORY_ACCEPTANCE_UC287.md)
+
+**Inherited collision classes.** After matching the original and enlarged scalar families, the old degree-zero classes map exactly to the polynomial algebra of single-slot affine moments. A compact telescope supplies actual boundaries for the difference between any higher block moment and its matching singleton product. The ambient affine test excludes further inherited relations. [Acceptance and scope](EXT-015/INHERITED_COLLISION_CLASS_ACCEPTANCE_UC290.md)
+
+The strengthened negative result covers the case $\mathfrak d=\aleph_1$, including models without CH. Every single-coordinate degree-two group and the bounded-stage source colimit vanish. The global group has real dimension $2^{\aleph_1}$. The proof constructs its large subspace from compatible arrays modulo finite corrections and proves exactly which such arrays represent zero. [Sharp conditional support result](EXT-015/R3_DOMINATING_NUMBER_PHANTOM_SIZE_UC273.md)
 
 Use the accepted result and its evidence ledger to refresh the affected example and scope here and in the [public reader edition](https://grandchallenge.ai/MATH-PROGRAMME/campaigns/REACH_READER_GUIDE/) when a new REACH milestone is recorded.
 
