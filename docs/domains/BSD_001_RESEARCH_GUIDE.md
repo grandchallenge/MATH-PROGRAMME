@@ -7,7 +7,7 @@
 
 ## 1. Status
 
-For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class), then [Section 12: canonical periods, the local class and the tame multiplier](#12-canonical-periods-the-local-class-and-the-tame-multiplier) and [Section 13: the ordinary center and the integral saturation test](#13-the-ordinary-center-and-the-integral-saturation-test), then [Section 14: residual localization for 53a1](#14-residual-localization-an-exact-cubic-field-proof-for-53a1). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
+For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class), then [Section 12: canonical periods, the local class and the tame multiplier](#12-canonical-periods-the-local-class-and-the-tame-multiplier) and [Section 13: the ordinary center and the integral saturation test](#13-the-ordinary-center-and-the-integral-saturation-test), then [Section 14: residual localization for 53a1](#14-residual-localization-an-exact-cubic-field-proof-for-53a1) and [Section 15: direct integral Kato normalization and the primitive sign input](#15-direct-integral-kato-normalization-and-the-primitive-sign-input). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
 
 The Birch–Swinnerton-Dyer conjecture remains open. WP00–WP04 have normalized the source and statement lattice, built false-proof and theorem ledgers, audited computational/formal substrate, and selected restricted target `BSD-R2-A1`. That target remains unproved.
 
@@ -761,6 +761,130 @@ Expected: PASS. This illustrates the finite arithmetic portion of the proof, not
 
 **Proved:** the residual localization and saturation results for 53a1, using standard classical number-field and cohomology theorems. **Checked:** polynomial identities, norms, discriminant and local square classes by exact replay. **Open:** actual relative family realization, integral local symbol and base residual witness. **External verification:** independent mathematical scrutiny, not implied by internal logical review. The proof is not kernel-formalized.
 
-**First executable step:** bind the actual normalized modular-symbol functional to the integral local Iwasawa lattice at 2, without assuming that rational averaging or a period is an integral unit. The saturation theorem then eliminates constant powers-of-two denominators from a global lift on this curve. Next determine the actual residual base specialization using the proved base detection map. Extending this result to the other control curves requires separate arithmetic.
+**Previous executable step (central Kato integrality resolved directly in Section 15):** bind the actual normalized modular-symbol functional to the integral local Iwasawa lattice at 2, without assuming that rational averaging or a period is an integral unit. The saturation theorem then eliminates constant powers-of-two denominators from a global lift on this curve. Next determine the actual residual base specialization using the proved base detection map. Extending this result to the other control curves requires separate arithmetic.
 
 The full proof and replay are recorded in [CURVE-37–39](https://github.com/grandchallenge/MATHSOLVE/blob/43c71c007de013cf2153bd872a876402c8541e4a/work_packages/BSD_R5_CW_P2_CURVE/11_53A1_RESIDUAL_LOCALIZATION_TOWER.md). Continue via [issue #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
+
+## 15. Direct integral Kato normalization and the primitive sign input
+
+!!! info "Result status — 5 December 2026"
+    **Bounded central integrality theorem, internally reviewed.** [CURVE-40–42](https://github.com/grandchallenge/MATHSOLVE/blob/1fe15d531b166f02dfd3a13c34880515c8891b1f/work_packages/BSD_R5_CW_P2_CURVE/12_INTEGRAL_KATO_AND_SIGN_LATTICE.md) establishes the integral normalized Kato map for 53a1 directly from the named original Kato theorem and residual cohomology. It does not require the outstanding relative family realization. The exact normalization bridge to the protected R5 Euler system and an actual nonzero residual image remain open. No independent certification or BSD-R2-A1 proof is claimed.
+
+### The object and the new route
+
+The previous section proved that the integral global Iwasawa localization image is 2-saturated. This means a global rational class cannot hide a denominator which disappears upon integral localization. The question of whether the actual normalized class is integral remains logically distinct.
+
+Kato constructs auxiliary zeta elements with smoothing parameters using integral modular-curve classes. His normalized zeta map is a rational linear map from the two-dimensional representation into global Iwasawa cohomology. One must not simply divide the auxiliary elements by their smoothing factors at 2. Kato's Theorem 12.5(4) explicitly excludes the prime 2. But a different result in his original paper, Theorem 12.6, gives a finite quotient between the normalized zeta submodule and the submodule generated by integral auxiliary classes. Its statement and its proof in §13.12 do not impose that odd-prime restriction.
+
+The essential new idea is to use this finite quotient in conjunction with the residual representation. A denominator of 2 cannot be concealed by a multiplier that acts injectively after reduction modulo 2. This is an elementary cancellation principle, but it must be proved for the actual cohomology rather than assumed from an integral basis theorem.
+
+### Regularity of the global cohomology modulo 2
+
+Use the full cyclotomic coefficient ring
+
+$$
+D=\mathbb Z_2[[U]],\qquad
+\Lambda=D[s]/(s^2-1),
+$$
+
+where $1+U$ corresponds to 5 and $s$ to the group element -1. Let $T$ be the actual stable cohomological lattice of 53a1, or its fixed Tate twist, and write $G$ for its integral global Iwasawa degree-one cohomology. Its coefficient module is the tensor product of the lattice with the full group ring, with the usual inverse cyclotomic action.
+
+The residual splitting field has Galois group $S_3$. Since the cyclotomic extension is abelian, the cyclotomic kernel contains an element whose residual image has order three. On the natural two-dimensional representation over the field with two elements, such an element has characteristic polynomial $X^2+X+1$. In particular it has no fixed vector, and its difference from the identity is invertible.
+
+This element acts trivially on the Iwasawa coefficient variable. Its difference from the identity therefore stays invertible on the coefficient module and all the coefficient quotients used below. Their degree-zero global invariants vanish.
+
+The exact coefficient sequence for multiplication by 2 shows that $G$ has no 2-torsion and that its reduction $G/2G$ injects into the actual residual Iwasawa cohomology. For any nonzero power series $a$ over the field with two elements, multiplication by $a$ is injective on the residual coefficient module: the full residual sign ring is free over its procyclic power series subring. The quotient again has no global invariants. The associated exact cohomology sequence proves that multiplication by $a$ is injective on residual degree-one cohomology, hence on $G/2G$.
+
+This is stronger than rational rank-one freeness. It accounts for the nilpotent sign direction in characteristic two and requires no division by 2.
+
+### Cancelling a denominator by means of a finite quotient
+
+For a rational Iwasawa class $z$, suppose $az$ is integral, where $a$ has nonzero reduction modulo 2 in the procyclic coefficient ring. Write $z=g/2^m$ with an integral numerator and a minimal nonnegative denominator exponent. If $m$ is positive, then $ag$ belongs to $2G$. The regularity just proved implies that $g$ belongs to $2G$, a contradiction. Thus $z$ is integral.
+
+Kato's §8.3 specifies his modular cohomology lattice, and §§8.1 and 8.11 place the auxiliary classes in its integral cohomology. His Theorem 12.6 compares their span with the module generated by the normalized zeta map on that lattice. The quotient is finite. The proof in §13.12 explicitly uses the integral auxiliary submodule, independently of the odd-prime integrality conclusion of 12.5(4).
+
+Restrict both modules to open-S cohomology, where S allows ramification at 2, 53 and infinity. Their image quotient remains finite; no integral isomorphism between the original and open-S cohomology is needed. The cyclotomic element 5 acts invertibly on the finite quotient, so a positive power acts as the identity. For some positive integer $d$, therefore,
+
+$$
+((1+U)^d-1)z\in G.
+$$
+
+The multiplier is nonzero modulo 2 even when $d$ is even. Indeed, writing $d=2^r e$ with odd $e$, the first nonzero term of its reduction has degree $2^r$. Apply the cancellation argument. The normalized Kato class is integral.
+
+There is also no arbitrary period multiple concealed in the change of stable lattice. The rational weight-two modularity identification carries Kato's lattice to a stable lattice in the actual cohomological representation. Residual irreducibility of the actual lattice implies stable lattices are homothetic: rescale the transported lattice to be contained in the actual lattice but not in twice it, reduce modulo 2, use irreducibility to obtain surjectivity, and apply Nakayama's lemma. The normalized map is linear, so scaling the input and coefficient lattice together transfers the integral assertion with no extra factor of 2. The fixed Tate twist is implemented using the same integral cyclotomic character action.
+
+This proves central normalized Kato integrality from the named original source inputs, without first constructing the relative family period map. If the conditional ordinary-center comparison of Section 13 is realized, its normalized local value is consequently integral too, including the integral tame Euler multiplier. The actual relative family construction remains a separate research obligation.
+
+### A hidden factor of two in the sign lattice
+
+There is a further integral normalization issue. Because the residual cubic has negative discriminant, complex conjugation $c$ acts as a transposition on the three nonzero two-torsion points. Choose an integral vector $\gamma$ whose reduction is not fixed by conjugation. Then $\gamma$ and $c\gamma$ reduce to distinct nonzero vectors and therefore form a basis of the actual integral lattice.
+
+Conjugation interchanges these basis vectors. Its integral sign eigenvectors are
+
+$$
+\gamma_+=\gamma+c\gamma,\qquad
+\gamma_-=\gamma-c\gamma.
+$$
+
+The change-of-basis determinant is -2. Each eigenvector is primitive in its own eigenlattice, but their sum has index two in the original lattice. Rational sign diagonalization does not preserve the integral input lattice.
+
+Kato's Theorem 12.5(1) gives the normalized map's sign relation
+
+$$
+z(c\gamma)=-s z(\gamma).
+$$
+
+Consequently the whole normalized image module is generated by the single element $z(\gamma)$, without claiming that this element generates the entire global Iwasawa module. The two eigenvector outputs are
+
+$$
+z(\gamma_+)=(1-s)z(\gamma),\qquad
+z(\gamma_-)=(1+s)z(\gamma).
+$$
+
+At untwisted cyclotomic augmentation these become zero and twice the primitive-input class respectively. The appropriate integral input is the free rank-one coinvariant lattice obtained by quotienting by the image of $c+1$, not the surviving integral sign eigensublattice. The latter maps to twice the primitive coinvariant generator. A fixed Tate twist may interchange which sign survives, but the index-two fact is unchanged when both sides are transported consistently.
+
+A test of only the surviving sign eigenvector modulo 2 therefore vanishes even if the normalized primitive-input class is nonzero. In the full residual sign algebra the factor $1+s$ is nonzero but square-zero; it is not an invertible normalization. A forced zero from this factor is not evidence for vanishing of the unsmoothed class.
+
+### Exact finite illustration
+
+~~~wolfram
+c = {{0, 1}, {1, 0}};
+h = {{0, 1}, {1, 1}};
+v = {1, 0};
+p = Transpose[{v + c.v, v - c.v}];
+checks = {
+  c.c == IdentityMatrix[2],
+  Mod[h.h.h, 2] == IdentityMatrix[2],
+  Mod[Det[h - IdentityMatrix[2]], 2] == 1,
+  Abs[Det[p]] == 2,
+  {1, -1}.p == {0, 2},
+  And @@ Table[
+    PolynomialRemainder[(1 + u)^d - 1, u^(d + 1), u,
+      Modulus -> 2] != 0, {d, 1, 16}]
+};
+If[And @@ checks, "PASS", "FAIL"]
+~~~
+
+Expected: PASS. The two matrices illustrate the residual order-three element and conjugation lattice, the index-two determinant, and the nonzero procyclic multipliers. The general cancellation argument is cohomological; the finite fixture neither computes a Kato class nor proves nonvanishing.
+
+### The precise remaining arithmetic test
+
+The exact cubic-field computation of Section 14 gives a three-dimensional residual global cohomology with a complete square-class basis, and proves its localization is injective. We now have an integral unsmoothed map and the primitive coinvariant input on which a base residual test must be performed. For that map, a nonzero base-field residual class is equivalent to a nonzero coordinate in the three-element basis, or a nonsquare local quadratic ratio.
+
+But the actual three coordinates are not yet known. Moreover, the protected R5 Euler-system normalization must be matched to the unsmoothed map, including its input vector, smoothing factors, Tate twist, tame Euler factors and sign convention. In particular a tame multiplier divisible by the procyclic variable modulo 2 can annihilate augmentation even when it is a unit at the relevant height-one prime. Neither the integral normalization theorem nor the sign calculation permits cancelling such a multiplier at augmentation without an exact identity.
+
+| Node | Supported result | Remaining boundary |
+| --- | --- | --- |
+| CURVE-40 | Global reduction modulo 2 regular over the procyclic ring | Actual residual order-three action |
+| CURVE-41 | Direct integral normalized Kato map | Named Kato finite auxiliary quotient and lattice transport |
+| CURVE-42 | Primitive conjugation input and exact index-two sign factor | Match the protected R5 input and normalization |
+| CURVE-37–39 | Residual detection and integral saturation for 53a1 | Actual residual Kato coordinates not evaluated |
+| Relative family | Conditional central comparison | Outstanding literal-2 relative source interfaces |
+| R5-RES / R5-PRIM | Nonzero legitimate finite residual witness | Unproved |
+| BSD-R2-A1 | Restricted leading-term equality | Unproved |
+
+**Proved:** cohomological regularity and cancellation, central Kato integrality under the named original theorem, and the integral sign-lattice identity. **Checked:** the exact locked primary-source text and residual arithmetic dependencies. **Open:** the protected R5 normalization bridge, actual residual finite image, relative family realization and remaining BSD theorem. **External verification:** independent source-semantic and mathematical review; internal admission is not certification.
+
+**First executable step:** identify the exact input and smoothing convention of the protected Kato Euler system and bind it to the primitive conjugation-coinvariant class. Then evaluate a legitimate finite residual image, using the cubic square-class detector or another exact admitted bridge. Do not interpret an eigenvector-only zero or a tame-multiplied augmentation zero as vanishing of the unsmoothed generator.
+
+Sources: [Kato, Astérisque 295 (2004), §§8.1–3, 8.11, 12.5–6, 13.12](https://www.numdam.org/item/AST_2004__295__117_0.pdf); exact source identity, proof and scope in [CURVE-40–42](https://github.com/grandchallenge/MATHSOLVE/blob/1fe15d531b166f02dfd3a13c34880515c8891b1f/work_packages/BSD_R5_CW_P2_CURVE/12_INTEGRAL_KATO_AND_SIGN_LATTICE.md). Continue via [issue #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
