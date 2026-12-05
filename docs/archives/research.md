@@ -6,6 +6,10 @@ Past projects, supplementary research guides and original campaign descriptions.
 
 These are supporting records, not necessarily current research instructions or certified claims. Their original URLs and source qualifications are preserved.
 
+## Foundations of inquiry
+
+- [The Architecture of Impossibility — foundational GCL essay on necessary structure and constrained capacity](../research/architecture_of_impossibility.md)
+
 ## Projects and campaigns
 
 - [Mathematical developments — November 2026](../MATHEMATICAL_DEVELOPMENTS.md)

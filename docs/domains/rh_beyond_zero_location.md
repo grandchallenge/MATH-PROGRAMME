@@ -10,6 +10,8 @@ hide:
 !!! info "Result status · 4 December 2026"
     This is a comparative research exposition and proposed continuation roadmap, not a new proof, certification, or activation of a theorem work package. The November 2026 Alpöge–Claude submission reports RH and Dirichlet GRH; the [21 November formal-verification statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) and [MIT verification dossier](https://math.mit.edu/~drew/grh/) are external evidence. GCL's [independent reconstruction](rh_a26_audit_explained.md) is unfinished. The original RH-001 spectral programme retains its bounded operator results and open CCM limit obligations. The five legacy worker returns have been adjudicated and closed through [MATHSOLVE #1440](https://github.com/grandchallenge/MATHSOLVE/pull/1440); this did not resolve those mathematical obligations.
 
+The broader methodological significance of this comparison is developed in [The Architecture of Impossibility](../research/architecture_of_impossibility.md), a foundational GCL essay on necessary structure, constrained capacity and discovery.
+
 ## 1. Two questions that look like one
 
 The Riemann zeta function encodes the prime numbers in an analytic function. Its nontrivial zeros are located in a strip of the complex plane. The Riemann Hypothesis asserts that every one of them belongs to its middle line.
