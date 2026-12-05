@@ -7,7 +7,7 @@
 
 ## 1. Status
 
-For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class), then [Section 12: canonical periods, the local class and the tame multiplier](#12-canonical-periods-the-local-class-and-the-tame-multiplier) and [Section 13: the ordinary center and the integral saturation test](#13-the-ordinary-center-and-the-integral-saturation-test), then [Section 14: residual localization for 53a1](#14-residual-localization-an-exact-cubic-field-proof-for-53a1) and [Section 15: direct integral Kato normalization and the primitive sign input](#15-direct-integral-kato-normalization-and-the-primitive-sign-input), then [Section 16: a finite-character residual witness](#16-a-finite-character-residual-witness-at-the-first-real-quadratic-layer). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
+For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class), then [Section 12: canonical periods, the local class and the tame multiplier](#12-canonical-periods-the-local-class-and-the-tame-multiplier) and [Section 13: the ordinary center and the integral saturation test](#13-the-ordinary-center-and-the-integral-saturation-test), then [Section 14: residual localization for 53a1](#14-residual-localization-an-exact-cubic-field-proof-for-53a1) and [Section 15: direct integral Kato normalization and the primitive sign input](#15-direct-integral-kato-normalization-and-the-primitive-sign-input), then [Section 16: a finite-character residual witness](#16-a-finite-character-residual-witness-at-the-first-real-quadratic-layer) and [Section 17: auditing the actual integral comparison and Euler-system input](#17-auditing-the-actual-integral-comparison-and-euler-system-input). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
 
 The Birch–Swinnerton-Dyer conjecture remains open. WP00–WP04 have normalized the source and statement lattice, built false-proof and theorem ledgers, audited computational/formal substrate, and selected restricted target `BSD-R2-A1`. That target remains unproved.
 
@@ -996,3 +996,58 @@ Run the protected Python replay above. Expected output includes rank 53 modulo 1
 **First executable step:** independently verify Kato's Theorem 12.5(1) and the source quotient/lattice correspondence for this exact path and smoothing pair, then adopt or reject this actual auxiliary input under the protected R5 operation. If verified, the odd pairing and degree-eight bound give a finite residual witness without a relative Colmez–Wang family construction. Do not infer determinant primitivity or a BSD equality before the separate governed replays.
 
 Sources: [Kato, Astérisque 295 (2004), §§4.7, 4.10, 6.3, 8.1–4, 8.11, 9.3–4, 12.5–6, 13.10–12](https://www.numdam.org/item/AST_2004__295__117_0.pdf); exact source identity and proof details in [CURVE-43–45](https://github.com/grandchallenge/MATHSOLVE/blob/dae3ce8f3768cd70997f6fb9f0ee06ceb9248414/work_packages/BSD_R5_CW_P2_CURVE/13_53A1_FINITE_CHARACTER_WITNESS.md). Continue via [issue #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
+
+## 17. Auditing the actual integral comparison and Euler-system input
+
+!!! info "Result status — 5 December 2026"
+    **Qualified source reconstruction, not independent source admission.** [MATHFORGE #695](https://github.com/grandchallenge/MATHFORGE/pull/695) preserves the exact [source comparison packet](https://github.com/grandchallenge/MATHFORGE/blob/fffc7b2e7ad2dca671dbf3b5f599a97714133ab6/sources/BSD-001/R5_RES_P2_53A1_FINITE_CHARACTER_SOURCE_RECONSTRUCTION.md). The original printed Kato formulas were visually inspected. The integral comparison map, exact auxiliary input and tower correction are now explicit. Independent source-semantic scrutiny is requested through [the existing alternative-witness assignment #239](https://github.com/grandchallenge/MATHFORGE/issues/239). Historical R5-RES and BSD claims are not promoted.
+
+### The comparison must be a map, not an assumed unit
+
+A modular parametrization can have even degree. Simply assuming the degree contributes no factor of 2 would invalidate a parity argument. Instead let $q:X_1(53)\to E$ be the composition through the optimal curve at level 53 and the selected odd isogeny. Translate the image of infinity to the origin. The cusps of $X_0(53)$ are rational, their images are torsion, and irreducibility of $E[2]$ implies that rational torsion has odd order.
+
+Choose an odd integer $m$ killing those images. The map $b=[m]q$ is a genuine map of pairs from the modular curve with its cusp set to the elliptic curve with its origin. Poincare duality converts the pushforward on relative paths into a cohomological trace. More explicitly, restrict to the preimage of the punctured elliptic curve and take the finite trace. The cohomology of an elliptic curve punctured at just its origin in degree one equals that of the complete curve. Hence
+
+$$
+P=m^{-1}b_*
+$$
+
+is a comparison map integral at 2. Every Manin path on the level-$X_0$ curve lifts to the level-$X_1$ curve with the same upper-half-plane endpoints. Optimality and the odd isogeny then give surjectivity onto the actual integral elliptic lattice. The rational Hecke quotient isolates the newform, so the same map identifies the source lattice with the actual elliptic lattice. This is the reconstructed literal-2 comparison, not an invocation of Wuthrich's odd-prime integrality theorem.
+
+If $q^*\omega=a\omega_f$, the de Rham trace sends $\omega_f$ to $(\deg q)/a$ times $\omega$ under $P$. That scalar can be even. It is retained in the map on both sides of the Betti/de Rham period identity, rather than inserted a second time as an arbitrary normalization of the input. For the actual connected real elliptic curve, the projected period has two equal coordinates $\Omega/2$ in the dual exchanged basis. A primitive input with odd coordinate sum has projected coordinates $v/2$ with $v$ odd. Their ratio is therefore $v/\Omega$. The explicit source path is the image of the path from zero to infinity under the matrix with rows $(1,0)$ and $(8,1)$. Its primitive plus-symbol value is odd, as checked in Section 16.
+
+### What the printed source actually measures
+
+Kato's Theorem 12.5(1), printed page 221, uses an unaveraged character sum. At weight two and critical index one the displayed complex-period factor is one. The source removes the prime 2 from the L-function, not the tame factor at 53. The fixed Tate twist is product with the compatible system of roots of unity, followed by corestriction to the real cyclotomic tower. It is not a rational sign projection.
+
+For the finite quadratic character of conductor 8 this gives the period ratio and character trace of Section 16. The local dual exponential is paired against the logarithm using the field trace, not its average. The formal point with parameter $\sqrt2$ has an odd logarithm coefficient in the anti-invariant direction, giving the proposed odd integral Tate pairing. The primary source formulas and the comparison mechanism now have exact review targets; the independent specialist must still adjudicate their compatibility.
+
+Kato's printed equation (13.10.1), page 230, also fixes the precise multiplier. Before the Tate twist the factors are
+
+$$
+c^2(1-\sigma_c)(d^2-d^2\sigma_d)
+(1+53^{-2}\sigma_{53}^{-1}).
+$$
+
+The twist sends the action of $\sigma_a$ on the original class to that of $a^{-1}\sigma_a$ on the twisted class. Thus the post-twist factor is exactly
+
+$$
+B_{c,d}=(c^2-c\sigma_c)(d^2-d\sigma_d)
+(1+53^{-1}\sigma_{53}^{-1}).
+$$
+
+For $c=107$ and $d=637$, the three residual factors each have initial procyclic degree one. Their product has degree three. The degree-eight finite-layer detection bound of Section 16 consequently retains every actual auxiliary factor. The Frobenius formula in Example 13.3, printed page 225, was also visually checked: its polynomial on the Tate-twisted representation uses arithmetic Frobenius, while the preceding polynomial on the untwisted representation uses inverse Frobenius. The good-prime norm factor is $1-a_\ell\ell^{-1}\sigma_\ell^{-1}+\ell^{-1}\sigma_\ell^{-2}$.
+
+### Correcting the tower before replaying the derivative
+
+The chosen smoothing parameters have prime divisors 7, 13 and 107. Kato Example 13.3 defines the auxiliary Euler system at conductors avoiding these primes, apart from its required powers of 2. Excluding them merely from the derivative-prime set does not itself establish the full tower hypothesis. Construct the auxiliary tower with $S'=S\cup\{7,13,107\}$ instead.
+
+All three primes were already excluded by the protected derivative-prime conditions: 7 and 107 do not split in the required quadratic field $\mathbb Q(i)$, and the residual Frobenius at 13 has order three rather than the selected rank-one quotient. Thus no new derivative-prime subset is needed. The source auxiliary classes are unramified at those additional good primes, and the selected derivative fields are also unramified there. The inertia group is unchanged under such an extension; restriction of a descended derivative class to inertia is zero if its restriction upstairs is zero. This supplies the mechanism for retaining the original unramified local Selmer conditions. The exact descent and determinant-system correspondence must still be replayed in the historical operation, rather than silently changing its input.
+
+### The acceptance test
+
+The source packet fixes the original paper, formula locations, relative comparison map, path, smoothing pair, finite-layer bound and precise tower correction. It requests an independent specialist to confirm the Betti and de Rham factor, local adjunction, source auxiliary identity and original Selmer-condition descent, or identify a concrete counterexample.
+
+**Proved within the reconstruction:** exact algebraic twist factors and the odd cusp-annihilator map, with the stated standard Hecke and Poincare duality interfaces. **Checked:** printed original formulas, protected arithmetic replay and source identities. **Open:** independent source-semantic adjudication and governed replay with the exact historical R5 input. **External verification:** the specialist return, not internal logical review or green CI.
+
+**First executable step:** resolve the exact review packet in [MATHFORGE #239](https://github.com/grandchallenge/MATHFORGE/issues/239). Only a valid source decision followed by the governed finite Kolyvagin-system replay can reopen R5-RES. The subsequent determinant primitivity and BSD conclusions require their own proof obligations.
