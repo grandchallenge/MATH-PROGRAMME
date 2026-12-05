@@ -8,7 +8,7 @@ hide:
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
 !!! info "Research status · 5 December 2026 · through L5-53"
-    **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
+    **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
 
@@ -837,7 +837,7 @@ Thus the loss branch either spends a fixed positive amount of the common integra
 
 The remaining mixed stress charge is not yet summable. The absolute estimate from L5-52 still contains $\lambda^2/\mu$ and the shrinking adaptive cutoff can make that estimate worse. A fall of the entire comparable-frequency bank is stronger than loss of a single signed probe, but it need not be destruction of activity outside the bank. The next target is the signed radial contribution of near-active interactions and paired strict-high tails, together with the transfer of activity to other scales.
 
-**Support:** exact weak-equation envelope dynamics and a conditional A2/Leray summability result; [L5-53 mathematical argument](https://github.com/grandchallenge/MATHSOLVE/pull/1460). No independent certification.
+**Support:** exact weak-equation envelope dynamics and a conditional A2/Leray summability result; [Protected L5-53](https://github.com/grandchallenge/MATHSOLVE/blob/e7d09faae9c79160c2020b23ed5c89625c8f00c1/work_packages/NS_CI_R014_A2_L5_53_C2_ADAPTIVE_COHERENCE_ENVELOPE.md). No independent certification.
 
 
 ## 13. What would count as success?
