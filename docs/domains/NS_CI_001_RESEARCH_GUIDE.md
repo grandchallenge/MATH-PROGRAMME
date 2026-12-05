@@ -65,7 +65,7 @@ Input $\alpha=1/3$; operation checks the elementary criterion $\int_0^1t^{-\beta
 
 ## From the river to the critical scale
 
-**Research edition · 5 December 2026 · L5-52.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results include scalar and geometric models a sufficient coherence theorem for actual whole-space Navier–Stokes, and an exact moving-probe loss-charge dichotomy for Leray–Hopf dynamics. Controlling the destructive stress on selected episodes remains open. No global regularity, finite-time breakdown, or certification claim is made.
+**Research edition · 5 December 2026 · L5-53.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results include scalar and geometric models, a sufficient coherence theorem for actual whole-space Navier–Stokes, and an exact moving-probe loss-charge dichotomy for Leray–Hopf dynamics. An optimized annular envelope now places far-low relative strain in a common finite A2/Leray budget; the remaining destructive stress and episode packing are open. No global regularity, finite-time breakdown, or certification claim is made.
 
 For the complete mathematical development, including the estimates, the smooth compression construction and their exact sources, read [Where does the compression go?](NS_CI_001_PACKET_DYNAMICS.md). This guide is its accessible companion, not a replacement for the full derivation.
 
@@ -277,6 +277,34 @@ The second cost is independent of the length scale when the normalized amplitude
 
 The [full mathematical development](NS_CI_001_PACKET_DYNAMICS.md#11-l5-52-a-moving-probe-for-the-actual-nonlinear-stress) gives the weak-equation justification, spectral cancellation, cutoff choice and budget comparison. The next challenge is to distinguish harmless changes of the observer's readout from genuinely destructive interference, and control or charge the latter across selected episodes.
 
+### Observe amplitude, not just a signed coordinate (L5-53)
+
+A wave can rotate its phase or polarization without becoming weaker. Instead of following a single signed reading, L5-53 takes the magnitude of a complex vector response (both oscillation quadratures) and maximizes over position, orientation and comparable frequencies. Call the resulting envelope $\mathcal A_\lambda(t)$. A common phase change, a norm-preserving output polarization rotation, or a rigid translation of the field does not by itself reduce this envelope. It can still decrease when activity migrates outside its frequency bank; it is not an invariant of every possible change of wave structure.
+
+At a maximizing observation, with $q=Z/|Z|$ the unit complex response, the weak Navier–Stokes equation gives the exact radial derivative $\mathcal A_\lambda'=\operatorname{Re}(\bar q\cdot F)$, where $F$ is the pressure-projected nonlinear force after heat compensation. Uniform transport and tangential rotations have zero radial contribution. The argument does not require a differentiable maximizing trajectory.
+
+The low-low stress vanishes by frequency support. A genuinely far-low velocity can interact with the observed band only through a partner at a comparable frequency. Call the maximum amplitude of that wider guard band $G$. The remaining far-low contribution to relative amplitude loss is bounded by $CLG/\mathcal A_\lambda$, where $L$ is the supremum of its spatial gradient. Instead of assuming $G$ is small, choose the low-frequency cutoff adaptively:
+
+$$
+\theta=\frac{\mathcal A_\lambda}{\mathcal A_\lambda+G},
+\qquad
+\mu=\min\left(\frac{\lambda}{64},(\theta\Lambda)^{2/3}\right).
+$$
+
+The frequency units are those of the earlier far-low hierarchy. A smaller cutoff reduces the strain estimate but enlarges the intermediate band. With $D=\nu\|\nabla u\|_2^2$, the adaptive choice yields
+
+$$
+\frac{LG}{\mathcal A_\lambda}\le C\nu^{-1/2}\Lambda D^{1/2}.
+$$
+
+This right side is integrable under the A2 assumption and the Leray dissipation budget by Cauchy–Schwarz, uniformly in the observed frequency. No derivative of the cutoff or selector is used. The improvement is important: far-low deformation cannot repeatedly halve the optimized readout on disjoint episodes without spending a finite common budget.
+
+If the envelope stays above half its initial value for one viscous time, the usual scale-independent selector charge applies. If it halves, the exact logarithmic loss is $\log 2$. It must be funded either by a fixed positive share of the integrable far-low budget or by the remaining mixed stress charge of size at least $c\nu R$. The latter is still uncontrolled. We have not proved that disjoint selected episodes can be packed, or that transfers outside the bank are harmless or costly.
+
+The [full derivation](NS_CI_001_PACKET_DYNAMICS.md#12-l5-53-an-adaptive-coherence-envelope) explains the exact support cancellation, weak-equation maximum derivative and adaptive guard estimate. The next step is to separate the remaining near-active interactions from paired strict-high tails and seek a signed loss or scale-transfer budget.
+
+
+
 
 
 
@@ -328,4 +356,4 @@ Finite scalar checks are independently replayable. The real PDE theorem would re
 
 ## 8. First executable step
 
-Refine the moving annular probe to account for harmless changes of phase and polarization, or estimate its signed destructive stress after separating near-active and strict-high interactions. The completion test is a new charge or bound for the actual selected velocity compatible with the A2 and Leray budgets. The local mixed stress charge is not yet summable, and episode packing remains open. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.
+Split the residual radial stress of the optimized envelope into near-active interactions and paired strict-high tails. Seek a signed estimate or a quantitative scale-transfer charge under A2 and Leray, including migration outside the bank and the adaptive intermediate cutoff. Episode packing and the mixed stress budget remain open. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.
