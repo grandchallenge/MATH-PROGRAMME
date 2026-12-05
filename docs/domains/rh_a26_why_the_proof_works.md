@@ -488,6 +488,28 @@ The normalized reference packet has the same kind of Bessel map. If the two maps
 
 The distinction matters for the audit: the identification of W is reconstructed without the source's general infinitesimal-decay estimate, but an independent reconstruction of multiplicity one still requires the analytic leaves identified earlier. We retain that theorem as an input rather than silently treating it as established. The remaining arithmetic counting and section estimates are also separate.
 
+### B continued. Why multiplicity one is a rank-one problem
+
+The [kernel and symmetry reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/692) reduces uniqueness for the actual reproduced square-integrable functions to a concrete Gram kernel. Let S be the Bessel subgroup, rho its unitary action on the target space, and d the formal degree for the chosen Haar measure. The period kernel is
+
+$$
+K(x,y)=d\int_S\langle\sigma(y)w,\sigma(sx)w\rangle
+\rho(s)^*\,ds.
+$$
+
+The established decay and quadratic subgroup chart make this integral absolutely convergent, locally uniformly in x and y. For a reproduced function W, unfolding its reproduction identity gives
+
+$$
+\langle K(\cdot,x)\eta,W\rangle_{L^2}
+=\langle\eta,W(x)\rangle.
+$$
+
+Thus the scalar matrix coefficients of K are inner products of actual quotient-space vectors. They form a positive Gram matrix. If all its two-by-two minors vanish, every column is proportional to a single nonzero column by equality in Cauchy-Schwarz. Evaluation against the columns then forces every reproduced function to be a multiple of the reference packet.
+
+The remaining rank identity is approached through the source's regular-cell symmetry. In a frame adapted to the negative vector, complex conjugation followed by inversion reverses the group product and preserves the normalized simple-root character. A regular cell has a representative fixed by this anti-involution. The operator orbital integral need not itself be scalar: a compact conjugator fixing the designated direction permits a trace argument proving invariance of the entire operator. Schur orthogonality then gives the required separability of period coefficients **provided** the regularized and unregularized orbital pairings agree.
+
+That limiting comparison is the remaining obstruction. Positivity and symmetry alone do not imply rank one. The audit now isolates the tail-integral majorants, regularized averaging and normalization identities required to complete this implication.
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
