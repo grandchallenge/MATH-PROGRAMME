@@ -6,4 +6,10 @@ The exact formulas act on positive-scale kernels before quotienting. Jet signs, 
 
 This is the moving-point extension over the old unit on the common domain. The UC279 obstruction to fitting these products inside the original source rules remains in force. A mixed domain with arbitrary original R1 coefficients, its derived relative tensor and gluing comparisons, and the original unconditional support question remain to be addressed.
 
+
+| Reader evidence | Exact identity |
+| --- | --- |
+| Reader source cut | b7952a3b129efd7df247100be9bae52b9f2a65f6 |
+| Forty-four-page reader PDF SHA-256 | 14dbab8e2dff08aa98cc6a6cc645f5007c745b0072c566b5d010b6e40145069e |
+
 The public guide uses the same actual propagator and normalized Gaussian. The PDF and browser builds use the isolated, unpinned Windows evidence environment with external caches.
