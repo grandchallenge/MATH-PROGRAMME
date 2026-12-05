@@ -1094,9 +1094,9 @@ Let $z_n$ be the integral normalized real class for this primitive input and $a_
 
 $$
 \overline a_2=(1+g^2)\overline z_2
-=\operatorname{res}_{Q_2/Q_1}
- \operatorname{cor}_{Q_2/Q_1}(\overline z_2)
-=\operatorname{res}_{Q_2/Q_1}(\overline z_1).
+=\mathrm{res}_{Q_2/Q_1}
+ \mathrm{cor}_{Q_2/Q_1}(\overline z_2)
+=\mathrm{res}_{Q_2/Q_1}(\overline z_1).
 $$
 
 The middle equality is the restriction-corestriction identity for Galois cohomology; the last equality uses the actual norm compatibility of the normalized real class. This is a direct formula for the residual auxiliary class at a specific layer.
