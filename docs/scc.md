@@ -420,6 +420,10 @@ The [exact finite replay](https://github.com/grandchallenge/MATHSOLVE/blob/deb5e
 The general bound grows rapidly with slack and cannot yet address arbitrary polynomial circuit budgets. The next challenge is to retain the common dependency coefficients and the simultaneous geometry of all numerator bit planes. No unrestricted superpolynomial lower bound follows.
 
 
+## VII-D. A common isotropic demand
+
+The [new bounded side experiment](research/three_tests_of_necessity.md#iii-structural-capacity-calculus-what-shared-gates-must-accommodate) studies several quadratic outputs of a shared circuit. Each charged multiplication can split a common affine input cell by at most one codimension; all outputs must be affine on the same cells. Their polar forms must vanish on the same direction. The exact six-input, three-output fixture proves a four-gate lower bound where both scalar polar rank and output-span bounds give three, and every circuit using at most three gates has joint error at least one quarter. A six-gate implementation exists; optimum unknown. All 1,395 three-dimensional subspaces and 267,840 correlation checks pass the [exact replay](https://github.com/grandchallenge/MATHSOLVE/pull/1465). This is explicitly multi-output: deriving truly necessary joint constraints for a single target is still open.
+
 ## Research ledger
 
 | Result | Support | Boundary |
