@@ -11,8 +11,7 @@ s=load("adaptive_phase");p=load("sensor_phase");e=load("evidence_weighted");r=lo
 grids=[1,2,4,8,16,32,64,128]
 class AdaptivePhaseTests(unittest.TestCase):
     def test_cubic_identity(self):
-        N=64;sig=[1 if i%4 in (0,1) else -1 for i in range(N)]
-        # Nonzero Fourier moments in a different half-filled pattern.
+        N=64
         sig=[1 if i<N//2 else -1 for i in range(N)]
         for k in (1,2):
             for trig,sign in ((math.cos,1),(math.sin,-1)):
@@ -68,3 +67,40 @@ class AdaptivePhaseTests(unittest.TestCase):
     def test_invalid(self):
         with self.assertRaises(ValueError):s.physical_constants(64,3,lambda k:1,F(1,2),m.cos_bounds,e.sqrt_bounds)
         with self.assertRaises(ValueError):s.phase_max(64,[(1,1,1,1)],-1,grids,e.sqrt_bounds,p,r.up)
+
+    def test_score_tensor_recurrence(self):
+        from math import factorial
+        for L in (0,1,2,4,40):
+            for r2 in (F(4,17),F(1,2),F(1)):
+                self.assertEqual(s.score_moments(L,3,r2),tuple(factorial(j)*(L*r2)**j for j in range(4)))
+        for j,b in enumerate(s.score_bounds(4,F(1,2),e.sqrt_bounds),1):
+            self.assertGreaterEqual(b*b,factorial(j)*F(16,17)**j)
+
+    def test_actual_gaussian_policy_derivatives(self):
+        from itertools import product
+        r0=math.sqrt(4/17)
+        # First bin selects coordinate 1 or 2 for a fresh second read.
+        # Test is +/-1 according to that selected read's binary outcome.
+        def deriv(y,n):
+            x=r0*y;phi=math.exp(-x*x/2)/math.sqrt(2*math.pi)
+            return [(1+math.erf(x/math.sqrt(2)))/2,r0*phi,-r0*r0*x*phi,r0**3*(x*x-1)*phi][n]
+        def testder(y,alpha):
+            u,v,w=alpha;P=deriv(y[0],u)
+            H1=2*deriv(y[1],v)-(1 if v==0 else 0)
+            H2=2*deriv(y[2],w)-(1 if w==0 else 0)
+            return (P*H1 if w==0 else 0)+(((1 if u==0 else 0)-P)*H2 if v==0 else 0)
+        H=s.score_bounds(2,F(1,2),e.sqrt_bounds)
+        for y in product((-2.,0.,.75),repeat=3):
+            self.assertLessEqual(abs(testder(y,[0,0,0])),1)
+            for j in (1,2,3):
+                norm2=sum(testder(y,[ix.count(k) for k in range(3)])**2 for ix in product(range(3),repeat=j))
+                self.assertLessEqual(norm2,float(H[j-1])**2+1e-14)
+
+    def test_integrated_exponents(self):
+        for ell in (F(0),F(1,10),F(1,5),F(249,1000)):
+            for half in (True,False):
+                a,z=s.integrated_power_budget(ell,half)
+                self.assertEqual(a,(1-ell)/3)
+                self.assertEqual(min(z.values()),(1-4*ell)/6)
+                self.assertEqual(z['rounding'],z['bracket'])
+        with self.assertRaises(ValueError):s.integrated_power_budget(F(1,4))
