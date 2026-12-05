@@ -7,7 +7,7 @@
 
 ## 1. Status
 
-For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class), then [Section 12: canonical periods, the local class and the tame multiplier](#12-canonical-periods-the-local-class-and-the-tame-multiplier) and [Section 13: the ordinary center and the integral saturation test](#13-the-ordinary-center-and-the-integral-saturation-test). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
+For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class), then [Section 12: canonical periods, the local class and the tame multiplier](#12-canonical-periods-the-local-class-and-the-tame-multiplier) and [Section 13: the ordinary center and the integral saturation test](#13-the-ordinary-center-and-the-integral-saturation-test), then [Section 14: residual localization for 53a1](#14-residual-localization-an-exact-cubic-field-proof-for-53a1). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
 
 The Birch–Swinnerton-Dyer conjecture remains open. WP00–WP04 have normalized the source and statement lattice, built false-proof and theorem ledgers, audited computational/formal substrate, and selected restricted target `BSD-R2-A1`. That target remains unproved.
 
@@ -624,6 +624,143 @@ Expected: PASS. The finite root residues illustrate the unit-root valuation calc
 
 **Proved:** bounded ordinary-root control, rank-one detection under the stated Kato/Rohrlich inputs, conditional center comparison, and the sufficient full-sign saturation criterion. **Checked:** Kato's literal-2 coefficient algebra and rational theorem scope; the earlier Section 12 deployment. **Open:** actual relative source realization, residual localization, integral period lattice and base witness. **External verification:** source-semantic and independent mathematical scrutiny. The foundational setting remains classical arithmetic and continuous Galois cohomology, not a kernel-checked proof.
 
-**First executable step:** verify the actual finite-family source and period realization, then determine the residual procyclic localization kernel for 53a1 over the fraction field of the characteristic-two Iwasawa power series ring. Use its residual S3 field and finite cyclotomic cohomology with exact control. A bounded finite-level computation without a theorem connecting it to the tower is not a completion test. In parallel, identify the exact integral period lattice; a nonzero localized residual class is not yet a base-field witness.
+**Previous executable step (residual kernel resolved in Section 14):** verify the actual finite-family source and period realization, then determine the residual procyclic localization kernel for 53a1 over the fraction field of the characteristic-two Iwasawa power series ring. Use its residual S3 field and finite cyclotomic cohomology with exact control. A bounded finite-level computation without a theorem connecting it to the tower is not a completion test. In parallel, identify the exact integral period lattice; a nonzero localized residual class is not yet a base-field witness.
 
 Sources: [Colmez–Wang, Remark 14.19 and Proposition 15.28](https://webusers.imj-prg.fr/~pierre.colmez/KE.pdf), [Kato, §§12.1, 12.4–5, 13.5–7, 13.12](https://www.numdam.org/article/AST_2004__295__117_0.pdf). Exact source identities and detailed proof debt are in the [protected CURVE-33–36 package](https://github.com/grandchallenge/MATHSOLVE/blob/f3d1d2b17db3cb90f70d75baa22b2cb0ccccba2a/work_packages/BSD_R5_CW_P2_CURVE/10_ORDINARY_CENTER_AND_INTEGRAL_SATURATION.md). Continue via [issue #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
+
+## 14. Residual localization: an exact cubic-field proof for 53a1
+
+!!! info "Result status — 4 December 2026"
+    **Proved for the selected residual representation, internally reviewed.** [CURVE-37–39](https://github.com/grandchallenge/MATHSOLVE/blob/43c71c007de013cf2153bd872a876402c8541e4a/work_packages/BSD_R5_CW_P2_CURVE/11_53A1_RESIDUAL_LOCALIZATION_TOWER.md) proves residual localization injectivity at every layer of the real cyclotomic tower, and on procyclic Iwasawa cohomology over the entire characteristic-two coefficient ring. The full-sign integral Iwasawa localization image is consequently 2-saturated. The actual normalized integral local symbol, its relative family-source realization, and the residual base-field witness remain open. No BSD-R2-A1 theorem or independent certification is claimed.
+
+### The object and what we need to detect
+
+The obstruction from Section 13 was a possible class in global cohomology with coefficients in the two-torsion representation of the elliptic curve which becomes zero upon restriction to the field of 2-adic numbers. Such a class could conceal a factor of 2 in a global lift.
+
+The three nonzero two-torsion points form a Galois set. Over the field with two elements, the permutation representation on three letters is the direct sum of the constant line and the two-dimensional sum-zero plane. The latter is the natural representation on the two-torsion points. This splitting is legitimate in characteristic two: the sum of three copies of a constant is that constant. It does not use the invalid integral separation of the two cyclotomic sign components.
+
+Shapiro's lemma identifies the cohomology of the permutation module with that of the cubic field obtained by adjoining one nonzero two-torsion point. Kummer theory converts its degree-one cohomology into square classes. Passing to the nontrivial summand amounts to quotienting by the rational square classes. This replaces an abstract question about residual Galois cohomology by exact arithmetic in a small field.
+
+### An explicit cubic field and its global square classes
+
+The curve has equation $y^2+xy+y=x^3-x^2$. Its nonzero two-torsion points satisfy $2y+x+1=0$. Substitution gives
+
+$$
+4x^3-3x^2+2x+1=0.
+$$
+
+Put $X=4x$ and $\theta=(X^2+X+4)/8$. Polynomial reduction shows that the same cubic field has the simpler integral generator
+
+$$
+\theta^3-\theta^2+4\theta-2=0.
+$$
+
+The discriminant is -212. The order is maximal: at 2 there is a simple linear factor and an Eisenstein quadratic factor, and at 53 the discriminant exponent is one. No other prime can divide the index.
+
+The field has one real embedding and one complex-conjugate pair. Minkowski's bound is less than 5, so only primes of norms 2, 3 and 4 need be checked to determine the class group. The two primes over 2 are principal, generated by $\theta$ and $\theta-1$ with norms 2 and -2. The polynomial is irreducible modulo 3 and there is no prime of norm 4. It follows that the class number is one.
+
+At 53 the polynomial factors as $(Y-19)(Y+9)^2$ modulo 53. The element $\pi=\theta^2+3\theta-1$ has norm 53 and generates the ramified prime. The unit $u=2\theta-1$ has norm one and is nonsquare: in the rational 2-adic factor it is 5 modulo 8. Together with -1 it generates the unit square-class group by Dirichlet's unit theorem.
+
+With ramification allowed only at 2, 53 and infinity, the four finite prime valuations and the two unit directions therefore describe all global square classes. Quotient by the rational classes -1, 2 and 53. The resulting residual cohomology has a complete three-element basis:
+
+$$
+\theta,\qquad u=2\theta-1,\qquad
+\pi=\theta^2+3\theta-1.
+$$
+
+The class-number-one argument proves completeness. A search for a few small elements alone would not establish it.
+
+### Exact local detection, including the direction lost in the tower
+
+At 2 the cubic field decomposes into a rational factor and a ramified quadratic field $K$. Let $r$ be the odd root of the polynomial in the rational factor and $b$ the root in the quadratic factor. Hensel lifting gives $r=7$ modulo 32, and the quadratic relation is
+
+$$
+b^2=(1-r)b-\frac{2}{r}.
+$$
+
+The quadratic root is a uniformizer. The local counterpart of quotienting by rational square classes takes the ratio of the quadratic and rational values. The first basis element gives $b/r$, of odd valuation. The other two ratios are units. The rational square class of 2 is represented by the unit $b^2/2$.
+
+Why test the class of 2 as well? It becomes a square at the first real cyclotomic quadratic layer. Base injectivity would not be sufficient if a global class were to land in exactly this direction.
+
+Modulo $8\mathcal O_K$, use coordinates in the basis $(1,b)$, with $b^2=2b-6$. The representatives of $u$, $\pi$ and the rational class of 2 are $(3,2),(5,1),(1,5)$. Every integral unit has odd constant coordinate. Their squares modulo 8 form exactly the set
+
+$$
+\{(1,0),(1,4),(3,0),(3,4)\}.
+$$
+
+| Exponents of the three representatives | Product coordinates | Square residue? |
+| --- | --- | --- |
+| 000 | (1,0) | Yes |
+| 001 | (1,5) | No |
+| 010 | (5,1) | No |
+| 011 | (7,4) | No |
+| 100 | (3,2) | No |
+| 101 | (7,5) | No |
+| 110 | (3,1) | No |
+| 111 | (5,2) | No |
+
+The seven nonidentity products are not squares even modulo 8. A square root of a local unit would have to be an integral unit, so this suffices for nonsquareness; no converse lifting assertion is required. Including the first basis element, whose valuation is odd, cannot produce a square. Thus the three global classes remain independent even after quotienting by the class of 2.
+
+### From one exact calculation to all cyclotomic layers
+
+Let $\mathbb Q_\infty$ be the real cyclotomic extension with Galois group isomorphic to $\mathbb Z_2$, with Galois group $\Gamma$. The residual splitting field has group $S_3$ and unique quadratic subfield $\mathbb Q(\sqrt{-53})$, which is imaginary. Consequently the residual representation remains globally irreducible over the real cyclotomic tower; in particular there are no global fixed vectors.
+
+Locally the quadratic field $K$ is not the first quadratic extension $\mathbb Q_2(\sqrt2)$. Thus the local quadratic field is disjoint from the real tower. Its square-class kernel upon restriction to the tower is exactly the line represented by 2: a nonsquare can become square only if the corresponding quadratic extension lies inside the tower, which has just one quadratic subextension.
+
+Suppose the localization kernel at the infinite layer were nonzero. Take a nonzero class and span its orbit under $\Gamma$. Continuous cohomology with finite discrete coefficients means the class comes from a finite layer, so this orbit is finite. Its span is a nonzero representation of a finite 2-group over the field with two elements. Every such representation contains a nonzero fixed vector: a 2-group acting in characteristic two cannot have a nontrivial irreducible representation other than the trivial one.
+
+Inflation-restriction, using the vanishing global fixed vectors, identifies invariant cohomology at infinity with cohomology at the base. The fixed vector in the hypothetical kernel would therefore arise from a base class whose local value lies in the square-class line of 2. The explicit calculation above excludes this. Hence the infinite-layer kernel is zero.
+
+Restriction from any finite layer to infinity is also injective, again by vanishing global fixed vectors. It follows that every finite layer has zero localization kernel. Taking the inverse limit with corestriction and using finite-level Shapiro gives the procyclic Iwasawa result over the entire characteristic-two power series ring. There is no assumption about stabilization of a finite sample or the vanishing of a general Iwasawa invariant.
+
+### What this establishes for the integral denominator
+
+Section 13 proved that injectivity on the procyclic residual branch suffices for full-sign saturation. The proof uses the extension of two copies of the procyclic module by the square-zero sign direction. Now the required injectivity has been proved over the complete coefficient ring itself, rather than only over its fraction field. The same exact-sequence argument therefore works before localization at the height-one prime.
+
+Let $G$ and $L$ be the global and local integral Iwasawa degree-one cohomology modules for the actual central lattice. If an integral global class localizes into $2L$, then the residual injection and the exact mod-2 coefficient sequences force the global class to lie in $2G$. The absence of local Iwasawa 2-torsion justifies cancellation, and iteration removes any constant power-of-two denominator.
+
+Consequently, for 53a1, a rational global Iwasawa class whose local value belongs to the actual integral local lattice must itself be integral. This is a statement about saturation, not about whether the local symbol is already integral or whether the resulting global class is nonzero modulo 2. It also does not assert torsion-freeness of the local degree-one cohomology at the base field: the base field has local rational two-torsion on the elliptic curve. The residual base localization injection is a separate result.
+
+### Replayable arithmetic fixture
+
+~~~wolfram
+f[x_] := x^3 - x^2 + 4 x - 2;
+mul[v_, w_] := Module[{p},
+  p = PolynomialRemainder[
+    (v[[1]] + v[[2]] b) (w[[1]] + w[[2]] b),
+    b^2 - 2 b + 6, b];
+  Mod[{Coefficient[p, b, 0], Coefficient[p, b, 1]}, 8]
+];
+squares = DeleteDuplicates[
+  mul[#, #] & /@ Tuples[{Range[1, 7, 2], Range[0, 7]}]];
+units = {{3, 2}, {5, 1}, {1, 5}};
+products = (Fold[mul, {1, 0}, Pick[units, #, 1]] & /@
+  Tuples[{0, 1}, 3]);
+checks = {
+  Discriminant[f[x], x] == -212,
+  Mod[f[7], 32] == 0,
+  Sort[squares] == Sort[{{1, 0}, {1, 4}, {3, 0}, {3, 4}}],
+  Intersection[products, squares] == {{1, 0}}
+};
+If[And @@ checks, "PASS", "FAIL"]
+~~~
+
+Expected: PASS. This illustrates the finite arithmetic portion of the proof, not the tower argument or the class number theorem. The [protected standard-library Python replay](https://github.com/grandchallenge/MATHSOLVE/blob/43c71c007de013cf2153bd872a876402c8541e4a/work_packages/BSD_R5_CW_P2_CURVE/11_53A1_RESIDUAL_LOCALIZATION_REPLAY.py) additionally checks the polynomial transformation, norms and factorizations. Its exact candidate replay passed. Resource budget: 32 unit squares and eight products, plus small integer polynomial operations.
+
+### Current dependency spine
+
+| Node | Supported result | Remaining boundary |
+| --- | --- | --- |
+| CURVE-37 | Complete cubic-field global square-class basis | Standard classical number-field inputs |
+| CURVE-38 | Base injection even modulo the cyclotomic square class | Exact finite arithmetic replay |
+| CURVE-39 | Residual tower injection and full-sign integral Iwasawa saturation | Fixed 53a1 lane only |
+| CURVE-35 | Conditional rational ordinary-center identity | Actual finite-family source and canonical period realization |
+| Integral normalized symbol | Required integral local class | Exact lattice and normalization at 2 |
+| R5-RES / R5-PRIM | Actual residual base witness and primitivity | Not implied by saturation |
+| BSD-R2-A1 | Restricted leading-term equality | Unproved |
+
+**Proved:** the residual localization and saturation results for 53a1, using standard classical number-field and cohomology theorems. **Checked:** polynomial identities, norms, discriminant and local square classes by exact replay. **Open:** actual relative family realization, integral local symbol and base residual witness. **External verification:** independent mathematical scrutiny, not implied by internal logical review. The proof is not kernel-formalized.
+
+**First executable step:** bind the actual normalized modular-symbol functional to the integral local Iwasawa lattice at 2, without assuming that rational averaging or a period is an integral unit. The saturation theorem then eliminates constant powers-of-two denominators from a global lift on this curve. Next determine the actual residual base specialization using the proved base detection map. Extending this result to the other control curves requires separate arithmetic.
+
+The full proof and replay are recorded in [CURVE-37–39](https://github.com/grandchallenge/MATHSOLVE/blob/43c71c007de013cf2153bd872a876402c8541e4a/work_packages/BSD_R5_CW_P2_CURVE/11_53A1_RESIDUAL_LOCALIZATION_TOWER.md). Continue via [issue #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
