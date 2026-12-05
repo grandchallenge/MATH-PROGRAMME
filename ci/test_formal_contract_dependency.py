@@ -21,25 +21,25 @@ class ContractDependencyTests(unittest.TestCase):
 
     def test_current_audited_dependency_closure_disjoint(self):
         allowed, reason = guard.contract_only_safe(formal.ROOT, self.registry)
-        self.assertFalse(allowed)
-        self.assertIn("FULL_FORMAL_REPLAY",reason)
+        self.assertTrue(allowed,reason)
+        self.assertIn("EXCLUDED_FROM_FORMAL_RUNTIME",reason)
         paths = guard.audited_code_paths(formal.ROOT, self.registry)
         self.assertGreaterEqual(len(paths), 30)
         self.assertFalse(paths & guard.CONTRACT_FILES)
         self.assertIn('ci/formal_validation.py', paths)
         self.assertIn('campaigns/poincare_reconstruction/WP03_SURGERY_TOPOLOGY/05_ADVERSARIAL_HISTORIES/validate_histories.py', paths)
 
-    def test_known_contract_only_requires_full_formal_replay(self):
+    def test_known_contract_only_skips_formal_replay(self):
         for p in sorted(guard.CONTRACT_FILES):
             with self.subTest(p=p):
                 result = formal.classify_paths([p], self.registry)
-                self.assertEqual(set(result['lanes']), set(formal.lane_map(self.registry)))
-                self.assertEqual(result['reason'], 'control_plane_full_fanout')
+                self.assertEqual(result['lanes'], [])
+                self.assertEqual(result['reason'], 'nonformal_contract_only')
 
     def test_mixed_material_still_executes_required_lane(self):
         result = formal.classify_paths(['ci/validate_workflow_semantics.py',
             'fixtures/formal/LOG-GCD-001/lakefile.toml'], self.registry)
-        self.assertEqual(set(result['lanes']), set(formal.lane_map(self.registry)))
+        self.assertEqual(result['lanes'], ['log-gcd'])
 
     def test_new_contract_script_and_protected_control_full_fanout(self):
         all_lanes = set(formal.lane_map(self.registry))
@@ -49,7 +49,7 @@ class ContractDependencyTests(unittest.TestCase):
                   'ci/test_formal_contract_dependency.py',
                   '.github/workflows/formal-validation.yml',
                   'requirements/policy.txt', 'governance/formal_validation_registry.json',
-                  'governance/policy_impact_gating.json'):
+                  'ci/formal_runtime_projection.py', 'ci/test_formal_runtime_projection.py'):
             with self.subTest(p=p):
                 result = formal.classify_paths([p], self.registry)
                 self.assertEqual(set(result['lanes']), all_lanes)
@@ -70,7 +70,7 @@ class ContractDependencyTests(unittest.TestCase):
         self.assertEqual(len(event['lanes']), len(self.registry['lanes']))
         scheduled = formal.event_plan('schedule',
             {'schedule':self.registry['sentinels']['legacy_formal_cron']},self.registry)
-        self.assertEqual(len(scheduled['lanes']), 3)
+        self.assertEqual(scheduled['lanes'], [])
         with self.assertRaises(formal.FormalValidationError):
             formal.classify_paths(['fixtures/formal/CMDG-NAT-CONCORDANCE-001/NewTheorem.lean'],
                                    self.registry)
@@ -80,7 +80,7 @@ class ContractDependencyTests(unittest.TestCase):
         with mock.patch.object(formal,'diff_paths',return_value=['ci/test_workflow_semantics.py']):
             result=formal.event_plan('merge_group',group,self.registry)
         self.assertEqual(result['mode'],'promotion')
-        self.assertEqual(set(result['lanes']), set(formal.lane_map(self.registry)))
+        self.assertEqual(result['lanes'], [])
         wf=(formal.ROOT/'.github/workflows/formal-validation.yml').read_text()
         self.assertIn('if: always()',wf)
         self.assertIn('needs: [impact, formal-lane]',wf)
@@ -100,7 +100,7 @@ class ContractDependencyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             self.make_fixture(root)
-            self.assertFalse(guard.contract_only_safe(root,self.registry)[0])
+            self.assertTrue(guard.contract_only_safe(root,self.registry)[0])
             guard.audited_code_paths(root,self.registry)
             target=root/'ci/validate_cmdg_nat_concordance.py'
             target.write_text(target.read_text()+'\nimport validate_workflow_semantics\n')
@@ -123,7 +123,7 @@ class ContractDependencyTests(unittest.TestCase):
             unrelated=root/'campaigns/odd_zeta/unrelated/validate.py'
             unrelated.parent.mkdir(parents=True)
             unrelated.write_text('__import__("unexpected")\n')
-            self.assertFalse(guard.contract_only_safe(root,self.registry)[0])
+            self.assertTrue(guard.contract_only_safe(root,self.registry)[0])
             self.assertNotIn('campaigns/odd_zeta/unrelated/validate.py', guard.audited_code_paths(root,self.registry))
 
     def test_guard_rejects_importlib_replay_target_drift(self):
@@ -173,8 +173,9 @@ class ContractDependencyTests(unittest.TestCase):
             with self.assertRaisesRegex(guard.DependencyUnproved,'unreviewed subprocess dependency'):
                 guard.audited_code_paths(root,self.registry)
 
-    def test_fragmented_dynamic_formal_dependency_never_exempts_contract(self):
-        # The exact adverse dependency shape that the old import audit missed.
+    def test_fragmented_dynamic_formal_dependency_cannot_hide_material_change(self):
+        # The runtime projection removes policy paths even for a dynamically
+        # assembled subprocess command. Changed proof code still selects its lane.
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             self.make_fixture(root)
@@ -184,16 +185,11 @@ class ContractDependencyTests(unittest.TestCase):
                               '_FRAGMENT = "validate_workflow_" + "semantics.py"\n'
                               '_CALL = subprocess.run(["python3", "ci/" + _FRAGMENT], check=True)\n',
                               encoding='utf-8')
-            # The scanner still misses this form; safety must NOT rely on it.
             scanned=guard.audited_code_paths(root,self.registry)
             self.assertNotIn('ci/validate_workflow_semantics.py',scanned)
-            safe,reason=guard.contract_only_safe(root,self.registry)
-            self.assertFalse(safe)
-            self.assertIn('FULL_FORMAL_REPLAY',reason)
             for path in guard.CONTRACT_FILES:
-                plan=formal.classify_paths([path],self.registry)
-                self.assertEqual(set(plan['lanes']),set(formal.lane_map(self.registry)))
-                self.assertEqual(plan['reason'],'control_plane_full_fanout')
+                plan=formal.classify_paths([path,'ci/erdos_pv_0560_formal_replay.py'],self.registry)
+                self.assertEqual(plan['lanes'],['erdos-pv-0560-core'])
 
     def test_exemption_not_restored_by_missing_or_corrupt_inputs(self):
         with tempfile.TemporaryDirectory() as tmp:

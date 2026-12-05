@@ -19,6 +19,19 @@ hide:
   </div>
 </div>
 
+## Foundations of inquiry
+
+<article class="dispatch-feature">
+<div class="dispatch-feature__text">
+<p class="home-kicker">Foundational essay · December 2026</p>
+<h3><a href="research/architecture_of_impossibility/">The Architecture of Impossibility</a></h3>
+<p>What must an object possess in order to exist, and what does its governing structure permit? Explore how representation, invariance, necessity, capacity and composition expose mathematical impossibility.</p>
+<p class="home-research-status">Methodological thesis · Exact elementary examples · Open research calculus</p>
+<p class="home-card-links"><a href="research/architecture_of_impossibility/">Read the foundational essay</a> · <a href="domains/rh_beyond_zero_location/">RH case study</a> · <a href="scc/">Structural Capacity Calculus</a></p>
+</div>
+<img src="assets/impossibility/architecture.svg" alt="Separate necessity and capacity derivations converge on an incompatible comparison" width="800" height="470">
+</article>
+
 ## Research dispatches
 
 <article class="dispatch-feature">

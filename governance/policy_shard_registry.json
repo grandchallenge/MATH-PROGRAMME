@@ -621,6 +621,10 @@
         "ci/test_formal_contract_dependency.py"
       ],
       [
+        "python3",
+        "ci/test_formal_runtime_projection.py"
+      ],
+      [
         "python",
         "-m",
         "unittest",

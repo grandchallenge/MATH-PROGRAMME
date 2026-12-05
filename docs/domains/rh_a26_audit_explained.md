@@ -1692,7 +1692,7 @@ To inspect the research evidence rather than the illustrations, follow the prote
 
 ## 50. The actual local covariance and stabilizer
 
-The downstream analytic bridge now has a source-locked conventional reconstruction of the normalized quotient measure, frame-independent tensor factorization, nonzero K-finite test selection, multiplicity-one scalar transfer, explicit stabilizer coordinate chart and character cancellation. See [PR #659](https://github.com/grandchallenge/MATHFORGE/pull/659) and [PR #660](https://github.com/grandchallenge/MATHFORGE/pull/660), and the [illustrated proof guide](rh_a26_why_the_proof_works.md#b-continued-why-the-local-integrals-share-the-same-normalization) for the derivations.
+The downstream analytic bridge now has a source-locked conventional reconstruction of the normalized quotient measure, frame-independent tensor factorization, nonzero K-finite test selection, scalar transfer conditional on multiplicity one, explicit stabilizer coordinate chart and character cancellation. See [PR #659](https://github.com/grandchallenge/MATHFORGE/pull/659) and [PR #660](https://github.com/grandchallenge/MATHFORGE/pull/660), and the [illustrated proof guide](rh_a26_why_the_proof_works.md#b-continued-why-the-local-integrals-share-the-same-normalization) for the derivations.
 
 These are bounded mathematical implications under their identified hypotheses. In particular, choosing a normalized coefficient is not evidence of its nonvanishing, and equality of totalized Bochner integrals is not evidence of absolute convergence. The next independent analytic obligations are the genuine positive mass and smooth-density leaves, bounded orbit maps, cutoff convergence, coefficient-cap and the analytic inputs to slab summability, followed by the arithmetic generic and nongeneric interaction estimates. No specialist certification is asserted.
 
@@ -1736,7 +1736,7 @@ $$
 
 The Cayley gap requirement supplies this inequality with slack. Positive compact averaging avoids a dimension loss. Weighted packet integrability follows by nonnegative unfolding, and the squared norm estimate additionally uses the chart bound. Compact reproduction and the local convolution scalar reduction are reconstructed conditionally; the latter uses Schur idempotence and justified Fubini to show a nonzero reproduction scalar is one. The multiplicity estimate has exponent $4n^2$, absorbed by $N_1$ in the actual signature. Integrating it requires the arithmetic section and its bounded stabilizer integral, not just a pointwise majorant.
 
-The original premises included coefficient identification, BesselNVGap, BesselOfW and BesselMultOne, ABound and packet interchange, and LatCount, OmCover and SinfSection. Subsequent sections reconstruct coefficient identification and BesselNVGap; section 63 reconstructs ABound and packet interchange. Bessel-map identification of the given function and arithmetic section obligations remain. Uniform quantitative row bounds and the later headline chain remain open. The reconstructed implications do not establish unconditional weighted decay or FoldOK. No new original-source kernel replay or certification is claimed.
+The original premises included coefficient identification, BesselNVGap, BesselOfW and BesselMultOne, ABound and packet interchange, and LatCount, OmCover and SinfSection. Subsequent sections reconstruct coefficient identification and BesselNVGap; section 63 reconstructs ABound and packet interchange. Section 64 reconstructs Bessel-map identification of the given function in the actual large-gap setting. Independent multiplicity one and arithmetic section obligations remain. Uniform quantitative row bounds and the later headline chain remain open. The reconstructed implications do not establish unconditional weighted decay or FoldOK. No new original-source kernel replay or certification is claimed.
 
 ## 54. Identifying the coefficient through lowest-K rigidity
 
@@ -1907,9 +1907,55 @@ $$
 C\|x\|^{N_H}\int_G|\beta(g)|\|g\|^{N_H}\,dg.
 $$
 
-Bochner Fubini and bounded linear evaluation of the vector reproduction identity give $\int_G\beta(g)A(xg)\,dg=A(x)$. This applies to the compact reproducer and the formal-degree kernel by Schur orthogonality and weighted decay. All identities survive normalization. The source WlocExists construction is therefore reconstructed in its stated scope. The given local function still needs BesselOfW, via DecInf and local scalar comparison; no unconditional global WuWeighted or FoldOK follows yet.
+Bochner Fubini and bounded linear evaluation of the vector reproduction identity give $\int_G\beta(g)A(xg)\,dg=A(x)$. This applies to the compact reproducer and the formal-degree kernel by Schur orthogonality and weighted decay. All identities survive normalization. The source WlocExists construction is therefore reconstructed in its stated scope. Section 64 reconstructs BesselOfW for the given local function by a convolution-projector route, without the stronger DecInf estimate. Independent multiplicity one is still needed for unconditional global WuWeighted; no FoldOK closure follows yet.
 
-**Present mathematical boundary:** `RH_A26_BESSEL_OF_W_AND_ARITHMETIC_SECTIONS_OPEN`. Reconstruct the local decomposition identity and BesselOfWPf.bow_core, then close weighted transfer before LatCount, OmCover and SinfSection.
+## 64. Identification by the formal-degree convolution projector
+
+[PR #691](https://github.com/grandchallenge/MATHFORGE/pull/691) reconstructs the actual large-gap instance of BesselOfW, from 21 archive-matched source files. The original proof uses DecInf, DecLow, discrete_series_form_one and bow_core. The alternative below only needs the integrable formal-degree kernel, source quotient witness, unitary square-integrable representation, smoothness of its lowest vector and local Sobolev estimates. It does not prove the original general infinitesimal-decay or rank-one period identities.
+
+The source measure nu is an ambient representative satisfying nonnegative unfolding. Testing the complement of G shows concentration on G. Local smooth quotient sections tau on open U give test functions $f(s\tau(b))=\eta(s)\phi(b)$ with $\eta$ compactly supported and of subgroup integral one. Their fibre integrals are phi, so unfolding determines the pushforward measure on the quotient and gives its right invariance from right Haar invariance on G. No invariance of the ambient representative is assumed. Let E be the Hilbert space of square-integrable equivariant sections with this quotient measure. Right translation R is unitary and strongly continuous by local section approximation. For a compact K in G, a nonempty fibre of K lies in a right translate of $S\cap KK^{-1}$. Consequently, with $M_K=\mu_S(S\cap KK^{-1})$,
+
+$$
+\int_K\|F(x)\|^2\,dx\le M_K\|F\|_E^2.
+$$
+
+Thus quotient square integrability controls local square integrability of lifts on G.
+
+Let $P(g)=d_\sigma\overline{\langle w,\sigma(g)w\rangle}$ for the actual unit lowest vector. This is the source eFun, including its precise Haar-dependent formal degree. By weighted coefficient decay P belongs to L1. With convolution defined using left Haar, Schur orthogonality gives
+
+$$
+P*\delta_t*P=\langle w,\sigma(t)w\rangle P.
+$$
+
+Indeed the integrand divided by $d_\sigma^2$ at y is the product of the conjugate coefficient $\overline{\langle w,\sigma(g)w\rangle}$ and $\langle\sigma(y)w,\sigma(g)\sigma(t)w\rangle$. Square integrability and Cauchy-Schwarz ensure absolute integrability, and orthogonality gives the identity. Taking t equal to the identity proves idempotence. Unitarity gives self-adjointness under the convolution involution. The bounded integrated action $Q=R(P)$ satisfies $Q^2=Q$ and
+
+$$
+QR(t)Q=\langle w,\sigma(t)w\rangle Q.
+$$
+
+The given W has positive finite quotient squared norm and pointwise absolute P-reproduction. The local lift estimate gives integrability in ordinary local L2 of the integrated translates, bounded by $M_K^{1/2}\|W\|_E\|P\|_1$. On compact K this also bounds joint absolute L1. Fubini and the pointwise reproduction imply QW=W as a quotient Hilbert vector. Therefore
+
+$$
+\begin{aligned}
+\langle R(x)W,R(y)W\rangle_E
+&=\|W\|_E^2\langle\sigma(x)w,\sigma(y)w\rangle.
+\end{aligned}
+$$
+
+The matching of finite orbit sums is well defined by this Gram identity. Irreducibility gives density of the original orbit span, so the rule $J(\sigma(x)w)=R(x)W$ extends to a bounded intertwiner with $\|Jv\|_E=\|W\|_E\|v\|$.
+
+Evaluation on E itself is not defined at a point. For smooth v, the iterated right-action derivatives of Jv are J applied to the corresponding derived vectors. Continuous lifting to local L2 identifies these derivatives with weak derivatives on G, by testing difference quotients against smooth compactly supported functions and changing variables with Haar. In a compact coordinate chart, ordinary derivatives are bounded combinations of the invariant derivatives, including lower-order terms. A smooth cutoff and local Sobolev embedding give a unique smooth lift $F_v$ and, for an integer j larger than half the real group dimension,
+
+$$
+\|F_v(1)\|\le C\|W\|_E\sum_{|I|\le j}\|d\sigma(X_I)v\|.
+$$
+
+The words are from a fixed real Lie algebra basis, including the empty word. The usual Fourier proof of this bound uses Cauchy-Schwarz with the integrable inverse Sobolev weight. Higher orders give all derivatives. Representatives agree on overlapping charts since continuous equality almost everywhere implies equality everywhere. The equivariance of the lift and the intertwining identity therefore hold pointwise. Define B by $B(v)=F_v(1)$ on smooth vectors. This is the source IsBesselMapSm: smooth linearity, character equivariance and the finite-word continuity bound. Since the original W is continuous and Jw=W, we get $W(x)=B(\sigma(x)w)$ everywhere.
+
+Apply the same construction to the reference packet from section 63. Proportionality by the source BesselMultOne theorem now transfers weighted integrability and the compact reproducer. This step is conditional: #660 identified the source UniqGap route through OrbitMult.uniq_of but explicitly retained independent stMFix, bounded, CutLim, decay and smooth-density obligations. Those are not discharged by the projector proof. The finite product of local L2 masses is one up to the specified positive finite quotient factor, hence each local mass is positive and finite. Global reproduction splits into local reproduction up to nonzero scalars; the local Hilbert projection identity forces each such scalar to be one. The earlier frame and Cayley changes transfer the weighted norms and kernels, with their Haar factors. Tonelli on the specified product quotient gives the global estimate, and Bochner Fubini transfers compact reproduction. This removes the BesselOfW dependency of that implication, but not the independent uniqueness or arithmetic section dependencies. No unconditional WuDecayOfGap, FoldOK or certification claim is made.
+
+**Present mathematical boundary:** `RH_A26_BESSEL_MULT_ONE_AND_ARITHMETIC_SECTIONS_OPEN`. Independently reconstruct Bessel multiplicity one in the actual gap regime, then LatCount, OmCover and SinfSection. Retain the separate stronger DecInf/DecLow and period identities where required elsewhere in the chain.
+
 
 
 
