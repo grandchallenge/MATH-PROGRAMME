@@ -65,7 +65,7 @@ Input $\alpha=1/3$; operation checks the elementary criterion $\int_0^1t^{-\beta
 
 ## From the river to the critical scale
 
-**Research edition · 4 December 2026 · L5-49.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a candidate way around it. The results are exact within their stated scalar and geometric models; extraction of those models from selected whole-space Navier–Stokes is still open. No global regularity, finite-time breakdown, or certification claim is made.
+**Research edition · 4 December 2026 · L5-50.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results are exact within their stated scalar and geometric models; extraction of those models from selected whole-space Navier–Stokes is still open. No global regularity, finite-time breakdown, or certification claim is made.
 
 For the complete mathematical development, including the estimates, the smooth compression construction and their exact sources, read [Where does the compression go?](NS_CI_001_PACKET_DYNAMICS.md). This guide is its accessible companion, not a replacement for the full derivation.
 
@@ -198,7 +198,34 @@ $$
 
 But this becomes a genuine selector cost only if an actual physical frequency shell exceeds its viscous-scale amplitude threshold. As compression increases, the available mass decreases and the possible number of Fourier modes increases. An amplitude threshold cannot be inferred just from the frequency or its fourth moment.
 
-The next step is therefore **variable-scale reconstruction**: prove a mass-to-amplitude estimate at the actual escaping frequency, retain the time-set and scale dependence, and derive the physical threshold without presupposing it. Then resolve the selected whole-space extraction and the selection of distinct episodes needed to use the finite budget. This is the open frontier, not an announced solution.
+The L5-49 next step was therefore **variable-scale reconstruction**: prove a mass-to-amplitude estimate at the actual escaping frequency, retain the time-set and scale dependence, and derive the physical threshold without presupposing it. Then resolve the selected whole-space extraction and the selection of distinct episodes needed to use the finite budget. L5-50 now supplies that reconstruction within the specified scalar corridor, as explained next; the selected whole-space bridge remains open.
+
+### Recover the coherent wave (L5-50)
+
+The amplitude question has now been answered in a specified scalar model and parameter regime. A compressed region may have a very small contribution to total energy while retaining substantial amplitude at its own location. The distinction is like a thin, sharply focused beam: less total illuminated area need not mean a weaker intensity at its centre.
+
+Counting individual Fourier coefficients loses that information. Instead, use a smooth filter which retains the entire escaping frequency band. The filter reassembles the oscillations of a coherent packet.
+
+Let $U_h=a e^{-if/h}$ be the scalar wave formed from the accumulated phase $f$ and surviving amplitude $a$. For the exact prescribed L5-49 scalar equation, L5-50 proves a uniform approximation estimate
+
+$$
+\|\Phi_h-U_h\|_\infty
+\le C(h\varepsilon^{-7}+h^2\varepsilon^{-12}).
+$$
+
+The filter $T_{h\varepsilon}$ selects transverse frequencies of order $(h\varepsilon)^{-1}$. Its action on the coherent wave is close to multiplication by the filter's value at the local scaled frequency $-\varepsilon f_Y$. On the compressed region this frequency lies in the passband and $a\ge e^{-3}$. If $h\le c_*\varepsilon^7$, for a sufficiently small fixed constant, the actual scalar solution therefore satisfies
+
+$$
+|T_{h\varepsilon}\Phi_h|\ge e^{-3}/2
+$$
+
+throughout the damping plateau on the compressed arc. The bound does not shrink with the size of the compressed region. The seventh-power condition is sufficient, not asserted necessary.
+
+For the explicitly reconstructed periodic carrier of amplitude $A_{\rm car}=\nu N R_{\rm car}$, only a bounded number of physical frequency shells intersect the filter. At least one of them retains amplitude of order $A_{\rm car}$, at frequency of order $N/(h\varepsilon)$. When $R_{\rm car}\ge h^{-3}$, the ratio to the viscous threshold scale is at least a fixed multiple of $\varepsilon/h^2$; it exceeds the activation threshold within the sufficient corridor. The plateau then incurs a scale-independent selector charge of at least $c/\nu$.
+
+**What has changed:** the variable-scale charge is no longer merely a dimensional suggestion. It is proved for this scalar equation and the explicit periodic reconstructed field. **What has not changed:** this field is not proved to be a selected whole-space unforced NSE solution. The actual three-dimensional dynamics must supply the coherent phase, surviving amplitude, and small projection errors. Otherwise destructive interference or unresolved scales can obstruct the transfer.
+
+For the full derivative estimates, filter proof, and physical threshold calculation, see [L5-50 in the mathematical development](NS_CI_001_PACKET_DYNAMICS.md#9-l5-50-recover-the-wave-rather-than-count-its-coefficients).
 
 For the exact hypotheses and derivations, including the finite positive-time reconstruction constants, the angular-length proof, the signed envelope, and the smooth escape construction, continue to [Where does the compression go?](NS_CI_001_PACKET_DYNAMICS.md).
 
@@ -229,7 +256,7 @@ No regularity theorem, universal critical-integrability theorem, undecidability 
 
 Finite scalar checks are independently replayable. The real PDE theorem would require a source-normalized analytic proof of the critical estimate and its continuation/correspondence bridge, followed by independent review—not a finite simulation.
 
-`scalar exponent fixture → critical scaling → conditional packet model → moment ledger → fixed-band tightness OR variable-scale charge [OPEN] → selected NSE and packing [OPEN] → A2 [OPEN] → continuation / Cert handoff`
+`scalar exponent fixture → critical scaling → conditional packet model → moment ledger → fixed-band tightness OR coherent variable-scale charge [CONDITIONAL] → selected NSE and packing [OPEN] → A2 [OPEN] → continuation / Cert handoff`
 
 ## Trust quartet
 
@@ -247,4 +274,4 @@ Finite scalar checks are independently replayable. The real PDE theorem would re
 
 ## 8. First executable step
 
-Use the L5-49 compressed plateau as input. Derive a varying-scale Fourier mass-to-coefficient bound with explicit dependence on the compression parameter, small scale and carrier amplitude. The completion test is a physical threshold inequality on a time set of the required measure, or an exact separator of the missing hypothesis. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.
+Use a selected physical packet with its phase, amplitude and residual as input. Derive coherent local band reconstruction with explicit scale and time dependence, or an exact separator of its missing hypothesis. The completion test is a physical threshold inequality for the selected velocity on a time set of the required measure, not simply for the prescribed scalar carrier. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.
