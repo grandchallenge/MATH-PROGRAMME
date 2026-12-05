@@ -7,7 +7,7 @@ hide:
 
 !!! info "Research surface authority"
     **LIVE:** [HC-001 tracker #65](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65).  
-    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/1cdcfd52339282913b7572faa7a9e42d6ef4e695/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
+    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/d4c07fa6b02eca2c33a236bfe8fbd6035e957441/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
     **EXPOSITION:** this guide explains the admitted internal research and its limitations. It is not a certification or claim of a new Hodge case.
 
 ## 1. Status and reader orientation
@@ -16,11 +16,11 @@ hide:
 | --- | --- |
 | General rational Hodge conjecture | Open |
 | Restricted research target | HC-R021-A8-CM4-C2: Hodge-generic codimension-two classes in a specified degree-four CM/Weil abelian-eightfold deformation component |
-| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test and L023 evaluates it: rank 22 for the general-position Serre family. L024 constructs a different intrinsic monad; L025 proves the incident-residue obstruction for the stated split monad family. L026/L027 identify the coupled residue criterion. L028 realizes it on a split geometric control; L029 excludes a stable ambient-restriction mechanism under stated hypotheses. L030–L032 give a relational extension calculus, an actual intrinsic single-direction control on genuine RM with nonzero conormal boundary, and the two-level line-family obstruction. L033 forces the reverse morphisms into a trace radical, and L034 realizes the exact target character at the prescribed parameter using nonsplit simple graded constituents, but excludes every nonzero contracted Hamiltonian direction in that family. |
-| Support class | Internal Solve geometric proofs L012–L034, with exact finite arithmetic companions; not MATHCERT-certified |
+| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test and L023 evaluates it: rank 22 for the general-position Serre family. L024 constructs a different intrinsic monad; L025 proves the incident-residue obstruction for the stated split monad family. L026/L027 identify the coupled residue criterion. L028 realizes it on a split geometric control; L029 excludes a stable ambient-restriction mechanism under stated hypotheses. L030–L032 give a relational extension calculus, an actual intrinsic single-direction control on genuine RM with nonzero conormal boundary, and the two-level line-family obstruction. L033 forces the reverse morphisms into a trace radical, and L034 realizes the exact target character at the prescribed parameter using nonsplit simple graded constituents, but excludes every nonzero contracted Hamiltonian direction in that family. L035/L036 realize actual compatible nonzero radical maps, including at the exact target character, but prove that their common two-step factorization prevents simultaneous partial operators. |
+| Support class | Internal Solve geometric proofs L012–L036, with exact finite arithmetic companions; not MATHCERT-certified |
 | Not claimed | Both mixed vanishing relations, rank 20, integral marked-moduli identification, all-orders transport, or a new Hodge case |
 | Foundation | Classical complex projective algebraic geometry, characteristic zero, rational cohomology; actual cycles and locally free sheaves |
-| First executable step | Find distinct or nonsemisimple graded constituents with viable reverse maps in the trace radical; test their cup compatibility before choosing a shared extension and evaluating the upper residuals and full characteristic classes |
+| First executable step | Find genuinely distinct or multi-level graded constituents whose reverse maps escape the L035 subquotient obstruction; test actual composition equations and residuals before evaluating full characteristic classes |
 
 ## Reader entry and prerequisites
 
@@ -618,6 +618,81 @@ The obstruction is stronger than failure of simultaneous partial connections. Fo
 
 No six ordinary lifts or full characteristic obstruction rank have been proved for this family. The result excludes a specific genuine higher-rank mechanism at the exact character, not every intrinsic bundle or every nonsemisimple extension. The next geometric search must test the actual trace pairing and cup compatibility between genuinely distinct graded objects or objects with a nonzero radical before solving either extension composition system. Passing those tests is necessary, not sufficient.
 
+### Compatible radical maps and the subquotient obstruction (L035/L036)
+
+The trace radical from L033 is not an empty formal possibility. On the genuine RM divisor, choose the intrinsic rank-two bundle of L031, denoted here by $G_0$, with inner extension class $f=h_1$:
+
+$$
+0\to M\xrightarrow{j} G_0\xrightarrow{p_G}M^{-1}\to0,
+\qquad M^2=L.
+$$
+
+Every section $s$ of $L$ gives an endomorphism $j s p_G$. It has square zero, and any two of these maps compose to zero because the quotient map kills the upper subline. Conversely every endomorphism preserves $M$ (there is no map from $M$ to $M^{-1}$), and its two diagonal scalars agree since the extension is nonsplit. The global endomorphism algebra therefore consists of scalars and a square-zero radical isomorphic as a vector space to $H^0(Y,L)$.
+
+Take the outer graded objects $P=G_0\otimes M$, $Q=G_0\otimes M^{-1}$. Two independent sections of $L$ provide two genuine nonzero trace-invisible reverse maps, since $Q\otimes L=P$. Moreover the cup products $\ell_i b_j$ factor through $H^1(Y,L^2)=0$ by Kodaira. Thus these maps satisfy the L033 equation, with both sides zero. This is a positive geometric realization of compatible reverse maps, not yet a realization of partial differential operators.
+
+**The remaining diagonal obstruction.** In a general two-level inner extension
+
+$$
+0\to M\otimes U\xrightarrow{j}G
+\xrightarrow{p_G}M^{-1}\otimes W\to0,
+$$
+
+write $f\in H^1(Y,L)\otimes\mathrm{Hom}(W,U)$ for its extension class, with $p=\dim U$, $w=\dim W$, $n=p+w$. Use the same common half-normal outer twists. Suppose the reverse map annihilates the upper subbundle and has image inside it, so $b j=0$ and $p_G b=0$. Precompose the first L030 diagonal equation with the inclusion and postcompose the second with the quotient. The terms containing the outer extension then vanish. Atiyah naturality says the two remaining scalar line defects must vanish in the relevant Hom-bundle cohomology. Their coefficients, after common trace subtraction, are $\alpha=1-(p-w)/(2n)$ and $-\gamma=-1-(p-w)/(2n)$.
+
+The two inner Hom exact sequences identify the possible cancellations with the connecting maps given by composition with $f$. Thus there must exist constant maps $C,D:U\to W$ with
+
+$$
+f C=\alpha\ell I_U,\qquad D f=\gamma\ell I_W,
+$$
+
+where $\ell$ is the normal-line contraction for the proposed symbol; an irrelevant convention sign is absorbed in $D$. Both scalars are nonzero. Apply a linear functional that sends $\ell$ to one. The resulting two identity products force the ranks of $U,W$ to agree and the maps to be invertible. Substituting back into the cohomology equation forces $f=\ell\otimes T$ for an invertible constant matrix $T$. The two independent normal-line classes $\ell_1,\ell_2$ cannot both be proportional to this same nonzero inner extension.
+
+This is a restriction on the common factorization of the reverse maps, not on their mere existence. It excludes all outer extensions of the indicated form when both reverse maps are strictly upper triangular with respect to this one inner filtration. In particular it excludes the compatible-map control just constructed: the trace radical of $G_0$ consists entirely of such upper maps. A nilpotent map in a general bundle need not factor through one such two-step filtration, so this is not a universal obstruction to nilpotent reverse morphisms.
+
+**Matching the exact character as well.** The obstruction persists even if the arithmetic is solved. Reuse the two mixed midpoint classes $B_+,B_-$ from L034, the coefficient identity for $-DB^2$, and $B_0=0$. Choose the positive weights instead to solve
+
+$$
+\sum_j w_j A(B_j)=7k^2/4,\qquad
+\sum_j w_j J(B_j)=q,\qquad \sum_j w_j=1.
+$$
+
+Explicitly,
+
+$$
+w_-=\frac{7k^2/4-A_+q/4}{4s^2(A_++A_-)},
+\quad w_+=\frac{q}{4s^2}+4w_-,
+\quad w_0=1-w_+-w_-.
+$$
+
+The same bounds on $k,s,T$ guarantee positivity. Clear denominators by $m$, writing $m_j=mw_j$, and take the actual bundle
+
+$$
+G=\bigoplus_{j=+, -,0}
+\left[G_0(B_j)\oplus G_0(-B_j)\right]^{\oplus m_j}.
+$$
+
+Here $G_0(B)$ means tensoring by the line bundle of class $B$. Pairing the opposite twists cancels odd Chern components, and with $n=4m$ we obtain trivial determinant and
+
+$$
+\mathrm{ch}_2(G)=2\sum_j m_j B_j^2+m S^2/2,
+\qquad
+-i_*\mathrm{ch}_2(G)=n S^3/6+nkq H^3/6.
+$$
+
+The common half-normal outer extension $V$ therefore yields the exact supported character after twisting and pushing forward, just as in L034:
+
+$$
+\mathrm{ch}(i_*(V\otimes M))=N(D-qH^3/6),
+\qquad N=2nk.
+$$
+
+Unlike L034, this family has a nonsemisimple global endomorphism algebra. Distinct midpoint twists have no Hom between them: all their line-type differences remain mixed even after adding or subtracting $S$, because both absolute block weights of every distinct midpoint difference exceed $k$. The algebra is a product of matrix algebras over the scalar-plus-square-zero algebra of $G_0$. We can choose independent radical reverse maps, with zero cup products, on its blocks. But any simultaneous operators would have radical reverse maps by L033; these are block diagonal and strictly upper on the inner filtrations. Restrict the L030 diagonal equations to the zero-midpoint block. Off-diagonal outer extension components cannot help because the reverse maps are block diagonal. The trace normalization is zero and the inner extension there is a direct sum of copies of the fixed $f=h_1$. The subquotient test would force it to be proportional to both independent classes, a contradiction.
+
+At $T=47,q=1,k=24,s=7$ the exact arithmetic gives $m=863184$, multiplicities $(6328,481,856375)$ and outer rank $6905472$. This large rank is a theoretical existence witness, not a recommended computational dimension. The proof is uniform in the parameters; the companion regression checks arithmetic, not the existence of a particular Jacobian. There is no claim of six ordinary lifts or a computed full obstruction rank for this family.
+
+**Research consequence.** L035/L036 separate three levels: the correct character, compatible trace-invisible reverse maps, and actual simultaneous partial operators. The first two can now be realized together on the genuine RM geometry; the third fails for the particular common two-step mechanism. Seek distinct graded objects or a genuinely multi-level relation algebra where the reverse maps escape this common subquotient factorization. Check the actual diagonal equations and upper residuals, then the full mixed and ordinary characteristic classes. Do not simply enlarge the tested family.
+
 ```text
 HC-R021: algebraic Weil component on the chosen deformation family
   -> Markman source and nonzero Weil projection           imported
@@ -640,6 +715,8 @@ HC-R021: algebraic Weil component on the chosen deformation family
   -> L032: two-level line family excluded                 Solve
   -> L033: reverse morphism trace radical                 Solve
   -> L034: exact-character common-twist family excluded   Solve
+  -> L035: actual compatible radical maps                 Solve
+  -> L036: exact-character radical family excluded        Solve
   -> simultaneous genuine RM target / Route G             OPEN
   -> all-orders transport or an adequate alternative      OPEN
   -> algebraic Weil class on the target component         OPEN
@@ -655,7 +732,7 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 
 | Debt | Completion test |
 | --- | --- |
-| A3-MIX | L033 forces trace-invisible reverse maps; L034 excludes an exact-character higher-rank common-twist family. Find viable distinct or nonsemisimple graded terms and solve both L030 systems and upper residuals before testing full mixed classes |
+| A3-MIX | L035/L036 realize compatible radical maps at exact character but exclude their common two-step factorization. Find distinct or genuinely multi-level graded terms outside this obstruction and solve both L030 systems and upper residuals before testing full mixed classes |
 | A3-SIMPLE | Negative for the constructed family by L020; supply a substitute only if the applicable transport theorem requires simplicity |
 | A3-CM-MARK | Pointwise rational comparison supplied by L021; integral marking and global family coverage not claimed |
 | A2 | Establish the all-orders stability needed for algebraicity transport after positive first-order evidence |
@@ -663,7 +740,7 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 
 ## Trust quartet
 
-**Proved:** internally proved under the stated classical and source hypotheses: L012–L034, including the restricted constructions and the earlier six object-level lifts, nonsimplicity, rational-isogeny comparison, Serre and monad obstructions, coupled residue criterion, split-control realization, stable ambient RM exclusion, relative extension operator calculus, intrinsic one-direction control, two-level line-family exclusion, reverse trace radical and exact-character common-twist obstruction. Checked: exact finite arithmetic and protected review/readback. Open: a different rank-20 object or separate equivariant route, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
+**Proved:** internally proved under the stated classical and source hypotheses: L012–L036, including the restricted constructions and the earlier six object-level lifts, nonsimplicity, rational-isogeny comparison, Serre and monad obstructions, coupled residue criterion, split-control realization, stable ambient RM exclusion, relative extension operator calculus, intrinsic one-direction control, two-level line-family exclusion, reverse trace radical, exact-character common-twist obstruction, compatible radical maps and the subquotient factorization obstruction. Checked: exact finite arithmetic and protected review/readback. Open: a different rank-20 object or separate equivariant route, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
 
 ## Challenge ladder
 
@@ -673,14 +750,16 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 | Exploration | Compute the trace of a commutator of finite matrices | Explain the exact contradiction over dual numbers when $c\ne0$ |
 | Fixture | Expand $D^2H,DH^2$ using the two blocks; replay the 122-piece example | Both rational coefficients agree, not merely a single degree |
 | Lemma candidate | Verify the normal determinant of an intersection of complementary divisors | Adjunction gives the required subcanonical condition |
-| Open direction | Find distinct or nonsemisimple graded constituents with trace-invisible reverse morphisms | Evaluate the cup compatibility kernel, then both shared extension systems and upper residuals, actual residues and full characteristic classes |
+| Open direction | Find distinct or multi-level graded objects outside the common two-step factorization | Evaluate the induced subquotient equations and both shared extension systems, upper residuals, actual residues and full characteristic classes |
 | Certification path | Package a precise claim and its dependencies for independent MATHCERT evidence when justified | No status promotion from CI or finite computations |
 
 ## First executable step
 
-L033 imposes a necessary compatibility test on the reverse maps before choosing the extension. L034 constructs an exact-character higher-rank family with nonsplit simple graded constituents, but excludes every nonzero contracted symbol in that family; ordinary lifts were not established. For a genuinely different pair of graded constituents compute the reverse and return Hom spaces, the trace radical, and the kernel of the cup compatibility equation. If viable, solve both diagonal systems and upper residuals on a common extension with target character, then identify the actual residues and evaluate both full mixed classes and six ordinary relations. Other supports and the distinct equivariant route remain open. A positive first-order result would still require all-orders transport and family coverage.
+L035/L036 construct actual nonzero compatible radical maps, including at the exact character, but prove that the common strictly upper two-step factorization prevents simultaneous operators for every outer extension. Seek distinct or genuinely multi-level graded constituents outside this obstruction. Compute the reverse/return Hom spaces and cup compatibility, then induced subquotient compositions and both diagonal systems and upper residuals. Require the actual target character, identify actual residues and evaluate both full mixed and six ordinary relations. Other supports and the distinct equivariant route remain open. A positive first-order result would still require all-orders transport and family coverage.
 
 ## Bibliography and source audit
+
+- [L035/L036: compatible nilpotent reverse maps and subquotient obstruction](https://github.com/grandchallenge/MATHSOLVE/blob/d4c07fa6b02eca2c33a236bfe8fbd6035e957441/work_packages/HC_R021_P4_NILPOTENT_REVERSE_REALIZATION.md); [exact arithmetic replay](https://github.com/grandchallenge/MATHSOLVE/blob/d4c07fa6b02eca2c33a236bfe8fbd6035e957441/work_packages/HC_R021_P4_NILPOTENT_REVERSE_REPLAY.py).
 
 - [L033/L034: reverse morphism trace radical and exact-character obstruction](https://github.com/grandchallenge/MATHSOLVE/blob/1cdcfd52339282913b7572faa7a9e42d6ef4e695/work_packages/HC_R021_P4_REVERSE_MORPHISM_TRACE_RADICAL.md); [exact arithmetic and trace replay](https://github.com/grandchallenge/MATHSOLVE/blob/1cdcfd52339282913b7572faa7a9e42d6ef4e695/work_packages/HC_R021_P4_REVERSE_MORPHISM_REPLAY.py).
 
@@ -704,6 +783,6 @@ L033 imposes a necessary compatibility test on the reverse maps before choosing 
 - [Arbitrary-multiplicity local obstruction L014](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_MULTIPLICITY_TRACE_OBSTRUCTION.md), [smooth-divisor defect obstruction L015](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_DIVISOR_DEFECT_OBSTRUCTION.md).
 - Eyal Markman, [Secant sheaves on abelian n-folds with real multiplication and Weil classes on abelian 2n-folds with complex multiplication, v1](https://arxiv.org/abs/2509.23079v1), historical source lock; [v2](https://arxiv.org/abs/2509.23079v2), concordance for Question 11.2.2 and Example 11.2.7, Lemma 11.2.8.
 - E. Arrondo, *A home-made Hartshorne–Serre correspondence*, Rev. Mat. Complut. 20 (2007), 423–443; imported classical construction.
-- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/1cdcfd52339282913b7572faa7a9e42d6ef4e695/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/1cdcfd52339282913b7572faa7a9e42d6ef4e695/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7437244371).
+- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/d4c07fa6b02eca2c33a236bfe8fbd6035e957441/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/d4c07fa6b02eca2c33a236bfe8fbd6035e957441/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7439569763).
 
-**Reader's next move:** use the trace radical and cup compatibility equation of L033 to find viable reverse morphisms before searching for the shared extension; require the exact character, actual residue data, both operators and all eight full characteristic relations. Do not mistake an invariant Chern character for a deformable object.
+**Reader's next move:** use the L035 subquotient test to select genuinely distinct or multi-level objects, then solve the actual composition equations and upper residuals; require the exact character, actual residue data, both operators and all eight full characteristic relations. Do not mistake an invariant Chern character for a deformable object.
