@@ -550,6 +550,16 @@ Yes. Keep each independent singular input on its own list of field slots, even w
 
 The extension needs a larger scalar family even for stationary inputs. In the proof, a spread-out source places mass arbitrarily close to a fixed point. The contracted result changes more slowly with the regulator than the old power-and-log expansion can describe. The new class keeps the whole scalar. There is also a precise limit on the old collision labels. Two point sources at the same location give exactly the same distribution as one joined point history. A label rule that always calls their product separate would assign different answers to the same calculation. [Proof of the enlarged whole-history algebra](https://github.com/grandchallenge/MATH-PROGRAMME/blob/b2a0b11e02da83c9d2cf32e9cbad52e3df6c2ba8/research/condensed-qft/EXT-015/FACTORIZED_WHOLE_HISTORY_QUANTUM_ALGEBRA_UC285.md)
 
+### Which old collision distinctions survive the enlarged calculus?
+
+The enlarged calculus keeps the actual joined-point kernel. It also allows corrections that identify that kernel with a product of two smooth inputs having the same mass and first moment. The proof writes down a compact correction and verifies that the free-field differential gives exactly the difference.
+
+[![A pair of points at the same position is compared with two smooth inputs of the same mass and center. The two calculations give the same class after the allowed boundary correction.](../assets/reach/collision-classes-affine-boundary.png)](../assets/reach/collision-classes-affine-boundary.png)
+
+*The physical kernels still differ. The enlarged calculus makes their difference an exact correction.*
+
+Across all the original weights, the surviving independent classes are precisely the polynomial combinations of the single-slot affine measurements. The old distinctions between a higher collision block and the matching product of single-slot measurements become exact corrections. This calculates what happens to the inherited classes. Determining every class of the enlarged calculus is a further comparison. [Proof of the inherited collision comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/809c24029b572824a2819e6f0fb75f6860a020b7/research/condensed-qft/EXT-015/INHERITED_COLLISION_CLASS_IMAGE_UC288.md)
+
 ### How can every column agree while the whole comparison fails?
 
 The original liquid support test asks whether a global answer can be represented inside one bounded support stage. It organizes the data into columns. Each column can be corrected on its own. The global comparison requires a correction that changes only finitely many columns at each stage.
