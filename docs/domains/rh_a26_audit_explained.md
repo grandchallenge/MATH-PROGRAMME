@@ -2063,19 +2063,7 @@ $$
 
 Thus the mixed-period convergence does not require the stronger universal decay premise. The outstanding geometric work is AAt/AStep and BAt/inner_bound, including exact one-step Haar and flag determinant identities. IntFormula and IntNormB remain normalization premises in this reconstruction. No claim of unconditional Bessel uniqueness or of the full general adjointness package is made.
 
-## 67. The first flag-minor bases
-
-[MATHFORGE #698](https://github.com/grandchallenge/MATHFORGE/pull/698) reconstructs both rank-zero induction bases under their source Haar inputs GNIntSharp and NBase. For the actual group of signature $(k,1)$ and sole flag exponent $0<s<k$, a complex unit-sphere coordinate $Z$ gives the finite uniform constant
-
-$$
-C_{k,s}=\sup_{0\le t\le1}\mathbb E|1-tZ|^{-s}.
-$$
-
-The circle case uses one-dimensional angular integrability and the disk case uses the density $(1-|z|^2)^{k-2}$. Two independent compact rotations yield a uniform double average of the inverse minor bounded by $2^s C_{k,s}^2$. Both rotations preserve the Frobenius norm weight, so the source GNIntSharp exponent is sufficient without additional decay loss. The rank-zero nilpotent subgroup is a singleton; the other base follows from finite compact mass.
-
-The [illustrated three-track exposition](../research/three_tests_of_necessity.md) explains the two averages and the relation to the wider research methodology. No fresh Lean replay has been made.
-
-**Present mathematical boundary:** the two rank-zero bases are reconstructed conditional on the source Haar inputs. Reconstruct the successor FormulaF flag determinant and measure-preserving Heisenberg coordinates, AStepSucc and BStepSucc/inner_bound, the one-step Haar identities and IntFormula/IntNormB normalization. Then apply the rank-one criterion. LatCount, OmCover and SinfSection remain downstream. No certification or unconditional full XiExists is claimed.
+**Present mathematical boundary:** `RH_A26_XI_FLAG_MINOR_GEOMETRY_OPEN`. Reconstruct the AAt/AStep and BAt/inner_bound geometric recursions, the exact one-step Haar and flag determinant identities and the IntFormula/IntNormB normalization. Then apply the already reconstructed rank-one criterion. LatCount, OmCover and SinfSection remain downstream. No certification or new original-source Lean replay is claimed.
 
 
 
