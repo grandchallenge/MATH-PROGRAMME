@@ -7,7 +7,7 @@
 
 ## 1. Status
 
-For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class), then [Section 12: canonical periods, the local class and the tame multiplier](#12-canonical-periods-the-local-class-and-the-tame-multiplier) and [Section 13: the ordinary center and the integral saturation test](#13-the-ordinary-center-and-the-integral-saturation-test), then [Section 14: residual localization for 53a1](#14-residual-localization-an-exact-cubic-field-proof-for-53a1) and [Section 15: direct integral Kato normalization and the primitive sign input](#15-direct-integral-kato-normalization-and-the-primitive-sign-input). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
+For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class), then [Section 12: canonical periods, the local class and the tame multiplier](#12-canonical-periods-the-local-class-and-the-tame-multiplier) and [Section 13: the ordinary center and the integral saturation test](#13-the-ordinary-center-and-the-integral-saturation-test), then [Section 14: residual localization for 53a1](#14-residual-localization-an-exact-cubic-field-proof-for-53a1) and [Section 15: direct integral Kato normalization and the primitive sign input](#15-direct-integral-kato-normalization-and-the-primitive-sign-input), then [Section 16: a finite-character residual witness](#16-a-finite-character-residual-witness-at-the-first-real-quadratic-layer). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
 
 The Birch–Swinnerton-Dyer conjecture remains open. WP00–WP04 have normalized the source and statement lattice, built false-proof and theorem ledgers, audited computational/formal substrate, and selected restricted target `BSD-R2-A1`. That target remains unproved.
 
@@ -885,6 +885,114 @@ But the actual three coordinates are not yet known. Moreover, the protected R5 E
 
 **Proved:** cohomological regularity and cancellation, central Kato integrality under the named original theorem, and the integral sign-lattice identity. **Checked:** the exact locked primary-source text and residual arithmetic dependencies. **Open:** the protected R5 normalization bridge, actual residual finite image, relative family realization and remaining BSD theorem. **External verification:** independent source-semantic and mathematical review; internal admission is not certification.
 
-**First executable step:** identify the exact input and smoothing convention of the protected Kato Euler system and bind it to the primitive conjugation-coinvariant class. Then evaluate a legitimate finite residual image, using the cubic square-class detector or another exact admitted bridge. Do not interpret an eigenvector-only zero or a tame-multiplied augmentation zero as vanishing of the unsmoothed generator.
+**Previous executable step (advanced in Section 16):** identify the exact input and smoothing convention of the protected Kato Euler system and bind it to the primitive conjugation-coinvariant class. Then evaluate a legitimate finite residual image, using the cubic square-class detector or another exact admitted bridge. Do not interpret an eigenvector-only zero or a tame-multiplied augmentation zero as vanishing of the unsmoothed generator.
 
 Sources: [Kato, Astérisque 295 (2004), §§8.1–3, 8.11, 12.5–6, 13.12](https://www.numdam.org/item/AST_2004__295__117_0.pdf); exact source identity, proof and scope in [CURVE-40–42](https://github.com/grandchallenge/MATHSOLVE/blob/1fe15d531b166f02dfd3a13c34880515c8891b1f/work_packages/BSD_R5_CW_P2_CURVE/12_INTEGRAL_KATO_AND_SIGN_LATTICE.md). Continue via [issue #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
+
+## 16. A finite-character residual witness at the first real quadratic layer
+
+!!! info "Result status — 5 December 2026"
+    **Exact arithmetic; source-dependent nonvanishing candidate.** [CURVE-43–45](https://github.com/grandchallenge/MATHSOLVE/blob/dae3ce8f3768cd70997f6fb9f0ee06ceb9248414/work_packages/BSD_R5_CW_P2_CURVE/13_53A1_FINITE_CHARACTER_WITNESS.md) proves the finite modular-symbol calculation and develops an odd local Tate pairing under the precise Kato period and lattice interfaces. The smoothing and tame factors are retained, giving a finite detection bound for the specified auxiliary input. Independent source-semantic adjudication and the governed R5 input/replay remain outstanding. Neither historical R5-RES nor BSD-R2-A1 is promoted.
+
+### Why a quadratic character is useful
+
+At analytic rank one the trivial-character special value is zero. Thus its dual-exponential value cannot directly detect whether the actual base class is divisible by 2. The protected residual criterion does not require a witness at the base: one nonzero legitimate finite-layer residual image suffices.
+
+The first real quadratic layer is obtained by adjoining the square root of 2. Its nontrivial character has conductor 8. We will use its special value to construct an integral local pairing rather than attempt to reduce a rational dual exponential modulo 2. An integral class divisible by 2 has an even pairing with every integral dual class. Finding an odd pairing rules out divisibility.
+
+### Exact modular symbols instead of approximate special values
+
+For the curve 53a1 the weight-two form has level 53 and Hecke eigenvalue at 2 equal to -1. The standard Manin presentation uses 54 symbols, indexed by the projective bottom row of a determinant-one matrix modulo 53. Orient each path from the image of 0 to the image of infinity.
+
+The order-two and order-three relations express that reversing a path negates it and that the oriented boundary of a triangle is zero. For plus symbols impose invariance under complex conjugation. At 2 the Hecke correspondence acts on path endpoints by the three maps
+
+$$
+r\longmapsto r/2,\quad (r+1)/2,\quad 2r.
+$$
+
+Continued-fraction convergents decompose each path into determinant-one paths. These operations give integer linear equations for the 54 symbol values. Imposing the eigenvalue -1 produces a matrix with rank 53 modulo the prime 101, and an exact primitive integer null vector. These two facts prove that its rational nullspace has dimension one.
+
+The actual newform supplies a nonzero solution of these equations. The protected relative-period saturation and odd differential transport of Section 12 and R5-RECIP identify the primitive plus functional with twice the real part of the modular integral divided by the least positive Néron period, up to an odd unit. Because the real curve is connected, an exchanged pair of homology generators has real coordinates equal to half the real period. This is the same integral index-two effect discussed in Section 15, now applied to the actual relative modular symbols.
+
+| Cusp | Primitive symbol | Character of conductor 8 | Product |
+| --- | ---: | ---: | ---: |
+| 1/8 | 1 | 1 | 1 |
+| 3/8 | -1 | -1 | 1 |
+| 5/8 | -1 | -1 | 1 |
+| 7/8 | 1 | 1 | 1 |
+
+The sum is exactly 4. The finite Fourier identity relating modular symbols to the twisted central value uses the quadratic Gauss sum of magnitude $2\sqrt2$. If $\Omega$ is the least positive real period and $u$ an odd unit, the resulting exact value is
+
+$$
+L(E,\chi_8,1)/\Omega=u/\sqrt2.
+$$
+
+The sign and odd-unit ambiguity do not affect the parity test. An extra power of 2 would affect it; that is why the primitive relative-period normalization is indispensable. The character is ramified at 2, so there is no additional Euler factor there. The tame factor at 53 in Kato's auxiliary formula will be inserted later, not silently omitted from the auxiliary class.
+
+The [standard-library replay](https://github.com/grandchallenge/MATHSOLVE/blob/dae3ce8f3768cd70997f6fb9f0ee06ceb9248414/work_packages/BSD_R5_CW_P2_CURVE/13_53A1_FINITE_CHARACTER_REPLAY.py) constructs the integer matrix, checks the null vector, certifies its rank by reduction modulo 101, and evaluates the four paths. It requires no L-function database, floating-point approximation or class group software.
+
+### Turning a character value into an odd integral measurement
+
+Use the integral normalized map of Section 15 on a primitive exchanged-basis input. Its rational plus projection is half a primitive sign eigenvector; the plus period of the differential is also half a primitive real period in that basis. Their ratio is the inverse real period up to an odd unit, not half that inverse period. This is the exact Betti/de Rham source correspondence that must be adjudicated.
+
+Twist the output by the fixed Tate twist to the elliptic Tate module, and project the full cyclotomic tower to its real tower by corestriction. No division by the size of the sign group is used. For the local field $K=\mathbb Q_2(\sqrt2)$, write $x$ for the dual-exponential scalar of the resulting integral class. The trivial character gives trace zero, and Kato's conductor-8 character test, with the above period interface, gives
+
+$$
+x-\sigma(x)=u/\sqrt2,\qquad
+x+\sigma(x)=0.
+$$
+
+Thus $x=u/(2\sqrt2)$. Here $\sigma$ is the nontrivial automorphism of the quadratic field. The trace rather than the average is the appropriate operation for corestriction.
+
+At good reduction take a formal-group point $P$ whose formal parameter is $\sqrt2$. This is a legitimate point because its parameter has positive local valuation. The invariant-differential logarithm is
+
+$$
+\log(P)=\sum_{j\geq1} b_j(\sqrt2)^j/j,
+\qquad b_j\in\mathbb Z_2,\quad b_1=1.
+$$
+
+The series converges. Its odd part is $B\sqrt2$ with $B$ odd: the linear term contributes one to $B$, while each higher odd term contributes an even integer. Write the even part as $A$. Local Tate duality and the exponential/logarithm adjunction yield the pairing with the integral Kummer class of $P$:
+
+$$
+\mathrm{Tr}_{K/\mathbb Q_2}
+\left(\frac{u}{2\sqrt2}(A+B\sqrt2)\right)=uB.
+$$
+
+This is an odd 2-adic integer. If the original integral Kato class were divisible by 2, the exact coefficient sequence and bilinearity of the integral Tate pairing would force this number to be even. Therefore under the named Kato period and local-duality interfaces the first real quadratic layer has a nonzero residual localization.
+
+The calculation uses one actual integral local point, not an assumed formula for the whole logarithm lattice over a ramified field. The local pairing proves nonvanishing of the finite residual class, rather than computing every coordinate of it.
+
+### Preserve the actual auxiliary Euler-system factors
+
+The normalized unsmoothed map is not automatically the historically selected R5 Euler-system generator. The admitted integral auxiliary families of Kato's Theorem 12.6 allow a particular choice of smoothing parameters and relative path. The relative path $0\to1/8$ has odd primitive plus symbol. Its integral Poincare-dual image is a candidate primitive exchanged-basis input; the exact source quotient and actual stable lattice correspondence must be checked.
+
+Choose smoothing parameters 107 and 637. Both are 1 modulo 53, coprime to 6 times 53, and coprime to each other. The primes 7 and 107 are 3 modulo 4, hence excluded from the protected selected auxiliary-prime set, which splits the square root of -1. The prime 13 has irreducible residual cubic, so its Frobenius has order three rather than the required rank-one residual quotient. The factorization of 637 is $7^2\cdot13$. These are exact checks on the candidate choice, not a change to the historic selected generator.
+
+Kato's Lemma 13.10(2) relates the smoothed auxiliary class to the unsmoothed map by two smoothing factors and the tame factor at 53. After the fixed Tate twist and real projection, the reductions of the three factors are each of the form one plus the group element of an odd unit. Since 107, 637 and 53 are each 3 or 5 modulo 8, their images modulo sign are odd powers of the procyclic generator 5. Each factor is consequently the variable $U$ times a power-series unit modulo 2. The combined multiplier is
+
+$$
+U^3 v(U),\qquad v(0)=1.
+$$
+
+Do not cancel these factors at augmentation: they can annihilate a nonzero class there. Instead consider the exact real residual Iwasawa cohomology. Its procyclic variable acts injectively by the order-three argument of Section 15. At real layer $n$ the residual group ring is the quotient by $U^{2^n}$, and the exact coefficient sequence identifies the kernel of specialization of degree-one cohomology with $U^{2^n}$ times the module.
+
+The first quadratic layer witness means the unsmoothed residual class is not divisible by $U^2$. Its product with the three smoothing factors cannot be divisible by $U^8$: cancellation would force the original class to be divisible by $U^5$, hence by $U^2$. Consequently the specified auxiliary sequence has a nonzero finite residual image by the real layer of degree eight, provided the source and input comparison is verified. No explicit computation of a class at degree eight is asserted; the bound follows from exact cohomology and the first-layer pairing.
+
+### Replay and theorem boundaries
+
+Run the protected Python replay above. Expected output includes rank 53 modulo 101, symbol values 1, -1, -1, 1, quadratic sum 4, three smoothing factors of initial degree one, and PASS. The calculation uses a 54-column integer matrix and small polynomial and congruence tests. It does not certify the source period comparison or local Tate pairing theorem.
+
+| Node | Supported result | Remaining boundary |
+| --- | --- | --- |
+| CURVE-43 | Exact Manin-symbol and character calculation | Actual relative period normalization |
+| CURVE-44 | Odd local pairing, conditional finite residual witness | Independent Kato Betti/de Rham, twist and trace verification |
+| CURVE-45 | Exact smoothing reduction and conditional degree-eight bound | Actual auxiliary generator and protected R5 correspondence |
+| R5-RES | Required legitimate finite residual nonvanishing | Governed replay and adjudication |
+| R5-PRIM | Determinant primitivity | Separate downstream replay |
+| BSD-R2-A1 | Restricted leading-term equality | Unproved |
+
+**Proved:** the finite integer arithmetic, the odd logarithm coefficient, the trace calculation and the finite-layer bound under the stated interfaces. **Checked:** the exact locked Kato source, previous protected normalization, and arithmetic replay. **Open:** independent source-semantic scrutiny of the exact factor of two in the period comparison, auxiliary lattice and selected R5 identity, followed by the governed finite witness replay. **External verification:** independent mathematical review, not supplied by internal role-separated scrutiny or CI.
+
+**First executable step:** independently verify Kato's Theorem 12.5(1) and the source quotient/lattice correspondence for this exact path and smoothing pair, then adopt or reject this actual auxiliary input under the protected R5 operation. If verified, the odd pairing and degree-eight bound give a finite residual witness without a relative Colmez–Wang family construction. Do not infer determinant primitivity or a BSD equality before the separate governed replays.
+
+Sources: [Kato, Astérisque 295 (2004), §§4.7, 4.10, 6.3, 8.1–4, 8.11, 9.3–4, 12.5–6, 13.10–12](https://www.numdam.org/item/AST_2004__295__117_0.pdf); exact source identity and proof details in [CURVE-43–45](https://github.com/grandchallenge/MATHSOLVE/blob/dae3ce8f3768cd70997f6fb9f0ee06ceb9248414/work_packages/BSD_R5_CW_P2_CURVE/13_53A1_FINITE_CHARACTER_WITNESS.md). Continue via [issue #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
