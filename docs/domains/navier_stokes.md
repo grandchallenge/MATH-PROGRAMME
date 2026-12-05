@@ -16,9 +16,9 @@ GCL studies a narrower test involving the size of a solution over time. Even a s
 
 ### Current frontier · 4 December 2026
 
-The L5 programme has established an exact compression ledger in a conditional moving-packet model. Higher-frequency damping can stay large while mass escapes every fixed frequency band; the latest L5-49 result constructs this obstruction within smooth coupled characteristic dynamics, not merely an abstract distribution. Even bounded transport speed and a small phase source do not prevent it. This is not a whole-space Navier–Stokes counterexample.
+The L5 programme has established an exact compression ledger in a conditional moving-packet model. Higher-frequency damping can stay large while mass escapes every fixed frequency band; the L5-49 result constructs this obstruction within smooth coupled characteristic dynamics, not merely an abstract distribution. Even bounded transport speed and a small phase source do not prevent it. This is not a whole-space Navier–Stokes counterexample.
 
-The next question is whether the escaping frequency itself pays a scale-independent cost. A finer scale and a shorter residence time can balance in the squared-wavenumber integral, but only if a physical frequency block actually exceeds the activation threshold. The full exposition traces the geometric estimates, the limitations of absolute strain, and the signed damping envelope leading to this frontier. The restricted A2 theorem and the universal estimate remain open; certification is interface-only.
+L5-50 establishes a scale-independent selector cost for the reconstructed periodic carrier in a sufficient two-parameter regime. A smooth frequency projection recovers order-one local amplitude despite diminishing global spectral mass, and the physical frequency and residence time cancel in the squared-wavenumber cost. The full selected whole-space Navier–Stokes dynamics must still supply the required coherent reconstruction; the periodic reconstructed field is not asserted to solve unforced NSE. The full exposition traces the geometric estimates, the limitations of absolute strain, and the signed damping envelope leading to this frontier. The restricted A2 theorem and the universal estimate remain open; certification is interface-only.
 
 
 !!! info "Research surface authority"

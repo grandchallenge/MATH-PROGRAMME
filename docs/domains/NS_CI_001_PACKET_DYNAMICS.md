@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 4 December 2026 · through L5-49"
+!!! info "Research status · 4 December 2026 · through L5-50"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; an exact periodic Navier–Stokes shear used as a calibration. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -299,7 +299,7 @@ This is a conditional finite $h$ scalar PDE result. It is not a uniform converge
 
 **Support:** exact smooth construction, continuum inequalities, and fixed-frame transfer followed by a diagonal choice. [Protected L5-49](https://github.com/grandchallenge/MATHSOLVE/blob/71a2c94d6ef0c6fe41589e32227168e874fbe098/work_packages/NS_CI_R014_A2_L5_49_C2_COUPLED_COMPRESSION_ESCAPE.md).
 
-## 8. The next question: follow the escaping scale
+## 8. Follow the escaping scale: the question posed by L5-49
 
 The obstruction suggests changing the target rather than insisting on a predetermined annulus. For the constructed plateau the candidate physical frequency and physical duration scale as
 
@@ -333,7 +333,139 @@ And @@ (# == 1/nu & /@ rows[[All, 4]])
 
 This exact finite scale fixture is not a computation of Navier–Stokes or a test of threshold violation; the expected outputs are derived by arithmetic, not a reported Wolfram execution.
 
-## 9. What would count as success?
+## 9. L5-50: recover the wave, rather than count its coefficients
+
+The previous section posed a physical amplitude problem. L5-50 resolves it in a uniform parameter corridor for the exact prescribed L5-49 scalar equation and its periodic reconstructed carrier. The new observation is that diminishing total spectral mass need not imply diminishing **local shell amplitude**.
+
+### The distinction between mass and amplitude
+
+If a band of $O((h\varepsilon)^{-1})$ Fourier modes carries mass of order $\varepsilon^2$, the mass-to-single-coefficient argument guarantees only a coefficient of order at least $h^{1/2}\varepsilon^{3/2}$. Under the carrier normalization $A_{\rm car}=\nu N R_{\rm car}$, the corresponding lower bound for block amplitude divided by viscous threshold scale is proportional to $R_{\rm car}h^{3/2}\varepsilon^{5/2}$. This estimate loses powers through the count of modes. It does not imply the full shell is that weak.
+
+A concentrated oscillating wave is better measured by a filter that reassembles all the Fourier modes belonging to its frequency band. A small physical region can have a small integrated squared amplitude yet a substantial maximum amplitude. The dissipation selector tests the latter.
+
+### Uniform approximation of the scalar wave
+
+Keep the exact smooth L5-49 family, with $\varepsilon$ in $(0,1/2]$. In physical transverse coordinates write $f=F\circ\chi^{-1}$ and $a=A_0\circ\chi^{-1}$, where $A_0=\exp(-\int_0^s\xi^2\,dt)$. The approximation is
+
+$$
+U_h=a e^{-if/h}.
+$$
+
+The phase and amplitude obey $(\partial_s+v\partial_Y)f=G$ and $(\partial_s+v\partial_Y)a=-f_Y^2a$. In particular $f_Y=\xi\circ\chi^{-1}$, and $U_h(0)=1$.
+
+The scalar equation itself has the exact coefficients of L5-49, zero residual and initial profile one:
+
+$$
+\partial_s\Phi_h+v\partial_Y\Phi_h+iG\Phi_h/h
+=h^2(\partial_Y^2-1)\Phi_h.
+$$
+
+We need estimates that remain valid while the frame degenerates, rather than a separate convergence constant for each fixed compression. Since $J\ge\varepsilon^2$, the label derivatives of $J$ are bounded and the label derivatives of $H$ are of order $\varepsilon$, differentiation of $\xi=H/J$ gives
+
+$$
+|\xi|\le\varepsilon^{-1},\quad
+|\xi_Z|\le C\varepsilon^{-3},\quad
+|\xi_{ZZ}|\le C\varepsilon^{-5}.
+$$
+
+Differentiating the exponent $\int_0^s\xi^2\,dt$ bounds its first and second label derivatives by $C\varepsilon^{-4}$ and $C\varepsilon^{-6}$ respectively. Differentiating the exponential then gives bounds $C\varepsilon^{-4}$ and $C\varepsilon^{-8}$ for the corresponding derivatives of $A_0$. The physical derivative is $J^{-1}\partial_Z$. Thus
+
+$$
+|f_{YY}|\le C\varepsilon^{-5},\quad
+|a_Y|\le C\varepsilon^{-6},\quad
+|a_{YY}|\le C\varepsilon^{-12}.
+$$
+
+For example, the second physical amplitude derivative contains both $J^{-2}(A_0)_{ZZ}$ and $-J^{-3}J_Z(A_0)_Z$. Neither is dropped.
+
+Substitution gives the exact residual of $U_h$:
+
+$$
+e^{-if/h}
+\left[-h^2(a_{YY}-a)+ih(2f_Ya_Y+f_{YY}a)\right].
+$$
+
+The real leading damping terms cancel. The error $\Phi_h-U_h$ starts at zero and satisfies the same real-drift, imaginary-potential scalar equation with the negative of this residual as forcing. Taking the modulus removes the imaginary potential from the growth estimate; diffusion and the scalar maximum principle bound the accumulated error without a uniform bound on $v_Y$. Consequently
+
+$$
+\sup_{s\le S}\|\Phi_h-U_h\|_\infty
+\le C(h\varepsilon^{-7}+h^2\varepsilon^{-12}).
+$$
+
+The constants depend on the fixed construction and time interval, not on the two small parameters.
+
+### A band filter reads the local frequency
+
+Take a real even smooth multiplier $m$ equal to one on $1/2\le|q|\le1$ and zero outside $1/4<|q|<2$. Define $T_d$ by the Fourier multiplier $m(dn)$ with $d=h\varepsilon$. Its kernel $K$ is the inverse Fourier transform of $m$, a rapidly decreasing integrable function. On periodic profiles the exact convolution formula is
+
+$$
+T_dU_h(Y)=\int_{\mathbb R}K(t)U_h(Y-dt)\,dt.
+$$
+
+Expand $f(Y-dt)$ to first order. The leading oscillation in the convolution is $\exp(i\varepsilon t f_Y(Y))$, so Fourier inversion returns the multiplier value $m(-\varepsilon f_Y)$. The amplitude variation costs at most $d|t|\|a_Y\|_\infty$, and the phase Taylor remainder divided by $h$ costs at most $d^2t^2\|f_{YY}\|_\infty/(2h)$. Both kernel moments are finite. It follows that
+
+$$
+\|T_dU_h-m(-\varepsilon f_Y)U_h\|_\infty
+\le C(h\varepsilon^{-5}+h\varepsilon^{-3}).
+$$
+
+The filter has uniformly bounded supremum operator norm, at most $\|K\|_1$. Combining with the scalar error estimate produces
+
+$$
+\|T_d\Phi_h-m(-\varepsilon f_Y)U_h\|_\infty
+\le C(h\varepsilon^{-7}+h^2\varepsilon^{-12}).
+$$
+
+On the compressed L5-49 label arc and damping plateau, $1/2\le\varepsilon f_Y\le1$ and $a\ge e^{-3}$. Choose a fixed sufficiently small $c_*>0$. Then for all $0<h\le c_*\varepsilon^7$ the error is less than half the surviving amplitude, because $h\varepsilon^{-7}\le c_*$ and $h^2\varepsilon^{-12}\le c_*^2\varepsilon^2$. Thus
+
+$$
+\boxed{|T_{h\varepsilon}\Phi_h|\ge e^{-3}/2}
+$$
+
+there, uniformly in both parameters. The seventh-power corridor is conservative and sufficient, not claimed necessary or optimal. Unlike the earlier diagonal argument, this theorem explicitly supplies a simultaneous parameter regime.
+
+### The periodic reconstructed carrier pays the charge
+
+On the standard physical torus, with integer $N>0$, form the real vertical carrier
+
+$$
+z(t,x)=A_{\rm car}\,\mathrm{Re}\,[e^{iNx_1}\Phi_h(s,Nx_2)],
+\qquad A_{\rm car}=\nu N R_{\rm car}.
+$$
+
+Taking the maximum over the horizontal phase gives $\|T_d z\|_\infty=A_{\rm car}\|T_d\Phi_h\|_\infty$ (the physical filter acts on transverse modes $Nn$ via the normalized index $n$). Because the filter is even, this identity also holds for the real carrier. Its support lies at physical frequencies comparable to $N/(h\varepsilon)$ and intersects only a bounded number of dyadic blocks. The partition of unity and bounded filter operator norm imply
+
+$$
+A_{\rm car}e^{-3}/2\le
+\|K\|_1\sum_{p\ {\rm intersecting}}\|\Delta_p z\|_\infty.
+$$
+
+One such block must therefore have amplitude at least $cA_{\rm car}$. In the isolated reconstructed vector field $(0,0,z)$, the same lower bound holds for the physical velocity block. More generally this requires preservation of the projected carrier in the physical field; arbitrary additional components or interference are not covered.
+
+At that block,
+
+$$
+\frac{\|\Delta_p z\|_\infty}{\nu\lambda_p}
+\ge c R_{\rm car}h\varepsilon
+\ge c\varepsilon/h^2
+$$
+
+when $R_{\rm car}\ge h^{-3}$, the earlier carrier normalization. The right side exceeds the fixed activation threshold in the sufficient corridor. As $p\le Q$, the reconstructed-field selector satisfies $\Lambda\ge cN/(h\varepsilon)$ on the entire plateau of critical duration $\varepsilon^2$. Physical time then gives the lower bound
+
+$$
+\boxed{\int_{t(P_\varepsilon)}\Lambda(t)^2\,dt\ge c/\nu.}
+$$
+
+This is now an actual selector estimate for the specified periodic reconstructed field, not merely a scaling observation. **The field is not asserted to solve the unforced Navier–Stokes equations.** Its scalar transport and phase source are prescribed; the equation governing the full selected three-dimensional velocity has not been derived. The result proves neither an NSE realization of the escape geometry nor a universal charge theorem.
+
+### A precise local criterion for the next bridge
+
+The mechanism works whenever a coherent local oscillation has surviving amplitude bounded below, a phase gradient in the varying passband, and a projection error controlled relative to that amplitude. In the scalar proof the error quantities are $h\varepsilon\|a_Y\|_\infty$ and $h\varepsilon^2\|f_{YY}\|_\infty$, together with the scalar approximation error. To move to selected whole-space packets one must establish such coherence and control after physical projection, not assume them from an energy moment. One must also retain the carrier amplitude and time-set scaling.
+
+**Support:** continuum proof of a uniform two-parameter scalar approximation and filter estimate, with conditional periodic physical reconstruction. [Protected L5-50](https://github.com/grandchallenge/MATHSOLVE/blob/60b8b9d20cd7514e11cbfab43e94c230d6bf399c/work_packages/NS_CI_R014_A2_L5_50_C2_COHERENT_ESCAPE_RECONSTRUCTION.md). No independent certification.
+
+
+## 10. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -341,10 +473,10 @@ This exact finite scale fixture is not a computation of Navier–Stokes or a tes
 | Compression ledger | Exact within the frame | Control expansion and signed phase source, or show that their absorption incurs another cost |
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
-| Escape at varying scales | Exact scalar obstruction; charge open | Actual threshold-violating LP amplitude with duration and constants uniform in the escape parameter |
+| Escape at varying scales | Uniform scalar filtered amplitude and periodic reconstructed-field charge in a sufficient corridor | Selected whole-space local coherence, physical LP transfer without destructive cancellation, uniform scale/time control |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures and Fourier analysis. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** take the L5-49 plateau and its finite $h$ profile as the bounded input. Derive a varying-scale Fourier mass-to-coefficient bound that retains the dependence on $\varepsilon,h$ and carrier amplitude. The completion test is a uniform threshold inequality for a reconstructed physical shell on a set of times of the required measure, or an explicit separator showing which additional normalization or packet structure is indispensable. Only then is a scale-independent charge available for the later selected-PDE and packing obligations. No A2 or regularity claim is made.
+**First executable step:** take a selected packet extraction with its actual phase, amplitude and projection residual as input. Derive a uniform local band-projection bound retaining the dependence on both small scales, carrier amplitude and duration, or give an exact separator to the proposed coherence hypothesis. The completion test is a physical threshold lower bound for the selected velocity (not just its scalar model), or a precisely stated missing hypothesis. Competing ledger channels and episode packing remain open. No A2 or regularity claim is made.
