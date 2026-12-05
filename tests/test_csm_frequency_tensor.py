@@ -32,6 +32,17 @@ class FrequencyTests(unittest.TestCase):
             var=N/(N-1)*sum(x*x for x in a)-sum(a)**2/(N-1)
             self.assertAlmostEqual(float(vv[j]),var,places=14)
         self.assertGreaterEqual(float(mu[0]),math.sqrt(N/(N-1))/6)
+    def test_interacting_spectrum(self):
+        N=14;C=p.spin_covariance(m.PinnedRing(N,N//2,F(101,100)**2))
+        sp=s.spin_spectrum(C,m.cos_bounds)
+        self.assertEqual(sp(0),0)
+        vv,_=s.pair_spectral(N,sp,e.sqrt_bounds)
+        for j in range(4):
+            a=[(2/N)**1.5*math.cos(2*math.pi*i/N)**(3-j)*math.cos(4*math.pi*i/N)**j for i in range(N)]
+            var=sum(float(C[(l-i)%N])*x*y for i,x in enumerate(a) for l,y in enumerate(a))
+            self.assertAlmostEqual(float(vv[j]),var,places=13)
+            self.assertGreaterEqual(float(vv[j])+1e-15,var)
+        self.assertEqual(sp(1),sp(N+1))
     def test_derivative_envelopes(self):
         for i in range(-500,501):
             y=i/50
@@ -44,7 +55,7 @@ class FrequencyTests(unittest.TestCase):
         self.assertLess(z,F(1,1000))
     def test_reference(self):
         N=384;C=p.spin_covariance(m.PinnedRing(N,N//2,F(101,100)**2));S=sum(map(abs,C))
-        sp=lru_cache(None)(lambda k:m.spectrum_upper(C,k))
+        sp=s.spin_spectrum(C,m.cos_bounds)
         z=calc(N,S,sp);old=h.choose(N,modes,[[0],[0]],S,grid,e.sqrt_bounds,p,e.scalar_sensor_bound,g,q,d,r)
         self.assertLess(z[0],old[0]);self.assertLess(z[0],F(25,1000))
         self.assertEqual(z[0],sum(z[5]))
