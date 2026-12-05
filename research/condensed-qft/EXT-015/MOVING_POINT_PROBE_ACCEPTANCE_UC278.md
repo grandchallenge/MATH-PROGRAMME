@@ -14,4 +14,10 @@ The proof probe has $H^{r+1}$ norm bounded by $C\epsilon^{-A\lceil r+1\rceil}$. 
 
 Thus every proposed single stage is detected by some finite width, even if agreement at each width is asked only locally at the collision. The width in this calculation depends on the candidate stage. There is no one-width verdict when the proposed stage may change with the width. UC234 also supplies the direct common-chart statement by intersecting the Gaussian kernels. The distinct nonauthor review accepted these transfers, with the physical regulator and all Wick multipliers fixed throughout.
 
+
+| Reader evidence | Exact identity |
+| --- | --- |
+| Reader source cut | 37e89027bf6a45fd264078fc78fe2ed95d4ce08a |
+| Forty-two-page reader PDF SHA-256 | 42a985b9ea561efd19eade5b72920ca4e4a65d538f4401785226e182fc1594a3 |
+
 The construction preserves independent smooth-center products, separated Wick composition and the broader ambient moderate products on their accepted domains. Original unconditional support comparison and the strong programme criterion remain unmet. The next analytic test is a prescribed one-width comparison with an output stage allowed to depend on that width.
