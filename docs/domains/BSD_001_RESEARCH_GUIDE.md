@@ -7,7 +7,7 @@
 
 ## 1. Status
 
-For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class), then [Section 12: canonical periods, the local class and the tame multiplier](#12-canonical-periods-the-local-class-and-the-tame-multiplier) and [Section 13: the ordinary center and the integral saturation test](#13-the-ordinary-center-and-the-integral-saturation-test), then [Section 14: residual localization for 53a1](#14-residual-localization-an-exact-cubic-field-proof-for-53a1) and [Section 15: direct integral Kato normalization and the primitive sign input](#15-direct-integral-kato-normalization-and-the-primitive-sign-input), then [Section 16: a finite-character residual witness](#16-a-finite-character-residual-witness-at-the-first-real-quadratic-layer) and [Section 17: auditing the actual integral comparison and Euler-system input](#17-auditing-the-actual-integral-comparison-and-euler-system-input). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
+For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class), then [Section 12: canonical periods, the local class and the tame multiplier](#12-canonical-periods-the-local-class-and-the-tame-multiplier) and [Section 13: the ordinary center and the integral saturation test](#13-the-ordinary-center-and-the-integral-saturation-test), then [Section 14: residual localization for 53a1](#14-residual-localization-an-exact-cubic-field-proof-for-53a1) and [Section 15: direct integral Kato normalization and the primitive sign input](#15-direct-integral-kato-normalization-and-the-primitive-sign-input), then [Section 16: a finite-character residual witness](#16-a-finite-character-residual-witness-at-the-first-real-quadratic-layer) and [Section 17: auditing the actual integral comparison and Euler-system input](#17-auditing-the-actual-integral-comparison-and-euler-system-input), then [Section 18: a degree-four witness by a finite norm identity](#18-a-degree-four-witness-by-a-finite-norm-identity). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
 
 The Birch–Swinnerton-Dyer conjecture remains open. WP00–WP04 have normalized the source and statement lattice, built false-proof and theorem ledgers, audited computational/formal substrate, and selected restricted target `BSD-R2-A1`. That target remains unproved.
 
@@ -1051,3 +1051,76 @@ The source packet fixes the original paper, formula locations, relative comparis
 **Proved within the reconstruction:** exact algebraic twist factors and the odd cusp-annihilator map, with the stated standard Hecke and Poincare duality interfaces. **Checked:** printed original formulas, protected arithmetic replay and source identities. **Open:** independent source-semantic adjudication and governed replay with the exact historical R5 input. **External verification:** the specialist return, not internal logical review or green CI.
 
 **First executable step:** resolve the exact review packet in [MATHFORGE #239](https://github.com/grandchallenge/MATHFORGE/issues/239). Only a valid source decision followed by the governed finite Kolyvagin-system replay can reopen R5-RES. The subsequent determinant primitivity and BSD conclusions require their own proof obligations.
+
+## 18. A degree-four witness by a finite norm identity
+
+!!! info "Result status — 5 December 2026"
+    **Exact finite arithmetic and conditional auxiliary witness.** [CURVE-46–48](https://github.com/grandchallenge/MATHSOLVE/blob/162c0df682a7b7e0ab5be3fbfa1e5a06576e3a99/work_packages/BSD_R5_CW_P2_CURVE/14_53A1_DEGREE4_NORM_WITNESS.md) uses the other auxiliary family in Kato's Lemma 13.10. The complete residual smoothing multiplier becomes an actual relative norm operator in the degree-four real cyclotomic layer. This verifies the smoothing transport by a different method from the earlier power-series bound. The inherited source period and pairing interfaces and the exact R5 instance replay remain subject to material scrutiny. No uniform R5-RES result or BSD theorem is claimed.
+
+### Choosing the input rather than dividing out a factor
+
+Section 16 used a source family with an additional Euler factor at 53, of initial procyclic degree one modulo 2. Kato's original paper has two auxiliary families. We can use the family indexed by a rational cusp instead of the family indexed by a determinant-one integral matrix. Its extra Euler polynomial comes from the denominator of the rational cusp, not automatically from the conductor of the elliptic curve.
+
+The exact Manin vector gives the path from infinity to $2/13$ by the three Farey edges through 0 and $1/6$. Consecutive fractions have determinant of absolute value one. The three primitive symbol values are 0, 0 and 1. Kato §5.5, printed page 156, identifies the weight-two input of this family with the integral relative path from $2/13$ to infinity, with the reverse orientation irrelevant to parity. Thus it is another primitive input under the actual integral comparison of Section 17.
+
+After the Tate twist and real corestriction, the normalized zeta map factors through the free rank-one conjugation coinvariant lattice of Section 15. All primitive inputs therefore differ on the real normalized class by an odd scalar, by linearity. The conditional first quadratic layer witness of Section 16 transfers to the new primitive input. This does not mean that an arbitrary smoothed Kato class, for example twice a class, is primitive.
+
+Choose the denominator 13 and smoothing primes 131 and 443. Both are 1 modulo 13 and 3 modulo 8, and satisfy the coprimality conditions in the printed Kato Lemma 13.10(1). The four paths in its formula coincide because the smoothing primes are 1 modulo 13. Direct point enumeration gives 17 points on the reduction of 53a1 over the field with 13 elements, so $a_{13}=-3$.
+
+After the fixed Tate twist the actual multiplier is
+
+$$
+B=(c^2-c\sigma_c)(d^2-d\sigma_d)
+(1-a_{13}\sigma_{13}^{-1}/13+\sigma_{13}^{-2}/13),
+\qquad c=131,\quad d=443.
+$$
+
+The third factor reduces to a unit in the characteristic-two procyclic power series ring because its augmentation is one. It is not necessary to cancel or omit a tame factor. The correct factor is different because the source family is different. The two smoothing factors have initial degree one each.
+
+### At the degree-four layer the product is exactly a norm
+
+Let $Q_n$ be the number field of degree $2^n$ in the real cyclotomic tower, and let $g$ denote the group element associated with 5. At $Q_2$ the Galois group has order four. Its group ring over the field with two elements has the relation $g^4=1$.
+
+The sign-free exponents of 131, 443 and 13 modulo 16 are 3, 1 and 3 respectively. Thus the exact finite residual multiplier is
+
+$$
+\overline B=(1+g^3)(1+g)(1+g+g^2)
+=1+g^2.
+$$
+
+To check the equality, the first two factors multiply to $g+g^3$; multiplication by the third and reduction using $g^4=1$ gives $1+g^2$. This is precisely the sum over the two automorphisms of $Q_2$ fixing $Q_1$. In other words it is the relative norm operator.
+
+Let $z_n$ be the integral normalized real class for this primitive input and $a_n$ its actual auxiliary sequence. Under the exact source identity, reducing modulo 2 at the degree-four layer gives
+
+$$
+\overline a_2=(1+g^2)\overline z_2
+=\mathrm{res}_{Q_2/Q_1}
+ \mathrm{cor}_{Q_2/Q_1}(\overline z_2)
+=\mathrm{res}_{Q_2/Q_1}(\overline z_1).
+$$
+
+The middle equality is the restriction-corestriction identity for Galois cohomology; the last equality uses the actual norm compatibility of the normalized real class. This is a direct formula for the residual auxiliary class at a specific layer.
+
+The global restriction map here is injective. The residual splitting field of the elliptic curve has group $S_3$ and an imaginary quadratic subfield, whereas the real cyclotomic extension is abelian and totally real. The residual image thus remains $S_3$, with no fixed vectors. Inflation-restriction proves the claimed injection. A nonzero global residual class at $Q_1$ remains nonzero in $Q_2$. Consequently the source-dependent odd pairing at the first quadratic layer implies a nonzero residual auxiliary class at degree four. No extrapolation to a sampled tower level is needed.
+
+The previous power-series criterion gives the same bound: the smoothing multiplier has initial degree two, while the normalized class is not divisible by $U^2$. Their product cannot belong to $U^4$ times the torsion-free residual module. The finite norm identity is a separate proof of this transport step. It does not independently verify the inherited source period and local pairing normalization.
+
+### Exact replay and negative control
+
+Run the [protected standard-library replay](https://github.com/grandchallenge/MATHSOLVE/blob/162c0df682a7b7e0ab5be3fbfa1e5a06576e3a99/work_packages/BSD_R5_CW_P2_CURVE/14_53A1_DEGREE4_NORM_REPLAY.py) beside the Section 16 Manin replay. It verifies the three Farey edges, point count at 13, primality and congruences, and multiplies the three factors as bit masks in the four-element group algebra. Conversion to the basis $U=g-1$ independently gives $U^2$ modulo $U^4$. Expected output: PASS, path 1, Hecke coefficient -3 and multiplier $1+g^2$. Multiplication by a scalar 2 gives the zero residual class, a negative control against arbitrary-input primitivity. The computation is small and exact.
+
+### The precise scope of an R5 replay
+
+The protected WP60T theorem applies to every **admitted** rank-one Euler system; R5-LIFT identifies its first Kolyvagin component with the original Euler-system class. The current construction chooses an explicit instance. It does not require a new Human Steward approval just to instantiate that theorem within its admitted scope. It does require the source and derivative interfaces to be checked for the exact choice.
+
+For this family the extra excluded primes are 13, 131 and 443. The first has residual Frobenius of order three, and the other two are 3 modulo 4, so all three are already absent from the selected derivative-prime set. As in Section 17, define the auxiliary construction with the enlarged set of excluded primes, then verify descent to the original unramified Selmer conditions. The enlarged construction set cannot silently replace the protected determinant complex.
+
+At the height-one prime generated by 2, every nonzero residual procyclic series is a unit. Both the degree-eight candidate of Section 16 and the new degree-four candidate have smoothing multipliers of this kind, so under their actual source identities and compatible derivative preimages they describe the same normalized height-one cyclic cohomology submodule. An arbitrary integral multiple by 2 does not. A single fixed-curve witness also cannot prove a uniform assertion over the selected BSD class.
+
+### Review and evidence status
+
+The current effective GCL staffing standard allows the same authoring system to perform distinct read-only logical audit passes. The exact candidate, role, system, pass identifier, review criteria, evidence, disposition and open obligations are recorded. Routine protected integration requires neither a fresh human signoff nor a second account. Source-semantic adjudication nevertheless requires material specialist scrutiny where the governing source contract demands it. A different system identity is not itself evidence of independence. The new norm proof is a genuinely different verification method for the finite smoothing transport, not a self-issued independent source verdict.
+
+**Proved within the reconstruction:** primitive-coinvariant invariance, the exact finite norm identity and residual restriction injectivity, and the degree-four witness under the stated source identity. **Checked:** original Kato formula, integral path definition and exact arithmetic. **Open:** actual period/adjunction and auxiliary source adjudication, original Selmer-condition replay and the governed selected-curve R5 instance. **External verification:** independent evidence where materially required, not multiplication of accounts or review labels.
+
+Continue the exact source review in [MATHFORGE #239](https://github.com/grandchallenge/MATHFORGE/issues/239), and the research in [MATHSOLVE #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396). Historical R5-RES remains closed until the governed witness replay; no downstream determinant or BSD promotion follows automatically.
