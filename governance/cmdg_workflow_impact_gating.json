@@ -38,6 +38,7 @@
     "cron": "47 11 * * *",
     "source_of_truth": "governance/formal_validation_registry.json",
     "replays_complete_cmdg_lane_set": true,
+    "scheduled_replay_behavior": "REGISTRY_ASSURANCE_ONLY",
     "uses_attestation_substitution": false
   },
   "acceptance_examples": {
@@ -60,7 +61,8 @@
     "within_cmdg_lane_reduction": true,
     "standalone_cmdg_pr_triggers": false,
     "promotion_full_declared_lane_replay_preserved": true,
-    "daily_full_cmdg_sentinel_preserved": true
+    "daily_full_cmdg_sentinel_preserved": false,
+    "explicit_full_cmdg_replay_preserved": true
   },
   "authority_boundary": {
     "mathematical_authority_conferred": false,

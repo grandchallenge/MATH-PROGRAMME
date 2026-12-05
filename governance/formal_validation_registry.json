@@ -26,6 +26,8 @@
       "ci/formal_validation.py",
       "ci/test_formal_validation.py",
       "ci/formal_contract_dependency.py",
+      "ci/formal_runtime_projection.py",
+      "ci/test_formal_runtime_projection.py",
       "ci/test_formal_contract_dependency.py",
       "ci/programme_formal_context_migration.py",
       "tests/test_programme_formal_context_migration.py",
@@ -63,6 +65,7 @@
   },
   "sentinels": {
     "legacy_formal_cron": "17 */6 * * *",
+    "scheduled_replay_behavior": "REGISTRY_ASSURANCE_ONLY",
     "legacy_formal_lanes": [
       "log-gcd",
       "pc-wp04",

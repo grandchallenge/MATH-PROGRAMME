@@ -639,6 +639,8 @@ def validate_control() -> None:
         raise ImpactError("formal validation required context drift")
     if fv["protected_sentinel"]["cron"] != formal_registry["sentinels"]["legacy_formal_cron"]:
         raise ImpactError("formal validation sentinel cron drift")
+    if fv["protected_sentinel"].get("replay_behavior") != "REGISTRY_ASSURANCE_ONLY":
+        raise ImpactError("scheduled formal sentinel must be registry assurance only")
     if fv["protected_sentinel"]["attestation_substitution"] is not False:
         raise ImpactError("protected formal sentinel may not substitute attestation for replay")
 
