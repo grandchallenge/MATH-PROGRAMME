@@ -530,6 +530,16 @@ Choose any of the Gaussian test widths used in this model, including the origina
 
 At a small nonzero separation, collect the nearby vertices into groups. Moving one group together leaves its internal collisions undisturbed. That gives enough control to build a test that stays within the chosen Gaussian resolution. It still sees the moving point product and exposes the mismatch with the proposed formula. The broader Gaussian-tested model does represent the product. This result locates the gap between that model and the original collision-preserving source rules. [Proof for a prescribed Gaussian width](https://github.com/grandchallenge/MATH-PROGRAMME/blob/e49fb9acae97cd12f29889d3e472b46df2149a25/research/condensed-qft/EXT-015/PRESCRIBED_GAUSSIAN_WIDTH_POINT_PRODUCT_UC279.md)
 
+### What remains after the two points are contracted?
+
+After contracting the two points, no field slots remain. The answer is a scalar function of their separation and of the regulator. One rule leaves a Gaussian peak. The other leaves a rounded corner that sharpens to an absolute-value cusp as the regulator goes away.
+
+[![The Gaussian peak narrows as the regulator shrinks, and the regularized Wick curve approaches a V-shaped cusp.](../assets/reach/moving-point-wick-scalars.png)](../assets/reach/moving-point-wick-scalars.png)
+
+*The Gaussian height is normalized here to show its shrinking width. The Wick curve is shown without that normalization.*
+
+The old scalar family cannot reproduce either transition through the crossing. We enlarged it to keep the profiles and proved that finite lists of analytic moving points now compose, even on overlapping regions. Further contractions obey the quantum rules and preserve the same negligible-error test. When several pairs move at different rates, the scalar records keep the corresponding joint limits. [Proof of the moving-point construction](https://github.com/grandchallenge/MATH-PROGRAMME/blob/aaeb2d461bfedbb368ec5a95c1e52c19f408d277/research/condensed-qft/EXT-015/MOVING_POINT_WICK_VACUUM_AND_COMPOSITION_UC282.md)
+
 ### How can every column agree while the whole comparison fails?
 
 The original liquid support test asks whether a global answer can be represented inside one bounded support stage. It organizes the data into columns. Each column can be corrected on its own. The global comparison requires a correction that changes only finitely many columns at each stage.
