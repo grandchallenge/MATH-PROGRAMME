@@ -7,7 +7,7 @@ Internal analytical candidate, not independent certification, originality adjudi
 Write the WP44 normalized direction as f(theta)=sqrt(2) sum_j u_j h_j(ell_j theta), ||u||=1, with M=N/d, d=gcd(N,k_1,...,k_p), ell_j=k_j/d, K=max ell_j and D^2=2 sum_j ell_j^2. Instead of shifting the coefficient contour by 1/K and bounding every harmonic with sinh(1), shift by h=1/(2K). For 0<=z<=1/2, sinh(z)<=(21/20)z. To verify this, divide the positive Taylor series by z; at z=1/2 the sum is bounded by 1+1/24+(1/1920)/(1-1/168)<21/20, since ratios after the quartic term are at most 1/168. The imaginary part on either shifted contour therefore obeys
 
 $$
-|\operatorname{Im} f(\theta\pm ih)|
+|\mathrm{Im} f(\theta\pm ih)|
 \le\left(2\sum_j\sinh^2(\ell_j h)\right)^{1/2}
 \le\frac{21D}{40K}.
 $$
