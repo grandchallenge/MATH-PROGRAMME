@@ -510,6 +510,16 @@ Yes. Take the quantum calculations available on each local region and identify w
 
 This is a calculation with products. The separate linear Weiss proof uses a cover that puts every finite tuple of field positions in one member. The proof of the algebra calculation uses the simple pattern of intersecting intervals on the line. [Proof of multiplicative gluing](https://github.com/grandchallenge/MATH-PROGRAMME/blob/a75b1ee87fc988efa880bb925d821f9c80a95b9a/research/condensed-qft/EXT-015/COLLISION_MOMENT_MULTIPLICATIVE_DESCENT_UC261.md)
 
+### How can every column agree while the whole comparison fails?
+
+The original liquid support test asks whether a global answer can be represented inside one bounded support stage. It organizes the data into columns. Each column can be corrected on its own. The global comparison requires a correction that changes only finitely many columns at each stage.
+
+![Two views of the support test. One entry in their shared rows moves from column 2 to column 3, so the change uses two columns. The later view adds two rows.](../assets/reach/liquid-support-coordinate-views.png)
+
+In the illustration the shared rows differ in just two columns. The proof arranges this kind of finite difference across an uncountable chain of stages. A single global correction would have to place nonzero entries in uncountably many rows. The requirement of finite column changes at each stage forces such a correction to account for only countably many rows.
+
+This failure follows whenever a family of size $\aleph_1$ can eventually dominate every function on the natural numbers. That is a weaker assumption than the continuum hypothesis. Under it, the global space of failures has real dimension $2^{\aleph_1}$, even though each column gives zero. The partition principle PH1 gives the opposite verdict under its own assumptions. The same classes remain distinct even after passing to the intermediate smooth description and allowing bounded-stage corrections there. Evaluating them on actual observables sends them all to zero. The free-field quantum and gluing theorems use ordinary ZFC throughout. [Proof of the sharp conditional result](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6b1dda3b25124a3355b053eb0380635926d26999/research/condensed-qft/EXT-015/R3_DOMINATING_NUMBER_PHANTOM_SIZE_UC273.md)
+
 ## Where the original programme stands
 
 | Question | Supported result |
