@@ -7,8 +7,8 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 5 December 2026 · through L5-52"
-    **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
+!!! info "Research status · 5 December 2026 · through L5-53"
+    **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
 
@@ -715,7 +715,132 @@ The frontier is now the signed, genuinely high-frequency stress. We should seek 
 **Support:** exact weak-equation identity and conditional charge alternatives for finite-energy whole-space solutions; [Protected L5-52](https://github.com/grandchallenge/MATHSOLVE/blob/50f015f9efb54e75867c83ba8cc1a15de4fcc305/work_packages/NS_CI_R014_A2_L5_52_C2_MOVING_PROBE_STRESS_CHARGE.md). No independent certification.
 
 
-## 12. What would count as success?
+## 12. L5-53: an adaptive coherence envelope
+
+The signed scalar readout of L5-52 can decrease when the wave changes phase, polarization or position. We now optimize over a family of observations, rather than impose one moving trajectory. This also permits an instantaneous choice of the frequency cutoff without differentiating it.
+
+### A bank of complex annular responses
+
+Fix an interval $J=[t_0,t_0+1/(\nu\lambda^2)]$ within the solution domain, with $\lambda\ge4$. Use the radial annulus multiplier $m$ from L5-52 and a smooth nonnegative angular multiplier $\chi$ supported in directions with cosine greater than $1/2$, positive near one and bounded by one. For $r\in[1/2,2]$ and $n\in S^2$ define
+
+$$
+T_{r,n}(t,k)=e^{\nu(t-t_0)|k|^2}m(k/(r\lambda))\chi(n\cdot k/|k|),
+\quad Z_{r,n}=T_{r,n}(t,D)u.
+$$
+
+The response is a complex vector, so it retains both quadratures of the selected wave. Define
+
+$$
+\mathcal A_\lambda(t)=\max_{x,r,n}|Z_{r,n}(t,x)|.
+$$
+
+The Hermitian norm is unchanged by a common complex phase or a unitary change of output polarization. Maximization makes the envelope invariant under spatial translation and, because the orientation bank covers the sphere, rigid rotation of the field and coordinates. It allows a change of maximizing scale label within the prescribed bank. It is **not** invariant under arbitrary mode-dependent phase changes or frequency migration outside the bank, nor is it a complete characterization of physical coherence.
+
+Uniform spherical averaging of the cap at $r=1$ gives a positive constant multiple of the radial annular response, so the new initial amplitude is at least a fixed fraction of the ordinary annular maximum. Every multiplier is supported between $\lambda/4$ and $4\lambda$, with inverse-heat exponent at most 16 over $J$. Its rescaled derivatives and convolution kernel's integral norm are uniformly bounded. Thus only a bounded number of comparable Littlewood–Paley blocks contribute. If $A_0=\mathcal A_\lambda(t_0)=\nu\lambda R$ and $R$ exceeds a fixed threshold, then $\mathcal A_\lambda(t)\ge A_0/2$ implies $\Lambda(t)\ge c\lambda$.
+
+### Radial dynamics at an optimizing observation
+
+The actual weak equation gives, with pressure projection $\mathbb P$,
+
+$$
+\partial_t Z=F=-T_{r,n}(t,D)\mathbb P\nabla\cdot(u\otimes u).
+$$
+
+The inverse-heat factor cancels viscosity as before. This equation is justified in the space of continuous responses vanishing uniformly at spatial infinity, with the scale and direction labels in a compact set. In detail, the projected differentiated annular kernel maps spatial $L^1$ stress to this space with bounded norm for each fixed $\lambda$. The stress is strongly measurable and uniformly integrable in space by the finite energy bound. Its Bochner time integral equals the response difference by the weak equation; thus the response is Lipschitz in time and differentiable almost everywhere in the uniform norm by differentiation of that integral. No classical regularity of the full velocity is assumed. A positive maximum is attained.
+
+At a differentiability time and any maximizing point and labels, write $q=Z/|Z|$. Then
+
+$$
+\mathcal A_\lambda'=\Re(\bar q\cdot F),\qquad
+\Re(\bar q\cdot\partial_j Z)=0.
+$$
+
+The first equality follows because the fixed maximizing response touches the envelope from below at that instant, so their derivatives coincide. The second is stationarity at the spatial maximum. We never differentiate a maximizing point, orientation or scale label. Tangential forcing, including common phase and norm-preserving polarization rotation of the response, has zero radial contribution.
+
+### Isolate the far-low deformation
+
+Take $\kappa=\lambda/64$ and an instantaneous measurable cutoff $0<\mu(t)\le\kappa$. With the low-pass $S_b$ from L5-52 put
+
+$$
+v=S_\mu u,\quad M=(S_\kappa-S_\mu)u,\quad H=(1-S_\kappa)u.
+$$
+
+At any maximizer $x$, subtract the spatially constant vector $b=v(t,x)$ inside the stress. The resulting force differs from $F$ by $b\cdot\nabla Z$, whose radial part vanishes at the maximum. The low-low tensor has Fourier support below $4\kappa$, disjoint from the filter. Therefore the exact radial equation is
+
+$$
+\mathcal A_\lambda'=\Re[\bar q\cdot(F_{\rm mix}+F_{\rm low})],
+$$
+
+where
+
+$$
+F_{\rm mix}=-T\mathbb P\nabla\cdot(H\otimes H+H\otimes M+M\otimes H),
+$$
+
+$$
+F_{\rm low}=-T\mathbb P\nabla\cdot(H\otimes(v-b)+(v-b)\otimes H).
+$$
+
+Here $T$ is the maximizing multiplier at that instant. No derivative of $\mu$ occurs. A further exact frequency restriction applies in the low-high term: the low factor is supported in $|k|\le\lambda/32$, including the zero-frequency constant, so only partner frequencies between $7\lambda/32$ and $129\lambda/32$ can contribute to the bank. Choose a smooth guard multiplier equal to one on $[\lambda/5,5\lambda]$ and supported in $(\lambda/8,8\lambda)$. Its filtered velocity $U_g$ may replace $H$ in $F_{\rm low}$ exactly. Let $G=\|U_g\|_\infty$.
+
+The projected differentiated kernel is bounded by $C\lambda^4(1+\lambda|y-x|)^{-9}$. With the local weighted amplitudes $B_H,B_M$ of L5-52 centred at the maximizer, and $L=\|\nabla v\|_\infty$, weighted Cauchy–Schwarz and the uniform first spatial moment of the kernel yield
+
+$$
+|F_{\rm mix}|\le C\lambda B_H(B_H+B_M),\qquad
+|F_{\rm low}|\le C L G.
+$$
+
+The latter estimate uses the exact guard substitution; arbitrarily high frequencies cannot participate in the low-high term. It follows that the relative loss satisfies
+
+$$
+-\frac{\mathcal A_\lambda'}{\mathcal A_\lambda}
+\le \frac{C\lambda B_H(B_H+B_M)}{\mathcal A_\lambda}
++\frac{CLG}{\mathcal A_\lambda}.
+$$
+
+### Make the relative far-low strain summable
+
+The low gradient satisfies $L\le C\mu^{3/2}\|\nabla u\|_2$ by Fourier Cauchy–Schwarz. A fixed cutoff could leave an uncontrolled ratio $G/\mathcal A_\lambda$. Instead let
+
+$$
+\theta=\frac{\mathcal A_\lambda}{\mathcal A_\lambda+G},\qquad
+\mu=\min\left(\kappa,(\theta\Lambda)^{2/3}\right)
+$$
+
+in the fixed frequency units of L5-38, wherever the envelope is positive and the selector finite. Then $\theta G/\mathcal A_\lambda\le1$, and with $D=\nu\|\nabla u\|_2^2$,
+
+$$
+\boxed{\frac{LG}{\mathcal A_\lambda}\le
+C\nu^{-1/2}\Lambda D^{1/2}=:b_*}.
+$$
+
+Under A2 and Leray,
+
+$$
+\int b_*\,dt\le C\nu^{-1/2}
+\left(\int\Lambda^2\,dt\right)^{1/2}\left(\int D\,dt\right)^{1/2}<\infty.
+$$
+
+The right hand side is a common budget, independent of the episode scale and guard ratio. This is a genuine summability improvement for the far-low contribution, not an estimate of the whole stress. The adaptive cutoff may become very small, transferring more frequencies into $M$.
+
+### What the logarithmic loss costs
+
+Take $A_0=\nu\lambda R$ with sufficiently large $R$. If the envelope never falls to half its initial value on $J$, the selector charge is at least $c/\nu$. Otherwise let $t_1$ be the first crossing. On this interval the maximizing parameters admit a measurable selection: the uniform response decay at infinity confines all positive maxima above $A_0/2$ to one compact spatial ball, and the continuous response on that compact bank has a measurable argmax selection. Define $K=\int_{t_0}^{t_1} B_H(B_H+B_M)\,dt$ along such a selection. The radial derivative identity and the previous bound give
+
+$$
+\boxed{\log 2=-\int_{t_0}^{t_1}
+\frac{\mathcal A_\lambda'}{\mathcal A_\lambda}\,dt
+\le\frac{2C\lambda}{A_0}K+C\int_{t_0}^{t_1}b_*\,dt}.
+$$
+
+Thus the loss branch either spends a fixed positive amount of the common integrable strain budget or incurs $K\ge c\nu R$. For a family of disjoint selected episodes the number of persistent episodes and strain-funded losses is bounded by the corresponding common budgets. Disjointness is a hypothesis here, not a packing theorem.
+
+The remaining mixed stress charge is not yet summable. The absolute estimate from L5-52 still contains $\lambda^2/\mu$ and the shrinking adaptive cutoff can make that estimate worse. A fall of the entire comparable-frequency bank is stronger than loss of a single signed probe, but it need not be destruction of activity outside the bank. The next target is the signed radial contribution of near-active interactions and paired strict-high tails, together with the transfer of activity to other scales.
+
+**Support:** exact weak-equation envelope dynamics and a conditional A2/Leray summability result; [Protected L5-53](https://github.com/grandchallenge/MATHSOLVE/blob/e7d09faae9c79160c2020b23ed5c89625c8f00c1/work_packages/NS_CI_R014_A2_L5_53_C2_ADAPTIVE_COHERENCE_ENVELOPE.md). No independent certification.
+
+
+## 13. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -724,10 +849,10 @@ The frontier is now the signed, genuinely high-frequency stress. We should seek 
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Exact moving-probe signed identity and local mixed tail charge on first crossing | Prove a summable destructive stress estimate or charge transfers between probes and scales under A2 |
+| Local nonlinear interference | Optimized complex bank radial identity; adaptive far-low relative strain summable under A2 and Leray | Control signed mixed radial stress, near-active and strict-high paired tails; charge migration beyond the bank |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** refine the signed annular observable to follow harmless changes of phase and polarization, or bound its negative nonlinear stress after splitting the near-active and strict-high interactions. The completion test is an equation-derived estimate for the destructive contribution from the surviving high-frequency terms, or a quantitative transfer charge compatible with the actual A2 and Leray budgets. The local mixed stress lower bound is not yet summable under those budgets; episode packing remains open. No A2 or general regularity claim is made.
+**First executable step:** split the remaining mixed radial stress into near-active interactions and paired strict-high tails using the actual selector. Derive a summable signed loss or scale-transfer estimate, accounting for the shrinking intermediate cutoff and migration outside the bank. Episode selection and packing remain open. No A2 or general regularity claim is made.
