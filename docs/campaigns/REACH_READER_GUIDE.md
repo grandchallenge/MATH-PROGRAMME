@@ -592,6 +592,17 @@ Yes, once the series allowed by the older calculus are included. A single affine
 The two descriptions give the same regulated kernels before any small errors are discarded. They therefore give the same scalar quantities when all slots are contracted. The rule for fitting local calculations together applies directly to the earlier factorized model. The conclusion covers its specified source families. [Proof of the equivalence of completed sources](https://github.com/grandchallenge/MATH-PROGRAMME/blob/0de99dc96f3d738b30af4b7a007459d25a65d898/research/condensed-qft/EXT-015/COMPLETED_FACTORIZED_AFFINE_HISTORY_EQUIVALENCE_UC298.md)
 
 
+### Does the completed model cover every earlier parameter family?
+
+A single source stage puts a uniform limit on how fast a calculation can change when we vary the regulator by a fraction of its current size. At any fixed derivative order there is a bound. The same power of the regulator works at every order.
+
+[![Two pulse shapes are drawn around the same regulator value r. The broad pulse has width on the order of r. The narrow one has width on the order of r squared.](../assets/reach/regulator-family-pulse.png)](../assets/reach/regulator-family-pulse.png)
+
+*Repeated derivatives distinguish the two widths. A narrower pulse can cost another inverse power at each order.*
+
+The earlier rules allow a family with pulses of width on the order of the regulator squared. At ever smaller regulator values its higher derivatives exceed the limit from any fixed source stage. The proof rules out recovery even if we change the representation and discard uniformly negligible errors. The result leaves the quantum composition rule in force on the completed source families. [Proof of the parameter-family obstruction](https://github.com/grandchallenge/MATH-PROGRAMME/blob/cde9557bb2ec640229a2e9dbda3f45b3f7e28a43/research/condensed-qft/EXT-015/REGULATOR_DERIVATIVE_FAMILY_OBSTRUCTION_UC301.md)
+
+
 ### How can every column agree while the whole comparison fails?
 
 The original liquid support test asks whether a global answer can be represented inside one bounded support stage. It organizes the data into columns. Each column can be corrected on its own. The global comparison requires a correction that changes only finitely many columns at each stage.

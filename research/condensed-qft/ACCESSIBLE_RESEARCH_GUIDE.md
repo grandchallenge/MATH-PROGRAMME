@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC298, 6 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC301, 6 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -308,6 +308,8 @@ The declared renormalized model, its quantum identities and its correctly typed 
 **Affine sources and physical gluing.** An independent displacement variable makes the compact Green correction an admissible source in the same one-dimensional model. In this wider calculus the affine measurements determine every cohomology class. The Wick product glues calculations over their actual common region. The next result identifies the scalar families of these two descriptions. [Reviewed theorem and scope](EXT-015/AFFINE_SOURCE_QUANTUM_ACCEPTANCE_UC296.md)
 
 **The two completed source descriptions agree.** An exact convergent series of ordinary one-slot coefficients carries the joint affine history, including simultaneous collisions. It uses a completion that was already part of the factorized model. The same scalar quantities suffice in both descriptions, and the gluing result now applies to the earlier factorized model itself. [Reviewed equivalence and scope](EXT-015/COMPLETED_AFFINE_HISTORY_ACCEPTANCE_UC300.md)
+
+**A limit on earlier parameter families.** The completed model can represent shared collisions, including the old high-spatial-frequency example. It still imposes one growth exponent for regulator derivatives of every order on a fixed stage. An earlier permitted family has regulator pulses so narrow that each extra derivative can require another inverse power. No uniformly negligible correction can put that family in the completed model. [Reviewed obstruction and scope](EXT-015/REGULATOR_FAMILY_OBSTRUCTION_ACCEPTANCE_UC303.md)
 
 The strengthened negative result covers the case $\mathfrak d=\aleph_1$, including models without CH. Every single-coordinate degree-two group and the bounded-stage source colimit vanish. The global group has real dimension $2^{\aleph_1}$. The proof constructs its large subspace from compatible arrays modulo finite corrections and proves exactly which such arrays represent zero. [Sharp conditional support result](EXT-015/R3_DOMINATING_NUMBER_PHANTOM_SIZE_UC273.md)
 
