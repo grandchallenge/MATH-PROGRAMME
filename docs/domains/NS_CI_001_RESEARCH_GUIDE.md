@@ -65,7 +65,7 @@ Input $\alpha=1/3$; operation checks the elementary criterion $\int_0^1t^{-\beta
 
 ## From the river to the critical scale
 
-**Research edition · 6 December 2026 · L5-54.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results include scalar and geometric models, a sufficient coherence theorem for actual whole-space Navier–Stokes, and an exact moving-probe loss-charge dichotomy for Leray–Hopf dynamics. An optimized annular envelope now places far-low relative strain in a common finite A2/Leray budget; L5-54 bounds strict-high pairs in a sufficient amplitude corridor and excludes a generic instantaneous common-budget estimate by an actual smooth initial-data example. Time-integrated replenishment, near-active stress and episode packing remain open. No global regularity, finite-time breakdown, or certification claim is made.
+**Research edition · 6 December 2026 · L5-55.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results include scalar and geometric models, a sufficient coherence theorem for actual whole-space Navier–Stokes, and an exact moving-probe loss-charge dichotomy for Leray–Hopf dynamics. An optimized annular envelope now places far-low relative strain in a common finite A2/Leray budget; L5-54 bounds strict-high pairs in a sufficient amplitude corridor and excludes a generic instantaneous common-budget estimate by an actual smooth initial-data example. L5-55 supplies an exact heat-pair stock/renewal ledger and extends the snapshot to actual short-time evolution, excluding a homogeneous integrated estimate without initial stock. Transport-reduced renewal, stock accounting, near-active stress and episode packing remain open. No global regularity, finite-time breakdown, or certification claim is made.
 
 For the complete mathematical development, including the estimates, the smooth compression construction and their exact sources, read [Where does the compression go?](NS_CI_001_PACKET_DYNAMICS.md). This guide is its accessible companion, not a replacement for the full derivation.
 
@@ -376,6 +376,38 @@ Finite scalar checks are independently replayable. The real PDE theorem would re
 
 **First executable learning step:** Replay both scalar integrals, then reproduce the fixed fourth-moment / vanishing second-moment example and the cancellation of the escaping frequency against its residence time. For the research completion test see the next section.
 
+
+### The cost of renewing an interference pattern (L5-55)
+
+The L5-54 instantaneous example suggests that a high-frequency pair has its own short lifetime. L5-55 turns this into an exact accounting identity in the actual weak Navier–Stokes equation. Two remote interacting frequencies $k,\ell$ create a much lower resultant $k+\ell$. Their viscous decay relative to that compensated resultant is
+
+$$
+\omega=\nu(|k|^2+|\ell|^2-|k+\ell|^2).
+$$
+
+It is positive and comparable to $\nu K^2$ for a remote pair at frequency $K$. Divide the projected pair-force symbol by this rate. The resulting quantity $B_{pj}$ is the pair's heat-resolvent stock: what its signed stress would expend through linear viscous decay, measured by the observed bank. This division is well-defined on the remote-pair support; it does not require reversing heat flow on arbitrary data.
+
+Let $F_{pj}$ be the pair's actual force and $\mathcal R_{pj}$ its actual nonlinear renewal. The exact identity is
+
+$$
+\int_a^b F_{pj}\,dt
+=B_{pj}(a)-B_{pj}(b)+\int_a^b\mathcal R_{pj}\,dt.
+$$
+
+The initial stock, its remaining terminal value, and genuine nonlinear changes in the two inputs are now distinct entries. Under heat evolution alone the renewal term is zero. Under the full equation it contains the two pressure-projected shell sources, including transport that may not destroy coherence. At a strict-high endpoint the stock of a comparable pair divided by the initial observed amplitude is bounded by $Cc_0^2/R$. Thus each pair has a finite allowance, but summing an increasing number of pairs or counting the same pair again at every selector entry can consume it repeatedly. The renewal term is weighted by the input pair's own heat time. The exact identity is for fixed observation labels; a corrected response handles maximizing labels without asserting false signed telescoping along them.
+
+**Why the initial-stock entry is essential.** The earlier snapshot is now extended through an actual high-frequency viscous time. At viscosity one, take $K_h=\lambda^{5/4}$, $\varepsilon=\lambda/K_h$, and fixed large normalized overshoot $R$ with small fixed high-wave coefficient $\gamma$. A pair of opposite narrow caps evolves close to its heat reference: incompressibility suppresses its self-advection, and a Fourier norm stability estimate bounds all generated nonlinear modes by $C_R\varepsilon$ in high-frequency units. This proves the actual selector stays comparable to $\lambda$ throughout $I_\lambda=[0,K_h^{-2}]$. The high wave remains strictly subthreshold, yet its projected force points inward at every maximizing observation. The actual time integral satisfies
+
+$$
+\int_{I_\lambda}-\Re(\bar q\cdot F_{++})/A\,dt
+\ge c\gamma^2/R>0.
+$$
+
+At the same time, the integrated selector, dissipation and mixed common budgets all tend to zero as $\lambda$ grows. This proves that an estimate of destructive relative strict-high stress by those three integrated densities alone cannot hold uniformly on arbitrary such intervals. The envelope does not halve on this interval; the construction is not a counterexample to A2, and it does not establish repeated renewal on a single trajectory. It shows that the destructive contribution of already stored stress must be included in an accounting law.
+
+The [full derivation](NS_CI_001_PACKET_DYNAMICS.md#14-l5-55-the-heat-pair-transfer-ledger) supplies both the exact resolvent and the actual nonlinear short-time proof. The next task is to remove harmless coarse transport from the renewal term, control the remaining strain and triadic regeneration, and carry the stock across selector entries without paying repeatedly for the same initial resource. This is the precise stock-inclusive question still open.
+
+
 ## 8. First executable step
 
-Derive a heat-time-weighted paired-tail evolution estimate in the uncovered strict-high range. Account for regeneration by near-active interactions and the changing selector; distinguish initial decay from repeated replenishment. Near-active stress, migration outside the bank and episode packing remain open. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.
+Commute the heat-pair resolvent with coarse advection, isolate genuine strain and triadic renewal, and derive a stock-inclusive common-budget estimate or a precise separator. Account for selector re-entry without repeatedly paying the same stock. Near-active stress, migration outside the bank and episode packing remain open. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.
