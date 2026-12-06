@@ -126,3 +126,33 @@ def observe(law,site,label,t):
     Z=sum(out.values())
     if Z==0:raise ValueError("zero evidence")
     return Z,{key:v/Z for key,v in out.items()}
+
+def local_clock_kernel(w,aligned,phase,bits):
+    """One uniformly chosen internal physical bond opportunity in a square bilayer.
+    bits are physical occupations; transformed boundary spins fixed to phase.
+    Continuous-time generator is number_of_bonds*(kernel-I), not a scheduled reset.
+    """
+    m=w*w;bits=tuple(bits)
+    if type(w) is not int or w<1 or type(aligned) is not int or aligned<1 or phase not in (-1,1) or len(bits)!=2*m or any(b not in (0,1) for b in bits):
+        raise ValueError("invalid local state")
+    edges=[];bd=[]
+    for i in range(m):
+        a,b=divmod(i,w)
+        if a+1<w:edges.append((i,i+w))
+        if b+1<w:edges.append((i,i+1))
+        bd.append(int(a==0)+int(a==w-1)+int(b==0)+int(b==w-1))
+    physical=edges+[(i+m,j+m) for i,j in edges]+[(i,i+m) for i in range(m)]
+    def mass(x):
+        z=0
+        for layer in (0,1):
+            v=x[layer*m:(layer+1)*m];prefer=int((phase==1)==(layer==0))
+            z+=sum(v[i]==v[j] for i,j in edges)+sum(bd[i] for i in range(m) if v[i]==prefer)
+        return aligned**z
+    v=mass(bits);out={}
+    for i,j in physical:
+        other=list(bits);other[i],other[j]=other[j],other[i];other=tuple(other)
+        if other==bits:out[bits]=out.get(bits,F(0))+F(1,len(physical));continue
+        rate=F(mass(other),v+mass(other))/len(physical)
+        out[other]=out.get(other,F(0))+rate
+        out[bits]=out.get(bits,F(0))+F(1,len(physical))-rate
+    return out,len(physical)
