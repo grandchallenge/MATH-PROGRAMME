@@ -15,7 +15,7 @@ The campaign asks whether every relevant Leray–Hopf solution satisfies $\int_0
 
 ## Reader entry and prerequisites
 
-**Status:** open analytic estimate, conditional regularity interface only. **Audience:** graduate PDE students, analysts, formalization collaborators. **Time to first example:** 10 minutes. **Time to first fixture:** 10 minutes.
+**Status:** open analytic estimate, conditional regularity interface only. **Audience:** educated general readers, graduate PDE students, analysts, formalization collaborators. **Time to first example:** 10 minutes. **Time to first fixture:** 10 minutes.
 
 | Level | Concepts |
 | --- | --- |
@@ -62,13 +62,285 @@ Input $\alpha=1/3$; operation checks the elementary criterion $\int_0^1t^{-\beta
 
 **Finite-interval embedding.** For finite $T$, $\|f\|_{L^2(0,T)}\le T^{1/4}\|f\|_{L^4(0,T)}$. Hölder applied to $\int |f|^2\cdot1$ proves this. The reverse inference is not valid, as the edge example shows.
 
+
+## From the river to the critical scale
+
+**Research edition · 6 December 2026 · L5-56.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results include scalar and geometric models, a sufficient coherence theorem for actual whole-space Navier–Stokes, and an exact moving-probe loss-charge dichotomy for Leray–Hopf dynamics. An optimized annular envelope now places far-low relative strain in a common finite A2/Leray budget; L5-54 bounds strict-high pairs in a sufficient amplitude corridor and excludes a generic instantaneous common-budget estimate by an actual smooth initial-data example. L5-55 supplies an exact heat-pair stock/renewal ledger and extends the snapshot to actual short-time evolution, excluding a homogeneous integrated estimate without initial stock. L5-56 removes coarse advection from a convergent fixed remote-pair ledger and makes its entire coarse deformation summable under A2 and Leray. Uniform cubic renewal, stock accounting across banks, near-active stress and episode packing remain open. No global regularity, finite-time breakdown, or certification claim is made.
+
+For the complete mathematical development, including the estimates, the smooth compression construction and their exact sources, read [Where does the compression go?](NS_CI_001_PACKET_DYNAMICS.md). This guide is its accessible companion, not a replacement for the full derivation.
+
+### Why energy alone does not settle the matter
+
+Imagine a fixed amount of motion organized into progressively smaller whorls. Its kinetic energy need not increase, yet its gradients can grow. Viscosity opposes those gradients. The mathematical question is not simply whether viscosity acts, but whether the equation forces every potentially dangerous concentration to consume enough of a finite budget.
+
+The narrower active A2 investigation starts with an additional hypothesis: the time integral of the square of the dissipation wavenumber $\Lambda(t)$ is finite. Think of $\Lambda$ as the frequency marking the upper end of the potentially active part of the spectrum in the programme's threshold convention. A larger value corresponds to activity at a finer length scale. If one can show that every sufficiently dangerous episode consumes a fixed positive amount of $\int\Lambda^2\,dt$, and that the episodes can be selected without double counting, infinitely many such episodes are incompatible with this hypothesis.
+
+This is a restricted question, not the original universal critical-integrability theorem. A2 does not assert that the additional hypothesis always holds.
+
+### The packet and its moving frame
+
+Rather than follow every Fourier mode of the fluid at once, the active research examines a conditional model of a small oscillating packet transported across a shear. Two processes interact: the direction field moves and deforms the packet, while phase production creates oscillations. Viscosity damps those oscillations.
+
+Label the initial transverse position by $Z$ and its current position by $Y=\chi(s,Z)$. The Jacobian $J=\partial_Z\chi$ is the local ratio of current to initial length. A value below one means compression. If $F$ is the accumulated phase, $H=\partial_ZF$ measures how rapidly it changes with the original label. The actual scaled frequency in the moving physical coordinate is
+
+$$
+\xi=H/J.
+$$
+
+The squared amplitude $R=|A|^2$ decreases according to
+
+$$
+R_s=-2\xi^2 R.
+$$
+
+So two packets with the same original phase gradient may have quite different frequencies after deformation. The physical mass carried by a label is $JR\,dZ$, not just $R\,dZ$. This distinction is the heart of the latest result.
+
+The model is derived under smooth characteristic-frame, phase and residual hypotheses. It is not yet a general reduction of the three-dimensional unforced equation.
+
+### A ledger for compression (L5-44)
+
+A frequency moment is a weighted average of frequency powers: the second moment $Q_2$ measures squared frequency times mass, the fourth moment $Q_4$ weights the same mass by frequency to the fourth power. Their time integrals are denoted $D_2,D_4$.
+
+When the initial phase vanishes, the coupled equations yield an exact ledger:
+
+$$
+C_2^-=Q_2(S)+C_2^+-P_{\rm tot}+2D_4.
+$$
+
+Read the left side as accumulated compression weighted by the second-moment density. On the right, its effect can appear as terminal second-moment growth, compensating expansion, a signed phase source, or fourth-moment damping. Compression is accounted for, but no individual channel is forced to pay the desired physical selector cost. A balance identity is not yet a lower bound.
+
+### The first obstruction: large moment, small mass (L5-45)
+
+Put mass one millionth at frequency $\sqrt{1000}$ and the remaining mass at zero. The remote contribution to the fourth moment is one, but the second moment is only one thousandth. Moving the small mass farther out and reducing it appropriately keeps the fourth moment fixed while the second moment tends to zero.
+
+The exact abstract countermodel puts mass $L^{-4}$ at frequency $L$ and the rest at zero. Its fourth moment stays one, its second moment is $L^{-2}$, and every fixed frequency band away from zero eventually contains no mass. The failure is not a calculation error: high moments reward remote frequencies disproportionately. Nor is fourth-moment damping the same as the finite first-derivative dissipation budget of Leray–Hopf.
+
+### The first repair: control the sixth moment (L5-46)
+
+A sixth moment penalizes the distant tail even more strongly. With positive integrated fourth moment and uniformly bounded sixth moment, Cauchy–Schwarz gives
+
+$$
+D_4^2\le D_2D_6.
+$$
+
+Thus $D_4\ge d>0$ and $D_6\le K$ force $D_2\ge d^2/K$. With upper mass control, the protected proof then extracts a time set of positive measure and an annulus containing a fixed positive amount of mass. The proof gives explicit bounds, not just a qualitative compactness claim.
+
+Where might the required sixth-moment bound come from? The fourth-moment evolution supplies a sufficient weighted budget involving cubic compressive strain and squared phase-gradient production. This is a conditional result; neither that budget nor the physical transfer from scalar moments to active shells is automatically supplied by A2.
+
+### Why direction geometry helps, and why it is insufficient (L5-47)
+
+A vector whose length becomes very small can change direction abruptly, even when its components are smooth. But if the carrier is a nonvanishing trigonometric polynomial of finite degree $m$, its normalized direction $e=b/|b|$ cannot turn indefinitely around the sphere. Counting intersections with planes through the origin gives
+
+$$
+\int_0^{2\pi}|e'|\,dY\le2\pi m.
+$$
+
+Combining this with the angular-gradient identity gives a denominator-free weighted cubic-strain bound using $|b|^2$. An exact elliptically polarized periodic NSE shear shows that weaker powers of carrier amplitude cannot generally replace the square in this bound. The field's energy can stay bounded while its direction changes arbitrarily fast near a small amplitude.
+
+But the actual packet is not obliged to live where the carrier is strong. Its physical weight is $w=R\circ\chi^{-1}$, not $|b|^2$. The difference creates an occupation excess $\mathcal E_C$. Bounding that excess is an additional dynamical obligation, not a consequence of the geometric theorem.
+
+### Reversible compression changes the question (L5-48)
+
+If a spring is compressed and released repeatedly, the sum of the compression distances can become large while its actual displacement stays small. The same issue occurs in the moving packet: counting all instantaneous negative strain discards cancellation by expansion.
+
+The intrinsic amplitude law gives a better sufficient condition. Define the phase-amplification envelope
+
+$$
+\mathcal V(Z)=\sup_{s\le S}\frac{|H(s,Z)|^4}{J(s,Z)^3}.
+$$
+
+Because amplitude is only lost, the total sixth-moment damping plus the terminal fourth moment obeys
+
+$$
+Q_4(S)+2D_6\le\int R(0,Z)\mathcal V(Z)\,dZ.
+$$
+
+A smooth alternating compression–expansion scalar model makes the point exact. The instantaneous strain and occupation excess can diverge, while its frame tends to the identity, phase mixing stays nondegenerate and $D_6$ remains bounded. This shows why the absolute occupation budget is sufficient but not necessary. It is a model counterexample, not an actual selected whole-space NSE trajectory.
+
+### A more serious obstruction: coupled escape (L5-49)
+
+The previous abstract distribution could have been dismissed as impossible under packet dynamics. L5-49 answers that objection within the scalar frame equations.
+
+First, generate a small phase gradient of order $\varepsilon$ on a fixed interval of labels. Then compress that interval until the Jacobian is of order $\varepsilon^2$. The resulting frequency is of order $\varepsilon^{-1}$, while the physical interval has shrunk by $\varepsilon^2$. A plateau lasting $\varepsilon^2$ in critical time is short enough that the amplitude remains bounded below.
+
+The following table gives the scaling of the exact construction, not measurements from a simulation.
+
+| Quantity | Behaviour |
+| --- | --- |
+| Jacobian on the compressed labels | $\varepsilon^2$ |
+| Local scaled frequency | order $\varepsilon^{-1}$ |
+| Physical length carrying that frequency | order $\varepsilon^2$ |
+| Time spent on the initial damping plateau | $\varepsilon^2$ |
+| Integrated fourth moment | bounded above and away from zero |
+| Integrated sixth moment | diverges |
+| Integrated second moment | tends to zero |
+| Mass in any fixed annulus away from zero | tends to zero |
+
+The smooth construction has bounded transport speed and a small phase source. The velocity gradients and inverse frame derivatives need not remain uniformly bounded. The protected proof also transfers the obstruction to a diagonal family of scalar advection-diffusion equations, first taking the semiclassical limit in a fixed smooth frame and then selecting a sequence as compression increases. It does **not** prove a uniform transfer theorem for all degenerating frames.
+
+**What we learned:** positive fourth-moment damping does not by itself force fixed-band mass, even under the coupled scalar evolution. That proposed inference is closed. What we have not learned is whether selected whole-space NSE can realize this geometry, or whether the escaping frequencies themselves incur the required physical charge.
+
+### Follow the escaping scale instead
+
+There is a possible way forward. If $N$ is the base frequency, $h$ is the small critical-scale parameter and $\nu$ is viscosity, the L5-49 scaling suggests the escaping frequency and its duration are
+
+$$
+\lambda_{\rm escape}\asymp\frac{N}{h\varepsilon},
+\qquad
+\Delta t\asymp\frac{h^2\varepsilon^2}{\nu N^2}.
+$$
+
+Doubling frequency and quartering residence time leave the squared-frequency cost unchanged. Indeed,
+
+$$
+\lambda_{\rm escape}^2\Delta t\asymp\frac1\nu.
+$$
+
+But this becomes a genuine selector cost only if an actual physical frequency shell exceeds its viscous-scale amplitude threshold. As compression increases, the available mass decreases and the possible number of Fourier modes increases. An amplitude threshold cannot be inferred just from the frequency or its fourth moment.
+
+The L5-49 next step was therefore **variable-scale reconstruction**: prove a mass-to-amplitude estimate at the actual escaping frequency, retain the time-set and scale dependence, and derive the physical threshold without presupposing it. Then resolve the selected whole-space extraction and the selection of distinct episodes needed to use the finite budget. L5-50 now supplies that reconstruction within the specified scalar corridor, as explained next; the selected whole-space bridge remains open.
+
+### Recover the coherent wave (L5-50)
+
+The amplitude question has now been answered in a specified scalar model and parameter regime. A compressed region may have a very small contribution to total energy while retaining substantial amplitude at its own location. The distinction is like a thin, sharply focused beam: less total illuminated area need not mean a weaker intensity at its centre.
+
+Counting individual Fourier coefficients loses that information. Instead, use a smooth filter which retains the entire escaping frequency band. The filter reassembles the oscillations of a coherent packet.
+
+Let $U_h=a e^{-if/h}$ be the scalar wave formed from the accumulated phase $f$ and surviving amplitude $a$. For the exact prescribed L5-49 scalar equation, L5-50 proves a uniform approximation estimate
+
+$$
+\|\Phi_h-U_h\|_\infty
+\le C(h\varepsilon^{-7}+h^2\varepsilon^{-12}).
+$$
+
+The filter $T_{h\varepsilon}$ selects transverse frequencies of order $(h\varepsilon)^{-1}$. Its action on the coherent wave is close to multiplication by the filter's value at the local scaled frequency $-\varepsilon f_Y$. On the compressed region this frequency lies in the passband and $a\ge e^{-3}$. If $h\le c_*\varepsilon^7$, for a sufficiently small fixed constant, the actual scalar solution therefore satisfies
+
+$$
+|T_{h\varepsilon}\Phi_h|\ge e^{-3}/2
+$$
+
+throughout the damping plateau on the compressed arc. The bound does not shrink with the size of the compressed region. The seventh-power condition is sufficient, not asserted necessary.
+
+For the explicitly reconstructed periodic carrier of amplitude $A_{\rm car}=\nu N R_{\rm car}$, only a bounded number of physical frequency shells intersect the filter. At least one of them retains amplitude of order $A_{\rm car}$, at frequency of order $N/(h\varepsilon)$. When $R_{\rm car}\ge h^{-3}$, the ratio to the viscous threshold scale is at least a fixed multiple of $\varepsilon/h^2$; it exceeds the activation threshold within the sufficient corridor. The plateau then incurs a scale-independent selector charge of at least $c/\nu$.
+
+**What has changed:** the variable-scale charge is no longer merely a dimensional suggestion. It is proved for this scalar equation and the explicit periodic reconstructed field. **What has not changed:** this field is not proved to be a selected whole-space unforced NSE solution. The actual three-dimensional dynamics must supply the coherent phase, surviving amplitude, and small projection errors. Otherwise destructive interference or unresolved scales can obstruct the transfer.
+
+For the full derivative estimates, filter proof, and physical threshold calculation, see [L5-50 in the mathematical development](NS_CI_001_PACKET_DYNAMICS.md#9-l5-50-recover-the-wave-rather-than-count-its-coefficients).
+
+### Can the actual fluid retain coherence? (L5-51)
+
+L5-50 recovered the amplitude of a prescribed compressed wave. L5-51 takes a different step: it proves persistence of an initially coherent high-frequency component under the actual unforced whole-space Navier–Stokes equation, accounting for all newly generated nonlinear modes.
+
+Two distinct geometries suppress self-interaction. First, if the wavevectors point in nearly the same or opposite directions, incompressibility makes the velocity nearly perpendicular to the directions of oscillation. Second, if vorticity is nearly a common signed multiple of velocity, the nonlinear force is largely a gradient absorbed into pressure. This second geometry is associated with common helicity and nearly Beltrami fields; it need not have a narrow angular direction.
+
+At a normalized target frequency, suppose the coherent component has amplitude $R$, its Fourier absolute-integral norm is at most $MR$, its spectral width is $\delta$, and the remaining velocity has Fourier norm at most $\eta R$. In either geometry the projected nonlinear forcing of the heat-evolving coherent reference is at most $C_M\delta R^2$. A stability estimate for the exact nonlinear equation proves that a sufficient condition for small interference over one viscous time is
+
+$$
+\delta+\eta\le c_M e^{-B_MR^2}.
+$$
+
+This is an initial-snapshot condition, not an assumption about the future evolution. It is restrictive and conservative; its optimality is not asserted. Under it, the actual solution retains a physical shell whose amplitude is comparable to the initial coherent amplitude. For large enough normalized amplitude, the selector remains activated at a frequency comparable to $\lambda$ for a physical time $1/(\nu\lambda^2)$. Thus the actual solution incurs the charge
+
+$$
+\int_0^{1/(\nu\lambda^2)}\Lambda(t)^2\,dt\ge c/\nu.
+$$
+
+The proof includes smooth, finite-energy whole-space examples satisfying uniform energy and dissipation budgets. This is not simply a periodic shear or an infinite plane wave. It does not show that the escaping packet forms in actual NSE, or that arbitrary selected packets have this global spectral coherence. A local wave may coexist with many other strong components, even if it is coherent at its own location.
+
+The central problem has therefore sharpened. **Can we replace the small global interference condition by a local, signed interference bound along a moving frequency probe?** Transport by lower modes should not be counted as destruction of the packet. Distortion and destructive interference must either be controlled, or shown to incur another physical charge. The [full mathematical development](NS_CI_001_PACKET_DYNAMICS.md#10-l5-51-coherence-in-the-actual-whole-space-equation) explains the two geometric mechanisms, the nonlinear stability proof, and this remaining selection problem.
+
+### Follow the wave rather than watch a fixed point (L5-52)
+
+A strong wave can pass a stationary observer and appear to vanish. Ordinary viscous decay can also be confused with interference. L5-52 creates an observer that moves with the far-low velocity and compensates for the linear viscous attenuation of a fixed frequency band. The compensation acts only within a smooth annular filter and over one viscous time, so its norm is uniformly bounded.
+
+Let $C(t)$ be the signed amplitude registered by the observer, initially $A>0$. The moving centre is $X(t)$ and the probe $\phi_\lambda(t,x)$ is divergence-free. Directly from the weak Navier–Stokes equation,
+
+$$
+C'(t)=\int (u-\dot X)\otimes(u-\dot X):\nabla\phi_\lambda\,dx.
+$$
+
+Pressure, uniform transport and linear diffusion no longer appear as independent loss terms. Low-frequency interactions whose combined frequencies cannot reach the observed band cancel exactly. What remains is a signed nonlinear stress, containing at least one velocity component with frequency comparable to or greater than the observed frequency.
+
+Call the local root-mean-square amplitudes of this high component and the intermediate-frequency component $B_H$ and $B_M$. Their weights decay away from the moving observer over a distance of order $\lambda^{-1}$. With a suitable far-low cutoff justified by the energy bound, the actual equation forces one of two outcomes for a sufficiently large normalized initial amplitude $R=A/(\nu\lambda)$:
+
+- If the readout remains above half its initial value for one viscous time $1/(\nu\lambda^2)$, an actual physical shell stays activated and the selector charge is at least $c/\nu$.
+- If the readout first falls to half its initial value at $t_1$, the mixed stress charge satisfies
+
+$$
+K([t_0,t_1])=
+\int_{t_0}^{t_1}B_H(B_H+B_M)\,dt\ge c\nu R.
+$$
+
+The second cost is independent of the length scale when the normalized amplitude is held fixed. This is a necessary charge for loss of this observation, not necessarily the destruction of the entire wave. Its phase or polarization might have rotated, or it might have transferred to another frequency or location.
+
+**What has changed:** no global Fourier alignment or small residual is required for this alternative. The exact equation supplies the stress identity and a quantitative loss charge. **What remains open:** the new stress charge is not known to be summable from the A2 and Leray budgets. The global dissipation estimate still allows it to become large at increasingly fine scales, and invoking finiteness of the very critical integral we seek would be circular.
+
+The [full mathematical development](NS_CI_001_PACKET_DYNAMICS.md#11-l5-52-a-moving-probe-for-the-actual-nonlinear-stress) gives the weak-equation justification, spectral cancellation, cutoff choice and budget comparison. The next challenge is to distinguish harmless changes of the observer's readout from genuinely destructive interference, and control or charge the latter across selected episodes.
+
+### Observe amplitude, not just a signed coordinate (L5-53)
+
+A wave can rotate its phase or polarization without becoming weaker. Instead of following a single signed reading, L5-53 takes the magnitude of a complex vector response (both oscillation quadratures) and maximizes over position, orientation and comparable frequencies. Call the resulting envelope $\mathcal A_\lambda(t)$. A common phase change, a norm-preserving output polarization rotation, or a rigid translation of the field does not by itself reduce this envelope. It can still decrease when activity migrates outside its frequency bank; it is not an invariant of every possible change of wave structure.
+
+At a maximizing observation, with $q=Z/|Z|$ the unit complex response, the weak Navier–Stokes equation gives the exact radial derivative $\mathcal A_\lambda'=\Re(\bar q\cdot F)$, where $F$ is the pressure-projected nonlinear force after heat compensation. Uniform transport and tangential rotations have zero radial contribution. The argument does not require a differentiable maximizing trajectory.
+
+The low-low stress vanishes by frequency support. A genuinely far-low velocity can interact with the observed band only through a partner at a comparable frequency. Call the maximum amplitude of that wider guard band $G$. The remaining far-low contribution to relative amplitude loss is bounded by $CLG/\mathcal A_\lambda$, where $L$ is the supremum of its spatial gradient. Instead of assuming $G$ is small, choose the low-frequency cutoff adaptively:
+
+$$
+\theta=\frac{\mathcal A_\lambda}{\mathcal A_\lambda+G},
+\qquad
+\mu=\min\left(\frac{\lambda}{64},(\theta\Lambda)^{2/3}\right).
+$$
+
+The frequency units are those of the earlier far-low hierarchy. A smaller cutoff reduces the strain estimate but enlarges the intermediate band. With $D=\nu\|\nabla u\|_2^2$, the adaptive choice yields
+
+$$
+\frac{LG}{\mathcal A_\lambda}\le C\nu^{-1/2}\Lambda D^{1/2}.
+$$
+
+This right side is integrable under the A2 assumption and the Leray dissipation budget by Cauchy–Schwarz, uniformly in the observed frequency. No derivative of the cutoff or selector is used. The improvement is important: far-low deformation cannot repeatedly halve the optimized readout on disjoint episodes without spending a finite common budget.
+
+If the envelope stays above half its initial value for one viscous time, the usual scale-independent selector charge applies. If it halves, the exact logarithmic loss is $\log 2$. It must be funded either by a fixed positive share of the integrable far-low budget or by the remaining mixed stress charge of size at least $c\nu R$. The latter is still uncontrolled. We have not proved that disjoint selected episodes can be packed, or that transfers outside the bank are harmless or costly.
+
+The [full derivation](NS_CI_001_PACKET_DYNAMICS.md#12-l5-53-an-adaptive-coherence-envelope) explains the exact support cancellation, weak-equation maximum derivative and adaptive guard estimate. The next step is to separate the remaining near-active interactions from paired strict-high tails and seek a signed loss or scale-transfer budget.
+
+### Two small waves can make a large slow beat (L5-54)
+
+Strict-high shells are those above the actual dissipation selector, with amplitudes below their own viscous threshold. This is a relative restriction: a very fine wave may still have a large absolute amplitude. Two fine waves with nearly opposite wavevectors can create stress at the much coarser observed scale. They are like two close musical frequencies whose product produces a slow beat; the analogy describes frequency addition, not acoustic fluid dynamics.
+
+L5-54 separates the strict-high pairs at a frequency $K$. Below it, the geometric sum of threshold bounds controls the force. Far above it, any contributing pair must consist of comparable frequencies, and their gradient energy controls the projected force. Before the observed envelope halves, the relative contribution obeys
+
+$$
+\frac{|\Re(\bar q\cdot F_{++})|}{A}
+\le C\left(\frac{c_0^2\nu K^2}{R}
++\frac{\lambda^3D}{\nu^2 RK^2}\right).
+$$
+
+Here $\lambda$ is the observed frequency, $A$ its surviving envelope, $R$ its initial normalized overshoot, $D$ the physical dissipation density, and $F_{++}$ the pressure-projected stress of two strict-high factors. Choosing $K$ proportional to $\sqrt R\,\Lambda$ makes the near contribution summable from A2. The remote contribution is also summable if $R^2\Lambda^2\ge\lambda^3$ in fixed frequency units. This is a sufficient amplitude corridor, not a consequence of activation. Outside it there is an intermediate range of pairs not yet controlled by those budgets.
+
+To test whether a stronger instantaneous bound is possible, the proof constructs actual smooth divergence-free finite-energy initial fields for the unforced whole-space equation. The observed component has amplitude $R\lambda$ at fixed large $R$ and viscosity one. The high packet has a carrier frequency $K_h=\lambda^{5/4}$, with small enough amplitude relative to that frequency that every high shell is strictly below threshold. Its two opposite modulated Fourier caps produce a slow beat that points directly against the observed complex response at every maximizing bank observation. The relative destructive force grows at least as $\lambda^{5/2}$, whereas $\Lambda^2$, $D$ and $\Lambda D^{1/2}$ grow at most as $\lambda^2$; the initial energy is bounded.
+
+This excludes a uniform **instantaneous** common-budget estimate for the whole strict-high stress. Unlike earlier scalar ledgers, the construction is genuine initial data for a classical Navier–Stokes solution. But it is not a time-integrated counterexample. Its high wave has a much shorter viscous time $K_h^{-2}$ than the observed wave's time $\lambda^{-2}$. A force of order $K_h^2/R$ lasting only its own viscous time would cost order $1/R$; this is a scaling observation, not yet a bound on the actual nonlinear evolution.
+
+The next challenge is therefore to track the lifetime and replenishment of high-frequency pairs. If the original pair decays, can we charge its effect once? If new pairs regenerate it, must that renewal consume another controlled resource? The [full derivation](NS_CI_001_PACKET_DYNAMICS.md#13-l5-54-the-strict-high-interference-gap) gives the precise stress split, sufficient corridor and signed initial-data calculation. Near-active interactions and episode packing also remain open.
+
+
+
+
+
+
+
+
+
+For the exact hypotheses and derivations, including the finite positive-time reconstruction constants, the angular-length proof, the signed envelope, and the smooth escape construction, continue to [Where does the compression go?](NS_CI_001_PACKET_DYNAMICS.md).
+
+
 ## 5. Theorem-spine location
 
 Authority is `DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md`; LIVE state is tracker #55. The MATHCERT qualification is interface-only and leaves the analytic predicates and continuation bridge obligations explicit.
 
 ## 6. Debt audit
 
-Open debt includes the direct critical-integral estimate, any required weak–strong uniqueness/correspondence interfaces for the exact target class, and source-normalized closure of imported analytic predicates used downstream.
+Open debt includes the restricted A2 estimate, selected whole-space packet extraction, control of expansion and signed phase production, uniform finite $h$ moment transfer, actual LP threshold reconstruction at fixed or escaping scales, non-overlapping episode selection, and the continuation/correspondence interfaces for the exact target class. The universal critical-integral estimate remains open.
 
 ## 7. Claim boundary
 
@@ -88,11 +360,11 @@ No regularity theorem, universal critical-integrability theorem, undecidability 
 
 Finite scalar checks are independently replayable. The real PDE theorem would require a source-normalized analytic proof of the critical estimate and its continuation/correspondence bridge, followed by independent review—not a finite simulation.
 
-`scalar exponent fixture → Hölder lemma → critical scaling → L5 PDE-specific estimate [OPEN] → continuation theorem → Cert handoff`
+`scalar exponent fixture → critical scaling → conditional packet model → moment ledger → fixed-band tightness OR coherent variable-scale charge and whole-space persistence [CONDITIONAL] → selected NSE and packing [OPEN] → A2 [OPEN] → continuation / Cert handoff`
 
 ## Trust quartet
 
-**Proved:** the elementary embedding. **Checked:** the scalar exponent fixture. **Open:** universal critical integrability for the true viscous equation. **External verification:** imported analytic continuation/weak–strong theorems and any proposed nonlinear estimate.
+**Proved within stated models:** the elementary embedding, moment identities, conditional reconstruction inequalities, geometric angular bound and scalar escape obstruction. **Checked:** scalar exponent fixture; exact proof packages admitted through protected MATHSOLVE review and repository checks. **Open:** the selected whole-space PDE bridge, A2 and universal critical integrability. **External verification:** imported analytic continuation/weak–strong theorems and any promoted nonlinear estimate.
 
 ## Bibliography and source audit
 
@@ -102,8 +374,91 @@ Finite scalar checks are independently replayable. The real PDE theorem would re
 | [Campaign tracker #55](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) | LIVE routing | Mutable, not proof authority |
 | Primary LPS and Leray–Hopf results (source ledger in master plan) | Imported continuation and regularity tools | Must preserve source hypotheses |
 
-**First executable step / completion test:** Replay both scalar integrals and produce an exact restricted L5 estimate statement naming the missing PDE-specific term without asserting it has been proved.
+**First executable learning step:** Replay both scalar integrals, then reproduce the fixed fourth-moment / vanishing second-moment example and the cancellation of the escaping frequency against its residence time. For the research completion test see the next section.
+
+
+### The cost of renewing an interference pattern (L5-55)
+
+The L5-54 instantaneous example suggests that a high-frequency pair has its own short lifetime. L5-55 turns this into an exact accounting identity in the actual weak Navier–Stokes equation. Two remote interacting frequencies $k,\ell$ create a much lower resultant $k+\ell$. Their viscous decay relative to that compensated resultant is
+
+$$
+\omega=\nu(|k|^2+|\ell|^2-|k+\ell|^2).
+$$
+
+It is positive and comparable to $\nu K^2$ for a remote pair at frequency $K$. Divide the projected pair-force symbol by this rate. The resulting quantity $B_{pj}$ is the pair's heat-resolvent stock: what its signed stress would expend through linear viscous decay, measured by the observed bank. This division is well-defined on the remote-pair support; it does not require reversing heat flow on arbitrary data.
+
+Let $F_{pj}$ be the pair's actual force and $\mathcal R_{pj}$ its actual nonlinear renewal. The exact identity is
+
+$$
+\int_a^b F_{pj}\,dt
+=B_{pj}(a)-B_{pj}(b)+\int_a^b\mathcal R_{pj}\,dt.
+$$
+
+The initial stock, its remaining terminal value, and genuine nonlinear changes in the two inputs are now distinct entries. Under heat evolution alone the renewal term is zero. Under the full equation it contains the two pressure-projected shell sources, including transport that may not destroy coherence. At a strict-high endpoint the stock of a comparable pair divided by the initial observed amplitude is bounded by $Cc_0^2/R$. Thus each pair has a finite allowance, but summing an increasing number of pairs or counting the same pair again at every selector entry can consume it repeatedly. The renewal term is weighted by the input pair's own heat time. The exact identity is for fixed observation labels; a corrected response handles maximizing labels without asserting false signed telescoping along them.
+
+**Why the initial-stock entry is essential.** The earlier snapshot is now extended through an actual high-frequency viscous time. At viscosity one, take $K_h=\lambda^{5/4}$, $\varepsilon=\lambda/K_h$, and fixed large normalized overshoot $R$ with small fixed high-wave coefficient $\gamma$. A pair of opposite narrow caps evolves close to its heat reference: incompressibility suppresses its self-advection, and a Fourier norm stability estimate bounds all generated nonlinear modes by $C_R\varepsilon$ in high-frequency units. This proves the actual selector stays comparable to $\lambda$ throughout $I_\lambda=[0,K_h^{-2}]$. The high wave remains strictly subthreshold, yet its projected force points inward at every maximizing observation. The actual time integral satisfies
+
+$$
+\int_{I_\lambda}-\Re(\bar q\cdot F_{++})/A\,dt
+\ge c\gamma^2/R>0.
+$$
+
+At the same time, the integrated selector, dissipation and mixed common budgets all tend to zero as $\lambda$ grows. This proves that an estimate of destructive relative strict-high stress by those three integrated densities alone cannot hold uniformly on arbitrary such intervals. The envelope does not halve on this interval; the construction is not a counterexample to A2, and it does not establish repeated renewal on a single trajectory. It shows that the destructive contribution of already stored stress must be included in an accounting law.
+
+The [full derivation](NS_CI_001_PACKET_DYNAMICS.md#14-l5-55-the-heat-pair-transfer-ledger) supplies both the exact resolvent and the actual nonlinear short-time proof. The next task is to remove harmless coarse transport from the renewal term, control the remaining strain and triadic regeneration, and carry the stock across selector entries without paying repeatedly for the same initial resource. This is the precise stock-inclusive question still open.
+
+
+
+### Follow the stock with the fluid (L5-56)
+
+An existing interference pattern can travel without being regenerated. The previous pair ledger distinguished initial stock and nonlinear renewal, but its nonlinear source still contained this transport. L5-56 follows the stock with a divergence-free coarse velocity $v=S_\mu u$. Its material derivative is $\mathscr D_v=\partial_t+v\cdot\nabla$.
+
+For a remote pair at frequency $K$, observed near frequency $\lambda$, the bilinear heat-pair resolvent has a transport commutator. It measures the difference between transporting the output and transporting both inputs:
+
+$$
+\mathcal C_v(B;a,b)=v\cdot\nabla B(a,b)-B(v\cdot\nabla a,b)-B(a,v\cdot\nabla b).
+$$
+
+The proof expands the heat integral into three ordinary convolution commutators. For each one the transport velocity appears only as the difference between two spatial points, bounded by its Lipschitz constant times their separation. Thus
+
+$$
+\|\mathcal C_v(B_{pj};a,b)\|_\infty
+\le \frac{C\lambda}{\nu K^2}\|\nabla v\|_\infty\|a\|_\infty\|b\|_\infty.
+$$
+
+Uniform translation cancels exactly, and the high-frequency viscous weight is retained. There is no extra factor proportional to the ratio of the high and observed frequencies. A corresponding estimate using the two input energies permits summation over infinitely many fixed comparable remote pairs at one output scale.
+
+The actual shell equation, split into the coarse velocity $v$ and remaining velocity $w=u-v$, now yields
+
+$$
+\mathscr D_v B_{pj}=-F_{pj}+V_{pj}+W_{pj}.
+$$
+
+Here $V_{pj}$ contains coarse deformation and the commutator, while $W_{pj}$ contains the heat-weighted nonlinear interactions of $w$ against itself. The latter may include transport by frequencies above the coarse cutoff; it is not yet a complete measure of genuine destruction.
+
+Fix a set $\Sigma$ of remote pairs throughout the observation interval, rather than repeatedly entering and leaving the set according to the instantaneous selector. The energy bound controls the convergence of its signed stock, and the Leray dissipation bound gives time integrability of its cubic source at this fixed observed frequency. The corrected response $Z_{\rm corr}=Z+B_\Sigma$ has material derivative
+
+$$
+\mathscr D_v Z_{\rm corr}
+=(F_w-F_\Sigma)+W_\Sigma+(E_{\rm out}+V_\Sigma).
+$$
+
+The terms in parentheses at the end are the entire coarse deformation of the corrected response. The other terms represent omitted interactions and above-cutoff renewal. This identity holds for actual Leray–Hopf solutions, not just a smooth model of a wavepacket.
+
+Let $A_0$ be the initial observed amplitude, $G$ the guard-band velocity amplitude and $S$ a positive energy-based majorant of the fixed-pair stock. As in L5-53, an adaptive coarse cutoff with $\theta=A_0/(A_0+G+S)$ and $\mu=\min(\lambda/64,(\theta\Lambda)^{2/3})$ in fixed frequency units gives
+
+$$
+\frac{\|E_{\rm out}+V_\Sigma\|_{\rm bank}}{A_0}
+\le C\nu^{-1/2}\Lambda D^{1/2}.
+$$
+
+The right side is integrable from A2 and Leray, independently of the number of remote pairs, their separation from the output scale and the stock-to-amplitude ratio. This is stronger than the previous bound on deformation of the uncorrected observer. The trade-off is that the cutoff can shrink and leave additional interactions in the residual.
+
+The stock is now transported rather than repeatedly initialized. On the same bank, fixed pair set and flow, the signed endpoint terms telescope across adjacent intervals. Different observation scales or maximizing points do not automatically share a single stock account. Nor does fixing the pair set prove that each pair stays strictly above the selector. The cubic source is integrable for a fixed scale, but that bound grows with the observation frequency; we still need uniform control across selected episodes.
+
+The [full mathematical development](NS_CI_001_PACKET_DYNAMICS.md#15-l5-56-transport-reduced-pair-renewal) supplies the commutator proof, weak-equation convergence and common budget. The next target is to distinguish strict-high self-renewal from near-active replenishment and test whether the former can be absorbed into viscous stock expenditure. The latter must be charged without counting a transfer twice. Stock across different banks, the remaining interactions and episode packing are still open.
+
 
 ## 8. First executable step
 
-Continue the L5 lane only with an equation-specific estimate that survives the existing false-proof controls. Do not reopen L4 or elevate WP06 evidence without a new protected bridge theorem.
+Separate strict-high self-renewal from near-active replenishment in the transport-reduced cubic source. Test absorption into a positive viscous stock-expenditure ledger or derive a precise separator. Carry stock across banks without repeatedly paying for the same resource. Above-cutoff transport, near-active stress, migration and episode packing remain open. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.

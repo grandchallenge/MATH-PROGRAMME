@@ -1692,7 +1692,7 @@ To inspect the research evidence rather than the illustrations, follow the prote
 
 ## 50. The actual local covariance and stabilizer
 
-The downstream analytic bridge now has a source-locked conventional reconstruction of the normalized quotient measure, frame-independent tensor factorization, nonzero K-finite test selection, multiplicity-one scalar transfer, explicit stabilizer coordinate chart and character cancellation. See [PR #659](https://github.com/grandchallenge/MATHFORGE/pull/659) and [PR #660](https://github.com/grandchallenge/MATHFORGE/pull/660), and the [illustrated proof guide](rh_a26_why_the_proof_works.md#b-continued-why-the-local-integrals-share-the-same-normalization) for the derivations.
+The downstream analytic bridge now has a source-locked conventional reconstruction of the normalized quotient measure, frame-independent tensor factorization, nonzero K-finite test selection, scalar transfer conditional on multiplicity one, explicit stabilizer coordinate chart and character cancellation. See [PR #659](https://github.com/grandchallenge/MATHFORGE/pull/659) and [PR #660](https://github.com/grandchallenge/MATHFORGE/pull/660), and the [illustrated proof guide](rh_a26_why_the_proof_works.md#b-continued-why-the-local-integrals-share-the-same-normalization) for the derivations.
 
 These are bounded mathematical implications under their identified hypotheses. In particular, choosing a normalized coefficient is not evidence of its nonvanishing, and equality of totalized Bochner integrals is not evidence of absolute convergence. The next independent analytic obligations are the genuine positive mass and smooth-density leaves, bounded orbit maps, cutoff convergence, coefficient-cap and the analytic inputs to slab summability, followed by the arithmetic generic and nongeneric interaction estimates. No specialist certification is asserted.
 
@@ -1736,7 +1736,7 @@ $$
 
 The Cayley gap requirement supplies this inequality with slack. Positive compact averaging avoids a dimension loss. Weighted packet integrability follows by nonnegative unfolding, and the squared norm estimate additionally uses the chart bound. Compact reproduction and the local convolution scalar reduction are reconstructed conditionally; the latter uses Schur idempotence and justified Fubini to show a nonzero reproduction scalar is one. The multiplicity estimate has exponent $4n^2$, absorbed by $N_1$ in the actual signature. Integrating it requires the arithmetic section and its bounded stabilizer integral, not just a pointwise majorant.
 
-Remaining premises are the identification of PsiM with the actual lowest-K coefficient, BesselNVGap, BesselOfW and BesselMultOne, ABound and packet interchange, and LatCount, OmCover and SinfSection. Uniform quantitative row bounds and the later headline chain remain open. The reconstructed implications do not establish unconditional weighted decay or FoldOK. No new original-source kernel replay or certification is claimed.
+The original premises included coefficient identification, BesselNVGap, BesselOfW and BesselMultOne, ABound and packet interchange, and LatCount, OmCover and SinfSection. Subsequent sections reconstruct coefficient identification and BesselNVGap; section 63 reconstructs ABound and packet interchange. Section 64 reconstructs Bessel-map identification of the given function in the actual large-gap setting. Independent multiplicity one and arithmetic section obligations remain. Uniform quantitative row bounds and the later headline chain remain open. The reconstructed implications do not establish unconditional weighted decay or FoldOK. No new original-source kernel replay or certification is claimed.
 
 ## 54. Identifying the coefficient through lowest-K rigidity
 
@@ -1783,6 +1783,485 @@ The cutoff is removed by monotone convergence, not by assuming a derivative tail
 
 The regular representation is strongly continuous. A finite-interval fundamental-theorem-of-calculus identity and Fubini identify the translated scalar derivative with its Hilbert-space norm derivative. In a smooth local retraction to the matrix group, the differential is a finite sum of translated derivative functions with smooth matrix coefficients. Iterating this norm argument proves smoothness of the actual regular orbit. Applying it to the scalar coefficients of PsiM still requires their Casimir eigenfunction identity and the specified smoothness/equivariance inputs. Those are the next independent reconstruction obligations. No new original Lean replay or certification is claimed.
 
-**Present mathematical boundary:** `RH_A26_PSIM_DIFFERENTIAL_CASIMIR_IDENTITY_OPEN`.
+## 58. The actual differential Casimir and normalized coefficient identification
+
+[PR #672](https://github.com/grandchallenge/MATHFORGE/pull/672) reconstructs PhiCas, CasLPsM, PsMInfNhd, PsiMLocal and LholClmEventually with 33 archive-matched files. The triangular principal-minor scaling law gives diagonal left derivatives $-\mu_a\Phi_\mu$ and annihilation by strictly lower triangular generators. Left holomorphic differentiation has the negative matrix bracket. The second-order terms therefore sum to $\|\mu\|^2-2\langle\mu,\rho\rangle=\|\lambda\|^2-\|\rho\|^2$. Conjugation preserves the trace-dual Casimir tensor. Differentiation under the compact integral is justified uniformly on a small complex ball avoiding all minor zeros.
+
+The compact infinitesimal covariance requires more than conjugation invariance. For a Hermitian block matrix $A$, write $B=k^{-1}Ak$ and $D=B_{\mathrm{lower}}-B_{\mathrm{upper}}$. Triangular scaling contributes $-2\sum_a\mu_a B_{aa}$, while the anticommutator with the highest-weight projection contributes $2\sum_a\Lambda_a B_{aa}$. The variable-coefficient compact divergence contributes $-4\sum_a(\rho_C)_aB_{aa}$. Their exact cancellation uses $\mu-\Lambda=2\rho_C$. Haar integration kills this divergence. The resulting differential identities extend to a complex neighborhood by the one-variable identity theorem along Hermitian lines. A short compact exponential path and central signature symmetry give the local formula $\Psi_M(g)=\tau(k_0)S(g^{-1}k_0)$. Two right derivatives become two negative left derivatives, giving the required differential Casimir on the group. Schur averaging gives $\Psi_M(1)=I$ and polar covariance gives bi-compact equivariance.
+
+In the actual large-gap regime the sufficient Haar growth bound of #664 supplies the integrability used by #670. The latter gives the smooth regular datum, #668 supplies the same Casimir on the actual discrete series, #667 supplies the rigidity estimate, and #665 identifies the normalized compression $j^*\sigma(g)j=\Psi_M(g)$. The coefficient bridge is thereby reconstructed in that regime, using standard compact highest-weight and Lie/Haar facts. No sharper general Haar threshold, original-source recompilation or certification is claimed. The actual Bessel nonvanishing, uniqueness, chart and arithmetic estimates remain open.
+
+## 59. The phase-corrected Gaussian Bessel seed
+
+[PR #677](https://github.com/grandchallenge/MATHFORGE/pull/677) reconstructs the seed and conditional transmission from 42 archive-matched source files. The affine weight family $\Lambda_t=td+\Lambda_0$ has eventually increasing cross-sign gaps, while its first $k$ compact weights stay fixed. A signed Vandermonde frame realizes the character phase $\psi_t(\exp Y)=\exp(t\,\mathrm{tr}(DPYP^{-1}))$. The polynomial nilpotent exponential chart has Haar Jacobian one, and the coefficient decay bounds the phase-corrected integrand by $(1+\|Y\|^2)^{-\gamma t}$ for fixed $\gamma>0$.
+
+The signed Casimir identity bounds the noncompact lowering norms independently of $t$. The centered infinitesimal action has an $O(\sqrt t)$ bound. Moving the complementary root directions across the coefficient by the signed adjoint relation gives an ODE whose scalar phase is $\sqrt t\,\ell(M)$ and whose linear correction is $s\,\ell([M,M_-])$. The integrating factor yields the complex Gaussian limit at the rescaled coordinates. Dominated convergence applies with the fixed integrable majorant $(1+\|Y\|^2/T)^{-\gamma T}$ when $2\gamma T>\dim E$. Its strict inequality below one away from zero forces positive definiteness of the real part of the limiting quadratic form. Simultaneous reduction of the real and imaginary forms gives a nonzero Gaussian integral. Compact Schur orthogonality identifies the scalar integral divided by the compact dimension with a pairing of the vector-valued Bessel integral. This supplies BesselNZ for all sufficiently large integers $t$, without a numerical threshold.
+
+The two-stage interlacing walk first raises the tail coordinates, then lowers the first $k$ coordinates in reverse order. Each unit step preserves the lattice, strict order and cross-sign gap and avoids every resonance midpoint. The following section reconstructs StepUp and StepDown relative to the source K-type premises, including the needed subgroup integrability. Section 61 reconstructs the geometric conjugacy and transport to BesselAll. The terminal operator lift is reconstructed: the isometric compact inverse action makes the operator integrand integrable whenever its nonzero vector evaluation is integrable, so evaluation commutes with integration. Section 61 reaches the actual target-data nonvanishing, with the original K-type premises discharged in section 62; no new Lean replay or certification is claimed.
+
+## 60. Capelli evaluation and the shifted coefficient witness
+
+[PR #680](https://github.com/grandchallenge/MATHFORGE/pull/680) reconstructs the quantum minor, evaluation, quotient and analytic mechanisms from 60 archive-matched source files. Both row and column expansions require the diagonal correction for the gl(n) commutator. Their equality follows by summing the complementary commutators and cancelling each replacement term. Alternation gives frame covariance and centrality. The highest-weight evaluation, negative transpose, compact integral and local inversion formula give the full central character, not merely its quadratic Casimir.
+
+Choose the root $\omega=(n-1)/2-\lambda_s$. The standard and dual cofactor tensors have respective Euler eigenvalues $-\omega$ and $\omega-n+1$. Their tensor Casimirs match the two unit shifts. The frame character derivatives have nonzero entries along the noncompact chain. Successive last-column and first-row expansions reduce the complementary minor to the compact determinant with argument shifted by r; the resulting factors are $u_j-\lambda_s-1/2$ for the plus shift and $u_j-\lambda_s+1/2$ for the minus shift. The trivial unipotent radical reduces directly to the compact minor.
+
+For the analytic bridge, put $b_S=2rn^2$, $b_G=2nq_0$ and $\beta=h/(8\sqrt{2q_0})-1$. StepGap gives $\beta>4\max(b_G,b_S)$. The finite polynomial logarithm bounds nilpotent Haar sublevels by $O(R^{b_S})$. Compact stabilizer multiplication and fixed translations only change constants. An exact compactly supported reproducing kernel fixing the lowest type transfers derivatives to the kernel; every derivative retains the original power decay. Multiplying by the standard or dual linear matrix coefficient loses one power. The resulting $O(\|g\|^{-\beta})$ bounds give smooth regular vectors and justify differentiation under the period.
+
+The transferred period-null subspace is Lie-invariant. Use the exact source k2V/k2Vd and k3V/k3Vd highest-line and quotient-highest-type results, reconstructed in section 62. Projection to the orthogonal complement of the shifted cyclic type would kill the unique highest line, and so must kill the whole selected image. Compact layer gaps then give algebraic generation. If the period-null image intersected the shifted type nontrivially, irreducibility would make it contain the selected witness, contradicting nonvanishing. Schur reproduction and absolute Fubini recover a nonzero period of a left-translated shifted reference coefficient. Thus the interlacing walk reaches the target BesselNZ relative to those premises. The original K-type weight-cone analysis is reconstructed in section 62; no new Lean replay or certification is claimed.
+
+## 61. Geometric transport and actual-data nonvanishing
+
+[PR #683](https://github.com/grandchallenge/MATHFORGE/pull/683) reconstructs the final BesselNVG bridge from 30 archive-matched source files. In the Witt decomposition the middle space has signature $(k,1)$ and the negative vector has squared Hermitian norm $-T_z$. Normalize the target vector by $s=\sqrt{T_z/T_{z'}}$. For $v=z-sz'$ and $\alpha=v^*Hz\ne0$, the isometry $b=I-\alpha^{-1}vv^*H$ sends z to $sz'$ and fixes the outer basis. Its isometry identity uses $v^*Hv=\alpha+\bar\alpha$. When the denominator vanishes, compose the two reflections through the negative of the target vector; their denominators are nonzero. Set $\delta_r=s$ and $\delta_j=\delta_{j+1}c_j/c'_j$. The paired diagonal scaling d uses $\delta_j$ and $1/\bar\delta_j$, leaving the middle space fixed. Then $a=db$ conjugates the stabilizers, preserves the level-triangular radical and satisfies $c'_j\ell'_j(ama^{-1})=c_j\ell_j(m)$ for every character coordinate. The trivial radical is included.
+
+The transported compact frame is bg; the diagonal scaling commutes with its stabilizer. Any other admissible frame differs by an embedded U(k) element, so highest-weight uniqueness gives a unitary intertwiner U with $\pi'(aha^{-1})U=U\pi(h)$. Haar pushforwards are positive multiples $t_W\mu'_W,t_N\mu'_N$. The product-measure change of variables gives
+
+$$
+\begin{aligned}
+A'(U\xi;x_0,x)
+&=\kappa U A(\xi;a^{-1}x_0,a^{-1}x),\\
+\kappa&=(t_Wt_N)^{-1}>0.
+\end{aligned}
+$$
+
+ The previous polynomial logarithm subgroup bound and coefficient decay give absolute integrability, including after fixed translations and Cayley conjugation. Cayley changes from $P_0$ to P right-multiply both observations by $P_0^{-1}P$. Equivalent compact realizations preserve the normalized coefficient via conjugation of the highest-line projector and compact average.
+
+The period is sesquilinear in its two lowest-type vectors. Bi-compact covariance absorbs independent compact translates into the two observations. The orbit span of any nonzero vector is the whole irreducible lowest type, so universal vanishing of its diagonal periods would imply vanishing of the transported pair witness. This proves BesselAll. For the actual signature, negative indices are $k,k+2,\ldots,k+2r$; the minimum adjacent b gap bounds every cross-sign gap. With $Q=r+1$ and $t\ge n+5$, the source bound $2(n+2Qt)^3+t+3$ dominates all three terms of hNeed (each at most $160Q^2n^2$). Thus GapBig supplies StepGap and GapLap.
+
+Unitary Cayley choices differ by an inner compact conjugation and leave lowest-type subspaces unchanged. The prior normalized coefficient identification and rigidity transfer the actual lowest-type vector to a nonzero vector in the reference model; the actual coefficient is a positive scalar multiple of the reference coefficient. Unitarity rewrites its two translated vectors as the coefficient at $x_0^{-1}hm x$. The operator-valued integral is absolutely integrable since the scalar coefficient is integrable and the compact inverse action has norm one. Evaluation commutes with integration and is nonzero for the transported test vector. This is BesselNVG with its actual-data quantifiers and large-gap assumption, with #680's original K-type premises discharged in section 62. Neither BesselNV0 nor independent formal verification is claimed.
+
+## 62. K-type weight cone, highest line and nonzero quotient
+
+[PR #686](https://github.com/grandchallenge/MATHFORGE/pull/686) reconstructs the four remaining K-type shift lemmas from 41 archive-matched source files. On the open inverse principal-minor domain use the scalar function $\phi(z)=\Phi_M(z^{-1})$. Right holomorphic derivatives give a lowest-weight module: lower matrix units kill the scalar generator and diagonal weights are $m=\lambda+\rho$. For standard tensors the Euler operator B commutes with the total gl(n) action T. If $g_t=e_t\otimes\phi$, then
+
+$$
+(B-\theta_t)g_t=\sum_{d>t}T_{td}g_d,
+$$
+
+where $\theta_t=\lambda_t-(n-1)/2$. The descending flag generated by successive tails of these tensors has scalar Euler action on each quotient. Its distinct-root polynomial annihilates the module. The quotient at s is generated by the weight $m+e_s$ with lower generators killing it. PBW ordering and positive-root height show that all selected weights belong to $m+e_s+C_+$, where $C_+$ is the nonnegative integral positive-root cone, and the base weight space has dimension at most one. The product of subsequent Euler factors kills the later flag and transfers this statement to the actual eigenspace.
+
+For material tensors use finite free-word sums with the compact action on letters by commutator, on V by its derived action, and on the finite tensor slot. The positive Frobenius and compact inner products give the compact adjoint relation and orthogonal highest-vector lifts in bounded-length spaces. The map T evaluates the words on V; Theta evaluates the same words on the holomorphic scalar generator, weighted by the highest-line functional. Both intertwine the free prepend-and-move Euler operator. The diagonal action on Theta has weight offset $\Lambda-m$, with $\Lambda=\lambda+\rho_N-\rho_C$. The kernel implication is valid on compact-stable subspaces, not on arbitrary scalar-null word sums: rotate the word sum by each compact k, use the vanishing scalar identity inside the differentiated compact average, and use the local inversion formula. The resulting material coefficients vanish against the entire translated lowest type; cyclicity forces the evaluated word sum to vanish.
+
+The distinct-root polynomial thus annihilates the material Euler operator. Its interpolation projector onto the selected eigenvalue lifts highest vectors to free words; all compact lowering words have nonnegative root-height loss. If the highest weight lay outside the translated cone, every scalar image of those lowering words would vanish, forcing the material highest vector to vanish. At the base weight, two scalar images are dependent and all nonempty lowering words have weights below the cone; the same implication gives dependence of the material highest vectors. This proves k2V. For k2Vd, complex conjugation and index reversal of the real unitary group induce the signed negative-transpose Lie twist; on tensor coordinates the signed reversal intertwines the two Euler operators. Negative reversal preserves the positive-root cone and sends the shifted standard parameter to the shifted dual parameter.
+
+For k3V and k3Vd, a nonzero signed-unitary intertwining image Y of the selected tensor eigenspace is locally finite under the compact action. The Euler projector commutes with the Lie action, so its image on the finite tensor of the original lowest type generates the selected eigenspace. A highest vector in the nonzero projected compact image lifts to that finite tensor. A nonzero coordinate gives prefix-sum bounds on the difference from $\Lambda$. Choose a highest type of minimal integral cone height among those bounded by these initial prefix sums. In the standard case the prefixes of the difference lie in [0,1]; in the dual case in [-1,0]. Therefore each coordinate differs by at most one, and the candidate parameter $\ell=\nu+\rho_C-\rho_N$ retains the lattice and strict ordering, with cross-sign gaps at least $h-2$.
+
+The negative one-slot cross eigenspaces have compact highest weights $\nu-(e_a-e_b)$ for opposite-sign $a<b$. A nonzero contraction would produce a type in Y of lower root height and no larger prefixes, contradicting the choice. This gives the Schmid annihilation without assuming a Casimir scalar. A highest-vector lift in the orthogonal first layer must therefore lie in the positive sector, excluding every lower-root highest weight. The algebraic Fock-Dirac calculation of #668 applies with that exclusion in place of Vogan minimality; it determines the Casimir on the chosen type as $\|\ell\|^2-\|\rho\|^2$. The tensor Casimir expansion gives the same scalar with $\lambda^*=\lambda\pm e_s$ in place of ell. As $\ell=\lambda^*+\beta$ and $\beta\in C_+$,
+
+$$
+0=2\langle\lambda^*,\beta\rangle+\|\beta\|^2
+\ge\|\beta\|^2.
+$$
+
+Thus the chosen type is exactly the intended shifted type. Its highest vector lifts to the unique highest line established by k2V/k2Vd. This discharges the explicit K-type shift premises of #680 and #683 in the conventional BesselNVG reconstruction; it retains the earlier D05 results, source gap/lattice hypotheses and standard compact representation theory. No new original-source Lean replay or independent certification is claimed.
+
+## 63. Quadratic nilpotent chart and absolute packet interchange
+
+[PR #688](https://github.com/grandchallenge/MATHFORGE/pull/688) reconstructs the local packet construction from 34 archive-matched source files. In paired Witt coordinates the Hermitian form has outer identity pairings and middle signature D. Write the level-triangular radical element as
+
+$$
+m=\begin{pmatrix}A&B&C\\0&I&E\\0&0&F\end{pmatrix}.
+$$
+
+Unitarity gives $A^*F=I$, $B^*F+DE=0$ and $C^*F+F^*C+E^*DE=0$. Hence A upper unitriangular, B arbitrary and K skew-Hermitian are free coordinates, with
+
+$$
+\begin{aligned}
+F&=(A^{-1})^*,& E&=-DB^*F,\\
+M&=K-\tfrac12 E^*DE,& C&=AM.
+\end{aligned}
+$$
+
+Conversely recover $M=F^*C$ and $K=(M-M^*)/2$. The chart and inverse are polynomial in real coordinates. For a fixed left multiplier with subscript zero, the new A and B are $A_0A$ and $A_0B+B_0$. The change in row a only involves rows c>a. Moreover
+
+$$
+M'=M+F^*F_0^*(B_0E+C_0F).
+$$
+
+The skew-coordinate translation depends on A and B, not K. Ordering rows in decreasing order followed by skew coordinates gives a triangular translation shear with unit real Jacobian. Coordinate Lebesgue measure pushes forward to Haar up to finite positive scale. The dimension is $d=2r^2+2rk+r$. Since every entry is bounded by the operator norm and $M=F^*C$, the source obtains
+
+$$
+1+\|\Phi^{-1}(m)\|_\infty\le(r+2)\|m\|^2.
+$$
+
+The prescribed $N_H=4n^2\sqrt{2(r+1)}$ satisfies $N_H/2>d$. The inverse-power integral over N is bounded by a finite constant times the integral of $(1+\|t\|_\infty)^{-N_H/2}$ over real d-dimensional coordinates. This proves NIntDecay at the actual exponent, avoiding the coarser polynomial-logarithm volume estimate.
+
+Let $c(y)=\langle\sigma(x_0)w,\sigma(y)w\rangle$ and $J_c=\int_G|c(y)|\|y\|^{N_H}\,dy$, finite by the earlier weighted coefficient result. A compact reproducer alpha gives $c(y)=\int_G\alpha(g)c(yg)\,dg$. On its support, the inverse norm is bounded by L and the kernel by a, so left Haar change of variables gives $|c(y)|\|y\|^{N_H}\le aL^{N_H}J_c$. For $y=hmx$, the inverse relation in the unitary Hermitian form gives $\|m\|\le K_W\|y\|\|x\|$, with $K_W$ bounding compact inverse norms. The integral of the norm of the packet integrand is bounded by a finite constant times $\|x\|^{N_H}$ (ABound). Local boundedness gives a common integrable majorant for continuity.
+
+The compact stabilizer normalizes N, fixes its character and preserves its Haar measure because a continuous positive scaling character of a compact group is trivial. N is unimodular. For right multiplication by $h_0m_0$ in S, substitute $h'=hh_0$ and $m'=h_0^{-1}mh_0m_0$. Product Haar is preserved, and the conjugate character and inverse compact action give $A(h_0m_0x)=\psi(m_0)\pi(h_0)A(x)$. The packet norm and infimum norm $q(x)=\inf_{s\in S}\|sx\|$ descend to the quotient.
+
+Retain the source quotient unfolding measure witness with finite positive scale $C_S$. With $a(x)=\int_S|c(sx)|\,ds$, the weighted L1 bound follows from $\|A(x)\|\le\|\xi\|a(x)$ and $q(x)\le\|sx\|$. For L2, unfold one factor of the nonnegative invariant a to obtain
+
+$$
+\begin{aligned}
+\int_{S\backslash G}a(x)^2\,d\nu(x)
+&=C_S\int_G|c(y)|a(y)\,dy\\
+&\le C_SC_aJ_c<\infty.
+\end{aligned}
+$$
+
+Here ABound gives $a(y)\le C_a\|y\|^{N_H}$. Actual BesselNVG gives a nonzero packet value, continuity gives a positive norm on a nonempty open neighborhood, and nonnegative indicator unfolding gives positive quotient measure for the norm superlevel. Thus normalization is legitimate.
+
+For any measurable reproducing kernel beta with finite weighted L1 norm, the absolute joint integral over G and the stabilizer is bounded by
+
+$$
+C\|x\|^{N_H}\int_G|\beta(g)|\|g\|^{N_H}\,dg.
+$$
+
+Bochner Fubini and bounded linear evaluation of the vector reproduction identity give $\int_G\beta(g)A(xg)\,dg=A(x)$. This applies to the compact reproducer and the formal-degree kernel by Schur orthogonality and weighted decay. All identities survive normalization. The source WlocExists construction is therefore reconstructed in its stated scope. Section 64 reconstructs BesselOfW for the given local function by a convolution-projector route, without the stronger DecInf estimate. Independent multiplicity one is still needed for unconditional global WuWeighted; no FoldOK closure follows yet.
+
+## 64. Identification by the formal-degree convolution projector
+
+[PR #691](https://github.com/grandchallenge/MATHFORGE/pull/691) reconstructs the actual large-gap instance of BesselOfW, from 21 archive-matched source files. The original proof uses DecInf, DecLow, discrete_series_form_one and bow_core. The alternative below only needs the integrable formal-degree kernel, source quotient witness, unitary square-integrable representation, smoothness of its lowest vector and local Sobolev estimates. It does not prove the original general infinitesimal-decay or rank-one period identities.
+
+The source measure nu is an ambient representative satisfying nonnegative unfolding. Testing the complement of G shows concentration on G. Local smooth quotient sections tau on open U give test functions $f(s\tau(b))=\eta(s)\phi(b)$ with $\eta$ compactly supported and of subgroup integral one. Their fibre integrals are phi, so unfolding determines the pushforward measure on the quotient and gives its right invariance from right Haar invariance on G. No invariance of the ambient representative is assumed. Let E be the Hilbert space of square-integrable equivariant sections with this quotient measure. Right translation R is unitary and strongly continuous by local section approximation. For a compact K in G, a nonempty fibre of K lies in a right translate of $S\cap KK^{-1}$. Consequently, with $M_K=\mu_S(S\cap KK^{-1})$,
+
+$$
+\int_K\|F(x)\|^2\,dx\le M_K\|F\|_E^2.
+$$
+
+Thus quotient square integrability controls local square integrability of lifts on G.
+
+Let $P(g)=d_\sigma\overline{\langle w,\sigma(g)w\rangle}$ for the actual unit lowest vector. This is the source eFun, including its precise Haar-dependent formal degree. By weighted coefficient decay P belongs to L1. With convolution defined using left Haar, Schur orthogonality gives
+
+$$
+P*\delta_t*P=\langle w,\sigma(t)w\rangle P.
+$$
+
+Indeed the integrand divided by $d_\sigma^2$ at y is the product of the conjugate coefficient $\overline{\langle w,\sigma(g)w\rangle}$ and $\langle\sigma(y)w,\sigma(g)\sigma(t)w\rangle$. Square integrability and Cauchy-Schwarz ensure absolute integrability, and orthogonality gives the identity. Taking t equal to the identity proves idempotence. Unitarity gives self-adjointness under the convolution involution. The bounded integrated action $Q=R(P)$ satisfies $Q^2=Q$ and
+
+$$
+QR(t)Q=\langle w,\sigma(t)w\rangle Q.
+$$
+
+The given W has positive finite quotient squared norm and pointwise absolute P-reproduction. The local lift estimate gives integrability in ordinary local L2 of the integrated translates, bounded by $M_K^{1/2}\|W\|_E\|P\|_1$. On compact K this also bounds joint absolute L1. Fubini and the pointwise reproduction imply QW=W as a quotient Hilbert vector. Therefore
+
+$$
+\begin{aligned}
+\langle R(x)W,R(y)W\rangle_E
+&=\|W\|_E^2\langle\sigma(x)w,\sigma(y)w\rangle.
+\end{aligned}
+$$
+
+The matching of finite orbit sums is well defined by this Gram identity. Irreducibility gives density of the original orbit span, so the rule $J(\sigma(x)w)=R(x)W$ extends to a bounded intertwiner with $\|Jv\|_E=\|W\|_E\|v\|$.
+
+Evaluation on E itself is not defined at a point. For smooth v, the iterated right-action derivatives of Jv are J applied to the corresponding derived vectors. Continuous lifting to local L2 identifies these derivatives with weak derivatives on G, by testing difference quotients against smooth compactly supported functions and changing variables with Haar. In a compact coordinate chart, ordinary derivatives are bounded combinations of the invariant derivatives, including lower-order terms. A smooth cutoff and local Sobolev embedding give a unique smooth lift $F_v$ and, for an integer j larger than half the real group dimension,
+
+$$
+\|F_v(1)\|\le C\|W\|_E\sum_{|I|\le j}\|d\sigma(X_I)v\|.
+$$
+
+The words are from a fixed real Lie algebra basis, including the empty word. The usual Fourier proof of this bound uses Cauchy-Schwarz with the integrable inverse Sobolev weight. Higher orders give all derivatives. Representatives agree on overlapping charts since continuous equality almost everywhere implies equality everywhere. The equivariance of the lift and the intertwining identity therefore hold pointwise. Define B by $B(v)=F_v(1)$ on smooth vectors. This is the source IsBesselMapSm: smooth linearity, character equivariance and the finite-word continuity bound. Since the original W is continuous and Jw=W, we get $W(x)=B(\sigma(x)w)$ everywhere.
+
+Apply the same construction to the reference packet from section 63. Proportionality by the source BesselMultOne theorem now transfers weighted integrability and the compact reproducer. This step is conditional: #660 identified the source UniqGap route through OrbitMult.uniq_of but explicitly retained independent stMFix, bounded, CutLim, decay and smooth-density obligations. Those are not discharged by the projector proof. The finite product of local L2 masses is one up to the specified positive finite quotient factor, hence each local mass is positive and finite. Global reproduction splits into local reproduction up to nonzero scalars; the local Hilbert projection identity forces each such scalar to be one. The earlier frame and Cayley changes transfer the weighted norms and kernels, with their Haar factors. Tonelli on the specified product quotient gives the global estimate, and Bochner Fubini transfers compact reproduction. This removes the BesselOfW dependency of that implication, but not the independent uniqueness or arithmetic section dependencies. No unconditional WuDecayOfGap, FoldOK or certification claim is made.
+
+## 65. The positive kernel and regular-cell symmetry
+
+The [source-locked reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/692) matches 49 original files and separates uniqueness for the actual reproduced L2 functions from the stronger statement for all smooth Bessel maps. For orbit vectors u and v define the absolutely convergent period operator
+
+$$
+T(u,v)=\int_S\langle v,\sigma(s)u\rangle\rho(s)^*\,ds.
+$$
+
+The established coefficient decay and quadratic subgroup chart dominate this integral locally uniformly on pairs of orbit vectors. Adjoint and Haar changes give its Hermitian symmetry and covariance. With the same formal degree d as the previous section, put $K(x,y)=dT(\sigma(x)w,\sigma(y)w)$. Each column $K_y\eta=K(\cdot,y)\eta$ is an actual continuous, reproduced, square-integrable function by the packet construction. Unfolding absolute reproduction of W and using inversion in S proves
+
+$$
+\begin{aligned}
+W(x)&=\int_{S\backslash G}K(x,y)W(y)\,d\nu(y),\\
+\langle K_x\eta,W\rangle_{L^2}&=\langle\eta,W(x)\rangle.
+\end{aligned}
+$$
+
+In particular,
+
+$$
+\langle\eta,K(x,y)\xi\rangle
+=\langle K_x\eta,K_y\xi\rangle_{L^2}.
+$$
+
+These scalar coefficients form positive semidefinite Gram matrices. The columns detect every reproduced function, and at least one is nonzero by the established nonvanishing. Vanishing of all two-by-two minors is equivalent to multiplicity at most one for this space, by equality in Cauchy-Schwarz followed by the evaluation identity. Compactly smoothed orbit vectors approximate the required period coefficients: joint continuity and a compact-uniform absolute subgroup majorant justify Fubini and passage to the orbit limit. Hilbert-space convergence alone would not suffice for this step.
+
+The general smooth-vector extension leaves are also separated out. Finite Lie derivative seminorms give a bounded linear map on a finite derivative graph; extend to its closure and precompose with orthogonal projection to obtain the finite derivative factorization. For smooth cyclic density, first smooth by a compact approximate identity, then approximate the vector in Hilbert norm, then approximate its compactly supported orbit integral by finite sums in each required derivative seminorm. The cutoff argument uses derivatives of a compact ambient bump scaled by R; nonempty cutoff derivatives vanish at the origin. Dominated convergence gives the required derivative convergence under the source L1 coefficient and bounded-orbit hypotheses. Those hypotheses themselves are not asserted here.
+
+For the regular-cell argument, choose a middle Hermitian frame E taking the last negative unit vector to the normalized z. In that frame set
+
+$$
+b(g)=E\overline{E^{-1}gE}E^{-1},
+\qquad \theta(g)=b(g)^{-1}.
+$$
+
+The automorphism b preserves the subgroup data and its Haar measure by involutivity; theta is an anti-involution. Diagonal scaling of paired flags normalizes the nonzero simple-root coefficients, after which the purely imaginary standard coefficient gives character invariance under theta. For a regular cell with complex middle parameter d0 of modulus greater than one, the middle two-direction block is
+
+$$
+\begin{pmatrix}
+-\overline{d_0}&\sqrt{|d_0|^2-1}\\
+-\sqrt{|d_0|^2-1}&d_0
+\end{pmatrix}.
+$$
+
+This preserves the Hermitian form of signature (1,1), and its complex conjugate is its inverse. Together with the outer paired swaps it gives a theta-fixed representative. The compact subgroup U fixing the positive boost direction commutes with that representative. In the adapted frame, if a unitary block M is diagonalized by V and a is the real fixed direction, let x be V-star times a. Choose each phase p to be the conjugate of the corresponding x divided by x, using one for a zero coordinate. The unitary conjugator is
+
+$$
+L=\overline V\,\mathrm{diag}(p_j)V^*.
+$$
+
+It fixes a and conjugates M to its transpose. Thus theta sends each compact element to a conjugate by an element of U, not just by an unrestricted compact element.
+
+Under absolute orbital integrability, the involution and exchange of subgroup variables change the compact matrix factor from pi(h) to pi(theta(h)) with the same scalar factor. Both orbital operators commute with pi(U). If Y is their difference, trace cyclicity gives
+
+$$
+\mathrm{tr}(Y^*\pi(\theta(h)))=\mathrm{tr}(Y^*\pi(h)).
+$$
+
+Integration yields $\mathrm{tr}(Y^*Y)=0$. This proves equality of the operator integrals without assuming scalarity. Compact covariance transports the identity to the regular section. The exceptional boundary circle has measure zero, so the identity gives the weighted beta symmetry once the source absolute integrability condition JCont is established.
+
+Finally the ordinary group coefficient integral is evaluated by Schur orthogonality, with absolute double-subgroup integrability following from the product of the two absolute period integrals. The conjugate-representation dichotomy gives either orthogonality or an antiunitary swapping coefficient vectors. If the source limit bridge identifies beta with a nonzero multiple of betaInf and betaInf with that unregularized integral, the symmetry transfers to products of period operators. Compact Schur orthogonality then yields either zero or a separability identity of the form
+
+$$
+\kappa(A,B)\overline{\kappa(E,F)}
+=\alpha(A,F)\gamma(B,E).
+$$
+
+Fix a nonzero entry on the left and divide: the scalar period matrix is an outer product, giving the requisite minors. This last implication is conditional. No claim that the regularized-limit hypotheses follow from Schur orthogonality is made.
+
+## 66. The regularization and flag-majorant bridge
+
+[Detailed reconstruction, Forge #696](https://github.com/grandchallenge/MATHFORGE/pull/696), with 49 byte-matched source identities. This is conventional mathematical reconstruction, not an additional original-source Lean replay.
+
+For the two subgroup dilation parameters, write the compactly supported averaged integrand as $B_p(t)$. The Jacobian exponent for each dilation is
+
+$$
+\kappa=\sum_{i=0}^{r-1}2(2(r-i)+k)(r-i).
+$$
+
+This follows by counting the real weights of the triangular, rectangular and skew-Hermitian coordinates. It agrees with the cell-weight scaling. Applying $(1-\partial_1^2)(1-\partial_2^2)$ and integrating by parts gives the two inverse-square character weights. Under CoefBound and XiInt these dominate the regularized integral uniformly on compact positive parameter sets.
+
+Frequency averaging is performed before the potentially nonabsolute double subgroup integration. With the source IntFormula normalization, unfolding the averaged squared orbital norm gives the regularized pairing. Fatou's lemma and continuity give a bounded orbital map at every positive parameter. The fifth derivative controls dilation differences in the fourth-derivative norm. Taking a sequence from the full-measure equality set and polarizing proves
+
+$$
+\beta_\tau(F,F')=\beta_{\infty,\tau}(F,F').
+$$
+
+When the unregularized group coefficient integrand is integrable, its continuous Fourier integral has the same test averages. This identifies the regularization at the required character parameter without an unproved pointwise convergence assumption.
+
+The scalar CH and TailFin induction is driven by the exact identity (with $K$ the radial integral on the complex plane)
+
+$$
+\begin{gathered}
+\mathrm{TailInt}(p,m,\alpha,\nu)\\
+=K(2+\alpha+2\sum_i\nu_i)
+ \mathrm{CHInt}(p,m,\nu+\alpha e_0).
+\end{gathered}
+$$
+
+Completing the square in one complex coordinate and rescaling the remaining coordinates yields this identity, including its critical exponents. Polynomial sublevel bounds, the singular kernel estimate, and a slowly varying weight bound establish the source's OS scalar estimate. Ordinary Gram–Schmidt on an isotropic flag gives the exact prefix-volume factors in TLeft and TBoth. Exterior-power bounds then establish CoefStep from AAt; compact conjugation establishes XiIntStep from BAt.
+
+For the actual mixed periods, Schur orthogonality loses $b=n^2+1$ from the available exponent $a=N_H$. The remaining decay still exceeds the quadratic inverse-chart Haar threshold:
+
+$$
+a-b>n^2>2\dim_{\mathbb R}N.
+$$
+
+Thus the mixed-period convergence does not require the stronger universal decay premise. The outstanding geometric work is AAt/AStep and BAt/inner_bound, including exact one-step Haar and flag determinant identities. IntFormula and IntNormB remain normalization premises in this reconstruction. No claim of unconditional Bessel uniqueness or of the full general adjointness package is made.
+
+## 67. The first flag-minor bases
+
+[MATHFORGE #698](https://github.com/grandchallenge/MATHFORGE/pull/698) reconstructs both rank-zero induction bases under their source Haar inputs GNIntSharp and NBase. For the actual group of signature $(k,1)$ and sole flag exponent $0<s<k$, a complex unit-sphere coordinate $Z$ gives the finite uniform constant
+
+$$
+C_{k,s}=\sup_{0\le t\le1}\mathbb E|1-tZ|^{-s}.
+$$
+
+The circle case uses one-dimensional angular integrability and the disk case uses the density $(1-|z|^2)^{k-2}$. Two independent compact rotations yield a uniform double average of the inverse minor bounded by $2^s C_{k,s}^2$. Both rotations preserve the Frobenius norm weight, so the source GNIntSharp exponent is sufficient without additional decay loss. The rank-zero nilpotent subgroup is a singleton; the other base follows from finite compact mass.
+
+The [protected reconstruction](https://github.com/grandchallenge/MATHFORGE/blob/c4e0e1a0334019ce8cac42d29cad584c640e62cf/docs/handoffs/RH_A26_D05_XI_RANK_ZERO_BASES_2026_12_05.md) gives the details of the two averages. No fresh Lean replay has been made.
+
+## 68. The Heisenberg induction closes XiExists
+
+[Protected mathematical reconstruction, Forge #700](https://github.com/grandchallenge/MATHFORGE/pull/700). Thirty original source identities are byte-matched; the algebra was additionally checked in 120 finite-dimensional cases. The proof uses the scalar estimates of #696, the bases of #698 and standard Cartan and quotient Haar integration. It is a conventional reconstruction, not a fresh original Lean replay.
+
+In the source order $e,V,f$, the Hermitian form exchanges the two outer null vectors and restricts to $H'$ on $V$. With $b=-[y,y]/2+it$, the Heisenberg matrix is
+
+$$
+h(y,t)=\begin{pmatrix}1&-y^*H'&b\\0&I&y\\0&0&1\end{pmatrix}.
+$$
+
+Its group law is a real translation shear; conjugation by the lower unitary group acts by $y\mapsto my$ and preserves measure. Consequently the Heisenberg and lower-group product measures give the source stabilizer and unipotent Haar recursions.
+
+For the actual prefix vectors, use the orthonormal lower flag $v_j$, its Hermitian dual $v'_j$, and the remaining positive directions. Decompose $y$ into their coefficients $a'_j,a_j,u_i$. Changing the real coordinate to $\beta=t+\mathrm{Im}\sum_j a'_j\overline{a_j}$ preserves Lebesgue measure. Subtract the prefix combinations from the first column; the Schur complement of the remaining Gram block $I+aa^*$ gives
+
+$$
+\Delta_\ell^2=L_\ell R_\ell+|B_\ell|^2.
+$$
+
+This is FormulaF with precisely the scalar functions used in the earlier CH and OS estimates. It includes the final mixed middle vector and the $k=1$ edge case.
+
+For one-step Haar integration the null-cone chart is $c(f+y+be)$, with $d=\dim_{\mathbb C}V$. The ambient real Jacobian is $|c|^{2d+2}$; coarea of the null constraint contributes $|c|^{-2}/2$. Hence the invariant cone measure has density proportional to $|c|^{2d}$. The complement $c=0$ is null. Quotient integration with the explicitly decomposed stabilizer gives the exact source one-step integral with this power.
+
+For BStep, compact flag Gram–Schmidt factors the lower prefix volumes and rotates the linear character. The first scalar phase coefficient satisfies $t_0\eta'_0=[v_0,v_\star]$, a fixed nonzero number, with $|t_0|=\Delta_0(m)$. The OS bound therefore costs only a factor $\Delta_0(m)^\gamma$, equivalent to decreasing the first lower-rank exponent by $\gamma$. The source choice of positive deficits ensures the decreased vector remains in the previous induction's admissible range. Thus BAt closes.
+
+For AStep, put $D=2d+1$. Directly computing the Frobenius norm of $w(c)L(g)h(y,t)$, followed by two ordinary real scalings, gives
+
+$$
+EInt(c,g)\le C_A\|g\|_F^{D-A}
+                   \min(|c|^{-D},|c|^{-1}).
+$$
+
+The increment in the source decay threshold AB is $D+1$, so the lower-rank decay still suffices. Each singular minor of the one-step matrix factors as $c$ times its lower minor. A compact rotation of its first null vector reduces the remaining norm integral to the lower group; the prefix-volume factor is exactly the one in TLeft. Scaling the complex coordinate $c$ leaves the scalar CH integral with shifted deficits
+
+$$
+\nu_0=e_0+2\sum_{\ell\ge1}e_\ell,\qquad
+\nu_\ell=-e_\ell\quad(\ell\ge1).
+$$
+
+All required prefix and prefix-plus-twice-suffix sums are strictly positive. This closes AAt at its prescribed threshold. The standard Cartan density of $U(p,q)$ is bounded by $\exp(2pq\,t_1)$ and the Frobenius norm is at least $\exp(t_1)$; the threshold $A\ge2pq+1$ therefore also supplies GNIntSharp for the rank-zero base.
+
+Choose a single sufficiently small positive deficit vector satisfying AAt and both BAt bounds at character exponent $1/2$. The flag translation and compact conjugation steps of #696 then give CoefBound and XiInt at exponent $2$. This establishes the actual XiExists premise. The regularized pairing still needs the distinct two-sided IntFormula and IntNormB; no unconditional Bessel multiplicity-one theorem or certification follows yet.
+
+## 69. Exact two-sided Haar normalization and actual reproduced Bessel uniqueness
+
+[Protected reconstruction, Forge #702](https://github.com/grandchallenge/MATHFORGE/pull/702). Twenty-seven original source identities matched; 72 finite-dimensional diagnostics checked the section, residual stabilizer, unique recursive unipotent chart and coarea ratio. This is conventional reconstruction, not a new original-source Lean replay.
+
+The one-step formula of #700 iterates because the Weyl swap of the removed isotropic pair commutes with the lower group. The unipotent product Haar is preserved when the lower-group factor is moved through the Heisenberg factor. Consequently the chart $n^{-1}B_c m n'$ has unique regular parameters and weight $\prod_a|c_a|^{2(Mdim_a-2)}$. Its complement is null by the successive one-step formulas. Here $m$ lies in the middle $U(k,1)$.
+
+Choose Hermitian frames carrying the last negative unit vector to $z/\sqrt T$ and $z'/\sqrt{T'}$. Put $d=-\zeta/\sqrt{TT'}$ and $s=\sqrt{|d|^2-1}$. The source section is obtained by using the following block on the first positive and last negative directions and identity on the rest:
+
+$$
+\mu_d=\begin{pmatrix}-\overline d&s\\-s&d\end{pmatrix}.
+$$
+
+Conjugating between the two frames gives the prescribed Hermitian pairing $\zeta$. For any section obeying that pairing, both compact stabilizers act transitively on the corresponding double orbit. A pair of compact coordinates is unique modulo the common stabilizer $U(k-1)$, not unique individually.
+
+In the negative hyperboloid coordinates $(v,b)$, the equation is $\|v\|^2-|b|^2=-T'$. The radial volume factor in $\mathbb C^k$ is $R^{2k-1}$, and coarea supplies the factor $1/(2R)$. With $\zeta=-\sqrt T b$ the invariant density is
+
+$$
+\frac{1}{2T^k}(|\zeta|^2-TT')^{k-1}\,d\zeta\,d\Omega.
+$$
+
+The boundary $v=0$ is null even for $k=1$. Compact Haar pushes forward to the sphere measure, up to a fixed positive constant. Quotient Haar integration over the stabilizer of $z'$ therefore yields RankOneInt. Commuting middle factors across $B_c$ and conjugating the two unipotent variables by compact elements leaves their Haar measures unchanged. Tonelli gives exactly the source IntConst:
+
+$$
+\int_G F\,d\mu_G
+=C\int b(c,\zeta)\int
+ F(h^{-1}n^{-1}g_q n'h')\,d\mu_{SS}\,dq .
+$$
+
+The constant $C>0$ is finite and depends only on the prescribed measures. Its reciprocal is the unique scalar normalizing the group Haar to IntFormula; uniqueness follows by testing a relatively compact group neighborhood of positive mass. This proves IntNormB, rather than assuming arbitrary Haar is already normalized.
+
+The Xi majorant from #700 and the regularization estimates of #696 now have their exact integration premise. For fifth-order coefficient classes we obtain $\beta=c_{\rm Norm}\beta_\infty$, with the same positive constant for all pairs. Absolute orbital integrability almost everywhere follows by applying the normalized measure formula to the absolute coefficient norm. This supplies the JCont premise of the symmetry argument in #692.
+
+For the actual smoothed orbit vectors and their twisted coefficients, the derivative decay exponent is $a=N_H=4n^2\sqrt{2(r+1)}$. The mixed-period argument loses $b=n^2+1$; the remainder satisfies $a-b>2\dim_{\mathbb R}N$. Thus the separately evaluated Schur coefficient pairing is integrable on the subgroup product. We do not assume an absolutely convergent unregularized triple integral or the stronger general threshold $4n^3$.
+
+The regular-cell symmetry and group Schur calculation identify the operator pairings, canceling the common nonzero normalization and formal degree. Compact Schur orthogonality then gives, in the equivalent-representation branch, a scalar separability identity
+
+$$
+\kappa(A,B)\overline{\kappa(E,F)}
+=\alpha(A,F)\gamma(B,E).
+$$
+
+If a scalar period is nonzero, fix that second pair and divide. All two-by-two minors vanish. In an inequivalent branch the periods vanish directly, so the same minor identity holds. Compact approximate identities transfer the minors from smoothed vectors to actual orbit vectors by the absolute subgroup majorant. The positive evaluation kernel of #692 therefore has rank at most one; the nonzero reference packet of #688 makes it exactly one.
+
+This closes actual reproduced quotient $L^2$ uniqueness and discharges the retained uniqueness premise in the weighted transfer of #691. The specified product quotient witness and finite tensor data remain hypotheses. Under those hypotheses the given local factors inherit the reference packet's weighted integrability, and Tonelli gives the global weighted integral and absolute compact reproduction. No general ThmM, full adjointness package, arbitrary-smooth-map BesselMultOne or certification is asserted.
+
+## 70. Arithmetic lattice separation, multiplicity and the bounded real section
+
+[Protected reconstruction, Forge #704](https://github.com/grandchallenge/MATHFORGE/pull/704). Thirty-two original archive source identities matched. The following is a conventional reconstruction using standard Dedekind lattice theory, the Minkowski embedding and theorem, and matrix polar decomposition.
+
+Write $O=\mathcal O_E$ for the ring of integers of the CM extension $E/F$, and $f=[F:\mathbb Q]$. The finite adelic lattice at $x$ is
+
+$$
+\Lambda_x=E^n\cap x_f L_f .
+$$
+
+The source full, finitely generated lattice $L$ is Hermitian self-dual by hypothesis. Clearing the finite denominators of the adelic transformation places $\Lambda_x$ between $mL$ and $m^{-1}L$. The primary decomposition of the finite quotient recovers each prescribed local lattice as the completion of this intersection. Duality commutes with completion for finite projective modules; since $x_f$ preserves the Hermitian form, $\Lambda_x$ is self-dual as well. This argument does not assume that the lattice is free over the ring of integers.
+
+For an admissible rank $j$ submodule $B$, choose independent spanning vectors $b$ in $B$ and let $i=[B:Ob]$. Let $C_v$ be the matrix of these vectors in the source archimedean coordinates. Its height is
+
+$$
+H_x(B,b)=\frac{\prod_v\det(C_v^*C_v)}{i}.
+$$
+
+The real covolume of the embedded lattice in its span is $c_E^j H_x(B,b)$, where $c_E$ is the covolume of $O$ in the selected complex embeddings. In particular there is exactly one index in the denominator: complex exterior volume is squared when interpreted as real volume. Minkowski's first theorem yields a nonzero vector of squared length at most a fixed multiple of $H_x(B,b)^{1/(fj)}$. The shortest nonzero vector of the full discrete lattice is bounded away from zero, so the infimum defining $\tau_1(x)$ is positive. Local changes of archimedean coordinates have singular values uniformly near one; the exterior power $j$ cancels in the size root. The finite lattice is locally constant because its stabilizer is open. These observations prove continuity and the translation inequality
+
+$$
+\tau_1(x)\le \tau_1(x(g,1))\,\mathrm{normInf}(g)^{1/f}.
+$$
+
+The core separation argument works for a nonzero map $\delta:\Lambda_y\to\Lambda_x$ of any rank $j$. Let $U=(\ker\delta)^\perp$ for the Hermitian form. Choose vectors $u_c$ in $\Lambda_y$ whose images form a basis of the image, and a basis $b'_a$ of $U$ drawn from $\Lambda_y\cap U$. The image lattice and the saturated annihilator lattice have indices $i_1,i_2$ relative to these bases. Define $M_{ac}=h(b'_a,u_c)$. The pairing of $U$ and the quotient by the kernel is perfect. Let $R$ be the coordinate lattice of the image and $Q$ the conjugate row-coordinate lattice of the annihilator. Self-duality of $\Lambda_y$ gives the exact equality
+
+$$
+QM=R^\vee.
+$$
+
+Here the dual is taken for the ordinary row-column pairing. Local elementary divisors show $[O^j:R^\vee]=[R:O^j]$. Thus multiplying by $M$ and taking indices gives
+
+$$
+|\mathrm{Norm}_{E/\mathbb Q}\det M|
+=[O^j:O^jM]=i_1i_2.
+$$
+
+This establishes the source index inequality, in fact with equality.
+
+At each complex place let $A_v$ be the coordinate matrix of $\delta$, $C_v$ the input columns and $D_v$ the annihilator columns multiplied by the signature matrix. Then $\ker D_v^*=\ker A_v$, and $D_v^*C_v=\phi_v(M)$. Orthogonally projecting the input onto the column space of $D_v$ before applying $A_v$ does not change its image. The exterior norm estimate therefore gives
+
+$$
+\det((A_vC_v)^*A_vC_v)\det(D_v^*D_v)
+\le \|A_v\|_F^{2j}|\phi_v(\det M)|^2.
+$$
+
+Multiplying over places and dividing by the two indices cancels the field norm. Taking roots gives the exact separation
+
+$$
+(\tau_1(x)\tau_1(y))^f\le\prod_v\|A_v\|_F.
+$$
+
+For two distinct rational matrices satisfying the finite-place stabilizer condition, their difference maps $\Lambda_y$ into $\Lambda_x$. The separation above shows a distance at least $\rho=\tau_1(x)\tau_1(y)$ at some place. The Cartan bound gives a Frobenius radius $R_v=\sqrt n e^{r_v}$. Products of open balls of radius $\rho/2$ centered on the rational matrices are disjoint and contained in products of balls of radius $R_v+\rho/2$. Volume comparison yields
+
+$$
+|S|\le\prod_v(1+2R_v/\rho)^{2n^2}
+\le
+\left(\frac{3\sqrt n}{\tau_1(x)\tau_1(y)}\right)^{2n^2f}
+e^{2n^2\sum_v r_v}.
+$$
+
+This is LatCount with the exact constant. The polar decomposition identifies Cartan distance with the Euclidean norm of the logarithmic singular values. Exterior-power submultiplicativity and convex majorization give its triangle inequality. Choosing a single reference rational element in each nonempty finite count set reduces multiplicity to LatCount at $(x,x)$ with doubled radii. Hence
+
+$$
+\mathrm{mult}(\mathrm{Om}(r,K'),x)
+\le C_\Omega(r)\tau_1(x)^{-4n^2f}.
+$$
+
+The finite projection of a compact adelic set has a finite cover by right cosets of the open lattice stabilizer. Its archimedean projection has bounded Cartan radii. This proves OmCover. Right translation of the counting set preserves multiplicity, and finite unions are subadditive. Taking the positive minimum of $\tau_1$ on a fixed compact set of base points and applying the translation inequality gives MultPoly with exponent $4n^2$. This is no larger than the source weight $N_1$ when a negative signature is present; in the definite case the operator norms are one. No uniformity in the arithmetic family is inferred.
+
+For SinfSection, use the actual closed real stabilizer $S=NH$. The unipotent chart is unimodular, $H$ is compact, and conjugation by $H$ preserves unipotent Haar. Thus the pushforward of the specified product Haar by multiplication is two-sided Haar on $S$. For a compact $C$ in the real group put $C'=C\cap S$. Choose a compact identity neighborhood $V$ and a countable cover $W_i=(\mathrm{int}\,V)g_i$. Set
+
+$$
+O_i=SW_i,\quad P_i=C'W_i,\quad
+A=\bigcup_i\left(P_i\setminus\bigcup_{j<i}O_j\right).
+$$
+
+The indicator $a=1_A$ is measurable. If an orbit first meets $W_i$ at $tx$, then every $ctx$ for $c\in C'$ belongs to $A$. Any other representative $sx$ in $A$ must belong to the same first-index layer. Taking its quotient with $tx$ shows $st^{-1}\in C'VV^{-1}\cap S$. Right invariance therefore bounds every fibre integral by the finite constant
+
+$$
+\int_{N\times H}a(nhx)\,d\mu_N\,d\mu_H
+\le\mu_S(C'VV^{-1}\cap S)=B.
+$$
+
+This constructs the required section without a measurable choice of the witness $t$ and without using arithmetic unipotent cocompactness merely to prove right invariance.
+
+The weighted function $w=\|W_u\|\nu_{\rm Inf}^{N_1}$ is invariant under the real stabilizer, nonnegative and measurable. The prescribed quotient unfolding now gives
+
+$$
+\int_{G_\infty}w(x)a(x)\,dx
+\le B\int_{S\backslash G_\infty}w(x)\,d\nu_Q(x)<\infty
+$$
+
+using #702. For IUnfold we still require compact adelic rational reduction SCompact and the other specified level, column, equivariance and quotient witnesses. Given those, the approximate norm minimizer and the real-section witness can be chosen separately; compact reduction supplies a rational translate in the finite compact support with $a=1$. The resulting rational orbit-sum majorant unfolds to the finite weighted section integral times the finite-place Haar mass. Thus the source IUnfold implication is established with its retained premises; FoldOK and the uniform global and selected-family estimates are not yet independently reconstructed.
+
+**Present mathematical boundary:** `RH_A26_ARITHMETIC_COMPACT_REDUCTION_OPEN`. LatCount, ReductionTau, TauTrans, DistTri, MultBound, OmCover, MultPoly and SinfSection reconstructed. The IUnfold implication retains compact adelic rational reduction SCompact and the specified source witnesses. Next reconstruct rational unipotent lattice/cocompactness and finite density, finite Levi and compact-unitary class reduction, then FoldOK and uniform global selected-family bounds. No independent certification or fresh original Lean replay.
+
+
+
+
+
 
 The live [RH-A26 tracker](https://github.com/grandchallenge/MATHFORGE/issues/577) carries execution status. This page explains protected audit evidence, not certification of RH or GRH.

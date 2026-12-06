@@ -8,6 +8,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -297,8 +298,9 @@ def execute_replays(
             continue
         command = entry["command"]
         timeout = entry["timeout_seconds"]
-        print(f"::group::{label}")
-        print(f"$ {' '.join(command)}")
+        print(f"::group::{label}", flush=True)
+        print(f"$ {' '.join(command)}", flush=True)
+        started = time.monotonic()
         try:
             result = subprocess.run(
                 command,
@@ -320,6 +322,7 @@ def execute_replays(
             print(result.stdout, end="" if result.stdout.endswith("\n") else "\n")
         if result.stderr:
             print(result.stderr, file=sys.stderr, end="" if result.stderr.endswith("\n") else "\n")
+        print(f"CAMPAIGN_REPLAY_TIMING id={label} seconds={time.monotonic()-started:.3f} status={'PASS' if result.returncode == 0 else 'FAIL'}", flush=True)
         if result.returncode != 0:
             errors.append(f"{label}: command exited with status {result.returncode}")
         print("::endgroup::")
@@ -330,6 +333,9 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check-only", action="store_true")
     args = parser.parse_args()
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        args.check_only = True
+        print("CAMPAIGN_REPLAY_NOOP reason=scheduled-registry-assurance-only", flush=True)
 
     registry = load_json(REGISTRY_PATH)
     errors = registry_errors(registry)
@@ -357,8 +363,39 @@ def main() -> int:
         except ReplayRoutingError as exc:
             errors.append(f"campaign replay routing: {exc}")
 
+    partition = os.environ.get("GCL_POLICY_AUDIT_PARTITION")
+    if partition is not None:
+        from policy_audit import AUDIT_EVENTS, campaign_partitions
+        try:
+            if os.environ.get("GITHUB_EVENT_NAME") not in AUDIT_EVENTS or args.check_only or replay_ids is not None:
+                raise RuntimeError("campaign audit partition outside full sentinel")
+            groups = campaign_partitions(registry)
+            if partition not in groups:
+                raise RuntimeError("unknown campaign audit partition")
+            replay_ids = set(groups[partition])
+            mode = f"coverage and full-audit partition {partition} ({len(replay_ids)} replays)"
+            print(f"CAMPAIGN_AUDIT_PARTITION={partition} entries={len(replay_ids)}", flush=True)
+        except (RuntimeError, KeyError, ValueError) as exc:
+            errors.append(str(exc))
+
     if not errors and not args.check_only:
         errors.extend(execute_replays(registry, only_ids=replay_ids))
+        if partition is not None:
+            # Preserve the exact frozen inputs of independently checked-out
+            # successor stages, including the 010-A predecessor source lock.
+            locked = subprocess.run(
+                ["git", "diff", "--exit-code", "HEAD", "--",
+                 "campaigns/odd_zeta/OZ_RT_BZ_T3_009/ONE_BODY_COEFFICIENT_LAYER.json",
+                 "campaigns/odd_zeta/OZ_RT_BZ_T3_009/ONE_BODY_STRUCTURE_RESULT.json",
+                 "campaigns/odd_zeta/OZ_RT_BZ_T3_009/LETTER_SPLIT_RESULT.json",
+                 "campaigns/odd_zeta/OZ_RT_BZ_T3_009/HOLONOMIC_ROUTE.json",
+                 "campaigns/odd_zeta/OZ_RT_BZ_T3_009/one_body_coefficient_layer.py",
+                 "campaigns/odd_zeta/OZ_RT_BZ_T3_010",
+                 "campaigns/odd_zeta/OZ_RT_BZ_T3_01[1-9]*"],
+                cwd=ROOT, check=False,
+            )
+            if locked.returncode:
+                errors.append("campaign audit cross-partition protected input drift")
 
     if errors:
         for error in errors:

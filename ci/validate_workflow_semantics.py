@@ -43,7 +43,7 @@ SHARDS = (
     "docs",
     "repository-regression",
 )
-DYNAMIC_SHARD_MATRIX = "${{ fromJSON(needs.impact.outputs.policy_shards) }}"
+DYNAMIC_SHARD_MATRIX = "${{ fromJSON(needs.impact.outputs.policy_execution_shards) }}"
 DYNAMIC_FORMAL_MATRIX = "${{ fromJSON(needs.impact.outputs.formal_matrix) }}"
 REPOSITORY_REGRESSION_COMMAND = (
     "python3 ci/run_unittest_modules.py --discover-root tests --pattern test_*.py "
@@ -197,6 +197,11 @@ def workflow_semantic_errors(
 
     policy = workflows.get("ci.yml", {})
     policy_trigger = trigger(policy)
+    policy_concurrency = policy.get("concurrency", {})
+    if policy_concurrency.get("group") != "programme-policy-${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && format('audit-{0}-{1}', github.event_name, github.ref) || github.event.pull_request.number || github.ref }}":
+        errors.append("ci.yml: scheduled/manual audit concurrency must be isolated from transition validation")
+    if policy_concurrency.get("cancel-in-progress") != "${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}":
+        errors.append("ci.yml: concurrency must preserve transition cancellation and full audit execution")
     schedules = [
         str(item.get("cron"))
         for item in policy_trigger.get("schedule", [])
@@ -212,7 +217,14 @@ def workflow_semantic_errors(
     if len(checkouts) != 1 or str(checkouts[0].get("with", {}).get("fetch-depth", "")) != "0":
         errors.append("ci.yml:impact must use one full-history checkout for exact transition diffing")
 
+    if impact.get("outputs", {}).get("policy_execution_shards") != "${{ steps.classify.outputs.policy_execution_shards }}":
+        errors.append("ci.yml: missing classifier-produced physical audit partition matrix")
+    if impact.get("outputs", {}).get("campaign_symbolic") != "${{ steps.classify.outputs.campaign_symbolic }}":
+        errors.append("ci.yml: missing material campaign symbolic dependency route")
     shard_job = policy.get("jobs", {}).get("policy-shard", {})
+    symbolic = [step for step in shard_job.get("steps", []) if step.get("name") == "Install Odd Zeta symbolic dependencies"]
+    if len(symbolic) != 1 or symbolic[0].get("if") != "matrix.shard == 'oz' || (matrix.shard == 'campaigns' && needs.impact.outputs.campaign_symbolic == 'true') || startsWith(matrix.shard, 'audit-oz-') || startsWith(matrix.shard, 'audit-campaigns-')":
+        errors.append("ci.yml: audit partitions must retain governed symbolic dependencies")
     matrix = shard_job.get("strategy", {}).get("matrix", {}).get("shard", "")
     if str(matrix) != DYNAMIC_SHARD_MATRIX:
         errors.append("ci.yml:policy-shard must use the classifier-produced dynamic shard matrix")
@@ -384,6 +396,8 @@ esac"""
 
     pages = workflows.get("pages.yml", {})
     concurrency = pages.get("concurrency", {})
+    if concurrency.get("group") != "pages-${{ github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success' && 'main' || format('nonpublication-{0}', github.run_id) }}":
+        errors.append("pages.yml: nonpublication workflow-run events must not share the protected main publication lock")
     if str(concurrency.get("cancel-in-progress", "")).lower() != "true":
         errors.append("pages.yml: concurrency must cancel stale in-progress publications")
     build = pages.get("jobs", {}).get("build", {})

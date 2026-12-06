@@ -34,9 +34,10 @@
     },
     "sentinels": {
       "type": "object", "additionalProperties": false,
-      "required": ["legacy_formal_cron", "legacy_formal_lanes", "cmdg_full_replay_workflow", "cmdg_full_replay_cron"],
+      "required": ["legacy_formal_cron", "legacy_formal_lanes", "cmdg_full_replay_workflow", "cmdg_full_replay_cron", "scheduled_replay_behavior"],
       "properties": {
         "legacy_formal_cron": {"type": "string"},
+        "scheduled_replay_behavior": {"const": "REGISTRY_ASSURANCE_ONLY"},
         "legacy_formal_lanes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
         "cmdg_full_replay_workflow": {"const": ".github/workflows/cmdg-postmerge.yml"},
         "cmdg_full_replay_cron": {"type": "string"}

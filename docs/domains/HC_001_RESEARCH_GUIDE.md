@@ -1,111 +1,1001 @@
-# HC-001 Accessible Research Guide
+---
+hide:
+  - navigation
+---
+
+# HC-001 Accessible Research Guide: from Hodge classes to deformable bundles
 
 !!! info "Research surface authority"
-    **LIVE:** [HC-001 canonical tracker #65](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65).  
-    **AUTHORITY:** `DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md`.  
-    **EXPOSITION:** this guide explains current protected state; it does not promote a new algebraicity theorem.
+    **LIVE:** [HC-001 tracker #65](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65).  
+    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/59d82dfa88bad9ae97b8786415c748e3ecea48a2/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
+    **EXPOSITION:** this guide explains the admitted internal research and its limitations. It is not a certification or claim of a new Hodge case.
 
-## 1. Status
+## 1. Status and reader orientation
 
-The rational Hodge conjecture remains open. The campaign has a source-normalized problem boundary, known-case ledger, statement lattice, false-proof controls, and a protected theorem/dependency spine. No restricted post-WP00 theorem target has yet been promoted.
-
-## 2. Plain object
-
-For every smooth projective complex variety `X` and codimension `p`, the target is surjectivity of the rational cycle-class map onto rational Hodge classes of type `(p,p)`.
+| Question | Answer as of 6 December 2026 |
+| --- | --- |
+| General rational Hodge conjecture | Open |
+| Restricted research target | HC-R021-A8-CM4-C2: Hodge-generic codimension-two classes in a specified degree-four CM/Weil abelian-eightfold deformation component |
+| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test and L023 evaluates it: rank 22 for the general-position Serre family. L024 constructs a different intrinsic monad; L025 proves the incident-residue obstruction for the stated split monad family. L026/L027 identify the coupled residue criterion. L028 realizes it on a split geometric control; L029 excludes a stable ambient-restriction mechanism under stated hypotheses. L030–L032 give a relational extension calculus, an actual intrinsic single-direction control on genuine RM with nonzero conormal boundary, and the two-level line-family obstruction. L033 forces the reverse morphisms into a trace radical, and L034 realizes the exact target character at the prescribed parameter using nonsplit simple graded constituents, but excludes every nonzero contracted Hamiltonian direction in that family. L035/L036 realize actual compatible nonzero radical maps, including at the exact target character, but prove that their common two-step factorization prevents simultaneous partial operators. L037/L038 reduce arbitrary ordered normal-line towers to an exact finite operator algebra and exclude two independent Hamiltonian directions at every depth. L039/L040 test genuinely non-scalar cotangent and tangent graded bundles; invariant generators and the exterior cup relation exclude the specified extensions, including arbitrary multiplicities in the cotangent–tangent orientation. L041 establishes a constant-rank paired Hamiltonian category; L042 excludes a concrete nonambient quotient-data modification; L043 realizes an actual simple nonsplit two-operator object with zero positive-degree Chern character. |
+| Support class | Internal Solve geometric proofs L012–L043, with exact finite arithmetic companions; not MATHCERT-certified |
+| Not claimed | Both mixed vanishing relations, rank 20, integral marked-moduli identification, all-orders transport, or a new Hodge case |
+| Foundation | Classical complex projective algebraic geometry, characteristic zero, rational cohomology; actual cycles and locally free sheaves |
+| First executable step | Construct a simple paired-operator object with nonzero second Chern character; test actual operators and then the exact target and full characteristic classes |
 
 ## Reader entry and prerequisites
 
-**Status:** rational Hodge conjecture open; protected formulation and known-case boundary only. **Audience:** graduate geometry students and research collaborators. **Time to first example:** 10 minutes. **Time to first fixture:** 10 minutes.
+**Audience:** educated readers, mathematical collaborators and researchers. **Time to first example:** 10 minutes. **Time to first fixture:** 10 minutes.
 
-| Level | Concepts |
+A reader need not know deformation theory to follow the main argument. The first sections introduce the original geometric question; the later sections give a precise path into the research.
+
+| Entry level | Prerequisites |
 | --- | --- |
-| Required | Cohomology degree, complex projective space, codimension |
-| Helpful | Divisors, algebraic cycles, Hodge decomposition |
-| Deferred | Intersection theory, motives, period comparison, deformation theory |
+| Required | Equations, dimension, intersections, linear algebra |
+| Helpful | Cohomology, complex projective varieties, divisors, vector bundles |
+| Deferred | Hodge decomposition, Chern classes, Ext, Atiyah classes, first-order deformation, Riemann–Roch |
 
-## 3. Exact obstruction
+For the original geometric motivation, read [The Geometry of Hidden Harmony](../documentaries/hodge.md). The present guide is the current research successor; the documentary remains a stable introduction.
 
-The easy direction—algebraic cycle classes have Hodge type `(p,p)`—is not the conjecture. The open direction is to construct algebraic cycles representing arbitrary rational Hodge classes while preserving projectivity, rational coefficients, codimension, cohomology theory, and universal quantifiers.
+## 2. Plain object: the geometry that a class remembers
 
-## 4. Working model
-
-The campaign explicitly rejects substitution by the integral Hodge conjecture, unrestricted compact-Kähler analogues, Hodge-locus algebraicity, motivated/absolute Hodge classes, numerical period recognition, or Tate-style specialization without a proved bridge.
+A complex projective variety is a space cut out by polynomial equations in complex projective space. An algebraic subvariety gives a cohomology class: a global record of how the subvariety sits inside the ambient space. A class generally forgets many details of its representative.
 
 ## Core bridge and first examples by hand
 
-A codimension $p$ algebraic subvariety determines a cohomology class of degree $2p$ and Hodge type $(p,p)$. The conjecture asks for the converse **with rational coefficients** on all smooth projective complex varieties.
+**Friendly example:** A point on the projective line is the smallest example. Every point represents the same generator of $H^2(\mathbb P^1,\mathbb Q)$. The class does not record which point we chose. This loss of information is part of the utility of cohomology, not a defect.
 
-**Friendly example:** on $X=\mathbb P^1_\mathbb C$, the class of any point generates $H^2(X,\mathbb Q)$. This is an established divisor case of Lefschetz $(1,1)$.
+Hodge theory identifies a distinguished kind of class, of type $(p,p)$ in degree $2p$. Every algebraic subvariety of codimension $p$ yields such a class. The Hodge conjecture asks for the converse with rational coefficients:
 
-**Boundary example:** on a smooth projective fourfold, codimension 2 involves rational classes in $H^4\cap H^{2,2}$. Knowing the divisor case $p=1$ does **not** supply algebraic cycles for every $p=2$ class. This is an unproved extension, not a counterexample.
+$$
+\mathrm{cl}_{\mathbb Q}^{p}\bigl(\mathrm{CH}^p(X)\otimes\mathbb Q\bigr)
+=H^{2p}(X,\mathbb Q)\cap H^{p,p}(X).
+$$
 
-Bridge: point/divisor cycle → cycle class → rational Hodge type → proved low-codimension boundary → missing universal converse.
+The question is not whether we can recognize the Hodge type. It is whether we can produce actual algebraic representatives. The rational coefficient field and smooth projective complex category are part of the statement. Integral or unrestricted compact-Kähler variants are different, false conjectures.
+
+Divisors are known through Lefschetz $(1,1)$; together with hard Lefschetz they establish the classical dimension-at-most-three boundary. **Boundary example:** The first residual unrestricted case is dimension four, codimension two; divisor-class surjectivity does not prove surjectivity in this middle degree.
 
 ## First computation or fixture
 
-This Python 3 finite **indexing** fixture identifies first potentially nontrivial internal codimensions; it computes no Hodge groups:
+The following indexing fixture makes only that indexing observation, not a proof of a new case. **Support route:** exact finite regression of the index boundary. **Limitation:** it computes no cohomology group:
 
 ```python
 def internal_codimensions(n):
-    known = {0, 1, n-1, n}
-    return [p for p in range(n+1) if p not in known]
-for dimension in (1, 2, 3, 4):
-    print(dimension, internal_codimensions(dimension))
-# Expected:
+    return [p for p in range(n+1) if p not in {0,1,n-1,n}]
+for n in range(1,5):
+    print(n, internal_codimensions(n))
+# Expected output:
 # 1 []
 # 2 []
 # 3 []
 # 4 [2]
 ```
 
-**Support route:** regression of the known-case indexing statement. **Limitation:** this is not proof of any new Hodge case.
+## 3. Exact obstruction: how to transport a geometric witness
+
+Our restricted target is not every fourfold or eightfold. We follow Markman's genus-four real-multiplication construction into a polarized abelian-eightfold family of Weil type. On the selected Hodge-generic locus, the degree-four rational Hodge classes are generated by products of divisor classes and the Weil subspace. The divisor products are already algebraic. It would suffice to transport one nonzero algebraic Weil component and generate the remaining Weil classes using the algebraic endomorphism correspondences of the CM field.
+
+A vector bundle is a geometric object assigning a vector space of fixed dimension to each point, varying algebraically. A coherent sheaf generalizes this idea to allow support and singularities. Its Chern character records characteristic classes; it forgets much about the object itself. A derived Fourier–Mukai transform can turn a carefully chosen pair of source sheaves into a class with a nonzero Weil component on the eightfold.
+
+Markman establishes the cohomological persistence and nonzero projection for the construction; the missing implication is that the class stays algebraic when the variety deforms. For this purpose we want an object that moves with the variety. A first-order deformation is modeled by the dual numbers $\mathbb C[\varepsilon]/(\varepsilon^2)$: we keep the infinitesimal displacement and discard its square. Even at this level an object can fail to extend.
+
+The characteristic obstruction map on the source fourfold is
+
+$$
+\mathrm{ob}_E:HT^2(X)\longrightarrow\mathrm{Ext}^2(E,E).
+$$
+
+Here $HT^2$ comprises infinitesimal complex-structure changes, scalar twisting classes and bivectors. The target records failures to extend the object. There are 28 source directions. The Chern-character contraction map has rank 20 for the chosen ray. Semiregularity compatibility implies that any direction annihilating the object also annihilates its Chern character. Hence the object-specific map must have rank at least 20. Exactly eight characteristic directions remain to be tested. Rank 20 would be success at first order, not a proof of all-orders algebraicity transport.
+
+A useful analogy is that the characteristic class is a shadow and the sheaf is the object casting it. A shadow may remain compatible with a displacement that tears or otherwise obstructs the object. Testing the shadow alone cannot establish that the object moves.
+
+## 4. Working model: three ways to encode a curve correction
+
+The target on the genus-four source $X$ has Chern character
+
+$$
+\mathrm{ch}(E)=N(D-qH^3/6),
+$$
+
+where $D=g^*\Theta$ and $H=(g^{-1})^*\Theta$ are principal polarization classes related by a nontrivial real-quadratic automorphism $g$. The degree-two part is divisorial; the degree-six part requires a curve-class correction.
+
+| Construction | Geometric meaning | Exact internal disposition |
+| --- | --- | --- |
+| Attach a separate correction curve to divisor support | Two types of support are glued at finite incidence points | L014 excludes the exposed curve support for the rank-20 route, including nonreduced thickness |
+| Modify a rank-one sheaf along a curve inside a smooth divisor | Keep the defect within the divisor | L015: simultaneous mixed vanishing forces local freeness; rank one is incompatible with the required character |
+| Encode a curve as the zero locus of a section of a rank-two bundle | The bundle is locally free everywhere on the divisor, including the curve | L018 constructs the object; L019 proves six ordinary vanishing relations. The two mixed relations remain open |
+
+The first obstruction is particularly instructive. An infinitesimal deformation with a nonzero constant Poisson commutator would force two operators on a finite free module over a meromorphic coefficient field with dual numbers to satisfy
+
+$$
+[A,B]=\varepsilon cI_m,\qquad c\ne0,\quad m>0.
+$$
+
+The trace on the left is zero; on the right it is $\varepsilon cm\ne0$. This is a contradiction independently of the curve multiplicity. It rules out this construction mechanism, not the Hodge conjecture.
+
+For a locally free sheaf on a smooth divisor, the exposed curve argument no longer applies. L016 shows that both mixed annihilators would supply global Hamiltonian partial differential operators. Their linear discriminant constraints leave exactly a two-dimensional kernel (Gysin image spanned by $D^3,H^3$). The required discriminant lies inside that kernel; therefore these linear tests cannot exclude higher rank. L017 excludes a line-bundle direct summand if all eight annihilator relations hold.
+
+This progression is why the next construction uses a nonsplit vector bundle rather than a more intricate gluing.
 
 ## First theorem or local proposition
 
-**Point case on $\mathbb P^1$.** The class of one closed point generates $H^2(\mathbb P^1,\mathbb Q)$, so the rational cycle-class map in codimension one is surjective. This is a classical imported result, not a new GCL theorem; its complete geometric proof and foundations belong to the sources in the protected master plan.
+### Restricted constructive result: putting the curve inside the bundle
 
-## 5. Theorem-spine location
+Let $Y$ be a smooth divisor in $X$ of class $S=kD$. Its canonical line bundle $L=K_Y$ is the restriction of $\mathcal O_X(Y)$ by adjunction. We construct a rank-two vector bundle $F$ on $Y$ by a classical Hartshorne–Serre extension
 
-Authority is `DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md`. LIVE coordination is tracker #65. The protected baseline includes the known cases `p=0,1,n-1,n` and the dimension-at-most-three consequence; those are boundary conditions, not evidence for the unrestricted conjecture.
+$$
+0\longrightarrow\mathcal O_Y\longrightarrow F
+\longrightarrow I_Z\otimes L\longrightarrow0.
+$$
 
-## 6. Debt audit
+The curve $Z$ is now the zero scheme of a section of $F$, not an additional component of the support of $i_*F$. The extension is locally free even at $Z$. Each piece of $Z$ is a complete intersection, cut out by two divisors whose line bundles have product $L$. For disjoint pieces the common normal determinant orientation glues. The vanishings $H^1(Y,L^{-1})=H^2(Y,L^{-1})=0$ permit the extension by the local Koszul construction and its global Ext sequence.
 
-The first new unrestricted case is fourfolds in codimension two. Before opening mechanism work, the campaign still needs one exact restricted target with variety class, dimension, codimension, coefficient ring, cycle equivalence, implication direction, and certification boundary fixed.
+The required numerical condition is
 
-## 7. Claim boundary
+$$
+c_1(F)=i^*S,\qquad
+i_*c_2(F)=\frac{S^3}{3}+\frac{kq}{3}H^3.
+$$
 
-No new Hodge case, algebraicity algorithm, numerical certification, novelty, or priority claim is admitted.
+Grothendieck–Riemann–Roch then gives
 
-## Challenge ladder
+$$
+\mathrm{ch}(i_*F)=2k(D-qH^3/6).
+$$
 
-| Stage | Duty | Completion test |
-| --- | --- | --- |
-| Exercise | Compute codimension of a point in $\mathbb P^1$ | One |
-| Exploration | Enumerate $p=0,1,n-1,n$ for $n\le4$ | Identify $(4,2)$ as the first residual |
-| Fixture | Run indexing code | Match four displayed lines |
-| Lemma candidate | State exact point cycle-class surjectivity | Specify $X,p,\mathbb Q$ |
-| Open direction | Register one restricted fourfold family | Preserve projectivity, rational coefficients and known-case limits |
+The difficulty is that the required curve class has two independent coefficients. We cannot match only an intersection degree. The real multiplication splits the polarization into two two-dimensional blocks: $D=D_1+D_2$ and $H=aD_1+bD_2$, with $ab=1$ and $D_i^3=0$. Set $T=a+b=\mathrm{Tr}(f^4)$ for the source norm-one unit $f$. Direct expansion gives
+
+$$
+D^2H=(TD^3+H^3)/3,\qquad
+DH^2=(D^3+TH^3)/3.
+$$
+
+Use one complete intersection on $Y$ with defining classes $6H,kD-6H$ and additional balanced pairs $jD,(k-j)D$ for $j=5,6,7$. All are very ample for the chosen $k$. General choices give smooth nonempty pairwise disjoint curves. The asymmetric pair contributes
+
+$$
+k\bigl[(2kT-12)D^3+(2k-12T)H^3\bigr],
+$$
+
+and each balanced pair contributes $kj(k-j)D^3$. Choose integer multiplicities $n_j$ satisfying
+
+$$
+q=6(k-6T),\qquad
+\sum_{j=5}^{7}n_j j(k-j)=k^2/3-2kT+12.
+$$
+
+The protected proof supplies an explicit positive integer solution for every prescribed positive squareclass parameter $q_0$, with $k=6(T+q_0\ell^2)$ and $q=(6\ell)^2q_0$ for sufficiently large integer $\ell$. This preserves the abstract CM field. L021 below supplies the additional rational-isogeny comparison needed for the pointwise rational Hodge target, not an identification of integral marked moduli.
+
+### Inspect one arithmetic witness
+
+For $t=\mathrm{Tr}(f)=3$, $T=t^4-4t^2+2=47$, take $q_0=1$ and $\ell=20$.
+
+| Quantity | Value |
+| --- | ---: |
+| $k$ | 2682 |
+| $q$ | 14400 |
+| $N=2k$ | 5364 |
+| Asymmetric pair | 1 |
+| $j=5$ pairs | 4 |
+| $j=6$ pairs | 37 |
+| $j=7$ pairs | 80 |
+| Total complete-intersection pieces | 122 |
+
+The balanced contribution before multiplication by $k$ is exactly $2\,145\,612$. Adding the asymmetric $D^3$ coefficient $2kT-12$ gives $k^2/3=2\,397\,708$. The other coefficient is $2k-12T=4800=q/3$. This is a two-coefficient check, not a numerical period search.
+
+The [Wolfram Language companion](../assets/wolfram/hc_r021_serre_bundle_exhibit.wl) recomputes these identities and includes self-checks. It was evaluated in a Wolfram kernel. The [standalone Python replay](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_SERRE_BUNDLE_REPLAY.py) verifies 686 finite arithmetic instances. Neither replay asserts that an illustrative trace value instantiates a specified Jacobian, nor replaces the general geometric argument in [L018/L019](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_SERRE_BUNDLE_CONSTRUCTION.md).
 
 ## Certification path and continuation graph
 
-The indexing fixture is replayable; the divisor theorem is imported from a classical source. A new restricted class would require a theorem statement, geometric hypotheses, provenance, and a Solve→Cert interface.
+### Theorem-spine location: from eight tests to two
 
-`point class → divisor cycle map → known-case catalog → specified fourfold codimension-2 target → proof/source audit → Cert handoff`
+The six ordinary directions are block-symmetric first-order complex deformations that preserve both $D$ and $H$. We can do more than verify that their contractions with the characteristic class vanish. Extend the defining line bundles, extend the sections by ample cohomology vanishing, extend the relative regular sequences and their orientations, then extend the original Hartshorne–Serre bundle by the same Ext construction. This proves that the specific object extends in each of those six directions. Hence
+
+$$
+20\leq\mathrm{rank}(\mathrm{ob}_{i_*F})\leq22.
+$$
+
+The proof also distinguishes a nonsplit extension from an indecomposable bundle. If $F$ were a sum of two line bundles, their classes would be constrained by the six ordinary vanishings to be block scalar. The real-multiplication lattice and the index theorem force any such summands carrying effective nonempty divisors to be ample. Their common zero scheme would be connected by the Koszul sequence and cohomology vanishing. But our section has a disjoint union of nonempty curves as zero scheme. This rules out the decomposition. It does not rule out nonscalar nilpotent endomorphisms.
+
+### A hidden line inside the rank-two bundle (L020)
+
+A bundle can be indecomposable without having only scalar endomorphisms. Here the product of the small defining sections of the correction curves reveals exactly why. Write $s=5n_5+6n_6+7n_7$, and let $A=6H+sD$ denote the corresponding sum of small divisor classes, with actual line bundle $A_Y$ on $Y$. The product section $P$ vanishes on all of $Z$. It lifts through the Serre extension to an injective line-sheaf map
+
+$$
+\tau:M=L\otimes A_Y^{-1}\longrightarrow F.
+$$
+
+The class $S-2A$ is ample: its two real-multiplication weights are $k-2s-12a$ and $k-2s-12b$, both greater than $6T-30$. Thus $M$ has larger slope than $F$. This is not a direct-summand decomposition.
+
+Wedge with $\tau$ defines a map $F\to A_Y$ that annihilates $\tau$. For every section $u$ of $L\otimes A_Y^{-2}$ the composition $F\to A_Y\xrightarrow{u}M\xrightarrow{\tau}F$ is a square-zero endomorphism. The composition of any two such maps is zero. In a generic fiber they have the form of the matrix with sole possibly nonzero entry in position $(1,2)$. This familiar nilpotent matrix clarifies why nonsimplicity does not imply decomposability.
+
+Riemann–Roch on the ambient abelian fourfold gives the dimension of this subspace exactly:
+
+$$
+h^0(Y,L\otimes A_Y^{-2})
+=\big[(k-2s)^2-12T(k-2s)+144\big]^2.
+$$
+
+In the preceding arithmetic witness $s=802$, $k-2s=1078$, and the bracket is $554236$. Its square is $307177543696$; adding the identity gives $\dim\mathrm{End}(F)\ge307177543697$. The number is a theoretical lower bound, not an enumerated matrix calculation or a measurement on a specified Jacobian. It warns against attempting a dense global Ext matrix. The bundle is not simple, but Markman's Question 11.2.2 does not require simplicity. A later deformation theorem that does require it would need a different object or a justified extension.
+
+### Why square scaling is allowed for the rational target (L021)
+
+For $q=m^2q_0$, $m>0$ integral, identify the two CM fields by $\sqrt{-q}=m\sqrt{-q_0}$. In the source description the two eigenspaces are graphs over $H^1(\hat X,\mathbb Q)$ after extension to $K$, with first coordinates $\pm\sqrt{-q}\,\theta(y)$, where $\theta$ is contraction with the original polarization. Multiplying the first summand of $H^1(X,\mathbb Q)\oplus H^1(\hat X,\mathbb Q)$ by $m$ maps both graphs at $q_0$ to their counterparts at $q$.
+
+The rational linear map $R_m=\mathrm{diag}(mI,I)$ intertwines the two CM actions and rescales the split source bilinear form by $m$. Conjugating complex structures by $R_m$ preserves the eigenspace dimensions and positivity conditions defining the source period domain; it fixes the product base complex structure. Thus the corresponding components are related by pointwise isogenies. Rational cycle classes transfer under pullback and normalized pushforward, and the Weil and divisor-product subspaces are preserved. This removes the fixed-parameter mismatch for a future pointwise rational algebraicity theorem. It neither proves such a theorem nor constructs an integral marked-moduli identification or global algebraic family carrier.
+
+### The two remaining tests, now on a concrete restriction map (L022)
+
+Normalize $F_0=F\otimes L^{-1/2}$; the square root exists because $k$ is even. If a mixed direction vanishes, the corresponding Hamiltonian partial operator on $F_0$ has symbol $v:L^{-1}\to T_Y$. Its obstruction is the contraction of the Atiyah class by $v$. Pulling back along $M\otimes L^{-1/2}\to F_0$ and using the Serre sequence turns a necessary part of this condition into a small conceptual test.
+
+Let $h_1,h_2\in H^1(Y,L)$ be the two contractions of $c_1(M\otimes L^{-1/2})$. Under the ambient connecting isomorphism to $H^2(X,\mathcal O_X)$ they are nonzero multiples of the independent block forms $y_1\wedge y_2$ and $y_3\wedge y_4$. Independence at this stage is not sufficient: the map induced by the actual product section $P$ may kill them. The relevant classes are
+
+$$
+P_*h_i\in
+C=\mathrm{coker}\big[H^0(Y,L\otimes A_Y)
+\longrightarrow H^0(Z,(L\otimes A_Y)|_Z)\big].
+$$
+
+The cokernel measures which sections on the curve union fail to extend to the whole divisor. For a Čech representative of $h_i$, solve the coboundary equation $\delta w_i=P h_i$ in $L\otimes A_Y$; ample vanishing makes this possible. Since $P$ vanishes on $Z$, the restriction $w_i|_Z$ is a global section and represents the required cokernel vector up to sign. The ambiguity in choosing $w_i$ is precisely the image of global sections. Thus this is a test of actual equations, not just Chern classes.
+
+If the two vectors span a subspace of dimension $e$, then the characteristic obstruction rank is at least $20+e$. Rank two rules out this particular rank-20 object, rank one also excludes rank 20, and rank zero only passes this necessary test; the full mixed characteristic classes still need checking. L023 evaluates this test by a uniform geometric argument for the general-position family, rather than by constructing a large numerical matrix.
+
+### The exact rank-22 obstruction (L023)
+
+The small divisors $D_j=(a_j=0)$ on $Y$ can be chosen smooth, with smooth reduced pairwise intersection curves and no shared intersection-curve components on a small divisor. These simultaneous general-position conditions are possible in the very ample systems of L018. Choose the complementary sections $b_j$ so the correction curves $Z_j=(a_j=b_j=0)$ are smooth and pairwise disjoint. Set $D_P=(P=0)$, the reduced union of the small divisors.
+
+The Cartier divisor sequence gives
+
+$$
+0\longrightarrow L\xrightarrow{P} I_Z(L\otimes A_Y)
+\longrightarrow I_{Z/D_P}(L\otimes A_Y)|_{D_P}
+\longrightarrow0.
+$$
+
+To prove injectivity on first cohomology, it is enough to lift every section of the last sheaf. Restrict such a section to $D_j$: it is $b_jt_j$ because it vanishes along $Z_j$. On the intersection curve $W_{jl}=D_j\cap D_l$ the restrictions must agree, so
+
+$$
+b_jt_j=b_lt_l.
+$$
+
+The two large sections have no common zero there, because the correction curves are disjoint. Thus $t_j$ is divisible by $b_l$ wherever the latter has zeros; if $b_l$ vanishes identically on a component, the equality forces $t_j=0$ there directly. The quotient is a section of class $A+A_j+A_l-S$. This class is antiample by the strict inequality $S-2A$ ample from L020. Its restriction to a projective curve has no nonzero sections. Consequently $t_j$ vanishes along every pairwise intersection. Distinct reduced intersection divisors force divisibility by their product, leaving a section of class $2A_j$ on $D_j$.
+
+Since $H^1(Y,A_j)=0$, that remaining section lifts to a section $U_j$ on $Y$. Writing $P_j=\prod_{l\ne j}a_l$, the sum
+
+$$
+\sum_j b_jP_jU_j
+$$
+
+vanishes on every correction curve and agrees with the given section on every small divisor. Because the union is reduced, this is a global lift of the original section. Hence the connecting homomorphism is zero and $P_*$ is injective.
+
+The two independent classes $h_1,h_2$ remain independent after multiplication. L022 now gives a lower bound of 22; L019 gives the upper bound of 22. Thus the actual characteristic obstruction rank is exactly 22, with precisely the six ordinary annihilator directions in its kernel. The general-position complementary disjoint complete-intersection construction cannot be a rank-20 solution. The proof does not exclude arbitrary degenerations with nonreduced small divisors, other smooth rank-two bundles, higher-rank representatives, alternative rays, or the separate equivariant route.
+
+### A different mechanism: intrinsic symplectic monads (L024/L025)
+
+Instead of encoding the correction in the intersections of many surfaces, a monad encodes a bundle in the kernel and image of maps between bundles. A complex with locally free middle cohomology can carry the required characteristic classes without presenting a distinguished correction curve.
+
+An October 2026 [research manuscript on Serre-duality obstructions to monads](https://rstation.ai/problems/hodge_conjecture/papers/7), Theorem 2.1 and Corollaries 2.2, 4.1–4.2, proves an obstruction for positive split monads whose maps form a complex on the ambient abelian variety. Its Section 6 identifies the intrinsic normal-translation sections on a divisor as a different possibility. This is research evidence, not certification or a novelty claim.
+
+Take the smooth divisor of class $S=kD$ and write $L=\mathcal O_Y(S)$. Define
+
+$$
+\begin{aligned}
+k&=24\ell^2q_0, &q&=144\ell^2q_0=6k,\\
+B&=(k/12-2T)D+6H,\\
+C&=(S+B)/2,& M&=(S-B)/2.
+\end{aligned}
+$$
+
+For $\ell^2q_0>T$, these are integral ample classes, and the relevant forward line bundles are very ample. Here $B$ is a line class, not the middle term. Form the symplectic complex
+
+$$
+\mathcal O_Y(-C)\xrightarrow{u}
+\mathcal O_Y^{\oplus2}\oplus
+\mathcal O_Y(M)\oplus\mathcal O_Y(-M)
+\xrightarrow{u^tJ}\mathcal O_Y(C).
+$$
+
+The alternating pairing $J$ makes the composition zero. If the four entries of $u$ have no common zero, the middle cohomology is a locally free rank-two bundle $V$ with trivial determinant. The entries are sections in the line classes $C,C,S,B$. One is chosen intrinsically: the normal component $p$ of a translation vector field on the divisor. The connecting homomorphism for the restriction sequence sends it to the nonzero class $\lambda$ given by contraction of $S$ with the invariant vector. Thus $p$ is not an ambient section. The other three entries can be chosen generally to avoid its zero locus.
+
+K-theory gives $c_2(V)=C^2-M^2=SB$. The preceding identities for the two RM blocks yield
+
+$$
+S^2B=S^3/12+(kq/3)H^3.
+$$
+
+Consequently $F=V\otimes L^{1/2}$ gives the target character $2k(D-qH^3/6)$. The six ordinary directions lift the polarized abelian deformation, the divisor, the translation field and the three ample ambient sections; the actual monad therefore lifts. Square scaling is covered by the rational isogeny bridge L021.
+
+A worked arithmetic example at trace $t=3$, $T=47$, $q_0=1$ and $\ell=7$ gives $k=1176$, $q=7056$, $B=4D+6H$, $C=590D+3H$ and $M=586D-3H$. The protected arithmetic companion checks both coefficients exactly, across 686 parameter instances in total (including this one). The construction is not inferred from those finite checks.
+
+**Why this different mechanism still fails.** A projector onto a line summand of a graded term of the monad need not commute with its maps. But multiplying it by a suitable class $\beta\in H^2(Y,\mathcal O_Y)$ can allow the projector to be completed to an actual degree-two endomorphism in the derived category. This produces a dual witness that pairs with the partial Atiyah class, the obstruction to a Hamiltonian partial connection. The completion works if the cup products with the connecting residues of all maps incident to the projector vanish, and the final degree-two Hom term has vanishing first cohomology. For the stated positive split rank-two family, the latter follows from $2C-S$ ample.
+
+The key distinction is *incident* rather than global: an intrinsic map elsewhere in the complex does not necessarily prevent a witness on the chosen summand. A nontrivial middle line summand has only two incident maps, with classes $C+M$ and $C-M$. At most one can be the normal line $S$, so the span of its nonambient connecting residues has dimension at most one. Then a nonzero $\beta$ can annihilate those residues while still detecting at least one mixed direction. When the residue has nonzero projections into both real-multiplication blocks, two independent witnesses detect both mixed directions. The exact rank is 22 for the generic L024 monad, and at least 21 for any nonzero normal residue in that construction.
+
+For the positive split rank-two RM monads of this form, including two potentially nontrivial middle line pairs, L025 rules out rank 20 under the stated ampleness hypotheses. The obstruction does not establish failure of nonsplit middle terms, other endpoint ranks, or other supports. Its silence is not a proof of mixed vanishing.
+
+The new design principle is therefore to construct a genuinely intrinsic coupled complex, with partial connections built into the object, not merely replace the old curve arrangement by an enlarged split monad. A partial connection along one Hamiltonian direction is not evidence for the second. Both actual mixed classes and all six ordinary relations must be tested.
+
+### A presentation-independent design test: Hamiltonian residues (L026/L027)
+
+The failed Serre and split monad mechanisms suggest seeking a bundle directly from its two required Hamiltonian partial connections. The next result makes that requirement concrete, without assuming a particular presentation of the bundle.
+
+Let $Y$ be the smooth ample divisor of class $S=kD$, $L=K_Y$, and let $A=\mathrm{End}_0(F)$ be the bundle of trace-free endomorphisms of the candidate $F$. The symbol of a differential operator is its derivative coefficient. Each Hamiltonian symbol $v_i:L^{-1}\to T_Y$ vanishes along a degeneracy scheme $C_i$. The finite Gauss map of $Y$ takes values in projective three-space and is defined by four normal derivatives. Each $C_i$ is the inverse image of a projective line, obtained by setting the two derivatives in one real-multiplication block equal to zero. The two schemes are disjoint, nonempty codimension-two complete intersections, even when not reduced.
+
+At a zero of its symbol a partial differential operator becomes a zero-order endomorphism. Its trace-free value is a section of $A\otimes L$ on the corresponding degeneracy scheme. A global zero-order correction changes this section by the restriction of a global section on $Y$. The part of the residue that cannot be removed in this way lies in
+
+$$
+R_i=\mathrm{coker}\left[
+H^0(Y,A\otimes L)\longrightarrow
+H^0(C_i,(A\otimes L)|_{C_i})
+\right].
+$$
+
+For example, if every section on the degeneracy scheme is a restriction of a global section, the quotient is zero. Even a nonzero section on the scheme then gives no nontrivial residue. The distinction is between having a local endomorphism value and having a value that cannot be extended globally.
+
+**Why both residues are required.** The two-entry Koszul sequences identify the kernel of contraction by $v_i$, after factoring through the ideal of $C_i$, with the two ambient constant cotangent directions in the complementary RM block. If the projected trace-free Atiyah class were zero, that class would lift to the complementary constant block. Its trace square would then pair trivially with the polarization component in that block: three holomorphic factors in a two-dimensional plane wedge to zero.
+
+But the required discriminant has positive pairings with both polarization components. With relative weights $a_H,b_H>0$ and $a_Hb_H=1$, the exact values are
+
+$$
+\begin{aligned}
+\int_Y\Delta(F)i^*D_1&=r^2k^3+4rNq\,b_H,\\
+\int_Y\Delta(F)i^*D_2&=r^2k^3+4rNq\,a_H.
+\end{aligned}
+$$
+
+Thus both projected Atiyah classes are nonzero for every smooth-divisor bundle of the target character, independently of its presentation. Vanishing of a full mixed characteristic class forces the corresponding contraction to vanish, so the nonzero projected class must come from a nonzero residue in $R_i$ by the connecting exact sequence. Surjective restriction for either block rules out that mixed direction. This is not a claim that failure in both directions proves independence of the two full obstruction classes.
+
+**How the residues couple.** The two Koszul resolutions of the degeneracy schemes combine into the exact sequence
+
+$$
+0\to L^{-1}\to\Omega_Y^1\to
+I_{C_1}L\oplus I_{C_2}L\to0.
+$$
+
+Tensor with $A$ and take cohomology. The combined boundary is the difference of the two individual boundaries, because the two normal lines are identified modulo the diagonal conormal. Let $\kappa_i:R_i\to H^2(Y,A\otimes L^{-1})$ denote the resulting length-two boundary maps. Simultaneous mixed vanishing requires
+
+$$
+\rho_1\ne0,\quad \rho_2\ne0,\quad
+\kappa_1(\rho_1)=\kappa_2(\rho_2).
+$$
+
+For a fixed coefficient bundle $A$, the simultaneous contracted-Atiyah kernel modulo the image of $H^1(Y,A\otimes L^{-1})$ is exactly the kernel of $\kappa_1-\kappa_2$ on $R_1\oplus R_2$. This is a linear computation on a fixed bundle. It is not a theorem realizing arbitrary compatible pairs by vector bundles or proving the full mixed characteristic classes vanish.
+
+Two quick exclusions follow. First, if both $H^1(Y,A)$ and $H^1(Y,A\otimes L^2)$ vanish, the individual Koszul sequence and Serre duality force the projected Atiyah groups to vanish, contradicting the required character. Second, a bundle pulled back from projective three-space along the Gauss map (or an iterated extension of such pullbacks) has Chern classes polynomial in $c_1(L)$. Its pushed-forward discriminant is a multiple of $S^3$, missing the required independent $H^3$ component. This does not exclude modifications introducing additional nonproportional classes.
+
+The word residue here refers to a precise coherent-cohomology quotient, not a topological localization along the curves. The [exact exterior-algebra fixture](https://github.com/grandchallenge/MATHSOLVE/blob/84ec82cbf40863c47938b53af373af81bf967cd8/work_packages/HC_R021_P4_HAMILTONIAN_RESIDUE_REPLAY.py) verifies the block pairings and complementary wedge identities. The argument uses the exact sequences on the compact divisor and makes no claim about a topological localization formula.
+
+The new construction interface is therefore to realize a compatible nonzero residue pair in the actual Atiyah class of a bundle with the target character, then test its full mixed Ext obstructions and six ordinary directions. A compatible abstract pair alone does not construct the bundle.
+
+### Realizing the coupled equation: a split geometric control (L028)
+
+The coupled residue criterion is not merely formal. We can construct actual bundles satisfying it on a comparison fourfold whose two tangent planes are rational.
+
+Take two principally polarized abelian surfaces $X_1,X_2$, let $X_0=X_1\times X_2$, and choose slope-stable rank-two bundles $G_j$ with trivial determinants and positive second Chern numbers $m_j$. The classical stable-bundle existence theorem on projective surfaces provides such bundles for sufficiently large $m_j$ (Huybrechts–Lehn, The Geometry of Moduli Spaces of Sheaves, Theorem 5.1.6). Stability and Serre duality on an abelian surface give $H^2(X_j,\mathrm{End}_0G_j)=0$: its dual group consists of trace-free endomorphisms, and stability says all endomorphisms are scalar.
+
+Form the rank-four tensor product
+
+$$
+G=p_1^*G_1\otimes p_2^*G_2.
+$$
+
+Fix these bundles first and take a sufficiently ample smooth divisor $Y$ of even class $S=kD$ in $X_0$, where $D=D_1+D_2$ is the product polarization. The two ambient tangent planes now come from the two factors.
+
+**The ambient-to-Hamiltonian bridge.** Let $A_X=\mathrm{End}_0G$, $A=A_X|Y$. A normal displacement section $n_t$ of $L$ on $Y$ has connecting image $t\lrcorner S$, up to a common sign, in $H^1(X,\mathcal O_X)$. Write the ambient trace-free Atiyah class in the invariant basis as $\sum_j x_j\otimes u_j$ with $u_j\in H^1(X,A_X)$. For the block bivector $t_a\wedge t_b$, the contracted class of the restricted bundle is
+
+$$
+c_i=n_{t_a}u_b|Y-n_{t_b}u_a|Y.
+$$
+
+In the restriction sequence for $A_X(S)$, its connecting image is, up to a common sign,
+
+$$
+\partial c_i=k(y_a\cup u_b-y_b\cup u_a).
+$$
+
+The right-hand side is the ordinary ambient Atiyah obstruction in the skew-block Kodaira–Spencer direction. If $H^1(X,A_X(S))=0$, the connecting map is injective, so these obstruction conditions are equivalent. This vanishing holds for sufficiently large $k$ once the ambient bundle is fixed. The tensor product's first block obstruction factors through $H^2(X_1,\mathrm{End}_0G_1)=0$; the second similarly. Hence both Hamiltonian partial connections exist on $G|Y$.
+
+The six ordinary symmetric-block directions also lift the actual bundles, divisor and half-normal twist. But this is not yet a calculation of the two full mixed Ext classes of the divisor-supported object.
+
+The rank-four tensor product satisfies
+
+$$
+c_2(G)=m_1 D_1^2+m_2 D_2^2.
+$$
+
+For the restriction, the discriminant pairings with the complementary block polarizations are $32km_1$ and $32km_2$, respectively, both strictly positive. Thus both Atiyah projections are nonzero by the same complementary-block argument as L026. Both corresponding residues are nonzero. Since the Atiyah class lifts from the ambient constant cotangent bundle, each Koszul boundary individually vanishes:
+
+$$
+\rho_1\ne0,\qquad\rho_2\ne0,\qquad
+\kappa_1(\rho_1)=\kappa_2(\rho_2)=0.
+$$
+
+This is an actual geometric realization of the coupled residue equation. The common boundary is zero; the residue classes are not zero. It proves that the criterion admits nontrivial geometric solutions, but does not realize the exact secant character or establish full mixed vanishing, and the rational factor planes are not the irrational RM planes of the target.
+
+For the target character an ambient determinant-trivial bundle of rank $r$ would have to satisfy
+
+$$
+S c_2(G)=rS^3/24+NqH^3/6,\qquad N=rk.
+$$
+
+The split control fixes its bundles first and then chooses $k$ large for the cohomology vanishing, so it makes no claim to that exact numerical relation.
+
+### The irrational-plane obstruction (L029)
+
+The target real-quadratic action divides the real tangent of the fourfold into two parallel four-real-dimensional blocks, each complex two-dimensional. Unlike the split comparison, neither block corresponds to a rational abelian factor. The nontrivial quadratic Galois automorphism exchanges them. A rational cohomology class entirely in one pure positive-degree exterior block must therefore be zero, since it would have to lie in both distinct blocks.
+
+This is not merely a problem with drawing a product diagram. It has a strong consequence for stable ambient bundles. Suppose a bundle $G$ stable with respect to $D$ on the genuine RM source has rational first Chern class zero and
+
+$$
+c_2(G)\in\mathrm{span}_{\mathbb C}\{D_1^2,D_2^2\}.
+$$
+
+Donaldson–Uhlenbeck–Yau supplies the unitary Hermitian–Einstein connection. Its mean curvature and trace curvature vanish. In each local skew-Hermitian coefficient, the curvature is a real primitive form of type $(1,1)$, with Hermitian matrix $H$ of trace zero. Pairing its square with $D_1D_2$ retains exactly the cross-block determinants
+
+$$
+\sum_{a\in P_1,\ b\in P_2}
+(H_{aa}H_{bb}-|H_{ab}|^2)
+=-(\mathrm{tr}H_{11})^2-\sum_{a,b}|H_{ab}|^2.
+$$
+
+The sign in the Chern–Weil formula for trace-free unitary curvature reverses this negative sum. Hence the vanishing of $\int_X c_2(G)D_1D_2$ forces all mixed curvature and both individual block traces to vanish pointwise. Each remaining block has anti-self-dual curvature.
+
+The holonomy argument then uses the actual irrational geometry. On the universal cover the mixed-zero curvature makes parallel transport around a rectangle formed by paths in the two different blocks flat. The connected slice holonomies commute. Their Lie algebra bundles descend to the torus because deck translations preserve the two blocks. The adjoint curvature on each such bundle lies entirely in its own block. Its second Chern class is rational and pure-block, so it vanishes by the Galois argument. The anti-self-dual energy identity then forces the adjoint curvature to vanish. Ambrose–Singer implies that the restricted holonomy algebra is abelian.
+
+The remaining scalar curvature is eliminated using stability: the weight spaces for the compact torus closure of restricted holonomy are permuted transitively by full holonomy. Passing to a finite torus cover makes them actual parallel subbundles. Deck translations act trivially on rational cohomology, so their first Chern classes are all equal and sum to zero. Their scalar primitive curvature forms are harmonic, and their zero cohomology classes force them to be zero. The original connection is flat.
+
+**Application to the eight relations.** For a determinant-trivial stable ambient bundle restricted and twisted by the half-normal line, assume additionally $H^2(X,A_X(-S))=0$. The six ordinary annihilators of the supported object would imply the six ambient ordinary annihilators: its line-supported factor lifts, and its global two-term resolution splits its degree-two self-Ext groups into the two divisor-cohomology terms. The displayed vanishing makes restriction of the ambient degree-two obstruction injective. The two mixed vanishings imply the two additional skew-block ambient annihilators by the connecting map, regardless of whether its converse holds.
+
+Together these eight ordinary ambient directions include all elementary matrices within each block. A degree-four $(2,2)$ class killed by all of them must have both holomorphic and antiholomorphic indices in one block, so the common kernel is exactly the two pure block squares. The stable-bundle flatness theorem would now give $c_2(G)=0$, contradicting the required nonzero target discriminant.
+
+Thus the stable ambient-restriction mechanism with the stated cohomology hypotheses cannot realize the target. Intrinsic bundles, ambient bundles outside those hypotheses, different support geometries, and Route G remain open. The positive split model and the ambient bridge are retained. A useful intrinsic design target is a pair of nonzero residues with a nonzero common Koszul boundary, because such an Atiyah class cannot lift from the ambient constant cotangent bundle. This is not a proven universal necessity.
+
+The [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/41ea6fc2a370f59ecf5140b8d5c86fc9677f318f/work_packages/HC_R021_P4_AMBIENT_RESIDUE_REPLAY.py) checks the two-dimensional kernel in the 36-dimensional exterior space and the cross-block energy identities. These finite checks support, but do not substitute for, the geometric and holonomy proofs.
+
+### Relational reconstruction on the genuine RM source (L030–L032)
+
+The canonical research target has not changed. For every abelian variety in the specified Hodge-generic CM/Weil component, every rational codimension-two Hodge class must be represented by a rational algebraic cycle with precisely that class. A deformation criterion is an intermediate construction route, not a replacement for this quantifier.
+
+The immediate change in method is to construct the relations defining a deformable object, rather than to construct an object with the correct numerical character and then hope its operators exist.
+
+Consider a locally free extension
+
+$$
+0\to P\to V\to Q\to0
+$$
+
+with extension class $e\in H^1(Y,\mathrm{Hom}(Q,P))$. A smooth splitting presents this holomorphic bundle by a triangular Dolbeault operator whose upper entry is a representative of $e$. This is a relation between the two graded bundles, not merely their direct sum. A partial differential operator in a prescribed Hamiltonian direction $v_i$ can have a reverse component $b_i:P\to Q\otimes L$. The diagonal entries of its Dolbeault correction are determined by the compositions $eb_i$ and $b_ie$.
+
+Let $h_{P,i},h_{Q,i}$ denote the contracted Atiyah classes of the two graded terms after subtracting the common scalar trace of the total bundle. The necessary composition equations are
+
+$$
+h_{P,i}+eb_i=0,\qquad h_{Q,i}-b_ie=0.
+$$
+
+They are cohomology equations in the two endomorphism bundles tensored by $L$. The lower error says exactly that $b_i$ must be holomorphic. Once the diagonal errors are canceled by smooth corrections, the remaining upper error is a closed form in $\mathrm{Hom}(Q,P)\otimes L$. It must be removable by an upper correction, for some choice of the lower map and diagonal corrections. In particular, if
+
+$$
+H^1(Y,\mathrm{Hom}(Q,P)\otimes L)=0,
+$$
+
+the displayed equations are sufficient for the actual projective partial operator. This follows by writing the Dolbeault differential of the correction matrix: its lower entry is the derivative of the reverse map, its diagonal entries are the two compositions, and its upper entry is the remaining correction. The criterion is independent of the chosen smooth splitting because it tests the actual trace-free Atiyah class. It does not give integrability or full mixed characteristic vanishing.
+
+**A genuine intrinsic control.** Choose even $k$ and the actual half-normal line $M=L^{1/2}$. For an extension
+
+$$
+0\to M\to V_e\to M^{-1}\to0,
+\qquad e\in H^1(Y,L),
+$$
+
+the determinant is trivial. The two line Atiyah contractions $h_i=v_i\lrcorner c_1(M)$ are independent: the restriction connecting isomorphism $H^1(Y,L)\simeq H^2(X,\mathcal O_X)$ sends them to nonzero multiples of the two distinct within-block exterior forms. Here the reverse map is a constant scalar and the upper group $H^1(Y,L^2)$ vanishes by Kodaira. Thus for nonzero $e$,
+
+$$
+v\lrcorner\mathrm{At}_0(V_e)=0
+\quad\Longleftrightarrow\quad
+h(v)\in\mathbb C e.
+$$
+
+Choosing $e=h_1$ constructs the actual determinant-preserving Hamiltonian partial operator in the first direction on the genuine irrational RM divisor. The second independent direction fails. Choosing $e=h_2$ reverses the roles. Unlike the split control, this construction is intrinsic even to first order in the normal direction.
+
+To see this, let $2Y$ be the first infinitesimal neighbourhood and let $L_{(1)}$ denote the restriction of the ambient normal line to it. The sequence $0\to\mathcal O_Y\to L_{(1)}\to L\to0$ has connecting isomorphism
+
+$$
+\epsilon:H^1(Y,L)\to H^2(Y,\mathcal O_Y)
+$$
+
+by ambient ample and antiample cohomology vanishing. The upper triangular endomorphism filtration of $V_e$, tensored by $L^{-1}$, gives an injection $j:H^2(Y,\mathcal O_Y)\to H^2(Y,\mathrm{End}_0(V_e)\otimes L^{-1})$: the two successive quotient lines are $L^{-1}$ and $L^{-2}$, with vanishing first cohomology. Lift the triangular transition matrices of the extension to $2Y$. Their triple-overlap defect is precisely the upper-entry class $j(\epsilon(e))$, up to sign. Because the injection holds in the full trace-free endomorphism bundle, arbitrary corrections, not merely triangular corrections, cannot remove it.
+
+The standard Atiyah–Illusie square-zero obstruction formula identifies this defect with the conormal boundary of the Atiyah class. In the diagrams of L026/L027 both projected Koszul boundaries equal that same conormal boundary. They are nonzero. For $e=h_1$, however, only the first projection comes from an actual residue; the second projection has nonzero contraction and is not in its residue connecting image. This is a realization of one side of the coupled nonzero-boundary requirement, not the simultaneous pair.
+
+The six ordinary directions preserving the polarization lift the actual extension through the relative restriction isomorphism with the abelian variety's second structure-sheaf cohomology. But the supported, normalized control has character
+
+$$
+\mathrm{ch}(i_*(V_e\otimes M))
+=\exp(S)-\exp(-S)=2S+S^3/3.
+$$
+
+This is not the required secant character; in particular the second Chern class of $V_e$ is negative in the normal-line square direction. The control establishes an intrinsic operator construction and an exact nonzero normal obstruction, not a solution of the target.
+
+**Why multiplicities cannot fix this mechanism.** Take two ambient line types, restricted to $Y$, and form an extension of constant copies of one by constant copies of the other. Assume their rational first Chern class difference is block-scalar. Equal numerical types give zero discriminant, which misses the target. For a nonzero difference, its two RM weights are nonzero. Each corresponding line Atiyah contraction is nonzero and they are independent.
+
+If a nonsplit extension exists, the abelian index theorem and the restriction sequence force its coefficient line, minus the normal class, either to have mixed index two or to be the actual trivial line. In the mixed case the reverse maps vanish by cohomology, so they cannot cancel the diagonal obstruction. In the exceptional case the coefficient line is the actual normal line $L$. Write $p,q_r$ for the dimensions of the two constant multiplicity spaces and $r=p+q_r$. The two equations become
+
+$$
+e b_i=-(q_r/r)h_i^{\mathrm{diff}}I_p,\qquad
+b_i e=-(p/r)h_i^{\mathrm{diff}}I_{q_r}.
+$$
+
+Applying a linear functional of value one on the nonzero cohomological direction gives two nonzero scalar identity matrix products. Both multiplicity spaces must have the same dimension and the reverse map must be invertible. The original equation then forces $e$ to be the tensor of that one cohomological direction with an invertible matrix. The same extension cannot be proportional to two independent cohomological directions. In the exceptional case every successful one-direction extension is, after a constant basis change, a direct sum of the rank-two relation, up to a common line twist.
+
+Thus L032 excludes the entire two-level block-scalar ambient line-type family, even with arbitrary multiplicity, not all higher-rank graded bundles or general filtrations. Increasing the number of identical line components is not a new relational construction.
+
+The next executable construction problem is to choose actual higher-rank graded constituents $P,Q$ with target-compatible summed character, one common extension $e$, and two reverse maps $b_1,b_2$ satisfying the two diagonal systems and both upper residuals. Only after both projective partial operators exist do we test the actual residue pair, two full mixed characteristic classes, and six ordinary lifts. The [exact finite replay](https://github.com/grandchallenge/MATHSOLVE/blob/98f7932cbe8c240e9756585f5581978d8c5243d6/work_packages/HC_R021_P4_RELATIONAL_EXTENSION_REPLAY.py) checks the scalar and matrix composition identities and the control character, not the continuum lifting proof.
+
+### The trace radical of reverse morphisms (L033/L034)
+
+The relational formulation enables us to test the maps before searching for the extension. For any locally free extension of $Q$ by $P$, write $e$ for its extension class and $b_i:P\to Q\otimes L$ for the reverse maps of two Hamiltonian partial operators. Let $\ell_i=v_i\lrcorner c_1(L)$ be the two independent normal-line Atiyah contractions in $H^1(Y,L)$. The diagonal equations of L030 are necessary:
+
+$$
+h_{P,i}+eb_i=0,\qquad h_{Q,i}-b_ie=0.
+$$
+
+The Atiyah class is natural under holomorphic bundle maps. Applied to $b_j$, with the tensor rule for the target line twist and the same common scalar trace subtraction on both sides, this gives
+
+$$
+h_{Q,i}b_j-b_j h_{P,i}=-\ell_i b_j.
+$$
+
+Substitution yields $b_i e b_j+b_j e b_i=-\ell_i b_j$. Since the left-hand side is symmetric in the two directions, the extension class disappears from a necessary relation:
+
+$$
+\ell_1 b_2=\ell_2 b_1
+\quad\text{in } H^1(Y,\mathrm{Hom}(P,Q)\otimes L^2).
+$$
+
+For any holomorphic return map $c:Q\otimes L\to P$, compose with $c$ and take the trace. The result is an equality in $H^1(Y,L)$ with scalar coefficients $\mathrm{tr}(cb_i)$, since global scalar functions on the connected projective divisor are constant. Independence of the two normal-line classes implies
+
+$$
+\mathrm{tr}(cb_1)=\mathrm{tr}(cb_2)=0
+\qquad\text{for every } c.
+$$
+
+A small model clarifies the difference between an invisible relation and the absence of a relation. For the full algebra of square matrices, the trace pairing with matrix units detects every entry. In a subalgebra of upper triangular matrices, strictly upper triangular matrices can instead have zero trace when composed with every allowed return matrix. They are nonzero maps, but invisible to this pairing. The geometric trace radical consists of all maps invisible to the return maps that actually exist between the two bundles. It is not a claim that every such map is zero or has small generic rank.
+
+Thus neither reverse map can be split-injective or split-surjective; no linear combination of the two can be invertible. For the special case $P=G\otimes M$, $Q=G\otimes M^{-1}$ with $M^2=L$, the two reverse maps lie in the global endomorphism algebra of $G$. If that algebra is semisimple, its trace pairing is nondegenerate: each matrix-algebra block acts with a positive multiplicity. Both reverse maps then vanish, whereas the difference of the two diagonal defects is the nonzero class $\ell_i I_G$. This proves an obstruction to the entire semisimple common-twist extension mechanism. More generally the global algebra's trace radical is its Jacobson radical, so a nonsemisimple common-twist mechanism would require radical morphisms. For two genuinely different graded objects, trace-invisible morphisms can exist even if each object separately has scalar endomorphisms.
+
+**An exact geometric test at the prescribed parameter.** This obstruction is not restricted to numerical line-type examples. On the genuine real-multiplication source write $H=aD_1+bD_2$, $a+b=T$, $ab=1$, and order $a>b$. For a class $B=xD+yH$ the two-coefficient identity is
+
+$$
+-DB^2=\frac{A(B)D^3+J(B)H^3}{3},
+\quad
+A(B)=-3x^2-2Txy-y^2,\quad
+J(B)=-2xy-Ty^2.
+$$
+
+For the prescribed positive integer $q$, choose an even integer $k$ with $k^2>(T^2-2T-7)q/4$ and an integer $s>k/4$. On the ambient fourfold choose the line types
+
+$$
+B_+=s[(T+1)D-2H],\qquad
+B_-=2s[-(T-1)D+2H].
+$$
+
+Write $A_\pm=T^2\mp2T-7$. The two coefficient pairs are $(s^2 A_+,4s^2)$ and $(4s^2 A_-,-16s^2)$. Both line types have one positive and one negative real-multiplication weight; the five distinct types $0,\pm B_+,\pm B_-$ have mixed-sign pairwise differences.
+
+On the smooth divisor of class $S=kD$, there are actual nonsplit bundles $G_\pm$ fitting into
+
+$$
+0\to\mathcal O_Y(B_\pm)\to G_\pm
+\to\mathcal O_Y(-B_\pm)\to0.
+$$
+
+Indeed the abelian index theorem gives only degree-two cohomology for the two ambient lines $2B$ and $2B-S$. With weights $u,v$ of $B$, their dimensions are $(4uv)^2$ and $[(2u-k)(2v-k)]^2$, respectively. The latter is strictly larger: the product is more negative because $2(u+v)>k$. The restriction sequence therefore supplies a nonzero extension class in $H^1(Y,2B)$. Distinct line types have no morphisms between them, since mixed signs eliminate ambient global sections and the even index eliminates the relevant ambient first cohomology in the restriction sequence. Each chosen nonsplit extension is simple (its only endomorphisms are scalars), and there are no cross morphisms between the two simple bundles or the trivial line.
+
+The rational weights
+
+$$
+w_-=\frac{k^2-A_+q/4}{4s^2(A_++A_-)},
+\quad w_+=\frac{q}{4s^2}+4w_-,
+\quad w_0=1-w_+-w_-
+$$
+
+are positive and solve both required coefficient equations. Clearing denominators with a common denominator $m$ gives actual positive integer multiplicities $m_i=mw_i$. Define
+
+$$
+G=G_+^{\oplus m_+}\oplus G_-^{\oplus m_-}
+\oplus\mathcal O_Y^{\oplus 2m_0}.
+$$
+
+This bundle has trivial determinant and semisimple global endomorphism algebra. Its rank is $n=2m$. Take the two half-normal twists of $G$ as the graded constituents and any extension $V$ between them, then set $F=V\otimes M$ and $E=i_*F$. With $r=2n$ and $N=rk$, the Chern character is exactly
+
+$$
+\mathrm{ch}(E)=N(D-qH^3/6).
+$$
+
+For clarity, the weights give $-i_*\mathrm{ch}_2(G)=nS^3/6+nkqH^3/6$. Additivity gives $\mathrm{ch}_2(V)=2\mathrm{ch}_2(G)+nS^2/4$, and the half-normal GRR multiplier is $1+S^2/24+\cdots$. The odd-degree terms of $\mathrm{ch}(V)$ are zero in the relevant range. Substituting yields the displayed supported character, including the zero intervening degrees. No square scaling is required in this construction.
+
+One exact arithmetic witness has $T=47$, $q=1$, $k=24$, $s=7$, and multiplicities $m_+=4600$, $m_-=49$, $m_0=858535$. Its rank is $3452736$. The large rank is a theoretical existence witness, not a recommended dense computation. The extension existence and character proof are uniform; the finite replay checks arithmetic and inequalities, not the existence of a particular Jacobian with explicit section equations.
+
+The obstruction is stronger than failure of simultaneous partial connections. For any one nonzero symbol in the two-dimensional Hamiltonian space, the sum of the two diagonal equations would give $2h_G+eb-be=0$. On the block consisting of copies of $G_+$, the global reverse map is scalar on each simple constituent and a constant matrix on the multiplicity space. The partial trace over the multiplicity space kills the commutator, even when the extension class has off-diagonal components. It therefore forces the contracted Atiyah class of $G_+$ itself to vanish. This is impossible by the mixed-difference case of L032. Every extension of this common-twist family fails even the contracted test for a single nonzero symbol.
+
+No six ordinary lifts or full characteristic obstruction rank have been proved for this family. The result excludes a specific genuine higher-rank mechanism at the exact character, not every intrinsic bundle or every nonsemisimple extension. The next geometric search must test the actual trace pairing and cup compatibility between genuinely distinct graded objects or objects with a nonzero radical before solving either extension composition system. Passing those tests is necessary, not sufficient.
+
+### Compatible radical maps and the subquotient obstruction (L035/L036)
+
+The trace radical from L033 is not an empty formal possibility. On the genuine RM divisor, choose the intrinsic rank-two bundle of L031, denoted here by $G_0$, with inner extension class $f=h_1$:
+
+$$
+0\to M\xrightarrow{j} G_0\xrightarrow{p_G}M^{-1}\to0,
+\qquad M^2=L.
+$$
+
+Every section $s$ of $L$ gives an endomorphism $j s p_G$. It has square zero, and any two of these maps compose to zero because the quotient map kills the upper subline. Conversely every endomorphism preserves $M$ (there is no map from $M$ to $M^{-1}$), and its two diagonal scalars agree since the extension is nonsplit. The global endomorphism algebra therefore consists of scalars and a square-zero radical isomorphic as a vector space to $H^0(Y,L)$.
+
+Take the outer graded objects $P=G_0\otimes M$, $Q=G_0\otimes M^{-1}$. Two independent sections of $L$ provide two genuine nonzero trace-invisible reverse maps, since $Q\otimes L=P$. Moreover the cup products $\ell_i b_j$ factor through $H^1(Y,L^2)=0$ by Kodaira. Thus these maps satisfy the L033 equation, with both sides zero. This is a positive geometric realization of compatible reverse maps, not yet a realization of partial differential operators.
+
+**The remaining diagonal obstruction.** In a general two-level inner extension
+
+$$
+0\to M\otimes U\xrightarrow{j}G
+\xrightarrow{p_G}M^{-1}\otimes W\to0,
+$$
+
+write $f\in H^1(Y,L)\otimes\mathrm{Hom}(W,U)$ for its extension class, with $p=\dim U$, $w=\dim W$, $n=p+w$. Use the same common half-normal outer twists. Suppose the reverse map annihilates the upper subbundle and has image inside it, so $b j=0$ and $p_G b=0$. Precompose the first L030 diagonal equation with the inclusion and postcompose the second with the quotient. The terms containing the outer extension then vanish. Atiyah naturality says the two remaining scalar line defects must vanish in the relevant Hom-bundle cohomology. Their coefficients, after common trace subtraction, are $\alpha=1-(p-w)/(2n)$ and $-\gamma=-1-(p-w)/(2n)$.
+
+The two inner Hom exact sequences identify the possible cancellations with the connecting maps given by composition with $f$. Thus there must exist constant maps $C,D:U\to W$ with
+
+$$
+f C=\alpha\ell I_U,\qquad D f=\gamma\ell I_W,
+$$
+
+where $\ell$ is the normal-line contraction for the proposed symbol; an irrelevant convention sign is absorbed in $D$. Both scalars are nonzero. Apply a linear functional that sends $\ell$ to one. The resulting two identity products force the ranks of $U,W$ to agree and the maps to be invertible. Substituting back into the cohomology equation forces $f=\ell\otimes T$ for an invertible constant matrix $T$. The two independent normal-line classes $\ell_1,\ell_2$ cannot both be proportional to this same nonzero inner extension.
+
+This is a restriction on the common factorization of the reverse maps, not on their mere existence. It excludes all outer extensions of the indicated form when both reverse maps are strictly upper triangular with respect to this one inner filtration. In particular it excludes the compatible-map control just constructed: the trace radical of $G_0$ consists entirely of such upper maps. A nilpotent map in a general bundle need not factor through one such two-step filtration, so this is not a universal obstruction to nilpotent reverse morphisms.
+
+**Matching the exact character as well.** The obstruction persists even if the arithmetic is solved. Reuse the two mixed midpoint classes $B_+,B_-$ from L034, the coefficient identity for $-DB^2$, and $B_0=0$. Choose the positive weights instead to solve
+
+$$
+\sum_j w_j A(B_j)=7k^2/4,\qquad
+\sum_j w_j J(B_j)=q,\qquad \sum_j w_j=1.
+$$
+
+Explicitly,
+
+$$
+w_-=\frac{7k^2/4-A_+q/4}{4s^2(A_++A_-)},
+\quad w_+=\frac{q}{4s^2}+4w_-,
+\quad w_0=1-w_+-w_-.
+$$
+
+The same bounds on $k,s,T$ guarantee positivity. Clear denominators by $m$, writing $m_j=mw_j$, and take the actual bundle
+
+$$
+G=\bigoplus_{j=+, -,0}
+\left[G_0(B_j)\oplus G_0(-B_j)\right]^{\oplus m_j}.
+$$
+
+Here $G_0(B)$ means tensoring by the line bundle of class $B$. Pairing the opposite twists cancels odd Chern components, and with $n=4m$ we obtain trivial determinant and
+
+$$
+\mathrm{ch}_2(G)=2\sum_j m_j B_j^2+m S^2/2,
+\qquad
+-i_*\mathrm{ch}_2(G)=n S^3/6+nkq H^3/6.
+$$
+
+The common half-normal outer extension $V$ therefore yields the exact supported character after twisting and pushing forward, just as in L034:
+
+$$
+\mathrm{ch}(i_*(V\otimes M))=N(D-qH^3/6),
+\qquad N=2nk.
+$$
+
+Unlike L034, this family has a nonsemisimple global endomorphism algebra. Distinct midpoint twists have no Hom between them: all their line-type differences remain mixed even after adding or subtracting $S$, because both absolute block weights of every distinct midpoint difference exceed $k$. The algebra is a product of matrix algebras over the scalar-plus-square-zero algebra of $G_0$. We can choose independent radical reverse maps, with zero cup products, on its blocks. But any simultaneous operators would have radical reverse maps by L033; these are block diagonal and strictly upper on the inner filtrations. Restrict the L030 diagonal equations to the zero-midpoint block. Off-diagonal outer extension components cannot help because the reverse maps are block diagonal. The trace normalization is zero and the inner extension there is a direct sum of copies of the fixed $f=h_1$. The subquotient test would force it to be proportional to both independent classes, a contradiction.
+
+At $T=47,q=1,k=24,s=7$ the exact arithmetic gives $m=863184$, multiplicities $(6328,481,856375)$ and outer rank $6905472$. This large rank is a theoretical existence witness, not a recommended computational dimension. The proof is uniform in the parameters; the companion regression checks arithmetic, not the existence of a particular Jacobian. There is no claim of six ordinary lifts or a computed full obstruction rank for this family.
+
+**Research consequence.** L035/L036 separate three levels: the correct character, compatible trace-invisible reverse maps, and actual simultaneous partial operators. The first two can now be realized together on the genuine RM geometry; the third fails for the particular common two-step mechanism. Seek distinct graded objects or a genuinely multi-level relation algebra where the reverse maps escape this common subquotient factorization. Check the actual diagonal equations and upper residuals, then the full mixed and ordinary characteristic classes. Do not simply enlarge the tested family.
+
+### Relational depth and Lie-algebraic rigidity (L037/L038)
+
+Increasing depth is a natural response to the common two-step factorization obstruction. We now test a whole class of arbitrarily deep geometric bundles at once. The relevant class consists of ordered locally free filtrations on the smooth divisor $Y$, whose graded pieces have the form
+
+$$
+R\otimes L^j\otimes W_j.
+$$
+
+Here $R$ is a common line twist, $L=K_Y$ is the normal line, $j$ runs over finitely many integers, and $W_j$ are constant multiplicity spaces. Larger powers occur as subbundles before smaller ones; gaps and arbitrary higher gluing are allowed. We do not assume the filtration splits holomorphically. The common line twist cancels from the trace-free Atiyah class.
+
+Write $W=\bigoplus_j W_j$, $n=\dim W$, $\mu=\sum_j j\dim W_j/n$. The centered grading operator is $J|W_j=(j-\mu)I$. A smooth splitting of the filtration expresses the Dolbeault operator as its diagonal part plus a strictly upper form $A$. A degree $d$ component raises the grading by $d$ and has coefficient line $L^d$. Its adjacent component is closed because the degree-one integrability equation has no quadratic term. Thus the adjacent extension data are
+
+$$
+E\in H^1(Y,L)\otimes\mathrm{End}(W)_{+1}.
+$$
+
+These data are genuinely realizable by geometric bundles: choose closed adjacent representatives, and solve the higher Maurer–Cartan equations successively. At degree $d\ge2$, the obstruction is a closed form in degree-two cohomology of $L^d$, which vanishes by Kodaira since $K_Y=L$. The lower equations ensure closedness by associativity. The finite grading terminates the process, and GAGA converts the holomorphic bundle to an algebraic bundle on the projective divisor.
+
+**Exact partial-operator criterion.** For a Hamiltonian symbol $v$ write $\ell=v\lrcorner c_1(L)$. In the smooth splitting the trace-free diagonal Atiyah defect is $\ell J$. The correction to a smooth partial operator is a zero-order endomorphism with twist $L$. Its negative grading components below degree minus one vanish: beginning at the lowest degree, they are holomorphic sections of antiample lines, because every term involving $A$ raises the grading. The degree minus one component is instead a constant lowering matrix $b$, since its coefficient line is trivial.
+
+The degree-zero equation is exactly
+
+$$
+[E,b]=-\ell\otimes J.
+$$
+
+Conversely, if this equality holds, solve the diagonal Dolbeault correction. Remove any common trace by a scalar correction. The remaining error is closed for the full Dolbeault operator. At the lowest remaining positive degree $d$ it is therefore closed under the diagonal Dolbeault operator. Its coefficient line is $L^{d+1}$ and its first cohomology vanishes by Kodaira. Kill this error and proceed until the finite grading ends. Thus the displayed finite-dimensional equation is both necessary and sufficient for an actual projective partial connection on this class of bundles. There is no replacement of a geometric obstruction by a numerical Chern-class test. Neither integrability nor full mixed characteristic vanishing is asserted.
+
+**The two-direction obstruction.** Suppose both independent normal-line classes $\ell_1,\ell_2$ admit such operators. Extend them to a basis $\ell_a$ of $H^1(Y,L)$ and expand $E=\sum_a\ell_a\otimes E_a$. Comparing coefficients gives
+
+$$
+[J,E_a]=E_a,\qquad [J,b_i]=-b_i,
+\qquad [E_a,b_i]=-\delta_{ai}J.
+$$
+
+If $J\ne0$, the first direction produces a representation of the classical Lie algebra of two-by-two trace-free matrices. Set $H=2J$, $X=E_1$, $Y_0=-2b_1$. Then
+
+$$
+[H,X]=2X,\qquad [H,Y_0]=-2Y_0,\qquad [X,Y_0]=H.
+$$
+
+The second raising matrix would satisfy $[H,E_2]=2E_2$ and $[Y_0,E_2]=0$. Think of the finite collection of graded matrix spaces as a ladder of weights: raising moves upward, lowering downward. In a finite representation a vector with positive weight cannot be the bottom of a nonzero ladder.
+
+For completeness, on the matrix space put $x=[X,-]$, $y=[Y_0,-]$, $h=[H,-]$. If $hu=2u$ and $yu=0$, induction using $[y,x]=-h$ gives
+
+$$
+yx^m u=-m(m+1)x^{m-1}u.
+$$
+
+Since raising strictly increases the grading on a finite matrix space, it is nilpotent. If $u$ were nonzero, take the first positive exponent $m$ with $x^m u=0$. The formula contradicts the nonzero previous iterate. Apply this to $u=E_2$: then $E_2=0$, and the second cancellation equation forces $J=0$, contrary to the assumed nontrivial grading. We did not assume that the two raising matrices or the two lowering matrices commute.
+
+Consequently an ordered normal-line tower with two distinct occupied grades can never admit both projective partial operators. For a single nonzero symbol the same proof shows that all extension coefficients transverse to its class vanish, and the remaining adjacent operator algebra is a finite representation of the same Lie algebra.
+
+**A positive geometric control at arbitrary depth.** Take the intrinsic rank-two bundle of L031 with $M^2=L$, whose chosen extension class yields a genuine determinant-preserving operator for one symbol. Its symmetric power $\mathrm{Sym}^d G$ inherits an actual partial operator by the Leibniz rule and has graded lines
+
+$$
+M^d,M^{d-2},\ldots,M^{-d}.
+$$
+
+These are normal-line powers with a common shift. Every positive integer $d$ therefore supplies a geometric one-direction tower of depth $d+1$ on the genuine RM divisor. The new theorem excludes the second independent direction for every such tower. This is not just a failure of one sampled choice of extension matrices.
+
+The discriminant of a single tower is also determined by its grading:
+
+$$
+\Delta(V)=-n\sum_j(\dim W_j)(j-\mu)^2c_1(L)^2.
+$$
+
+A nontrivial tower has negative discriminant in the normal direction, whereas the required pushed-forward discriminant has positive pairings and an independent correction component. Direct sums with distinct midpoint twists could adjust the character, but any direct sum containing a nontrivial tower still fails the simultaneous projective operator test. Indeed inclusion and projection induce the individual contracted Atiyah classes, and subtracting each summand's own trace preserves the vanishing implication.
+
+**Boundary and next step.** The result covers arbitrary finite ordered normal-line towers with split constant-multiplicity graded pieces, not arbitrary filtrations with non-normal steps, unipotent extensions within one grade, or genuinely higher-rank graded bundles. The next mechanism must use graded objects whose Atiyah defects are not simply scalar multiples of a common normal class, or change the support or complex. The actual two mixed characteristic classes and six ordinary relations remain open. The [exact matrix replay](https://github.com/grandchallenge/MATHSOLVE/blob/eccee64ee1ee1529d1f3c35f20bf7e0a22556b0a/work_packages/HC_R021_P4_NORMAL_TOWER_REPLAY.py) checks 12 irreducible and five reducible representations, including the absence of transverse raising vectors killed by lowering. It supports but does not replace the finite-dimensional proof or the geometric argument.
+
+### Non-scalar cotangent coupling and exterior rigidity (L039/L040)
+
+The next geometric mechanism is not another normal-line tower. Write $K=\Omega_Y^1$ for the rank-three cotangent bundle (the canonical line remains $L=K_Y$). Its dual is $T_Y$. The conormal exact sequence on the smooth ample divisor is
+
+$$
+0\to L^{-1}\xrightarrow{n}U\otimes\mathcal O_Y
+\xrightarrow{p}K\to0,
+$$
+
+where $U$ is the four-dimensional space of invariant ambient one-forms, with basis $x_j$, and $n=\sum_j x_j n_j$ for normal sections $n_j$. Smoothness says that the four sections have no common zero. The associated Gauss map to projective three-space is finite and surjective, as in L026. Let $W=H^1(X,\mathcal O_X)=H^1(Y,\mathcal O_Y)$. In the basis $y_j$ given by the normal connecting images of the $n_j$, the normal restriction sequence identifies $H^1(Y,L)$ with $\Lambda^2 W$ and sends $n_j\cup w$ to $y_j\wedge w$, with a common sign absorbed in the convention. The two Hamiltonian normal classes are nonzero multiples of the two within-block exterior forms; rescale the symbols to normalize them. Kodaira and Serre duality give vanishing intermediate cohomology of negative normal powers. It follows that $H^1(Y,K)=U\otimes W$ and that both $H^0(Y,KL^{-1})$ and $H^1(Y,KL^{-1})$ vanish.
+
+**The invariant-generator obstruction.** Twist the conormal sequence by $L$. Its long exact sequence identifies the kernel of the map $U\otimes H^1(L)\to H^1(KL)$ with the image of
+
+$$
+w\longmapsto\sum_j x_j\otimes(y_j\wedge w).
+$$
+
+If $w\ne0$, this tensor defines a rank-three map from $U^*$ to $\Lambda^2 W$ (the map $y\mapsto y\wedge w$ has one-dimensional kernel). Thus the image contains no nonzero pure tensor $x\otimes\eta$, which would have rank one.
+
+Atiyah naturality says that the Atiyah class of $K$ precomposed with the invariant generator map $p$ is zero, since its source is trivial. If the contracted trace-free class of $K$ were zero, its ordinary contracted class would be $(\ell/3)I$ because $\det K=L$. Precomposing with any nonzero invariant generator then forces the pure tensor $x\otimes\ell$ to vanish in $H^1(KL)$, a contradiction. Hence even one nonzero Hamiltonian contraction fails for $K$, its dual and their line twists. This is not a discriminant calculation. The result also persists under actual associated representations nontrivial on the trace-free matrix algebra, since the differential of such a representation admits an equivariant left inverse by the trace pairing.
+
+**Can an extension with a trivial quotient absorb the defect?** There are actual nonsplit extensions of the trivial line by $K$; their extension space is $H^1(K)=U\otimes W$ of dimension 16. L030 would require a reverse map $b:K\to L$. The Koszul complex of the nowhere-zero normal sections gives the entire space of such maps as constant alternating matrices $A$: on invariant generators they take the form $b p_j=\sum_l A_{jl} n_l$. The exact sequence computing these first syzygies has terms $L^{-2}$, four copies of $L^{-1}$ and six copies of the trivial line; the negative intermediate cohomology vanishing ensures there are no additional global syzygies.
+
+Write $e=\sum_i x_i\otimes u_i$ for the extension, $z_j=\sum_l A_{jl}y_l$, and $\eta=\ell/4$. The rank-four trace normalization and Atiyah naturality reduce the first diagonal equation, after precomposition with every invariant generator, to the existence of $w_j\in W$ such that
+
+$$
+z_j\wedge u_i-\delta_{ij}\eta=y_i\wedge w_j.
+$$
+
+An alternating matrix of rank zero or two has a constant kernel vector, which would force a forbidden pure tensor to vanish. At rank four take the alternating normal basis $z_1=y_2,z_2=-y_1,z_3=y_4,z_4=-y_3$. The off-diagonal equations, wedged with $y_i$ and using the two indices in the other pair, imply $u_i=\lambda_i y_i$. For fixed $j$, the two indices in the other pair then give equal corresponding scalars and $w_j=-\lambda_i z_j$. The diagonal equation makes $\eta$ proportional to $y_j\wedge z_j$. The first and third choices of $j$ give two independent exterior lines, forcing $\eta=0$. This contradicts the nonzero Hamiltonian symbol. Thus every extension in this rank-four family fails even one direction before testing the second diagonal equation or the upper error. Its discriminant is also the wrong one, namely $5c_1(L)^2$.
+
+**A genuinely non-scalar cotangent–tangent pair.** Now let the subbundle be $P=K\otimes A$ and the quotient $Q=T_Y\otimes B$, with nonzero constant multiplicity spaces $A,B$. Such nonsplit extensions genuinely exist: tensoring the conormal sequence with $K$ shows that $H^1(K\otimes K)$ contains four copies of $H^1(K)$, because $H^1(KL^{-1})=0$. Even at unit multiplicities this gives at least 64 dimensions of extension data. The reverse maps are quite different from scalar lowering matrices. Adjunction identifies $T_Y\otimes L$ with $\Lambda^2 K$. The exterior conormal sequence is
+
+$$
+0\to KL^{-1}\to\Lambda^2 U\otimes\mathcal O_Y
+\to\Lambda^2 K\to0.
+$$
+
+Its global sections identify $H^0(\Lambda^2 K)$ with $\Lambda^2 U$. Consequently every reverse map from $K$ to $\Lambda^2 K$, precomposed with $p$, is represented by a constant linear map $F:U\to\Lambda^2 U$. For it to descend it must satisfy $F(x)\in x\wedge U$ for every normal line in the Gauss image, hence for every $x$ by surjectivity. Write $F(x_j)=a_j\wedge x_j$ in a basis. The same condition on $x_i+x_j$ forces the coefficients of $a_i,a_j$ outside positions $i,j$ to agree. Their common coefficients define a single $a\in U$, and $F(x)=a\wedge x$. Conversely this wedge map always descends. Therefore the entire reverse-map space is exterior multiplication by invariant one-forms, entrywise in the multiplicity matrices.
+
+**The new rigidity is exterior, not scalar.** Twist the exterior sequence by $L$. Its long exact sequence says that the kernel of $\Lambda^2 U\otimes H^1(L)\to H^1(\Lambda^2 K\otimes L)$ is the image of $H^1(K)=U\otimes W$ by
+
+$$
+\Phi(u)=\sum_i (x_i\wedge-)\otimes(y_i\wedge-)(u).
+$$
+
+Write $u=\sum_q u_q\otimes y_q$. The coefficient on the antiholomorphic pair $y_p\wedge y_q$ is $x_p\wedge u_q-x_q\wedge u_p$. If all mixed-block coefficients vanish, wedge each such equation with $x_p$. The two choices of $q$ in the complementary block force $u_p$ to belong to the intersection of two distinct planes containing $x_p$, hence $u_p=\lambda_p x_p$. Substitution gives $\lambda_p+\lambda_q=0$ for every mixed pair. Thus the only possible data are $u_1=t x_1,u_2=t x_2,u_3=-t x_3,u_4=-t x_4$. Their image is
+
+$$
+2t\left[
+(x_1\wedge x_2)\otimes(y_1\wedge y_2)
+-(x_3\wedge x_4)\otimes(y_3\wedge y_4)
+\right].
+$$
+
+The compatibility equation of L033 for the two reverse maps, precomposed with each invariant generator, would require
+
+$$
+(a_2\wedge x_j)\otimes(y_1\wedge y_2)
+-(a_1\wedge x_j)\otimes(y_3\wedge y_4)=\Phi(u^{(j)}).
+$$
+
+For $j$ in the second block, the first wedge factor cannot be a nonzero multiple of $x_1\wedge x_2$. For $j$ in the first block the second wedge factor cannot be a nonzero multiple of $x_3\wedge x_4$. Therefore the scalar $t$ is zero for every generator. This forces both $a_i$ to vanish, since they wedge to zero with every basis vector. Each multiplicity matrix coefficient obeys the same proof. With both reverse maps zero, the diagonal Atiyah equations would require the trace-free cotangent contraction to vanish, already excluded by the invariant-generator test.
+
+This is a theorem for every extension with this ordered cotangent–tangent pair, not just one extension or one rank. It does not prove exclusion of the reverse orientation or arbitrary higher-rank graded objects. These particular extensions also have pure normal-square discriminant, not the exact secant character. No simultaneous partial operators, full mixed characteristic rank or six ordinary lifts are asserted for them. The [exact exterior replay](https://github.com/grandchallenge/MATHSOLVE/blob/b1cb378d6464e7d54d7a2fd2094d2049e6710a4c/work_packages/HC_R021_P4_COTANGENT_COUPLING_REPLAY.py) checks the three alternating normal forms, the mixed-projection rank 15 out of 16 and the joint wedge system rank 72 out of 72. The continuum geometric proof is independent of the finite checks.
+
+The meaningful next construction must introduce graded constituents with non-ambient section or cohomology data, not just additional functors of the same Gauss conormal sequence. Intrinsic modifications with interacting subvarieties, or a genuinely different support or complex yielding a coherent sheaf, remain possible. Test the actual reverse-map compatibility kernel and both composition systems with upper residuals; then require the exact character and all eight characteristic relations. Passing a necessary test does not itself construct the desired operators.
+
+### Intrinsic modifications and the Hamiltonian category (L041–L043)
+
+The question is now which geometric objects and morphisms can coexist with both Hamiltonian operators. This is not just a search over extension presentations. The two prescribed symbols have no common proper invariant algebraic support, and this gives a categorical structure on the bundles carrying actual pairs of operators.
+
+**No common invariant support (L041).** Weak Lefschetz identifies the first cotangent cohomology of the divisor with the ambient $(1,1)$ classes. In paired bases, write a class $B=\sum_j x_j\otimes B_j$, with $B_j$ in the space $W$ of antiholomorphic one-forms. The normal connecting formula identifies the contraction by the direction for block indices $a,b$, up to a common nonzero factor and sign, with
+
+$$
+y_a\wedge B_b-y_b\wedge B_a\in\Lambda^2W\simeq H^1(Y,L).
+$$
+
+If both contractions vanish, comparison of the mixed-block coefficients kills both off-diagonal blocks, and comparison of the pure-block coefficients kills each diagonal block trace. The polarization degree of a divisor class is a nonzero normalization times the total trace (multiply its ambient lift by $kD^3$). Hence a line carrying both actual partial operators has degree zero. By taking determinants the same holds for every bundle with such a pair. This is not an assertion that its entire rational first Chern class vanishes.
+
+If a nonzero effective divisor were invariant, its ideal line would inherit both operators by restricting the derivations, and the dual divisor line would have degree zero. Effectiveness contradicts this. A common invariant curve must be contained in one of the disjoint degeneracy curves, because away from them the two symbols are independent. The other, nowhere-zero direction would force its tangent into a single real-quadratic eigenspace. Pairing the rational curve class with the polarization component of the complementary plane gives zero. The two components are obtained by spectral projectors over the real quadratic field and are exchanged by its Galois automorphism. Rationality forces the other pairing to be zero too, contradicting positive degree. Points cannot be invariant since there is no common zero. Thus no nonempty proper algebraic support is invariant. The argument applies to reduced components: a derivation preserving an ideal preserves its radical in characteristic zero by the iterated Leibniz rule (differentiate $f^m$ exactly $m$ times and reduce modulo the radical), and localization at minimal primes preserves the resulting tangency.
+
+Define the paired-operator category to consist of bundles $G$ with two actual differential operators $\nabla_i:G\to G\otimes L$ with symbols $v_i$ and the Leibniz rule, and morphisms commuting with both. In local bases a horizontal morphism has matrix $M$ satisfying $\delta_i M=C_i M-M B_i$. Differentiating any minor gives a sum of minors of the same size by row and column multilinearity. Thus all rank-drop loci are invariant under both directions. They must be empty or the whole divisor; every horizontal morphism has constant rank.
+
+Its kernel, image and cokernel are bundles, with induced operators. The usual tensor and dual rules therefore give a rigid abelian symmetric tensor category with scalar endomorphisms of its unit. Evaluation at any point is exact and faithful: a horizontal map vanishing at one point has rank zero everywhere. It is a neutral Tannakian category in the sense of [Deligne–Milne](https://www.jmilne.org/math/xnotes/tc.html). This means its objects can be described as representations of an affine group scheme determined by the tensor automorphisms of evaluation. No flatness, ordinary fundamental-group identification, or reductivity is asserted.
+
+In particular the mixed annihilators of a target object would make its endomorphism bundle an actual paired-operator object by L016. Every object has finite length, because strict subobjects decrease rank. The endomorphism bundle has nonzero second Chern character equal to minus the target discriminant. Additivity along the composition series therefore requires a simple paired-operator constituent with nonzero second Chern character. If every rational divisor class is block-scalar, then a rank-one paired-operator object has rational first Chern class zero, so that constituent must have rank at least two. This last rank restriction is conditional, unlike the nonzero-character simple-constituent necessity.
+
+**Non-horizontal elementary modifications (L042).** Constant rank rules out horizontal modifications along proper supports, not arbitrary modifications. A kernel of an inclusion between equal-rank bundles whose quotient has nonempty support of codimension at least two cannot itself be locally free: the determinant section would have a nonempty zero set without a divisor. This does not rule out locally free extensions with ideal-sheaf quotients. Divisor elementary transformations can be locally free. Let $j:Z\hookrightarrow Y$ be a smooth connected ample divisor of class $B$, and take a quotient bundle $Q$ on $Z$ of rank $d$ given by a surjection from the trivial bundle of rank $r$. The kernel $V$ is locally free and has determinant class $-dB$. Locally one can put the quotient into coordinate form, so duality gives
+
+$$
+0\to\mathcal O_Y^r\to V^*
+\to j_*(Q^*\otimes\mathcal O_Z(B))\to0.
+$$
+
+If $V$ admits a projective partial operator for $v$, the ordinary contracted Atiyah class of its dual is $(d/r)h_B I$, where $h_B=v\lrcorner c_1(\mathcal O_Y(B))\in H^1(L)$. Naturality for the $r$ global generators in the dual sequence implies that their images of $h_B$ vanish in $H^1(V^*\otimes L)$. By exactness the boundary from
+
+$$
+H^0(Z,Q^*\otimes\mathcal O_Z(B)\otimes L|_Z)
+$$
+
+must contain the entire subspace $h_B\otimes\mathbb C^r$ of $H^1(L)^r$. If the two contracted divisor classes are independent, the same boundary must contain their joint tensor span of dimension $2r$. More generally for span dimension $t$ the source dimension must be at least $tr$. This is a necessary test of actual projective partial operators without assuming the inclusion is horizontal. Passing the dimension test alone does not establish inclusion of the subspace or vanishing of the remaining Atiyah defect.
+
+An actual nonambient quotient-data example illustrates the distinction. Choose a sufficiently large multiple $B=mH|_Y$ of the other principal polarization, and a smooth connected divisor $Z$ of this class. Set $Q=\mathcal O_Z(B)\otimes L|_Z$. Three general global sections generate this line on the surface $Z$: vanishing of all three at a point imposes three conditions on the tuple, whereas the point varies in dimension two. We can require at least one section not to extend to $Y$. Indeed the sequence
+
+$$
+0\to L\to\mathcal O_Y(B)\otimes L\to j_*Q\to0
+$$
+
+gives a connecting surjection onto the six-dimensional $H^1(L)$ by Kodaira vanishing of the middle first cohomology. Both generating and nonextendability are nonempty open conditions. This produces actual nonambient quotient data and a rank-three locally free modification. Yet the correction source above is $H^0(Z,\mathcal O_Z)$, of dimension one. The contracted classes of $B$ are independent since the two RM weights of $H$ are strictly positive. Even one nonzero direction would require dimension at least three. Every such modification fails. Its discriminant, for quotient line and rank $r$, is $(r+1)B^2+2rBc_1(L)$ by divisor GRR. No exact target character or ordinary lifts are claimed. The obstruction does not cover all non-horizontal modifications.
+
+**A positive two-operator construction (L043).** The category need not be restricted to scalar one-direction cancellation mechanisms. Take an actual nonsplit unipotent extension on the abelian fourfold,
+
+$$
+0\to\mathcal O_X\to G_X\to\mathcal O_X\to0.
+$$
+
+Choose a nonzero class in $H^1(X,\mathcal O_X)$. Hodge decomposition lifts it to a complex period character, whose upper triangular unipotent monodromy gives the holomorphic extension with a determinant-preserving flat connection. Restriction to $Y$ remains nonsplit by Lefschetz. The lower component of the trace-free endomorphism bundle of $G_X$ maps onto the trivial line; its kernel has two trivial graded line terms (upper and trace-free diagonal). After twisting by $\mathcal O_X(S)$, first cohomology of the kernel vanishes by ample vanishing. Hence a section of $\mathcal O_X(S)$ not proportional to the defining equation of $Y$ lifts to a twisted trace-free endomorphism whose lower component is nonzero on $Y$. Such a section exists by taking $k\ge2$.
+
+Let $G=G_X|_Y$, let $D_i$ be the two contractions of its flat connection, and let $C$ be that restricted twisted endomorphism. Define
+
+$$
+\nabla_1=D_1,\qquad \nabla_2=D_2+C.
+$$
+
+These are two actual determinant-preserving partial operators on the same nonsplit bundle. They do not preserve any common line subbundle. In fact any horizontal line has degree zero by L041. A degree-zero line mapping nontrivially to the trivial quotient would map isomorphically (a nonzero section cannot have an effective zero divisor of degree zero), splitting the extension. Otherwise it maps isomorphically to the canonical upper line. But the nonzero lower component of $C$ ensures that the second operator does not preserve that line. Therefore $G$ with the pair is simple in the paired-operator category. Simplicity here refers to the simultaneous operator relations, not to the ordinary endomorphism ring of the underlying bundle.
+
+This realizes an actual nonsplit two-operator object on the genuine RM divisor, with a single common geometry and irreducible paired-operator action. It is not the target: its positive-degree Chern character vanishes, and its actual Atiyah class and both residue classes are zero because the underlying bundle carries a flat connection. Merely obtaining both operators, or even a simple object for them, does not produce the nonzero characteristic data. The next meaningful construction must produce a simple paired-operator object with nonzero second Chern character, for example by making a non-horizontal modification with the full viable boundary image and then solving the actual operator equations. Alternative geometry and Route G remain open. The [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/59d82dfa88bad9ae97b8786415c748e3ecea48a2/work_packages/HC_R021_P4_HAMILTONIAN_CATEGORY_REPLAY.py) checks the line-contraction kernel, minor identities, modification discriminant and tensor-span dimensions; it does not replace the continuum proofs.
+
+```text
+HC-R021: algebraic Weil component on the chosen deformation family
+  -> Markman source and nonzero Weil projection           imported
+  -> L006/L007: 8 annihilator directions                 Solve
+  -> L014/L015: exposed support / rank-one routes fail    Solve
+  -> L016/L017: exact discriminant boundary               Solve
+  -> L018/L019: actual rank-two bundle + 6 lifts           Solve
+  -> L020: nonsimplicity established                     Solve
+  -> L021: pointwise rational isogeny bridge              Solve
+  -> L022: restriction-cokernel test                     Solve
+  -> L023: both mixed classes independent; rank 22        Solve
+  -> L024: intrinsic monad, exact character + 6 lifts    Solve
+  -> L025: incident-residue obstruction, split family    Solve
+  -> L026: both nonextendable residues necessary         Solve
+  -> L027: exact coupled boundary equation               Solve
+  -> L028: actual nonzero paired residues, split control Solve
+  -> L029: stable ambient RM flatness obstruction         Solve
+  -> L030: exact relative operator composition calculus   Solve
+  -> L031: genuine RM one-direction intrinsic control     Solve
+  -> L032: two-level line family excluded                 Solve
+  -> L033: reverse morphism trace radical                 Solve
+  -> L034: exact-character common-twist family excluded   Solve
+  -> L035: actual compatible radical maps                 Solve
+  -> L036: exact-character radical family excluded        Solve
+  -> L037: exact ordered tower operator criterion         Solve
+  -> L038: all-depth normal-line Lie rigidity             Solve
+  -> L039: invariant-generator cotangent obstruction       Solve
+  -> L040: cotangent–tangent exterior cup obstruction      Solve
+  -> L041: paired Hamiltonian category, constant rank     Solve
+  -> L042: non-horizontal modification boundary test      Solve
+  -> L043: simple nonsplit two-operator zero-Chern control Solve
+  -> simultaneous genuine RM target / Route G             OPEN
+  -> all-orders transport or an adequate alternative      OPEN
+  -> algebraic Weil class on the target component         OPEN
+```
+
+The rank-two representative changes the search from an existence problem for numerical Chern data into a specific test of an actual sheaf. The general-position construction is not a rank-20 representative: L023 excludes it exactly. L024/L025 similarly construct and reject a distinct positive split monad mechanism; the next object must avoid both failures.
+
+## Claim boundary
+
+### Support route and debt audit
+
+For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext groups occur in degrees zero and one. The remaining global Ext degree two can receive contributions from $H^2(Y,\mathrm{End}F)$ and $H^1(Y,\mathrm{End}F\otimes L)$, subject to the local-to-global differential. In particular local splitting does not establish global vanishing. The mixed directions include a bivector component; extending a curve through an ordinary commutative deformation is not a test of this deformation.
+
+| Debt | Completion test |
+| --- | --- |
+| A3-MIX | L041–L043 establish the paired-operator category, reject a concrete nonambient modification and realize a simple zero-Chern control. Construct a simple object with nonzero second Chern character, then exact character and full mixed classes |
+| A3-SIMPLE | Negative for the constructed family by L020; supply a substitute only if the applicable transport theorem requires simplicity |
+| A3-CM-MARK | Pointwise rational comparison supplied by L021; integral marking and global family coverage not claimed |
+| A2 | Establish the all-orders stability needed for algebraicity transport after positive first-order evidence |
+| G3/G6 | Retain the distinct weak equivariant semiregularity route and bind explicit family coverage |
 
 ## Trust quartet
 
-**Proved:** classical cases within their established scope. **Checked:** only the indexing toy fixture. **Open:** unrestricted rational Hodge surjectivity. **External verification:** imported Hodge-theoretic and algebraic-cycle theorems and any new restricted result.
+**Proved:** internally proved under the stated classical and source hypotheses: L012–L043, including the restricted constructions and the earlier six object-level lifts, nonsimplicity, rational-isogeny comparison, Serre and monad obstructions, coupled residue criterion, split-control realization, stable ambient RM exclusion, relative extension operator calculus, intrinsic one-direction control, two-level line-family exclusion, reverse trace radical, exact-character common-twist obstruction, compatible radical maps, the subquotient factorization obstruction, exact ordered tower calculus, all-depth Lie rigidity, the invariant-generator and cotangent–tangent exterior obstructions, the paired Hamiltonian category, non-horizontal modification bound and actual simple zero-Chern control. Checked: exact finite arithmetic and protected review/readback. Open: a different rank-20 object or separate equivariant route, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
+
+## Challenge ladder
+
+| Stage | Exercise or research duty | Completion test |
+| --- | --- | --- |
+| Exercise | Compare the point class on $\mathbb P^1$ with the middle-degree question on a fourfold | Explain why a divisor theorem is not a codimension-two theorem |
+| Exploration | Compute the trace of a commutator of finite matrices | Explain the exact contradiction over dual numbers when $c\ne0$ |
+| Fixture | Expand $D^2H,DH^2$ using the two blocks; replay the 122-piece example | Both rational coefficients agree, not merely a single degree |
+| Lemma candidate | Verify the normal determinant of an intersection of complementary divisors | Adjunction gives the required subcanonical condition |
+| Open direction | Construct simple paired-operator objects with nonzero second Chern character | Evaluate actual operator relations, modification boundary image where applicable, residues and full characteristic classes |
+| Certification path | Package a precise claim and its dependencies for independent MATHCERT evidence when justified | No status promotion from CI or finite computations |
+
+## First executable step
+
+L041–L043 establish the paired Hamiltonian category, the actual boundary constraint on non-horizontal elementary transforms, and a simple nonsplit two-operator control with zero Chern data. Construct a simple paired-operator object with nonzero second Chern character. For a modification compute the full boundary image, not just dimension, and solve both actual operator equations. Then require the exact target character, actual residues, both full mixed and six ordinary relations. Other supports and the distinct equivariant route remain open. A positive first-order result would still require all-orders transport and family coverage.
 
 ## Bibliography and source audit
 
-| Source | Role | Audit state |
-| --- | --- | --- |
-| [HC master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md) | Locked statement and known-case boundary | Protected authority |
-| [Tracker #65](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65) | Route selection | Mutable LIVE |
-| Lefschetz $(1,1)$ and hard Lefschetz (sources in master plan) | Imported established cases | Not newly certified by guide |
+- [L041–L043: Hamiltonian category, intrinsic modification test and simple paired-operator control](https://github.com/grandchallenge/MATHSOLVE/blob/59d82dfa88bad9ae97b8786415c748e3ecea48a2/work_packages/HC_R021_P4_HAMILTONIAN_CATEGORY_MODIFICATIONS.md); [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/59d82dfa88bad9ae97b8786415c748e3ecea48a2/work_packages/HC_R021_P4_HAMILTONIAN_CATEGORY_REPLAY.py). Classical Tannaka reconstruction: [Deligne–Milne, Tannakian Categories](https://www.jmilne.org/math/xnotes/tc.html), LNM 900 (1982), Theorem 2.11.
 
-**First executable step / completion test:** Run the indexing fixture and write a proposed restricted case with exact dimension/codimension/coefficient profile and a source-backed proof obligation; do not claim it is solved.
+- [L039/L040: intrinsic cotangent coupling and exterior rigidity](https://github.com/grandchallenge/MATHSOLVE/blob/b1cb378d6464e7d54d7a2fd2094d2049e6710a4c/work_packages/HC_R021_P4_COTANGENT_COUPLING_OBSTRUCTION.md); [exact exterior replay](https://github.com/grandchallenge/MATHSOLVE/blob/b1cb378d6464e7d54d7a2fd2094d2049e6710a4c/work_packages/HC_R021_P4_COTANGENT_COUPLING_REPLAY.py).
 
-## 8. First executable step
+- [L037/L038: normal-line tower calculus and Lie rigidity](https://github.com/grandchallenge/MATHSOLVE/blob/eccee64ee1ee1529d1f3c35f20bf7e0a22556b0a/work_packages/HC_R021_P4_NORMAL_TOWER_LIE_RIGIDITY.md); [exact matrix replay](https://github.com/grandchallenge/MATHSOLVE/blob/eccee64ee1ee1529d1f3c35f20bf7e0a22556b0a/work_packages/HC_R021_P4_NORMAL_TOWER_REPLAY.py). Classical weight-string identities: [Representations of sl(2)](https://openmaths.org/courses/RT-LIE/RT-LIE-05.html); the needed opposite-weight identity is proved above.
 
-Select one exact post-WP00 restricted theorem obligation and register its full formulation boundary before any Solve-owned proof or computation begins.
+- [L035/L036: compatible nilpotent reverse maps and subquotient obstruction](https://github.com/grandchallenge/MATHSOLVE/blob/d4c07fa6b02eca2c33a236bfe8fbd6035e957441/work_packages/HC_R021_P4_NILPOTENT_REVERSE_REALIZATION.md); [exact arithmetic replay](https://github.com/grandchallenge/MATHSOLVE/blob/d4c07fa6b02eca2c33a236bfe8fbd6035e957441/work_packages/HC_R021_P4_NILPOTENT_REVERSE_REPLAY.py).
+
+- [L033/L034: reverse morphism trace radical and exact-character obstruction](https://github.com/grandchallenge/MATHSOLVE/blob/1cdcfd52339282913b7572faa7a9e42d6ef4e695/work_packages/HC_R021_P4_REVERSE_MORPHISM_TRACE_RADICAL.md); [exact arithmetic and trace replay](https://github.com/grandchallenge/MATHSOLVE/blob/1cdcfd52339282913b7572faa7a9e42d6ef4e695/work_packages/HC_R021_P4_REVERSE_MORPHISM_REPLAY.py).
+
+- [L030–L032: relational extension calculus and genuine RM intrinsic control](https://github.com/grandchallenge/MATHSOLVE/blob/98f7932cbe8c240e9756585f5581978d8c5243d6/work_packages/HC_R021_P4_RELATIONAL_EXTENSION_REALIZATION.md); [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/98f7932cbe8c240e9756585f5581978d8c5243d6/work_packages/HC_R021_P4_RELATIONAL_EXTENSION_REPLAY.py).
+- Illusie, Atiyah–conormal square-zero lifting obstruction; explicit statement and proof in [Deformations of modules and of their morphisms, Theorem 3.10](https://openmaths.org/courses/cotangent-complexes-and-deformations-in-ringed-topoi/deformations-of-modules-and-of-their-morphisms.html). Imported obstruction formula, not independent certification of the extension-specific deduction.
+
+- [L028/L029: ambient residue realization and stable RM exclusion](https://github.com/grandchallenge/MATHSOLVE/blob/41ea6fc2a370f59ecf5140b8d5c86fc9677f318f/work_packages/HC_R021_P4_AMBIENT_RESIDUE_REALIZATION.md); [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/41ea6fc2a370f59ecf5140b8d5c86fc9677f318f/work_packages/HC_R021_P4_AMBIENT_RESIDUE_REPLAY.py).
+- Huybrechts–Lehn, *The Geometry of Moduli Spaces of Sheaves*, Theorem 5.1.6; Uhlenbeck–Yau, CPAM 39 (1986), S257–S293; Ambrose–Singer, Trans. AMS 75 (1953), 428–443. Imported stable-bundle and holonomy inputs.
+- [Recent rStation manuscript 127](https://rstation.ai/problems/hodge_conjecture/papers/127) reports exclusion of full semiregularity on RM secant classes. It explicitly leaves the weak/restricted condition open; not certification or a substitute for our target test.
+
+- [Presentation-independent Hamiltonian residue coupling L026/L027](https://github.com/grandchallenge/MATHSOLVE/blob/84ec82cbf40863c47938b53af373af81bf967cd8/work_packages/HC_R021_P4_HAMILTONIAN_RESIDUE_COUPLING.md); [exact exterior algebra replay](https://github.com/grandchallenge/MATHSOLVE/blob/84ec82cbf40863c47938b53af373af81bf967cd8/work_packages/HC_R021_P4_HAMILTONIAN_RESIDUE_REPLAY.py).
+
+- [Intrinsic monad construction and incident-residue obstruction L024/L025](https://github.com/grandchallenge/MATHSOLVE/blob/4ff51c73e432a8a48ef5d59ef14e6004517c29fe/work_packages/HC_R021_P4_INTRINSIC_MONAD_OBSTRUCTION.md); [exact arithmetic and projection replay](https://github.com/grandchallenge/MATHSOLVE/blob/4ff51c73e432a8a48ef5d59ef14e6004517c29fe/work_packages/HC_R021_P4_INTRINSIC_MONAD_REPLAY.py).
+
+- [Exact general-position Serre rank-22 obstruction L023](https://github.com/grandchallenge/MATHSOLVE/blob/229a76ee86899511974ed9d86ed7189d9995ecab/work_packages/HC_R021_P4_SERRE_GENERAL_POSITION_RANK22.md).
+
+- [Serre bundle endomorphisms, rational-isogeny bridge and mixed restriction test L020–L022](https://github.com/grandchallenge/MATHSOLVE/blob/c4066560032f74bfc12a0c5b4c25e9e173a5b187/work_packages/HC_R021_P4_SERRE_ENDOMORPHISM_AND_MIXED_TEST.md).
+
+- [Current protected construction L018/L019](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_SERRE_BUNDLE_CONSTRUCTION.md) and [exact arithmetic replay](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_SERRE_BUNDLE_REPLAY.py).
+- [Global partial-connection result L016/L017](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_GLOBAL_PARTIAL_CONNECTION.md), [internal adjudication and source crosswalk](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_INTERNAL_ADJUDICATION_20261203.md).
+- [Arbitrary-multiplicity local obstruction L014](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_MULTIPLICITY_TRACE_OBSTRUCTION.md), [smooth-divisor defect obstruction L015](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_DIVISOR_DEFECT_OBSTRUCTION.md).
+- Eyal Markman, [Secant sheaves on abelian n-folds with real multiplication and Weil classes on abelian 2n-folds with complex multiplication, v1](https://arxiv.org/abs/2509.23079v1), historical source lock; [v2](https://arxiv.org/abs/2509.23079v2), concordance for Question 11.2.2 and Example 11.2.7, Lemma 11.2.8.
+- E. Arrondo, *A home-made Hartshorne–Serre correspondence*, Rev. Mat. Complut. 20 (2007), 423–443; imported classical construction.
+- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/59d82dfa88bad9ae97b8786415c748e3ecea48a2/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/59d82dfa88bad9ae97b8786415c748e3ecea48a2/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7459202443).
+
+**Reader's next move:** use the L041–L043 paired-operator category to target a simple object with nonzero second Chern character, then require the exact character, actual residue data, both operators and all eight full characteristic relations. Do not mistake an invariant Chern character for a deformable object.

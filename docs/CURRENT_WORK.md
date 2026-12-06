@@ -71,6 +71,12 @@ Why can one multiplication resolve sixty-four logical pairings while eight indep
 
 [**Read the illustrated research chapter: eight mathematical plates, worked proofs and obstructions**](scc.md) · [Follow the live SCC research tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309). The author-derived promotion and syzygy laws have bounded exact regression support; no unrestricted lower bound has been proved.
 
+## Distributed Update Geometry
+
+How much must independently situated intelligent systems know about one another to work together? DUG investigates whether the relational consequences of proposed changes can be learned, bounded and communicated more economically than their underlying information. Its initial research centres on persistent spectral subspaces, interaction certificates and measured coordination costs. No benchmark savings or mathematical certification are claimed.
+
+[**Read the full illustrated executive exposition**](dug/index.md) · [Follow the Grand Council research docket](https://github.com/grandchallenge/gcl-standards/issues/129).
+
 ## Other investigations worth following
 
 ### Condensed mathematics
@@ -85,11 +91,11 @@ The REACH study uses liquid mathematics to retain collision data in a renormaliz
 
 ### The mathematics of fluid flow
 
-The Navier–Stokes equations describe fluid motion. A major unresolved question is whether their three-dimensional solutions can develop singularities from smooth starting conditions.
+The Navier–Stokes equations describe fluid motion. Their three-dimensional smoothness and breakdown questions motivate a distinct GCL investigation of unforced critical integrability.
 
-GCL is examining a narrower question involving how certain measures of a solution's size behave over time. Establishing an estimate for that restricted setting would be useful, but it would not by itself prove smoothness for all three-dimensional flows.
+GCL is examining a narrower unforced question about the time-integrability of a solution. As of 6 December 2026, the L5-49 work constructs a smooth scalar moving-packet model in which strong frequency-weighted damping coexists with vanishing mass in every fixed spectral band. L5-50 recovers order-one local amplitude through a coherent frequency filter and proves a scale-independent selector charge for the explicit periodic reconstructed carrier in a sufficient parameter corridor. L5-51 proves a true whole-space finite-energy nonlinear persistence theorem for an initially coherent directional or helical packet under a sufficient global small-interference condition. L5-52 derives an exact moving frequency-probe identity in actual Leray–Hopf dynamics, removing sweeping, linear viscous loss and low-low interactions. It proves either a parabolic selector charge or a scale-invariant local mixed stress charge for loss of the signed readout. L5-53 uses a phase- and polarization-insensitive complex annular envelope with adaptive far-low cutoff, making relative far-low deformation summable under A2 and Leray. L5-54 separates threshold-controlled and dissipation-controlled strict-high pairs, and gives smooth unforced NSE initial data with destructive instantaneous interference exceeding the common-budget densities. L5-55 extends that snapshot through actual smooth nonlinear high-viscous-time evolution, excluding a homogeneous integrated common-budget estimate without initial stock. Its exact heat-pair resolvent separates endpoint stock and weighted renewal. L5-56 removes coarse advection from a convergent fixed remote-pair ledger and controls the entire corrected response's coarse deformation by the common A2/Leray budget. The remaining cubic source is integrable at fixed scale but not uniformly controlled across scales. The next step tests absorption of strict-high self-renewal by viscous stock expenditure and charges near-active replenishment; stock across banks and packing remain open. No A2 counterexample is established. These are restricted results, not global smoothness or breakdown claims.
 
-[Follow the Navier–Stokes investigation](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) · [Explore the research area](domains/navier_stokes.md)
+[Read the research guide](domains/NS_CI_001_RESEARCH_GUIDE.md) · [Follow the full mathematical development](domains/NS_CI_001_PACKET_DYNAMICS.md) · [Follow the live investigation](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) · [Explore the research area](domains/navier_stokes.md)
 
 ## Following the evidence
 

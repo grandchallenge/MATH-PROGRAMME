@@ -6089,7 +6089,14 @@
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATHFORGE/pull/453",
+        "https://github.com/grandchallenge/MATHFORGE/blob/0dffac4b22da840ddd85605ece784d88d1b6bbde/sources/OPENAI-MATH-2026/CORPUS_046_048_COMPARATOR_RECEIPT_LEDGER.json",
+        "https://github.com/grandchallenge/MATHFORGE/blob/be5fc4f75e571939588779ba50ebd4ce9ae35adb/sources/OPENAI-MATH-2026/WP03_COHORT03_SEMANTIC_REVIEW.md",
+        "https://github.com/grandchallenge/MATHFORGE/blob/be5fc4f75e571939588779ba50ebd4ce9ae35adb/sources/OPENAI-MATH-2026/WP01_COMPARATOR_200_PROTECTED_RECEIPT_INDEX.json",
+        "https://github.com/grandchallenge/MATHFORGE/actions/runs/41130386486",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3221#issuecomment-7376111936"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0970-A",

@@ -1791,7 +1791,17 @@
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATHFORGE/pull/547",
+        "https://github.com/grandchallenge/MATHFORGE/pull/548",
+        "https://github.com/grandchallenge/MATHFORGE/pull/549",
+        "https://github.com/teorth/erdosproblems/blob/5b5a9d2e7a22f04d66590a1a666d89fa15043d7c/data/problems.yaml",
+        "https://github.com/cadamcat/totient-fibers-lean4/blob/dfce35707a67fce7362cb2bd95af8b80a0b0373e/Erdos821/Theorem.lean",
+        "https://github.com/cadamcat/totient-fibers-lean4/compare/dfce35707a67fce7362cb2bd95af8b80a0b0373e...f75d4f2c2d6685a0547f17fa07240377aa2c2ed4",
+        "https://github.com/grandchallenge/MATHFORGE/pull/550",
+        "https://github.com/grandchallenge/MATHFORGE/pull/552",
+        "https://github.com/grandchallenge/MATHFORGE/pull/663"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0821-A",

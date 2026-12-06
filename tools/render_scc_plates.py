@@ -154,3 +154,149 @@ for x,head,marked in [(30,"Affine reference",{0,1,2,3}),(398,"Actual target",{0,
     p += [txt(x+166,368,"011 is present" if 3 in marked else "011 is absent",16,TEAL if 3 in marked else GOLD,"middle",weight="700")]
 p += [line(24,394,736,394),txt(380,427,"Both patterns have four points.",21,INK,"middle",serif=True),txt(380,455,"Only the reference is closed under affine combinations.",19,INK,"middle"),txt(380,485,"The actual target cannot attain zero spectral slack.",20,TEAL,"middle",serif=True)]
 write("11-spectral-parity","11","Joint spectral coherence",510,"Exact three-coordinate slice of odd Walsh numerator support for the constructed target, contrasted with an affine reference of equal size. The actual marked frequencies are 000,001,010,100 and lack 011; the affine reference contains 000,001,010,011. All other u coordinates are zero and v is fixed.",p)
+
+# XII: exact one-gate matrix and its local residue capacity.
+p=[txt(28,78,"One gate acts on four related spectra",26,serif=True),txt(28,104,"The same signed integer map is used at every frequency.",18,MUTED)]
+H=((1,1,1,-1),(1,1,-1,1),(1,-1,1,1),(-1,1,1,1))
+for i,row in enumerate(H):
+    for j,val in enumerate(row):
+        x=265+j*51;y=134+i*46
+        p += [rect(x,y,44,39,WARM if val<0 else PALE,GOLD if val<0 else TEAL,3),txt(x+22,y+26,str(val),20,INK,"middle")]
+p += [txt(127,136,"Old quartet",17,MUTED,"middle"),txt(127,183,"1, 0, 0, 0",24,INK,"middle",serif=True),line(201,192,252,192,TEAL,2,True),line(478,192,529,192,TEAL,2,True),txt(635,136,"New quartet",17,MUTED,"middle"),txt(635,183,"1, 1, 1, −1",24,INK,"middle",serif=True),txt(635,222,"Modulo four:",17,MUTED,"middle"),txt(635,249,"1, 1, 1, 3",23,INK,"middle",serif=True),line(24,329,736,329),txt(28,363,"The local image modulo four",23,serif=True)]
+for i in range(256):
+    x=34+(i%32)*21;y=385+(i//32)*17
+    p += [rect(x,y,17,13,TEAL if i<16 else WHITE,TEAL if i<16 else RULE,1)]
+p += [txt(380,551,"16 admissible integer-image quartets out of 256.",20,INK,"middle",serif=True),txt(380,577,"Four bits of local congruence deficit; not a circuit count.",17,MUTED,"middle")]
+write("12-gate-carry","12","Exact shared carry transport",598,"The literal four by four signed gate matrix maps the old quartet 1,0,0,0 to 1,1,1,-1, or 1,1,1,3 modulo four. The count grid marks exactly 16 of 256 cells; its positions are not actual tuple identities.",p)
+# XIII: exact common-gauge bit planes of a six-bit cubic bent specimen.
+p=[txt(28,78,"One quadratic gauge; four numerator planes",26,serif=True),txt(28,104,"f(x,y) = x·y + y₁y₂y₃; five gates; scaled residue modulo 16.",17,MUTED)]
+for a in range(8):
+    x=177+a*69
+    p += [txt(x+29,143,format(a,'03b'),16,INK,"middle")]
+p += [txt(28,143,"Frequency a",17,MUTED),txt(28,181,"Residue",17,INK)]
+values=[4 if a!=7 else 12 for a in range(8)]
+for a,val in enumerate(values):
+    x=177+a*69
+    p += [rect(x,154,58,39,WHITE,RULE,3),txt(x+29,180,val,20,INK,"middle",weight="700")]
+for row,j in enumerate((3,2,1,0)):
+    y=209+row*48;p += [txt(28,y+27,f"Bit {j}",18,INK)]
+    for a,val in enumerate(values):
+        bit=(val>>j)&1;x=177+a*69
+        p += [rect(x,y,58,38,PALE if bit else WHITE,TEAL if bit else RULE,3),txt(x+29,y+25,bit,20,TEAL if bit else MUTED,"middle",weight="700" if bit else "400")]
+p += [line(24,412,736,412),txt(28,445,"All eight choices of b give this same table.",22,INK,serif=True),txt(28,475,"Removing the common sign (−1)^(a·b) leaves the cubic sign.",18,MUTED),txt(28,503,"The whole residue factors through a; its planes are not fitted separately.",17,TEAL,weight="700")]
+write("13-common-gauge","13","Simultaneous numerator planes",528,"Exact residues of 2^5 times the normalized Walsh spectrum of x dot y plus y1 y2 y3, after removing the quadratic sign (-1)^(a dot b). The residue modulo sixteen is four for seven a values and twelve for a=111. Every b gives the same table.",p)
+
+# XIV: literal three-bit truth table, one omitted value, and one-gate completion.
+p=[txt(28,78,"Every seven-point test passes; the eighth matters",25,serif=True),
+   txt(28,105,"Three bits, with ab, ac and bc already available.",18,MUTED)]
+for i in range(8):
+    x=181+i*67
+    p += [txt(x+29,144,format(i,'03b'),16,INK,"middle")]
+p += [txt(28,144,"Input abc",17,MUTED)]
+rows=[("Target f", [0]*7+[1]),("Example test", [0]*7+[None]),("Quadratic fit",[0]*8)]
+for r,(label,bits) in enumerate(rows):
+    y=158+r*51
+    p += [txt(28,y+25,label,18,INK)]
+    for i,b in enumerate(bits):
+        x=181+i*67
+        p += [rect(x,y,58,39,PALE if b==1 else WARM if b is None else WHITE,TEAL if b==1 else GOLD if b is None else RULE,3),
+              txt(x+29,y+26,"?" if b is None else b,20,TEAL if b==1 else GOLD if b is None else MUTED,"middle",weight="700" if b==1 or b is None else "400")]
+p += [line(24,319,736,319),txt(28,349,"Before: seven independent directions",23,serif=True),
+      txt(28,375,"All 128 even-parity tables are available.",17,MUTED),
+      txt(28,400,"The full target has odd parity.",17,GOLD,weight="700"),
+      rect(545,343,178,60,WHITE,RULE,4),
+      txt(634,368,"Seven-point tests",16,MUTED,"middle"),
+      txt(634,390,"all pass",21,TEAL,"middle",weight="700"),
+      line(28,421,732,421),txt(28,453,"One new product: (ab)c",23,serif=True),
+      txt(28,480,"All 256 tables now lie in the available span.",17,MUTED),
+      txt(28,506,"Eight points exposed the conflict; one gate removed it.",19,TEAL,weight="700")]
+write("14-joint-interpolation","14","Local success and global compatibility",531,"Exact truth values of abc on eight inputs. Omitting 111 gives a seven-point request satisfied by the zero quadratic. Every other seven-point restriction is also satisfiable because every even-parity truth table is quadratic on three bits. The complete cubic has odd parity; adding (ab)c extends the dimension from seven to eight.",p)
+
+# XV: exact signed term word and reuse of a common pair of acquired functions.
+p=[txt(28,78,"Acquire the term once; reuse its bits",26,serif=True),txt(28,105,"At inactive weight i = 1, the integer contribution is 2(A − 2B).",18,MUTED)]
+for x,w,label in [(28,115,"Validity A"),(148,115,"Negative B"),(268,118,"Integer"),(391,70,"Bit 3"),(466,70,"Bit 2"),(541,70,"Bit 1"),(616,70,"Bit 0")]:
+    p += [rect(x,130,w,38,PALE,RULE,3),txt(x+w/2,154,label,16,INK,"middle",weight="700")]
+for row,(a,b,value) in enumerate([(0,0,0),(1,0,2),(1,1,-2)]):
+    y=179+row*53
+    for x,w,label in [(28,115,str(a)),(148,115,str(b)),(268,118,str(value))]:
+        p += [rect(x,y,w,44,WHITE,RULE,3),txt(x+w/2,y+28,label,22,INK,"middle")]
+    for j in range(4):
+        bit=(value>>(3-j))&1;x=391+j*75
+        p += [rect(x,y,70,44,PALE if bit else WHITE,TEAL if bit else RULE,3),txt(x+35,y+28,bit,22,TEAL if bit else MUTED,"middle")]
+p += [line(24,349,736,349),txt(28,383,"A is the first potentially nonzero bit.",22,INK,serif=True),txt(28,412,"B is reused at every higher bit. Lower bits are zero.",19,MUTED),txt(28,453,"A carry is ab + (a + b)c: two ANDs per column.",22,TEAL,serif=True),txt(28,479,"The arithmetic uses a fixed term order and stored carries.",18,MUTED)]
+write("15-residue-acquisition","15","One bank, many residue levels",505,"Exact two's-complement words modulo sixteen for one admissibility/sign pair at weight one: zero, positive two and negative two. Negative is represented by 1110. All higher bits reuse the same sign function; the carry formula is over F2.",p)
+# XVI: exact coefficient divisibility region.
+p=[txt(28,78,"Divisibility restricts interaction order",26,serif=True),txt(28,105,"Integer multilinear coefficients on one common syndrome slice.",18,MUTED)]
+for d in range(9):
+    x=166+d*60
+    p += [txt(x+25,387,d,19,INK,"middle")]
+    for v in range(5):
+        y=324-v*48;ok=v>=(d+1)//2
+        p += [rect(x,y,51,42,PALE if ok else WHITE,TEAL if ok else RULE,3),txt(x+25,y+27,"✓" if ok else "×",20,TEAL if ok else MUTED,"middle")]
+for v in range(5):
+    p += [txt(143,351-v*48,v,19,INK,"end")]
+p += [txt(28,145,"Valuation",18,MUTED),txt(435,414,"Monomial degree",18,MUTED,"middle"),line(24,433,736,433),txt(28,465,"Admissible only when valuation ≥ ceiling(degree / 2).",20,TEAL,serif=True),txt(28,491,"For example, a degree-five coefficient must be divisible by eight.",17,INK)]
+write("16-coefficient-lattice","16","The common integer lattice",516,"Exact admissibility diagram for degrees zero through eight and valuations zero through four. Each checkmark represents the necessary inequality v2(c) >= ceil(d/2); crosses are excluded, not empirical data.",p)
+# XVII: literal inverse-chain expansion, ell=3, seven-bit permutation.
+p=[txt(28,78,"A cubic decision can have a high-degree dual",25,serif=True),txt(28,105,"Three triangular updates; w₁,w₂,w₃ remain unchanged.",18,MUTED)]
+for i,(label,value) in enumerate([("z₀","a₀"),("z₁","a₁ + w₁a₀"),("z₂","a₂ + w₂a₁ + w₂w₁a₀"),("z₃","a₃ + w₃a₂ + w₃w₂a₁ + w₃w₂w₁a₀")]):
+    y=132+i*65
+    p += [rect(28,y,704,52,PALE if i==3 else WHITE,TEAL if i==3 else RULE,4),txt(46,y+33,label+" =",22,INK,serif=True),txt(140,y+33,value,22,INK,serif=True)]
+p += [line(24,406,736,406),txt(28,441,"Original decision: degree 3",21,INK,serif=True),txt(28,471,"Dual: degree 5, from b₃w₃w₂w₁a₀",22,TEAL,serif=True),txt(28,503,"14 inputs: at least 8 ANDs; an explicit construction uses 10.",18,MUTED)]
+write("17-inverse-chain","17","Dual complexity from a cheap forward map",528,"Literal expansion of the inverse permutation for ell=3. The forward decision is cubic, while the dual contains the degree-five monomial b3 w3 w2 w1 a0. The lower and upper gate bounds are eight and ten respectively.",p)
+
+# XVIII: literal count recovery in an eight-witness example.
+p=[txt(28,78,"One gate reveals a count already present",26,serif=True),txt(28,106,"Eight possible witnesses; three accept. All values are exact.",18,MUTED)]
+for i in range(8):
+    x=32+i*89;yes=i<3
+    p += [rect(x,130,79,52,PALE if yes else WHITE,TEAL if yes else RULE,4),txt(x+39.5,151,format(i,'03b'),17,INK,"middle"),txt(x+39.5,173,"accept" if yes else "reject",14,TEAL if yes else MUTED,"middle")]
+for i,(label,value) in enumerate([("F₀",0),("F₀ + α",8),("F₀ + β",0),("F₀ + α + β",2)]):
+    y=208+i*48
+    p += [rect(28,y,292,42,PALE if i==3 else WHITE,TEAL if i==3 else RULE,3),txt(45,y+27,label,21,INK,serif=True),txt(290,y+27,value,21,INK,"end")]
+p += [line(320,302,392,302,TEAL,2,True),rect(405,247,325,112,PALE,TEAL,4),txt(567,274,"New output: F₀ + αβ",21,INK,"middle",serif=True),txt(567,309,"(0 + 8 + 0 − 2) / 2",23,INK,"middle",serif=True),txt(567,341,"= 3",26,TEAL,"middle",weight="700"),line(24,413,736,413),txt(28,446,"The fourth old mask already encodes the count.",22,INK,serif=True),txt(28,475,"The final gate changes which consequence is visible.",18,MUTED)]
+write("18-counting-revelation","18","Acquisition is not contraction",500,"Exact illustrative eight-witness instance with three accepting witnesses, old quartet 0,8,0,2 and new count 3. The witness labels are illustrative, with the displayed acceptance pattern; the arithmetic is literal.",p)
+
+# XIX: literal equality matrix and costs for distinct acquisition tasks.
+p=[txt(28,78,"One decision, eight independent residuals",26,serif=True),
+   txt(28,105,"Equality on two three-bit strings; all displayed counts are exact.",18,MUTED)]
+for i in range(8):
+    p += [txt(98+i*37,140,format(i,'03b'),12,MUTED,"middle"),
+          txt(65,164+i*37,format(i,'03b'),12,MUTED,"end")]
+    for j in range(8):
+        x=80+j*37;y=146+i*37
+        p += [rect(x,y,32,32,PALE if i==j else WHITE,TEAL if i==j else RULE,2),
+              txt(x+16,y+21,1 if i==j else 0,16,TEAL if i==j else MUTED,"middle")]
+p += [txt(28,458,"Binary rank = 8",23,INK,serif=True),line(397,130,397,466),
+      txt(419,156,"Selected decision",22,INK,serif=True),
+      txt(419,183,"Three affine equality bits",16,MUTED),
+      txt(419,215,"2 ANDs",30,TEAL,weight="700"),
+      line(419,237,730,237),txt(419,270,"Materialized bank",22,INK,serif=True),
+      txt(419,298,"Three quadratic products",16,MUTED),
+      txt(419,322,"and one cubic product",16,MUTED),
+      txt(419,357,"4 ANDs",30,TEAL,weight="700"),
+      txt(419,395,"At n bits:",16,MUTED),
+      txt(419,422,"n − 1 versus 2ⁿ − n − 1",21,INK,serif=True),
+      line(24,479,736,479),txt(28,513,"Independent residuals need not be independently acquired.",22,INK,serif=True)]
+write("19-contextual-acquisition","19","Decision versus materialization",540,
+      "Literal identity truth table for equality on two three-bit strings, with eight independent residuals. The selected decision costs two ANDs; a materialized basis costs four. The general counts are n minus one and two to the n minus n minus one.",p)
+
+# XX: exact integer size-depth intervals, not fitted curves.
+p=[txt(28,78,"The cost of shallow interaction",26,serif=True),
+   txt(28,105,"Equality of two 16-bit strings; local functions are free.",18,MUTED)]
+p += [txt(28,145,"Mixed depth",17,MUTED),
+      txt(292,145,"Necessary",17,MUTED,"end"),
+      txt(471,145,"Sufficient",17,MUTED,"end"),
+      txt(704,145,"Status",17,MUTED,"end")]
+for d,lo,hi in [(1,32767,32767),(2,181,255),(3,18,31),(4,8,15)]:
+    y=161+(d-1)*61
+    p += [rect(24,y,712,52,PALE if d==1 else WHITE,RULE,3),
+          txt(48,y+33,d,23,INK),
+          txt(292,y+33,f"{lo:,}",23,INK,"end"),
+          txt(471,y+33,f"{hi:,}",23,TEAL,"end"),
+          txt(704,y+32,"Exact optimum" if d==1 else "Bounded interval",17,TEAL if d==1 else MUTED,"end")]
+p += [line(24,416,736,416),
+      txt(28,452,"The target has not changed.",25,INK,serif=True),
+      txt(28,483,"Greater depth permits more reuse of acquired relationships.",19,MUTED),
+      txt(28,512,"Without the depth restriction, equality needs only 15 ANDs.",18,TEAL)]
+write("20-mixed-depth-capacity","20","Size versus mixed depth",540,
+      "Exact integer lower and constructive upper bounds for equality of two sixteen-bit strings at mixed depths one through four: 32767 to 32767, 181 to 255, 18 to 31, and 8 to 15. The depth-one interval is exact; the other optima are not determined. Local functions are free.",p)
