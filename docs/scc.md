@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 08 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 09 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -760,6 +760,105 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/b58d
 **The next distinction:** a symbolic factor presentation can be acquired one local gate equation at a time, while contracting that presentation numerically can encode counting. SCC needs a target-conditioned obstruction to common symbolic presentations or continuation contracts, not a charge for solving every numerical consequence. No superpolynomial lower bound follows here.
 
 
+## VII-I. The cost of combining contexts
+
+!!! info "Result status and theorem spine"
+    **Support:** exact author-derived propositions, elementary binary linear algebra and finite counting, with bounded exact regression. No independent mathematical adjudication, Lean certification or novelty assessment.
+
+    **Boundary:** a single decision table can force exponentially many mixed products, even when local computations are free. The robust existence theorem is nonconstructive; it does not identify a succinct explicit hard family or establish a SAT lower bound.
+
+    **Spine:** universal interpolation → synchronized selector revelation → common pure-bank capacity → counting mixed histories → missing explicit target obstruction. The first executable successor is to identify a target-conditioned constraint on synchronized factorizations and test it against the equality and saturation counterfamilies.
+
+### One answer versus a library of answers
+
+An equality test on two binary strings illustrates the distinction. The product
+
+$$
+E_n(x,y)=\prod_{i=1}^n(1+x_i+y_i)
+$$
+
+uses exactly $n-1$ ANDs. Its degree is $n$, which proves the matching lower bound. Yet when the selector $y$ changes, the functions of $x$ are all $2^n$ point indicators. They form a basis of the entire Boolean truth space.
+
+To acquire all those functions simultaneously in an ordinary circuit on $x$ alone, so that each is a free affine readout, requires exactly $2^n-n-1$ ANDs. The lower bound is dimension counting, and acquiring all nonlinear monomials in increasing degree attains it.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/19-contextual-acquisition.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/19-contextual-acquisition.svg" alt="Eight by eight identity table for equality on two three-bit strings, with eight independent residuals. A selected equality decision uses two ANDs, whereas acquiring a basis for all eight residuals on three input bits uses four ANDs. The exact counts diverge exponentially with bit length."></a>
+  <figcaption><strong>Plate XIX.</strong> Exact equality truth table and two distinct computational tasks. The identity matrix counts independent residuals, not the number of independent products required by one indexed decision circuit.</figcaption>
+</figure>
+
+| Bits per string | Selected equality | Simultaneous materialization |
+| ---: | ---: | ---: |
+| 3 | 2 | 4 |
+| 8 | 7 | 247 |
+| 16 | 15 | 65,519 |
+| 20 | 19 | 1,048,555 |
+
+All entries are exact AND counts in the respective models. The previous [selector acquisition theorem](https://github.com/grandchallenge/MATHSOLVE/blob/b1cb378d6464e7d54d7a2fd2094d2049e6710a4c/research/SCC-001/SELECTOR_ACQUISITION_TRANSPORT.md) identifies the actual one-gate wedge quotient behind such revelation. There is no general polynomial-overhead conversion from selected decisions to a materialized bank of all residuals.
+
+### A necessary demand in the original history
+
+Split the input into $n$ bits of $x$ and $m$ bits of $y$. Classify each actual product semantically: $j_x$ products depend only on $x$, $j_y$ only on $y$, and $s$ depend on both. Constant products are assigned to the first class. This works even when the three types interleave. The total charged count is $j_x+j_y+s$.
+
+Let $V_x$ be the span of the constant, raw $x$ coordinates and all the first-class gate outputs. Its dimension minus one is at most $n+j_x$. Fixing $y$, we can grant this entire local bank and then evaluate the mixed gates in their original order; the other local gates become constants. Granting the bank is a necessary-condition relaxation, not a proof that it can be independently computed in $j_x$ gates.
+
+A suffix of $s$ ANDs has relative degree at most $s+1$ in its granted features: reverse the gate extensions, replacing a new feature by its two operands, while Boolean idempotence removes repetitions. If $R(F)$ is the binary rank of the indexed truth table, every residual belongs to the same relative-product space, so
+
+$$
+B(D,k)=\sum_{i=0}^{\min(D,k)}\binom Di,\qquad
+R(F)\leq\min\{B(n+j_x,s+1),B(m+j_y,s+1)\}.
+$$
+
+For fixed allowance $s$, let $L$ be the least integer $D$ with $B(D,s+1)\geq R(F)$. The residual dimension demand on the first bank is $\max(0,L-(\dim V_x-1))$. Every new local product reduces it by at most one unit. The analogous demand on the second bank counts disjoint gates. This is an original-model acquisition law for that fixed allowance.
+
+But there is a second restriction. Each mixed operand is a sum of one local function on each side and a fixed linear combination of previously acquired mixed features. Collecting the two local functions per side at every mixed gate yields two signatures, each of at most $2s$ bits. All mixed work factors through these signatures; the final output has the form
+
+$$
+F(x,y)=A(x)+B(y)+H(\sigma_x(x),\sigma_y(y)).
+$$
+
+The same $s$ ANDs compute a formal extension of $H$. Thus the number of residual directions is at most $2^{2s}+1$, including the final purely local term. Since $B(2s+1,s+1)\geq2^{2s}+1$, the least dimension $L$ cannot exceed $2s+1$. The rank demand cannot force superpolynomial total work. This is a ceiling on the statistic, not on actual circuit complexity.
+
+The tradeoff is exponential in a different task: if selector-dependent affine coefficients are granted freely after the selector is fixed, a common bank supporting equality with $k-1$ further products needs dimension at least $(k/e)2^{n/k}$. Partitioning into $k$ nearly equal blocks, acquiring all within-block monomials, and multiplying the chosen block indicators attains that scale. In the actual synchronized model those coefficients are not free; with no selector-local gate outputs, equality needs at least $n-1$ suffix gates by its degree in the selector. An infeasible cut is not a lower-bound proof.
+
+### An independent demand on mixed computational work
+
+Now grant all purely local functions of either input group for free, even if they have very large local computational costs. We charge only the ANDs that combine the two groups. This strictly relaxes the original model, and therefore a lower bound here is also necessary in that model.
+
+There are $N=2^n$ possible first inputs and $M=2^m$ possible second inputs. A local function is specified by $N$ or $M$ bits respectively. Each operand of mixed gate number $i$ is the sum of two local functions and a binary mask selecting previously available mixed features. It therefore has at most $2^{N+M+i-1}$ descriptions. The output selects two local functions and a mask of the mixed features. Counting these descriptions, padding shorter histories with zero gates, bounds the number of decision tables realizable with at most $s$ mixed gates by
+
+$$
+2^{A},\qquad A=(2s+1)(N+M)+s^2.
+$$
+
+There are $2^{NM}$ distinct decision tables. This time we count synchronized descriptions of computations, not the independent residuals visible after changing a selector. The count applies even to interleaved local and mixed gates because the unrestricted local bank contains every possible local function.
+
+The conclusion is stable under uniform approximation. Put $Q=NM$. A Hamming ball containing all tables that disagree with a given table on at most one quarter of its entries has size less than $2^{13Q/16}$. This follows from the binomial generating function at $1/3$ and the exact inequality $2^{19}<3^{12}$. If $N\leq M$, $N\geq64$ and $s=\lfloor N/64\rfloor$, then
+
+$$
+A\leq Q/16+Q/32+Q/4096<Q/8.
+$$
+
+Multiplying the number of descriptions by the size of the error ball proves that the fraction of all decision tables admitting such an approximation is at most $2^{-NM/16}$. Except for that fraction, more than $\lfloor2^{\min(n,m)}/64\rfloor$ mixed gates are necessary even at uniform output error one quarter. The target still has just one output.
+
+The bound has the correct worst-case exponential scale in the model with free local functions. Fix a reference input $x_0$. Every decision table has the representation
+
+$$
+F(x,y)=F(x_0,y)+\sum_{a\neq x_0}1_{x=a}(F(a,y)+F(x_0,y)).
+$$
+
+At most $N-1$ mixed gates suffice, or $M-1$ if we exchange the roles. The local functions in this construction may themselves be very costly. Thus the relaxed model isolates an unavoidable cross-context expense from the expense of acquiring local features.
+
+### What is still missing
+
+The counting argument shows that the desired phenomenon exists abundantly, even allowing arbitrary local reuse and approximation. It does not provide an explicit succinct family. Large residual rank is insufficient: equality already has maximal rank. Nor may we take the complexity of evaluating all residuals as the cost of the original circuit.
+
+We must instead find a necessary property of the indexed function itself that obstructs every cheap synchronized factorization through local signatures and a common mixed history. The property must be independently established for the target, and its transport must be bounded in the actual circuit model. Counting proves existence of expensive histories; an explicit structural obstruction must replace counting to advance the original lower-bound problem.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/0963a831ce97acb24e0ec23d23d089460ffa0d54/research/SCC-001/CONTEXTUAL_ACQUISITION_TRADEOFF.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/0963a831ce97acb24e0ec23d23d089460ffa0d54/research/SCC-001/contextual_acquisition_replay.py) include the semantic classification, common-bank tradeoff, signature ceiling, constructive materialization conversion, class-sensitive error bounds and robust counting theorem. Replay passed 384 histories, 1,554 gates, 2,880 indexed reconstructions, 65,852 small approximate equality tables, 190 exact counting comparisons, 300 local-bank upper reconstructions and predecessor regression. The robust asymptotic statement is proved by counting, not finite enumeration.
+
+**Reader's reconstruction:** on two three-bit strings, write the eight equality residuals as rows of a matrix. Construct the equality test from three affine equality bits using two products. Then construct a three-bit bank containing all nonlinear monomials using four products. Explain why each cost is optimal in its own task, and why neither the rank nor the number of residuals identifies the mixed computational difficulty of an arbitrary decision table.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -777,7 +876,8 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/b58d
 | Local/global continuation and one-gate certificate collapse | Author proof; exact regression | Rejects bounded-coalition and raw certificate-size demand |
 | Shared residue evaluator and integer coefficient lattice | Author proof; exact regression | Shared carry budget and dual-degree slack bound; original-gate amortized law open |
 | Cubic counting-spectrum revelation | Author proof; exact regression | Polynomial unrestricted endpoint evaluation equivalent to counting-circuit containment |
-| Single-target conserved acquisition law | Open | Requires independently forced joint demand |
+| Actual mixed-context acquisition and robust counting | Author proof; exact regression | Exponential existential mixed-gate demand, not an explicit hard target |
+| Explicit single-target conserved acquisition law | Open | Requires an independent synchronized-factorization obstruction |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
 
@@ -787,7 +887,7 @@ These are bounded exact truth-table regressions, not formal proofs of the univer
 
 Start with Plates I and II; reconstruct the four-variable histogram in Plate III by listing the sixteen square-free monomials. Then verify the identity in Plate V and test what changes if the extra variables in Plate VII cease to be independent. A contributor can replay the exact finite fixtures with Node.js, without installing third-party packages.
 
-The next executable research step is to derive target-conditioned joint obligations on the induced residue bank that cannot be cheaply discharged by changing that bank, and test them against the interpolation and reuse counterfamilies. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
+The next executable research step is to derive an explicit target-conditioned obstruction to cheap synchronized local-signature factorizations, testing it against equality, selector saturation, and the interpolation and spectral-revelation counterfamilies. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
 
 !!! info "Research surface authority"
     **LIVE:** [SCC-001 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309).
