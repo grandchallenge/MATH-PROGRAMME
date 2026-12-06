@@ -727,16 +727,24 @@
           "kind": "BOUNDED_MATHEMATICAL_VERIFICATION",
           "issue_number": 3225,
           "cohort_issue_number": 3225,
-          "work_status": "UNEXECUTED",
-          "review_status": "NOT_REVIEWED",
-          "evidence_refs": [],
-          "source_lock_receipt": null,
-          "semantic_equivalence_receipt": null,
+          "work_status": "VERIFIED_BOUNDED",
+          "review_status": "ROLE_SCOPED_CRITICAL_PASS",
+          "evidence_refs": [
+            "governance/erdos_proof_verification/evidence/0007/B_BOUNDED_CAPACITY_REVIEW_001.json",
+            "governance/erdos_proof_verification/evidence/0007/B_BOUNDED_CAPACITY_PROOF_001.md",
+            "governance/erdos_proof_verification/evidence/0007/B_CAPACITY_REPLAY_001.json",
+            "governance/erdos_proof_verification/evidence/0007/B_SOURCE_GRAPH_001.json",
+            "governance/erdos_proof_verification/evidence/0007/B_RETURN_BINDING_001.json",
+            "experiments/erdos_proof_verification/erdos0007_capacity.py",
+            "tests/test_erdos0007_capacity.py"
+          ],
+          "source_lock_receipt": "governance/erdos_proof_verification/triage/0007.json",
+          "semantic_equivalence_receipt": "governance/erdos_proof_verification/evidence/0007/B_BOUNDED_CAPACITY_PROOF_001.md",
           "formal_replay_receipt": null,
           "axiom_report_receipt": null,
-          "adversarial_review_receipt": null,
+          "adversarial_review_receipt": "governance/erdos_proof_verification/evidence/0007/B_BOUNDED_CAPACITY_PROOF_001.md",
           "protected_admission_ref": null,
-          "blocker": null
+          "blocker": "EXACT_EXTERNAL_KERNEL_AND_NATIVE_PROVIDER_BRIDGE_REPLAY_REQUIRED"
         },
         "C": {
           "task_id": "ERDOS-PV-0007-C",
