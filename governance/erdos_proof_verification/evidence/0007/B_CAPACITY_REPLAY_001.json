@@ -1,0 +1,284 @@
+{
+  "status": "PASS",
+  "range": [
+    1,
+    10000
+  ],
+  "odd_periods": 5000,
+  "density_survivors": 23,
+  "certificates": [
+    {
+      "period": 945,
+      "T": [
+        3,
+        5,
+        7
+      ],
+      "CRT_uncovered_floor": 432,
+      "remaining_capacity": 336,
+      "strict_deficit": 96
+    },
+    {
+      "period": 1575,
+      "T": [
+        3,
+        5,
+        7
+      ],
+      "CRT_uncovered_floor": 720,
+      "remaining_capacity": 584,
+      "strict_deficit": 136
+    },
+    {
+      "period": 2205,
+      "T": [
+        3,
+        5,
+        7
+      ],
+      "CRT_uncovered_floor": 1008,
+      "remaining_capacity": 750,
+      "strict_deficit": 258
+    },
+    {
+      "period": 2835,
+      "T": [
+        3,
+        5,
+        7
+      ],
+      "CRT_uncovered_floor": 1296,
+      "remaining_capacity": 1056,
+      "strict_deficit": 240
+    },
+    {
+      "period": 3465,
+      "T": [
+        3,
+        5,
+        7,
+        11
+      ],
+      "CRT_uncovered_floor": 1440,
+      "remaining_capacity": 1365,
+      "strict_deficit": 75
+    },
+    {
+      "period": 4095,
+      "T": [
+        3,
+        5,
+        7,
+        13
+      ],
+      "CRT_uncovered_floor": 1728,
+      "remaining_capacity": 1557,
+      "strict_deficit": 171
+    },
+    {
+      "period": 4725,
+      "T": [
+        3,
+        5,
+        7
+      ],
+      "CRT_uncovered_floor": 2160,
+      "remaining_capacity": 2000,
+      "strict_deficit": 160
+    },
+    {
+      "period": 5355,
+      "T": [
+        3,
+        5,
+        7,
+        17
+      ],
+      "CRT_uncovered_floor": 2304,
+      "remaining_capacity": 1941,
+      "strict_deficit": 363
+    },
+    {
+      "period": 5775,
+      "T": [
+        3,
+        5,
+        7,
+        11
+      ],
+      "CRT_uncovered_floor": 2400,
+      "remaining_capacity": 1699,
+      "strict_deficit": 701
+    },
+    {
+      "period": 5985,
+      "T": [
+        3,
+        5,
+        7,
+        19
+      ],
+      "CRT_uncovered_floor": 2592,
+      "remaining_capacity": 2133,
+      "strict_deficit": 459
+    },
+    {
+      "period": 6435,
+      "T": [
+        3,
+        5,
+        11,
+        13
+      ],
+      "CRT_uncovered_floor": 2880,
+      "remaining_capacity": 2157,
+      "strict_deficit": 723
+    },
+    {
+      "period": 6615,
+      "T": [
+        3,
+        5,
+        7
+      ],
+      "CRT_uncovered_floor": 3024,
+      "remaining_capacity": 2592,
+      "strict_deficit": 432
+    },
+    {
+      "period": 6825,
+      "T": [
+        3,
+        5,
+        7,
+        13
+      ],
+      "CRT_uncovered_floor": 2880,
+      "remaining_capacity": 1923,
+      "strict_deficit": 957
+    },
+    {
+      "period": 7245,
+      "T": [
+        3,
+        5,
+        7,
+        23
+      ],
+      "CRT_uncovered_floor": 3168,
+      "remaining_capacity": 2517,
+      "strict_deficit": 651
+    },
+    {
+      "period": 7425,
+      "T": [
+        3,
+        5,
+        11
+      ],
+      "CRT_uncovered_floor": 3600,
+      "remaining_capacity": 2820,
+      "strict_deficit": 780
+    },
+    {
+      "period": 7875,
+      "T": [
+        3,
+        5,
+        7
+      ],
+      "CRT_uncovered_floor": 3600,
+      "remaining_capacity": 3024,
+      "strict_deficit": 576
+    },
+    {
+      "period": 8085,
+      "T": [
+        3,
+        5,
+        7,
+        11
+      ],
+      "CRT_uncovered_floor": 3360,
+      "remaining_capacity": 2129,
+      "strict_deficit": 1231
+    },
+    {
+      "period": 8415,
+      "T": [
+        3,
+        5,
+        11,
+        17
+      ],
+      "CRT_uncovered_floor": 3840,
+      "remaining_capacity": 2685,
+      "strict_deficit": 1155
+    },
+    {
+      "period": 8505,
+      "T": [
+        3,
+        5,
+        7
+      ],
+      "CRT_uncovered_floor": 3888,
+      "remaining_capacity": 3216,
+      "strict_deficit": 672
+    },
+    {
+      "period": 8925,
+      "T": [
+        3,
+        5,
+        7,
+        17
+      ],
+      "CRT_uncovered_floor": 3840,
+      "remaining_capacity": 2371,
+      "strict_deficit": 1469
+    },
+    {
+      "period": 9135,
+      "T": [
+        3,
+        5,
+        7,
+        29
+      ],
+      "CRT_uncovered_floor": 4032,
+      "remaining_capacity": 3093,
+      "strict_deficit": 939
+    },
+    {
+      "period": 9555,
+      "T": [
+        3,
+        5,
+        7,
+        13
+      ],
+      "CRT_uncovered_floor": 4032,
+      "remaining_capacity": 2401,
+      "strict_deficit": 1631
+    },
+    {
+      "period": 9765,
+      "T": [
+        3,
+        5,
+        7,
+        31
+      ],
+      "CRT_uncovered_floor": 4320,
+      "remaining_capacity": 3285,
+      "strict_deficit": 1035
+    }
+  ],
+  "subset_relaxation_cases": 296,
+  "CRT_signed_period_cases": 455,
+  "ideal_generator_cases": 11191,
+  "hostile_controls": 6,
+  "global_solution": false,
+  "kernel_replayed": false
+}
