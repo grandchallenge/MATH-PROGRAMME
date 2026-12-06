@@ -44,7 +44,7 @@ class SpatialPhaseTests(unittest.TestCase):
         self.assertEqual(sum(v for x,v in P.items() if x[0]),pn)
         law={(1,x):v for x,v in P.items()}
         pp,qp=z.observe(law,0,"+",F(1,2));pm,qm=z.observe(law,0,"-",F(1,2))
-        up,down,gap,risk=z.phase_local_obstruction(pn,F(1,2),F(1,10000))
+        up,down,gap,risk=z.phase_local_obstruction(pn,F(1,2),F(1,100000))
         self.assertEqual(sum(v for (_,x),v in qp.items() if x[0]),up)
         self.assertEqual(sum(v for (_,x),v in qm.items() if x[0]),down)
         self.assertGreater(gap,0);self.assertGreater(risk,0)
