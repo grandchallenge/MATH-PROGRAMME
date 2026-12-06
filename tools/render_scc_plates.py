@@ -255,3 +255,27 @@ for i,(label,value) in enumerate([("F₀",0),("F₀ + α",8),("F₀ + β",0),("F
     p += [rect(28,y,292,42,PALE if i==3 else WHITE,TEAL if i==3 else RULE,3),txt(45,y+27,label,21,INK,serif=True),txt(290,y+27,value,21,INK,"end")]
 p += [line(320,302,392,302,TEAL,2,True),rect(405,247,325,112,PALE,TEAL,4),txt(567,274,"New output: F₀ + αβ",21,INK,"middle",serif=True),txt(567,309,"(0 + 8 + 0 − 2) / 2",23,INK,"middle",serif=True),txt(567,341,"= 3",26,TEAL,"middle",weight="700"),line(24,413,736,413),txt(28,446,"The fourth old mask already encodes the count.",22,INK,serif=True),txt(28,475,"The final gate changes which consequence is visible.",18,MUTED)]
 write("18-counting-revelation","18","Acquisition is not contraction",500,"Exact illustrative eight-witness instance with three accepting witnesses, old quartet 0,8,0,2 and new count 3. The witness labels are illustrative, with the displayed acceptance pattern; the arithmetic is literal.",p)
+
+# XIX: literal equality matrix and costs for distinct acquisition tasks.
+p=[txt(28,78,"One decision, eight independent residuals",26,serif=True),
+   txt(28,105,"Equality on two three-bit strings; all displayed counts are exact.",18,MUTED)]
+for i in range(8):
+    p += [txt(98+i*37,140,format(i,'03b'),12,MUTED,"middle"),
+          txt(65,164+i*37,format(i,'03b'),12,MUTED,"end")]
+    for j in range(8):
+        x=80+j*37;y=146+i*37
+        p += [rect(x,y,32,32,PALE if i==j else WHITE,TEAL if i==j else RULE,2),
+              txt(x+16,y+21,1 if i==j else 0,16,TEAL if i==j else MUTED,"middle")]
+p += [txt(28,458,"Binary rank = 8",23,INK,serif=True),line(397,130,397,466),
+      txt(419,156,"Selected decision",22,INK,serif=True),
+      txt(419,183,"Three affine equality bits",16,MUTED),
+      txt(419,215,"2 ANDs",30,TEAL,weight="700"),
+      line(419,237,730,237),txt(419,270,"Materialized bank",22,INK,serif=True),
+      txt(419,298,"Three quadratic products",16,MUTED),
+      txt(419,322,"and one cubic product",16,MUTED),
+      txt(419,357,"4 ANDs",30,TEAL,weight="700"),
+      txt(419,395,"At n bits:",16,MUTED),
+      txt(419,422,"n − 1 versus 2ⁿ − n − 1",21,INK,serif=True),
+      line(24,479,736,479),txt(28,513,"Independent residuals need not be independently acquired.",22,INK,serif=True)]
+write("19-contextual-acquisition","19","Decision versus materialization",540,
+      "Literal identity truth table for equality on two three-bit strings, with eight independent residuals. The selected decision costs two ANDs; a materialized basis costs four. The general counts are n minus one and two to the n minus n minus one.",p)
