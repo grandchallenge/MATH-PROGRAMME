@@ -1,0 +1,9 @@
+# EXT-015 follow-on / UC293 — acceptance of collision reconstruction from enlarged derived overlaps
+
+**Disposition: accept** [UC291](COLLISION_RECONSTRUCTION_FROM_ENLARGED_OVERLAPS_UC291.md) at d7386e3b79e59469bdea63bfe92e7d65fe62d35e and blob f17904dad0f515377f0b4a4600d5f652a0561bcb, after [distinct nonauthor UC292](AGENT_CRITICAL_REVIEW_ENLARGED_COLLISION_RECONSTRUCTION_UC292.md) and one consolidated correction. The actual old smooth-center core supplies the based map into the enlarged Wick algebra with its matched scalar. Its full derived overlap diagram recovers the old collision algebra. The first overlap has the old exterior relation factor as a split quotient on each open.
+
+The original degree-zero identification of inherited classes in one enlarged algebra remains true. In one interval the three pair differences appear as independent degree-minus-one relations of weight two in the split factor of the first overlap. The affine quotient and full recovery are natural, and each splitting uses chosen compact moment representatives. Each finite partial diagram recovers weights strictly below its number of copies. For a nonempty physical open there is a failed weight at twice that number, witnessed at the coefficient singleton and each nonempty fixed coefficient test. The sharp first failing weight for the enlarged diagram remains open. The complete liquid module statement and split fixed-test statement use separately justified derived tensors.
+
+Recovery uses the based comparison. The whole cohomology of the enlarged algebra, its derived relative product over physical intersections, and the original unconditional support comparison remain distinct obligations.
+
+The reader is rendered in the existing isolated, unpinned Windows environment with external caches. The scientific review is same-system nonauthor criticism.
