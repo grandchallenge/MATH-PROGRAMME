@@ -65,7 +65,7 @@ Input $\alpha=1/3$; operation checks the elementary criterion $\int_0^1t^{-\beta
 
 ## From the river to the critical scale
 
-**Research edition · 5 December 2026 · L5-53.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results include scalar and geometric models, a sufficient coherence theorem for actual whole-space Navier–Stokes, and an exact moving-probe loss-charge dichotomy for Leray–Hopf dynamics. An optimized annular envelope now places far-low relative strain in a common finite A2/Leray budget; the remaining destructive stress and episode packing are open. No global regularity, finite-time breakdown, or certification claim is made.
+**Research edition · 6 December 2026 · L5-54.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results include scalar and geometric models, a sufficient coherence theorem for actual whole-space Navier–Stokes, and an exact moving-probe loss-charge dichotomy for Leray–Hopf dynamics. An optimized annular envelope now places far-low relative strain in a common finite A2/Leray budget; L5-54 bounds strict-high pairs in a sufficient amplitude corridor and excludes a generic instantaneous common-budget estimate by an actual smooth initial-data example. Time-integrated replenishment, near-active stress and episode packing remain open. No global regularity, finite-time breakdown, or certification claim is made.
 
 For the complete mathematical development, including the estimates, the smooth compression construction and their exact sources, read [Where does the compression go?](NS_CI_001_PACKET_DYNAMICS.md). This guide is its accessible companion, not a replacement for the full derivation.
 
@@ -303,6 +303,28 @@ If the envelope stays above half its initial value for one viscous time, the usu
 
 The [full derivation](NS_CI_001_PACKET_DYNAMICS.md#12-l5-53-an-adaptive-coherence-envelope) explains the exact support cancellation, weak-equation maximum derivative and adaptive guard estimate. The next step is to separate the remaining near-active interactions from paired strict-high tails and seek a signed loss or scale-transfer budget.
 
+### Two small waves can make a large slow beat (L5-54)
+
+Strict-high shells are those above the actual dissipation selector, with amplitudes below their own viscous threshold. This is a relative restriction: a very fine wave may still have a large absolute amplitude. Two fine waves with nearly opposite wavevectors can create stress at the much coarser observed scale. They are like two close musical frequencies whose product produces a slow beat; the analogy describes frequency addition, not acoustic fluid dynamics.
+
+L5-54 separates the strict-high pairs at a frequency $K$. Below it, the geometric sum of threshold bounds controls the force. Far above it, any contributing pair must consist of comparable frequencies, and their gradient energy controls the projected force. Before the observed envelope halves, the relative contribution obeys
+
+$$
+\frac{|\Re(\bar q\cdot F_{++})|}{A}
+\le C\left(\frac{c_0^2\nu K^2}{R}
++\frac{\lambda^3D}{\nu^2 RK^2}\right).
+$$
+
+Here $\lambda$ is the observed frequency, $A$ its surviving envelope, $R$ its initial normalized overshoot, $D$ the physical dissipation density, and $F_{++}$ the pressure-projected stress of two strict-high factors. Choosing $K$ proportional to $\sqrt R\,\Lambda$ makes the near contribution summable from A2. The remote contribution is also summable if $R^2\Lambda^2\ge\lambda^3$ in fixed frequency units. This is a sufficient amplitude corridor, not a consequence of activation. Outside it there is an intermediate range of pairs not yet controlled by those budgets.
+
+To test whether a stronger instantaneous bound is possible, the proof constructs actual smooth divergence-free finite-energy initial fields for the unforced whole-space equation. The observed component has amplitude $R\lambda$ at fixed large $R$ and viscosity one. The high packet has a carrier frequency $K_h=\lambda^{5/4}$, with small enough amplitude relative to that frequency that every high shell is strictly below threshold. Its two opposite modulated Fourier caps produce a slow beat that points directly against the observed complex response at every maximizing bank observation. The relative destructive force grows at least as $\lambda^{5/2}$, whereas $\Lambda^2$, $D$ and $\Lambda D^{1/2}$ grow at most as $\lambda^2$; the initial energy is bounded.
+
+This excludes a uniform **instantaneous** common-budget estimate for the whole strict-high stress. Unlike earlier scalar ledgers, the construction is genuine initial data for a classical Navier–Stokes solution. But it is not a time-integrated counterexample. Its high wave has a much shorter viscous time $K_h^{-2}$ than the observed wave's time $\lambda^{-2}$. A force of order $K_h^2/R$ lasting only its own viscous time would cost order $1/R$; this is a scaling observation, not yet a bound on the actual nonlinear evolution.
+
+The next challenge is therefore to track the lifetime and replenishment of high-frequency pairs. If the original pair decays, can we charge its effect once? If new pairs regenerate it, must that renewal consume another controlled resource? The [full derivation](NS_CI_001_PACKET_DYNAMICS.md#13-l5-54-the-strict-high-interference-gap) gives the precise stress split, sufficient corridor and signed initial-data calculation. Near-active interactions and episode packing also remain open.
+
+
+
 
 
 
@@ -356,4 +378,4 @@ Finite scalar checks are independently replayable. The real PDE theorem would re
 
 ## 8. First executable step
 
-Split the residual radial stress of the optimized envelope into near-active interactions and paired strict-high tails. Seek a signed estimate or a quantitative scale-transfer charge under A2 and Leray, including migration outside the bank and the adaptive intermediate cutoff. Episode packing and the mixed stress budget remain open. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.
+Derive a heat-time-weighted paired-tail evolution estimate in the uncovered strict-high range. Account for regeneration by near-active interactions and the changing selector; distinguish initial decay from repeated replenishment. Near-active stress, migration outside the bank and episode packing remain open. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.
