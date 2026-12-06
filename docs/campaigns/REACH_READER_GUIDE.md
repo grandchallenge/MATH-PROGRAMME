@@ -570,6 +570,17 @@ In one copy of the enlarged calculus, an old collision difference can be removed
 
 Comparing more copies recovers more weights. Every fixed weight of the old collision algebra is recovered after finitely many steps, once the scalar families are matched. The full diagram recovers the whole old algebra. The map from the old model is part of these data. [Proof of collision reconstruction from enlarged overlaps](https://github.com/grandchallenge/MATH-PROGRAMME/blob/d7386e3b79e59469bdea63bfe92e7d65fe62d35e/research/condensed-qft/EXT-015/COLLISION_RECONSTRUCTION_FROM_ENLARGED_OVERLAPS_UC291.md)
 
+### How do local quantum calculations fit together?
+
+Two measurements of a source on an interval are enough to describe its class in the wider calculus. They are its total mass and its first moment, which weights the source by position. Subtract two fixed compact sources with matching measurements. The remainder has both measurements zero. Taking two antiderivatives then gives a correction that vanishes outside a compact interval.
+
+[![On the left, a source at position x is combined with a compact displacement variable t. On the right, the output at x plus t gives the correction, which vanishes outside the marked interval.](../assets/reach/affine-green-source-composition.png)](../assets/reach/affine-green-source-composition.png)
+
+*The added variable lets the calculus build the correction using sources it already knows how to combine.*
+
+This gives a way to compose calculations over any two open regions using the quantum algebra of their overlap. The construction also covers separated regions, where the overlap contributes the common algebra of scalar quantities. The older collision data can still be recovered by comparing copies over the old model after matching the scalars. Whether the wider calculus needs more scalar quantities in general remains open. [Proof of the affine-source theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/1b0f56386704e1d91cc7e964852066d8d95b0e64/research/condensed-qft/EXT-015/AFFINE_SOURCE_QUANTUM_ALGEBRA_AND_GLUE_UC294.md)
+
+
 ### How can every column agree while the whole comparison fails?
 
 The original liquid support test asks whether a global answer can be represented inside one bounded support stage. It organizes the data into columns. Each column can be corrected on its own. The global comparison requires a correction that changes only finitely many columns at each stage.
