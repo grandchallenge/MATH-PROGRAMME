@@ -556,6 +556,27 @@ This lets us compare the regularized orbital pairing with an ordinary coefficien
 
 The important practical consequence is that the given local Bessel function inherits the weighted decay of the explicitly constructed packet. We no longer need to assume uniqueness for this transfer. The arithmetic estimates controlling the global sections remain separate obligations; this is not a proof of the Riemann Hypothesis or a general theorem about arbitrary smooth Bessel maps.
 
+#### Why counting rational translates does not exhaust the available decay
+
+[Forge #704](https://github.com/grandchallenge/MATHFORGE/pull/704) reconstructs the arithmetic counting and section estimates that connect local Bessel decay to global unfolding.
+
+The finite adelic conditions specify which rational matrices may carry one arithmetic lattice into another. The infinite-place conditions restrict their size. To count them by packing balls in a Euclidean space, we must first prove that two distinct allowed matrices cannot be arbitrarily close.
+
+Their difference can be singular. Instead of taking its determinant, we use its nonzero image and the Hermitian annihilator of its kernel. Self-duality of the source lattice links the indices of these two smaller lattices. Taking exterior volumes gives a separation bound at at least one infinite place. This is sufficient for disjoint product balls, yielding the exact source counting estimate.
+
+The lattice-size invariant $\tau_1(x)$ is positive and continuous. Under a real translation it decreases by at most the corresponding product of operator norms to the power $1/f$, where $f=[F:\mathbb Q]$. The rational translate count initially contains the power $4n^2 f$ of the inverse lattice size. The factors of $f$ cancel. Hence, for $c$ in a fixed compact set,
+
+$$
+\mathrm{mult}(\Omega,c(g,1))
+\le C\,\mathrm{normInf}(g)^{4n^2}.
+$$
+
+Our weighted Bessel integrability already accommodates this power, since its exponent $N_1$ is at least $4n^2$ in the indefinite-signature setting.
+
+There is one more issue: an invariant function cannot simply be integrated over all representatives of each stabilizer orbit. We construct a measurable thick section, choosing the first translated neighborhood met by each orbit and retaining the required compact family of representatives. The section has a uniformly bounded Haar mass on every orbit. Integrating the weighted Bessel function over it is therefore finite.
+
+The counting, covering and real section estimates are now reconstructed. Compact adelic reduction of the stabilizer is the remaining separate arithmetic premise for the unfolding argument. The constants obtained so far concern a fixed setting and its compact sets; the uniform global family bounds still require work.
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)

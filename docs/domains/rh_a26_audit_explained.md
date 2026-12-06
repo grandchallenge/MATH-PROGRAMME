@@ -2162,7 +2162,102 @@ If a scalar period is nonzero, fix that second pair and divide. All two-by-two m
 
 This closes actual reproduced quotient $L^2$ uniqueness and discharges the retained uniqueness premise in the weighted transfer of #691. The specified product quotient witness and finite tensor data remain hypotheses. Under those hypotheses the given local factors inherit the reference packet's weighted integrability, and Tonelli gives the global weighted integral and absolute compact reproduction. No general ThmM, full adjointness package, arbitrary-smooth-map BesselMultOne or certification is asserted.
 
-**Present mathematical boundary:** `RH_A26_ARITHMETIC_SECTION_ESTIMATES_OPEN`. Exact two-sided normalization and actual reproduced-L2 Bessel uniqueness are reconstructed; the retained uniqueness premise of the weighted transfer is discharged. Construct LatCount, OmCover and SinfSection, then the downstream uniform global and selected-family estimates. The specified quotient/source-data hypotheses remain; full general adjointness and arbitrary smooth-map uniqueness are not claimed. No certification or fresh original Lean replay.
+## 70. Arithmetic lattice separation, multiplicity and the bounded real section
+
+[Protected reconstruction, Forge #704](https://github.com/grandchallenge/MATHFORGE/pull/704). Thirty-two original archive source identities matched. The following is a conventional reconstruction using standard Dedekind lattice theory, the Minkowski embedding and theorem, and matrix polar decomposition.
+
+Write $O=\mathcal O_E$ for the ring of integers of the CM extension $E/F$, and $f=[F:\mathbb Q]$. The finite adelic lattice at $x$ is
+
+$$
+\Lambda_x=E^n\cap x_f L_f .
+$$
+
+The source full, finitely generated lattice $L$ is Hermitian self-dual by hypothesis. Clearing the finite denominators of the adelic transformation places $\Lambda_x$ between $mL$ and $m^{-1}L$. The primary decomposition of the finite quotient recovers each prescribed local lattice as the completion of this intersection. Duality commutes with completion for finite projective modules; since $x_f$ preserves the Hermitian form, $\Lambda_x$ is self-dual as well. This argument does not assume that the lattice is free over the ring of integers.
+
+For an admissible rank $j$ submodule $B$, choose independent spanning vectors $b$ in $B$ and let $i=[B:Ob]$. Let $C_v$ be the matrix of these vectors in the source archimedean coordinates. Its height is
+
+$$
+H_x(B,b)=\frac{\prod_v\det(C_v^*C_v)}{i}.
+$$
+
+The real covolume of the embedded lattice in its span is $c_E^j H_x(B,b)$, where $c_E$ is the covolume of $O$ in the selected complex embeddings. In particular there is exactly one index in the denominator: complex exterior volume is squared when interpreted as real volume. Minkowski's first theorem yields a nonzero vector of squared length at most a fixed multiple of $H_x(B,b)^{1/(fj)}$. The shortest nonzero vector of the full discrete lattice is bounded away from zero, so the infimum defining $\tau_1(x)$ is positive. Local changes of archimedean coordinates have singular values uniformly near one; the exterior power $j$ cancels in the size root. The finite lattice is locally constant because its stabilizer is open. These observations prove continuity and the translation inequality
+
+$$
+\tau_1(x)\le \tau_1(x(g,1))\,\mathrm{normInf}(g)^{1/f}.
+$$
+
+The core separation argument works for a nonzero map $\delta:\Lambda_y\to\Lambda_x$ of any rank $j$. Let $U=(\ker\delta)^\perp$ for the Hermitian form. Choose vectors $u_c$ in $\Lambda_y$ whose images form a basis of the image, and a basis $b'_a$ of $U$ drawn from $\Lambda_y\cap U$. The image lattice and the saturated annihilator lattice have indices $i_1,i_2$ relative to these bases. Define $M_{ac}=h(b'_a,u_c)$. The pairing of $U$ and the quotient by the kernel is perfect. Let $R$ be the coordinate lattice of the image and $Q$ the conjugate row-coordinate lattice of the annihilator. Self-duality of $\Lambda_y$ gives the exact equality
+
+$$
+QM=R^\vee.
+$$
+
+Here the dual is taken for the ordinary row-column pairing. Local elementary divisors show $[O^j:R^\vee]=[R:O^j]$. Thus multiplying by $M$ and taking indices gives
+
+$$
+|\mathrm{Norm}_{E/\mathbb Q}\det M|
+=[O^j:O^jM]=i_1i_2.
+$$
+
+This establishes the source index inequality, in fact with equality.
+
+At each complex place let $A_v$ be the coordinate matrix of $\delta$, $C_v$ the input columns and $D_v$ the annihilator columns multiplied by the signature matrix. Then $\ker D_v^*=\ker A_v$, and $D_v^*C_v=\phi_v(M)$. Orthogonally projecting the input onto the column space of $D_v$ before applying $A_v$ does not change its image. The exterior norm estimate therefore gives
+
+$$
+\det((A_vC_v)^*A_vC_v)\det(D_v^*D_v)
+\le \|A_v\|_F^{2j}|\phi_v(\det M)|^2.
+$$
+
+Multiplying over places and dividing by the two indices cancels the field norm. Taking roots gives the exact separation
+
+$$
+(\tau_1(x)\tau_1(y))^f\le\prod_v\|A_v\|_F.
+$$
+
+For two distinct rational matrices satisfying the finite-place stabilizer condition, their difference maps $\Lambda_y$ into $\Lambda_x$. The separation above shows a distance at least $\rho=\tau_1(x)\tau_1(y)$ at some place. The Cartan bound gives a Frobenius radius $R_v=\sqrt n e^{r_v}$. Products of open balls of radius $\rho/2$ centered on the rational matrices are disjoint and contained in products of balls of radius $R_v+\rho/2$. Volume comparison yields
+
+$$
+|S|\le\prod_v(1+2R_v/\rho)^{2n^2}
+\le
+\left(\frac{3\sqrt n}{\tau_1(x)\tau_1(y)}\right)^{2n^2f}
+e^{2n^2\sum_v r_v}.
+$$
+
+This is LatCount with the exact constant. The polar decomposition identifies Cartan distance with the Euclidean norm of the logarithmic singular values. Exterior-power submultiplicativity and convex majorization give its triangle inequality. Choosing a single reference rational element in each nonempty finite count set reduces multiplicity to LatCount at $(x,x)$ with doubled radii. Hence
+
+$$
+\mathrm{mult}(\mathrm{Om}(r,K'),x)
+\le C_\Omega(r)\tau_1(x)^{-4n^2f}.
+$$
+
+The finite projection of a compact adelic set has a finite cover by right cosets of the open lattice stabilizer. Its archimedean projection has bounded Cartan radii. This proves OmCover. Right translation of the counting set preserves multiplicity, and finite unions are subadditive. Taking the positive minimum of $\tau_1$ on a fixed compact set of base points and applying the translation inequality gives MultPoly with exponent $4n^2$. This is no larger than the source weight $N_1$ when a negative signature is present; in the definite case the operator norms are one. No uniformity in the arithmetic family is inferred.
+
+For SinfSection, use the actual closed real stabilizer $S=NH$. The unipotent chart is unimodular, $H$ is compact, and conjugation by $H$ preserves unipotent Haar. Thus the pushforward of the specified product Haar by multiplication is two-sided Haar on $S$. For a compact $C$ in the real group put $C'=C\cap S$. Choose a compact identity neighborhood $V$ and a countable cover $W_i=(\mathrm{int}\,V)g_i$. Set
+
+$$
+O_i=SW_i,\quad P_i=C'W_i,\quad
+A=\bigcup_i\left(P_i\setminus\bigcup_{j<i}O_j\right).
+$$
+
+The indicator $a=1_A$ is measurable. If an orbit first meets $W_i$ at $tx$, then every $ctx$ for $c\in C'$ belongs to $A$. Any other representative $sx$ in $A$ must belong to the same first-index layer. Taking its quotient with $tx$ shows $st^{-1}\in C'VV^{-1}\cap S$. Right invariance therefore bounds every fibre integral by the finite constant
+
+$$
+\int_{N\times H}a(nhx)\,d\mu_N\,d\mu_H
+\le\mu_S(C'VV^{-1}\cap S)=B.
+$$
+
+This constructs the required section without a measurable choice of the witness $t$ and without using arithmetic unipotent cocompactness merely to prove right invariance.
+
+The weighted function $w=\|W_u\|\nu_{\rm Inf}^{N_1}$ is invariant under the real stabilizer, nonnegative and measurable. The prescribed quotient unfolding now gives
+
+$$
+\int_{G_\infty}w(x)a(x)\,dx
+\le B\int_{S\backslash G_\infty}w(x)\,d\nu_Q(x)<\infty
+$$
+
+using #702. For IUnfold we still require compact adelic rational reduction SCompact and the other specified level, column, equivariance and quotient witnesses. Given those, the approximate norm minimizer and the real-section witness can be chosen separately; compact reduction supplies a rational translate in the finite compact support with $a=1$. The resulting rational orbit-sum majorant unfolds to the finite weighted section integral times the finite-place Haar mass. Thus the source IUnfold implication is established with its retained premises; FoldOK and the uniform global and selected-family estimates are not yet independently reconstructed.
+
+**Present mathematical boundary:** `RH_A26_ARITHMETIC_COMPACT_REDUCTION_OPEN`. LatCount, ReductionTau, TauTrans, DistTri, MultBound, OmCover, MultPoly and SinfSection reconstructed. The IUnfold implication retains compact adelic rational reduction SCompact and the specified source witnesses. Next reconstruct rational unipotent lattice/cocompactness and finite density, finite Levi and compact-unitary class reduction, then FoldOK and uniform global selected-family bounds. No independent certification or fresh original Lean replay.
 
 
 
