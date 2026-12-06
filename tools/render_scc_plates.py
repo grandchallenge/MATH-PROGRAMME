@@ -244,3 +244,14 @@ for i,(label,value) in enumerate([("z₀","a₀"),("z₁","a₁ + w₁a₀"),("z
     p += [rect(28,y,704,52,PALE if i==3 else WHITE,TEAL if i==3 else RULE,4),txt(46,y+33,label+" =",22,INK,serif=True),txt(140,y+33,value,22,INK,serif=True)]
 p += [line(24,406,736,406),txt(28,441,"Original decision: degree 3",21,INK,serif=True),txt(28,471,"Dual: degree 5, from b₃w₃w₂w₁a₀",22,TEAL,serif=True),txt(28,503,"14 inputs: at least 8 ANDs; an explicit construction uses 10.",18,MUTED)]
 write("17-inverse-chain","17","Dual complexity from a cheap forward map",528,"Literal expansion of the inverse permutation for ell=3. The forward decision is cubic, while the dual contains the degree-five monomial b3 w3 w2 w1 a0. The lower and upper gate bounds are eight and ten respectively.",p)
+
+# XVIII: literal count recovery in an eight-witness example.
+p=[txt(28,78,"One gate reveals a count already present",26,serif=True),txt(28,106,"Eight possible witnesses; three accept. All values are exact.",18,MUTED)]
+for i in range(8):
+    x=32+i*89;yes=i<3
+    p += [rect(x,130,79,52,PALE if yes else WHITE,TEAL if yes else RULE,4),txt(x+39.5,151,format(i,'03b'),17,INK,"middle"),txt(x+39.5,173,"accept" if yes else "reject",14,TEAL if yes else MUTED,"middle")]
+for i,(label,value) in enumerate([("F₀",0),("F₀ + α",8),("F₀ + β",0),("F₀ + α + β",2)]):
+    y=208+i*48
+    p += [rect(28,y,292,42,PALE if i==3 else WHITE,TEAL if i==3 else RULE,3),txt(45,y+27,label,21,INK,serif=True),txt(290,y+27,value,21,INK,"end")]
+p += [line(320,302,392,302,TEAL,2,True),rect(405,247,325,112,PALE,TEAL,4),txt(567,274,"New output: F₀ + αβ",21,INK,"middle",serif=True),txt(567,309,"(0 + 8 + 0 − 2) / 2",23,INK,"middle",serif=True),txt(567,341,"= 3",26,TEAL,"middle",weight="700"),line(24,413,736,413),txt(28,446,"The fourth old mask already encodes the count.",22,INK,serif=True),txt(28,475,"The final gate changes which consequence is visible.",18,MUTED)]
+write("18-counting-revelation","18","Acquisition is not contraction",500,"Exact illustrative eight-witness instance with three accepting witnesses, old quartet 0,8,0,2 and new count 3. The witness labels are illustrative, with the displayed acceptance pattern; the arithmetic is literal.",p)
