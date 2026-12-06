@@ -965,6 +965,10 @@ The technical proof and replay are recorded in [MIXED_DEPTH_CAPACITY.md](https:/
 **Reader's reconstruction:** for two three-bit strings, form the centered equality matrix and compute its rank. Pair the terms of a rank decomposition using the one-product identity above. Explain why three mixed products are unavoidable at depth one, while the ordinary equality test uses just two. Identify the hypothesis that prevents this from being an unrestricted lower bound.
 
 
+## Compatible extension in a single-output cubic
+
+The [continuation of Three tests of necessity](research/three_tests_of_necessity.md#v-from-simultaneous-constraints-to-an-obstruction-to-extension) establishes a quadratic obstruction map on the quotient of candidate directions by an already compatible subspace. Its common zero locus, exact signed dual count and dependency-sensitive capacity bound distinguish separate feasibility from joint extension. For the actual nine-input selector-encoded target, exhaustive five-space exclusion and an independent local extension check prove that at least five AND gates are necessary, while nine suffice; every circuit with at most four AND gates errs on at least one input in 64 under uniform sampling. See [MATHSOLVE #1487](https://github.com/grandchallenge/MATHSOLVE/pull/1487). This is a finite single-output advance, not a superlinear or SAT bound.
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -984,6 +988,7 @@ The technical proof and replay are recorded in [MIXED_DEPTH_CAPACITY.md](https:/
 | Cubic counting-spectrum revelation | Author proof; exact regression | Polynomial unrestricted endpoint evaluation equivalent to counting-circuit containment |
 | Actual mixed-context acquisition and robust counting | Author proof; exact regression | Exponential existential mixed-gate demand, not an explicit hard target |
 | Synchronized mixed-depth capacity | Author proof; exact regression | Explicit exponential demand at fixed depth; exact depth-one rigidity |
+| Cubic compatibility extension and selector demand | Author proof; exact exhaustive replay | Intrinsic quadratic obstruction; five-gate single-output lower bound, input-dimension ceiling |
 | Explicit unrestricted single-target acquisition law | Open | Requires a depth-independent synchronized-history obstruction |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
