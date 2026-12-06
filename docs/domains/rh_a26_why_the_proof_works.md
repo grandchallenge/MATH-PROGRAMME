@@ -522,6 +522,20 @@ $$
 
 This is an equality under the stated majorant and measure-normalization premises. The proof reconstructs the scalar tail bounds and the flag-translation identities needed to assemble the majorant. The remaining task is to connect those scalar bounds to the exact group and unipotent flag minors by the source's one-step geometric recursions. The rank-one Bessel conclusion is not yet unconditional.
 
+#### How flag volumes supply the missing integrability
+
+A flag is a nested sequence of subspaces. Its successive volumes record how a group element stretches or contracts increasingly large collections of directions. The inverse volumes are useful because they control translated matrix coefficients, but they can become singular. The problem is to establish that their singularities are integrable, rather than assume it.
+
+[Forge #700](https://github.com/grandchallenge/MATHFORGE/pull/700) supplies the exact connection. In the Heisenberg coordinates of one removed isotropic pair, each squared prefix volume is
+
+$$
+\Delta_\ell^2=L_\ell R_\ell+|B_\ell|^2.
+$$
+
+The terms on the right involve only scalar sums and a complex coordinate. The coordinate change preserves Lebesgue measure. Thus each step of the matrix-group calculation really does reduce to the scalar integrals proved earlier, with no unaccounted Jacobian. Both the whole-group and unipotent-subgroup integrability inductions close, and the resulting common flag-volume majorant supplies the required XiExists statement.
+
+One further distinction matters: the one-step integration over a null vector and its stabilizer is now reconstructed, but the final two-sided Bessel-cell measure still needs its own proof. That is the remaining normalization obligation before applying the rank-one criterion.
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
