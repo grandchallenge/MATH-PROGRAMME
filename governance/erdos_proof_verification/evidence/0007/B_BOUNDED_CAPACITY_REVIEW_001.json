@@ -27,7 +27,8 @@
     "governance/erdos_proof_verification/evidence/0007/B_SOURCE_GRAPH_001.json": "b3f251de9462dd1bb900b6effea04779b28674594fd52d70710d3b28236f25e4",
     "governance/erdos_proof_verification/evidence/0007/B_CAPACITY_REPLAY_001.json": "0a44d54a0d106e00b71946d5bfdcaaaa24848fb582dae243a246038b61fb038c",
     "governance/erdos_proof_verification/evidence/0007/B_BOUNDED_CAPACITY_PROOF_001.md": "1d9248b5acc832960bd071884087f562405c18d5b0d9fa0f3141ac8c0645992f",
-    "experiments/erdos_proof_verification/0007/capacity_replay.py": "8d2d3ea854226b7e2340a1d2d22aa9bb7460d80767911079b038e349a8a3041c"
+    "experiments/erdos_proof_verification/erdos0007_capacity.py": "9b88d24da1d7b91816e3720dbfb296c558e734104e2fbd69db79614ba903b698",
+    "tests/test_erdos0007_capacity.py": "e37e08a36880002d64df3d2e90af39ecabd546a7fa4a7a9c073fa61e4585efe9"
   },
   "unresolved": "EXACT_EXTERNAL_KERNEL_AND_NATIVE_PROVIDER_BRIDGE_REPLAY_REQUIRED",
   "nonclaims": {
@@ -38,5 +39,13 @@
     "mathcert_certified": false,
     "independent_human_review": false,
     "new_original_proof": false
+  },
+  "execution_route_repair": {
+    "failed_head": "d7bbf4057471b38a8209b9796bf1b07488dfb9c7",
+    "failed_job": 146026479654,
+    "original_script": "experiments/erdos_proof_verification/0007/capacity_replay.py",
+    "original_script_sha256": "8d2d3ea854226b7e2340a1d2d22aa9bb7460d80767911079b038e349a8a3041c",
+    "reason": "Library-only experiment and static unittest discovery required; arithmetic result unchanged",
+    "test": "tests/test_erdos0007_capacity.py"
   }
 }

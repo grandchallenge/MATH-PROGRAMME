@@ -1,8 +1,6 @@
-#!/usr/bin/env python3
 """Exact finite arithmetic replay for the bounded odd-cover exclusion, not a kernel replay."""
 from itertools import combinations, product
 from math import gcd, lcm, prod
-import json
 
 def run():
     # Independent divisor sieve, not the provider's paired-divisor enumeration.
@@ -58,4 +56,3 @@ def run():
     assert lcm()==1 and not any([])
     assert not (0>0)
     return {'status':'PASS','range':[1,bound],'odd_periods':5000,'density_survivors':len(rows),'certificates':rows,'subset_relaxation_cases':subsets,'CRT_signed_period_cases':checks,'ideal_generator_cases':ideal,'hostile_controls':6,'global_solution':False,'kernel_replayed':False}
-if __name__=='__main__': print(json.dumps(run(),indent=2))
