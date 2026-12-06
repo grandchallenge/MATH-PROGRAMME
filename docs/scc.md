@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 04 · November 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 05 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -424,6 +424,88 @@ The general bound grows rapidly with slack and cannot yet address arbitrary poly
 
 The [new bounded side experiment](research/three_tests_of_necessity.md#iii-structural-capacity-calculus-what-shared-gates-must-accommodate) studies several quadratic outputs of a shared circuit. Each charged multiplication can split a common affine input cell by at most one codimension; all outputs must be affine on the same cells. Their polar forms must vanish on the same direction. The exact six-input, three-output fixture proves a four-gate lower bound where both scalar polar rank and output-span bounds give three, and every circuit using at most three gates has joint error at least one quarter. A six-gate implementation exists; optimum unknown. All 1,395 three-dimensional subspaces and 267,840 correlation checks pass the [exact replay](https://github.com/grandchallenge/MATHSOLVE/pull/1465). This is explicitly multi-output: deriving truly necessary joint constraints for a single target is still open.
 
+## VII-E. Simultaneous spectral transport
+
+**Research continuation, 6 December 2026 UTC.** [Common spectral incidence](https://github.com/grandchallenge/MATHSOLVE/blob/main/research/SCC-001/COMMON_PACKET_INCIDENCE.md) showed that every Boolean target admits a relaxed linear-budget packet representation if the common triangular flag equations are dropped. Exact signed coefficients, Boolean inverse spectra and common quadratic phases alone are insufficient. We now retain one gate transport, one phase and a nested family of quotient spaces.
+
+### The arithmetic of a single gate
+
+Let $Z_f=2^t W_f$ be the integer spectrum after $t$ products. For a new product $g=uv$, the sign identity gives
+
+$$
+Z'_{f+g}=Z_f+Z_{f+u}+Z_{f+v}-Z_{f+u+v},
+\qquad Z'_f=2Z_f.
+$$
+
+All primed numerators use scale $2^{t+1}$. For independent operands, group related masks into quartets. At every frequency, the same signed matrix $H$ transforms the old quartet to the new one. It satisfies $H^2=4I$ and has Smith invariant factors $(1,2,2,4)$. An integer quartet $y$ is in its image exactly when $Hy$ is divisible by four. Modulo $2^p$, for $p\geq2$, exactly one sixteenth of arbitrary quartets belongs to the image.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/12-gate-carry.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/12-gate-carry.svg" alt="The signed integer gate matrix maps the old quartet 1,0,0,0 to 1,1,1,-1 or 1,1,1,3 modulo four. The grid counts 16 admissible quartets of 256."></a>
+  <figcaption><strong>Plate XII.</strong> Literal matrix and exact specimen for the first gate on two inputs. The count grid illustrates cardinality, not the identities of the admissible tuples.</figcaption>
+</figure>
+
+This law preserves every carry and negative term. It is not yet a lower bound: one decision target does not prescribe the other masks, and quartets across a state are correlated.
+
+### One phase, one nested family of period spaces
+
+Let $M$ be the common surjective frequency projection to the reduced domain of dimension $r$. Let $D$ be the shared triangular flag matrix with rank $\kappa$. Put $K=\ker M$, $k=\dim K=2t-r$, and $e=\dim(\mathrm{im}\,D/D(K))$. Only inactive labels of weight at most $j$ influence the lowest $j+1$ numerator bits. An affine basis chosen from these labels shows that their combined support $I_j$ has size at most $j(\kappa+1)$.
+
+There is a single quadratic phase $Q_0$ and nested linear spaces $T_0\supseteq T_1\supseteq\cdots$ with
+
+$$
+\mathrm{codim}\,T_j\leq k+e+2\min(t,j(\kappa+1))
+$$
+
+such that for every frequency $a$ and every $h\in T_j$,
+
+$$
+(-1)^{Q_0(a+h)}Z_f(a+h)
+\equiv(-1)^{Q_0(a)}Z_f(a)\pmod{2^{j+1}}.
+$$
+
+Choose a common linear section of $M$ whose flag image has rank $e$. Pair the preimages of $a$ with translated preimages of $a+h$. Preserving flags, inactive coordinates and polar pairings with the kernel preserves each retained signed contribution after the same quadratic gauge. Summing preserves every cancellation and carry. This factors a whole residue, not separately fitted binary planes.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/13-common-gauge.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/13-common-gauge.svg" alt="For the six-input cubic bent example, a five-gate budget and removal of the quadratic phase leave residues four except twelve at a=111, modulo sixteen. Every b gives the same table of four bits."></a>
+  <figcaption><strong>Plate XIII.</strong> Exact specimen. The displayed gauge is the known quadratic part of the dual phase. Each column gives all four bits of one residue; every value of b yields the same columns.</figcaption>
+</figure>
+
+### A necessary demand from one decision target
+
+For a bent function on $2m$ inputs, $W_f(a)=2^{-m}(-1)^{F^\star(a)}$, defining its dual sign function. Let $s=t-m$ denote slack and define
+
+$$
+d_3(F^\star)=2m-\dim\{h:\Delta_hF^\star\text{ is affine}\}.
+$$
+
+The shared flag count and full spectral support give $2^\kappa\leq4^s\sum_{i=0}^s\binom{\kappa}{i}$. Let $K(s)$ be the largest integer satisfying this inequality. At cutoff $s+1$ the residue distinguishes both signs. The joint theorem gives $d_3=0$ at zero slack and, for positive slack,
+
+$$
+d_3(F^\star)\leq(2s+3)K(s)+4s+2\leq16s^2+28s+2.
+$$
+
+Add to $x\cdot y$ the sum of disjoint cubic products on triples of the $y$ coordinates. The dual is the same cubic sum on frequency coordinates $a$, plus $a\cdot b$. Its nonquadratic dimension is exactly $3\lfloor m/3\rfloor$. Thus at least $m+\Omega(\sqrt m)$ multiplications are necessary, despite degree three and uniform Walsh magnitudes. The explicit upper bound is $m+2\lfloor m/3\rfloor$.
+
+| Half the input dimension | Elementary scalar bound | New joint bound |
+| ---: | ---: | ---: |
+| 30 | 30 | 32 |
+| 300 | 300 | 305 |
+| 3,000 | 3,000 | 3,016 |
+| 30,000 | 30,000 | 30,051 |
+
+The entries invert the exact binomial-rank inequality. This is an additive improvement over scalar tests, not a claim of the strongest known bound.
+
+### Acquisition versus revelation
+
+A prefix computes a quadratic inner product and two nondegenerate quadratic forms on disjoint input blocks. Every available function is at most quadratic, and every available bent function has quadratic dual. One additional product of the forms produces a quartic correction whose bent dual nonquadratic dimension jumps from zero to half the input dimension. The factors were acquired earlier. No constant one-gate bound on this raw state maximum holds.
+
+The positive result is budget-relative capacity for shared residue geometry. Neither a dimension bounded by input length nor an exponential list of local congruences provides superpolynomial demand.
+
+The [technical proof](https://github.com/grandchallenge/MATHSOLVE/blob/57dc4031b435f6e504900832efafafd66ca0229f/research/SCC-001/COMMON_GAUGE_RESIDUE.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/57dc4031b435f6e504900832efafafd66ca0229f/research/SCC-001/common_gauge_residue_replay.py) are protected exploratory source. Replay: 96 circuits, 432 cutoffs, 84,226 simultaneous residue comparisons, 192 gate transitions, 5,760 signed quartet entries, four cubic and three reuse fixtures, and exhaustive local residue-ring images modulo 2, 4, 8 and 16. No independent certification or novelty claim.
+
+**Next research move:** retain the induced residue functions on the nested quotient spaces, not just their dimensions. Identify obligations that every actual history must acquire to represent these functions jointly. Do not charge again for stored factors or demand arbitrary auxiliary outputs.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -436,6 +518,7 @@ The [new bounded side experiment](research/three_tests_of_necessity.md#iii-struc
 | Target-relative Rees module and transport | Author proof; bounded exact replay | Raw dimension and normalized mass fail as strong capacity measures |
 | Minimal-generator birth | Author proof; full truth-table regression | Exact exponential one-gate counterfamily on essential variables |
 | Joint spectral parity geometry | Author proof; exact regression | Strict scalar separator, large slack open |
+| Common-gauge simultaneous residues | Author proof; exact regression | Exact carry law, square-root slack; reuse jump rules out constant per-gate dimension |
 | Target-relative universal capacity law | Open | Required for the intended lower-bound argument |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
@@ -446,7 +529,7 @@ These are bounded exact truth-table regressions, not formal proofs of the univer
 
 Start with Plates I and II; reconstruct the four-variable histogram in Plate III by listing the sixteen square-free monomials. Then verify the identity in Plate V and test what changes if the extra variables in Plate VII cease to be independent. A contributor can replay the exact finite fixtures with Node.js, without installing third-party packages.
 
-The next executable research step is to test simultaneous spectral bit planes under the common triangular dependency coefficients, or derive a counterexample to a proposed joint capacity law. The raw minimal-generator count is already ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
+The next executable research step is to bound the necessary acquisition cost of induced residue functions on common quotient spaces. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
 
 !!! info "Research surface authority"
     **LIVE:** [SCC-001 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309).
