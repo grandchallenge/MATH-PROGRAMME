@@ -560,6 +560,16 @@ The enlarged calculus keeps the actual joined-point kernel. It also allows corre
 
 Across all the original weights, the surviving independent classes are precisely the polynomial combinations of the single-slot affine measurements. The old distinctions between a higher collision block and the matching product of single-slot measurements become exact corrections. This calculates what happens to the inherited classes. Determining every class of the enlarged calculus is a further comparison. [Proof of the inherited collision comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/809c24029b572824a2819e6f0fb75f6860a020b7/research/condensed-qft/EXT-015/INHERITED_COLLISION_CLASS_IMAGE_UC288.md)
 
+### How can the comparison recover collision information?
+
+In one copy of the enlarged calculus, an old collision difference can be removed by an exact correction. Compare two copies over the old collision model and that difference becomes an independent relation. All three pair differences on an interval appear this way in the first derived overlap.
+
+[![The first panel shows an old collision difference becoming an exact correction in one copy. The second shows two copies compared over the old model, where the difference appears as an independent relation.](../assets/reach/derived-overlap-collision-reconstruction.png)](../assets/reach/derived-overlap-collision-reconstruction.png)
+
+*The comparison keeps track of a relation that disappears when each copy is considered by itself.*
+
+Comparing more copies recovers more weights. Every fixed weight of the old collision algebra is recovered after finitely many steps, once the scalar families are matched. The full diagram recovers the whole old algebra. The map from the old model is part of these data. [Proof of collision reconstruction from enlarged overlaps](https://github.com/grandchallenge/MATH-PROGRAMME/blob/d7386e3b79e59469bdea63bfe92e7d65fe62d35e/research/condensed-qft/EXT-015/COLLISION_RECONSTRUCTION_FROM_ENLARGED_OVERLAPS_UC291.md)
+
 ### How can every column agree while the whole comparison fails?
 
 The original liquid support test asks whether a global answer can be represented inside one bounded support stage. It organizes the data into columns. Each column can be corrected on its own. The global comparison requires a correction that changes only finitely many columns at each stage.

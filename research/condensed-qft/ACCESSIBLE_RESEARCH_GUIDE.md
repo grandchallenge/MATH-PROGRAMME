@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC288, 5 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC291, 5 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -302,6 +302,8 @@ The declared renormalized model, its quantum identities and its correctly typed 
 **Factorized whole-history algebra.** The explicit enlargement contains the entire original mixed source class, gives overlapping independent-input Wick products and preserves the original rapid equivalence and completed linear gluing. A stationary contraction forces nonpolyhomogeneous scalars. The joined-point example excludes a universal all-overlap concatenation rule for the old partitions. [Acceptance and exact scope](EXT-015/FACTORIZED_WHOLE_HISTORY_ACCEPTANCE_UC287.md)
 
 **Inherited collision classes.** After matching the original and enlarged scalar families, the old degree-zero classes map exactly to the polynomial algebra of single-slot affine moments. A compact telescope supplies actual boundaries for the difference between any higher block moment and its matching singleton product. The ambient affine test excludes further inherited relations. [Acceptance and scope](EXT-015/INHERITED_COLLISION_CLASS_ACCEPTANCE_UC290.md)
+
+**Reconstruction from enlarged overlaps.** The actual old smooth-center map into the enlarged Wick algebra admits a based derived overlap diagram whose totalization recovers the old collision algebra after scalar matching. The first overlap has the exterior collision relations as an objectwise split quotient. The original inherited cohomology calculation still describes each single enlarged copy. [Reviewed reconstruction and scope](EXT-015/ENLARGED_COLLISION_RECONSTRUCTION_ACCEPTANCE_UC293.md)
 
 The strengthened negative result covers the case $\mathfrak d=\aleph_1$, including models without CH. Every single-coordinate degree-two group and the bounded-stage source colimit vanish. The global group has real dimension $2^{\aleph_1}$. The proof constructs its large subspace from compatible arrays modulo finite corrections and proves exactly which such arrays represent zero. [Sharp conditional support result](EXT-015/R3_DOMINATING_NUMBER_PHANTOM_SIZE_UC273.md)
 
