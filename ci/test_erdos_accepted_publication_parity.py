@@ -64,6 +64,24 @@ class AcceptedParityTests(unittest.TestCase):
     def test_math_removed(self):self.reject(html=page(source=SOURCE.replace('$n\\ge2$', 'n is at least 2',1)))
     def test_prose_changed(self):self.reject(html=page(source=SOURCE.replace('retains its source meaning','alters its meaning',1)))
     def test_missing_headings(self):self.reject(html=page(source=SOURCE.replace('## What remains','## Replaced heading')))
+    def test_exact_generated_suffix_does_not_change_authored_scope(self):
+        from erdos_compendium import GENERATED_CATALOGUE_HEADING, GENERATED_PV_HEADING
+        suffix = ('<h2>'+GENERATED_CATALOGUE_HEADING+'</h2><p>Catalogue metadata</p>'
+                  '<h2>'+GENERATED_PV_HEADING+'</h2><p>Recorded evidence only</p>')
+        actual = page().replace(b'</main>', suffix.encode()+b'</main>')
+        x = self.run_case(html=actual)
+        self.assertEqual((x['verified_editorial_sections'], x['verified_math_expressions']), (6,6))
+        self.assertFalse(x['mathematical_theorem_certification'])
+        self.reject(html=actual.replace(b'retains its source meaning', b'changes its source meaning', 1))
+        changed_math = page(source=SOURCE.replace('n\\ge2', 'n\\ge3', 1)).replace(b'</main>', suffix.encode()+b'</main>')
+        self.assertNotEqual(actual, changed_math)
+        self.reject(html=changed_math)
+        self.reject(html=actual.replace(b'</main>', b'<h2>Unreviewed claim</h2></main>'))
+        self.reject(html=page().replace(b'</main>', ('<h2>'+GENERATED_PV_HEADING+'</h2></main>').encode()))
+        self.reject(html=actual.replace(GENERATED_CATALOGUE_HEADING.encode(), b'Unapproved appendix'))
+        self.reject(html=actual.replace(b'<h2>What remains</h2>', ('<h2>'+GENERATED_PV_HEADING+'</h2><h2>What remains</h2>').encode()))
+        forged = SOURCE+'\n\n## '+GENERATED_CATALOGUE_HEADING+'\n\nExtra authored claim.'
+        self.reject(source=forged,admission={'source_sha256':hashlib.sha256(forged.encode()).hexdigest()},html=page(source=forged))
     def test_broken_url(self):self.reject(public_url='https://invalid.example/99')
     def test_no_page(self):self.reject(html=b'404')
 

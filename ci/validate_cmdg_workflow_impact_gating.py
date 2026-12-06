@@ -178,9 +178,13 @@ def validation_errors(
             "ci/formal_validation.py run",
             "--mode sentinel",
             "CMDG_PROTECTED_MAIN_SENTINEL_SUCCEEDED",
+            "CMDG_REGISTRY_ASSURANCE_ONLY",
         ):
             if marker not in dispatcher_text:
                 errors.append(f"CMDG sentinel missing marker: {marker}")
+        lane_job = dispatcher.get("jobs", {}).get("sentinel", {})
+        if lane_job.get("if") != "needs.plan.result == 'success' && needs.plan.outputs.has_lanes == 'true' && github.event_name == 'workflow_dispatch'":
+            errors.append("CMDG scientific sentinel must require explicit dispatch")
         for forbidden in ("ci/policy_impact.py", "formal_replay_gate.py", "formal_replay_attestation.py"):
             if forbidden in dispatcher_text:
                 errors.append(f"CMDG sentinel retains superseded router/attestation marker: {forbidden}")
@@ -194,7 +198,8 @@ def validation_errors(
         "within_cmdg_lane_reduction": True,
         "standalone_cmdg_pr_triggers": False,
         "promotion_full_declared_lane_replay_preserved": True,
-        "daily_full_cmdg_sentinel_preserved": True,
+        "daily_full_cmdg_sentinel_preserved": False,
+        "explicit_full_cmdg_replay_preserved": True,
     }:
         errors.append("CMDG material routing boundary drift")
     if any(value is not False for value in control["authority_boundary"].values()):
@@ -210,7 +215,7 @@ def main() -> int:
         print(f"CMDG material routing validation failed with {len(errors)} error(s)", file=sys.stderr)
         return 1
     print(
-        "CMDG material routing: feature PRs instantiate only material lanes; standalone workflows are promotion-only; complete protected-main sentinel replay and authority boundaries are preserved"
+        "CMDG material routing: feature PRs instantiate only material lanes; standalone workflows are promotion-only; explicit complete replay and scheduled registry assurance are preserved"
     )
     return 0
 

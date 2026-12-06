@@ -18,7 +18,7 @@ def expect(paths: list[str], lanes: list[str]) -> None:
 def main() -> int:
     registry = formal.load_registry(ROOT)
     lane_ids = [lane["id"] for lane in registry["lanes"]]
-    assert len(lane_ids) == 20
+    assert len(lane_ids) == 21
     assert len(lane_ids) == len(set(lane_ids))
 
     # The live reproduction from PR #919 must instantiate exactly one substantive
@@ -98,7 +98,7 @@ def main() -> int:
         raise AssertionError("unregistered #2 formal source accepted")
     # The Mathlib-backed CRT density lane has its own bounded replay route.
     crt_root = "experiments/erdos_proof_verification/0027/"
-    for source in (crt_root + "Erdos27CRT.lean", crt_root + "Erdos27Weighted.lean", crt_root + "Erdos27Independence.lean", crt_root + "Erdos27Period.lean", crt_root + "Erdos27Sequence.lean", crt_root + "Erdos27Density.lean", crt_root + "Erdos27Split.lean", crt_root + "lakefile.toml",
+    for source in (crt_root + "Erdos27CRT.lean", crt_root + "Erdos27Weighted.lean", crt_root + "Erdos27Independence.lean", crt_root + "Erdos27Period.lean", crt_root + "Erdos27Sequence.lean", crt_root + "Erdos27Density.lean", crt_root + "Erdos27Split.lean", crt_root + "Erdos27Correlation.lean", crt_root + "lakefile.toml",
                    crt_root + "lean-toolchain", crt_root + "lake-manifest.json",
                    "ci/erdos_pv_0027_formal_replay.py", "tests/test_erdos27_crt_replay.py",
                    "governance/erdos_proof_verification/evidence/0027/C_LEAN_CRT_REPLAY_001.json"):
@@ -109,6 +109,16 @@ def main() -> int:
         assert "unclassified executable/formal path" in str(exc)
     else:
         raise AssertionError("unregistered CRT formal source accepted")
+
+    # Existing #41 package: select the two actual theorem files, their exact
+    # environment, and no unrelated research or formal campaign.
+    erdos41 = "research/erdos-41-density/"
+    for source in ("MovingPrefixTransport.lean", "MovingPrefixBridge.lean",
+                   "lakefile.lean", "lake-manifest.json", "lean-toolchain"):
+        expect([erdos41 + source], ["erdos41-moving-prefix"])
+    expect([erdos41 + "MOVING_PREFIX_TRANSPORT.md"], [])
+    expect([erdos41 + "MovingPrefixBridge.lean", p3_point],
+           ["cmdg-cm4-p3", "erdos41-moving-prefix"])
 
     # Source additions under the managed Erdős proof root that are not
     # explicitly compiled by the registered Lake target must fail closed.

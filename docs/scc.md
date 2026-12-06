@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 04 · November 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 10 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -39,6 +39,10 @@ The same mechanism generalizes: the product of $m$ two-term sums on disjoint pai
 <div class="scc-thesis"><span>THE RESEARCH QUESTION</span><p>Can we discover a conservation law for logical structure that every classical computation must obey?</p></div>
 
 A successful law would identify an independently measurable structural obligation and impose a bound on how much of it any single computational operation can discharge. It must distinguish genuine irreducibility from a large expression produced by a small circuit.
+
+[The Architecture of Impossibility](research/architecture_of_impossibility.md) develops the broader methodological thesis, including exact finite counterexamples, compositional step bounds and the distinction between discovery and certification.
+
+A complementary methodological case study appears in [Beyond the critical line](domains/rh_beyond_zero_location.md#4-a-common-language-geometry-coverage-and-capacity): the submitted RH-A26 proof compares independently justified arithmetic capacity with the necessary derivative growth of a hypothetical off-line zero. Its frame-rank estimate illustrates both the power and the limits of dimension-based obstruction. This is a proposed source of proof mechanisms, not a computational lower bound or a transfer theorem.
 
 ## II. Why this is relevant to P versus NP
 
@@ -416,6 +420,551 @@ The [exact finite replay](https://github.com/grandchallenge/MATHSOLVE/blob/deb5e
 The general bound grows rapidly with slack and cannot yet address arbitrary polynomial circuit budgets. The next challenge is to retain the common dependency coefficients and the simultaneous geometry of all numerator bit planes. No unrestricted superpolynomial lower bound follows.
 
 
+## VII-D. A common isotropic demand
+
+The [new bounded side experiment](research/three_tests_of_necessity.md#iii-structural-capacity-calculus-what-shared-gates-must-accommodate) studies several quadratic outputs of a shared circuit. Each charged multiplication can split a common affine input cell by at most one codimension; all outputs must be affine on the same cells. Their polar forms must vanish on the same direction. The exact six-input, three-output fixture proves a four-gate lower bound where both scalar polar rank and output-span bounds give three, and every circuit using at most three gates has joint error at least one quarter. A six-gate implementation exists; optimum unknown. All 1,395 three-dimensional subspaces and 267,840 correlation checks pass the [exact replay](https://github.com/grandchallenge/MATHSOLVE/pull/1465). This is explicitly multi-output: deriving truly necessary joint constraints for a single target is still open.
+
+## VII-E. Simultaneous spectral transport
+
+**Research continuation, 6 December 2026 UTC.** [Common spectral incidence](https://github.com/grandchallenge/MATHSOLVE/blob/main/research/SCC-001/COMMON_PACKET_INCIDENCE.md) showed that every Boolean target admits a relaxed linear-budget packet representation if the common triangular flag equations are dropped. Exact signed coefficients, Boolean inverse spectra and common quadratic phases alone are insufficient. We now retain one gate transport, one phase and a nested family of quotient spaces.
+
+### The arithmetic of a single gate
+
+Let $Z_f=2^t W_f$ be the integer spectrum after $t$ products. For a new product $g=uv$, the sign identity gives
+
+$$
+Z'_{f+g}=Z_f+Z_{f+u}+Z_{f+v}-Z_{f+u+v},
+\qquad Z'_f=2Z_f.
+$$
+
+All primed numerators use scale $2^{t+1}$. For independent operands, group related masks into quartets. At every frequency, the same signed matrix $H$ transforms the old quartet to the new one. It satisfies $H^2=4I$ and has Smith invariant factors $(1,2,2,4)$. An integer quartet $y$ is in its image exactly when $Hy$ is divisible by four. Modulo $2^p$, for $p\geq2$, exactly one sixteenth of arbitrary quartets belongs to the image.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/12-gate-carry.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/12-gate-carry.svg" alt="The signed integer gate matrix maps the old quartet 1,0,0,0 to 1,1,1,-1 or 1,1,1,3 modulo four. The grid counts 16 admissible quartets of 256."></a>
+  <figcaption><strong>Plate XII.</strong> Literal matrix and exact specimen for the first gate on two inputs. The count grid illustrates cardinality, not the identities of the admissible tuples.</figcaption>
+</figure>
+
+This law preserves every carry and negative term. It is not yet a lower bound: one decision target does not prescribe the other masks, and quartets across a state are correlated.
+
+### One phase, one nested family of period spaces
+
+Let $M$ be the common surjective frequency projection to the reduced domain of dimension $r$. Let $D$ be the shared triangular flag matrix with rank $\kappa$. Put $K=\ker M$, $k=\dim K=2t-r$, and $e=\dim(\mathrm{im}\,D/D(K))$. Only inactive labels of weight at most $j$ influence the lowest $j+1$ numerator bits. An affine basis chosen from these labels shows that their combined support $I_j$ has size at most $j(\kappa+1)$.
+
+There is a single quadratic phase $Q_0$ and nested linear spaces $T_0\supseteq T_1\supseteq\cdots$ with
+
+$$
+\mathrm{codim}\,T_j\leq k+e+2\min(t,j(\kappa+1))
+$$
+
+such that for every frequency $a$ and every $h\in T_j$,
+
+$$
+(-1)^{Q_0(a+h)}Z_f(a+h)
+\equiv(-1)^{Q_0(a)}Z_f(a)\pmod{2^{j+1}}.
+$$
+
+Choose a common linear section of $M$ whose flag image has rank $e$. Pair the preimages of $a$ with translated preimages of $a+h$. Preserving flags, inactive coordinates and polar pairings with the kernel preserves each retained signed contribution after the same quadratic gauge. Summing preserves every cancellation and carry. This factors a whole residue, not separately fitted binary planes.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/13-common-gauge.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/13-common-gauge.svg" alt="For the six-input cubic bent example, a five-gate budget and removal of the quadratic phase leave residues four except twelve at a=111, modulo sixteen. Every b gives the same table of four bits."></a>
+  <figcaption><strong>Plate XIII.</strong> Exact specimen. The displayed gauge is the known quadratic part of the dual phase. Each column gives all four bits of one residue; every value of b yields the same columns.</figcaption>
+</figure>
+
+### A necessary demand from one decision target
+
+For a bent function on $2m$ inputs, $W_f(a)=2^{-m}(-1)^{F^\star(a)}$, defining its dual sign function. Let $s=t-m$ denote slack and define
+
+$$
+d_3(F^\star)=2m-\dim\{h:\Delta_hF^\star\text{ is affine}\}.
+$$
+
+The shared flag count and full spectral support give $2^\kappa\leq4^s\sum_{i=0}^s\binom{\kappa}{i}$. Let $K(s)$ be the largest integer satisfying this inequality. At cutoff $s+1$ the residue distinguishes both signs. The joint theorem gives $d_3=0$ at zero slack and, for positive slack,
+
+$$
+d_3(F^\star)\leq(2s+3)K(s)+4s+2\leq16s^2+28s+2.
+$$
+
+Add to $x\cdot y$ the sum of disjoint cubic products on triples of the $y$ coordinates. The dual is the same cubic sum on frequency coordinates $a$, plus $a\cdot b$. Its nonquadratic dimension is exactly $3\lfloor m/3\rfloor$. Thus at least $m+\Omega(\sqrt m)$ multiplications are necessary, despite degree three and uniform Walsh magnitudes. The explicit upper bound is $m+2\lfloor m/3\rfloor$.
+
+| Half the input dimension | Elementary scalar bound | New joint bound |
+| ---: | ---: | ---: |
+| 30 | 30 | 32 |
+| 300 | 300 | 305 |
+| 3,000 | 3,000 | 3,016 |
+| 30,000 | 30,000 | 30,051 |
+
+The entries invert the exact binomial-rank inequality. This is an additive improvement over scalar tests, not a claim of the strongest known bound.
+
+### Acquisition versus revelation
+
+A prefix computes a quadratic inner product and two nondegenerate quadratic forms on disjoint input blocks. Every available function is at most quadratic, and every available bent function has quadratic dual. One additional product of the forms produces a quartic correction whose bent dual nonquadratic dimension jumps from zero to half the input dimension. The factors were acquired earlier. No constant one-gate bound on this raw state maximum holds.
+
+The positive result is budget-relative capacity for shared residue geometry. Neither a dimension bounded by input length nor an exponential list of local congruences provides superpolynomial demand.
+
+The [technical proof](https://github.com/grandchallenge/MATHSOLVE/blob/57dc4031b435f6e504900832efafafd66ca0229f/research/SCC-001/COMMON_GAUGE_RESIDUE.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/57dc4031b435f6e504900832efafafd66ca0229f/research/SCC-001/common_gauge_residue_replay.py) are protected exploratory source. Replay: 96 circuits, 432 cutoffs, 84,226 simultaneous residue comparisons, 192 gate transitions, 5,760 signed quartet entries, four cubic and three reuse fixtures, and exhaustive local residue-ring images modulo 2, 4, 8 and 16. No independent certification or novelty claim.
+
+**Next research move:** retain the induced residue functions on the nested quotient spaces, not just their dimensions. Identify obligations that every actual history must acquire to represent these functions jointly. Do not charge again for stored factors or demand arbitrary auxiliary outputs.
+
+
+## VII-F. From local corrections to a conserved acquisition charge
+
+!!! info "Result status and theorem spine"
+    **Support:** author-derived exact propositions and finite regression, using the same finite Boolean-ring and binary linear-algebra foundations as the preceding sections. The universal interpolation rank law is self-contained; the explicit MOD3 constant-error example additionally uses a stated external approximation theorem.
+
+    **Boundary:** a conservation law for a specified family of response obligations, not yet for one decision target. Independent adjudication, novelty assessment and Lean certification remain outstanding.
+
+    **Spine:** common continuation compatibility → independent joint demand → bounded acquisition per gate → missing single-target necessity bridge. The next executable test is to identify target-conditioned obligations whose necessity is proved for every successful history, then test their transport against the one-gate counterexample below.
+
+### The object and its obstruction
+
+Imagine a researcher who builds a common mathematical toolkit before learning which small set of observations will be requested. The toolkit must reproduce any prescribed pattern on that set. The same toolkit is reused for every request; only the final linear combination changes.
+
+This is a richer task than computing one particular function. Its distinction from ordinary decision complexity must be preserved.
+
+Consider three binary variables $a,b,c$. Acquire $ab,ac,bc$. The resulting available space is precisely the seven-dimensional space of polynomials of degree at most two, including the constant. Every such polynomial takes the value one an even number of times over the eight input assignments. Conversely the space has $2^7$ members, exactly the number of even-parity truth tables, so every even-parity table is available.
+
+Now ask for $f=abc$. All seven-point tests can be satisfied, even jointly: choose the answer at the omitted point to restore even parity. But the full eight-point request has odd parity, and cannot be satisfied. One multiplication of the already available $ab$ by $c$ completes the target.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/14-joint-interpolation.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/14-joint-interpolation.svg" alt="Eight input assignments with the cubic truth table, whose sole one is at 111. Each seven-point restriction admits a quadratic completion by choosing the omitted value to restore even parity. The full table is unavailable until the gate ab times c is added."></a>
+  <figcaption><strong>Plate XIV.</strong> Exact three-variable specimen. All seven-point projections of the seven-dimensional quadratic space are surjective. The full eight-point table of the cubic is excluded by parity; a single new product completes it.</figcaption>
+</figure>
+
+The eight observations are not eight independently necessary computations. They share one missing structural direction. This example is small enough to check in full, and exposes the local-to-global obstruction before we scale the mathematics.
+
+### An independent demand estimate
+
+Let $V_j$ be the linear space of available functions after $j$ charged products. Affine combinations are free. A new product adjoins at most one independent function:
+
+$$
+0\leq\dim V_{j+1}-\dim V_j\leq1.
+$$
+
+This bound is exact regardless of how extensively the earlier functions are reused. We now need a demand that does not define itself in terms of the number of gates.
+
+Require that every assignment of answers on any collection of at most $k$ points of the binary cube of dimension $n$ be obtainable from the same $V_j$. Regard each point as a linear evaluation functional on $V_j$. If a set of at most $k$ of these functionals has a nonzero binary dependence, every answer supplied by the toolkit must satisfy that relation, and some requested assignment is impossible. Conversely, independent evaluations can realize all assignments on their set.
+
+Set $a=\lfloor k/2\rfloor$. Two different subsets of size at most $a$ cannot give the same sum of evaluation functionals: otherwise their symmetric difference would give a forbidden dependence of size at most $k$. The number of distinct sums forces the independent dimension bound
+
+$$
+L(n,k)=\left\lceil\log_2
+\sum_{i=0}^{\lfloor k/2\rfloor}\binom{2^n}{i}
+\right\rceil,\qquad \dim V_j\geq L(n,k).
+$$
+
+There are only $2^{\dim V_j}$ binary linear functionals on the acquired space. This is the familiar sphere-packing argument from coding theory, applied to the joint response obligation rather than to a particular circuit.
+
+Together with the one-unit acquisition bound and the initial dimension $n+1$, it gives
+
+$$
+j\geq\max(0,L(n,k)-n-1).
+$$
+
+The quantity $\Phi_k(V)=\max(0,L(n,k)-\dim V)$ is a nonnegative residual demand. It decreases by at most one per gate and is zero whenever the universal response obligation is fulfilled. This is the restricted conservation law. It is necessary, not sufficient.
+
+| Input bits | Joint response size | Necessary independent dimension | Necessary charged gates |
+| ---: | ---: | ---: | ---: |
+| 3 | 7 | 7 | 3 |
+| 3 | 8 | 8 | 4 |
+| 20 | 16 | 145 | 124 |
+| 20 | 256 | 1,844 | 1,823 |
+| 20 | 1,024 | 6,365 | 6,344 |
+
+The first two rows are attained by the exact three-variable construction. The remaining rows are integer lower bounds, not measured minimum gate counts. For sufficiently large exponential $k$, the universal task requires superpolynomial acquisition. **This is not yet a lower bound for computing a single decision function.**
+
+### How a common prefix can meet the local tests
+
+Interpret the input as a field element $X$ in the binary field of order $2^n$. A fixed binary basis represents field elements by $n$ bits. Squaring is linear over the two-element field; a general field multiplication uses at most $n^2$ binary ANDs.
+
+Acquire the coordinates of $1,X,\ldots,X^{k-1}$, using free squaring for even powers and one field multiplication for each odd power above one. The gate cost is at most $n^2\max(0,\lfloor(k-2)/2\rfloor)$. At any $s\leq k$ distinct points the evaluation matrix of powers $0,\ldots,s-1$ has a nonzero Vandermonde determinant. Hence its binary coordinate evaluations can realize every binary assignment. A single prefix suffices for all local requests.
+
+The intermediate gates matter. At an odd exponent $i$, the coordinate products are between a coordinate of $X^{i-1}$ and an input bit. The algebraic degree of each is at most the number of ones in the binary expansion of $i$. Thus every acquired feature, including intermediate products, has degree at most $D=\max(1,\lfloor\log_2 k\rfloor)$. Every formal continuation of degree $q$ in these features has actual degree at most $qD$.
+
+Consequently when $qD<n$, the monomial in $qD+1$ distinct variables is unavailable to every such continuation, even though all tests on $k$ points pass. Its disagreement with any global continuation of degree $q$ is at least $2^{-(qD+1)}$, by the minimum weight of a nonzero binary polynomial. The gap can also be constant: a counting argument gives a target at distance greater than one quarter from every continuation when $k$ is polynomially bounded and $qD=o(n)$. This target is nonconstructive. With the external uniform MOD3 approximation theorem, an explicit MOD3 target gives a constant gap when $qD=o(\sqrt n)$; MOD3 itself is easy to compute with linear gate cost.
+
+The mathematical lesson is that **agreement on arbitrarily many individually selected small coalitions does not imply a single globally compatible continuation**. Even a sizeable global error can escape this form of local testing.
+
+### Certificate size versus computational expenditure
+
+Generalize the eight-point example. Suppose every monomial of degree at most $d$ is already acquired. Continuations of degree $q$ span all polynomials of ordinary degree at most $qd$. If $qd<n$, take the product of $qd+1$ input variables. Its smallest parity witness against this space contains exactly $2^{qd+1}$ points, by the dual distance of the binary polynomial code.
+
+Yet one gate acquiring the product of the first $d+1$ variables suffices: multiply that new feature by $q-1$ already acquired monomials of degree $d$ in the formal continuation. This is a legal one-gate change in the continuation space, not a claim that the remaining formal polynomial costs no gates to implement. At $q=1$ it is literal target completion.
+
+Thus the raw minimum certificate size can fall exponentially in a single gate. Counting the smallest collection that detects incompatibility is not the same as counting the independent structure needed to remove it.
+
+### The remaining necessity bridge
+
+The [joint support theorem](https://github.com/grandchallenge/MATHSOLVE/blob/a476a2857a00ae99811e8748b841347bf9668579/research/SCC-001/JOINT_SUPPORT_CAPACITY.md) already constrains low-degree continuations across actual common quadratic partitions after input-control saturation. The [spectral lattice theorem](https://github.com/grandchallenge/MATHSOLVE/blob/3dafc8a3ab6a6ba681e990be307a8edf9179f660/research/SCC-001/SPECTRAL_LATTICE_CAPACITY.md) removes artificial exponential error amplification and proves a growing linear additive lower bound on explicit bent cubic targets at uniform error up to one eighth. These are supporting machinery; neither proves superpolynomial single-target demand.
+
+We now have a conserved rank charge and an independent demand for universal response acquisition, alongside a rigorous counterexample to a local or certificate-count surrogate for that demand. The next theorem must show why computing a particular target entails a sufficiently rich family of **jointly necessary** response directions. It must remain valid under every legal reuse of earlier features. A universal interpolation requirement cannot be imposed merely because it would yield a large lower bound.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/6916c7ed3edf7dbfddfe8ca3e815896df7dab08c/research/SCC-001/JOINT_INTERPOLATION_CAPACITY.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/6916c7ed3edf7dbfddfe8ca3e815896df7dab08c/research/SCC-001/joint_interpolation_replay.py) record the proof and its limits. The replay verifies 32 finite-field prefixes, 1,444 actual AND operations, 13,218 coalitions, 66,992 response assignments, 20,527 distinct syndromes, 70 global obstructions and 27 one-gate collapses. Bounded CPU regression supports the proof; it does not certify it independently.
+
+**Reader's reconstruction:** write the eight values of $abc$ in binary input order. Delete any one value. Restore even parity by changing only the deleted value. Explain why the resulting table is quadratic, and why the original table is not. Then identify the exact additional premise needed to turn the universal rank bound into a lower bound for the original target. This is a test of the mathematical bridge, not a question of terminology.
+
+
+## VII-G. Acquiring the common residue functions
+
+**Research continuation, 6 December 2026 UTC.** The preceding universal response theorem conserves acquired rank. We now study the functions induced by the spectral quotients themselves, without asserting that one decision target forces universal interpolation.
+
+### A bank of functions, acquired once
+
+Use the common operand lift and the section from VII-E. Its feedback syndrome has dimension $e$, the projection kernel has dimension $k$, and the shared flag matrix has rank $\kappa$. Each syndrome/kernel pair determines an inactive label of weight $i$.
+
+Let $A$ indicate admissibility at the current frequency, and $B$ indicate admissibility with negative sign. The signed integer contribution is $2^i(A-2B)$. Bit $i$ equals $A$; all higher bits equal $B$, and lower bits are zero. These functions need only be acquired once.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/15-residue-acquisition.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/15-residue-acquisition.svg" alt="The admissible validity and sign combinations at weight one yield integers zero, two and negative two, with four-bit words 0000, 0010 and 1110."></a>
+  <figcaption><strong>Plate XV.</strong> Exact signed contributions at weight one. The higher bits reuse the negative-sign function.</figcaption>
+</figure>
+
+Let $N_j$ count pairs with inactive weight at most $j$, including never-admissible pairs. The common rank gives
+
+$$
+N_j\leq 2^{e+k-\kappa}\sum_{i=0}^{\min(j,\kappa)}\binom{\kappa}{i}.
+$$
+
+The syndrome selectors cost at most $S_e=\max(0,2^e-2)$ products: split each prefix indicator into its children with one multiplication. A pair of weight $i$ requires at most $2i+1$ products for its validity and sign, multiplying the selector by its inactive-coordinate literals and affine sign bit. Store those functions.
+
+Add the signed words in one fixed order, column by column, retaining earlier carries. A binary full adder has carry $ab+(a+b)c$, costing at most two products. Pairs born at plane $i$ have zero earlier bits and carries. One evaluator thus realizes all planes through $j$ with upper budget
+
+$$
+A_j=S_e+(2j+3)N_j,
+$$
+
+whose exact increment is
+
+$$
+A_j-A_{j-1}=(2j+1)(N_j-N_{j-1})+2N_j.
+$$
+
+The first term pays for newly introduced validity/sign functions; the second extends the carry network. Earlier functions pull back along nested quotient maps instead of being fitted independently. This is a constructive bound across residue levels, not yet a bound on adding an original circuit gate.
+
+### A common filtered integer algebra
+
+On any common feedback-syndrome slice use affine coordinates $w$. Write the gauged numerator as the square-free integer polynomial
+
+$$
+G(w)=\sum_S c_S w_S.
+$$
+
+An affine literal has coefficient valuation at least degree minus one (and at least zero). An affine sign character has coefficient valuation at least degree, since it is a signed product of factors $1-2w_i$. A contribution of weight $i$ is $2^i$ times $2i$ affine literals times such a sign. Its coefficient of degree $d$ has valuation at least $\max(i,d-i)$. Reducing repeated variables cannot increase degree. Adding contributions therefore preserves
+
+$$
+2^{\lceil |S|/2\rceil}\mid c_S.
+$$
+
+<figure class="scc-plate">
+  <a href="../assets/scc/16-coefficient-lattice.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/16-coefficient-lattice.svg" alt="A grid of degrees zero to eight and valuations zero to four marks precisely the admissible pairs valuation at least the ceiling of half the degree."></a>
+  <figcaption><strong>Plate XVI.</strong> Literal coefficient-capacity region. The excluded region follows from the shared circuit representation, not a statistical trend.</figcaption>
+</figure>
+
+This lattice is a subring and stable under affine substitution. If the entire numerator is divisible by $2^s$, its coefficients are also divisible by integral Möbius inversion. Write $Y=G/2^s$. Whenever its lower $p$ bits are constant on the slice, subtract their common residue and divide by $2^p$. Reducing modulo two gives the next bit, of binary degree at most $2(s+p)$. The lower-plane arithmetic is retained rather than replaced by independent fits.
+
+### Necessary demand from the dual, not the forward degree
+
+For a bent decision on $2m$ inputs, write $s=t-m$. The normalized gauged spectrum is the sign of the dual plus a common quadratic phase. Its lowest bit is one, so the next bit has degree at most $2s+2$ on every syndrome slice.
+
+Extending the slice polynomials by their selectors gives $\deg F^\star\leq e+2s+2$. The earlier ordered spectral capacity at full support gives $\kappa<5s$ for positive slack. Every syndrome requires some label of weight at most $s$, so
+
+$$
+2^e\leq\sum_{i=0}^{\min(\kappa,s)}\binom{\kappa}{i}
+\leq2^s(3/2)^\kappa.
+$$
+
+Thus $e<4s$ and
+
+$$
+\deg F^\star\leq6s+1\quad(s\geq1).
+$$
+
+At zero slack the dual is quadratic. This is an observable property of the single target's spectrum; the original circuit need not compute a dual output.
+
+Choose $m=2\ell+1$. The quadratic permutation $\pi$ fixes $z_0,w_1,\ldots,w_\ell$ and sends $z_i$ to $z_i+w_i z_{i-1}$. Its inverse substitutes $z_i=a_i+w_i z_{i-1}$ repeatedly. The decision $f(x,y)=x\cdot\pi(y)$ is cubic and bent; its dual $b\cdot\pi^{-1}(a)$ has degree $\ell+2$.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/17-inverse-chain.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/17-inverse-chain.svg" alt="Four inverse-coordinate expansions for three triangular updates show the degree-four term w3 w2 w1 a0 in the last coordinate. Multiplication by b3 gives dual degree five."></a>
+  <figcaption><strong>Plate XVII.</strong> Exact inverse-chain specimen. The fourteen-input cubic decision requires at least eight products and has an explicit ten-product construction.</figcaption>
+</figure>
+
+The dual-degree inequality yields
+
+$$
+m+\left\lceil\frac{\ell+1}{6}\right\rceil
+\leq C_\times(f)\leq m+\ell.
+$$
+
+This grows linearly beyond the elementary scalar floor $m$. The six-input specimen has exact complexity four. It is not a superlinear lower bound or a claim of general optimality.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/4df44aa0e1d4225eaa90d80b65262126afc7587a/research/SCC-001/RESIDUE_ACQUISITION_LATTICE.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/4df44aa0e1d4225eaa90d80b65262126afc7587a/research/SCC-001/residue_acquisition_replay.py) record the proof and limits. Exact CPU regression: 100 circuits, 35,306 carry-plane checks, 5,372 signed sums and integer coefficient checks each, 178 syndrome slices, 389 constant-lower-plane degree checks, 500 incremental budget checks and three full inverse-chain fixtures. No independent certification or novelty claim.
+
+**The frontier:** an original gate can change the bank of syndrome/kernel pairs and reveal many consequences of acquired factors. The evaluator does not justify charging those as independent original-gate acquisitions. We still require target-conditioned joint obligations that cannot all be discharged by a cheap change of bank.
+
+
+## VII-H. When spectral evaluation itself becomes counting
+
+**Research continuation, 6 December 2026 UTC.** The preceding residue evaluator has a shared constructive budget, but it can grow exponentially. Can every such evaluator be compressed to polynomial size in the original forward circuit? A counting reduction gives a precise boundary. It also shows why numerical evaluation and symbolic acquisition must be distinguished.
+
+### A cheap cubic function with a counting spectrum
+
+Let $R(u,w)$ be a verifier with instance bits $u$, witness bits $w$ and intermediate gate nodes. Supply a separate input coordinate $r_j$ for each node. Each consistency expression $q_j=r_j+\mathrm{op}_j$ is affine or quadratic. For a fixed instance and witness, the equations $q_j=0$ have exactly one solution, obtained by forward substitution. The final coordinate is the acceptance bit.
+
+Collect the instance coordinates, consistency expressions and final acceptance coordinate into a quadratic map $H(y)$, where $y=(u,w,r)$ has dimension $d$. Introduce one multiplier coordinate per component of $H$ and set
+
+$$
+F(x,y)=x\cdot H(y).
+$$
+
+This is a cubic decision function with an explicit small circuit. It evaluates local constraints on supplied variables, rather than searching for witnesses. Summation over the multiplier coordinates in the normalized Walsh transform gives
+
+$$
+W_F(a,b)=2^{-d}\sum_{y:H(y)=a}(-1)^{b\cdot y}.
+$$
+
+At the frequency $a(u)=(u,0,\ldots,0,1)$ with $b=0$, this is exactly $2^{-d}N(u)$, where $N(u)$ counts accepting witnesses. The unique extension of each witness prevents multiplicity from the gate variables.
+
+An explicit programmable family uses one enable bit for each possible three-literal clause on $k$ witness bits, allowing repeated literals. There are $\binom{2k+2}{3}$ such clauses. The fixed verifier tests all enabled clauses with polynomially many gates. Every 3-CNF instance on those variables maps to an enable mask by removing duplicates and padding shorter clauses with repetitions. The number of satisfying assignments is preserved. Thus evaluating this slice includes exact model counting. The family has known granularity $d$: all coefficients have denominator dividing $2^d$, and enabling only negative unit clauses gives one witness.
+
+### The count is already present before the last gate
+
+Remove only the acceptance multiplier to obtain $F_0$. Let $\alpha$ be that multiplier and $\beta$ the final acceptance coordinate. All earlier nonlinear features ignore $\alpha$; the new product $\alpha\beta$ is genuinely independent modulo the earlier affine span. At the designated frequency the four old mask spectra, in units of $2^{-d}$, are
+
+$$
+(0,\ 2^k,\ 0,\ 2^k-2N(u)).
+$$
+
+The first and third vanish by summation over the unused multiplier. The second counts every witness, and the fourth signs the witnesses according to acceptance. The shared four-mask law therefore gives
+
+$$
+2^d W_{F_0+\alpha\beta}(a(u),0)
+=\tfrac12(0+2^k+0-(2^k-2N(u)))=N(u).
+$$
+
+<figure class="scc-plate">
+  <a href="../assets/scc/18-counting-revelation.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/18-counting-revelation.svg" alt="Eight labelled witnesses with three accepting. The four scaled old mask spectra are zero, eight, zero and two. The new product reveals count three via the signed sum divided by two."></a>
+  <figcaption><strong>Plate XVIII.</strong> Exact illustrative instance with eight witnesses and three accepting. The fourth mask already contains the count. The gate changes which consequence is visible, rather than independently solving a counting problem.</figcaption>
+</figure>
+
+This is not a claim that the entire earlier spectral bank is easy to evaluate. In fact the fourth mask already encodes counting. It is a precise failure of accounting based on the selected output alone.
+
+### The polynomial evaluator barrier
+
+At budget $t$ write $s=t-d$. On the chosen slice the scaled numerator is $2^sN(u)$. Any quadratic sign gauge changes at most its sign. The entire residue modulo $2^{s+k+2}$ recovers the count by taking its centered signed representative, absolute value, then dividing by $2^s$. The bit at position $s$ is also the parity of the count, regardless of sign. Affine frequency coordinates and quotient maps have polynomial descriptions for any fixed polynomial-size history and can be supplied as nonuniform advice.
+
+Consequently a polynomial-size exact evaluator for all residue planes through sufficient polynomial precision, for every polynomial-size forward Boolean circuit family, implies that every function in the counting class #P has polynomial-size binary-output circuits. In particular NP would be contained in P/poly. Conversely, polynomial-size circuits for counting functions suffice to evaluate exact Walsh coefficients: count inputs for which the decision plus the frequency character equals one, subtract twice this count from the total number of inputs, and apply the normalization and gauge. The uniform version is analogous, with polynomial-time counting algorithms instead of nonuniform circuits.
+
+This is an equivalence for the unrestricted polynomial endpoint-evaluator assertion, not a proof that counting lacks polynomial-size circuits. Nor does it prove an all-mask complexity jump. It shows why we cannot simply bound the minimum literal evaluator cost by a polynomial original-gate charge without confronting counting complexity. The special small-slack theorems remain valid.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/b58d904a8b639d56e0be2674ce181d9ae7f1b326/research/SCC-001/SPECTRAL_COUNTING_BARRIER.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/b58d904a8b639d56e0be2674ce181d9ae7f1b326/research/SCC-001/spectral_counting_replay.py) give the reduction and its boundaries. Finite replay passes 14,912 full fibre-frequency checks, 14,912 four-mask checks, 84 signed residue checks, and 281 programmable clause masks with 1,610 witness extensions. The catalog checks verify graph consistency, not a full transform of the large circuits. No independent certification or novelty claim.
+
+**The next distinction:** a symbolic factor presentation can be acquired one local gate equation at a time, while contracting that presentation numerically can encode counting. SCC needs a target-conditioned obstruction to common symbolic presentations or continuation contracts, not a charge for solving every numerical consequence. No superpolynomial lower bound follows here.
+
+
+## VII-I. The cost of combining contexts
+
+!!! info "Result status and theorem spine"
+    **Support:** exact author-derived propositions, elementary binary linear algebra and finite counting, with bounded exact regression. No independent mathematical adjudication, Lean certification or novelty assessment.
+
+    **Boundary:** a single decision table can force exponentially many mixed products, even when local computations are free. The robust existence theorem is nonconstructive; it does not identify a succinct explicit hard family or establish a SAT lower bound.
+
+    **Spine:** universal interpolation → synchronized selector revelation → common pure-bank capacity → counting mixed histories → missing explicit target obstruction. The first executable successor is to identify a target-conditioned constraint on synchronized factorizations and test it against the equality and saturation counterfamilies.
+
+### One answer versus a library of answers
+
+An equality test on two binary strings illustrates the distinction. The product
+
+$$
+E_n(x,y)=\prod_{i=1}^n(1+x_i+y_i)
+$$
+
+uses exactly $n-1$ ANDs. Its degree is $n$, which proves the matching lower bound. Yet when the selector $y$ changes, the functions of $x$ are all $2^n$ point indicators. They form a basis of the entire Boolean truth space.
+
+To acquire all those functions simultaneously in an ordinary circuit on $x$ alone, so that each is a free affine readout, requires exactly $2^n-n-1$ ANDs. The lower bound is dimension counting, and acquiring all nonlinear monomials in increasing degree attains it.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/19-contextual-acquisition.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/19-contextual-acquisition.svg" alt="Eight by eight identity table for equality on two three-bit strings, with eight independent residuals. A selected equality decision uses two ANDs, whereas acquiring a basis for all eight residuals on three input bits uses four ANDs. The exact counts diverge exponentially with bit length."></a>
+  <figcaption><strong>Plate XIX.</strong> Exact equality truth table and two distinct computational tasks. The identity matrix counts independent residuals, not the number of independent products required by one indexed decision circuit.</figcaption>
+</figure>
+
+| Bits per string | Selected equality | Simultaneous materialization |
+| ---: | ---: | ---: |
+| 3 | 2 | 4 |
+| 8 | 7 | 247 |
+| 16 | 15 | 65,519 |
+| 20 | 19 | 1,048,555 |
+
+All entries are exact AND counts in the respective models. The previous [selector acquisition theorem](https://github.com/grandchallenge/MATHSOLVE/blob/b1cb378d6464e7d54d7a2fd2094d2049e6710a4c/research/SCC-001/SELECTOR_ACQUISITION_TRANSPORT.md) identifies the actual one-gate wedge quotient behind such revelation. There is no general polynomial-overhead conversion from selected decisions to a materialized bank of all residuals.
+
+### A necessary demand in the original history
+
+Split the input into $n$ bits of $x$ and $m$ bits of $y$. Classify each actual product semantically: $j_x$ products depend only on $x$, $j_y$ only on $y$, and $s$ depend on both. Constant products are assigned to the first class. This works even when the three types interleave. The total charged count is $j_x+j_y+s$.
+
+Let $V_x$ be the span of the constant, raw $x$ coordinates and all the first-class gate outputs. Its dimension minus one is at most $n+j_x$. Fixing $y$, we can grant this entire local bank and then evaluate the mixed gates in their original order; the other local gates become constants. Granting the bank is a necessary-condition relaxation, not a proof that it can be independently computed in $j_x$ gates.
+
+A suffix of $s$ ANDs has relative degree at most $s+1$ in its granted features: reverse the gate extensions, replacing a new feature by its two operands, while Boolean idempotence removes repetitions. If $R(F)$ is the binary rank of the indexed truth table, every residual belongs to the same relative-product space, so
+
+$$
+B(D,k)=\sum_{i=0}^{\min(D,k)}\binom Di,\qquad
+R(F)\leq\min\{B(n+j_x,s+1),B(m+j_y,s+1)\}.
+$$
+
+For fixed allowance $s$, let $L$ be the least integer $D$ with $B(D,s+1)\geq R(F)$. The residual dimension demand on the first bank is $\max(0,L-(\dim V_x-1))$. Every new local product reduces it by at most one unit. The analogous demand on the second bank counts disjoint gates. This is an original-model acquisition law for that fixed allowance.
+
+But there is a second restriction. Each mixed operand is a sum of one local function on each side and a fixed linear combination of previously acquired mixed features. Collecting the two local functions per side at every mixed gate yields two signatures, each of at most $2s$ bits. All mixed work factors through these signatures; the final output has the form
+
+$$
+F(x,y)=A(x)+B(y)+H(\sigma_x(x),\sigma_y(y)).
+$$
+
+The same $s$ ANDs compute a formal extension of $H$. Thus the number of residual directions is at most $2^{2s}+1$, including the final purely local term. Since $B(2s+1,s+1)\geq2^{2s}+1$, the least dimension $L$ cannot exceed $2s+1$. The rank demand cannot force superpolynomial total work. This is a ceiling on the statistic, not on actual circuit complexity.
+
+The tradeoff is exponential in a different task: if selector-dependent affine coefficients are granted freely after the selector is fixed, a common bank supporting equality with $k-1$ further products needs dimension at least $(k/e)2^{n/k}$. Partitioning into $k$ nearly equal blocks, acquiring all within-block monomials, and multiplying the chosen block indicators attains that scale. In the actual synchronized model those coefficients are not free; with no selector-local gate outputs, equality needs at least $n-1$ suffix gates by its degree in the selector. An infeasible cut is not a lower-bound proof.
+
+### An independent demand on mixed computational work
+
+Now grant all purely local functions of either input group for free, even if they have very large local computational costs. We charge only the ANDs that combine the two groups. This strictly relaxes the original model, and therefore a lower bound here is also necessary in that model.
+
+There are $N=2^n$ possible first inputs and $M=2^m$ possible second inputs. A local function is specified by $N$ or $M$ bits respectively. Each operand of mixed gate number $i$ is the sum of two local functions and a binary mask selecting previously available mixed features. It therefore has at most $2^{N+M+i-1}$ descriptions. The output selects two local functions and a mask of the mixed features. Counting these descriptions, padding shorter histories with zero gates, bounds the number of decision tables realizable with at most $s$ mixed gates by
+
+$$
+2^{A},\qquad A=(2s+1)(N+M)+s^2.
+$$
+
+There are $2^{NM}$ distinct decision tables. This time we count synchronized descriptions of computations, not the independent residuals visible after changing a selector. The count applies even to interleaved local and mixed gates because the unrestricted local bank contains every possible local function.
+
+The conclusion is stable under uniform approximation. Put $Q=NM$. A Hamming ball containing all tables that disagree with a given table on at most one quarter of its entries has size less than $2^{13Q/16}$. This follows from the binomial generating function at $1/3$ and the exact inequality $2^{19}<3^{12}$. If $N\leq M$, $N\geq64$ and $s=\lfloor N/64\rfloor$, then
+
+$$
+A\leq Q/16+Q/32+Q/4096<Q/8.
+$$
+
+Multiplying the number of descriptions by the size of the error ball proves that the fraction of all decision tables admitting such an approximation is at most $2^{-NM/16}$. Except for that fraction, more than $\lfloor2^{\min(n,m)}/64\rfloor$ mixed gates are necessary even at uniform output error one quarter. The target still has just one output.
+
+The bound has the correct worst-case exponential scale in the model with free local functions. Fix a reference input $x_0$. Every decision table has the representation
+
+$$
+F(x,y)=F(x_0,y)+\sum_{a\neq x_0}1_{x=a}(F(a,y)+F(x_0,y)).
+$$
+
+At most $N-1$ mixed gates suffice, or $M-1$ if we exchange the roles. The local functions in this construction may themselves be very costly. Thus the relaxed model isolates an unavoidable cross-context expense from the expense of acquiring local features.
+
+### What is still missing
+
+The counting argument shows that the desired phenomenon exists abundantly, even allowing arbitrary local reuse and approximation. It does not provide an explicit succinct family. Large residual rank is insufficient: equality already has maximal rank. Nor may we take the complexity of evaluating all residuals as the cost of the original circuit.
+
+We must instead find a necessary property of the indexed function itself that obstructs every cheap synchronized factorization through local signatures and a common mixed history. The property must be independently established for the target, and its transport must be bounded in the actual circuit model. Counting proves existence of expensive histories; an explicit structural obstruction must replace counting to advance the original lower-bound problem.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/0963a831ce97acb24e0ec23d23d089460ffa0d54/research/SCC-001/CONTEXTUAL_ACQUISITION_TRADEOFF.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/0963a831ce97acb24e0ec23d23d089460ffa0d54/research/SCC-001/contextual_acquisition_replay.py) include the semantic classification, common-bank tradeoff, signature ceiling, constructive materialization conversion, class-sensitive error bounds and robust counting theorem. Replay passed 384 histories, 1,554 gates, 2,880 indexed reconstructions, 65,852 small approximate equality tables, 190 exact counting comparisons, 300 local-bank upper reconstructions and predecessor regression. The robust asymptotic statement is proved by counting, not finite enumeration.
+
+**Reader's reconstruction:** on two three-bit strings, write the eight equality residuals as rows of a matrix. Construct the equality test from three affine equality bits using two products. Then construct a three-bit bank containing all nonlinear monomials using four products. Explain why each cost is optimal in its own task, and why neither the rank nor the number of residuals identifies the mixed computational difficulty of an arbitrary decision table.
+
+
+## VII-J. The depth of acquiring relationships
+
+!!! info "Result status and theorem spine"
+    **Support:** exact author-derived propositions and bounded finite regression; elementary polynomial expansion and matrix elimination.
+
+    **Boundary:** exponential mixed-gate lower bounds for explicit equality at fixed mixed depth, and exact characterization at depth one. No unrestricted superpolynomial lower bound or independent certification.
+
+    **Spine:** synchronized mixed history → bounded formal bidegree → independent centered-rank demand → matching block construction → remaining unrestricted-depth obstruction.
+
+### Removing purely local work
+
+The distinction between evaluating equality and materializing all its residuals was essential in VII-I. How much synchronized work is necessary if only a few successive layers of mixed products are permitted?
+
+Grant all functions of either input group separately for free. Classify the actual gate outputs by semantic dependence, not syntactic appearance. The number of mixed gates is $s$. Their mixed depth $d$ counts direct dependencies between mixed outputs, treating local functions as freely available inputs. This need not equal ordinary circuit depth.
+
+Each mixed operand is the sum of one local function from each side and an affine combination of earlier mixed outputs. Across the history, the spans of these local operand functions modulo constants have dimensions $a,b\leq2s$. Choose bases, regarded as formal Boolean inputs. A gate at mixed depth $h$ has formal polynomial degree at most $2^h$. The local functions may themselves have very high degree in their raw input variables.
+
+Center the decision table at reference inputs $x_0,y_0$:
+
+$$
+C_F(x,y)=F(x,y)+F(x,y_0)+F(x_0,y)+F(x_0,y_0).
+$$
+
+All sums are binary. This removes any contribution depending on just one group, isolating the joint response.
+
+### Capacity from balanced bidegree
+
+The formal mixed output is a polynomial in local basis coordinates $u,v$ of total degree at most $2^d$. A monomial $u_Iv_J$ contributes the centered outer product
+
+$$
+(u_I(x)+u_I(x_0))(v_J(y)+v_J(y_0)).
+$$
+
+Terms with an empty index set vanish. Put $k=2^{d-1}$ for positive mixed depth. Every remaining monomial has total degree at most $2k$. Group the monomials with $|I|\leq k$ by their first index set; every other monomial has $|J|\leq k-1$, so group those by their second index set. Each group contributes one outer product, regardless of how many terms were generated by reuse.
+
+With the binomial sum $B(D,k)$ defined in VII-I, this yields
+
+$$
+\mathrm{rank}_{\mathbb F_2} C_F
+\leq B(a,k)+B(b,k-1)-2
+\leq B(2s,k)+B(2s,k-1)-2.
+$$
+
+The roles of the two sides can be exchanged. The subtraction removes the constant monomial from each count. At depth zero the centered table is zero.
+
+For equality on strings of length $n$, the centered table, after deleting its zero reference row and column, is the identity plus the all-ones matrix of size $2^n-1$. Its kernel is exactly the constant direction, so its rank is $2^n-2$. Consequently
+
+$$
+2^n\leq B(2s,k)+B(2s,k-1).
+$$
+
+If $1\leq k<n$, the binomial generating-function estimate gives
+
+$$
+s\geq\frac{k}{2e}2^{(n-1)/k}.
+$$
+
+For fixed depth this grows exponentially in the number of bits per string. It is an independently derived necessity on actual mixed gates. At a fixed depth allowance the least slot dimension required by the binomial inequality defines a residual demand decreasing by at most two units per mixed gate. Changing the depth allowance changes that demand.
+
+### Depth one is exactly characterized
+
+A single mixed product at depth one has, after centering, at most two rank-one terms. Conversely any two centered rank-one terms can be obtained by one product:
+
+$$
+(p(x)+w(y))(r(x)+q(y))
+=p(x)q(y)+r(x)w(y)+p(x)r(x)+w(y)q(y).
+$$
+
+The last two terms are local and may be canceled freely. A binary rank decomposition of the centered table gives a matching construction by pairing its terms two at a time. A leftover term costs one product. Restoring the reference row and column also requires only local functions. For an arbitrary rectangular table the exact optimal mixed-gate count at depth at most one is
+
+$$
+\left\lceil\frac{\mathrm{rank}_{\mathbb F_2} C_F}{2}\right\rceil.
+$$
+
+This is an equality, not merely a necessary rank statistic. It applies when all local functions are free, not to ordinary total multiplicative complexity.
+
+### Matching scale at greater depth
+
+Partition the positions into $k$ nearly equal blocks. Within each block of size $b_i$, the depth-one characterization computes block equality with $2^{b_i-1}-1$ mixed gates. Combine the block equalities by a balanced product tree of $k-1$ gates. With $k=2^{d-1}\leq n$, the total is at most
+
+$$
+s\leq\sum_{i=1}^k2^{b_i-1}-1.
+$$
+
+This has the same exponential scale as the lower bound for fixed depth. Local functions may be expensive to acquire in an ordinary circuit; that cost is not included here.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/20-mixed-depth-capacity.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/20-mixed-depth-capacity.svg" alt="Integer lower and constructive upper mixed-gate bounds for equality of two sixteen-bit strings: at depth one both counts are 32767; at depths two, three and four the intervals are 181 to 255, 18 to 31, and 8 to 15 respectively."></a>
+  <figcaption><strong>Plate XX.</strong> Bounds for the same equality target under different depth allowances. Only the depth-one count is asserted optimal. The other intervals bound the minimum; local preprocessing is free.</figcaption>
+</figure>
+
+Polynomial mixed-gate budgets require depth at least $\log_2 n-\log_2\log_2 n-O(1)$, with the constant depending on the polynomial exponent. The block construction reaches this depth scale. Equality has an ordinary construction with $n-1$ products, so an unrestricted exponential lower bound is impossible for this calibration target.
+
+### Approximation and the next obstruction
+
+For allowed uniform error $E$, minimize the centered binary rank over all tables differing from the target on at most an $E$ fraction of entries. Call this minimum $R_E(F)$. The exact depth-one characterization makes its optimal approximate cost $\lceil R_E(F)/2\rceil$. At greater depth the same minimum rank can be used in the balanced-bidegree inequality.
+
+This is a matrix rigidity problem. It supplies a precise target-side demand to investigate rather than an assumed complexity lower bound. Equality does not provide constant-uniform-error rigidity: the zero output already has error $2^{-n}$. The earlier diagonal-retention and false-positive controls preserve exponential fixed-depth demand, but they are a different error model.
+
+The next task is to account for the actual mixed dependency profile rather than a globally imposed depth allowance. Can an explicit target force expensive interaction even when a long chain of reused mixed features is permitted? Counting rank without controlling that chain is insufficient.
+
+The technical proof and replay are recorded in [MIXED_DEPTH_CAPACITY.md](https://github.com/grandchallenge/MATHSOLVE/blob/59da63489b8ef88dca5f1c1f2ab36bb9bc861b9b/research/SCC-001/MIXED_DEPTH_CAPACITY.md) and [mixed_depth_capacity_replay.py](https://github.com/grandchallenge/MATHSOLVE/blob/59da63489b8ef88dca5f1c1f2ab36bb9bc861b9b/research/SCC-001/mixed_depth_capacity_replay.py). Finite regression covers 512 actual histories, 2,371 gate transitions, 1,360 arbitrary table reconstructions, 21 equality depth cases, and 1,793 integer capacity comparisons. The asymptotic results follow from the proofs, not finite enumeration.
+
+**Reader's reconstruction:** for two three-bit strings, form the centered equality matrix and compute its rank. Pair the terms of a rank decomposition using the one-product identity above. Explain why three mixed products are unavoidable at depth one, while the ordinary equality test uses just two. Identify the hypothesis that prevents this from being an unrestricted lower bound.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -428,7 +977,14 @@ The general bound grows rapidly with slack and cannot yet address arbitrary poly
 | Target-relative Rees module and transport | Author proof; bounded exact replay | Raw dimension and normalized mass fail as strong capacity measures |
 | Minimal-generator birth | Author proof; full truth-table regression | Exact exponential one-gate counterfamily on essential variables |
 | Joint spectral parity geometry | Author proof; exact regression | Strict scalar separator, large slack open |
-| Target-relative universal capacity law | Open | Required for the intended lower-bound argument |
+| Common-gauge simultaneous residues | Author proof; exact regression | Exact carry law, square-root slack; reuse jump rules out constant per-gate dimension |
+| Universal joint interpolation rank law | Author proof; exact regression | Conserved rank for universal responses; no transfer to single target |
+| Local/global continuation and one-gate certificate collapse | Author proof; exact regression | Rejects bounded-coalition and raw certificate-size demand |
+| Shared residue evaluator and integer coefficient lattice | Author proof; exact regression | Shared carry budget and dual-degree slack bound; original-gate amortized law open |
+| Cubic counting-spectrum revelation | Author proof; exact regression | Polynomial unrestricted endpoint evaluation equivalent to counting-circuit containment |
+| Actual mixed-context acquisition and robust counting | Author proof; exact regression | Exponential existential mixed-gate demand, not an explicit hard target |
+| Synchronized mixed-depth capacity | Author proof; exact regression | Explicit exponential demand at fixed depth; exact depth-one rigidity |
+| Explicit unrestricted single-target acquisition law | Open | Requires a depth-independent synchronized-history obstruction |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
 
@@ -438,7 +994,7 @@ These are bounded exact truth-table regressions, not formal proofs of the univer
 
 Start with Plates I and II; reconstruct the four-variable histogram in Plate III by listing the sixteen square-free monomials. Then verify the identity in Plate V and test what changes if the extra variables in Plate VII cease to be independent. A contributor can replay the exact finite fixtures with Node.js, without installing third-party packages.
 
-The next executable research step is to test simultaneous spectral bit planes under the common triangular dependency coefficients, or derive a counterexample to a proposed joint capacity law. The raw minimal-generator count is already ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
+The next executable research step is to derive a capacity profile for actual mixed dependencies and a target-conditioned obstruction that survives growing mixed depth, testing it against equality, selector saturation and interpolation counterfamilies. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
 
 !!! info "Research surface authority"
     **LIVE:** [SCC-001 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309).

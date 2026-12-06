@@ -1,0 +1,125 @@
+{
+  "record_type": "ERDOS_PV_PRIOR_WORK_SOURCE_RECONCILIATION/1",
+  "governing_issue": 3266,
+  "protected_base": "0aa60d53a8344518633046d2df035602292f8036",
+  "preceding_inventory": "governance/erdos_proof_verification/triage/PRIOR_WORK_BRANCH_RECONCILIATION_004.json",
+  "disposition": "BOUNDED_PRIOR_WORK_RECONCILED_REUSE_PENDING_REVIEW",
+  "rows": [
+    {
+      "problem_id": 602,
+      "old_count": 2,
+      "new_count": 11,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 970,
+      "old_count": 1,
+      "new_count": 6,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 1052,
+      "old_count": 2,
+      "new_count": 8,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 1087,
+      "old_count": 1,
+      "new_count": 4,
+      "native_status": "PENDING"
+    }
+  ],
+  "problems": [
+    {
+      "problem_id": 602,
+      "repo": "grandchallenge/MATHSOLVE",
+      "pr": 1299,
+      "candidate": "147325789010201a0fdd24329dc7ff378a1a1f60",
+      "merge": "c545e11828e661df945e6588acbfbec62f85f893",
+      "lean_source_blob": "f908a28e50d7e35bca66891fa596c17767c09e64",
+      "readme_blob": "9582a987caccc6168f3c43a018f325ab208c1ac9",
+      "toolchain": "leanprover/lean4:v4.29.1",
+      "mathlib": "5e932f97dd25535344f80f9dd8da3aab83df0fe6",
+      "historical_run": 45527773195,
+      "job": 138915269933,
+      "axiom_reports": 4,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "review_ref": "https://github.com/grandchallenge/MATHSOLVE/pull/1299#issuecomment-7291704119",
+      "scope": "CH conditional failure of universal minimal vertex cover existence, not Property B; local four reductions checked; earlier finite-incoming, countable and source-extract bridges retained.",
+      "limits": "CH transfinite recursion paper-only. Historical exact candidate replay; postmerge Solve run 46511598149 cancelled, CI workflow changed but required flags retained. No new independent replay.",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3218#issuecomment-7376111007"
+    },
+    {
+      "problem_id": 970,
+      "repo": "grandchallenge/MATHFORGE",
+      "pr": 453,
+      "merge": "0dffac4b22da840ddd85605ece784d88d1b6bbde",
+      "upstream": "openai/math@1581d4cbdd69a0faf34b2089614fe2a814316a6a",
+      "declaration": "OAI.Erdos970.Erdos970Final.erdos_970_quadratic",
+      "index": 47,
+      "lean": "4.34.1",
+      "manifest_sha256": "cf6105a25d9dca2f166b241d9191bd12c7e13305890dc9c4d0952351cccc0794",
+      "run": 41130386486,
+      "job": 124319468097,
+      "artifact": 13017048254,
+      "artifact_sha256": "5f08449d967372254c7553c2c319f032634774609faa6693106a35d29985cf1e",
+      "archive_currently_retrievable": false,
+      "receipt_blob": "9fbc810a08d9c6c0de398ead26364fbbc1c5a6b9",
+      "semantic_review_blob": "dc1573336477bd19fa170ab71a25af40ae22c97a",
+      "scope": "Protected historical Comparator accepted quadratic target. WP03 family021 existing full paper-statement semantic match for strengthened and weaker quadratic statements; stronger iterated-log target not explicitly Comparator accepted.",
+      "limits": "Original Erdős source binding and independent analytic review remain native obligations. Historical archive endpoint 404; protected ledger retained; no fresh replay or certification.",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3221#issuecomment-7376111936"
+    },
+    {
+      "problem_id": 1052,
+      "repo": "grandchallenge/MATHSOLVE",
+      "pr": 988,
+      "merge": "53d60239ee1cf1cfdbbb23cfd3a13c6a13bdd34e",
+      "closure_blob": "5c64876cc56d3d04e56da5c65f0fa4ec1068cc6a",
+      "raw_R1_blob": "a086e9d0e6c6b2ddb9fd0cc351c01db0d4689a8d",
+      "raw_A1_blob": "45ec374436ba919cba4e03cba2934711550f672b",
+      "scope": "Protected evidence collection only. Prior source-critical and exact integer review accepted #2518 comment 6374806809; fixed-k reduction and adversarial grouped-component witness, no formal imported proof.",
+      "limits": "Provider proof holes, fixed-k enumeration completeness and global finiteness unresolved.",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3222#issuecomment-7376112829"
+    },
+    {
+      "problem_id": 1087,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "pr": 2844,
+      "merge": "619e833c269fd284b2edd3ca04408e4ed9e4b353",
+      "dossier_blob": "7ad2be0a011939c230470ef1a3db59f7f1c21b92",
+      "scope": "Original six-distance convention includes equal segments sharing endpoints. Exact collinear 0,1,3,6 convention witness.",
+      "limits": "1971 primary-source provenance, asymptotic proof reconstruction and independent critical exposition review pending; not accepted draft or solution.",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3222#issuecomment-7376112829"
+    }
+  ],
+  "readback_captures": [
+    "6f9bdc31737e431686f81401368202f1",
+    "81100f67c75d4612adf3bc2506dd9ffd",
+    "4e96400ae1b344b9801d4e74f928b142",
+    "a499a75b675a49edac30d7ca24fa7486",
+    "6a49f9fb64624b44a0782faff90d5095"
+  ],
+  "publication_579": {
+    "amendment_pr": 3972,
+    "verifier_repair_pr": 3974,
+    "receipt_pr": 3976,
+    "receipt_merge": "05bf67ea421a4521b152cc392edc48b5b9bf7424",
+    "source_sha256": "4d4e6de0acd63a2ef420729bd677fb66ce1256e9b45afcb33af4194b85a944e4",
+    "receipt_blob": "b9bd06f5e340bd92eac443c8a0bdf9627b23307c",
+    "run": 47093634536,
+    "verified_sections": 6,
+    "rendered_equations": 21,
+    "script_errors": 0,
+    "current_protected_readback": "37bf33741ccc4bb0a22a52794d676115"
+  },
+  "native_stages_changed": false,
+  "certification_changed": false,
+  "independent_execution_attested": false,
+  "global_inventory_exhaustively_adjudicated": false
+}

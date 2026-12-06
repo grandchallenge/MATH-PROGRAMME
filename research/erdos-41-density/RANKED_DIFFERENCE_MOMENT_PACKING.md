@@ -1,6 +1,6 @@
 # Erdős #41: prefix-shifted ranked differences and a mixed cubic packing inequality
 
-**Status (2026-12-02):** finite necessary inequalities proved below; no claim of novelty, density dip, formal kernel verification or certification. Successor to the exact coupled-gap audit on [#2792](https://github.com/grandchallenge/MATH-PROGRAMME/issues/2792#issuecomment-7345954848), within the existing multiscale docket [#2622](https://github.com/grandchallenge/MATH-PROGRAMME/issues/2622). Protected source baseline bd6fab9ccbe0dd1ad0e41138bb925135ccf61f5b. Related admitted notes: [cubic shadows](ADDITIVE_SHADOW_MOMENTS.md), [cross-scale moments](CROSS_SCALE_SHADOW_MOMENTS.md), [coupled gap constraints](COUPLED_GAP_HYPERGRAPH_FORCING.md).
+**Status (2026-12-02):** finite necessary inequalities proved below; no claim of novelty, density dip or certification. The principal inequalities now have kernel proofs; see Section 5. Successor to the exact coupled-gap audit on [#2792](https://github.com/grandchallenge/MATH-PROGRAMME/issues/2792#issuecomment-7345954848), within the existing multiscale docket [#2622](https://github.com/grandchallenge/MATH-PROGRAMME/issues/2622). Protected source baseline bd6fab9ccbe0dd1ad0e41138bb925135ccf61f5b. Related admitted notes: [cubic shadows](ADDITIVE_SHADOW_MOMENTS.md), [cross-scale moments](CROSS_SCALE_SHADOW_MOMENTS.md), [coupled gap constraints](COUPLED_GAP_HYPERGRAPH_FORCING.md).
 
 ## 1. Ranked difference moment theorem
 
@@ -71,3 +71,23 @@ Write B=sum_i r_i(r_i+1)L_i. Cauchy gives S^2 <= (sum_i r_i^2 L_i)(sum_i k_i^2/L
 ## 4. Replay and scope
 
 Companion standard-library test: tests/test_erdos41_ranked_difference_moment.py. It enumerates genuine small B3 carriers and disjoint block assignments, checks exact signed-image cardinality, prefix-shadow exclusion and both moment inequalities, and checks a non-B3 hostile carrier, the strict comparison and the scalar relaxation. Finite checks corroborate but do not replace the preceding universal proof.
+
+## 5. Formalization reconciliation (2026-12-03 UTC)
+
+The same existing [MovingPrefixTransport.lean](MovingPrefixTransport.lean) checks the rank count, telescoping identity and upper moment, distinct retained pairs and common-prefix image, and the actual hole-weighted estimate. `ranked_count`, `rank_telescope`, `ranked_sum_upper`, `multiblock_ranked_bound`, and `multiblock_hole_bound` give the cleared-denominator forms of Sections 1–2. `hole_weighted_moment` also verifies that the ordered positive hole list contains at least the required nS entries.
+
+`short_prefix_epsilon` constructs the admissible rank r=floor(k/q)-1 for each integer q>=3 when k>=q(q+1). If m=sum(P) and 4q^2 m <= n^2 k^2, it proves
+
+$$
+q^3 L \ge (q-1)^2(q-2) n k^2.
+$$
+
+This is an explicit quantitative version of the coefficient tending to one under the short-prefix hypothesis; the real little-o notation is a written translation of the exact integer theorem. The geometric scalar relaxation is kernel-checked directly in `geometric_scalar_relaxation` for arbitrary finite admissible rank vectors, with the specified geometric population and diameter recurrences. The more general weighted Cauchy sufficient condition preceding that example remains a written auxiliary proof. The illustrative finite strict comparison retains its existing regression evidence.
+
+For the exact source digest, compiler replay and complete 125-declaration axiom audit, see Section 6 of [Moving-prefix transport](MOVING_PREFIX_TRANSPORT.md). These are bounded formalization results of already admitted research, not a solution to Erdős #41 or a certification claim.
+
+## 6. Real statement reconciliation (2026-12-03 UTC)
+
+[MovingPrefixBridge.lean](MovingPrefixBridge.lean) supersedes the remaining written-bridge qualifications in Section 5. `short_prefix_real_eventual` proves the eventual epsilon statement for every positive real epsilon from the eventual growth and vanishing normalized prefix-sum hypotheses. `weighted_scalar_sufficient` proves the general weighted Cauchy sufficient criterion for arbitrary finite indexed real rank, population and positive diameter data with integer retained count S, without assuming geometric scales. `strict_comparison_arithmetic` checks the exact numeric comparison in Section 2; the concrete carrier's B3 property retains the existing finite regression test, not a separately kernel-checked carrier proof.
+
+For exact source and audit identities and the new registration in the existing native replay lane registry, see Section 7 of [Moving-prefix transport](MOVING_PREFIX_TRANSPORT.md). No new research or certification claim.

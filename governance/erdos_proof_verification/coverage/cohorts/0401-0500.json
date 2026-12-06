@@ -3107,7 +3107,9 @@
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATH-PROGRAMME/pull/2821"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0436-A",
@@ -3456,7 +3458,9 @@
       "scope": "SOURCE_PROOF_OR_BOUNDED_RESULT",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATH-PROGRAMME/pull/2819"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0440-A",
@@ -6082,7 +6086,10 @@
       "existing_proof_issue": null,
       "prior_work_to_reconcile": [
         "grandchallenge/MATHSOLVE#1010",
-        "grandchallenge/MATHSOLVE#1033"
+        "grandchallenge/MATHSOLVE#1033",
+        "https://github.com/grandchallenge/MATHSOLVE/pull/1021",
+        "https://github.com/grandchallenge/MATHSOLVE/tree/eaff7603832429db5c134b732d2a3a11429247e7/work_packages/ERDOS_OPEN/ERDOS_470_N4_PROVENANCE_REVIEW",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3266#issuecomment-7368033063"
       ],
       "stage_work_items": {
         "A": {

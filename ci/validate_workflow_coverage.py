@@ -227,7 +227,7 @@ def workflow_coverage_errors(
         policy_text = texts["ci.yml"]
         for marker in (
             "ci/policy_impact.py classify",
-            "fromJSON(needs.impact.outputs.policy_shards)",
+            "fromJSON(needs.impact.outputs.policy_execution_shards)",
             "ci/run_policy_shard.py --shard",
             "name: validated-site",
             "validated-site.tar.gz.sha256",
@@ -275,11 +275,18 @@ def workflow_coverage_errors(
         environment = deploy.get("environment", {})
         if not isinstance(environment, dict) or environment.get("name") != "github-pages":
             errors.append("pages.yml: deploy environment must be github-pages")
-        pages_text = texts["pages.yml"]
+        # Admission clauses belong to the build job, not to concurrency or
+        # incidental text elsewhere in the workflow.
+        build_if = str(build.get("if", ""))
         for marker in (
             "github.event.workflow_run.conclusion == 'success'",
             "github.event.workflow_run.head_branch == 'main'",
             "github.event.workflow_run.event == 'push'",
+        ):
+            if marker not in build_if:
+                errors.append(f"pages.yml: missing publication gate {marker}")
+        pages_text = texts["pages.yml"]
+        for marker in (
             "ref: refs/heads/main",
             "VALIDATED_EVENT_SHA: ${{ github.event.workflow_run.head_sha }}",
             "archive_download_url",
