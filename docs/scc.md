@@ -542,7 +542,7 @@ $$
 
 This bound is exact regardless of how extensively the earlier functions are reused. We now need a demand that does not define itself in terms of the number of gates.
 
-Require that every assignment of answers on any collection of at most $k$ points of the $n$-dimensional binary cube be obtainable from the same $V_j$. Regard each point as a linear evaluation functional on $V_j$. If a set of at most $k$ of these functionals has a nonzero binary dependence, every answer supplied by the toolkit must satisfy that relation, and some requested assignment is impossible. Conversely, independent evaluations can realize all assignments on their set.
+Require that every assignment of answers on any collection of at most $k$ points of the binary cube of dimension $n$ be obtainable from the same $V_j$. Regard each point as a linear evaluation functional on $V_j$. If a set of at most $k$ of these functionals has a nonzero binary dependence, every answer supplied by the toolkit must satisfy that relation, and some requested assignment is impossible. Conversely, independent evaluations can realize all assignments on their set.
 
 Set $a=\lfloor k/2\rfloor$. Two different subsets of size at most $a$ cannot give the same sum of evaluation functionals: otherwise their symmetric difference would give a forbidden dependence of size at most $k$. The number of distinct sums forces the independent dimension bound
 
@@ -578,17 +578,17 @@ Interpret the input as a field element $X$ in the binary field of order $2^n$. A
 
 Acquire the coordinates of $1,X,\ldots,X^{k-1}$, using free squaring for even powers and one field multiplication for each odd power above one. The gate cost is at most $n^2\max(0,\lfloor(k-2)/2\rfloor)$. At any $s\leq k$ distinct points the evaluation matrix of powers $0,\ldots,s-1$ has a nonzero Vandermonde determinant. Hence its binary coordinate evaluations can realize every binary assignment. A single prefix suffices for all local requests.
 
-The intermediate gates matter. At an odd exponent $i$, the coordinate products are between a coordinate of $X^{i-1}$ and an input bit. The algebraic degree of each is at most the number of ones in the binary expansion of $i$. Thus every acquired feature, including intermediate products, has degree at most $D=\max(1,\lfloor\log_2 k\rfloor)$. Every formal degree-$q$ continuation in these features has actual degree at most $qD$.
+The intermediate gates matter. At an odd exponent $i$, the coordinate products are between a coordinate of $X^{i-1}$ and an input bit. The algebraic degree of each is at most the number of ones in the binary expansion of $i$. Thus every acquired feature, including intermediate products, has degree at most $D=\max(1,\lfloor\log_2 k\rfloor)$. Every formal continuation of degree $q$ in these features has actual degree at most $qD$.
 
-Consequently when $qD<n$, the monomial in $qD+1$ distinct variables is unavailable to every such continuation, even though all $k$-point tests pass. Its disagreement with any global degree-$q$ continuation is at least $2^{-(qD+1)}$, by the minimum weight of a nonzero binary polynomial. The gap can also be constant: a counting argument gives a target at distance greater than one quarter from every continuation when $k$ is polynomially bounded and $qD=o(n)$. This target is nonconstructive. With the external uniform MOD3 approximation theorem, an explicit MOD3 target gives a constant gap when $qD=o(\sqrt n)$; MOD3 itself is easy to compute with linear gate cost.
+Consequently when $qD<n$, the monomial in $qD+1$ distinct variables is unavailable to every such continuation, even though all tests on $k$ points pass. Its disagreement with any global continuation of degree $q$ is at least $2^{-(qD+1)}$, by the minimum weight of a nonzero binary polynomial. The gap can also be constant: a counting argument gives a target at distance greater than one quarter from every continuation when $k$ is polynomially bounded and $qD=o(n)$. This target is nonconstructive. With the external uniform MOD3 approximation theorem, an explicit MOD3 target gives a constant gap when $qD=o(\sqrt n)$; MOD3 itself is easy to compute with linear gate cost.
 
 The mathematical lesson is that **agreement on arbitrarily many individually selected small coalitions does not imply a single globally compatible continuation**. Even a sizeable global error can escape this form of local testing.
 
 ### Certificate size versus computational expenditure
 
-Generalize the eight-point example. Suppose every monomial of degree at most $d$ is already acquired. Degree-$q$ continuations span all polynomials of ordinary degree at most $qd$. If $qd<n$, take the product of $qd+1$ input variables. Its smallest parity witness against this space contains exactly $2^{qd+1}$ points, by the dual distance of the binary polynomial code.
+Generalize the eight-point example. Suppose every monomial of degree at most $d$ is already acquired. Continuations of degree $q$ span all polynomials of ordinary degree at most $qd$. If $qd<n$, take the product of $qd+1$ input variables. Its smallest parity witness against this space contains exactly $2^{qd+1}$ points, by the dual distance of the binary polynomial code.
 
-Yet one gate acquiring the product of the first $d+1$ variables suffices: multiply that new feature by $q-1$ already acquired degree-$d$ monomials in the formal continuation. This is a legal one-gate change in the continuation space, not a claim that the remaining formal polynomial costs no gates to implement. At $q=1$ it is literal target completion.
+Yet one gate acquiring the product of the first $d+1$ variables suffices: multiply that new feature by $q-1$ already acquired monomials of degree $d$ in the formal continuation. This is a legal one-gate change in the continuation space, not a claim that the remaining formal polynomial costs no gates to implement. At $q=1$ it is literal target completion.
 
 Thus the raw minimum certificate size can fall exponentially in a single gate. Counting the smallest collection that detects incompatibility is not the same as counting the independent structure needed to remove it.
 
