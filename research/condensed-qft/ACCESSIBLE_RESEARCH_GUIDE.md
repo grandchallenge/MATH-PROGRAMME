@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC294, 6 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC298, 6 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### The field and the collision problem
 
@@ -305,7 +305,9 @@ The declared renormalized model, its quantum identities and its correctly typed 
 
 **Reconstruction from enlarged overlaps.** The actual old smooth-center map into the enlarged Wick algebra admits a based derived overlap diagram whose totalization recovers the old collision algebra after scalar matching. The first overlap has the exterior collision relations as an objectwise split quotient. The original inherited cohomology calculation still describes each single enlarged copy. [Reviewed reconstruction and scope](EXT-015/ENLARGED_COLLISION_RECONSTRUCTION_ACCEPTANCE_UC293.md)
 
-**Affine sources and physical gluing.** An independent displacement variable makes the compact Green correction an admissible source in the same one-dimensional model. In this wider calculus the affine measurements determine every cohomology class. The Wick product glues calculations over their actual common region. Matching the scalar families still matters when comparing with the older calculus. [Reviewed theorem and scope](EXT-015/AFFINE_SOURCE_QUANTUM_ACCEPTANCE_UC296.md)
+**Affine sources and physical gluing.** An independent displacement variable makes the compact Green correction an admissible source in the same one-dimensional model. In this wider calculus the affine measurements determine every cohomology class. The Wick product glues calculations over their actual common region. The next result identifies the scalar families of these two descriptions. [Reviewed theorem and scope](EXT-015/AFFINE_SOURCE_QUANTUM_ACCEPTANCE_UC296.md)
+
+**The two completed source descriptions agree.** An exact convergent series of ordinary one-slot coefficients carries the joint affine history, including simultaneous collisions. It uses a completion that was already part of the factorized model. The same scalar quantities suffice in both descriptions, and the gluing result now applies to the earlier factorized model itself. [Reviewed equivalence and scope](EXT-015/COMPLETED_AFFINE_HISTORY_ACCEPTANCE_UC300.md)
 
 The strengthened negative result covers the case $\mathfrak d=\aleph_1$, including models without CH. Every single-coordinate degree-two group and the bounded-stage source colimit vanish. The global group has real dimension $2^{\aleph_1}$. The proof constructs its large subspace from compatible arrays modulo finite corrections and proves exactly which such arrays represent zero. [Sharp conditional support result](EXT-015/R3_DOMINATING_NUMBER_PHANTOM_SIZE_UC273.md)
 
