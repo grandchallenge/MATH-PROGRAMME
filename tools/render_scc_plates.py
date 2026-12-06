@@ -279,3 +279,19 @@ p += [txt(28,458,"Binary rank = 8",23,INK,serif=True),line(397,130,397,466),
       line(24,479,736,479),txt(28,513,"Independent residuals need not be independently acquired.",22,INK,serif=True)]
 write("19-contextual-acquisition","19","Decision versus materialization",540,
       "Literal identity truth table for equality on two three-bit strings, with eight independent residuals. The selected decision costs two ANDs; a materialized basis costs four. The general counts are n minus one and two to the n minus n minus one.",p)
+
+# XX: exact three-bit interfaces; intersection need not carry an exact proof.
+p=[txt(28,78,"Two valid certificates, one invalid exact intersection",24,serif=True),txt(28,104,"Three input bits; V₀ contains 1, a, b, c.",18,MUTED)]
+p += [rect(254,127,252,48,WHITE,RULE,4),txt(380,158,"V₀  (dimension 4)",22,INK,"middle",serif=True)]
+for x,label,term in [(28,"Acquire ab","ab, abc"),(420,"Acquire ac","ac, abc")]:
+    p += [line(380,175,x+156,207,TEAL,1.7,True),rect(x,207,312,45,WHITE,RULE,3),txt(x+156,236,label,21,INK,"middle",serif=True),line(x+156,252,x+156,277,TEAL,1.7,True),rect(x,277,312,63,PALE,TEAL,4),txt(x+156,301,"Acquire abc",20,INK,"middle"),txt(x+156,325,"V₀ + span("+term+")",19,INK,"middle",serif=True)]
+p += [line(184,340,380,374,TEAL,1.7,True),line(576,340,380,374,TEAL,1.7,True),rect(150,374,460,59,WARM,GOLD,4),txt(380,397,"Ordinary intersection: V₀ + span(abc)",20,INK,"middle",serif=True),txt(380,420,"No legal nonredundant first gate stays here.",17,GOLD,"middle",weight="700"),line(24,450,736,450),txt(28,481,"Either route costs 2; acquiring both banks costs 3.",21,INK,serif=True),txt(28,508,"The common output alone hides an indispensable intermediate.",18,MUTED)]
+write("20-certificate-hiding","20","Composition and private realization",532,"Exact three-bit example. Both endpoints contain the affine space and two independent monomials. Their intersection adds only abc, not exactly attainable from the affine space. Their join adds ab,ac,abc and costs three products.",p)
+# XXI: four local banks, two pairwise merges, one final merge.
+p=[txt(28,78,"Certify the family without listing the gates",26,serif=True),txt(28,104,"Four one-bit banks; each has basis 1 and its coordinate.",18,MUTED)]
+for i,label in enumerate(("a","b","c","d")):
+    x=28+i*180;p += [rect(x,128,164,54,WHITE,RULE,4),txt(x+82,151,"Bank "+label,19,INK,"middle"),txt(x+82,172,"Dimension 2",16,MUTED,"middle"),line(x+82,182,200+(i//2)*360,220,TEAL,1.6,True)]
+for x,l in [(42,"Bank ab"),(402,"Bank cd")]:
+    p += [rect(x,220,316,75,PALE,TEAL,4),txt(x+158,247,l+" · dimension 4",22,INK,"middle",serif=True),txt(x+158,278,"1 new product",18,TEAL,"middle",weight="700"),line(x+158,295,380,334,TEAL,1.7,True)]
+p += [rect(154,334,452,78,PALE,TEAL,4),txt(380,362,"Joint bank · dimension 16",23,INK,"middle",serif=True),txt(380,390,"9 new products",20,TEAL,"middle",weight="700"),line(24,434,736,434),txt(380,466,"Total: 1 + 1 + 9 = 11 = 16 − 5",24,INK,"middle",serif=True),txt(380,494,"The same merge rule works for arbitrary block sizes.",18,MUTED,"middle")]
+write("21-tensor-certificate","21","A parameterized tensor-fold certificate",518,"Exact four-variable example. Four local banks of dimension two merge into two banks of dimension four with one multiplication each, then into a bank of dimension sixteen with nine further multiplications. The initial affine dimension is five and total cost eleven.",p)

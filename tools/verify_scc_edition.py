@@ -33,7 +33,7 @@ def main():
                 page = browser.new_page(viewport={"width": width, "height": height},
                                         color_scheme=scheme, device_scale_factor=1)
                 page.goto(base + "/scc/", wait_until="domcontentloaded", timeout=15000)
-                page.wait_for_function("""Array.from(document.querySelectorAll('.scc-plate img')).length===19 &&
+                page.wait_for_function("""Array.from(document.querySelectorAll('.scc-plate img')).length===21 &&
                     Array.from(document.querySelectorAll('.scc-plate img')).every(x=>x.complete && x.naturalWidth>0)""", timeout=10000)
                 page.wait_for_function("""document.querySelectorAll('mjx-container').length >=
                     document.querySelectorAll('.arithmatex').length && document.querySelectorAll('.arithmatex').length>10""", timeout=15000)
@@ -56,7 +56,7 @@ def main():
                 results.append(result)
                 if args.screenshots:
                     page.screenshot(path=str(args.screenshots / f"page-{width}-{scheme}.png"))
-                    if width == 1740 and scheme == "light":
+                    if width == 1440 and scheme == "light":
                         page.locator(".scc-plate").nth(6).screenshot(path=str(args.screenshots / "spectators.png"))
                 page.close()
             page = browser.new_page()
@@ -72,11 +72,11 @@ def main():
             browser.close()
         print(json.dumps(results, indent=2))
         for x in results:
-            assert x["plates"] == x["loaded"] == x["alt"] == x["captions"] == x["fullSize"] == 19
+            assert x["plates"] == x["loaded"] == x["alt"] == x["captions"] == x["fullSize"] == 21
             assert x["currentResearch"] and all(y != "/scc/" for y in x["currentResearch"])
             assert x["overflows"] == x["mathErrors"] == 0 and x["scrollWidth"] <= x["width"] + 2
             assert x["math"] == x["mathWrappers"] and x["math"] > 10
-        print("PASS: 19 plates, mathematical glyphs, navigation, anchors and responsive layout.")
+        print("PASS: 21 plates, mathematical glyphs, navigation, anchors and responsive layout.")
     finally:
         server.shutdown()
 

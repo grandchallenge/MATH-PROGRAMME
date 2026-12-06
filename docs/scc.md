@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 09 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 10 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -859,6 +859,78 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/0963
 **Reader's reconstruction:** on two three-bit strings, write the eight equality residuals as rows of a matrix. Construct the equality test from three affine equality bits using two products. Then construct a three-bit bank containing all nonlinear monomials using four products. Explain why each cost is optimal in its own task, and why neither the rank nor the number of residuals identifies the mixed computational difficulty of an arbitrary decision table.
 
 
+## VII-J. Compositional certificates of acquisition
+
+**Research continuation, 6 December 2026 UTC.** We now separate a certificate of computational structure from an evaluation of its consequences. The certificate specifies a semantic interface and a resource contract. The aim is to prove entire families of executions without listing every gate. The method is related to compositional resource analysis, but here the resource is the number of charged Boolean products.
+
+### Exact interfaces and the frame rule
+
+A computational state $V$ is a linear space of available Boolean functions, containing one. An exact certificate $V\to W$ asserts that legal products extend it to exactly $W$, retaining every intermediate feature. Remove redundant products and its charge is exactly $\dim W-\dim V$. This is independently optimal for attaining $W$, since every product introduces at most one independent direction.
+
+If $S$ already contains $V$, replay the certified history in $S$, skipping products already available. Inductively each replay state is the sum of $S$ and the corresponding original state; therefore all operands are available and the endpoint is $S+W$. The exact contextual charge is
+
+$$
+c_S(W)=\dim W-\dim(S\cap W).
+$$
+
+This is optimal even among continuations that use extra intermediates. Two certificates from the same initial state can therefore be composed with exact cost $\dim(W_1+W_2)-\dim V$. Shared acquired structure is paid for once. For many certificates, frame each one by the entire accumulated sum, not by independent pairwise overlap estimates.
+
+If banks $A,C$ are already available in $S$, their product bank $AC$ is the span of all products of their members. Bilinearity permits choosing bases and acquiring only independent basis products. The exact charge is $\dim(S+AC)-\dim S$.
+
+The certificate rules are atomic legal product, sequential composition, framing, product-bank acquisition, parameterized induction, and hiding. Hiding means a weaker advertised output contract; it does not erase the resource needed for its private realization.
+
+### Which interfaces can be attained exactly?
+
+Given $V\subseteq W$, repeatedly adjoin only products lying in $W$:
+
+$$
+W_0=V,\qquad
+W_{i+1}=W_i+\mathrm{span}\{uv:u,v\in W_i,\ uv\in W\}.
+$$
+
+Every round is legal because a basis can be selected from its safe products. At the fixed point every safe product is already available. Any other history staying inside $W$ is contained in that fixed point by induction. The fixed point is therefore the greatest exactly attainable interface inside $W$, and $W$ itself is exactly attainable precisely when the iteration reaches it. This is a mathematical characterization, not an efficient test on arbitrary succinct inputs.
+
+Exact attainable interfaces from a common state are closed under sums, but their ordinary intersections need not be attainable.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/20-certificate-hiding.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/20-certificate-hiding.svg" alt="Two legal histories compute ab then abc, or ac then abc. Each costs two products. Their intersection retains only abc beyond the affine space and cannot be attained by a legal first nonredundant gate. The union costs three products."></a>
+  <figcaption><strong>Plate XX.</strong> Exact three-bit interface example. The converging arrows indicate taking the intersection, not executing another gate.</figcaption>
+</figure>
+
+The target $abc$ is available through either private intermediate $ab$ or $ac$. But the intersection of their two attained spaces adds only $abc$ to the original affine space. No product of affine functions has degree three, so no nonredundant first gate can remain in this intersection.
+
+For the conjunction of all $n$ inputs, the advertised endpoint adds one dimension, but the degree lower bound and explicit product chain give exact cost $n-1$. At least $n-2$ additional dimensions must be acquired privately. Hiding does not conserve the advertised rank charge. A sound certificate must retain its private realization witness, or a sound description of it.
+
+For an advertised interface $U$, the least cost is its rank gap over $V$, plus the minimum extra dimension of an exactly attainable interface containing $U$. This completion defect is exact, but minimizing it simply restates the acquisition problem. It is not an independently established lower bound.
+
+### A family theorem with an exponential execution
+
+Split the inputs into independent blocks with local unital banks $A_i$ of dimension $d_i$, containing their respective coordinate functions. Their sum has dimension $1+\sum_i(d_i-1)$. The joint tensor bank has dimension $\prod_i d_i$: products of independent local bases are independent on the Cartesian product.
+
+Two disjoint banks of dimensions $a,b$ can be merged in exactly $(a-1)(b-1)$ additional products. Multiply each nonconstant basis function of one by each nonconstant basis function of the other. These give the new independent tensor directions, with both operands already available. The semantic and resource step holds for all block sizes. By recursive merging in any binary tree, the total exact relative cost is
+
+$$
+\prod_i d_i-1-\sum_i(d_i-1).
+$$
+
+Acquiring the local banks initially may have its own cost. A larger ambient state may already contain mixed products; use the frame rule to account for that overlap.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/21-tensor-certificate.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/21-tensor-certificate.svg" alt="Four two-dimensional local banks merge into two four-dimensional banks at cost one each; the final sixteen-dimensional bank costs nine further products. Total eleven."></a>
+  <figcaption><strong>Plate XXI.</strong> Exact four-bit instance of the uniform tensor-fold certificate. The tree describes certified bank merges, not four individual gate operands.</figcaption>
+</figure>
+
+For one coordinate per block, $d_i=2$. The certificate proves that acquiring the full truth-function space needs exactly $2^n-n-1$ products. The induction proof requires no expansion of the exponentially many monomials or gate steps. The numerical cost has only a linear number of binary digits.
+
+This is a genuinely compressed mathematical proof of a large execution's semantics and exact resource requirement. It does not assert a compact certificate for every computation or polynomial-time discovery of these proofs.
+
+The distinction from single-output complexity is essential: equality on two blocks of $n$ bits needs only $n-1$ products, while a common local bank materializing every fixed-selector response needs $2^n-n-1$ products. The certificate is for the specified materialized family, not the cheap indexed decision.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/2e3e51d1d6b2a9c201c4aad1099f13fc33a57589/research/SCC-001/COMPOSITIONAL_CERTIFICATES.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/2e3e51d1d6b2a9c201c4aad1099f13fc33a57589/research/SCC-001/compositional_certificate_replay.py) provide the proof and boundaries. The replay independently enumerates all 67 interfaces above the affine space on three bits (59 exactly attainable), 3,953 frame executions, 3,481 join and internal-meet checks, 84 tensor families and 156 merges. It tests full banks through seven bits and hidden-interface conjunctions through eight bits. Author-derived proof and regression, not independent certification or a novelty assertion.
+
+**Next research objective:** derive necessary continuation interfaces from the single target itself. Exact contracts and parameterized resource proofs now compose, but a target must independently force the interfaces being certified. We cannot impose a large materialized bank simply because its consequences are definable.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -877,6 +949,7 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/0963
 | Shared residue evaluator and integer coefficient lattice | Author proof; exact regression | Shared carry budget and dual-degree slack bound; original-gate amortized law open |
 | Cubic counting-spectrum revelation | Author proof; exact regression | Polynomial unrestricted endpoint evaluation equivalent to counting-circuit containment |
 | Actual mixed-context acquisition and robust counting | Author proof; exact regression | Exponential existential mixed-gate demand, not an explicit hard target |
+| Compositional acquisition certificates | Author proof; exact regression | Exact frame and join cost, private-interface defect, parameterized tensor-fold proof |
 | Explicit single-target conserved acquisition law | Open | Requires an independent synchronized-factorization obstruction |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
@@ -887,7 +960,7 @@ These are bounded exact truth-table regressions, not formal proofs of the univer
 
 Start with Plates I and II; reconstruct the four-variable histogram in Plate III by listing the sixteen square-free monomials. Then verify the identity in Plate V and test what changes if the extra variables in Plate VII cease to be independent. A contributor can replay the exact finite fixtures with Node.js, without installing third-party packages.
 
-The next executable research step is to derive an explicit target-conditioned obstruction to cheap synchronized local-signature factorizations, testing it against equality, selector saturation, and the interpolation and spectral-revelation counterfamilies. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
+The next executable research step is to derive necessary families of continuation contracts from a single target, retaining private realization witnesses and testing them against equality, selector saturation, and the interpolation and spectral-revelation counterfamilies. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
 
 !!! info "Research surface authority"
     **LIVE:** [SCC-001 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309).
