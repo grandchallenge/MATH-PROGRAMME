@@ -1356,7 +1356,7 @@ The vector endpoint terms telescope on adjacent intervals of the same bank and p
 
 The outstanding problem is uniform control of the residual cubic renewal and the stock across selected scales. Its fixed-scale integrability bound contains $\lambda^4/K_0$ before normalization; this is not summability across an increasing sequence of observed scales. The fixed remote ledger avoids selector re-entry derivatives but does not solve the cost of active factors or changing banks. The next step separates strict-high self-renewal from near-active replenishment, testing absorption into a positive viscous stock-expenditure ledger without double charging. Above-cutoff transport, omitted interactions, migration and episode packing remain open.
 
-**Support:** exact coarse commutator, convergent fixed-tail weak-equation normal form and conditional common deformation estimate; [L5-56 mathematical argument](https://github.com/grandchallenge/MATHSOLVE/pull/1484). No independent certification.
+**Support:** exact coarse commutator, convergent fixed-tail weak-equation normal form and conditional common deformation estimate; [Protected L5-56](https://github.com/grandchallenge/MATHSOLVE/blob/00a50e0de97e45399a3d5ccf5dea25f0f2c8dc02/work_packages/NS_CI_R014_A2_L5_56_C2_TRANSPORT_REDUCED_RENEWAL.md). No independent certification.
 
 
 ## 16. What would count as success?
