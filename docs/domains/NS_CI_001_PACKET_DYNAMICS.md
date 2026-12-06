@@ -1155,7 +1155,7 @@ Cauchy–Schwarz also gives $\int_{I_\lambda}\Lambda D^{1/2}dt\to0$. These are a
 
 The correct goal is a stock-inclusive ledger: carry initial pair credit forward across selected episodes, rather than paying the same stock again at every entry, and identify the cost of genuinely renewed destructive coherence. In the exact regeneration term $N_p$ contains lower-frequency transport that may simply translate the pair. Commuting the pair resolvent with coarse advection is the next test: isolate strain and actual triadic renewal, then determine whether the surviving term can be controlled by a common finite budget. Changing selector entries, near-active interactions and episode packing are still substantive obligations.
 
-**Support:** exact finite-pair weak-equation normal form and classical whole-space short-time nonlinear separator; [L5-55 mathematical argument](https://github.com/grandchallenge/MATHSOLVE/pull/1479). No independent certification.
+**Support:** exact finite-pair weak-equation normal form and classical whole-space short-time nonlinear separator; [Protected L5-55](https://github.com/grandchallenge/MATHSOLVE/blob/d624035e9645f5a87bfe6319c0ce8cb9043060f5/work_packages/NS_CI_R014_A2_L5_55_C2_PAIR_RESOLVENT_LEDGER.md). No independent certification.
 
 
 ## 15. What would count as success?
