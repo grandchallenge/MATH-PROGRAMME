@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 6 December 2026 · through L5-54"
+!!! info "Research status · 6 December 2026 · through L5-55"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -958,7 +958,207 @@ The offending high wave has viscous time $K_h^{-2}$, shorter than the output vis
 **Support:** exact LP and kernel estimates and an explicit whole-space smooth initial-data construction; [Protected L5-54](https://github.com/grandchallenge/MATHSOLVE/blob/54db123490ee9be0899cde17f33349848a38a118/work_packages/NS_CI_R014_A2_L5_54_C2_STRICT_HIGH_PAIR_GAP.md). No independent certification.
 
 
-## 14. What would count as success?
+## 14. L5-55: the heat-pair transfer ledger
+
+The preceding snapshot obstruction leaves a temporal opportunity. We can now separate the force already stored in remote high-frequency pairs from its nonlinear renewal, directly in the weak equation. A second result shows that the original snapshot obstruction survives one high-frequency viscous time in an actual smooth whole-space solution. This is stronger than an instantaneous scaling argument, but it does not exclude a budget that accounts for initial stock.
+
+### The correct viscous divisor
+
+Keep the L5-53 heat-compensated bank $T(t)$, with a fixed output label and support between $\lambda/4$ and $4\lambda$. For fixed comparable input shells $p,j$ of frequency order $K$ with $K$ sufficiently larger than $\lambda$, the actual projected shell equation is
+
+$$
+\partial_t u_p=\nu\Delta u_p+N_p,\qquad
+N_p=-\Delta_p\mathbb P\nabla\cdot(u\otimes u).
+$$
+
+The ordered pair contributes $F_{pj}=-T(t)\mathbb P\nabla\cdot(u_p\otimes u_j)$. On its contributing Fourier support, the input wavevectors $k,\ell$ nearly cancel. The compensated heat divisor is
+
+$$
+\omega(k,\ell)=\nu(|k|^2+|\ell|^2-|k+\ell|^2)
+=-2\nu k\cdot\ell\ge c\nu K^2.
+$$
+
+The minus output-frequency square is essential because the observation compensates for output heat decay. Define the bilinear pair resolvent
+
+$$
+B_{pj}(t;a,b)=
+-\int_0^\infty T(t)e^{-\nu s\Delta}\mathbb P\nabla\cdot
+[(e^{\nu s\Delta}a)\otimes(e^{\nu s\Delta}b)]\,ds .
+$$
+
+The apparent inverse heat operator is only the combined compact output multiplier, not an inverse heat flow on arbitrary data. Fourier integration shows that the symbol is precisely the pair-force symbol divided by $\omega$. The integral is convergent: insert smooth cutoffs equal to one on the input shells. Each input heat kernel has integral norm bounded by $C(1+\nu s K^2)^m e^{-c\nu s K^2}$, for fixed $m$, by scaled derivative bounds and integration by parts. The combined output kernel has integral norm at most $C\lambda(1+\nu s\lambda^2)^m e^{16\nu s\lambda^2}$; the fixed bank's time compensation has uniformly bounded rescaled derivatives on its parabolic window. Taking $K/\lambda$ sufficiently large, the product of the three bounds integrates to
+
+$$
+\|B_{pj}(t;a,b)\|_\infty
+\le \frac{C\lambda}{\nu K^2}\|a\|_\infty\|b\|_\infty.
+$$
+
+All constants are uniform over bank labels. Alternatively, with input heat contraction on the fixed annuli in $L^2$ and the supremum bound for the output kernel, the same argument gives $C\lambda^4/(\nu K^2)$ times the product of input $L^2$ norms.
+
+### Exact separation of stored stress and regeneration
+
+Write $B_{pj}(t)=B_{pj}(t;u_p(t),u_j(t))$. Differentiating its symbol and the inputs, the three linear heat derivatives multiply the divided symbol by $-\omega$, giving
+
+$$
+\boxed{\partial_t B_{pj}=-F_{pj}+\mathcal R_{pj}},
+$$
+
+$$
+\mathcal R_{pj}=B_{pj}(t;N_p,u_j)+B_{pj}(t;u_p,N_j).
+$$
+
+Thus at a fixed spatial point and fixed bank label, on any subinterval $[a,b]$,
+
+$$
+\boxed{\int_a^b F_{pj}\,dt=B_{pj}(a)-B_{pj}(b)
++\int_a^b\mathcal R_{pj}\,dt.}
+$$
+
+The endpoint difference is the signed expenditure of pair stock; the integral is its nonlinear renewal. For pure heat evolution the renewal vanishes. For actual Navier–Stokes, it contains the actual projected shell sources, not an assumed decorrelation model.
+
+For weak solutions each fixed shell has an absolutely continuous $L^2$ representative: its Laplacian is bounded on the fixed Fourier support, and its nonlinear source is bounded in $L^2$ by the projected derivative kernel mapping $L^1$ stress to $L^2$. The time-integrated weak equation and Bochner differentiation give the shell equation and endpoints, with Bernstein upgrading the time regularity to the supremum norm. The bounded bilinear map obeys the product rule on these fixed supports. No differentiation of the selector or unproved infinite sum is required.
+
+For a fixed finite set $\Sigma$ of remote pairs, sum these identities. If $Z=T(t)u$ is the observation and $F_{\rm rest}$ is the full projected compensated force minus the pair sum $F_\Sigma$, the corrected response satisfies
+
+$$
+Z_{\rm corr}=Z+B_\Sigma,\qquad
+\partial_t Z_{\rm corr}=F_{\rm rest}+\mathcal R_\Sigma.
+$$
+
+Take supremum over the full spatial and angular/frequency bank, denoted by $\|\cdot\|_{\rm bank}$. If $A=\|Z\|_{\rm bank}$, the triangle inequality and the integrated corrected equation give
+
+$$
+A(a)-A(b)\le
+\|B_\Sigma(a)\|_{\rm bank}+\|B_\Sigma(b)\|_{\rm bank}
++\int_a^b\|F_{\rm rest}+\mathcal R_\Sigma\|_{\rm bank}\,dt.
+$$
+
+This is the safe way to use the correction with a changing maximizing observation. Direct integration of a radial derivative at moving maximizing labels would not telescope the endpoint vectors. Nor is the far-low cancellation at uncorrected maxima automatically available at corrected maxima.
+
+### Which budget entries are still missing?
+
+For a pair strict-high at an endpoint, use $\|u_p\|_\infty<c_0\nu\lambda_p$ and $A_0=\nu\lambda R$ in the resolvent estimate:
+
+$$
+\frac{\|B_{pj}\|_{\rm bank}}{A_0}\le\frac{Cc_0^2}{R}.
+$$
+
+Each pair costs a scale-independent endpoint allowance. A finite comparable-pair block with $J_s$ different shell indices can therefore cost $Cc_0^2J_s/R$. The estimate does not prove a uniform bound as the number of occupied scales grows. While both input shells remain strict-high, the regeneration term satisfies
+
+$$
+\frac{\|\mathcal R_{pj}\|_{\rm bank}}{A_0}
+\le\frac{Cc_0}{\nu RK}
+(\|N_p\|_\infty+\|N_j\|_\infty).
+$$
+
+This is a heat-time-weighted cubic transfer observable. It distinguishes the force already present from subsequent changes in the interacting inputs. However the shell sources include advective transport and pressure-projected interactions, and their absolute weighted sum is not yet controlled by A2 and Leray. If inclusion of a pair depends on the changing selector, every entry and exit has an endpoint cost on intervals of inclusion. An arbitrary measurable selector set cannot be handled by multiplying the identity by its indicator and dropping its boundary variation. The result is an exact finite-pair ledger, not an assertion of its global summability.
+
+### A genuine nonlinear time-interval separator
+
+The earlier L5-54 example had large negative force only at time zero. Here we extend it through a full high-frequency viscous time, controlling the actual nonlinear modes. Set $\nu=1$, retain the L5-54 fixed profile $b$, polarization $e$, low solenoidal field $f_0=\mathbb P\nabla\cdot(b^2e\otimes e)/2$ and its positive scale-one bank maximum $a_0$. Take fixed sufficiently large $R$ and small fixed $\gamma>0$. As $\lambda$ grows dyadically, let $K_h=\lambda^{5/4}$ and $\varepsilon=\lambda/K_h=\lambda^{-1/4}$. Use high-frequency variables
+
+$$
+y=K_h x,\quad s=K_h^2t,\quad u(t,x)=K_h U(s,y).
+$$
+
+Then the L5-54 data become
+
+$$
+U(0,y)=\gamma w_\varepsilon(y)+(R/a_0)\varepsilon f_0(\varepsilon y),
+\quad w_\varepsilon=\mathbb P[e\,b(\varepsilon y)\cos y_1].
+$$
+
+The heat reference $W=\gamma e^{s\Delta}w_\varepsilon$ has support in opposite caps of radius $3\varepsilon/2$ about $\pm e_1$. Write $\|\cdot\|_{\mathcal W}$ for the Fourier $L^1$ norm. In this norm, uniformly for $0\le s\le1$,
+
+$$
+\|W\|_{\mathcal W}\le C\gamma,\quad
+\|W-\gamma e^{-s}e\,b(\varepsilon y)\cos y_1\|_{\mathcal W}
+\le C\gamma\varepsilon.
+$$
+
+The projection onto the transverse plane and the heat factor each differ from their central cap values by $O(\varepsilon)$. As in L5-51, solenoidality implies $|\widehat W(k)\cdot\ell|\le3\varepsilon|\widehat W(k)|$ for either combination of signs in the caps. Therefore
+
+$$
+\|\mathbb P[(W\cdot\nabla)W]\|_{\mathcal W}
+\le C\gamma^2\varepsilon.
+$$
+
+For the actual nonlinear correction $z=U-W$, the mild equation and the heat derivative bound give, on a bootstrap interval with $\|z\|_{\mathcal W}\le\gamma$,
+
+$$
+\|z(s)\|_{\mathcal W}\le C_R\varepsilon+C\gamma^2\varepsilon
++C\gamma\int_0^s(s-r)^{-1/2}\|z(r)\|_{\mathcal W}\,dr.
+$$
+
+Choose $\gamma$ so small that the coefficient times the kernel integral on $[0,1]$ is at most one half. Taking the time supremum gives $\sup_{s\le1}\|z\|_{\mathcal W}\le C_R'\varepsilon$, strictly closing the bootstrap for small $\varepsilon$. Local classical existence and the Sobolev continuation estimate of L5-51, using the bounded velocity supremum, give an actual smooth finite-energy solution on $[0,1]$. No uniform higher Sobolev norm or spectral cap support of the correction is assumed.
+
+The physical correction has Fourier norm at most $C_R'\lambda$. Every shell above a sufficiently large fixed multiple of $\lambda$ that does not meet the high reference is therefore subthreshold. For the shells meeting the high reference, their frequency is comparable to $K_h$ and their reference amplitude at most $C\gamma K_h$. The small fixed $\gamma$ and then small $\varepsilon$ give strict subthreshold margins there as well. Consequently
+
+$$
+\Lambda(t)\le C_R\lambda\qquad (0\le t\le K_h^{-2}).
+$$
+
+Every high reference shell lies in the actual strict-high part, even though $Q(t)$ may change. Its partial LP projection has uniformly bounded Fourier symbol, so in high units the actual strict-high field is $W+z^+$ with $\|z^+\|_{\mathcal W}\le C_R\varepsilon$.
+
+### The observed force really remains destructive
+
+In high units the observed bank is at frequency $\varepsilon$, with heat factor $e^{s|k|^2}$ and support between $\varepsilon/4$ and $4\varepsilon$. Its initial response is
+
+$$
+Z_\varepsilon(0,y,r,n)=(R/a_0)\varepsilon
+(T_1(0)f_0)(\varepsilon y,r,n),
+\qquad A_\varepsilon(0)=R\varepsilon.
+$$
+
+The projected differentiated multiplier is bounded by $C\varepsilon$ in Fourier space. Since $\|U\|_{\mathcal W}\le C\gamma+C_R\varepsilon$, the compensated response satisfies $\|\partial_s Z_\varepsilon\|_{\rm bank}\le C\varepsilon\gamma^2$ for small enough $\varepsilon$. Thus it differs from its initial response by at most $C\varepsilon\gamma^2$ throughout the interval. At any maximizing label and point, with $q=Z_\varepsilon/|Z_\varepsilon|$, we obtain
+
+$$
+R\varepsilon/2\le A_\varepsilon(s)\le2R\varepsilon,\qquad
+\Re[\bar q\cdot(T_1(0)f_0)(\varepsilon y,r,n)]\ge a_0/2.
+$$
+
+Indeed $\Re(\bar q\cdot Z_\varepsilon(0))\ge A_\varepsilon(s)-C\varepsilon\gamma^2$. The lower bound therefore holds for every maximizing response, not just a fixed chosen initial maximizer. The high-reference product has the slow term $b(\varepsilon y)^2e\otimes e/2$ multiplied by $\gamma^2e^{-2s}$, and a fast term near frequency two that cannot reach the observed bank. Its Fourier product error is $O(\gamma^2\varepsilon)$ and the output derivative gives one more $\varepsilon$. Replacing the output heat-compensated symbol by its initial value costs only $O(\varepsilon^2)$ in the symbol on the slow part. Hence
+
+$$
+-T_\varepsilon(s)\mathbb P\nabla\cdot(W\otimes W)
+=-\gamma^2e^{-2s}\varepsilon (T_1(0)f_0)(\varepsilon y)
++O(\gamma^2\varepsilon^2)
+$$
+
+uniformly over the bank. Products involving the strict-high remainder $z^+$ add at most $C_R\varepsilon^2$, by the same output derivative bound and the Fourier norm product estimate. For sufficiently small $\varepsilon$ the leading force is strictly inward at every maximizing observation for the whole interval:
+
+$$
+-\Re(\bar q\cdot F_{++}^{\varepsilon})/A_\varepsilon
+\ge c\gamma^2/R.
+$$
+
+The same calculation with $z$ instead of $z^+$ gives a negative total radial derivative. The envelope stays above half its initial amplitude, so there is no claim of an actual half-crossing episode. The response can be defined on the full output-viscous window using a Leray-Hopf extension past the smooth interval; only the displayed short interval is used.
+
+Restoring physical units multiplies the force-to-amplitude ratio by $K_h^2$ and time by $K_h^{-2}$. On $I_\lambda=[0,K_h^{-2}]$,
+
+$$
+\boxed{\int_{I_\lambda}
+-\frac{\Re(\bar q\cdot F_{++})}{A}\,dt
+\ge c\gamma^2/R>0.}
+$$
+
+Meanwhile the actual selector bound gives $\int_{I_\lambda}\Lambda^2dt\le C_R\varepsilon^2\to0$, and the smooth energy identity gives
+
+$$
+\int_{I_\lambda}D\,dt\le\tfrac12\|u(0)\|_2^2
+\le C_R\lambda^{-1}+C\gamma^2\lambda^{-1/2}\to0.
+$$
+
+Cauchy–Schwarz also gives $\int_{I_\lambda}\Lambda D^{1/2}dt\to0$. These are actual budgets on actual finite-energy smooth solution intervals with fixed $R,\gamma$ and viscosity one. A universal bound of the integrated destructive relative strict-high force by a constant times the sum of those three integrated densities, with no stock term, is therefore impossible even with a uniform upper energy bound. This is a family of separate solutions and short subintervals, not infinitely repeated coherence destruction on one trajectory or a counterexample to A2. The effect may be entirely supplied by the initial high-frequency stock; the example does not require repeated regeneration.
+
+### The next conservation question
+
+The correct goal is a stock-inclusive ledger: carry initial pair credit forward across selected episodes, rather than paying the same stock again at every entry, and identify the cost of genuinely renewed destructive coherence. In the exact regeneration term $N_p$ contains lower-frequency transport that may simply translate the pair. Commuting the pair resolvent with coarse advection is the next test: isolate strain and actual triadic renewal, then determine whether the surviving term can be controlled by a common finite budget. Changing selector entries, near-active interactions and episode packing are still substantive obligations.
+
+**Support:** exact finite-pair weak-equation normal form and classical whole-space short-time nonlinear separator; [L5-55 mathematical argument](https://github.com/grandchallenge/MATHSOLVE/pull/1479). No independent certification.
+
+
+## 15. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -967,10 +1167,10 @@ The offending high wave has viscous time $K_h^{-2}$, shorter than the output vis
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Optimized envelope; summable adaptive far-low strain; strict-high pair corridor and actual snapshot obstruction outside a generic pointwise bound | Control time-integrated paired-tail replenishment and near-active stress; charge migration beyond the bank |
+| Local nonlinear interference | Optimized envelope; far-low budget; exact heat-pair stock/renewal ledger and actual short-time obstruction to a homogeneous integrated bound | Control initial stock across entries, transport-reduced regeneration and near-active stress; charge migration beyond the bank |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** derive a heat-time-weighted paired-tail evolution estimate in the uncovered strict-high frequency region. Account for replenishment by near-active interactions and changes of the selector; distinguish initial tail decay from repeated regeneration. Near-active stress, scale migration and episode packing remain open. No A2 or general regularity claim is made.
+**First executable step:** commute the heat-pair resolvent with coarse advection, separating harmless transport from genuine strain and triadic regeneration. Establish a stock-inclusive transfer estimate or a precise separator, including selector re-entry costs without repeatedly spending the same stock. Near-active stress, scale migration and episode packing remain open. No A2 or general regularity claim is made.
