@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 06 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 07 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -603,6 +603,104 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/6916
 **Reader's reconstruction:** write the eight values of $abc$ in binary input order. Delete any one value. Restore even parity by changing only the deleted value. Explain why the resulting table is quadratic, and why the original table is not. Then identify the exact additional premise needed to turn the universal rank bound into a lower bound for the original target. This is a test of the mathematical bridge, not a question of terminology.
 
 
+## VII-G. Acquiring the common residue functions
+
+**Research continuation, 6 December 2026 UTC.** The preceding universal response theorem conserves acquired rank. We now study the functions induced by the spectral quotients themselves, without asserting that one decision target forces universal interpolation.
+
+### A bank of functions, acquired once
+
+Use the common operand lift and the section from VII-E. Its feedback syndrome has dimension $e$, the projection kernel has dimension $k$, and the shared flag matrix has rank $\kappa$. Each syndrome/kernel pair determines an inactive label of weight $i$.
+
+Let $A$ indicate admissibility at the current frequency, and $B$ indicate admissibility with negative sign. The signed integer contribution is $2^i(A-2B)$. Bit $i$ equals $A$; all higher bits equal $B$, and lower bits are zero. These functions need only be acquired once.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/15-residue-acquisition.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/15-residue-acquisition.svg" alt="The admissible validity and sign combinations at weight one yield integers zero, two and negative two, with four-bit words 0000, 0010 and 1110."></a>
+  <figcaption><strong>Plate XV.</strong> Exact signed contributions at weight one. The higher bits reuse the negative-sign function.</figcaption>
+</figure>
+
+Let $N_j$ count pairs with inactive weight at most $j$, including never-admissible pairs. The common rank gives
+
+$$
+N_j\leq 2^{e+k-\kappa}\sum_{i=0}^{\min(j,\kappa)}\binom{\kappa}{i}.
+$$
+
+The syndrome selectors cost at most $S_e=\max(0,2^e-2)$ products: split each prefix indicator into its children with one multiplication. A pair of weight $i$ requires at most $2i+1$ products for its validity and sign, multiplying the selector by its inactive-coordinate literals and affine sign bit. Store those functions.
+
+Add the signed words in one fixed order, column by column, retaining earlier carries. A binary full adder has carry $ab+(a+b)c$, costing at most two products. Pairs born at plane $i$ have zero earlier bits and carries. One evaluator thus realizes all planes through $j$ with upper budget
+
+$$
+A_j=S_e+(2j+3)N_j,
+$$
+
+whose exact increment is
+
+$$
+A_j-A_{j-1}=(2j+1)(N_j-N_{j-1})+2N_j.
+$$
+
+The first term pays for newly introduced validity/sign functions; the second extends the carry network. Earlier functions pull back along nested quotient maps instead of being fitted independently. This is a constructive bound across residue levels, not yet a bound on adding an original circuit gate.
+
+### A common filtered integer algebra
+
+On any common feedback-syndrome slice use affine coordinates $w$. Write the gauged numerator as the square-free integer polynomial
+
+$$
+G(w)=\sum_S c_S w_S.
+$$
+
+An affine literal has coefficient valuation at least degree minus one (and at least zero). An affine sign character has coefficient valuation at least degree, since it is a signed product of factors $1-2w_i$. A contribution of weight $i$ is $2^i$ times $2i$ affine literals times such a sign. Its coefficient of degree $d$ has valuation at least $\max(i,d-i)$. Reducing repeated variables cannot increase degree. Adding contributions therefore preserves
+
+$$
+2^{\lceil |S|/2\rceil}\mid c_S.
+$$
+
+<figure class="scc-plate">
+  <a href="../assets/scc/16-coefficient-lattice.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/16-coefficient-lattice.svg" alt="A grid of degrees zero to eight and valuations zero to four marks precisely the admissible pairs valuation at least the ceiling of half the degree."></a>
+  <figcaption><strong>Plate XVI.</strong> Literal coefficient-capacity region. The excluded region follows from the shared circuit representation, not a statistical trend.</figcaption>
+</figure>
+
+This lattice is a subring and stable under affine substitution. If the entire numerator is divisible by $2^s$, its coefficients are also divisible by integral Möbius inversion. Write $Y=G/2^s$. Whenever its lower $p$ bits are constant on the slice, subtract their common residue and divide by $2^p$. Reducing modulo two gives the next bit, of binary degree at most $2(s+p)$. The lower-plane arithmetic is retained rather than replaced by independent fits.
+
+### Necessary demand from the dual, not the forward degree
+
+For a bent decision on $2m$ inputs, write $s=t-m$. The normalized gauged spectrum is the sign of the dual plus a common quadratic phase. Its lowest bit is one, so the next bit has degree at most $2s+2$ on every syndrome slice.
+
+Extending the slice polynomials by their selectors gives $\deg F^\star\leq e+2s+2$. The earlier ordered spectral capacity at full support gives $\kappa<5s$ for positive slack. Every syndrome requires some label of weight at most $s$, so
+
+$$
+2^e\leq\sum_{i=0}^{\min(\kappa,s)}\binom{\kappa}{i}
+\leq2^s(3/2)^\kappa.
+$$
+
+Thus $e<4s$ and
+
+$$
+\deg F^\star\leq6s+1\quad(s\geq1).
+$$
+
+At zero slack the dual is quadratic. This is an observable property of the single target's spectrum; the original circuit need not compute a dual output.
+
+Choose $m=2\ell+1$. The quadratic permutation $\pi$ fixes $z_0,w_1,\ldots,w_\ell$ and sends $z_i$ to $z_i+w_i z_{i-1}$. Its inverse substitutes $z_i=a_i+w_i z_{i-1}$ repeatedly. The decision $f(x,y)=x\cdot\pi(y)$ is cubic and bent; its dual $b\cdot\pi^{-1}(a)$ has degree $\ell+2$.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/17-inverse-chain.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/17-inverse-chain.svg" alt="Four inverse-coordinate expansions for three triangular updates show the degree-four term w3 w2 w1 a0 in the last coordinate. Multiplication by b3 gives dual degree five."></a>
+  <figcaption><strong>Plate XVII.</strong> Exact inverse-chain specimen. The fourteen-input cubic decision requires at least eight products and has an explicit ten-product construction.</figcaption>
+</figure>
+
+The dual-degree inequality yields
+
+$$
+m+\left\lceil\frac{\ell+1}{6}\right\rceil
+\leq C_\times(f)\leq m+\ell.
+$$
+
+This grows linearly beyond the elementary scalar floor $m$. The six-input specimen has exact complexity four. It is not a superlinear lower bound or a claim of general optimality.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/4df44aa0e1d4225eaa90d80b65262126afc7587a/research/SCC-001/RESIDUE_ACQUISITION_LATTICE.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/4df44aa0e1d4225eaa90d80b65262126afc7587a/research/SCC-001/residue_acquisition_replay.py) record the proof and limits. Exact CPU regression: 100 circuits, 35,306 carry-plane checks, 5,372 signed sums and integer coefficient checks each, 178 syndrome slices, 389 constant-lower-plane degree checks, 500 incremental budget checks and three full inverse-chain fixtures. No independent certification or novelty claim.
+
+**The frontier:** an original gate can change the bank of syndrome/kernel pairs and reveal many consequences of acquired factors. The evaluator does not justify charging those as independent original-gate acquisitions. We still require target-conditioned joint obligations that cannot all be discharged by a cheap change of bank.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -618,6 +716,7 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/6916
 | Common-gauge simultaneous residues | Author proof; exact regression | Exact carry law, square-root slack; reuse jump rules out constant per-gate dimension |
 | Universal joint interpolation rank law | Author proof; exact regression | Conserved rank for universal responses; no transfer to single target |
 | Local/global continuation and one-gate certificate collapse | Author proof; exact regression | Rejects bounded-coalition and raw certificate-size demand |
+| Shared residue evaluator and integer coefficient lattice | Author proof; exact regression | Shared carry budget and dual-degree slack bound; original-gate amortized law open |
 | Single-target conserved acquisition law | Open | Requires independently forced joint demand |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
@@ -628,7 +727,7 @@ These are bounded exact truth-table regressions, not formal proofs of the univer
 
 Start with Plates I and II; reconstruct the four-variable histogram in Plate III by listing the sixteen square-free monomials. Then verify the identity in Plate V and test what changes if the extra variables in Plate VII cease to be independent. A contributor can replay the exact finite fixtures with Node.js, without installing third-party packages.
 
-The next executable research step is to prove a target-to-joint-demand implication for actual shared continuations, and test any candidate against the universal interpolation prefix and one-gate certificate collapse. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
+The next executable research step is to derive target-conditioned joint obligations on the induced residue bank that cannot be cheaply discharged by changing that bank, and test them against the interpolation and reuse counterfamilies. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
 
 !!! info "Research surface authority"
     **LIVE:** [SCC-001 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309).

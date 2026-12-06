@@ -211,3 +211,36 @@ p += [line(24,319,736,319),txt(28,349,"Before: seven independent directions",23,
       txt(28,480,"All 256 tables now lie in the available span.",17,MUTED),
       txt(28,506,"Eight points exposed the conflict; one gate removed it.",19,TEAL,weight="700")]
 write("14-joint-interpolation","14","Local success and global compatibility",531,"Exact truth values of abc on eight inputs. Omitting 111 gives a seven-point request satisfied by the zero quadratic. Every other seven-point restriction is also satisfiable because every even-parity truth table is quadratic on three bits. The complete cubic has odd parity; adding (ab)c extends the dimension from seven to eight.",p)
+
+# XV: exact signed term word and reuse of a common pair of acquired functions.
+p=[txt(28,78,"Acquire the term once; reuse its bits",26,serif=True),txt(28,105,"At inactive weight i = 1, the integer contribution is 2(A − 2B).",18,MUTED)]
+for x,w,label in [(28,115,"Validity A"),(148,115,"Negative B"),(268,118,"Integer"),(391,70,"Bit 3"),(466,70,"Bit 2"),(541,70,"Bit 1"),(616,70,"Bit 0")]:
+    p += [rect(x,130,w,38,PALE,RULE,3),txt(x+w/2,154,label,16,INK,"middle",weight="700")]
+for row,(a,b,value) in enumerate([(0,0,0),(1,0,2),(1,1,-2)]):
+    y=179+row*53
+    for x,w,label in [(28,115,str(a)),(148,115,str(b)),(268,118,str(value))]:
+        p += [rect(x,y,w,44,WHITE,RULE,3),txt(x+w/2,y+28,label,22,INK,"middle")]
+    for j in range(4):
+        bit=(value>>(3-j))&1;x=391+j*75
+        p += [rect(x,y,70,44,PALE if bit else WHITE,TEAL if bit else RULE,3),txt(x+35,y+28,bit,22,TEAL if bit else MUTED,"middle")]
+p += [line(24,349,736,349),txt(28,383,"A is the first potentially nonzero bit.",22,INK,serif=True),txt(28,412,"B is reused at every higher bit. Lower bits are zero.",19,MUTED),txt(28,453,"A carry is ab + (a + b)c: two ANDs per column.",22,TEAL,serif=True),txt(28,479,"The arithmetic uses a fixed term order and stored carries.",18,MUTED)]
+write("15-residue-acquisition","15","One bank, many residue levels",505,"Exact two's-complement words modulo sixteen for one admissibility/sign pair at weight one: zero, positive two and negative two. Negative is represented by 1110. All higher bits reuse the same sign function; the carry formula is over F2.",p)
+# XVI: exact coefficient divisibility region.
+p=[txt(28,78,"Divisibility restricts interaction order",26,serif=True),txt(28,105,"Integer multilinear coefficients on one common syndrome slice.",18,MUTED)]
+for d in range(9):
+    x=166+d*60
+    p += [txt(x+25,387,d,19,INK,"middle")]
+    for v in range(5):
+        y=324-v*48;ok=v>=(d+1)//2
+        p += [rect(x,y,51,42,PALE if ok else WHITE,TEAL if ok else RULE,3),txt(x+25,y+27,"✓" if ok else "×",20,TEAL if ok else MUTED,"middle")]
+for v in range(5):
+    p += [txt(143,351-v*48,v,19,INK,"end")]
+p += [txt(28,145,"Valuation",18,MUTED),txt(435,414,"Monomial degree",18,MUTED,"middle"),line(24,433,736,433),txt(28,465,"Admissible only when valuation ≥ ceiling(degree / 2).",20,TEAL,serif=True),txt(28,491,"For example, a degree-five coefficient must be divisible by eight.",17,INK)]
+write("16-coefficient-lattice","16","The common integer lattice",516,"Exact admissibility diagram for degrees zero through eight and valuations zero through four. Each checkmark represents the necessary inequality v2(c) >= ceil(d/2); crosses are excluded, not empirical data.",p)
+# XVII: literal inverse-chain expansion, ell=3, seven-bit permutation.
+p=[txt(28,78,"A cubic decision can have a high-degree dual",25,serif=True),txt(28,105,"Three triangular updates; w₁,w₂,w₃ remain unchanged.",18,MUTED)]
+for i,(label,value) in enumerate([("z₀","a₀"),("z₁","a₁ + w₁a₀"),("z₂","a₂ + w₂a₁ + w₂w₁a₀"),("z₃","a₃ + w₃a₂ + w₃w₂a₁ + w₃w₂w₁a₀")]):
+    y=132+i*65
+    p += [rect(28,y,704,52,PALE if i==3 else WHITE,TEAL if i==3 else RULE,4),txt(46,y+33,label+" =",22,INK,serif=True),txt(140,y+33,value,22,INK,serif=True)]
+p += [line(24,406,736,406),txt(28,441,"Original decision: degree 3",21,INK,serif=True),txt(28,471,"Dual: degree 5, from b₃w₃w₂w₁a₀",22,TEAL,serif=True),txt(28,503,"14 inputs: at least 8 ANDs; an explicit construction uses 10.",18,MUTED)]
+write("17-inverse-chain","17","Dual complexity from a cheap forward map",528,"Literal expansion of the inverse permutation for ell=3. The forward decision is cubic, while the dual contains the degree-five monomial b3 w3 w2 w1 a0. The lower and upper gate bounds are eight and ten respectively.",p)
