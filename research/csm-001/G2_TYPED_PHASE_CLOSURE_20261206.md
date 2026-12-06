@@ -17,13 +17,13 @@ Weighted open networks (WP01) have the analogous linear intertwining in nonnegat
 Define the row defect
 
 $$
-\delta_a(x)=\operatorname{TV}((C'\times\mathrm{id})_*I_a(x),J_a(C(x))).
+\delta_a(x)=\mathrm{TV}((C'\times\mathrm{id})_*I_a(x),J_a(C(x))).
 $$
 
 For changing state spaces and reductions, finite common causal policies, fresh stochastic instruments and initial microscopic/reduced law discrepancy delta_0=TV(C_*P_0,Q_0), we have
 
 $$
-\operatorname{TV}(P_{\rm transcript},Q_{\rm transcript})
+\mathrm{TV}(P_{\rm transcript},Q_{\rm transcript})
 \le\min\{1,\delta_0+\mathbb E_P\sum_{i\ {\rm actual}}\delta_{a_i}(X_{i-1})\}.
 $$
 
@@ -32,8 +32,8 @@ Proof: maximally couple the retained initial states, then on a matched prefix co
 For a terminal history H and target Z, the conditional triangle identity gives
 
 $$
-\mathbb E_{H\sim P}\operatorname{TV}(P(Z|H),Q(Z|H))
-\le\min\{1,2\operatorname{TV}(P_{H,Z},Q_{H,Z})\}.
+\mathbb E_{H\sim P}\mathrm{TV}(P(Z|H),Q(Z|H))
+\le\min\{1,2\mathrm{TV}(P_{H,Z},Q_{H,Z})\}.
 $$
 
 Indeed insert the joint law with P history marginal and Q conditional, taking any Q conditional at reference-null histories. Its difference from Q in TV equals TV(P_H,Q_H), which is bounded by joint TV. This proves the expectation bound without a minimum evidence. Uniform conditioning at a prescribed rare history requires a distinct relative/evidence certificate. WP36 supplies this distinction.
@@ -74,10 +74,10 @@ $$
 The event excludes M_0=0 automatically when the inner band holds. A first sign crossing at a time with zero magnetization is also included. For any path within the event's complement, conditional label TV at each possible query is at most t epsilon/6. Couple fresh labels at common prefixes maximally, exactly as in Section 1, or charge the whole bad-path event once and then q times the good-path defect. Independence of the new sampled sites from past labels conditional on the path is essential. Thus
 
 $$
-\operatorname{TV}(P,Q)\le
+\mathrm{TV}(P,Q)\le
 \min\{1,(1+mT)b+q t\epsilon/6\},
 \quad
-\mathbb E_P\operatorname{TV}(P(Z|H),Q(Z|H))
+\mathbb E_P\mathrm{TV}(P(Z|H),Q(Z|H))
 \le \min\{1,2(1+mT)b+q t\epsilon/3\}.
 $$
 
