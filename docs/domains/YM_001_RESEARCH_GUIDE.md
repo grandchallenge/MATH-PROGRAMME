@@ -344,6 +344,122 @@ MRS lane: source histories and rooted budget → weighted and marked summability
 **First executable step:** derive the actual joint law of coarse block holonomies across two Wilson time slabs with fixed boundary convention. Compute one layer or patch by character integration, account for induced nonlocal terms, and seek local conditional influence control without the extensive plaquette penalty. No new reference models absent source correspondence, and no assumption of a gap or exponential clustering.
 
 
+## From local Wilson interactions to a physical-time information budget (December 6, 2026)
+
+!!! info "Result status: partial mathematical advance, not a mass-gap proof"
+    **Conditional on:** the finite fundamental SU(2) stationary Wilson transfer and retained invariant subgraph chart. Fixed-boundary patch calculations have their own stated conditions. **Strongest supported claim:** all bridge-conditioned midpoint innovation charges sum to at most $2/n$ times the physical-time coarse loss, and actual one-step fine coercivity can amplify without commuting spatial projections. **Not claimed:** uniform full hidden-complement coercivity, inherited-boundary control, coarse infrared gap, equivalence of the stationary chart to the assessed phase, or independent certification. **Foundation:** Haar integration, positive operators, conditional variance and the spectral theorem. **Evidence:** [interior link decimation](https://github.com/grandchallenge/MATHSOLVE/pull/1458), [overlapping patch](https://github.com/grandchallenge/MATHSOLVE/pull/1461), [nested budget](https://github.com/grandchallenge/MATHSOLVE/pull/1472), [physical-time bridge budget](https://github.com/grandchallenge/MATHSOLVE/pull/1478). Each is a protected provisional research record.
+
+### Why weak bare coupling does not eliminate information retained at a midpoint
+
+A microscopic link in four dimensions belongs to six plaquettes. For SU(2), identify a group element with a unit quaternion. Orient the six staple paths from the start of the link to its end, and set $S$ equal to their sum. Integrating out the link $U$ replaces its six Wilson factors by
+
+$$
+e^{-6\beta} Z(\beta|S|),\qquad
+Z(t)=\int_{S^3}e^{t x_0}\,d\omega(x)=\frac{2I_1(t)}t .
+$$
+
+The normalized Haar integral depends jointly on all six paths. Its log Hessian in $S$ is $\beta^2\mathrm{Cov}(U\mid S)$. At six aligned staples, the mixed curvature between the temporal pair divided by $\beta$ approaches $1/6$ as $\beta$ grows. The periodic Wilson measure has an elementary volume-uniform mean plaquette deficit of order $(1+\log\beta)/\beta$, so alignment is typical; the same rescaled mixed derivative along a common tangent perpendicular to both staples and their sum approaches $1/6$ in probability. This is not a lower bound on physical coarse leakage. Changing one staple can also concentrate two raw link conditional laws around distinct directions; their total variation distance tends to one. Thus ordinary worst-case microscopic Dobrushin contraction fails, not every possible gauge-invariant mixing argument.
+
+For adjacent eliminated links the conditional factor is no longer a product of two independent single-link integrals. In a rotated retained chart it is $\int e^{\beta V\cdot T} Z(\beta|S+V|)\,dV$, times its constant action factor. We computed an actual overlapping patch consisting of two parallel spatial links across three time slices, with all exterior links fixed to identity. This is a specified conditional boundary, not a typical sample. There are seven shared plaquettes. In weak-coupling coordinates, the rigorous finite-patch limit is a Gaussian with per-color precision six times the identity minus the ladder adjacency matrix. Conditional expectations converge as well as joint moments, by the dominated radial integrals. Retaining one loop trace at the midpoint, the matched past/future loop covariance divided by its endpoint variance tends to $93864311/1764072737856$, approximately 0.005321 percent. The complementary loop gives approximately 0.108087 percent. These are nonzero local residuals, not uniform physical-time estimates. The patch spans a vanishing physical time as the mesh decreases.
+
+### Three-time information and the exact relative loss
+
+In the stationary chart let $K$ be the normalized positive reversible physical transfer, and $P$ a coarse conditional expectation. Write $A_n=PK^nP$, $B_n=(I-P)K^nP$. Inserting the two complementary projections between the time steps gives
+
+$$
+A_{2n}-A_n^2=B_n^*B_n.
+$$
+
+The quadratic form of this discrepancy on a coarse observable is the variance of its future predictor remaining after conditioning on the coarse midpoint. The full midpoint makes past and future independent, so it is also their expected conditional covariance given the coarse midpoint. A finite test basis can underestimate the conditional predictor norm, hence overestimate leakage; it cannot certify the whole physical space. No coarse Markov property is assumed.
+
+Set $E_c=I-A_n$ and $E_f=I-QK^nQ$ on their respective sectors, with $Q=I-P$. Optimizing over fine response gives the exact effective loss $E_c-B_n^*E_f^{-1}B_n$, if $E_f$ is coercive. The goal is a strict uniform bound of the correction by a fraction of $E_c$, not a vanishing absolute interaction.
+
+For nested retained subgraphs, the conditional projections $P_j$ are nested and $J_j=P_j-P_{j-1}$ are orthogonal. Their aggregate leakage is exactly $\sum_j\|J_jK^nf\|^2$, bounded by $\langle f,E_cf\rangle$ for coarse $f$. This does not yet pay the energy-inverted band charges. Indeed if $E_j$ are the band losses, an independent comparison $E_f\succeq\eta\bigoplus_j E_j$ permits the sufficient budget $\sum_j B_j^*E_j^{-1}B_j\preceq\eta(1-\theta)E_c$, where $B_j=J_jK^nP_0$ and $\theta>0$. The original unweighted sum has no guaranteed strict margin. A newly revealed block changes both the direct predictor and the conditional law of all links still hidden; one cannot charge only the new block and ignore that redistribution.
+
+### A stationary local estimate and its limitations
+
+If two initial configurations agree on the retained subgraph and differ on $r$ hidden links, the four-point log likelihood oscillation of the one-step stationary Wilson transfer is at most $4\beta r$. Magnetic and ground-state factors cancel from this oscillation. Comparing normalized transition rows yields a strict one-step fine energy form bound with coefficient $e^{-4\beta r}/2$, uniform in total volume. It deteriorates at weak coupling. The pointwise comparison alone does not improve by iteration.
+
+We also obtained the mean plaquette deficit bound in the stationary chart itself: the top transfer eigenvalue is log-convex in inverse coupling by its positive variational characterization. Restricting a Rayleigh test vector to links within distance $\beta^{-1/2}$ of the identity bounds its log from below by minus a constant times volume times $1+\log\beta$. Differentiating the top eigenvalue gives the actual stationary spatial and temporal action expectation. Translation symmetry then gives the uniform per-plaquette bound $C(1+\log\beta)/\beta$. Typical alignment does not control arbitrary normalized states concentrated on rare events.
+
+### The bridge: separate locally created information from inherited information
+
+Condition on the full time slices immediately before and after the midpoint, denoted by $N$. The stationary three-time density is proportional to $\psi(x_-)T_1(x_-,x)T_1(x,x_+)\psi(x_+)$. At fixed $N$, the unknown ground-state endpoint weights cancel. The local midpoint law is exactly the six-staple Wilson integral, not a fitted law.
+
+For a future predictor $g=K^nf$, let $M_j$ be its conditional expectation given the spatial reveal $Z_j$, and $L_j$ its conditional expectation given both $Z_j$ and $N$. The orthogonal innovation sum satisfies
+
+$$
+\sum_j\|L_j-L_{j-1}\|^2
+\le\|g\|^2-\|Kg\|^2
+\le\frac2n\langle f,(I-K^n)f\rangle.
+$$
+
+The last inequality follows from $\lambda^{2n}(1-\lambda^2)\le 2(1-\lambda^n)/n$ for every transfer eigenvalue $\lambda\in[0,1]$. At fixed physical time $na\to T$, this cost tends to zero relative to the coarse loss. It is uniform in volume and reveal depth. But the original increments obey the exact decomposition
+
+$$
+M_j-M_{j-1}=P_j(L_j-L_{j-1})+(P_j-P_{j-1})L_{j-1}.
+$$
+
+The first contribution is the local innovation just bounded. The second is the redistribution of information inherited from the neighboring slices. It is not orthogonal to the first within a band, and it may retain the slow physical modes. Conditioning on the neighboring slices is a proof instrument, not a new definition of the physical coarse space.
+
+There is also an exact conditional rare-event estimate. For a single midpoint link, the total deficit of its six plaquettes is the sum of frustration $F=6-|S|$ and removable energy $D=|S|-U\cdot S$. The first is fixed by the neighboring environment. The second fluctuates with $U$. For $0<s<1$, the Haar integral gives
+
+$$
+\mathbb E[e^{s\beta D}\mid\text{environment}]
+\le C(1-s)^{-3/2}.
+$$
+
+This follows from the two-sided radial estimate $Z(t)\asymp e^t(1+t)^{-3/2}$. It also bounds the sum of removable energies for independent conditional link sets with no shared plaquettes. A rare bridge event of conditional probability at most $p$ can carry predictor squared norm at most $4\mathcal E_n(f)/n+2p\|g\|^2$, with $\mathcal E_n(f)=\langle f,(I-K^n)f\rangle$. The remaining norm term cannot be paid out of the physical energy solely by taking $p$ small: a rare but persistent state can have arbitrarily small physical loss. Nor does this bound control the fixed frustration $F$. We need actual energy-weighted boundary control.
+
+### Physical-time amplification: a more attainable microscopic target
+
+A better comparison uses the common probability mass of the two transition rows rather than their pointwise density ratio. A log likelihood oscillation bounded by $4\beta r$ implies common mass at least $2/(1+e^{2\beta r})$. To see why this helps, compare two independent draws from the same hidden fiber by passing through a common future configuration. Integrating the squared triangle inequality against the overlap measure gives the one-step form
+
+$$
+I-K\succeq\delta Q,\qquad
+\delta=\frac1{2(1+e^{2\beta r})}.
+$$
+
+The exponent is now $2\beta r$, rather than $4\beta r$. The projection $Q$ is the entire hidden complement of the retained subgraph, not merely a newly revealed link. This is a volume-independent estimate for fixed $r$.
+
+The earlier pointwise estimate could not be improved by iterating the kernel. But the energy-form estimate CAN be amplified. For a positive contraction $K$, put $E=I-K$. The scalar inequality $1-\lambda^n\ge n(1-\lambda)/(1+n(1-\lambda))$ and inverse order of positive operators give
+
+$$
+I-K^n\succeq nE(I+nE)^{-1}
+\succeq\frac{n\delta}{1+n\delta}Q.
+$$
+
+No commutation of $K$ and $Q$ is needed. This is the decisive difference between iterating the raw comparison and using the spectral calculus. Moreover $n(1-\lambda)\lambda^{2n}\le 1-\lambda^n$ gives
+
+$$
+\|QK^nf\|^2\le\frac{1}{n\delta}\langle f,E_cf\rangle
+$$
+
+for coarse $f$. Together the amplified fine loss and leakage estimate yield
+
+$$
+B_n^*E_f^{-1}B_n
+\preceq\frac{1+n\delta}{(n\delta)^2}E_c.
+$$
+
+If $x=n\delta>(1+\sqrt5)/2$, the right coefficient is strictly less than one. As $x$ tends to infinity the fine loss tends to one and the cross charge tends to zero. In particular a microscopic loss tending to zero more slowly than $a$ suffices at fixed positive physical time. This does not require an independent lower bound on $E_c$ for the cross estimate; an actual coarse gap remains indispensable to the full theorem.
+
+The assessed external statement [WilsonRegularity.running](https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/ChallengeSpec.lean) gives a positive slope $b$ of $\beta/\log(1/a)$, not a numeric slope. Conditional on that running law in the present fundamental stationary chart, a fixed value of $r$ yields $n\delta$ of order $a^{2br-1+o(1)}$ at fixed physical time. The sufficient estimate works when $2br<1$, deteriorates when $2br>1$, and the equality case is undecided from the slope alone. No such conclusion is established for a growing hidden complement. No assertion is made that the actual selected Wilson family satisfies the condition for a fixed number of hidden links.
+
+### What is still required?
+
+The canonical proof spine now isolates a new target: derive an actual one-step fine form bound of order $a$ or stronger on a growing retained-complement projection, or a uniform energy-relative sum for inherited boundary information. A direct conditional variance estimate under the bridge law is not automatically such a bound: it omits the variance of the conditional mean inherited from neighboring slices. We must not assume away this low-frequency contribution. Coarse infrared coercivity and phase-compatible transfer on the dense physical word domain remain distinct obligations.
+
+| Question | Answer |
+| --- | --- |
+| What is proved? | Actual local and overlapping Wilson integrals, fixed-patch limiting trace leakage, exact nested and three-time variance identities, volume-uniform stationary energy density, bridge-conditioned innovation sum, fixed-fiber overlap and noncommuting physical-time amplification. |
+| What is checked? | Exact lattice incidences, quaternion identities, rational operator and conditional covariance checks; the latest tranche includes 3,930 scalar spectral tests, 256 probability-overlap tests, 24 nested three-time tests and 32 noncommuting matrix tests. |
+| What remains open? | Full growing-block fine coercivity or inherited-boundary estimate, independent coarse infrared loss, source representation and phase bridge, positive physical mass gap. |
+| What requires external verification? | Independent proof review, full source-semantic and continuum correspondence, eventual certification. |
+
+**Working control:** a reversible four-state transfer can have a slow direction with one third of its squared norm in the coarse sector and two thirds in the fine sector. With eigenvalue $1-1/(2n^2)$, the direction survives $n$ steps. The limiting diagonal losses are $2/3$ and $1/3$, but the squared cross term is $2/9$, exhausting the Schur budget. Its bridge innovation is small. This is an abstract falsifier of a proof shortcut, not a counterexample to Wilson Yang–Mills.
+
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap reduction above. The MRS lane requires the first actual rooted source activity bridge; the Wilson lane targets the exact two-slab marginal and phase-compatible physical Gram estimate. Work against protected source locks and return an exact theorem, falsification, or named blocker.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane requires a growing-complement one-step fine form or inherited-boundary budget with physical-time amplification, independent coarse coercivity and phase-compatible physical Gram transfer. Work against protected source locks and return an exact theorem, falsification, or named blocker.
