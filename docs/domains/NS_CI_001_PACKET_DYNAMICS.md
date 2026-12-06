@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 5 December 2026 · through L5-53"
+!!! info "Research status · 6 December 2026 · through L5-54"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -840,7 +840,125 @@ The remaining mixed stress charge is not yet summable. The absolute estimate fro
 **Support:** exact weak-equation envelope dynamics and a conditional A2/Leray summability result; [Protected L5-53](https://github.com/grandchallenge/MATHSOLVE/blob/e7d09faae9c79160c2020b23ed5c89625c8f00c1/work_packages/NS_CI_R014_A2_L5_53_C2_ADAPTIVE_COHERENCE_ENVELOPE.md). No independent certification.
 
 
-## 13. What would count as success?
+## 13. L5-54: the strict-high interference gap
+
+The adaptive envelope controls far-low strain, but its residual contains interactions of frequencies above the actual dissipation selector. Those shells obey a small amplitude-to-frequency ratio. Does that automatically make their combined destructive force small? No: two high-frequency waves can interact at a much lower frequency. The following result identifies two controlled regions and a sharp obstruction to a proposed instantaneous budget estimate.
+
+### Split the strict-high pairs
+
+Write $u_p=\Delta_p u$, with $\lambda_p=2^p$ in the fixed LP partition, and $U^+=\sum_{p>Q}u_p$. For the maximizing multiplier $T$ of L5-53, define
+
+$$
+F_{++}=-T\mathbb P\nabla\cdot(U^+\otimes U^+).
+$$
+
+Its contribution to the radial derivative is $\Re(\bar q\cdot F_{++})$, with $q=Z/|Z|$. Before a half-amplitude crossing, the envelope satisfies $A\ge A_0/2=\nu\lambda R/2$. At sufficiently large normalized overshoot $R$, activation implies $\lambda\le C_*\Lambda$. Here $A=\mathcal A_\lambda$ and $D=\nu\|\nabla u\|_2^2$.
+
+Choose $K\ge C_1\max(\lambda,\Lambda)$ with a fixed sufficiently large $C_1$. Split the pairs in the tensor product into those whose two shell frequencies are at most $K$, and those with at least one greater than $K$. Because $T$ outputs only frequencies between $\lambda/4$ and $4\lambda$, a remote pair can contribute only when its constituent frequencies are comparable within a fixed number of dyadic shells. Otherwise their sum has magnitude much larger than $4\lambda$. This is an exact Fourier-support restriction, not a probabilistic cancellation hypothesis.
+
+For the first group, strict-high threshold control and geometric summation give
+
+$$
+\|F_{++}^{\le K}\|_\infty
+\le C\lambda\left(\sum_{Q<p,\ \lambda_p\le K}c_0\nu\lambda_p\right)^2
+\le Cc_0^2\nu^2\lambda K^2.
+$$
+
+Here the projected tensor-divergence kernel has integral norm at most $C\lambda$. For the remote group use its supremum bound $C\lambda^4$, the product estimate in $L^1$, and the finite number of comparable partners. With $d$ a fixed shell-distance constant, $2\|u_p\|_2\|u_j\|_2\le\|u_p\|_2^2+\|u_j\|_2^2$ for each pair $|p-j|\le d$. Hence Plancherel and finite overlap yield
+
+$$
+\|F_{++}^{>K}\|_\infty
+\le C\lambda^4\sum_{\lambda_p\ge cK}\|u_p\|_2^2
+\le C\lambda^4 K^{-2}\|\nabla u\|_2^2.
+$$
+
+The product sums are justified by $L^2$ convergence of the LP velocity and continuity of the output kernel on $L^1$ tensors. No differentiation of $Q$ is involved. Division by the surviving amplitude gives
+
+$$
+\boxed{\frac{|\Re(\bar q\cdot F_{++})|}{A}
+\le C\left(\frac{c_0^2\nu K^2}{R}
++\frac{\lambda^3D}{\nu^2RK^2}\right).}
+$$
+
+Taking $K=C_2\sqrt R\,\Lambda$ bounds the first group by $C\nu\Lambda^2$. The second is then at most $C\lambda^3D/(\nu^2R^2\Lambda^2)$. Thus, in fixed reference frequency units, a sufficient corridor for the whole strict-high contribution to be covered by the common A2 and Leray budgets is
+
+$$
+R^2\Lambda^2\ge\lambda^3.
+$$
+
+A fixed reference wavenumber may be inserted to homogenize the units. This condition is sufficient, not necessary; activation alone does not imply it. Without the corridor, the near-selector pairs up to order $\sqrt R\,\Lambda$ are controlled by A2, and the very remote pairs above order $\lambda^{3/2}/\sqrt R$ by dissipation (subject to the fixed support constants and remote separation). There can be a gap between the two. For a disjoint collection of episodes within the corridor the integrated strict-high term is bounded by $C(\nu\int\Lambda^2+\nu^{-2}\int D)$. This does not control pairs with an active factor. To combine with L5-53, reduce its instantaneous far-low cutoff if necessary so that its support does not overlap strict-high shells, or expand the original stress first; this avoids counting the same tensor contribution twice.
+
+### Actual smooth initial data expose the gap
+
+Set $\nu=1$. First work in dimensionless coordinates $y$ at output frequency one. Let $e=e_2$, and let $b$ be real Schwartz with a nonnegative even smooth Fourier transform positive on the unit ball and zero outside radius $3/2$. Define the solenoidal field
+
+$$
+f_0=\tfrac12\mathbb P\nabla\cdot(b^2 e\otimes e).
+$$
+
+Its spectrum lies in the ball of radius three, and it belongs to every Sobolev space $H^m$ and to Fourier $L^1$. The Fourier transform of $b^2$ is positive inside radius two, so the symbol proportional to $ik_2\mathbb P_k e$ is nonzero on an open part of the unit annulus. Spherical cap averaging shows that the initial scale-one bank maximum $a_0$ of $f_0$ is positive.
+
+For $\ell$ large, take
+
+$$
+w_\ell(y)=\mathbb P[e\,b(y)\cos(\ell y_1)].
+$$
+
+The Fourier support is concentrated in two balls of fixed radius about opposite wavevectors $\pm\ell e_1$. On either ball $\mathbb P_k e=e+O(\ell^{-1})$, so the Fourier $L^1$ difference from the unprojected modulated wave is at most $C/\ell$. The corresponding norms of $w_\ell$ in Fourier $L^1$ and $L^2$ are bounded, and its gradient norm is at most $C\ell$. The product of the unprojected wave with itself includes
+
+$$
+\tfrac12 b^2e\otimes e\,(1+\cos(2\ell y_1)).
+$$
+
+The second term is outside the output bank; the first survives at low frequencies. Product convolution and the bounded differentiated projected output symbol therefore give, uniformly over the initial bank and space,
+
+$$
+-T\mathbb P\nabla\cdot(w_\ell\otimes w_\ell)=-Tf_0+O(\ell^{-1}).
+$$
+
+This is a signed force, not merely an absolute size estimate.
+
+Let $\lambda$ grow through dyadic values, $\ell=\lambda^{1/4}$ and $K_h=\lambda\ell=\lambda^{5/4}$. For fixed sufficiently large $R$ and fixed sufficiently small $\gamma>0$ take the actual initial velocity
+
+$$
+u(0,x)=\frac{R}{a_0}\lambda f_0(\lambda x)
++\gamma K_h w_\ell(\lambda x).
+$$
+
+The field is real, divergence-free and smooth of finite energy. Every LP block meeting the high packet has frequency comparable to $K_h$ and amplitude at most $C\gamma K_h$; taking $\gamma$ small places every such block strictly below its own viscous threshold. Above a fixed multiple of $\lambda$, all other blocks vanish. The low component alone is read by the bank and $A_0=R\lambda$, so activation implies $c\lambda\le\Lambda(0)\le C\lambda$. The entire high packet therefore belongs to the strict-high field. Its cross product with the strict-high portion of the low component cannot reach the bank by Fourier support. The low strict-high self-stress is at most $C_R\lambda^3$.
+
+At every maximizing initial response the leading high-pair force is opposite to that response. The exact calculation gives
+
+$$
+\Re(\bar q\cdot F_{++})
+=-\gamma^2 K_h^2\lambda a_0
++O(\gamma^2 K_h^2\lambda/\ell)+O_R(\lambda^3).
+$$
+
+Thus, for large enough $\lambda$ at fixed $R,\gamma$,
+
+$$
+-\Re(\bar q\cdot F_{++})/A_0\ge c_{R,\gamma,b}\lambda^{5/2}.
+$$
+
+At the same time the disjoint Fourier supports and physical rescaling give
+
+$$
+\|u(0)\|_2^2\le C_R\lambda^{-1}+C\gamma^2\lambda^{-1/2},
+\qquad
+D(0)\le C_R\lambda+C\gamma^2\lambda^2.
+$$
+
+The three common densities $\Lambda^2$, $D$ and $\Lambda D^{1/2}$ are all at most order $\lambda^2$. Consequently no uniform instantaneous bound on the whole destructive relative strict-high force by a constant times their sum can hold, even for fixed overshoot and bounded energy, and even at every optimizing bank observation. Classical local existence supplies an actual unforced whole-space trajectory for each initial field. This is an **initial-snapshot obstruction**, not a trajectory with divergent time-integrated stress and not a counterexample to A2. No persistence of the selector or the high packet is assumed.
+
+### The temporal opportunity
+
+The offending high wave has viscous time $K_h^{-2}$, shorter than the output viscous time $\lambda^{-2}$. Its relative force scales as $K_h^2/R$; multiplying by its own viscous time gives a scale of order $1/R$. This is a dimensional comparison, not a theorem bounding the time integral for the actual nonlinear solution. A nonlinear interaction may regenerate the high packet, or change its signed alignment with the observed response. The new question is whether the decay of a remote pair can be charged once and regeneration must pay a further cost. Neither the instantaneous budgets nor the earlier conservative shell ledger prove this. The next tranche must use actual time evolution and replenishment.
+
+**Support:** exact LP and kernel estimates and an explicit whole-space smooth initial-data construction; [L5-54 mathematical argument](https://github.com/grandchallenge/MATHSOLVE/pull/1471). No independent certification.
+
+
+## 14. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -849,10 +967,10 @@ The remaining mixed stress charge is not yet summable. The absolute estimate fro
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Optimized complex bank radial identity; adaptive far-low relative strain summable under A2 and Leray | Control signed mixed radial stress, near-active and strict-high paired tails; charge migration beyond the bank |
+| Local nonlinear interference | Optimized envelope; summable adaptive far-low strain; strict-high pair corridor and actual snapshot obstruction outside a generic pointwise bound | Control time-integrated paired-tail replenishment and near-active stress; charge migration beyond the bank |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** split the remaining mixed radial stress into near-active interactions and paired strict-high tails using the actual selector. Derive a summable signed loss or scale-transfer estimate, accounting for the shrinking intermediate cutoff and migration outside the bank. Episode selection and packing remain open. No A2 or general regularity claim is made.
+**First executable step:** derive a heat-time-weighted paired-tail evolution estimate in the uncovered strict-high frequency region. Account for replenishment by near-active interactions and changes of the selector; distinguish initial tail decay from repeated regeneration. Near-active stress, scale migration and episode packing remain open. No A2 or general regularity claim is made.
