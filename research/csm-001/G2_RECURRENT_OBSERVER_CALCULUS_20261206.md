@@ -94,16 +94,16 @@ Adaptive acquisition yields a strict exact gain of 73096/18457600 over fixed sen
 
 ### 5.3 Supervised calibration experiment
 
-For the uniform case in 5.1, sample each of 60 physical transition rows and 60 sensor rows independently from its exact categorical distribution with equal row sample sizes (dummy and deterministic magnitude rows are included). For each sample size use NumPy default_rng seeds 0 through 23. Synthesize the globally optimal finite deterministic controller under the empirical rows, then evaluate its true expected loss exactly using the original rational kernels, not a noisy rollout. Compare against the known-model optimum. This is a synthetic fully labelled generative calibration experiment, not online partial-observation learning or empirical physics.
+For the uniform case in 5.1, sample each of 60 physical transition rows and 60 sensor rows independently from its exact categorical distribution with equal row sample sizes (dummy and deterministic magnitude rows are included). For each sample size use Python standard-library Random seeds 0 through 23 with exact integer categorical draws. Synthesize the globally optimal finite deterministic controller under the empirical rows, then evaluate its true expected loss exactly using the original rational kernels, not a noisy rollout. Compare against the known-model optimum. This is a synthetic fully labelled generative calibration experiment, not online partial-observation learning or empirical physics.
 
 | Samples per row | Mean true regret | Seeds attaining known optimum / 24 | Maximum regret |
 | ---: | ---: | ---: | ---: |
-| 16 | 0.038472137 | 5 | 0.181689453 |
-| 64 | 0.018191630 | 12 | 0.074133301 |
-| 256 | 0.007830811 | 19 | 0.048266602 |
-| 1024 | 0.002654521 | 22 | 0.048266602 |
+| 16 | 0.046947797 | 3 | 0.181689453 |
+| 64 | 0.020481300 | 8 | 0.048266602 |
+| 256 | 0.005451775 | 20 | 0.048266602 |
+| 1024 | 0.008044434 | 20 | 0.048266602 |
 
-The measured means decrease in this fixed seed cohort, not a universal monotonicity claim. No statistical generalization from 24 seeds is asserted; the uniform model-error bound is separate.
+The larger calibration sizes substantially reduce regret relative to 16 draws in this fixed cohort, but the 1024-draw mean exceeds the 256-draw mean. The portable sampler supersedes a local NumPy cohort after the protected dependency-free test environment exposed the unavailable NumPy dependency. No monotonicity claim is made. No statistical generalization from 24 seeds is asserted; the uniform model-error bound is separate.
 
 ## 6. Boundary and next work
 

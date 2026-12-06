@@ -279,3 +279,24 @@ p += [txt(28,458,"Binary rank = 8",23,INK,serif=True),line(397,130,397,466),
       line(24,479,736,479),txt(28,513,"Independent residuals need not be independently acquired.",22,INK,serif=True)]
 write("19-contextual-acquisition","19","Decision versus materialization",540,
       "Literal identity truth table for equality on two three-bit strings, with eight independent residuals. The selected decision costs two ANDs; a materialized basis costs four. The general counts are n minus one and two to the n minus n minus one.",p)
+
+# XX: exact integer size-depth intervals, not fitted curves.
+p=[txt(28,78,"The cost of shallow interaction",26,serif=True),
+   txt(28,105,"Equality of two 16-bit strings; local functions are free.",18,MUTED)]
+p += [txt(28,145,"Mixed depth",17,MUTED),
+      txt(292,145,"Necessary",17,MUTED,"end"),
+      txt(471,145,"Sufficient",17,MUTED,"end"),
+      txt(704,145,"Status",17,MUTED,"end")]
+for d,lo,hi in [(1,32767,32767),(2,181,255),(3,18,31),(4,8,15)]:
+    y=161+(d-1)*61
+    p += [rect(24,y,712,52,PALE if d==1 else WHITE,RULE,3),
+          txt(48,y+33,d,23,INK),
+          txt(292,y+33,f"{lo:,}",23,INK,"end"),
+          txt(471,y+33,f"{hi:,}",23,TEAL,"end"),
+          txt(704,y+32,"Exact optimum" if d==1 else "Bounded interval",17,TEAL if d==1 else MUTED,"end")]
+p += [line(24,416,736,416),
+      txt(28,452,"The target has not changed.",25,INK,serif=True),
+      txt(28,483,"Greater depth permits more reuse of acquired relationships.",19,MUTED),
+      txt(28,512,"Without the depth restriction, equality needs only 15 ANDs.",18,TEAL)]
+write("20-mixed-depth-capacity","20","Size versus mixed depth",540,
+      "Exact integer lower and constructive upper bounds for equality of two sixteen-bit strings at mixed depths one through four: 32767 to 32767, 181 to 255, 18 to 31, and 8 to 15. The depth-one interval is exact; the other optima are not determined. Local functions are free.",p)
