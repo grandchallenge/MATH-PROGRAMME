@@ -537,6 +537,77 @@ def bounded_research_handoff_not_applicable(
     return True
 
 
+# Bounded CM proof candidates may contain a research note and public exposition.
+# This is negative applicability only, not a mathematical approval class.
+CM_FORMAL_SOURCE = re.compile(
+    r"fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM4P3CM[A-Za-z0-9]+[.]lean"
+)
+CM_RESEARCH_NOTE = re.compile(r"research/cm/CM_[A-Z0-9_]+_[0-9]{3}[.]md")
+CM_READER_PAGE = "docs/CONDENSED_MATHEMATICS_FOR_THE_PERPLEXED.md"
+
+
+def bounded_cm_research_not_applicable(pr: dict, files: list[dict], head: str) -> bool:
+    """Recognize new CM proof modules with their research narrative.
+
+    Never certify content, recognize a specialist receipt, authorize admission,
+    or change required checks. Unknown or protected companions fail closed.
+    """
+    verify_specialist_envelope(pr, files, head)
+    seen: set[str] = set()
+    modules = notes = 0
+    for row in files:
+        if not isinstance(row, dict):
+            return False
+        path = row.get("filename")
+        if (not isinstance(path, str) or path in seen or protected_path(path)
+                or row.get("previous_filename") is not None
+                or not re.fullmatch(r"[0-9a-f]{40}", str(row.get("sha") or ""))):
+            return False
+        if CM_FORMAL_SOURCE.fullmatch(path) and row.get("status") == "added":
+            modules += 1
+        elif (CM_RESEARCH_NOTE.fullmatch(path) and row.get("status") == "added"
+              and not OPERATIVE_DOCUMENT_ROLE.search(Path(path).stem)):
+            notes += 1
+        elif path == CM_READER_PAGE and row.get("status") == "modified":
+            pass
+        else:
+            return False
+        seen.add(path)
+    return modules > 0 and notes == 1
+
+
+def report_cm_research_not_applicable(head: str, files: list[dict]) -> None:
+    record = {
+        "record_type": "GCL_CM_RESEARCH_SPECIALIST_ROUTING/1",
+        "candidate_head": head,
+        "file_count": len(files),
+        "formal_lane": "cmdg-cm4-p3",
+        "disposition": "NOT_APPLICABLE_NO_APPROVAL",
+        "specialist_domain": "MATHEMATICAL",
+        "specialist_review": "PENDING_BEFORE_CLAIM_PROMOTION",
+        "review_posted": False,
+        "app_approval": False,
+        "semantic_review_validated": False,
+        "mathematical_certification": False,
+        "claim_promotion": False,
+        "admission_granted": False,
+        "protected_checks_waived": False,
+    }
+    message = (
+        "CM research source and narrative: App abstains; no automated "
+        "approval or certification. Specialist review before claim promotion "
+        "and existing protected checks and merge queue remain binding."
+    )
+    print("::notice title=CM research specialist routing::" + message)
+    print(json.dumps(record, sort_keys=True))
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as out:
+            out.write("### CM research — delegated review not applicable\n\n"
+                      + message + "\n\n" + json.dumps(record, indent=2, sort_keys=True)
+                      + "\n")
+
+
 def report_research_handoff_not_applicable(head: str, files: list[dict]) -> None:
     """Refer mathematical claims for specialist review; post NO approval."""
     record = {
@@ -921,6 +992,18 @@ def main() -> int:
                     "research handoff changed during specialist routing"
                 )
             report_research_handoff_not_applicable(head, files)
+            return 0
+        if bounded_cm_research_not_applicable(pr, files, head):
+            # Read metadata and pinned blobs only; never execute candidate code.
+            for row in files:
+                _, blob = fetch_exact_file(prefix, row["filename"], head, read_token)
+                if blob != row["sha"]:
+                    raise RoutineReviewError("CM research blob does not match exact head")
+            current = api("GET", f"{prefix}/pulls/{number}", token=read_token)
+            if (current.get("base", {}).get("sha") != pr.get("base", {}).get("sha")
+                    or not bounded_cm_research_not_applicable(current, files, head)):
+                raise RoutineReviewError("CM research candidate changed during abstention")
+            report_cm_research_not_applicable(head, files)
             return 0
         evidence = exact_specialist_disposition(
             pr, files, head, read_token=read_token,

@@ -1305,3 +1305,115 @@ class RhDocumentaryReviewReadbackTests(unittest.TestCase):
                                     self.assertEqual(mod.main(),0)
                                 specialist.assert_not_called()
                 self.assertEqual(len(reads),4)
+
+
+class CMResearchRoutingTests(unittest.TestCase):
+    def setUp(self):
+        self.head = "a" * 40
+        self.base = "b" * 40
+        root = "fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM4P3CM"
+        self.files = [
+            {"filename": root + name + ".lean", "status": "added", "sha": "c"*40}
+            for name in ("IntegerMatrix", "KernelLeftExact", "MatrixAnalyticLifts",
+                         "RealMatrixKernel", "TopologicalKernel")
+        ] + [
+            {"filename": "research/cm/CM_KERNEL_GEOMETRY_004.md",
+             "status": "added", "sha": "d"*40},
+            {"filename": mod.CM_READER_PAGE, "status": "modified", "sha": "e"*40},
+        ]
+        self.pr = {"state": "open", "draft": False, "changed_files": len(self.files),
+                   "head": {"sha": self.head, "repo": {"full_name": mod.REPOSITORY}},
+                   "base": {"ref": "main", "sha": self.base},
+                   "user": {"login": "fyremael"}}
+
+    def eligible(self, files):
+        return mod.bounded_cm_research_not_applicable(
+            {**self.pr, "changed_files": len(files)}, files, self.head)
+
+    def test_actual_cm_manifest_and_successor_shapes(self):
+        self.assertTrue(self.eligible(self.files))
+        root = "fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM4P3CM"
+        for module, note in (
+            ("KernelCokernelExt", "CM_KERNEL_COKERNEL_EXT_004"),
+            ("FiniteKernelRectangle", "CM_FINITE_KERNEL_RECTANGLE_005"),
+            ("KernelExtAllDegrees", "CM_KERNEL_EXT_ALL_DEGREES_006"),
+        ):
+            self.assertTrue(self.eligible([
+                {"filename": root + module + ".lean", "status": "added", "sha": "a"*40},
+                {"filename": "research/cm/" + note + ".md", "status": "added", "sha": "b"*40},
+            ]))
+
+    def test_unknown_protected_and_cross_domain_files_still_fail(self):
+        for path in ("ci/agent_routine_review.py", ".github/workflows/test.yml",
+                     "governance/cmdg_condensed_cm4_p3_001.json",
+                     "research/cm/CM_POLICY_004.md", "research/other/NOTE.md",
+                     "research/cm/CM_TEST_004.py", "docs/PROGRAMME_CHARTER.md",
+                     "fixtures/formal/OTHER/Other.lean", "research/cm/../CM_TEST_004.md"):
+            with self.subTest(path=path):
+                self.assertFalse(self.eligible(self.files + [
+                    {"filename": path, "status": "added", "sha": "f"*40}
+                ]))
+        self.assertFalse(self.eligible(self.files[:5]))
+        self.assertFalse(self.eligible(self.files[5:]))
+        self.assertFalse(self.eligible(self.files + [self.files[0]]))
+        for mutation in ({"status": "removed"}, {"status": "modified"},
+                         {"previous_filename": "governance/receipt.json"},
+                         {"sha": "bad"}):
+            self.assertFalse(self.eligible([{**self.files[0], **mutation}, *self.files[1:]]))
+
+    def test_exact_envelope_fails_closed(self):
+        for mutation in ({"draft": True}, {"state": "closed"}, {"changed_files": 8},
+                         {"user": {"login": mod.APP_REVIEWER}},
+                         {"base": {"ref": "develop", "sha": self.base}}):
+            with self.assertRaises(mod.RoutineReviewError):
+                mod.bounded_cm_research_not_applicable(
+                    {**self.pr, **mutation}, self.files, self.head)
+        with self.assertRaises(mod.RoutineReviewError):
+            mod.bounded_cm_research_not_applicable(self.pr, self.files, "f"*40)
+
+    def test_runtime_no_approval_and_stale_evidence(self):
+        import io
+        from contextlib import redirect_stdout
+        for hostile in ("", "blob", "head", "base"):
+            with self.subTest(hostile=hostile), tempfile.TemporaryDirectory() as tmp:
+                event = Path(tmp) / "event.json"
+                event.write_text(json.dumps({"inputs": {"pr_number": 3984}}))
+                requests = []
+                def api(method, path, *, token, payload=None):
+                    self.assertEqual(method, "GET")
+                    requests.append(path)
+                    if path.endswith("/files?per_page=100"):
+                        return copy.deepcopy(self.files)
+                    self.assertTrue(path.endswith("/pulls/3984"))
+                    pr = copy.deepcopy(self.pr)
+                    if len(requests) > 2 and hostile in ("head", "base"):
+                        pr[hostile]["sha"] = "f"*40
+                    return pr
+                def fetch(prefix, path, revision, token):
+                    self.assertEqual(revision, self.head)
+                    blob = next(row["sha"] for row in self.files if row["filename"] == path)
+                    return b"candidate data", "f"*40 if hostile == "blob" else blob
+                with patch.dict(os.environ, {"GITHUB_EVENT_PATH": str(event),
+                                             "GITHUB_EVENT_NAME": "workflow_dispatch",
+                                             "GITHUB_TOKEN": "read-only",
+                                             "GITHUB_STEP_SUMMARY": ""}), \
+                     patch.object(mod, "api", side_effect=api), \
+                     patch.object(mod, "fetch_exact_file", side_effect=fetch), \
+                     patch.object(mod, "exact_specialist_disposition") as specialist, \
+                     patch.object(mod, "required_contexts_green") as gate, \
+                     redirect_stdout(io.StringIO()) as stdout:
+                    if hostile:
+                        with self.assertRaises(mod.RoutineReviewError):
+                            mod.main()
+                        self.assertNotIn("NOT_APPLICABLE_NO_APPROVAL", stdout.getvalue())
+                    else:
+                        self.assertEqual(mod.main(), 0)
+                        for text in ("NOT_APPLICABLE_NO_APPROVAL", self.head,
+                                     '"app_approval": false',
+                                     '"mathematical_certification": false',
+                                     '"protected_checks_waived": false',
+                                     '"admission_granted": false',
+                                     "PENDING_BEFORE_CLAIM_PROMOTION"):
+                            self.assertIn(text, stdout.getvalue())
+                    specialist.assert_not_called()
+                    gate.assert_not_called()
