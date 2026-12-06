@@ -7,7 +7,7 @@
 
 ## 1. Status
 
-For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class), then [Section 12: canonical periods, the local class and the tame multiplier](#12-canonical-periods-the-local-class-and-the-tame-multiplier) and [Section 13: the ordinary center and the integral saturation test](#13-the-ordinary-center-and-the-integral-saturation-test), then [Section 14: residual localization for 53a1](#14-residual-localization-an-exact-cubic-field-proof-for-53a1) and [Section 15: direct integral Kato normalization and the primitive sign input](#15-direct-integral-kato-normalization-and-the-primitive-sign-input), then [Section 16: a finite-character residual witness](#16-a-finite-character-residual-witness-at-the-first-real-quadratic-layer) and [Section 17: auditing the actual integral comparison and Euler-system input](#17-auditing-the-actual-integral-comparison-and-euler-system-input), then [Section 18: a degree-four witness by a finite norm identity](#18-a-degree-four-witness-by-a-finite-norm-identity) and [Section 19: the degree-four witness on the original Euler-system tower](#19-the-degree-four-witness-on-the-original-euler-system-tower). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
+For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class), then [Section 12: canonical periods, the local class and the tame multiplier](#12-canonical-periods-the-local-class-and-the-tame-multiplier) and [Section 13: the ordinary center and the integral saturation test](#13-the-ordinary-center-and-the-integral-saturation-test), then [Section 14: residual localization for 53a1](#14-residual-localization-an-exact-cubic-field-proof-for-53a1) and [Section 15: direct integral Kato normalization and the primitive sign input](#15-direct-integral-kato-normalization-and-the-primitive-sign-input), then [Section 16: a finite-character residual witness](#16-a-finite-character-residual-witness-at-the-first-real-quadratic-layer) and [Section 17: auditing the actual integral comparison and Euler-system input](#17-auditing-the-actual-integral-comparison-and-euler-system-input), then [Section 18: a degree-four witness by a finite norm identity](#18-a-degree-four-witness-by-a-finite-norm-identity) and [Section 19: the degree-four witness on the original Euler-system tower](#19-the-degree-four-witness-on-the-original-euler-system-tower), then [Section 20: the actual integral period and local logarithm](#20-the-actual-integral-period-and-local-logarithm). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
 
 The Birch–Swinnerton-Dyer conjecture remains open. WP00–WP04 have normalized the source and statement lattice, built false-proof and theorem ledgers, audited computational/formal substrate, and selected restricted target `BSD-R2-A1`. That target remains unproved.
 
@@ -1218,3 +1218,115 @@ The conclusion concerns this exact chosen family on this curve. A different hist
 **Proved within the reconstruction:** the exact four-path calculation, residual relative norm identity, original-tower conductor construction and corestriction compatibility, and conditional selected-instance implication. **Checked:** Kato's printed original formula, the rank-one BSS definition and canonical Selmer/tower hypotheses, and the exact arithmetic replay. **Open:** material source adjudication of the actual period, integral lattice and local adjunction, then the governed selected 53a1 disposition. **External verification:** actual specialist evidence, not multiplication of reviewer identities. Current GCL staffing permits same-system role-separated read-only logical passes; those passes do not certify mathematical truth.
 
 Sources: [Kato (2004), §§5.5, 8.1–12, 12.5, 13.3, 13.10](https://www.numdam.org/item/AST_2004__295__117_0.pdf); [Burns–Sakamoto–Sano II, arXiv:1805.08448v1, pp36–38](https://arxiv.org/pdf/1805.08448v1); [protected reconstruction and replay](https://github.com/grandchallenge/MATHSOLVE/pull/1470). Continue the exact source review through [MATHFORGE #239](https://github.com/grandchallenge/MATHFORGE/issues/239) and research through [MATHSOLVE #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
+
+## 20. The actual integral period and local logarithm
+
+!!! info "Result status — 6 December 2026"
+    **Qualified source reconstruction, not independent source adjudication.** [MATHFORGE #703](https://github.com/grandchallenge/MATHFORGE/pull/703) preserves the [exact comparison](https://github.com/grandchallenge/MATHFORGE/blob/91a2a26ddedb755acfdf98b45afc2ffe21cb6c55/sources/BSD-001/R5_RES_P2_53A1_EXACT_PERIOD_ADJUNCTION.md) and executable formal-logarithm calculation. The period ratio and the local pairing are now explicit, including the differential scalar and the possibly even modular degree. Material specialist source-semantic adjudication and the selected R5 instance remain outstanding.
+
+### Keep the two modular scalars separate
+
+Let $q:X_1(53)\to E$ be the parametrization through the optimal curve at level 53, followed by the odd isogeny of protected WP58A. The pullback of the minimal Néron differential is
+
+$$
+q^*\omega_E=C\omega_f,\qquad D=\deg(q),
+\qquad \omega_f=2\pi i f(z)\,dz.
+$$
+
+The differential scalar $C$ is odd by WP58A, which uses the semistable Manin theorem and the odd-degree isogeny argument. The modular degree $D$ may be even. They are not interchangeable.
+
+As in Section 17, choose an odd integer $m$ annihilating all cusp images and let $b=[m]q$. This is a genuine map of pairs to the elliptic curve with its origin. The map on relative homology, transported by Poincare duality and divided by the odd integer $m$, defines the integral comparison $P=m^{-1}b_*$ on cohomology. Manin path lifting and optimality give the entire actual elliptic lattice as its image.
+
+There is a more direct way to see why this comparison factors through Kato's rational newform quotient. Pair the image of any relative path with the elliptic holomorphic differential and its conjugate. Both functionals are integrations of the pullback eigenform or its conjugate. Hecke correspondences act on these integrals by the eigenvalues of the newform. Under Poincare duality this is precisely the defining Hecke relation of Kato's quotient. Since the two functionals separate elliptic homology, the comparison kills the required relations. This avoids assuming that a rational boundary splitting is annihilated merely because the cusp images coincide.
+
+On differential classes, trace composed with pullback is multiplication by the degree. Therefore
+
+$$
+P\omega_f=(D/C)\omega_E.
+$$
+
+The same comparison transports the Betti period and the actual de Rham class; the factor $D/C$ is not assumed to be a unit and is not inserted a second time as a normalization of the input.
+
+### Compute the conjugation lattice directly
+
+The complex period lattice of the actual elliptic curve is stable under conjugation. Let $\Omega$ generate its positive real sublattice, and complete it to an integral basis $(\Omega,v)$ with $v$ in the upper half-plane. Then the conjugate of $v$ has the form $k\Omega-v$ for an integer $k$.
+
+Complex conjugation acts nontrivially on the residual two-torsion representation, so $k$ is odd. Shifting $v$ by an integral multiple of $\Omega$ makes $k=1$. The two periods $v,\overline v$ now form an integral basis and both have real part $\Omega/2$. The dual cohomology basis is also exchanged by conjugation.
+
+The rational plus projection of the Néron period has coordinates $(\Omega/2,\Omega/2)$. A nonfixed residual input $\gamma$ with coordinates $(x,y)$ has rational plus projection $((x+y)/2,(x+y)/2)$. Its coordinate sum is odd, and the exact ratio is $(x+y)/\Omega$. These are rational Betti projections; no division by 2 of an integral Galois cohomology class is used.
+
+The actual real path functional obtained by integrating the differential and dividing by $\Omega/2$ is a rational multiple $\eta$ of the exact primitive Manin vector of Section 16. Its values span the full 2-adic integer lattice because the relative comparison is surjective and the real functional is primitive. The Manin vector has integer gcd one. Thus $\eta$ is a 2-adic unit.
+
+The conductor-8 character sum of the four Manin values equals 4, and the Gauss sum is $2\sqrt2$. The exact Fourier identity, using the pullback differential scalar, gives
+
+$$
+\frac{L(E,\chi_8,1)}{\Omega}
+=\pm\frac{\eta}{C\sqrt2}.
+$$
+
+This is why the differential scalar must be retained until its oddness is justified. The modular degree disappears through the common comparison, whereas the differential scalar remains in this Fourier identity.
+
+### The unaveraged finite character measurement
+
+Kato's Theorem 12.5(1), transported through $P$ and twisted by the compatible roots of unity, gives the unaveraged character sum. Write $K=\mathbb Q_2(\sqrt2)$ and $x\omega_E$ for the resulting dual-exponential value after corestriction to the first real layer. The trivial character gives trace zero. The nontrivial quadratic character gives the value above multiplied by the odd input coordinate sum. Consequently
+
+$$
+x+\sigma(x)=0,\qquad
+x-\sigma(x)=\frac{u}{\sqrt2},
+\qquad x=\frac{u}{2\sqrt2},\quad u\in\mathbb Z_2^\times.
+$$
+
+The trace here is not the average. Berger's Proposition II.5 identifies Kato's ordinary cyclotomic-logarithm definition with the Bloch-Kato dual exponential over any finite local field for a de Rham representation. The projection formula makes corestriction compatible with this logarithm-cup definition. On the de Rham invariant space the operation is field trace.
+
+The actual Weil pairing uses the principal polarization of the elliptic curve. The de Rham pairing is evaluation of the invariant differential on the tangent vector. In local coordinates this follows from the residue pairing: the first-order displacement of the origin by tangent vector $v$ has a principal part $\pm v/t$, whose residue against $\omega=h(t)\,dt$ is $\pm v h(0)$. This is evaluation, not twice evaluation. The only sign ambiguity is cup-product orientation, which cannot change parity.
+
+### Compute the logarithm of an actual point
+
+For the model $y^2+xy+y=x^3-x^2$, introduce the formal coordinates $t=-x/y$ and $w=-1/y$. The equation becomes
+
+$$
+w=t^3+(t-t^2)w+w^2.
+$$
+
+It determines a unique formal series beginning in degree three. Implicit differentiation gives the invariant differential exactly:
+
+$$
+\omega_E=\frac{dt}{1-t+t^2-2w(t)}.
+$$
+
+Expand the inverse denominator as $\sum_{n\geq0} b_n t^n$ with integral coefficients and $b_0=1$. The local point with $t=\sqrt2$ lies in the formal group, and its logarithm converges. Write it as $A+B\sqrt2$. Integrating term by term gives its anti-invariant coefficient
+
+$$
+B=\sum_{i\geq0}\frac{2^i b_{2i}}{2i+1}.
+$$
+
+All denominators are odd. Only the first $k$ terms are required modulo $2^k$, and the leading term is one. The [exact replay](https://github.com/grandchallenge/MATHFORGE/blob/91a2a26ddedb755acfdf98b45afc2ffe21cb6c55/sources/BSD-001/R5_RES_P2_53A1_FORMAL_LOG_REPLAY.py) verifies the implicit and differentiated equations and independently computes each residue using rational and modular arithmetic.
+
+| Modulus | Residue of B |
+| --- | ---: |
+| 2 | 1 |
+| 4 | 1 |
+| 8 | 5 |
+| 16 | 13 |
+| 32 | 13 |
+| 64 | 45 |
+| 128 | 45 |
+| 256 | 173 |
+| 512 | 429 |
+
+Under the source interfaces just described, the local Tate pairing with the integral Kummer class of this point is
+
+$$
+\mathrm{Tr}_{K/\mathbb Q_2}\left(\frac{u}{2\sqrt2}(A+B\sqrt2)\right)
+=uB.
+$$
+
+It is odd. An integral cohomology class divisible by 2 cannot have an odd integral pairing. The exact coefficient sequence therefore detects the nonzero residual normalized class, conditional on the actual source comparison. Section 19 transfers this witness to the explicit auxiliary input with denominator 8 and smoothing primes 11 and 59, on the original Euler-system tower.
+
+### Evidence and remaining boundary
+
+**Proved within the reconstruction:** the exchanged real lattice, primitive period ratio, common degree transport, formal differential and anti-invariant logarithm parity, and the pairing implication under the stated classical source interfaces. **Checked:** exact locked Kato definitions, Berger's dual-exponential comparison, protected WP58A and the executable arithmetic replay. **Open:** material specialist adjudication of the source quotient, period and adjunction, followed by the exact selected R5 disposition. **External verification:** actual nonauthor source evidence; role-separated logical passes by the authoring system are not independent source adjudication.
+
+The source packet does not prove the uniform R5 statement, certify the witness, or promote the historical operation. Continue via [MATHFORGE #239](https://github.com/grandchallenge/MATHFORGE/issues/239) and [MATHSOLVE #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
+
+Sources: [Kato (2004), §§4.7, 4.10, 5.5, 6.3, 8.3, 9.3, 12.5](https://www.numdam.org/item/AST_2004__295__117_0.pdf); [Berger (2003), pp100–101 and Proposition II.5](https://www.maths.tcd.ie/EMIS/journals/DMJDMV/vol-kato/berger.dm.pdf); [WP58A differential theorem](https://github.com/grandchallenge/MATHSOLVE/blob/bbeb4438da8ab82aefba94e3705d54b3f9677e0a/work_packages/BSD_R2_A1_WP58A_MODULAR_DIFFERENTIAL_2UNIT/01_MODULAR_DIFFERENTIAL_THEOREM.md).
