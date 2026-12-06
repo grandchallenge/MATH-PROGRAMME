@@ -154,3 +154,34 @@ for x,head,marked in [(30,"Affine reference",{0,1,2,3}),(398,"Actual target",{0,
     p += [txt(x+166,368,"011 is present" if 3 in marked else "011 is absent",16,TEAL if 3 in marked else GOLD,"middle",weight="700")]
 p += [line(24,394,736,394),txt(380,427,"Both patterns have four points.",21,INK,"middle",serif=True),txt(380,455,"Only the reference is closed under affine combinations.",19,INK,"middle"),txt(380,485,"The actual target cannot attain zero spectral slack.",20,TEAL,"middle",serif=True)]
 write("11-spectral-parity","11","Joint spectral coherence",510,"Exact three-coordinate slice of odd Walsh numerator support for the constructed target, contrasted with an affine reference of equal size. The actual marked frequencies are 000,001,010,100 and lack 011; the affine reference contains 000,001,010,011. All other u coordinates are zero and v is fixed.",p)
+
+# XII: exact one-gate matrix and its local residue capacity.
+p=[txt(28,78,"One gate acts on four related spectra",26,serif=True),txt(28,104,"The same signed integer map is used at every frequency.",18,MUTED)]
+H=((1,1,1,-1),(1,1,-1,1),(1,-1,1,1),(-1,1,1,1))
+for i,row in enumerate(H):
+    for j,val in enumerate(row):
+        x=265+j*51;y=134+i*46
+        p += [rect(x,y,44,39,WARM if val<0 else PALE,GOLD if val<0 else TEAL,3),txt(x+22,y+26,str(val),20,INK,"middle")]
+p += [txt(127,136,"Old quartet",17,MUTED,"middle"),txt(127,183,"1, 0, 0, 0",24,INK,"middle",serif=True),line(201,192,252,192,TEAL,2,True),line(478,192,529,192,TEAL,2,True),txt(635,136,"New quartet",17,MUTED,"middle"),txt(635,183,"1, 1, 1, −1",24,INK,"middle",serif=True),txt(635,222,"Modulo four:",17,MUTED,"middle"),txt(635,249,"1, 1, 1, 3",23,INK,"middle",serif=True),line(24,329,736,329),txt(28,363,"The local image modulo four",23,serif=True)]
+for i in range(256):
+    x=34+(i%32)*21;y=385+(i//32)*17
+    p += [rect(x,y,17,13,TEAL if i<16 else WHITE,TEAL if i<16 else RULE,1)]
+p += [txt(380,551,"16 admissible integer-image quartets out of 256.",20,INK,"middle",serif=True),txt(380,577,"Four bits of local congruence deficit; not a circuit count.",17,MUTED,"middle")]
+write("12-gate-carry","12","Exact shared carry transport",598,"The literal four by four signed gate matrix maps the old quartet 1,0,0,0 to 1,1,1,-1, or 1,1,1,3 modulo four. The count grid marks exactly 16 of 256 cells; its positions are not actual tuple identities.",p)
+# XIII: exact common-gauge bit planes of a six-bit cubic bent specimen.
+p=[txt(28,78,"One quadratic gauge; four numerator planes",26,serif=True),txt(28,104,"f(x,y) = x·y + y₁y₂y₃; five gates; scaled residue modulo 16.",17,MUTED)]
+for a in range(8):
+    x=177+a*69
+    p += [txt(x+29,143,format(a,'03b'),16,INK,"middle")]
+p += [txt(28,143,"Frequency a",17,MUTED),txt(28,181,"Residue",17,INK)]
+values=[4 if a!=7 else 12 for a in range(8)]
+for a,val in enumerate(values):
+    x=177+a*69
+    p += [rect(x,154,58,39,WHITE,RULE,3),txt(x+29,180,val,20,INK,"middle",weight="700")]
+for row,j in enumerate((3,2,1,0)):
+    y=209+row*48;p += [txt(28,y+27,f"Bit {j}",18,INK)]
+    for a,val in enumerate(values):
+        bit=(val>>j)&1;x=177+a*69
+        p += [rect(x,y,58,38,PALE if bit else WHITE,TEAL if bit else RULE,3),txt(x+29,y+25,bit,20,TEAL if bit else MUTED,"middle",weight="700" if bit else "400")]
+p += [line(24,412,736,412),txt(28,445,"All eight choices of b give this same table.",22,INK,serif=True),txt(28,475,"Removing the common sign (−1)^(a·b) leaves the cubic sign.",18,MUTED),txt(28,503,"The whole residue factors through a; its planes are not fitted separately.",17,TEAL,weight="700")]
+write("13-common-gauge","13","Simultaneous numerator planes",528,"Exact residues of 2^5 times the normalized Walsh spectrum of x dot y plus y1 y2 y3, after removing the quadratic sign (-1)^(a dot b). The residue modulo sixteen is four for seven a values and twelve for a=111. Every b gives the same table.",p)
