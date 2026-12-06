@@ -955,7 +955,7 @@ The three common densities $\Lambda^2$, $D$ and $\Lambda D^{1/2}$ are all at mos
 
 The offending high wave has viscous time $K_h^{-2}$, shorter than the output viscous time $\lambda^{-2}$. Its relative force scales as $K_h^2/R$; multiplying by its own viscous time gives a scale of order $1/R$. This is a dimensional comparison, not a theorem bounding the time integral for the actual nonlinear solution. A nonlinear interaction may regenerate the high packet, or change its signed alignment with the observed response. The new question is whether the decay of a remote pair can be charged once and regeneration must pay a further cost. Neither the instantaneous budgets nor the earlier conservative shell ledger prove this. The next tranche must use actual time evolution and replenishment.
 
-**Support:** exact LP and kernel estimates and an explicit whole-space smooth initial-data construction; [L5-54 mathematical argument](https://github.com/grandchallenge/MATHSOLVE/pull/1471). No independent certification.
+**Support:** exact LP and kernel estimates and an explicit whole-space smooth initial-data construction; [Protected L5-54](https://github.com/grandchallenge/MATHSOLVE/blob/54db123490ee9be0899cde17f33349848a38a118/work_packages/NS_CI_R014_A2_L5_54_C2_STRICT_HIGH_PAIR_GAP.md). No independent certification.
 
 
 ## 14. What would count as success?
