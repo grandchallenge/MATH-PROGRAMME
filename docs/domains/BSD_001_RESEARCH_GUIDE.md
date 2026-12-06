@@ -7,7 +7,7 @@
 
 ## 1. Status
 
-For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class), then [Section 12: canonical periods, the local class and the tame multiplier](#12-canonical-periods-the-local-class-and-the-tame-multiplier) and [Section 13: the ordinary center and the integral saturation test](#13-the-ordinary-center-and-the-integral-saturation-test), then [Section 14: residual localization for 53a1](#14-residual-localization-an-exact-cubic-field-proof-for-53a1) and [Section 15: direct integral Kato normalization and the primitive sign input](#15-direct-integral-kato-normalization-and-the-primitive-sign-input), then [Section 16: a finite-character residual witness](#16-a-finite-character-residual-witness-at-the-first-real-quadratic-layer) and [Section 17: auditing the actual integral comparison and Euler-system input](#17-auditing-the-actual-integral-comparison-and-euler-system-input), then [Section 18: a degree-four witness by a finite norm identity](#18-a-degree-four-witness-by-a-finite-norm-identity). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
+For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class), then [Section 12: canonical periods, the local class and the tame multiplier](#12-canonical-periods-the-local-class-and-the-tame-multiplier) and [Section 13: the ordinary center and the integral saturation test](#13-the-ordinary-center-and-the-integral-saturation-test), then [Section 14: residual localization for 53a1](#14-residual-localization-an-exact-cubic-field-proof-for-53a1) and [Section 15: direct integral Kato normalization and the primitive sign input](#15-direct-integral-kato-normalization-and-the-primitive-sign-input), then [Section 16: a finite-character residual witness](#16-a-finite-character-residual-witness-at-the-first-real-quadratic-layer) and [Section 17: auditing the actual integral comparison and Euler-system input](#17-auditing-the-actual-integral-comparison-and-euler-system-input), then [Section 18: a degree-four witness by a finite norm identity](#18-a-degree-four-witness-by-a-finite-norm-identity) and [Section 19: the degree-four witness on the original Euler-system tower](#19-the-degree-four-witness-on-the-original-euler-system-tower). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
 
 The Birch–Swinnerton-Dyer conjecture remains open. WP00–WP04 have normalized the source and statement lattice, built false-proof and theorem ledgers, audited computational/formal substrate, and selected restricted target `BSD-R2-A1`. That target remains unproved.
 
@@ -1124,3 +1124,97 @@ The current effective GCL staffing standard allows the same authoring system to 
 **Proved within the reconstruction:** primitive-coinvariant invariance, the exact finite norm identity and residual restriction injectivity, and the degree-four witness under the stated source identity. **Checked:** original Kato formula, integral path definition and exact arithmetic. **Open:** actual period/adjunction and auxiliary source adjudication, original Selmer-condition replay and the governed selected-curve R5 instance. **External verification:** independent evidence where materially required, not multiplication of accounts or review labels.
 
 Continue the exact source review in [MATHFORGE #239](https://github.com/grandchallenge/MATHFORGE/issues/239), and the research in [MATHSOLVE #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396). Historical R5-RES remains closed until the governed witness replay; no downstream determinant or BSD promotion follows automatically.
+
+## 19. The degree-four witness on the original Euler-system tower
+
+!!! info "Result status — 6 December 2026"
+    **Exact finite arithmetic and reconstructed original-tower compatibility.** [CURVE-49–51](https://github.com/grandchallenge/MATHSOLVE/blob/7d8f04e1bb87de4097b1a9f8950346d7019ab0c4/work_packages/BSD_R5_CW_P2_CURVE/15_53A1_ORIGINAL_TOWER_WITNESS.md) replaces the previous auxiliary choice with a rational cusp of denominator 8 and smoothing primes 11 and 59. This preserves the degree-four norm identity without enlarging the protected ramification set or changing the Selmer structure. The inherited period, integral lattice and local pairing interfaces remain subject to material source-semantic scrutiny. No historical R5-RES reopening, uniform theorem or BSD certification is claimed.
+
+### Why the choice of smoothing primes matters
+
+An Euler system is not just a sequence of classes along a single cyclotomic extension. It assigns compatible integral classes to a family of finite abelian fields, with specific norm relations whenever one field is enlarged. The determinant and Kolyvagin constructions depend on those relations. Finding a nonzero class in one field does not suffice if that class cannot be embedded in the required family.
+
+Section 18 used denominator 13 and smoothing primes 131 and 443. The rational-cusp construction in Kato's paper excluded these primes from its allowable conductors, so we needed a separate enlarged ramification set and a subsequent descent argument.
+
+We can avoid this entirely. In the protected WP60T tower, a prime $q$ outside the original ramification set contributes the maximal 2-primary subextension of the ray class field of finite modulus $q$. For the rational field the ray class group has order $(q-1)/2$, since the units identify opposite residue classes. At primes 11 and 59 these orders are 5 and 29. Both are odd, so the corresponding 2-primary fields are trivial. The original tower never ramifies at either smoothing prime.
+
+This is stronger than showing that the smoothing primes are absent from the selected derivative-prime set. It covers the entire field family required in the Euler-system definition, including finite subfields that are not individual derivative fields.
+
+### Four paths and an exact relative norm
+
+Take Kato's rational-cusp family with $A=8$, $a=1$, $c=11$, $d=59$, and weight two. The four relative path inputs in Lemma 13.10(1) are indexed by
+
+$$
+a,\quad ac,\quad a/d,\quad ac/d
+\pmod 8.
+$$
+
+They are respectively 1, 3, 3 and 1. Their primitive plus-symbol values, using the exact arithmetic of Section 16, are 1, -1, -1 and 1, with an irrelevant common orientation sign. Each gives a primitive conjugation-coinvariant input. Once the normalized map is twisted and corestricted to the real tower, its values on these inputs reduce to the same residual class. This uses equality modulo 2 on the free rank-one coinvariant lattice, not equality of the four integral Betti vectors.
+
+There are no primes other than 2 dividing the denominator 8. Consequently the extra Euler polynomial product in this source family is empty. All four scalar coefficients in the source formula are odd and stay odd after the Tate twist. At the degree-four layer, both smoothing primes have cyclotomic exponent one: 11 and 59 are congruent to minus 5 modulo 16.
+
+Writing $g$ for the real cyclotomic group generator, the entire residual multiplier is therefore
+
+$$
+1+g+g+g^2=(1+g)^2=1+g^2.
+$$
+
+This is the same relative norm as in Section 18, but requires only two smoothing factors, no auxiliary odd denominator prime, and no separate tower modification. With $z_n$ the normalized integral real class and $C_{Q_n}$ the specified auxiliary class, the exact residual relation is
+
+$$
+\overline C_{Q_2}=\mathrm{res}_{Q_2/Q_1}(\overline z_1).
+$$
+
+Here $Q_n$ denotes the number field of degree $2^n$. By the residual $S_3$ restriction argument of Section 18, the restriction is injective. The conditional odd local pairing of Section 16 thus supplies a conditional nonzero class at degree four for this exact auxiliary family.
+
+The [protected arithmetic replay](https://github.com/grandchallenge/MATHSOLVE/blob/7d8f04e1bb87de4097b1a9f8950346d7019ab0c4/work_packages/BSD_R5_CW_P2_CURVE/15_53A1_ORIGINAL_TOWER_REPLAY.py) checks the four paths, coprimality, the odd ray class group orders and the finite group-ring product. Prime 13 serves as a negative control: its real ray group has order 6, with a nontrivial 2-primary part, so one cannot apply the same tower argument to it.
+
+### Construct the class at every finite field
+
+Let $S$ be the original protected ramification set, containing the infinite place, 2 and 53. Denote by $\mathcal K$ the original WP60T compositum of the real cyclotomic tower and the 2-primary ray fields at primes outside $S$. This tower is unramified at 11 and 59 because their own 2-primary ray fields are trivial, and at 53 because that prime was already excluded.
+
+For each finite field $F$ in $\mathcal K$, let $f_F$ be its minimal abelian conductor and set
+
+$$
+m_F=\mathrm{lcm}(8,f_F).
+$$
+
+Kronecker-Weber gives the inclusion $F\subset\mathbb Q(\zeta_{m_F})$, and conductors are divisible along nested fields. Every chosen cyclotomic conductor avoids the forbidden smoothing primes and 53. The floor 8 keeps the source denominator and prime 2 present, without introducing an additional odd prime. In particular this rule works even for a subfield of a compositum whose minimal conductor is smaller than the ambient conductor.
+
+Write $a(m)$ for the actual integral Kato auxiliary class at the allowed cyclotomic conductor $m$, transported through the integral lattice comparison of Section 17. Define
+
+$$
+C_F=\mathrm{cor}_{\mathbb Q(\zeta_{m_F})/F}a(m_F).
+$$
+
+The source class is unramified outside the allowed places after passage to cohomology over the open set defined by $S$; corestriction preserves this property. For nested fields $F\subset F'$ transitivity of corestriction reduces the compatibility of $C_F$ and $C_{F'}$ to Kato's original norm relation at the two cyclotomic conductors. The new odd prime divisors of the larger conductor are exactly the newly ramified primes in the BSS set $S(F')\setminus S(F)$.
+
+At each such good prime, the source factor equals
+
+$$
+1-a_\ell\ell^{-1}\sigma_\ell^{-1}
++\ell^{-1}\sigma_\ell^{-2},
+$$
+
+which is the BSS inverse-Frobenius polynomial using the actual self-duality of the elliptic Tate module. Equivariance of corestriction carries it to the corresponding polynomial on the smaller field. Hence the resulting family satisfies BSS Definition 6.4 at rank one on the original tower under the stated source lattice identity. The original canonical Selmer condition follows through the already protected WP60T replay and BSS Lemma 6.6. We do not introduce a different condition at the bad prime 53 or require a separate descent argument for an enlarged set $S$.
+
+For the first two real cyclotomic layers, the minimal conductors are exactly 8 and 16. The family therefore specializes to the exact finite classes used in the norm identity above.
+
+### From the actual auxiliary class to the selected determinant coordinate
+
+The protected equivariant R5-LIFT construction identifies the first component of the Kolyvagin system of an admitted Euler system with the original Euler-system class. For this exact family, the conditional degree-four nonzero residual class is consequently the nonzero first component at coefficient modulus 2 and cyclotomic layer 2. It follows that the finite Kolyvagin system is nonzero.
+
+R5-PRIM identifies such finite detection with generator status of the corresponding compatible determinant preimage at the height-one prime generated by 2. Thus the conditional chain for 53a1 is now explicit without modifying the tower or local Selmer groups:
+
+1. Adjudicate the integral source period and local pairing interfaces.
+2. Apply the explicit original-tower Euler-system construction.
+3. Detect its first Kolyvagin component at the degree-four layer.
+4. Apply the protected finite-detection theorem to the matching determinant preimage.
+
+The conclusion concerns this exact chosen family on this curve. A different historical scalar normalization must be compared rather than assumed to be an odd unit; one curve also cannot establish uniform nonvanishing over the whole selected BSD class.
+
+### Evidence status and next action
+
+**Proved within the reconstruction:** the exact four-path calculation, residual relative norm identity, original-tower conductor construction and corestriction compatibility, and conditional selected-instance implication. **Checked:** Kato's printed original formula, the rank-one BSS definition and canonical Selmer/tower hypotheses, and the exact arithmetic replay. **Open:** material source adjudication of the actual period, integral lattice and local adjunction, then the governed selected 53a1 disposition. **External verification:** actual specialist evidence, not multiplication of reviewer identities. Current GCL staffing permits same-system role-separated read-only logical passes; those passes do not certify mathematical truth.
+
+Sources: [Kato (2004), §§5.5, 8.1–12, 12.5, 13.3, 13.10](https://www.numdam.org/item/AST_2004__295__117_0.pdf); [Burns–Sakamoto–Sano II, arXiv:1805.08448v1, pp36–38](https://arxiv.org/pdf/1805.08448v1); [protected reconstruction and replay](https://github.com/grandchallenge/MATHSOLVE/pull/1470). Continue the exact source review through [MATHFORGE #239](https://github.com/grandchallenge/MATHFORGE/issues/239) and research through [MATHSOLVE #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
