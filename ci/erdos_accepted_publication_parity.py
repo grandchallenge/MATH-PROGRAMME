@@ -9,6 +9,7 @@ import json
 import re
 from bs4 import BeautifulSoup, NavigableString
 import markdown
+from erdos_compendium import GENERATED_CATALOGUE_HEADING, GENERATED_PV_HEADING
 
 HEADINGS=('The question in plain language','A small example','What is known',
           "GCL's current state",'What remains','Sources and claim boundaries')
@@ -22,13 +23,17 @@ def _math(tex):
     tex=re.sub(r'\\+\]$','',tex)
     return re.sub(r'\s+','',tex)
 
-def _sections(soup):
+def _sections(soup, *, allow_generated=False):
     headings=soup.find_all('h2')
     found=[h.get_text(' ',strip=True) for h in headings]
-    # A site contains a preceding heading, so seek the exactly delimited editorial six.
-    # The main article is authored as exactly six canonical editorial sections.
-    # Extra headings are not silently ignored in acceptance-critical comparison.
-    if tuple(found[:6])!=HEADINGS or found[6:] not in ([],['Catalogue and evidence provenance']):_fail('HEADING_SEQUENCE')
+    # The source must contain exactly the six authored sections. The generator
+    # appends catalogue provenance, then optional recorded verification evidence.
+    # Permit only this exact ordered rendered suffix, not arbitrary extra headings.
+    allowed = [ [] ]
+    if allow_generated:
+        allowed.extend([[GENERATED_CATALOGUE_HEADING],
+                        [GENERATED_CATALOGUE_HEADING, GENERATED_PV_HEADING]])
+    if tuple(found[:6])!=HEADINGS or found[6:] not in allowed:_fail('HEADING_SEQUENCE')
     chosen=headings[:6]
     result=[];maths=[]
     for h in chosen:
@@ -83,7 +88,7 @@ def compare_accepted_article(*,problem_id:int,source:str,admission:dict,
             or 'NOT received separate GCL editorial acceptance' in status):_fail('ACCEPTED_STATUS')
     expected_html=markdown.markdown(source,extensions=['pymdownx.arithmatex','extra'])
     expected_sections,expected_math=_sections(BeautifulSoup(expected_html,'html.parser'))
-    rendered_sections,rendered_math=_sections(main)
+    rendered_sections,rendered_math=_sections(main, allow_generated=True)
     if expected_sections!=rendered_sections:_fail('SUBSTANTIVE_TEXT_CHANGED')
     if expected_math!=rendered_math:_fail('MATH_CHANGED_OR_NOT_RENDERED')
     return {'record_type':'ERDOS_ACCEPTED_PUBLICATION_SOURCE_PARITY/1',

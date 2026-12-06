@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 415" role="img" aria-labelledby="title desc">
+<title id="title">Controlled statistical-mechanical feedback</title>
+<desc id="desc">A physical configuration generates a noisy observation, the observer selects a field, and the field biases particle exchanges. The autonomous reference path and its likelihood weight describe the controlled law.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#286a64"/></marker></defs>
+<rect width="960" height="415" rx="12" fill="#f7f9f9"/>
+<g font-family="system-ui,sans-serif" fill="#243239">
+<g fill="#fff" stroke="#9eafb2" stroke-width="1.6">
+<rect x="40" y="32" width="385" height="92" rx="8"/>
+<rect x="535" y="32" width="385" height="92" rx="8"/>
+<rect x="535" y="177" width="385" height="92" rx="8"/>
+<rect x="40" y="177" width="385" height="92" rx="8"/>
+</g>
+<g font-size="20" font-weight="600" text-anchor="middle">
+<text x="232" y="60">Physical state</text><text x="728" y="60">Measurement</text>
+<text x="728" y="205">Observer / controller</text><text x="232" y="205">Weak physical field</text>
+</g>
+<g font-size="16" text-anchor="middle">
+<text x="232" y="86">Conservative particle exchanges</text><text x="232" y="107">Retained density modes</text>
+<text x="728" y="86">Fresh noisy readout</text><text x="728" y="107">Quantized label</text>
+<text x="728" y="231">Past labels determine the next action</text><text x="728" y="252">Actions may be discontinuous</text>
+<text x="232" y="231">Biases exchange rates</text><text x="232" y="252">Preserves particle count</text>
+</g>
+<g stroke="#286a64" stroke-width="3" fill="none" marker-end="url(#arrow)">
+<path d="M425 78H525"/><path d="M728 124V167"/><path d="M535 223H435"/><path d="M232 177V134"/>
+</g>
+<path d="M40 300H920" stroke="#cad4d4"/>
+<text x="480" y="326" text-anchor="middle" font-size="19" font-weight="600">Proof device: change the law, not the history after it occurs</text>
+<g font-size="16" text-anchor="middle">
+<text x="235" y="355">Autonomous reference trajectory</text>
+<text x="725" y="355">Actual controlled trajectory law</text>
+<text x="480" y="389">A predictable likelihood weight incorporates the interventions.</text>
+</g>
+<path d="M408 351H552" stroke="#286a64" stroke-width="2.5" marker-end="url(#arrow)"/>
+</g>
+</svg>

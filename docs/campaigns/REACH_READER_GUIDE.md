@@ -8,14 +8,18 @@ description: An illustrated reader guide to collision information, renormalizati
 
 [Download the illustrated reader guide (PDF)](../assets/reach-reader-guide.pdf)
 
-!!! note "Research status · 2 December 2026"
-    The proofs cover the declared one-dimensional Gaussian/Wick model and its controlled singular kernels. They give a renormalized quantum structure, a liquid model that retains collision information, completed gluing, and effective gluing of complete coefficient systems on the affine overlaps and across Weiss covers of physical regions. The original support-stage equivalence fails in ZFC. The original strong completion criterion remains unmet.
+!!! note "Research status · 4 December 2026"
+    The proofs cover the declared one-dimensional Gaussian/Wick model and its controlled singular kernels. They give a renormalized quantum structure, a liquid model that retains collision information, completed gluing, and effective gluing across Weiss covers. An explicit quantum model now preserves every collision class of the controlled sources and supports Wick products across overlapping regions. The original support-stage equivalence fails in ZFC. The original strong completion criterion remains unmet.
 
 ## What happens when two slots meet?
 
 A scalar field associates one quantity with each place on a line. A local observable tests the field against a smooth function supported in a region. When we combine several tests, the kernels that describe their joint behavior have several positions, called **slots**.
 
 As two positions come together, part of a kernel can concentrate along their coincidence. The construction first controls that approach with a regulator. It then subtracts the singular terms and keeps a record of how they approached the collision. Further operations use the record. A separate readout gives the finite physical answer.
+
+[![Two Gaussian profiles on the same scale. The narrower profile has a taller peak at zero separation.](../assets/reach/gaussian-collision.png)](../assets/reach/gaussian-collision.png)
+
+*The Gaussian regulator concentrates near zero separation. The total area under the curve stays one as the peak grows taller and narrower. Select any figure to open it at full size.*
 
 For two positions $x_1,x_2$, let $c$ be their midpoint and $z=x_1-x_2$ their separation. The three pair-collision measurements use these tests:
 
@@ -44,6 +48,10 @@ Now take two disjoint intervals with relation coordinates $L_0,L_1,L_2$ and $R_0
 | $L_2$ | $L_2\wedge R_0$ | $L_2\wedge R_1$ | $L_2\wedge R_2$ |
 
 The union has **15 products** in this sector, at weight four and degree minus two. A cover by the separate intervals sees the six products confined to a single patch. It misses **all nine mixed products**. [Derived relations and the interval merger](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6d62912eae2c3f37004822513204d29864bc75d9/research/condensed-qft/EXT-015/AFFINE_READOUT_DERIVED_RELATIONS_UC108.md)
+
+[![Two separate intervals carry three relations each. A three-by-three grid shows the nine ways to pair a relation from the left interval with one from the right.](../assets/reach/mixed-overlap-products.png)](../assets/reach/mixed-overlap-products.png)
+
+*Each square pairs one relation from each interval. Looking at each interval on its own leaves all nine of these pairings out.*
 
 <details>
 <summary>Try it: what happens if both intervals sit inside one larger interval?</summary>
@@ -153,6 +161,459 @@ It can when the density has a controlled power-law shape. The new proof covers i
 Take a density proportional to distance from a fixed center. One slope contraction has zero finite coefficient. A second contraction, using the whole retained record, has finite value $1/(2\pi)$ per fixed matching. A separate calculation with two hidden cusp densities gives zero after three contractions and a nonzero finite value after four.
 
 These examples fail the projection test for a guarantee over arbitrary coefficients. Their known power-law behavior supplies the additional control needed. [Stationary power-law composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/8c43d6eb7f5c0ff58730550f9c65002a28c3334f/research/condensed-qft/EXT-015/STATIONARY_POWER_COLLISION_COMPOSITION_UC159.md)
+
+### Can a moving distribution interact with a fixed cusp?
+
+Yes. An arbitrary compact distribution can travel in the motion variable while a power-law cusp stays fixed. The test still includes the cusp’s singularity walls. The motion and integration variables need enough freedom to leave the arbitrary distribution variables unconstrained. The cusp’s known power-law weights then handle the stationary part of the collision.
+
+In the coupled example, the two-contraction channel has zero finite coefficient. The next contraction gives back the entire moving distribution with coefficient −1/(2π) per fixed matching. This is one calculation involving both kinds of source, with legal groupings agreeing and the same rule for negligible regulator errors. [Controlled and arbitrary collision composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/90483b588003d8157fe70515ea247ab4f531be9e/research/condensed-qft/EXT-015/CONTROLLED_AND_ARBITRARY_COLLISION_COMPOSITION_UC162.md)
+
+### What if the singularities share variables?
+
+Three lines can meet in two hidden coordinates. The field still lives on a line. The hidden coordinates label where the sources place their field slots. To see whether an integral converges, compare how fast the region around an intersection shrinks with how fast **all** the singular factors there grow. Checking each line separately can miss a divergence at their meeting point.
+
+The proof gives a rule for any finite arrangement of fixed affine lines or hyperplanes in the hidden variables. For the examples that pass, the whole collision record still composes under the same rule for negligible errors. In one worked calculation the finite answer is zero after two contractions. A third contraction gives a nonzero number. Add a moving distribution and an extra contraction, and the final answer is a nonzero multiple of that distribution. [Correlated power-law composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/accde1e6660702f1014d70a52f653feb6f7e7bb5/research/condensed-qft/EXT-015/CORRELATED_POWER_COLLISION_COMPOSITION_UC165.md)
+
+### What if the centers approach at different speeds?
+
+The earlier tests used positions that depend linearly on the source coordinates. The new proof allows fixed real-analytic position maps. It puts all the possible collisions in a finite calculation into a common set of coordinates and keeps each edge’s contribution there. The ordinary part of the Wick propagator survives this construction too.
+
+In one calculation the field slots sit at zero and at positions given by a square and a cube. The two sources concentrate at different rates, and the last pair meets along a cusp in the hidden coordinates. The first two contractions have zero finite coefficient together. The third gives a nonzero answer from the retained record. This theorem covers the controlled hidden densities described above. A smooth approach that is flat to every order can require a different type of expansion. [Analytic collision composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6fcd9186490aa08a10abe7868f8d91d29df40652/research/condensed-qft/EXT-015/ANALYTIC_COLLISION_QUANTUM_COMPOSITION_UC168.md)
+
+[![The curve where the square of v equals the cube of w forms a cusp. Two bars show that the square-root scale in v is narrower than the cube-root scale in w.](../assets/reach/quadratic-cubic-cusp.png)](../assets/reach/quadratic-cubic-cusp.png)
+
+*The square and cube bring the last two positions together along the cusp. The two widths show how the hidden coordinates concentrate at different rates.*
+
+### Can the collision pattern itself change?
+
+It can. Think of four lines in the hidden source coordinates. Three point in fixed directions while the fourth turns as the hidden variable changes. In this example it stays separated from the lines where the original density is singular. The proof resolves the configuration as a family, so the Gaussian calculation is smooth enough in that variable to pair it with an arbitrary compact distribution. In the worked example, the last contraction carries that distribution into the remaining field slot, multiplied by a smooth positive factor.
+
+[![Three collision directions stay fixed between two panels. A fourth line turns, with its earlier direction marked by a dashed line in the second panel.](../assets/reach/turning-collision-lines.png)](../assets/reach/turning-collision-lines.png)
+
+*The turning line stays separated from the fixed directions in this example. The dashed line marks its earlier position.*
+
+The condition concerns how the full collision changes. In a second example, two crossing branches each project onto the hidden variable, and even the linearized equations allow it to vary. A bounded density still makes the answer oscillate as the regulator shrinks. This gives a concrete boundary for the power and logarithm subtraction rule. [Relative nonlinear collision composition](https://github.com/grandchallenge/MATH-PROGRAMME/blob/2c9d47d200586cc08e51fa0b8b69d960b86ed837/research/condensed-qft/EXT-015/RELATIVE_NONLINEAR_COLLISION_COMPOSITION_UC171.md)
+
+### When can we check this in more hidden dimensions?
+
+Count the independent collision equations in each group of edges, including the equations for the original density’s singularities. As the hidden distribution variable changes, the group must keep both its number of independent equations and whether those equations can be satisfied together. For positions that are affine in the ordinary source coordinates, this gives a construction in any finite number of those coordinates.
+
+In the three-coordinate example, the first three contractions force the entire source near the collision. After four contractions the finite answer is zero. A fifth carries a nonzero multiple of the arbitrary hidden distribution into the remaining field slot. [Relative affine arrangements](https://github.com/grandchallenge/MATH-PROGRAMME/blob/dd6d3f226ca98d019f1b2fc53855a08cb7df4645/research/condensed-qft/EXT-015/RELATIVE_AFFINE_ARRANGEMENTS_UC174.md)
+
+[![A term proportional to the regulator width remains in the record after four contractions. A factor proportional to the reciprocal width from the fifth contraction cancels that scale.](../assets/reach/retained-record.png)](../assets/reach/retained-record.png)
+
+*The diagram shows the scale factors. In the worked calculation, the finite result is a nonzero multiple of the hidden distribution.*
+
+### Can the finite answer detect curvature?
+
+Two collision curves can have the same tangent at the meeting point. In the worked calculation below, the fourth contraction gives zero for the straight edge and a nonzero multiple of the hidden distribution for the curved edge. The calculation uses the retained record of how the sources approach the collision.
+
+[![A straight line and a curved line touch with the same tangent. The straight edge has zero finite coefficient and the curved edge has a nonzero coefficient.](../assets/reach/curvature-tangent.png)](../assets/reach/curvature-tangent.png)
+
+*The dashed line and the solid curve have the same tangent at the marked point. Their finite answers differ after the fourth contraction.*
+
+The proof covers clean families of curved collision surfaces and edges that vanish along several smooth branches. In a second example, one branch vanishes to second order. The first contraction has zero finite coefficient, and the second gives a nonzero result. The estimates hold uniformly before pairing with the arbitrary hidden distribution, so the same rule for negligible regulator errors applies. [Curved and factored collisions](https://github.com/grandchallenge/MATH-PROGRAMME/blob/2c2bb0320fc6cbedad369798857537806c670810/research/condensed-qft/EXT-015/RELATIVE_CURVED_COLLISION_COMPOSITION_UC177.md)
+
+
+### Can two zero answers give a nonzero result?
+
+As the regulator shrinks, a controlled singular density can make the answer oscillate at a fixed rate in the logarithm of the regulator width. The answer keeps swinging above and below zero. Its average over a long stretch of that logarithmic scale still defines a finite coefficient.
+
+[![A single oscillation is centered on zero. Multiplying two copies at the same regulator width gives a nonnegative oscillation with a positive mean, marked by a dashed line.](../assets/reach/oscillation-product.png)](../assets/reach/oscillation-product.png)
+
+*Traveling to the right means shrinking the regulator. Each of two separated regions contributes the wave on the left. Combining their records at the same width produces the wave on the right.*
+
+If you read off zero in each region first, you lose the positive contribution. The Gaussian/Wick rules keep the waves until the calculation is combined. This proof covers fixed logarithmic frequencies. An explicit slower oscillation lies outside the class. [Oscillating collision records](https://github.com/grandchallenge/MATH-PROGRAMME/blob/bb899a6598ad24dce13ae8b5a5a1fa8f037a53db/research/condensed-qft/EXT-015/OSCILLATORY_COLLISION_RECORDS_UC180.md)
+
+
+
+### What if oscillation rates crowd together?
+
+A source can contain a whole range of oscillation rates. In a worked example, the regulated answer tends to zero for a single collision line. Change the geometry to two lines that cross, and the same source produces a slow divergence. The contributions from different distances to the crossing accumulate even though each becomes small.
+
+[![On the left, one collision line is vertical and the signal tends to zero. On the right, two diagonal collision lines cross and the signal grows slowly.](../assets/reach/spectral-crossing.png)](../assets/reach/spectral-crossing.png)
+
+*The axes label the hidden source coordinates. The dots mark different distances from the meeting point that contribute in the crossing calculation.*
+
+The calculation keeps the full range of rates in one record. The proof covers this crossing, a single straight collision, and products of their scalar records when the regions are separated. A rule for reading a finite answer from every such record remains open. [The continuous range of rates](https://github.com/grandchallenge/MATH-PROGRAMME/blob/cb4cce720e5c02d51818c938024bc76194103ba8/research/condensed-qft/EXT-015/COMPACT_SPECTRAL_COLLISION_RECORDS_UC183.md)
+
+
+
+### What happens when three collision planes meet?
+
+Two field positions can come together whenever any one of three hidden coordinates is zero. Those three collision planes meet at a common point. The construction integrates over their scales together, keeping the oscillations even when several rates coincide.
+
+[![Three coordinate planes meet at the origin. The graph compares the leading growth after two contractions with linear growth on the logarithmic regulator scale.](../assets/reach/three-collision-planes.png)](../assets/reach/three-collision-planes.png)
+
+*Each plane makes the same edge length zero. The curve on the right shows the leading growth for the source with a range of oscillation rates. Moving right means making the regulator narrower.*
+
+In the example, two contractions produce a new kind of slow divergence. The proof covers the stated clean families of simultaneous collisions, and preserves the rule for negligible errors when their records are combined. Reading a single finite number while the oscillation rates vary is a separate question. [Simultaneous collision records](https://github.com/grandchallenge/MATH-PROGRAMME/blob/9ed8c83b27cb730fe1a78b7387e5c6194140c927/research/condensed-qft/EXT-015/SIMULTANEOUS_SPECTRAL_COLLISION_COMPOSITION_UC186.md)
+
+
+
+### Can the finite answer change abruptly?
+
+Let the rate of oscillation vary smoothly through zero. In the Gaussian edge calculation, every fixed nonzero rate has finite answer zero. At exactly zero the answer is one. The jump comes from the rule that extracts a number after the regulator shrinks.
+
+[![The finite answer is zero at every nonzero rate and one at zero. A second panel shows a smooth wave when the rate is measured relative to the shrinking scale.](../assets/reach/variable-spectral-resonance.png)](../assets/reach/variable-spectral-resonance.png)
+
+*On the right, we zoom in on rates that approach zero as the regulator shrinks. The retained record gives a smooth wave across that smaller range.*
+
+The proof constructs boundary records at each chosen order and shows how they multiply. A contribution invisible in the leading record can still produce a finite answer after multiplication, so the calculation continues to use the whole record. [Boundary records and the finite-answer jump](https://github.com/grandchallenge/MATH-PROGRAMME/blob/45f0e6d812edc39d413a4b876ea1c9d9829d3ec5/research/condensed-qft/EXT-015/FILTERED_SPECTRAL_BOUNDARY_UC189.md)
+
+
+
+### Can a bounded record defeat an average?
+
+A regulated value can stay between zero and one while changing very slowly. Given a proposed sequence of averaging windows, the Gaussian edge can produce a record that spends almost all of selected windows near zero and almost all of other windows near one. The averages then fail to settle.
+
+[![A bounded curve stays near zero in the first highlighted window, near one in the second, and near zero in the third.](../assets/reach/slow-averaging-windows.png)](../assets/reach/slow-averaging-windows.png)
+
+*The shaded regions mark selected averaging windows. The construction chooses the stretches near zero and one to suit the proposed windows.*
+
+This example uses one fixed bound on the frequency support and one fixed derivative order. The slowly varying records compose across separated regions. Their boundedness alone cannot supply a finite number by a fixed averaging rule. [Slow records and averaging](https://github.com/grandchallenge/MATH-PROGRAMME/blob/296b6d3a25bca7a914f97641a1c92b365955307c/research/condensed-qft/EXT-015/SLOW_COLLISION_RECORDS_AND_AVERAGING_UC192.md)
+
+
+
+### Can a second contraction recover a vanished signal?
+
+Two contractions can use the same hidden source coordinate while resolving it at different scales. In the worked example, the leading result after the first contraction is zero in every joint test. The second contraction probes a finer scale and a nonzero profile survives.
+
+[![The first contraction averages over a range of separations. The second probes a finer scale beyond that range.](../assets/reach/shared-contraction-scales.png)](../assets/reach/shared-contraction-scales.png)
+
+*The diagram shows the scales that contribute to the leading answer at each step. The full record keeps the smaller separations available for the second contraction.*
+
+The proof gives a canonical way to average faster oscillations while retaining slower variation on a specified class. It also shows why the first leading answer alone cannot determine the result of the second operation. [Shared collision scales](https://github.com/grandchallenge/MATH-PROGRAMME/blob/52a2015de78a9b91d52caf7228475d13d449f9c2/research/condensed-qft/EXT-015/MIXED_SPECTRAL_READOUT_AND_SHARED_CONTRACTIONS_UC195.md)
+
+
+
+### What if the second collision closes more gently?
+
+Change the second edge so its separation vanishes to a higher power of the same hidden coordinate. A transverse edge samples the smallest separations in this example. A quadratic tangency samples a larger scale. Higher tangencies collect contributions from a range, plus terms at both ends.
+
+[![The transverse edge and quadratic tangency each probe one scale. A higher tangency probes a range and both endpoints.](../assets/reach/tangency-scale-tests.png)](../assets/reach/tangency-scale-tests.png)
+
+*The dots mark contributions at single scales. The band marks the range that also contributes for higher tangencies.*
+
+For this fixed source geometry, one calibrated transverse measurement recovers the whole range of oscillation rates in the source record. That information predicts the later tangency tests. In a derivative example the contribution from the range vanishes, and a term at an endpoint survives. [The transverse measurement and tangency tests](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6f47d610b13325aafb9300a9d8c1369f27a50a88/research/condensed-qft/EXT-015/TRANSVERSE_SPECTRAL_RECOVERY_UC198.md)
+
+
+
+### What if the source changes as the slots approach?
+
+The source can vary across the collision as well as oscillate with the regulator. Calibrated tests of the transverse contraction recover all its derivatives at the meeting point. The tests act on the retained field slots and account for the derivatives carried by those slots.
+
+[![Three pairs of curves illustrate differences in value, slope and curvature at the collision point.](../assets/reach/source-derivatives-at-collision.png)](../assets/reach/source-derivatives-at-collision.png)
+
+*Equal values can hide different slopes. Equal values and slopes can hide different bends. The calculation keeps the corresponding data at every derivative order.*
+
+For the tested two-edge histories, sources with matching derivatives give differences that vanish faster than every power of the regulator. The first contraction alone can still see a source along a branch away from the meeting point. [Variable sources at the crossing](https://github.com/grandchallenge/MATH-PROGRAMME/blob/b30463a76fc28e66d31bd4ed595487be40ac97f7/research/condensed-qft/EXT-015/VARIABLE_SPECTRAL_JET_QUOTIENT_UC201.md)
+
+
+### What does the first contraction keep?
+
+There are two ways for the first pair of field positions to meet in this example. Each draws a line in the diagram. A source concentrated on just one line can change the first contraction, even when it is zero along the other line and near their meeting point.
+
+[![Two collision lines meet at a point. A dot on one line marks a source that affects that branch alone.](../assets/reach/collision-branches.png)](../assets/reach/collision-branches.png)
+
+*The axes show the parameter and the separation of the still-retained pair. The colored lines mark where the first pair meets. At their crossing, the remaining pair meets as well.*
+
+For the specified Gaussian contraction, the full sequence of derivatives across each line, together with their controlled behavior at the crossing, determines the whole first record. The approach along either line determines the data at the crossing. Ordinary agreement at fixed distances away can still miss those data. [Proof for the first retained record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6c71c693691b6b5fd0f02fab73eaeef9be13eb5c/research/condensed-qft/EXT-015/BRANCH_AND_ORIGIN_RECORD_GLUING_UC204.md)
+
+### What if several Wick factors share these separations?
+
+In this example each Wick factor uses one of two separations. Some factors stay nonzero away from a collision. Others concentrate there as the regulator shrinks. The kind of information the calculation keeps depends on which separations have a concentrating factor.
+
+[![Four diagrams show the whole source, two crossing lines, one wall and the meeting point.](../assets/reach/mixed-wick-regions.png)](../assets/reach/mixed-wick-regions.png)
+
+*Each panel shows where the source information is needed. Along a line or at a point, the calculation keeps derivatives describing how the source approaches it.*
+
+Any finite sequence of the prescribed factors can use the same retained pair. If two records differ by an error that vanishes faster than every power of the regulator, adding another factor preserves that agreement. This includes errors that become negligible through cancellation between terms. The same rule carries through the final contraction of the retained pair. [Proof for the mixed Wick sequences](https://github.com/grandchallenge/MATH-PROGRAMME/blob/c729aadf4169ed7e09e7fc72e817df5022d6fef6/research/condensed-qft/EXT-015/MIXED_WICK_WORDS_WITH_RETAINED_PAIR_UC207.md)
+
+### Can two singular records be multiplied?
+
+Yes for the tested shared coordinate when the combined singularity is mild enough to integrate. The proof allows both records to carry singular source information. Changing either record by a negligible error leaves the product unchanged at the same level of accuracy. This holds for moving singularities that stay apart.
+
+[![Two paths meet as the parameter varies. The tested product forms a cusp at the meeting point.](../assets/reach/moving-source-cusp.png)](../assets/reach/moving-source-cusp.png)
+
+*In the example each singularity moves smoothly on its own. Their product remains integrable at the meeting point. The graph on the right sketches the sharp point in the product after testing.*
+
+When two moving singularities meet, integrability can survive while smooth dependence on the motion fails. The cusp cannot be removed by a correction that vanishes faster than every regulator power and leaves the original derivative bounds intact. That makes the behavior of the motion itself part of the collision problem. [Proof of the product rule and the moving example](https://github.com/grandchallenge/MATH-PROGRAMME/blob/7bc4193179db39d90042873b661e8d8ad9898131/research/condensed-qft/EXT-015/PRODUCTS_OF_SINGULAR_RETAINED_DENSITIES_UC210.md)
+
+### Can the next contraction use a record with a cusp?
+
+For the case where the moving singularities close at one common rate, there is a way to keep the cusp and still do the next Wick contraction. The calculation tracks how the motion and the retained separation shrink together. It has a well-defined value at the meeting point.
+
+[![Two collision lines remain aligned as the motion and separation shrink together toward their meeting point.](../assets/reach/following-the-merger.png)](../assets/reach/following-the-merger.png)
+
+*The nested squares show two scales of the same collision. The arrow follows a single approach as both coordinates shrink.*
+
+This change in what we measure leaves the original rule for negligible errors intact on the smooth cases it already covered. The Gaussian test can also detect how the motion compares with the regulator. The ordinary derivative at the cusp remains undefined. [Proof for the common-rate merger](https://github.com/grandchallenge/MATH-PROGRAMME/blob/9ead5f6f16901566c3779dfad33fc3bc4084248f/research/condensed-qft/EXT-015/CONORMAL_RETAINED_MOVING_MERGER_UC213.md)
+
+### What if the singularities approach at different rates?
+
+Take three singular positions that meet at the same point. One is fixed. Another approaches with the motion parameter. The third approaches with its square, so it gets much closer to the fixed point. A regulator tuned to one gap sees a different pattern from a regulator tuned to the other.
+
+[![Two regulator windows show the fixed point and two moving points. In the narrower view the farther point lies outside the window.](../assets/reach/different-wall-rates.png)](../assets/reach/different-wall-rates.png)
+
+*In the wider view the close pair begins to look like one point. In the narrower view it is resolved, and the farther point lies outside the view.*
+
+The proof uses a coordinate for each gap. All the pieces agree on the value at the merger, so the calculation can keep the different approach rates while still multiplying records and taking the final Wick contraction. This result covers finitely many analytic motions in one parameter and one retained separation, with integrable products at each group of meeting points. [Proof and the two Gaussian scales](https://github.com/grandchallenge/MATH-PROGRAMME/blob/a8b174d3aa627d6c7270db3fc6e57ad37ba5d186/research/condensed-qft/EXT-015/DIFFERENT_RATE_RETAINED_WALLS_UC216.md)
+
+### What if there are two independent directions of motion?
+
+In the example the singular positions are zero and the two motion parameters. The gray lines mark where a pair meets. Along one path two positions stay together. Along another they stay apart until all three meet.
+
+[![The motion plane shows three pair-collision lines and two paths toward the triple meeting point.](../assets/reach/two-parameter-paths.png)](../assets/reach/two-parameter-paths.png)
+
+*These axes describe the two motions. The field still lives on a line.*
+
+The construction describes the gaps in charts that stay valid near all these meetings. The actual quantum calculation and the rule for negligible errors agree across the charts. Along the two paths, the same Gaussian test sees different profiles. The result covers finitely many analytic motions with one retained physical separation and integrable combined powers. [Proof and the two motion paths](https://github.com/grandchallenge/MATH-PROGRAMME/blob/26d8654b73e64ef259f9eddee0c2f93c4ab9b6a1/research/condensed-qft/EXT-015/RESOLVED_RETAINED_PARAMETER_FAMILIES_UC219.md)
+
+### What should we keep before integrating a hidden coordinate?
+
+Two sources can have the same total along a hidden coordinate and still respond differently to a Wick factor. In the diagram the probe overlaps one source much more than the other. Moving the probe tells us how the different locations contribute.
+
+[![A broad Gaussian probe overlaps the first of two equal-area source curves more strongly than the second.](../assets/reach/hidden-gaussian-probe.png)](../assets/reach/hidden-gaussian-probe.png)
+
+*The colored source curves have equal area. Integrating them immediately gives the same total.*
+
+For the tested Wick factors, the full family of probe readings is enough to continue the calculation. It keeps the information these later operations can use, and the regularized source may still contain details the probes never detect. When a coordinate is no longer needed, it can be integrated out on that record. [Proof for the hidden-coordinate record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/96864d527f2e380d6048b8b70bd7846dac97825d/research/condensed-qft/EXT-015/HIDDEN_GAUSSIAN_WICK_RECORD_UC222.md)
+
+### What if the separation bends as the hidden coordinate moves?
+
+The same Gaussian record suffices for the actual Wick factors when the hidden separation is any fixed smooth function. This includes a curved contact where the separation touches zero without crossing it.
+
+[![One separation crosses zero and another curves back at zero. Both pass through the Gaussian's central band.](../assets/reach/hidden-wick-curved-contact.png)](../assets/reach/hidden-wick-curved-contact.png)
+
+*The blue and green curves show the separation as the hidden coordinate varies. The tinted band marks the range where the Gaussian is concentrated.*
+
+A more general test profile can detect fast oscillations that the same Gaussian observation loses. A Gaussian probe with a finer width keeps enough information for the stated rapidly decreasing profiles. That construction uses a different probe scale. [Proof and the two probe scales](https://github.com/grandchallenge/MATH-PROGRAMME/blob/38cec24f31d2cd626c6990318485be6258805ffc/research/condensed-qft/EXT-015/NONLINEAR_HIDDEN_WICK_OBSERVATION_UC225.md)
+
+### Can whole observables compose when their supports overlap?
+
+Yes on the record obtained by probing every physical field slot with a moving Gaussian. The construction joins the two inputs with independent source coordinates and applies the model's Wick contractions. Grouping several inputs in different ways gives the same result. The quantum differential obeys its usual identities on this record.
+
+[![Two panels compare Gaussian coupling of nearby pairs with forcing two positions to coincide exactly.](../assets/reach/wick-coupling-and-sharing.png)](../assets/reach/wick-coupling-and-sharing.png)
+
+*Each panel has one axis for each input position. The diagonal represents equal positions.*
+
+The distinction matters. With the actual Wick coupling, an error that is negligible in one input stays negligible in the product. In an example that directly forces both inputs to have the same source coordinate, an error can turn into a surviving contribution. The common Gaussian record keeps information about the approach to a collision even when a fixed test of the limit loses it. [Proof and the shared-coordinate example](https://github.com/grandchallenge/MATH-PROGRAMME/blob/87693f4a3306c065b163668b32285947828207e4/research/condensed-qft/EXT-015/GAUSSIAN_TESTED_QUANTUM_ALGEBRA_UC228.md)
+
+### Can local Gaussian-tested calculations be glued?
+
+Yes. Use a cover in which every finite set of field positions lies together in some member. The local calculation then sees every tuple of positions, including tuples spread across disconnected parts of the region.
+
+[![Two marked positions lie in disconnected intervals. A single cover member contains both of them.](../assets/reach/weiss-cover-tuple.png)](../assets/reach/weiss-cover-tuple.png)
+
+*The two gold marks form one tuple. The green cover member contains both.*
+
+Smooth cutoffs break each compact source into pieces that fit inside the cover. The overlaps keep track of how to recombine the pieces. This gives the same quantum record across all formal weights. The empty region still has the scalar vacuum, which enters the gluing calculation. [Proof for the completed gluing comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/2898eb421d47a2156dde444439f7c4024af615f2/research/condensed-qft/EXT-015/COMPLETED_WEISS_GAUSSIAN_TESTED_UC231.md)
+
+### Can finer probes recover the original rule for negligible errors?
+
+Yes. A single moving Gaussian can miss rapid changes in the source. Taking auxiliary probes at progressively narrower widths detects exactly the distinctions made by the original weak error rule. The Wick factors keep their original regulator.
+
+[![Two Gaussian probes of different widths test the same rapidly oscillating source.](../assets/reach/gaussian-widths.png)](../assets/reach/gaussian-widths.png)
+
+*The broad probe averages many oscillations. Finer probes resolve more of their variation.*
+
+The readings must satisfy a shared bound to come from one source. There is an example where every reading agrees with the next at the scales they share, yet the growth needed across all the readings is too large for any one controlled source. The theorem shows how to assemble a genuine source when the common bounds hold. [Proof and the growing-mode control](https://github.com/grandchallenge/MATH-PROGRAMME/blob/847dbd90f83b706b0f0241527f2ed28632f9e4bb/research/condensed-qft/EXT-015/BOUNDED_GAUSSIAN_OBSERVATION_TOWER_UC234.md)
+
+### Can a Gaussian probe change the quantum answer?
+
+A probe can erase a difference between raw source records. On these compact sources, every difference it erases can be produced by applying the quantum differential to another source. Quantum cohomology already treats such differences as equivalent, so the answer is independent of the probe width.
+
+[![Three point contributions with weights plus one, minus two and plus one give a triangular curve after integrating twice. Both ends of the curve are zero.](../assets/reach/compact-primitive.png)](../assets/reach/compact-primitive.png)
+
+*The three contributions have zero total mass and zero first moment. The curve's slope jumps by the same three amounts.*
+
+Integrating twice in one physical coordinate can leave a constant or a slope outside the source. The two moment tests detect those tails. When both tests vanish in each interval, the integrated source stays compact. That construction works in every field slot and passes through the Wick map. [Proof of the quantum comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/255f92ea1febf1e2b96969a326efae5067c98c45/research/condensed-qft/EXT-015/GAUSSIAN_TESTED_QUANTUM_COHOMOLOGY_UC237.md)
+
+### Can calculations on overlapping regions be combined?
+
+Yes, for the compact Gaussian/Wick model on the line. Combine the algebras of the two regions over the algebra of their intersection. This identifies the two copies of what can be calculated on the overlap and recovers the algebra of the union, at every weight.
+
+[![Two blue intervals both overlap one green interval. The incidence graph is a path through the green interval.](../assets/reach/two-open-excision.png)](../assets/reach/two-open-excision.png)
+
+*The blue intervals belong to one region. The green interval belongs to the other. Each gold connection represents one overlap.*
+
+The proof uses the two affine moments per interval. On the line the pattern of overlaps has no cycles, so matching the moments across the overlap gives the moments of the union. The calculation includes the higher consistency check needed for a derived tensor product. For an empty intersection the shared algebra is the vacuum. [Proof of the two-region product](https://github.com/grandchallenge/MATH-PROGRAMME/blob/eeff7652b485849585ec55456ade3e0c49d60fe5/research/condensed-qft/EXT-015/MULTIPLICATIVE_EXCISION_GAUSSIAN_WICK_UC240.md)
+
+### Can the larger calculation still tell which slots collided?
+
+The records can distinguish a collision from independent slots at every probe width. There is nevertheless a pair of records with the same affine moments that become equivalent under the quantum differential on the larger source class. The earlier controlled class keeps their difference as a separate collision class.
+
+[![One plot shows support on the diagonal where the two field positions agree. The other shows a square of possible independent positions.](../assets/reach/collision-classes-and-moments.png)](../assets/reach/collision-classes-and-moments.png)
+
+*This is a diagram of the supports. Both axes give physical positions.*
+
+The comparison accounts for the difference at every weight on one interval. At weight two the earlier graph has three additional classes coming from the pair collision. To keep those classes in a tested model, the next question is whether we can read the actual collision part separately and still apply the Wick rules. [Proof of the collision-class comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/40ef3bc8490e496e049ec7d0337e8a97864684bd/research/condensed-qft/EXT-015/OLDER_COLLISION_CLASSES_AMBIENT_COMPARISON_UC243.md)
+
+### Can we read the fine detail of a known collision separately?
+
+Yes. When the source belongs to a specified collision, its finitely many derivatives across the collision produce distinct Gaussian profiles. Tests across the collision can isolate each profile. What remains is an ordinary Gaussian reading along the collision line.
+
+[![A test crosses a known collision line. Three distinct profiles show a Gaussian and its first two derivatives.](../assets/reach/collision-normal-tests.png)](../assets/reach/collision-normal-tests.png)
+
+*The profiles illustrate how the first three contributions can be read separately. The proof works for any fixed finite number of derivatives.*
+
+The extraction preserves the original rule for errors at this probe width. The need to specify the collision is real. A sufficiently thin smooth layer can represent the same ambient class as an exact collision. [Proof of the extraction and the thin-layer example](https://github.com/grandchallenge/MATH-PROGRAMME/blob/62684201e635f46eeb2720d4e491f496ed194fe7/research/condensed-qft/EXT-015/FINITE_NORMAL_JET_GAUSSIAN_OBSERVATION_UC246.md)
+
+### Do the three pair-collision classes survive the quantum rules?
+
+Yes, in the separately observed two-slot diagonal sector. Three moments along the collision line distinguish its classes. At every auxiliary probe width all three survive, and the direct Wick contraction still lands in the same scalar vacuum.
+
+[![Three graphs show the constant, linear and quadratic tests used along a pair collision.](../assets/reach/pair-collision-moments.png)](../assets/reach/pair-collision-moments.png)
+
+*These tests measure the total, first moment and second moment along the collision line.*
+
+The calculation uses the actual Gaussian and propagator from the free field. It checks the source with one true pair and the vacuum it contracts into. [Proof for the three pair-collision classes](https://github.com/grandchallenge/MATH-PROGRAMME/blob/1dc43ba40fae9afedcf67d12ae438759149c229d/research/condensed-qft/EXT-015/PAIR_DIAGONAL_QUANTUM_GAUSSIAN_CLASSES_UC249.md)
+
+### What happens when a contraction crosses two collisions?
+
+Start with two genuine pairs of slots. A Wick contraction that uses one slot from each pair leaves two independent slots. A contraction inside one pair leaves the other pair intact. The distinction persists even when the remaining slots lie close to each other.
+
+[![A four-slot diagram compares a contraction across two collision pairs with a contraction inside the first pair.](../assets/reach/crossing-wick-contraction.png)](../assets/reach/crossing-wick-contraction.png)
+
+*Gold marks the two slots the contraction removes. The colored connections show which surviving slots still belong to a true pair.*
+
+The proof works for every finite collision partition. The operation restricts the actual partition to its surviving slots and respects the rule for negligible Gaussian errors on that output. Thus the separate collision records retain the quantum differential and the Wick product for separated regions. [Proof of the crossing and general deletion rule](https://github.com/grandchallenge/MATH-PROGRAMME/blob/22caa284d3bf4e3e66c99980b3b04e596d407f41/research/condensed-qft/EXT-015/PARTITIONWISE_GAUSSIAN_WICK_CONTRACTION_UC252.md)
+
+### Does separate testing keep every collision class?
+
+Yes, on a connected interval with controlled smooth parameter families. Test each genuine collision grouping separately. The resulting quantum calculation keeps all the old moment classes.
+
+[![Five drawings show the possible groupings of four slots. Their moment counts are five, eight, six, nine and five.](../assets/reach/four-slot-collision-moments.png)](../assets/reach/four-slot-collision-moments.png)
+
+*Four field slots give 33 independent moment classes over the retained scalar. The five groupings shown here supply all of them.*
+
+The proof integrates along each group's center. It checks that this integration cannot create a new collision between two distinct centers. The check lets us use those integrals directly on the observed source. [Proof of the all-weight collision comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/48f06b5c971200106961481e741585fbbac80791/research/condensed-qft/EXT-015/PARTITIONWISE_GAUSSIAN_MOMENT_COMPARISON_UC255.md)
+
+### Can we compose overlapping calculations and keep all the collision classes?
+
+Yes. There is a concrete class of quantum records closed under the Wick product even when their physical supports overlap. Every collision class of the larger controlled model has a representative in it. The center of each true collision can vary independently of the centers in the other input.
+
+[![Two compact center profiles overlap on a physical line. Their possible pairs of center positions form a two-dimensional region with a marked coincidence line.](../assets/reach/overlap-independent-collision-centers.png)](../assets/reach/overlap-independent-collision-centers.png)
+
+*The coincidence line marks equal positions. The two independent center coordinates remain available to the Wick calculation.*
+
+The model uses smooth compact profiles on the centers and keeps the singularity in the derivatives across each collision. It computes all the original collision classes. The older, stricter demand for a product acting on every raw moving-source representative is obstructed. [Proof for the overlap-closed model](https://github.com/grandchallenge/MATH-PROGRAMME/blob/d3310beddbfc4d1eb84f229d9597e12be5ea3c2e/research/condensed-qft/EXT-015/OVERLAP_COHOMOLOGY_SMOOTH_CENTER_CORE_UC258.md)
+
+### Can an ordinary cover assemble the collision-preserving algebra?
+
+Yes. Take the quantum calculations available on each local region and identify what they share on overlaps. The derived algebra of the cover recovers the algebra of the whole line region, with every collision class intact.
+
+[![Two overlapping cover members each see one collision pair. The combined algebra retains both pairs.](../assets/reach/ordinary-cover-multiplicative-gluing.png)](../assets/reach/ordinary-cover-multiplicative-gluing.png)
+
+*Neither cover member contains both pairs. The combined algebra forms their product from one pair in each member.*
+
+This is a calculation with products. The separate linear Weiss proof uses a cover that puts every finite tuple of field positions in one member. The proof of the algebra calculation uses the simple pattern of intersecting intervals on the line. [Proof of multiplicative gluing](https://github.com/grandchallenge/MATH-PROGRAMME/blob/a75b1ee87fc988efa880bb925d821f9c80a95b9a/research/condensed-qft/EXT-015/COLLISION_MOMENT_MULTIPLICATIVE_DESCENT_UC261.md)
+
+### Can a narrower probe expose a failed lift?
+
+Hold one point source at zero and slide a second past it. Each input is allowed. Their product at a single setting also makes sense. The harder question is whether one allowed formula can describe the whole motion while respecting the rule for negligible errors.
+
+[![A narrow test window centred at zero separation sees the two sources when they coincide. At a nearby setting the point representing their separation lies outside the same window.](../assets/reach/moving-point-collision.png)](../assets/reach/moving-point-collision.png)
+
+*The window is chosen after the proposed formula gives its bounds. It distinguishes the exact collision from an arbitrarily close separation.*
+
+Every proposed formula has a bound on how fast its collision term can change. We can move the second source too little for that term to change appreciably, then use a test narrow enough to tell the two settings apart. The whole product changes by one unit under that test. A sufficiently fine Gaussian probe detects the discrepancy for each proposed formula. How fine it needs to be can depend on the formula. [Proof with shrinking probes](https://github.com/grandchallenge/MATH-PROGRAMME/blob/ab5b3a672ee66239fe9194abd6889e6419ad8943/research/condensed-qft/EXT-015/OVERLAPPING_DELTA_PATH_SOURCE_OBSTRUCTION_UC276.md)
+
+### What if the Gaussian width is chosen in advance?
+
+Choose any of the Gaussian test widths used in this model, including the original width. The moving point product still has no formula in the original source class that works through the collision. The proof allows a different proposed formula for every width.
+
+[![Two separated groups of vertices each include a retained point and nearby hidden points. Translating a group moves all of its points together and leaves its internal distances unchanged.](../assets/reach/gaussian-probe-cluster-translations.png)](../assets/reach/gaussian-probe-cluster-translations.png)
+
+*Moving a group as a unit keeps its internal separations fixed. The calculation can use this even when a proposed formula includes hidden vertices.*
+
+At a small nonzero separation, collect the nearby vertices into groups. Moving one group together leaves its internal collisions undisturbed. That gives enough control to build a test that stays within the chosen Gaussian resolution. It still sees the moving point product and exposes the mismatch with the proposed formula. The broader Gaussian-tested model does represent the product. This result locates the gap between that model and the original collision-preserving source rules. [Proof for a prescribed Gaussian width](https://github.com/grandchallenge/MATH-PROGRAMME/blob/e49fb9acae97cd12f29889d3e472b46df2149a25/research/condensed-qft/EXT-015/PRESCRIBED_GAUSSIAN_WIDTH_POINT_PRODUCT_UC279.md)
+
+### What remains after the two points are contracted?
+
+After contracting the two points, no field slots remain. The answer is a scalar function of their separation and of the regulator. One rule leaves a Gaussian peak. The other leaves a rounded corner that sharpens to an absolute-value cusp as the regulator goes away.
+
+[![The Gaussian peak narrows as the regulator shrinks, and the regularized Wick curve approaches a V-shaped cusp.](../assets/reach/moving-point-wick-scalars.png)](../assets/reach/moving-point-wick-scalars.png)
+
+*The Gaussian height is normalized here to show its shrinking width. The Wick curve is shown without that normalization.*
+
+The old scalar family cannot reproduce either transition through the crossing. We enlarged it to keep the profiles and proved that finite lists of analytic moving points now compose, even on overlapping regions. Further contractions obey the quantum rules and preserve the same negligible-error test. When several pairs move at different rates, the scalar records keep the corresponding joint limits. [Proof of the moving-point construction](https://github.com/grandchallenge/MATH-PROGRAMME/blob/aaeb2d461bfedbb368ec5a95c1e52c19f408d277/research/condensed-qft/EXT-015/MOVING_POINT_WICK_VACUUM_AND_COMPOSITION_UC282.md)
+
+### Can the original mixed sources compose in one enlarged model?
+
+Yes. Keep each independent singular input on its own list of field slots, even when their positions overlap. Combine the lists before applying the regulated Wick rules. The enlarged model accepts every original mixed source, preserves its rule for negligible errors, and lets the resulting calculations glue locally.
+
+[![A spread-out input and a point-supported input overlap on the line. The joint calculation keeps their two coordinates, with a band indicating the Wick test near coincidence.](../assets/reach/factorized-whole-history-composition.png)](../assets/reach/factorized-whole-history-composition.png)
+
+*The inputs remain independent until the actual contraction tests how close their positions are.*
+
+The extension needs a larger scalar family even for stationary inputs. In the proof, a spread-out source places mass arbitrarily close to a fixed point. The contracted result changes more slowly with the regulator than the old power-and-log expansion can describe. The new class keeps the whole scalar. There is also a precise limit on the old collision labels. Two point sources at the same location give exactly the same distribution as one joined point history. A label rule that always calls their product separate would assign different answers to the same calculation. [Proof of the enlarged whole-history algebra](https://github.com/grandchallenge/MATH-PROGRAMME/blob/b2a0b11e02da83c9d2cf32e9cbad52e3df6c2ba8/research/condensed-qft/EXT-015/FACTORIZED_WHOLE_HISTORY_QUANTUM_ALGEBRA_UC285.md)
+
+### Which old collision distinctions survive the enlarged calculus?
+
+The enlarged calculus keeps the actual joined-point kernel. It also allows corrections that identify that kernel with a product of two smooth inputs having the same mass and first moment. The proof writes down a compact correction and verifies that the free-field differential gives exactly the difference.
+
+[![A pair of points at the same position is compared with two smooth inputs of the same mass and center. The two calculations give the same class after the allowed boundary correction.](../assets/reach/collision-classes-affine-boundary.png)](../assets/reach/collision-classes-affine-boundary.png)
+
+*The physical kernels still differ. The enlarged calculus makes their difference an exact correction.*
+
+Across all the original weights, the surviving independent classes are precisely the polynomial combinations of the single-slot affine measurements. The old distinctions between a higher collision block and the matching product of single-slot measurements become exact corrections. This calculates what happens to the inherited classes. Determining every class of the enlarged calculus is a further comparison. [Proof of the inherited collision comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/809c24029b572824a2819e6f0fb75f6860a020b7/research/condensed-qft/EXT-015/INHERITED_COLLISION_CLASS_IMAGE_UC288.md)
+
+### How can the comparison recover collision information?
+
+In one copy of the enlarged calculus, an old collision difference can be removed by an exact correction. Compare two copies over the old collision model and that difference becomes an independent relation. All three pair differences on an interval appear this way in the first derived overlap.
+
+[![The first panel shows an old collision difference becoming an exact correction in one copy. The second shows two copies compared over the old model, where the difference appears as an independent relation.](../assets/reach/derived-overlap-collision-reconstruction.png)](../assets/reach/derived-overlap-collision-reconstruction.png)
+
+*The comparison keeps track of a relation that disappears when each copy is considered by itself.*
+
+Comparing more copies recovers more weights. Every fixed weight of the old collision algebra is recovered after finitely many steps, once the scalar families are matched. The full diagram recovers the whole old algebra. The map from the old model is part of these data. [Proof of collision reconstruction from enlarged overlaps](https://github.com/grandchallenge/MATH-PROGRAMME/blob/d7386e3b79e59469bdea63bfe92e7d65fe62d35e/research/condensed-qft/EXT-015/COLLISION_RECONSTRUCTION_FROM_ENLARGED_OVERLAPS_UC291.md)
+
+### How do local quantum calculations fit together?
+
+Two measurements of a source on an interval are enough to describe its class in the wider calculus. They are its total mass and its first moment, which weights the source by position. Subtract two fixed compact sources with matching measurements. The remainder has both measurements zero. Taking two antiderivatives then gives a correction that vanishes outside a compact interval.
+
+[![On the left, a source at position x is combined with a compact displacement variable t. On the right, the output at x plus t gives the correction, which vanishes outside the marked interval.](../assets/reach/affine-green-source-composition.png)](../assets/reach/affine-green-source-composition.png)
+
+*The added variable lets the calculus build the correction using sources it already knows how to combine.*
+
+This gives a way to compose calculations over any two open regions using the quantum algebra of their overlap. The construction also covers separated regions, where the overlap contributes the common algebra of scalar quantities. The older collision data can still be recovered by comparing copies over the old model after matching the scalars. The next result shows why these two descriptions use the same scalar quantities. [Proof of the affine-source theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/1b0f56386704e1d91cc7e964852066d8d95b0e64/research/condensed-qft/EXT-015/AFFINE_SOURCE_QUANTUM_ALGEBRA_AND_GLUE_UC294.md)
+
+
+### Did the older calculus already have enough sources?
+
+Yes, once the series allowed by the older calculus are included. A single affine calculation can tie several variables together. In the older description, an infinite series of products of one-variable waves represents those same ties. The series converges in the model’s completed spaces, where the kernels are tested against smooth functions.
+
+[![Three panels show a broad diagonal band from a short wave sum, a narrower band from a longer sum, and the exact diagonal distribution in the completed series.](../assets/reach/completed-series-collision.png)](../assets/reach/completed-series-collision.png)
+
+*The diagonal illustrates a collision shared by two slots. At completion, its pairing with every smooth test is exact.*
+
+The two descriptions give the same regulated kernels before any small errors are discarded. They therefore give the same scalar quantities when all slots are contracted. The rule for fitting local calculations together applies directly to the earlier factorized model. The conclusion covers its specified source families. [Proof of the equivalence of completed sources](https://github.com/grandchallenge/MATH-PROGRAMME/blob/0de99dc96f3d738b30af4b7a007459d25a65d898/research/condensed-qft/EXT-015/COMPLETED_FACTORIZED_AFFINE_HISTORY_EQUIVALENCE_UC298.md)
+
+
+### Does the completed model cover every earlier parameter family?
+
+A single source stage puts a uniform limit on how fast a calculation can change when we vary the regulator by a fraction of its current size. At any fixed derivative order there is a bound. The same power of the regulator works at every order.
+
+[![Two pulse shapes are drawn around the same regulator value r. The broad pulse has width on the order of r. The narrow one has width on the order of r squared.](../assets/reach/regulator-family-pulse.png)](../assets/reach/regulator-family-pulse.png)
+
+*Repeated derivatives distinguish the two widths. A narrower pulse can cost another inverse power at each order.*
+
+The earlier rules allow a family with pulses of width on the order of the regulator squared. At ever smaller regulator values its higher derivatives exceed the limit from any fixed source stage. The proof rules out recovery even if we change the representation and discard uniformly negligible errors. The result leaves the quantum composition rule in force on the completed source families. [Proof of the parameter-family obstruction](https://github.com/grandchallenge/MATH-PROGRAMME/blob/cde9557bb2ec640229a2e9dbda3f45b3f7e28a43/research/condensed-qft/EXT-015/REGULATOR_DERIVATIVE_FAMILY_OBSTRUCTION_UC301.md)
+
+
+### How can every column agree while the whole comparison fails?
+
+The original liquid support test asks whether a global answer can be represented inside one bounded support stage. It organizes the data into columns. Each column can be corrected on its own. The global comparison requires a correction that changes only finitely many columns at each stage.
+
+[![Two views of the support test. One entry in their shared rows moves from column 2 to column 3, so the change uses two columns. The later view adds two rows.](../assets/reach/liquid-support-coordinate-views.png)](../assets/reach/liquid-support-coordinate-views.png)
+
+*A finite illustration of the restriction rule. The two views differ in columns 2 and 3 on their shared rows.*
+
+In the illustration the shared rows differ in just two columns. The proof arranges this kind of finite difference across an uncountable chain of stages. A single global correction would have to place nonzero entries in uncountably many rows. The requirement of finite column changes at each stage forces such a correction to account for only countably many rows.
+
+This failure follows whenever a family of size $\aleph_1$ can eventually dominate every function on the natural numbers. That is a weaker assumption than the continuum hypothesis. Under it, the global space of failures has real dimension $2^{\aleph_1}$, even though each column gives zero. The partition principle PH1 gives the opposite verdict under its own assumptions. The same classes remain distinct even after passing to the intermediate smooth description and allowing bounded-stage corrections there. Evaluating them on actual observables sends them all to zero. The free-field quantum and gluing theorems use ordinary ZFC throughout. [Proof of the sharp conditional result](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6b1dda3b25124a3355b053eb0380635926d26999/research/condensed-qft/EXT-015/R3_DOMINATING_NUMBER_PHANTOM_SIZE_UC273.md)
 
 ## Where the original programme stands
 

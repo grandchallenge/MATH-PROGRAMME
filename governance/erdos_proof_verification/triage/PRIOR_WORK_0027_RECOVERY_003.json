@@ -1,0 +1,32 @@
+{
+  "record_type": "ERDOS_PV_PRIOR_WORK_RECOVERY/1",
+  "governing_issue": 3266,
+  "cohort_issue": 3238,
+  "problem_id": 27,
+  "prior_branch": "research/erdos27-finite-correlation-20261125",
+  "prior_head": "42867bbe7a5bc3a13ee106e3d984fdbbb9c321cc",
+  "protected_base": "e4dbb6aa9212fccf35f6af172219f7d725f03816",
+  "parent_pr": 3769,
+  "parent_exact_head": "a8facc9b6166bf923b39f64db161f0080d9be530",
+  "parent_protected_merge": "57f110e12df3a86bf18dab79bc970382bfe9973b",
+  "unchanged_dependency_blobs": {
+    "Erdos27CRT.lean": "599778e6dc74407c9f275452d0c9e803e12dda96",
+    "Erdos27Weighted.lean": "08d9c40c8f2dfd333edc42ee71d5f88e05ce2f8b",
+    "Erdos27Independence.lean": "1843334a42270ad4633f561c727bdaf406aa0417",
+    "Erdos27Period.lean": "0578586af1ebeaf17a95e44aa9425aeaa4140b12",
+    "lake-manifest.json": "23d139ee8c982baa1a8b43a845ed24edebc7ce71",
+    "lean-toolchain": "025e59548e48cf71f2744154e2890beefe30a258"
+  },
+  "recovered_blobs": {
+    "experiments/erdos_proof_verification/0027/Erdos27Correlation.lean": "51e83c63ec811e1aeb13173ca743f6398abfc208",
+    "experiments/erdos_proof_verification/0027/lakefile.toml": "19edeb75e51fcb7d691b5e9043a3ba52a9cec937",
+    "governance/erdos_proof_verification/evidence/0027/CORRELATION_KERNEL_REPLAY_001.json": "3f28dccb652a74581c14fdc552c90350304c48bb",
+    "governance/erdos_proof_verification/evidence/0027/CORRELATION_KERNEL_SCOPE_001.md": "c66ca923e25fa7286e79085d0d8bf6d30e02934d",
+    "governance/erdos_proof_verification/evidence/0027/CORRELATION_KERNEL_STDOUT_001.txt": "1c5d0c6b42b8e01942b9f88bc72bd370dd19f5bd",
+    "governance/erdos_proof_verification/evidence/0027/check_correlation_lean.py": "e58bc5c87b7fbecbab1e1f4f9afc243eb7dfc930"
+  },
+  "scope": "Finite generalized CRT density, collision-aware nonnegative weighted projection, and ordered-pair mean correlation upper bound; positive moduli for source interpretation. Not analytic estimate or full Theorem B.",
+  "review": "Non-authoring source and dependency inspection in current turn, not independently authenticated referee; original local replay retained without credit as current replay. Exact candidate CI must execute registered replay and compare bytes.",
+  "native_stage_states_changed": false,
+  "mathcert_certified": false
+}

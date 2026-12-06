@@ -59,6 +59,14 @@ def main() -> int:
     )
     assert any("unpinned pip install is forbidden" in error for error in errors(unpinned_install))
 
+    coupled_policy = copy.deepcopy(workflows)
+    coupled_policy["ci.yml"]["concurrency"]["group"] = "programme-policy-${{ github.event.pull_request.number || github.ref }}"
+    assert any("audit concurrency must be isolated" in error for error in errors(coupled_policy))
+
+    cancel_audit = copy.deepcopy(workflows)
+    cancel_audit["ci.yml"]["concurrency"]["cancel-in-progress"] = True
+    assert any("preserve transition cancellation and full audit execution" in error for error in errors(cancel_audit))
+
     missing_classifier = copy.deepcopy(workflows)
     for step in missing_classifier["ci.yml"]["jobs"]["impact"]["steps"]:
         if "policy_impact.py classify" in str(step.get("run", "")):
@@ -72,6 +80,13 @@ def main() -> int:
             step["with"]["fetch-depth"] = "1"
             break
     assert any("full-history checkout" in error for error in errors(shallow_policy_classifier))
+
+    unpartitioned_audit = copy.deepcopy(workflows)
+    unpartitioned_audit["ci.yml"]["jobs"]["policy-shard"]["strategy"]["matrix"]["shard"] = "${{ fromJSON(needs.impact.outputs.policy_shards) }}"
+    assert any("classifier-produced dynamic shard matrix" in error for error in errors(unpartitioned_audit))
+    missing_audit_output = copy.deepcopy(workflows)
+    missing_audit_output["ci.yml"]["jobs"]["impact"]["outputs"].pop("policy_execution_shards")
+    assert any("physical audit partition matrix" in error for error in errors(missing_audit_output))
 
     static_policy_matrix = copy.deepcopy(workflows)
     static_policy_matrix["ci.yml"]["jobs"]["policy-shard"]["strategy"]["matrix"]["shard"] = ["core"]
@@ -172,6 +187,10 @@ def main() -> int:
             step["with"]["retention-days"] = "2"
             break
     assert any("retention must be exactly one day" in error for error in errors(short_retention))
+
+    coupled_pages = copy.deepcopy(workflows)
+    coupled_pages["pages.yml"]["concurrency"]["group"] = "pages-${{ github.event.workflow_run.head_branch }}"
+    assert any("nonpublication workflow-run events must not share" in error for error in errors(coupled_pages))
 
     stale_pages = copy.deepcopy(workflows)
     stale_pages["pages.yml"]["concurrency"]["cancel-in-progress"] = "false"

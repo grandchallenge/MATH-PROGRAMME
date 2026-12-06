@@ -6,10 +6,17 @@ Past projects, supplementary research guides and original campaign descriptions.
 
 These are supporting records, not necessarily current research instructions or certified claims. Their original URLs and source qualifications are preserved.
 
+## Foundations of inquiry
+
+- [The Architecture of Impossibility — foundational GCL essay on necessary structure and constrained capacity](../research/architecture_of_impossibility.md)
+
+- [Three tests of necessity — three-track research continuation, exact mechanisms and boundaries](../research/three_tests_of_necessity.md)
+
 ## Projects and campaigns
 
 - [Mathematical developments — November 2026](../MATHEMATICAL_DEVELOPMENTS.md)
 - [Structural Capacity Calculus — illustrated active research chapter](../scc.md)
+- [Distributed Update Geometry — full illustrated executive research exposition](../dug/index.md)
 
 - [CSM-001 — Categorical Statistical Mechanics (active programme)](../campaigns/CSM_001.md)
 
@@ -17,6 +24,9 @@ These are supporting records, not necessarily current research instructions or c
 - [ERDOS Open Triage](../campaigns/ERDOS_OPEN_TRIAGE.md)
 - [ERDOS Catalogue Processing](../campaigns/ERDOS_CATALOGUE_PROCESSING.md)
 - [Erdős #602 — essential disjointness and sharpness obstruction (unadjudicated handoff)](../handoffs/ERDOS-602-ESSENTIAL-DISJOINTNESS-001.md)
+- [Erdős #665 — incidence rigidity and saturated clique-lattice barrier (unadjudicated handoff)](../handoffs/ERDOS-665-SATURATED-CLIQUE-LATTICE-BARRIER-001.md)
+- [Erdős #665 — conflict amplification and constructive repair (unadjudicated handoff)](../handoffs/ERDOS-665-CONFLICT-AMPLIFICATION-001.md)
+- [Erdős #665 — arithmetic conflict amplification near incidence capacity (unadjudicated handoff)](../handoffs/ERDOS-665-ARITHMETIC-CONFLICT-001.md)
 - [OpenMath 2026 Participant Trial](../campaigns/OPENMATH_2026_PARTICIPANT_TRIAL.md)
 - [OpenMath 2026 Campaign Charter](../campaigns/OPENMATH_2026_CHARTER.md)
 - [OpenMath 2026 Sprint Profile](../campaigns/OPENMATH_2026_SPRINT_PROFILE.md)
@@ -35,11 +45,13 @@ These are supporting records, not necessarily current research instructions or c
 
 - [UC-001 Research Guide](../domains/UC_001_RESEARCH_GUIDE.md)
 - [NS-CI-001 Research Guide](../domains/NS_CI_001_RESEARCH_GUIDE.md)
+- [NS-CI-001 — Where does the compression go? Full L5 packet dynamics](../domains/NS_CI_001_PACKET_DYNAMICS.md)
 - [HC-001 Research Guide](../domains/HC_001_RESEARCH_GUIDE.md)
 - [BSD-001 Research Guide](../domains/BSD_001_RESEARCH_GUIDE.md)
 - [YM-001 Research Guide](../domains/YM_001_RESEARCH_GUIDE.md)
 - [PNP-001 Research Guide](../domains/PNP_001_RESEARCH_GUIDE.md)
 - [RH-001 Research Guide](../domains/RH_001_RESEARCH_GUIDE.md)
+- [Beyond the critical line — comparative exposition and continuation roadmap](../domains/rh_beyond_zero_location.md)
 - [RH-A26 — Why the proof works: four illustrated plates](../domains/rh_a26_why_the_proof_works.md)
 
 ## Research dispatches
