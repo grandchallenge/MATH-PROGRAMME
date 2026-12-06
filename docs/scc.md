@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 07 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 08 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -701,6 +701,65 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/4df4
 **The frontier:** an original gate can change the bank of syndrome/kernel pairs and reveal many consequences of acquired factors. The evaluator does not justify charging those as independent original-gate acquisitions. We still require target-conditioned joint obligations that cannot all be discharged by a cheap change of bank.
 
 
+## VII-H. When spectral evaluation itself becomes counting
+
+**Research continuation, 6 December 2026 UTC.** The preceding residue evaluator has a shared constructive budget, but it can grow exponentially. Can every such evaluator be compressed to polynomial size in the original forward circuit? A counting reduction gives a precise boundary. It also shows why numerical evaluation and symbolic acquisition must be distinguished.
+
+### A cheap cubic function with a counting spectrum
+
+Let $R(u,w)$ be a verifier with instance bits $u$, witness bits $w$ and intermediate gate nodes. Supply a separate input coordinate $r_j$ for each node. Each consistency expression $q_j=r_j+\mathrm{op}_j$ is affine or quadratic. For a fixed instance and witness, the equations $q_j=0$ have exactly one solution, obtained by forward substitution. The final coordinate is the acceptance bit.
+
+Collect the instance coordinates, consistency expressions and final acceptance coordinate into a quadratic map $H(y)$, where $y=(u,w,r)$ has dimension $d$. Introduce one multiplier coordinate per component of $H$ and set
+
+$$
+F(x,y)=x\cdot H(y).
+$$
+
+This is a cubic decision function with an explicit small circuit. It evaluates local constraints on supplied variables, rather than searching for witnesses. Summation over the multiplier coordinates in the normalized Walsh transform gives
+
+$$
+W_F(a,b)=2^{-d}\sum_{y:H(y)=a}(-1)^{b\cdot y}.
+$$
+
+At the frequency $a(u)=(u,0,\ldots,0,1)$ with $b=0$, this is exactly $2^{-d}N(u)$, where $N(u)$ counts accepting witnesses. The unique extension of each witness prevents multiplicity from the gate variables.
+
+An explicit programmable family uses one enable bit for each possible three-literal clause on $k$ witness bits, allowing repeated literals. There are $\binom{2k+2}{3}$ such clauses. The fixed verifier tests all enabled clauses with polynomially many gates. Every 3-CNF instance on those variables maps to an enable mask by removing duplicates and padding shorter clauses with repetitions. The number of satisfying assignments is preserved. Thus evaluating this slice includes exact model counting. The family has known granularity $d$: all coefficients have denominator dividing $2^d$, and enabling only negative unit clauses gives one witness.
+
+### The count is already present before the last gate
+
+Remove only the acceptance multiplier to obtain $F_0$. Let $\alpha$ be that multiplier and $\beta$ the final acceptance coordinate. All earlier nonlinear features ignore $\alpha$; the new product $\alpha\beta$ is genuinely independent modulo the earlier affine span. At the designated frequency the four old mask spectra, in units of $2^{-d}$, are
+
+$$
+(0,\ 2^k,\ 0,\ 2^k-2N(u)).
+$$
+
+The first and third vanish by summation over the unused multiplier. The second counts every witness, and the fourth signs the witnesses according to acceptance. The shared four-mask law therefore gives
+
+$$
+2^d W_{F_0+\alpha\beta}(a(u),0)
+=\tfrac12(0+2^k+0-(2^k-2N(u)))=N(u).
+$$
+
+<figure class="scc-plate">
+  <a href="../assets/scc/18-counting-revelation.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/18-counting-revelation.svg" alt="Eight labelled witnesses with three accepting. The four scaled old mask spectra are zero, eight, zero and two. The new product reveals count three via the signed sum divided by two."></a>
+  <figcaption><strong>Plate XVIII.</strong> Exact illustrative instance with eight witnesses and three accepting. The fourth mask already contains the count. The gate changes which consequence is visible, rather than independently solving a counting problem.</figcaption>
+</figure>
+
+This is not a claim that the entire earlier spectral bank is easy to evaluate. In fact the fourth mask already encodes counting. It is a precise failure of accounting based on the selected output alone.
+
+### The polynomial evaluator barrier
+
+At budget $t$ write $s=t-d$. On the chosen slice the scaled numerator is $2^sN(u)$. Any quadratic sign gauge changes at most its sign. The entire residue modulo $2^{s+k+2}$ recovers the count by taking its centered signed representative, absolute value, then dividing by $2^s$. The bit at position $s$ is also the parity of the count, regardless of sign. Affine frequency coordinates and quotient maps have polynomial descriptions for any fixed polynomial-size history and can be supplied as nonuniform advice.
+
+Consequently a polynomial-size exact evaluator for all residue planes through sufficient polynomial precision, for every polynomial-size forward Boolean circuit family, implies that every function in the counting class #P has polynomial-size binary-output circuits. In particular NP would be contained in P/poly. Conversely, polynomial-size circuits for counting functions suffice to evaluate exact Walsh coefficients: count inputs for which the decision plus the frequency character equals one, subtract twice this count from the total number of inputs, and apply the normalization and gauge. The uniform version is analogous, with polynomial-time counting algorithms instead of nonuniform circuits.
+
+This is an equivalence for the unrestricted polynomial endpoint-evaluator assertion, not a proof that counting lacks polynomial-size circuits. Nor does it prove an all-mask complexity jump. It shows why we cannot simply bound the minimum literal evaluator cost by a polynomial original-gate charge without confronting counting complexity. The special small-slack theorems remain valid.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/b58d904a8b639d56e0be2674ce181d9ae7f1b326/research/SCC-001/SPECTRAL_COUNTING_BARRIER.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/b58d904a8b639d56e0be2674ce181d9ae7f1b326/research/SCC-001/spectral_counting_replay.py) give the reduction and its boundaries. Finite replay passes 14,912 full fibre-frequency checks, 14,912 four-mask checks, 84 signed residue checks, and 281 programmable clause masks with 1,610 witness extensions. The catalog checks verify graph consistency, not a full transform of the large circuits. No independent certification or novelty claim.
+
+**The next distinction:** a symbolic factor presentation can be acquired one local gate equation at a time, while contracting that presentation numerically can encode counting. SCC needs a target-conditioned obstruction to common symbolic presentations or continuation contracts, not a charge for solving every numerical consequence. No superpolynomial lower bound follows here.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -717,6 +776,7 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/4df4
 | Universal joint interpolation rank law | Author proof; exact regression | Conserved rank for universal responses; no transfer to single target |
 | Local/global continuation and one-gate certificate collapse | Author proof; exact regression | Rejects bounded-coalition and raw certificate-size demand |
 | Shared residue evaluator and integer coefficient lattice | Author proof; exact regression | Shared carry budget and dual-degree slack bound; original-gate amortized law open |
+| Cubic counting-spectrum revelation | Author proof; exact regression | Polynomial unrestricted endpoint evaluation equivalent to counting-circuit containment |
 | Single-target conserved acquisition law | Open | Requires independently forced joint demand |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
