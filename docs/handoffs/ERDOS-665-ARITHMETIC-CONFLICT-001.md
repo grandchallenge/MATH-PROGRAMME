@@ -269,3 +269,87 @@ PASS 1583 rational asymptotic endpoint checks
 PG(4,4) partial trace: q=84, selected=339, lines=5797, distribution={3: 1, 4: 168, 5: 5628}, empty=1344
   W=170, F=-13600, guaranteed energy >= 1700; repeated-pencil energy=165149635140
 ```
+
+## 9. Strengthening: arbitrary Boolean candidates, without saturation
+
+Retain all the assumptions on $B$ and the Boolean matrix $A=[B\mid C]$ with column weight $q+1$, but remove the assumption $B^\top C=J$. An external column is bad if it fails to meet at least one selected column exactly once; let $u$ count such columns. The point-side error $E=A^\top A-(qI+J)$ has zero diagonal and the same conservation relation $\|E\|_F^2=2\Phi-\|h\|^2$. This relation follows from the identical traces of the squares of $AA^\top$ and $A^\top A$, the constant column weight, and the squared row-sum deviation. Therefore $u\leq\Phi$, by charging each bad external column to a nonzero integral selected-to-external pair error.
+
+The exterior residue condition still holds for all good columns. For bad columns nonnegativity implies $z_P\geq0$, and the integer quadratic $(z_P-r)(z_P-r-d)$ is at least $-\lfloor d^2/4\rfloor$. The same moment summations thus give
+
+$$
+G(W)\leq w^\top h+ru,
+$$
+
+$$
+F(W)+w^\top Rw-(2r+d)w^\top h\geq-\lfloor d^2/4\rfloor u.
+$$
+
+Combining with the previously proved correction bounds and $u\leq\Phi$ gives the unconditional Boolean-candidate certificate
+
+$$
+\Phi\geq\max\left(0,\frac{G(W)}{r+e/q},\frac{-F(W)}{L+\lfloor d^2/4\rfloor}\right).
+$$
+
+In particular the quadratic lower bound for fixed $d>e^2$ and sufficiently large $q$ with $d\nmid q$ survives without saturation. The cubic bound for saturated candidates is not claimed here. For the explicit PG(4,4) trace at order 84, this gives $\Phi\geq6800/7$, hence $\Phi\geq972$ because the energy is an even integer. This parity follows from the zero sum of the off-diagonal errors and the congruence of an integer square with the integer modulo two. For the infinite family in Section 5, replacing the denominator $2e^2$ by $2e^2+\lfloor d^2/4\rfloor$ gives a uniform quadratic bound against arbitrary Boolean candidates with the stated column weights and prescribed $B$.
+
+The additional replay verifies these identities on 10 exact-plane controls and 30 nonsaturated perturbations containing 60 bad exterior columns. It uses the Section 8 script saved as verify.py. The source below is saved as verify_unsaturated.py. This is author-side replay, not independent specialist evidence.
+
+Source SHA-256: d77cb1e70a3fdad6ca3b5d894f19a3d1aee2ae711e29c95d3481e44e0e701309.
+
+Observed output SHA-256: ac588b91b258805cc27291e3139e63b282f76ce7acfe56a5eeab09d4e4c13931.
+
+```python
+"""Verify the energy certificate without assuming B^T C = J."""
+from verify import quantities, pg_prime
+from fractions import Fraction
+import numpy as np
+
+
+def check(A,q,d,e,a):
+    v=len(A);B=A[:,:a];C=A[:,a:]
+    assert np.all(A.sum(0)==q+1)
+    assert np.array_equal(B.T@B,q*np.eye(a,dtype=np.int64)+np.ones((a,a),dtype=np.int64))
+    s=B.sum(1);w=np.where(s>0,d-s,0);W=int(w.sum());r=(q+e)%d
+    assert np.all(w>=0) and np.all(w<=e)
+    M=q*np.eye(v,dtype=np.int64)+np.ones((v,v),dtype=np.int64)
+    R=A@A.T-M;E=A.T@A-M;h=A.sum(1)-(q+1)
+    Phi=int(np.sum(np.triu(R,1)**2));z=A.T@w
+    assert int(np.sum(E**2))==2*Phi-int(h@h)
+    bad=np.any(B.T@C!=1,axis=0);n_bad=int(bad.sum())
+    assert n_bad<=Phi and np.all(z[a:][~bad]%d==r)
+    G,F=quantities(q,d,e,W);gap=int(w@h)
+    corr=int(w@R@w-(2*r+d)*gap);f=(d*d)//4
+    assert gap>=G-r*n_bad
+    assert F+corr>=-f*n_bad
+    L=max(Fraction(2*e*e),Fraction(2*(2*r+d)*e,q))
+    assert Phi>=max(0,Fraction(G,1)/(r+Fraction(e,q)),Fraction(-F,1)/(L+f))
+    return n_bad
+
+
+def main():
+    rng=np.random.default_rng(66520261207);count=0;bad_total=0
+    for q in (3,5,7,11,13):
+        A=pg_prime(q);v=len(A)
+        for e in (1,2):
+            d=q;a=q*q-e;selected=list(range(a));P=A[:,selected+list(range(a,v))]
+            assert check(P,q,d,e,a)==0
+            for n in (1,2,3):
+                C=P.copy()
+                for j in rng.choice(np.arange(a,v),n,replace=False):
+                    C[:,j]=0;C[rng.choice(v,q+1,replace=False),j]=1
+                bad_total+=check(C,q,d,e,a);count+=1
+    print(f'PASS {count} unsaturated perturbations and 10 exact-plane controls; {bad_total} bad external columns')
+    q=84;G,F=quantities(q,5,2,2*(q+1))
+    lower=Fraction(-F,8+6);even_lower=2*((lower.numerator+2*lower.denominator-1)//(2*lower.denominator))
+    assert even_lower==972
+    print(f'PG(4,4) trace q=84: unsaturated lower bound {lower}, even integer bound {even_lower}')
+
+if __name__=='__main__':main()
+```
+
+Observed output:
+
+```text
+PASS 30 unsaturated perturbations and 10 exact-plane controls; 60 bad external columns
+PG(4,4) trace q=84: unsaturated lower bound 6800/7, even integer bound 972
+```
