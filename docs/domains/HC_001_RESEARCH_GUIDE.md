@@ -7,20 +7,20 @@ hide:
 
 !!! info "Research surface authority"
     **LIVE:** [HC-001 tracker #65](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65).  
-    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/d4c07fa6b02eca2c33a236bfe8fbd6035e957441/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
+    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/eccee64ee1ee1529d1f3c35f20bf7e0a22556b0a/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
     **EXPOSITION:** this guide explains the admitted internal research and its limitations. It is not a certification or claim of a new Hodge case.
 
 ## 1. Status and reader orientation
 
-| Question | Answer as of 5 December 2026 |
+| Question | Answer as of 6 December 2026 |
 | --- | --- |
 | General rational Hodge conjecture | Open |
 | Restricted research target | HC-R021-A8-CM4-C2: Hodge-generic codimension-two classes in a specified degree-four CM/Weil abelian-eightfold deformation component |
-| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test and L023 evaluates it: rank 22 for the general-position Serre family. L024 constructs a different intrinsic monad; L025 proves the incident-residue obstruction for the stated split monad family. L026/L027 identify the coupled residue criterion. L028 realizes it on a split geometric control; L029 excludes a stable ambient-restriction mechanism under stated hypotheses. L030–L032 give a relational extension calculus, an actual intrinsic single-direction control on genuine RM with nonzero conormal boundary, and the two-level line-family obstruction. L033 forces the reverse morphisms into a trace radical, and L034 realizes the exact target character at the prescribed parameter using nonsplit simple graded constituents, but excludes every nonzero contracted Hamiltonian direction in that family. L035/L036 realize actual compatible nonzero radical maps, including at the exact target character, but prove that their common two-step factorization prevents simultaneous partial operators. |
-| Support class | Internal Solve geometric proofs L012–L036, with exact finite arithmetic companions; not MATHCERT-certified |
+| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test and L023 evaluates it: rank 22 for the general-position Serre family. L024 constructs a different intrinsic monad; L025 proves the incident-residue obstruction for the stated split monad family. L026/L027 identify the coupled residue criterion. L028 realizes it on a split geometric control; L029 excludes a stable ambient-restriction mechanism under stated hypotheses. L030–L032 give a relational extension calculus, an actual intrinsic single-direction control on genuine RM with nonzero conormal boundary, and the two-level line-family obstruction. L033 forces the reverse morphisms into a trace radical, and L034 realizes the exact target character at the prescribed parameter using nonsplit simple graded constituents, but excludes every nonzero contracted Hamiltonian direction in that family. L035/L036 realize actual compatible nonzero radical maps, including at the exact target character, but prove that their common two-step factorization prevents simultaneous partial operators. L037/L038 reduce arbitrary ordered normal-line towers to an exact finite operator algebra and exclude two independent Hamiltonian directions at every depth. |
+| Support class | Internal Solve geometric proofs L012–L038, with exact finite arithmetic companions; not MATHCERT-certified |
 | Not claimed | Both mixed vanishing relations, rank 20, integral marked-moduli identification, all-orders transport, or a new Hodge case |
 | Foundation | Classical complex projective algebraic geometry, characteristic zero, rational cohomology; actual cycles and locally free sheaves |
-| First executable step | Find genuinely distinct or multi-level graded constituents whose reverse maps escape the L035 subquotient obstruction; test actual composition equations and residuals before evaluating full characteristic classes |
+| First executable step | Find genuinely distinct higher-rank graded geometries with non-scalar Atiyah defects, or another support; test actual composition equations and residuals before evaluating full characteristic classes |
 
 ## Reader entry and prerequisites
 
@@ -693,6 +693,77 @@ At $T=47,q=1,k=24,s=7$ the exact arithmetic gives $m=863184$, multiplicities $(6
 
 **Research consequence.** L035/L036 separate three levels: the correct character, compatible trace-invisible reverse maps, and actual simultaneous partial operators. The first two can now be realized together on the genuine RM geometry; the third fails for the particular common two-step mechanism. Seek distinct graded objects or a genuinely multi-level relation algebra where the reverse maps escape this common subquotient factorization. Check the actual diagonal equations and upper residuals, then the full mixed and ordinary characteristic classes. Do not simply enlarge the tested family.
 
+### Relational depth and Lie-algebraic rigidity (L037/L038)
+
+Increasing depth is a natural response to the common two-step factorization obstruction. We now test a whole class of arbitrarily deep geometric bundles at once. The relevant class consists of ordered locally free filtrations on the smooth divisor $Y$, whose graded pieces have the form
+
+$$
+R\otimes L^j\otimes W_j.
+$$
+
+Here $R$ is a common line twist, $L=K_Y$ is the normal line, $j$ runs over finitely many integers, and $W_j$ are constant multiplicity spaces. Larger powers occur as subbundles before smaller ones; gaps and arbitrary higher gluing are allowed. We do not assume the filtration splits holomorphically. The common line twist cancels from the trace-free Atiyah class.
+
+Write $W=\bigoplus_j W_j$, $n=\dim W$, $\mu=\sum_j j\dim W_j/n$. The centered grading operator is $J|W_j=(j-\mu)I$. A smooth splitting of the filtration expresses the Dolbeault operator as its diagonal part plus a strictly upper form $A$. A degree $d$ component raises the grading by $d$ and has coefficient line $L^d$. Its adjacent component is closed because the degree-one integrability equation has no quadratic term. Thus the adjacent extension data are
+
+$$
+E\in H^1(Y,L)\otimes\mathrm{End}(W)_{+1}.
+$$
+
+These data are genuinely realizable by geometric bundles: choose closed adjacent representatives, and solve the higher Maurer–Cartan equations successively. At degree $d\ge2$, the obstruction is a closed form in degree-two cohomology of $L^d$, which vanishes by Kodaira since $K_Y=L$. The lower equations ensure closedness by associativity. The finite grading terminates the process, and GAGA converts the holomorphic bundle to an algebraic bundle on the projective divisor.
+
+**Exact partial-operator criterion.** For a Hamiltonian symbol $v$ write $\ell=v\lrcorner c_1(L)$. In the smooth splitting the trace-free diagonal Atiyah defect is $\ell J$. The correction to a smooth partial operator is a zero-order endomorphism with twist $L$. Its negative grading components below degree minus one vanish: beginning at the lowest degree, they are holomorphic sections of antiample lines, because every term involving $A$ raises the grading. The degree minus one component is instead a constant lowering matrix $b$, since its coefficient line is trivial.
+
+The degree-zero equation is exactly
+
+$$
+[E,b]=-\ell\otimes J.
+$$
+
+Conversely, if this equality holds, solve the diagonal Dolbeault correction. Remove any common trace by a scalar correction. The remaining error is closed for the full Dolbeault operator. At the lowest remaining positive degree $d$ it is therefore closed under the diagonal Dolbeault operator. Its coefficient line is $L^{d+1}$ and its first cohomology vanishes by Kodaira. Kill this error and proceed until the finite grading ends. Thus the displayed finite-dimensional equation is both necessary and sufficient for an actual projective partial connection on this class of bundles. There is no replacement of a geometric obstruction by a numerical Chern-class test. Neither integrability nor full mixed characteristic vanishing is asserted.
+
+**The two-direction obstruction.** Suppose both independent normal-line classes $\ell_1,\ell_2$ admit such operators. Extend them to a basis $\ell_a$ of $H^1(Y,L)$ and expand $E=\sum_a\ell_a\otimes E_a$. Comparing coefficients gives
+
+$$
+[J,E_a]=E_a,\qquad [J,b_i]=-b_i,
+\qquad [E_a,b_i]=-\delta_{ai}J.
+$$
+
+If $J\ne0$, the first direction produces a representation of the classical Lie algebra of two-by-two trace-free matrices. Set $H=2J$, $X=E_1$, $Y_0=-2b_1$. Then
+
+$$
+[H,X]=2X,\qquad [H,Y_0]=-2Y_0,\qquad [X,Y_0]=H.
+$$
+
+The second raising matrix would satisfy $[H,E_2]=2E_2$ and $[Y_0,E_2]=0$. Think of the finite collection of graded matrix spaces as a ladder of weights: raising moves upward, lowering downward. In a finite representation a vector with positive weight cannot be the bottom of a nonzero ladder.
+
+For completeness, on the matrix space put $x=[X,-]$, $y=[Y_0,-]$, $h=[H,-]$. If $hu=2u$ and $yu=0$, induction using $[y,x]=-h$ gives
+
+$$
+yx^m u=-m(m+1)x^{m-1}u.
+$$
+
+Since raising strictly increases the grading on a finite matrix space, it is nilpotent. If $u$ were nonzero, take the first positive exponent $m$ with $x^m u=0$. The formula contradicts the nonzero previous iterate. Apply this to $u=E_2$: then $E_2=0$, and the second cancellation equation forces $J=0$, contrary to the assumed nontrivial grading. We did not assume that the two raising matrices or the two lowering matrices commute.
+
+Consequently an ordered normal-line tower with two distinct occupied grades can never admit both projective partial operators. For a single nonzero symbol the same proof shows that all extension coefficients transverse to its class vanish, and the remaining adjacent operator algebra is a finite representation of the same Lie algebra.
+
+**A positive geometric control at arbitrary depth.** Take the intrinsic rank-two bundle of L031 with $M^2=L$, whose chosen extension class yields a genuine determinant-preserving operator for one symbol. Its symmetric power $\mathrm{Sym}^d G$ inherits an actual partial operator by the Leibniz rule and has graded lines
+
+$$
+M^d,M^{d-2},\ldots,M^{-d}.
+$$
+
+These are normal-line powers with a common shift. Every positive integer $d$ therefore supplies a geometric one-direction tower of depth $d+1$ on the genuine RM divisor. The new theorem excludes the second independent direction for every such tower. This is not just a failure of one sampled choice of extension matrices.
+
+The discriminant of a single tower is also determined by its grading:
+
+$$
+\Delta(V)=-n\sum_j(\dim W_j)(j-\mu)^2c_1(L)^2.
+$$
+
+A nontrivial tower has negative discriminant in the normal direction, whereas the required pushed-forward discriminant has positive pairings and an independent correction component. Direct sums with distinct midpoint twists could adjust the character, but any direct sum containing a nontrivial tower still fails the simultaneous projective operator test. Indeed inclusion and projection induce the individual contracted Atiyah classes, and subtracting each summand's own trace preserves the vanishing implication.
+
+**Boundary and next step.** The result covers arbitrary finite ordered normal-line towers with split constant-multiplicity graded pieces, not arbitrary filtrations with non-normal steps, unipotent extensions within one grade, or genuinely higher-rank graded bundles. The next mechanism must use graded objects whose Atiyah defects are not simply scalar multiples of a common normal class, or change the support or complex. The actual two mixed characteristic classes and six ordinary relations remain open. The [exact matrix replay](https://github.com/grandchallenge/MATHSOLVE/blob/eccee64ee1ee1529d1f3c35f20bf7e0a22556b0a/work_packages/HC_R021_P4_NORMAL_TOWER_REPLAY.py) checks 12 irreducible and five reducible representations, including the absence of transverse raising vectors killed by lowering. It supports but does not replace the finite-dimensional proof or the geometric argument.
+
 ```text
 HC-R021: algebraic Weil component on the chosen deformation family
   -> Markman source and nonzero Weil projection           imported
@@ -717,6 +788,8 @@ HC-R021: algebraic Weil component on the chosen deformation family
   -> L034: exact-character common-twist family excluded   Solve
   -> L035: actual compatible radical maps                 Solve
   -> L036: exact-character radical family excluded        Solve
+  -> L037: exact ordered tower operator criterion         Solve
+  -> L038: all-depth normal-line Lie rigidity             Solve
   -> simultaneous genuine RM target / Route G             OPEN
   -> all-orders transport or an adequate alternative      OPEN
   -> algebraic Weil class on the target component         OPEN
@@ -732,7 +805,7 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 
 | Debt | Completion test |
 | --- | --- |
-| A3-MIX | L035/L036 realize compatible radical maps at exact character but exclude their common two-step factorization. Find distinct or genuinely multi-level graded terms outside this obstruction and solve both L030 systems and upper residuals before testing full mixed classes |
+| A3-MIX | L037/L038 exclude arbitrary ordered normal-line towers by Lie rigidity; find non-scalar graded objects or another support, then test actual operator equations and full mixed classes |
 | A3-SIMPLE | Negative for the constructed family by L020; supply a substitute only if the applicable transport theorem requires simplicity |
 | A3-CM-MARK | Pointwise rational comparison supplied by L021; integral marking and global family coverage not claimed |
 | A2 | Establish the all-orders stability needed for algebraicity transport after positive first-order evidence |
@@ -740,7 +813,7 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 
 ## Trust quartet
 
-**Proved:** internally proved under the stated classical and source hypotheses: L012–L036, including the restricted constructions and the earlier six object-level lifts, nonsimplicity, rational-isogeny comparison, Serre and monad obstructions, coupled residue criterion, split-control realization, stable ambient RM exclusion, relative extension operator calculus, intrinsic one-direction control, two-level line-family exclusion, reverse trace radical, exact-character common-twist obstruction, compatible radical maps and the subquotient factorization obstruction. Checked: exact finite arithmetic and protected review/readback. Open: a different rank-20 object or separate equivariant route, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
+**Proved:** internally proved under the stated classical and source hypotheses: L012–L038, including the restricted constructions and the earlier six object-level lifts, nonsimplicity, rational-isogeny comparison, Serre and monad obstructions, coupled residue criterion, split-control realization, stable ambient RM exclusion, relative extension operator calculus, intrinsic one-direction control, two-level line-family exclusion, reverse trace radical, exact-character common-twist obstruction, compatible radical maps, the subquotient factorization obstruction, exact ordered tower calculus and all-depth Lie rigidity. Checked: exact finite arithmetic and protected review/readback. Open: a different rank-20 object or separate equivariant route, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
 
 ## Challenge ladder
 
@@ -750,14 +823,16 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 | Exploration | Compute the trace of a commutator of finite matrices | Explain the exact contradiction over dual numbers when $c\ne0$ |
 | Fixture | Expand $D^2H,DH^2$ using the two blocks; replay the 122-piece example | Both rational coefficients agree, not merely a single degree |
 | Lemma candidate | Verify the normal determinant of an intersection of complementary divisors | Adjunction gives the required subcanonical condition |
-| Open direction | Find distinct or multi-level graded objects outside the common two-step factorization | Evaluate the induced subquotient equations and both shared extension systems, upper residuals, actual residues and full characteristic classes |
+| Open direction | Construct genuinely non-scalar graded objects or change support | Evaluate both actual operator equations, residuals, actual residues and full characteristic classes |
 | Certification path | Package a precise claim and its dependencies for independent MATHCERT evidence when justified | No status promotion from CI or finite computations |
 
 ## First executable step
 
-L035/L036 construct actual nonzero compatible radical maps, including at the exact character, but prove that the common strictly upper two-step factorization prevents simultaneous operators for every outer extension. Seek distinct or genuinely multi-level graded constituents outside this obstruction. Compute the reverse/return Hom spaces and cup compatibility, then induced subquotient compositions and both diagonal systems and upper residuals. Require the actual target character, identify actual residues and evaluate both full mixed and six ordinary relations. Other supports and the distinct equivariant route remain open. A positive first-order result would still require all-orders transport and family coverage.
+L037/L038 show that arbitrarily deep ordered normal-line filtrations with constant multiplicity graded pieces do not repair the two-step obstruction. Seek distinct higher-rank graded bundles with genuinely non-scalar Atiyah defects or a different support or complex. Compute actual reverse morphisms, their compatibility, the two composition systems and residuals. Require the target character, actual residues, both full mixed and six ordinary relations. Other supports and the distinct equivariant route remain open. A positive first-order result would still require all-orders transport and family coverage.
 
 ## Bibliography and source audit
+
+- [L037/L038: normal-line tower calculus and Lie rigidity](https://github.com/grandchallenge/MATHSOLVE/blob/eccee64ee1ee1529d1f3c35f20bf7e0a22556b0a/work_packages/HC_R021_P4_NORMAL_TOWER_LIE_RIGIDITY.md); [exact matrix replay](https://github.com/grandchallenge/MATHSOLVE/blob/eccee64ee1ee1529d1f3c35f20bf7e0a22556b0a/work_packages/HC_R021_P4_NORMAL_TOWER_REPLAY.py). Classical weight-string identities: [Representations of sl(2)](https://openmaths.org/courses/RT-LIE/RT-LIE-05.html); the needed opposite-weight identity is proved above.
 
 - [L035/L036: compatible nilpotent reverse maps and subquotient obstruction](https://github.com/grandchallenge/MATHSOLVE/blob/d4c07fa6b02eca2c33a236bfe8fbd6035e957441/work_packages/HC_R021_P4_NILPOTENT_REVERSE_REALIZATION.md); [exact arithmetic replay](https://github.com/grandchallenge/MATHSOLVE/blob/d4c07fa6b02eca2c33a236bfe8fbd6035e957441/work_packages/HC_R021_P4_NILPOTENT_REVERSE_REPLAY.py).
 
@@ -783,6 +858,6 @@ L035/L036 construct actual nonzero compatible radical maps, including at the exa
 - [Arbitrary-multiplicity local obstruction L014](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_MULTIPLICITY_TRACE_OBSTRUCTION.md), [smooth-divisor defect obstruction L015](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_DIVISOR_DEFECT_OBSTRUCTION.md).
 - Eyal Markman, [Secant sheaves on abelian n-folds with real multiplication and Weil classes on abelian 2n-folds with complex multiplication, v1](https://arxiv.org/abs/2509.23079v1), historical source lock; [v2](https://arxiv.org/abs/2509.23079v2), concordance for Question 11.2.2 and Example 11.2.7, Lemma 11.2.8.
 - E. Arrondo, *A home-made Hartshorne–Serre correspondence*, Rev. Mat. Complut. 20 (2007), 423–443; imported classical construction.
-- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/d4c07fa6b02eca2c33a236bfe8fbd6035e957441/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/d4c07fa6b02eca2c33a236bfe8fbd6035e957441/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7439569763).
+- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/eccee64ee1ee1529d1f3c35f20bf7e0a22556b0a/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/eccee64ee1ee1529d1f3c35f20bf7e0a22556b0a/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7453668470).
 
-**Reader's next move:** use the L035 subquotient test to select genuinely distinct or multi-level objects, then solve the actual composition equations and upper residuals; require the exact character, actual residue data, both operators and all eight full characteristic relations. Do not mistake an invariant Chern character for a deformable object.
+**Reader's next move:** use L037/L038 to avoid the scalar normal-line tower mechanism; select genuinely non-scalar graded geometry or another support, and require the exact character, actual residue data, both operators and all eight full characteristic relations. Do not mistake an invariant Chern character for a deformable object.
