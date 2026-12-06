@@ -2075,7 +2075,49 @@ The circle case uses one-dimensional angular integrability and the disk case use
 
 The [protected reconstruction](https://github.com/grandchallenge/MATHFORGE/blob/c4e0e1a0334019ce8cac42d29cad584c640e62cf/docs/handoffs/RH_A26_D05_XI_RANK_ZERO_BASES_2026_12_05.md) gives the details of the two averages. No fresh Lean replay has been made.
 
-**Present mathematical boundary:** the two rank-zero bases are reconstructed conditional on the source Haar inputs. Reconstruct the successor FormulaF flag determinant and measure-preserving Heisenberg coordinates, AStepSucc and BStepSucc/inner_bound, the one-step Haar identities and IntFormula/IntNormB normalization. Then apply the rank-one criterion. LatCount, OmCover and SinfSection remain downstream. No certification or unconditional full XiExists is claimed.
+## 68. The Heisenberg induction closes XiExists
+
+[Protected mathematical reconstruction, Forge #700](https://github.com/grandchallenge/MATHFORGE/pull/700). Thirty original source identities are byte-matched; the algebra was additionally checked in 120 finite-dimensional cases. The proof uses the scalar estimates of #696, the bases of #698 and standard Cartan and quotient Haar integration. It is a conventional reconstruction, not a fresh original Lean replay.
+
+In the source order $e,V,f$, the Hermitian form exchanges the two outer null vectors and restricts to $H'$ on $V$. With $b=-[y,y]/2+it$, the Heisenberg matrix is
+
+$$
+h(y,t)=\begin{pmatrix}1&-y^*H'&b\\0&I&y\\0&0&1\end{pmatrix}.
+$$
+
+Its group law is a real translation shear; conjugation by the lower unitary group acts by $y\mapsto my$ and preserves measure. Consequently the Heisenberg and lower-group product measures give the source stabilizer and unipotent Haar recursions.
+
+For the actual prefix vectors, use the orthonormal lower flag $v_j$, its Hermitian dual $v'_j$, and the remaining positive directions. Decompose $y$ into their coefficients $a'_j,a_j,u_i$. Changing the real coordinate to $\beta=t+\mathrm{Im}\sum_j a'_j\overline{a_j}$ preserves Lebesgue measure. Subtract the prefix combinations from the first column; the Schur complement of the remaining Gram block $I+aa^*$ gives
+
+$$
+\Delta_\ell^2=L_\ell R_\ell+|B_\ell|^2.
+$$
+
+This is FormulaF with precisely the scalar functions used in the earlier CH and OS estimates. It includes the final mixed middle vector and the $k=1$ edge case.
+
+For one-step Haar integration the null-cone chart is $c(f+y+be)$, with $d=\dim_{\mathbb C}V$. The ambient real Jacobian is $|c|^{2d+2}$; coarea of the null constraint contributes $|c|^{-2}/2$. Hence the invariant cone measure has density proportional to $|c|^{2d}$. The complement $c=0$ is null. Quotient integration with the explicitly decomposed stabilizer gives the exact source one-step integral with this power.
+
+For BStep, compact flag Gram–Schmidt factors the lower prefix volumes and rotates the linear character. The first scalar phase coefficient satisfies $t_0\eta'_0=[v_0,v_\star]$, a fixed nonzero number, with $|t_0|=\Delta_0(m)$. The OS bound therefore costs only a factor $\Delta_0(m)^\gamma$, equivalent to decreasing the first lower-rank exponent by $\gamma$. The source choice of positive deficits ensures the decreased vector remains in the previous induction's admissible range. Thus BAt closes.
+
+For AStep, put $D=2d+1$. Directly computing the Frobenius norm of $w(c)L(g)h(y,t)$, followed by two ordinary real scalings, gives
+
+$$
+EInt(c,g)\le C_A\|g\|_F^{D-A}
+                   \min(|c|^{-D},|c|^{-1}).
+$$
+
+The increment in the source decay threshold AB is $D+1$, so the lower-rank decay still suffices. Each singular minor of the one-step matrix factors as $c$ times its lower minor. A compact rotation of its first null vector reduces the remaining norm integral to the lower group; the prefix-volume factor is exactly the one in TLeft. Scaling the complex coordinate $c$ leaves the scalar CH integral with shifted deficits
+
+$$
+\nu_0=e_0+2\sum_{\ell\ge1}e_\ell,\qquad
+\nu_\ell=-e_\ell\quad(\ell\ge1).
+$$
+
+All required prefix and prefix-plus-twice-suffix sums are strictly positive. This closes AAt at its prescribed threshold. The standard Cartan density of $U(p,q)$ is bounded by $\exp(2pq\,t_1)$ and the Frobenius norm is at least $\exp(t_1)$; the threshold $A\ge2pq+1$ therefore also supplies GNIntSharp for the rank-zero base.
+
+Choose a single sufficiently small positive deficit vector satisfying AAt and both BAt bounds at character exponent $1/2$. The flag translation and compact conjugation steps of #696 then give CoefBound and XiInt at exponent $2$. This establishes the actual XiExists premise. The regularized pairing still needs the distinct two-sided IntFormula and IntNormB; no unconditional Bessel multiplicity-one theorem or certification follows yet.
+
+**Present mathematical boundary:** `RH_A26_BIG_CELL_MEASURE_NORMALIZATION_OPEN`. XiExists reconstructed via the actual flag-minor inductions. Construct the two-sided IntF/IntFormula, middle section, regular-cell fibre uniqueness, exact product Jacobian and null complement, and IntNormB; then check the remaining hypotheses of the existing rank-one criterion. LatCount, OmCover and SinfSection remain downstream. No certification or fresh original-source Lean replay is claimed.
 
 
 
