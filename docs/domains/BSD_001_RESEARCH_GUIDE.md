@@ -1187,7 +1187,7 @@ $$
 C_F=\mathrm{cor}_{\mathbb Q(\zeta_{m_F})/F}a(m_F).
 $$
 
-The source class is unramified outside the allowed places after passage to open-$S$ cohomology; corestriction preserves this property. For nested fields $F\subset F'$ transitivity of corestriction reduces the compatibility of $C_F$ and $C_{F'}$ to Kato's original norm relation at the two cyclotomic conductors. The new odd prime divisors of the larger conductor are exactly the newly ramified primes in the BSS set $S(F')\setminus S(F)$.
+The source class is unramified outside the allowed places after passage to cohomology over the open set defined by $S$; corestriction preserves this property. For nested fields $F\subset F'$ transitivity of corestriction reduces the compatibility of $C_F$ and $C_{F'}$ to Kato's original norm relation at the two cyclotomic conductors. The new odd prime divisors of the larger conductor are exactly the newly ramified primes in the BSS set $S(F')\setminus S(F)$.
 
 At each such good prime, the source factor equals
 
@@ -1196,7 +1196,7 @@ $$
 +\ell^{-1}\sigma_\ell^{-2},
 $$
 
-which is the BSS inverse-Frobenius polynomial using the actual self-duality of the elliptic Tate module. Equivariance of corestriction carries it to the corresponding polynomial on the smaller field. Hence the resulting family satisfies BSS Definition 6.4 at rank one on the original tower under the stated source lattice identity. The original canonical Selmer condition follows through the already protected WP60T replay and BSS Lemma 6.6. We do not introduce a different condition at the bad prime 53 or require a separate enlarged-$S$ descent argument.
+which is the BSS inverse-Frobenius polynomial using the actual self-duality of the elliptic Tate module. Equivariance of corestriction carries it to the corresponding polynomial on the smaller field. Hence the resulting family satisfies BSS Definition 6.4 at rank one on the original tower under the stated source lattice identity. The original canonical Selmer condition follows through the already protected WP60T replay and BSS Lemma 6.6. We do not introduce a different condition at the bad prime 53 or require a separate descent argument for an enlarged set $S$.
 
 For the first two real cyclotomic layers, the minimal conductors are exactly 8 and 16. The family therefore specializes to the exact finite classes used in the norm identity above.
 
