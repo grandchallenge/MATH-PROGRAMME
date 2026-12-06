@@ -2117,7 +2117,52 @@ All required prefix and prefix-plus-twice-suffix sums are strictly positive. Thi
 
 Choose a single sufficiently small positive deficit vector satisfying AAt and both BAt bounds at character exponent $1/2$. The flag translation and compact conjugation steps of #696 then give CoefBound and XiInt at exponent $2$. This establishes the actual XiExists premise. The regularized pairing still needs the distinct two-sided IntFormula and IntNormB; no unconditional Bessel multiplicity-one theorem or certification follows yet.
 
-**Present mathematical boundary:** `RH_A26_BIG_CELL_MEASURE_NORMALIZATION_OPEN`. XiExists reconstructed via the actual flag-minor inductions. Construct the two-sided IntF/IntFormula, middle section, regular-cell fibre uniqueness, exact product Jacobian and null complement, and IntNormB; then check the remaining hypotheses of the existing rank-one criterion. LatCount, OmCover and SinfSection remain downstream. No certification or fresh original-source Lean replay is claimed.
+## 69. Exact two-sided Haar normalization and actual reproduced Bessel uniqueness
+
+[Protected reconstruction, Forge #702](https://github.com/grandchallenge/MATHFORGE/pull/702). Twenty-seven original source identities matched; 72 finite-dimensional diagnostics checked the section, residual stabilizer, unique recursive unipotent chart and coarea ratio. This is conventional reconstruction, not a new original-source Lean replay.
+
+The one-step formula of #700 iterates because the Weyl swap of the removed isotropic pair commutes with the lower group. The unipotent product Haar is preserved when the lower-group factor is moved through the Heisenberg factor. Consequently the chart $n^{-1}B_c m n'$ has unique regular parameters and weight $\prod_a|c_a|^{2(Mdim_a-2)}$. Its complement is null by the successive one-step formulas. Here $m$ lies in the middle $U(k,1)$.
+
+Choose Hermitian frames carrying the last negative unit vector to $z/\sqrt T$ and $z'/\sqrt{T'}$. Put $d=-\zeta/\sqrt{TT'}$ and $s=\sqrt{|d|^2-1}$. The source section is obtained by using the following block on the first positive and last negative directions and identity on the rest:
+
+$$
+\mu_d=\begin{pmatrix}-\overline d&s\\-s&d\end{pmatrix}.
+$$
+
+Conjugating between the two frames gives the prescribed Hermitian pairing $\zeta$. For any section obeying that pairing, both compact stabilizers act transitively on the corresponding double orbit. A pair of compact coordinates is unique modulo the common stabilizer $U(k-1)$, not unique individually.
+
+In the negative hyperboloid coordinates $(v,b)$, the equation is $\|v\|^2-|b|^2=-T'$. The radial volume factor in $\mathbb C^k$ is $R^{2k-1}$, and coarea supplies the factor $1/(2R)$. With $\zeta=-\sqrt T b$ the invariant density is
+
+$$
+\frac{1}{2T^k}(|\zeta|^2-TT')^{k-1}\,d\zeta\,d\Omega.
+$$
+
+The boundary $v=0$ is null even for $k=1$. Compact Haar pushes forward to the sphere measure, up to a fixed positive constant. Quotient Haar integration over the stabilizer of $z'$ therefore yields RankOneInt. Commuting middle factors across $B_c$ and conjugating the two unipotent variables by compact elements leaves their Haar measures unchanged. Tonelli gives exactly the source IntConst:
+
+$$
+\int_G F\,d\mu_G
+=C\int b(c,\zeta)\int
+ F(h^{-1}n^{-1}g_q n'h')\,d\mu_{SS}\,dq .
+$$
+
+The constant $C>0$ is finite and depends only on the prescribed measures. Its reciprocal is the unique scalar normalizing the group Haar to IntFormula; uniqueness follows by testing a relatively compact group neighborhood of positive mass. This proves IntNormB, rather than assuming arbitrary Haar is already normalized.
+
+The Xi majorant from #700 and the regularization estimates of #696 now have their exact integration premise. For fifth-order coefficient classes we obtain $\beta=c_{\rm Norm}\beta_\infty$, with the same positive constant for all pairs. Absolute orbital integrability almost everywhere follows by applying the normalized measure formula to the absolute coefficient norm. This supplies the JCont premise of the symmetry argument in #692.
+
+For the actual smoothed orbit vectors and their twisted coefficients, the derivative decay exponent is $a=N_H=4n^2\sqrt{2(r+1)}$. The mixed-period argument loses $b=n^2+1$; the remainder satisfies $a-b>2\dim_{\mathbb R}N$. Thus the separately evaluated Schur coefficient pairing is integrable on the subgroup product. We do not assume an absolutely convergent unregularized triple integral or the stronger general threshold $4n^3$.
+
+The regular-cell symmetry and group Schur calculation identify the operator pairings, canceling the common nonzero normalization and formal degree. Compact Schur orthogonality then gives, in the equivalent-representation branch, a scalar separability identity
+
+$$
+\kappa(A,B)\overline{\kappa(E,F)}
+=\alpha(A,F)\gamma(B,E).
+$$
+
+If a scalar period is nonzero, fix that second pair and divide. All two-by-two minors vanish. In an inequivalent branch the periods vanish directly, so the same minor identity holds. Compact approximate identities transfer the minors from smoothed vectors to actual orbit vectors by the absolute subgroup majorant. The positive evaluation kernel of #692 therefore has rank at most one; the nonzero reference packet of #688 makes it exactly one.
+
+This closes actual reproduced quotient $L^2$ uniqueness and discharges the retained uniqueness premise in the weighted transfer of #691. The specified product quotient witness and finite tensor data remain hypotheses. Under those hypotheses the given local factors inherit the reference packet's weighted integrability, and Tonelli gives the global weighted integral and absolute compact reproduction. No general ThmM, full adjointness package, arbitrary-smooth-map BesselMultOne or certification is asserted.
+
+**Present mathematical boundary:** `RH_A26_ARITHMETIC_SECTION_ESTIMATES_OPEN`. Exact two-sided normalization and actual reproduced-L2 Bessel uniqueness are reconstructed; the retained uniqueness premise of the weighted transfer is discharged. Construct LatCount, OmCover and SinfSection, then the downstream uniform global and selected-family estimates. The specified quotient/source-data hypotheses remain; full general adjointness and arbitrary smooth-map uniqueness are not claimed. No certification or fresh original Lean replay.
 
 
 

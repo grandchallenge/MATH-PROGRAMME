@@ -536,6 +536,26 @@ The terms on the right involve only scalar sums and a complex coordinate. The co
 
 One further distinction matters: the one-step integration over a null vector and its stabilizer is now reconstructed, but the final two-sided Bessel-cell measure still needs its own proof. That is the remaining normalization obligation before applying the rank-one criterion.
 
+#### Why the Bessel function is now unique in the space we need
+
+[Forge #702](https://github.com/grandchallenge/MATHFORGE/pull/702) closes the remaining measure-normalization premise and applies the rank-one argument to the actual reproduced square-integrable functions.
+
+A useful distinction is between constructing one function and proving that every admissible function is proportional to it. The earlier packet construction established existence. The subsequent integrability and regularization work is what permits us to establish uniqueness.
+
+The measure of the regular cell, for outer coordinates $c_a$ and middle coordinate $\zeta$, has density
+
+$$
+b(c,\zeta)=
+\prod_{a=0}^{r-1}|c_a|^{2(2(r-a)+k-1)}
+ (|\zeta|^2-TT')^{k-1}.
+$$
+
+Here the outer coordinates come from successive isotropic pairs, while the last factor comes from the negative hyperboloid in the middle group. The compact parameters describe spheres; they are redundant by a common stabilizer, whose effect is handled by Haar integration. The density is valid with one fixed positive normalization, independent of the functions being integrated.
+
+This lets us compare the regularized orbital pairing with an ordinary coefficient pairing. A symmetry of the regular cell and Schur orthogonality force every two-by-two minor of the period kernel to vanish. A nonzero positive kernel with this property spans one line. Thus every continuous equivariant square-integrable function reproduced by the actual formal-degree kernel lies in that line.
+
+The important practical consequence is that the given local Bessel function inherits the weighted decay of the explicitly constructed packet. We no longer need to assume uniqueness for this transfer. The arithmetic estimates controlling the global sections remain separate obligations; this is not a proof of the Riemann Hypothesis or a general theorem about arbitrary smooth Bessel maps.
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
