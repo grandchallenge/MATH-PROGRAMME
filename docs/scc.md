@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 05 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 06 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -506,6 +506,103 @@ The [technical proof](https://github.com/grandchallenge/MATHSOLVE/blob/57dc4031b
 **Next research move:** retain the induced residue functions on the nested quotient spaces, not just their dimensions. Identify obligations that every actual history must acquire to represent these functions jointly. Do not charge again for stored factors or demand arbitrary auxiliary outputs.
 
 
+## VII-F. From local corrections to a conserved acquisition charge
+
+!!! info "Result status and theorem spine"
+    **Support:** author-derived exact propositions and finite regression, using the same finite Boolean-ring and binary linear-algebra foundations as the preceding sections. The universal interpolation rank law is self-contained; the explicit MOD3 constant-error example additionally uses a stated external approximation theorem.
+
+    **Boundary:** a conservation law for a specified family of response obligations, not yet for one decision target. Independent adjudication, novelty assessment and Lean certification remain outstanding.
+
+    **Spine:** common continuation compatibility → independent joint demand → bounded acquisition per gate → missing single-target necessity bridge. The next executable test is to identify target-conditioned obligations whose necessity is proved for every successful history, then test their transport against the one-gate counterexample below.
+
+### The object and its obstruction
+
+Imagine a researcher who builds a common mathematical toolkit before learning which small set of observations will be requested. The toolkit must reproduce any prescribed pattern on that set. The same toolkit is reused for every request; only the final linear combination changes.
+
+This is a richer task than computing one particular function. Its distinction from ordinary decision complexity must be preserved.
+
+Consider three binary variables $a,b,c$. Acquire $ab,ac,bc$. The resulting available space is precisely the seven-dimensional space of polynomials of degree at most two, including the constant. Every such polynomial takes the value one an even number of times over the eight input assignments. Conversely the space has $2^7$ members, exactly the number of even-parity truth tables, so every even-parity table is available.
+
+Now ask for $f=abc$. All seven-point tests can be satisfied, even jointly: choose the answer at the omitted point to restore even parity. But the full eight-point request has odd parity, and cannot be satisfied. One multiplication of the already available $ab$ by $c$ completes the target.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/14-joint-interpolation.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/14-joint-interpolation.svg" alt="Eight input assignments with the cubic truth table, whose sole one is at 111. Each seven-point restriction admits a quadratic completion by choosing the omitted value to restore even parity. The full table is unavailable until the gate ab times c is added."></a>
+  <figcaption><strong>Plate XIV.</strong> Exact three-variable specimen. All seven-point projections of the seven-dimensional quadratic space are surjective. The full eight-point table of the cubic is excluded by parity; a single new product completes it.</figcaption>
+</figure>
+
+The eight observations are not eight independently necessary computations. They share one missing structural direction. This example is small enough to check in full, and exposes the local-to-global obstruction before we scale the mathematics.
+
+### An independent demand estimate
+
+Let $V_j$ be the linear space of available functions after $j$ charged products. Affine combinations are free. A new product adjoins at most one independent function:
+
+$$
+0\leq\dim V_{j+1}-\dim V_j\leq1.
+$$
+
+This bound is exact regardless of how extensively the earlier functions are reused. We now need a demand that does not define itself in terms of the number of gates.
+
+Require that every assignment of answers on any collection of at most $k$ points of the binary cube of dimension $n$ be obtainable from the same $V_j$. Regard each point as a linear evaluation functional on $V_j$. If a set of at most $k$ of these functionals has a nonzero binary dependence, every answer supplied by the toolkit must satisfy that relation, and some requested assignment is impossible. Conversely, independent evaluations can realize all assignments on their set.
+
+Set $a=\lfloor k/2\rfloor$. Two different subsets of size at most $a$ cannot give the same sum of evaluation functionals: otherwise their symmetric difference would give a forbidden dependence of size at most $k$. The number of distinct sums forces the independent dimension bound
+
+$$
+L(n,k)=\left\lceil\log_2
+\sum_{i=0}^{\lfloor k/2\rfloor}\binom{2^n}{i}
+\right\rceil,\qquad \dim V_j\geq L(n,k).
+$$
+
+There are only $2^{\dim V_j}$ binary linear functionals on the acquired space. This is the familiar sphere-packing argument from coding theory, applied to the joint response obligation rather than to a particular circuit.
+
+Together with the one-unit acquisition bound and the initial dimension $n+1$, it gives
+
+$$
+j\geq\max(0,L(n,k)-n-1).
+$$
+
+The quantity $\Phi_k(V)=\max(0,L(n,k)-\dim V)$ is a nonnegative residual demand. It decreases by at most one per gate and is zero whenever the universal response obligation is fulfilled. This is the restricted conservation law. It is necessary, not sufficient.
+
+| Input bits | Joint response size | Necessary independent dimension | Necessary charged gates |
+| ---: | ---: | ---: | ---: |
+| 3 | 7 | 7 | 3 |
+| 3 | 8 | 8 | 4 |
+| 20 | 16 | 145 | 124 |
+| 20 | 256 | 1,844 | 1,823 |
+| 20 | 1,024 | 6,365 | 6,344 |
+
+The first two rows are attained by the exact three-variable construction. The remaining rows are integer lower bounds, not measured minimum gate counts. For sufficiently large exponential $k$, the universal task requires superpolynomial acquisition. **This is not yet a lower bound for computing a single decision function.**
+
+### How a common prefix can meet the local tests
+
+Interpret the input as a field element $X$ in the binary field of order $2^n$. A fixed binary basis represents field elements by $n$ bits. Squaring is linear over the two-element field; a general field multiplication uses at most $n^2$ binary ANDs.
+
+Acquire the coordinates of $1,X,\ldots,X^{k-1}$, using free squaring for even powers and one field multiplication for each odd power above one. The gate cost is at most $n^2\max(0,\lfloor(k-2)/2\rfloor)$. At any $s\leq k$ distinct points the evaluation matrix of powers $0,\ldots,s-1$ has a nonzero Vandermonde determinant. Hence its binary coordinate evaluations can realize every binary assignment. A single prefix suffices for all local requests.
+
+The intermediate gates matter. At an odd exponent $i$, the coordinate products are between a coordinate of $X^{i-1}$ and an input bit. The algebraic degree of each is at most the number of ones in the binary expansion of $i$. Thus every acquired feature, including intermediate products, has degree at most $D=\max(1,\lfloor\log_2 k\rfloor)$. Every formal continuation of degree $q$ in these features has actual degree at most $qD$.
+
+Consequently when $qD<n$, the monomial in $qD+1$ distinct variables is unavailable to every such continuation, even though all tests on $k$ points pass. Its disagreement with any global continuation of degree $q$ is at least $2^{-(qD+1)}$, by the minimum weight of a nonzero binary polynomial. The gap can also be constant: a counting argument gives a target at distance greater than one quarter from every continuation when $k$ is polynomially bounded and $qD=o(n)$. This target is nonconstructive. With the external uniform MOD3 approximation theorem, an explicit MOD3 target gives a constant gap when $qD=o(\sqrt n)$; MOD3 itself is easy to compute with linear gate cost.
+
+The mathematical lesson is that **agreement on arbitrarily many individually selected small coalitions does not imply a single globally compatible continuation**. Even a sizeable global error can escape this form of local testing.
+
+### Certificate size versus computational expenditure
+
+Generalize the eight-point example. Suppose every monomial of degree at most $d$ is already acquired. Continuations of degree $q$ span all polynomials of ordinary degree at most $qd$. If $qd<n$, take the product of $qd+1$ input variables. Its smallest parity witness against this space contains exactly $2^{qd+1}$ points, by the dual distance of the binary polynomial code.
+
+Yet one gate acquiring the product of the first $d+1$ variables suffices: multiply that new feature by $q-1$ already acquired monomials of degree $d$ in the formal continuation. This is a legal one-gate change in the continuation space, not a claim that the remaining formal polynomial costs no gates to implement. At $q=1$ it is literal target completion.
+
+Thus the raw minimum certificate size can fall exponentially in a single gate. Counting the smallest collection that detects incompatibility is not the same as counting the independent structure needed to remove it.
+
+### The remaining necessity bridge
+
+The [joint support theorem](https://github.com/grandchallenge/MATHSOLVE/blob/a476a2857a00ae99811e8748b841347bf9668579/research/SCC-001/JOINT_SUPPORT_CAPACITY.md) already constrains low-degree continuations across actual common quadratic partitions after input-control saturation. The [spectral lattice theorem](https://github.com/grandchallenge/MATHSOLVE/blob/3dafc8a3ab6a6ba681e990be307a8edf9179f660/research/SCC-001/SPECTRAL_LATTICE_CAPACITY.md) removes artificial exponential error amplification and proves a growing linear additive lower bound on explicit bent cubic targets at uniform error up to one eighth. These are supporting machinery; neither proves superpolynomial single-target demand.
+
+We now have a conserved rank charge and an independent demand for universal response acquisition, alongside a rigorous counterexample to a local or certificate-count surrogate for that demand. The next theorem must show why computing a particular target entails a sufficiently rich family of **jointly necessary** response directions. It must remain valid under every legal reuse of earlier features. A universal interpolation requirement cannot be imposed merely because it would yield a large lower bound.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/6916c7ed3edf7dbfddfe8ca3e815896df7dab08c/research/SCC-001/JOINT_INTERPOLATION_CAPACITY.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/6916c7ed3edf7dbfddfe8ca3e815896df7dab08c/research/SCC-001/joint_interpolation_replay.py) record the proof and its limits. The replay verifies 32 finite-field prefixes, 1,444 actual AND operations, 13,218 coalitions, 66,992 response assignments, 20,527 distinct syndromes, 70 global obstructions and 27 one-gate collapses. Bounded CPU regression supports the proof; it does not certify it independently.
+
+**Reader's reconstruction:** write the eight values of $abc$ in binary input order. Delete any one value. Restore even parity by changing only the deleted value. Explain why the resulting table is quadratic, and why the original table is not. Then identify the exact additional premise needed to turn the universal rank bound into a lower bound for the original target. This is a test of the mathematical bridge, not a question of terminology.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -519,7 +616,9 @@ The [technical proof](https://github.com/grandchallenge/MATHSOLVE/blob/57dc4031b
 | Minimal-generator birth | Author proof; full truth-table regression | Exact exponential one-gate counterfamily on essential variables |
 | Joint spectral parity geometry | Author proof; exact regression | Strict scalar separator, large slack open |
 | Common-gauge simultaneous residues | Author proof; exact regression | Exact carry law, square-root slack; reuse jump rules out constant per-gate dimension |
-| Target-relative universal capacity law | Open | Required for the intended lower-bound argument |
+| Universal joint interpolation rank law | Author proof; exact regression | Conserved rank for universal responses; no transfer to single target |
+| Local/global continuation and one-gate certificate collapse | Author proof; exact regression | Rejects bounded-coalition and raw certificate-size demand |
+| Single-target conserved acquisition law | Open | Requires independently forced joint demand |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
 
@@ -529,7 +628,7 @@ These are bounded exact truth-table regressions, not formal proofs of the univer
 
 Start with Plates I and II; reconstruct the four-variable histogram in Plate III by listing the sixteen square-free monomials. Then verify the identity in Plate V and test what changes if the extra variables in Plate VII cease to be independent. A contributor can replay the exact finite fixtures with Node.js, without installing third-party packages.
 
-The next executable research step is to bound the necessary acquisition cost of induced residue functions on common quotient spaces. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
+The next executable research step is to prove a target-to-joint-demand implication for actual shared continuations, and test any candidate against the universal interpolation prefix and one-gate certificate collapse. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
 
 !!! info "Research surface authority"
     **LIVE:** [SCC-001 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309).

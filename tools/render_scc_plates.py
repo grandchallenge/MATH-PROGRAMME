@@ -185,3 +185,29 @@ for row,j in enumerate((3,2,1,0)):
         p += [rect(x,y,58,38,PALE if bit else WHITE,TEAL if bit else RULE,3),txt(x+29,y+25,bit,20,TEAL if bit else MUTED,"middle",weight="700" if bit else "400")]
 p += [line(24,412,736,412),txt(28,445,"All eight choices of b give this same table.",22,INK,serif=True),txt(28,475,"Removing the common sign (−1)^(a·b) leaves the cubic sign.",18,MUTED),txt(28,503,"The whole residue factors through a; its planes are not fitted separately.",17,TEAL,weight="700")]
 write("13-common-gauge","13","Simultaneous numerator planes",528,"Exact residues of 2^5 times the normalized Walsh spectrum of x dot y plus y1 y2 y3, after removing the quadratic sign (-1)^(a dot b). The residue modulo sixteen is four for seven a values and twelve for a=111. Every b gives the same table.",p)
+
+# XIV: literal three-bit truth table, one omitted value, and one-gate completion.
+p=[txt(28,78,"Every seven-point test passes; the eighth matters",25,serif=True),
+   txt(28,105,"Three bits, with ab, ac and bc already available.",18,MUTED)]
+for i in range(8):
+    x=181+i*67
+    p += [txt(x+29,144,format(i,'03b'),16,INK,"middle")]
+p += [txt(28,144,"Input abc",17,MUTED)]
+rows=[("Target f", [0]*7+[1]),("Example test", [0]*7+[None]),("Quadratic fit",[0]*8)]
+for r,(label,bits) in enumerate(rows):
+    y=158+r*51
+    p += [txt(28,y+25,label,18,INK)]
+    for i,b in enumerate(bits):
+        x=181+i*67
+        p += [rect(x,y,58,39,PALE if b==1 else WARM if b is None else WHITE,TEAL if b==1 else GOLD if b is None else RULE,3),
+              txt(x+29,y+26,"?" if b is None else b,20,TEAL if b==1 else GOLD if b is None else MUTED,"middle",weight="700" if b==1 or b is None else "400")]
+p += [line(24,319,736,319),txt(28,349,"Before: seven independent directions",23,serif=True),
+      txt(28,375,"All 128 even-parity tables are available.",17,MUTED),
+      txt(28,400,"The full target has odd parity.",17,GOLD,weight="700"),
+      rect(545,343,178,60,WHITE,RULE,4),
+      txt(634,368,"Seven-point tests",16,MUTED,"middle"),
+      txt(634,390,"all pass",21,TEAL,"middle",weight="700"),
+      line(28,421,732,421),txt(28,453,"One new product: (ab)c",23,serif=True),
+      txt(28,480,"All 256 tables now lie in the available span.",17,MUTED),
+      txt(28,506,"Eight points exposed the conflict; one gate removed it.",19,TEAL,weight="700")]
+write("14-joint-interpolation","14","Local success and global compatibility",531,"Exact truth values of abc on eight inputs. Omitting 111 gives a seven-point request satisfied by the zero quadratic. Every other seven-point restriction is also satisfiable because every even-parity truth table is quadratic on three bits. The complete cubic has odd parity; adding (ab)c extends the dimension from seven to eight.",p)
