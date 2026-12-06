@@ -578,7 +578,18 @@ Two measurements of a source on an interval are enough to describe its class in 
 
 *The added variable lets the calculus build the correction using sources it already knows how to combine.*
 
-This gives a way to compose calculations over any two open regions using the quantum algebra of their overlap. The construction also covers separated regions, where the overlap contributes the common algebra of scalar quantities. The older collision data can still be recovered by comparing copies over the old model after matching the scalars. Whether the wider calculus needs more scalar quantities in general remains open. [Proof of the affine-source theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/1b0f56386704e1d91cc7e964852066d8d95b0e64/research/condensed-qft/EXT-015/AFFINE_SOURCE_QUANTUM_ALGEBRA_AND_GLUE_UC294.md)
+This gives a way to compose calculations over any two open regions using the quantum algebra of their overlap. The construction also covers separated regions, where the overlap contributes the common algebra of scalar quantities. The older collision data can still be recovered by comparing copies over the old model after matching the scalars. The next result shows why these two descriptions use the same scalar quantities. [Proof of the affine-source theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/1b0f56386704e1d91cc7e964852066d8d95b0e64/research/condensed-qft/EXT-015/AFFINE_SOURCE_QUANTUM_ALGEBRA_AND_GLUE_UC294.md)
+
+
+### Did the older calculus already have enough sources?
+
+Yes, once the series allowed by the older calculus are included. A single affine calculation can tie several variables together. In the older description, an infinite series of products of one-variable waves represents those same ties. The series converges in the model’s completed spaces, where the kernels are tested against smooth functions.
+
+[![Three panels show a broad diagonal band from a short wave sum, a narrower band from a longer sum, and the exact diagonal distribution in the completed series.](../assets/reach/completed-series-collision.png)](../assets/reach/completed-series-collision.png)
+
+*The diagonal illustrates a collision shared by two slots. At completion, its pairing with every smooth test is exact.*
+
+The two descriptions give the same regulated kernels before any small errors are discarded. They therefore give the same scalar quantities when all slots are contracted. The rule for fitting local calculations together applies directly to the earlier factorized model. The conclusion covers its specified source families. [Proof of the equivalence of completed sources](https://github.com/grandchallenge/MATH-PROGRAMME/blob/0de99dc96f3d738b30af4b7a007459d25a65d898/research/condensed-qft/EXT-015/COMPLETED_FACTORIZED_AFFINE_HISTORY_EQUIVALENCE_UC298.md)
 
 
 ### How can every column agree while the whole comparison fails?
