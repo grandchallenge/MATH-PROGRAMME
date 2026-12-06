@@ -9,3 +9,5 @@
 | Affine retraction over the old algebra | The polynomial interval path has the correct differential signs and constant image under the affine map. The objectwise affine section is therefore coherent under the original collision algebra. |
 | First overlap and full recovery | The Koszul exterior relation factor is a split quotient of the enlarged self-overlap. The true finite Amitsur fiber and the weight-zero identity give full recovery. |
 | Finite-stage failure | The nonzero powers are detected on the coefficient singleton and at nonempty fixed coefficient tests. The empty fixed test has zero evaluated objects. The canonical quotient and reconstruction are natural; the chosen section is objectwise. |
+
+The same distinct reviewer checked the ledger consequence about the exact kernel of partial recovery. The maps from and to the affine diagram preserve their augmentations, so the kernels agree on the old source. The degree-zero part of the derived ideal tensor gives the ordinary multiplicative ideal power weight by weight. The first loss of an inherited class and the first failure of equivalence have distinct criteria.
