@@ -142,7 +142,7 @@ class QueueControllerTests(unittest.TestCase):
                 BIND, campaign="UNREGISTERED-CAMPAIGN"
             ))
 
-    def test_qtr_exact_nine_authorized_bindings(self):
+    def test_qtr_exact_authorized_bindings_including_qualification(self):
         for did, issue in (
             ("QTR-C90-SP-C002-B000-IA-001", 1328),
             ("QTR-C90-ST-C001-B000-IA-001", 1329),
@@ -153,6 +153,7 @@ class QueueControllerTests(unittest.TestCase):
             ("QTR-C90-ST-C001-B002-IA-001", 1350),
             ("QTR-C90-MP-C001-B001-IA-001", 1351),
             ("QTR-C90-MP-C001-B002-IA-001", 1352),
+            ("QTR-C90-QUAL-SP-C002-B000-IA-001", 1497),
         ):
             binding = dict(BIND, dispatch_id=did, campaign="QTR-C90-SWARM-001",
                 dispatch_path=f"contributions/QTR-C90-SWARM-001/dispatches/{did}.json",
