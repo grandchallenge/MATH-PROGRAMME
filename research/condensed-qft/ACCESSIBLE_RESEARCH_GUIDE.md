@@ -10,11 +10,18 @@
 
 **Support route:** hand examples, exact finite fixtures, and source-linked mathematical proofs with reviewed scopes.
 
-**First example:** count fifteen products from two sets of three collision relations below. The runnable fixtures use the Python 3 standard library.
+**First example:** follow a contribution that vanishes by itself and survives one later join. The graduate examples and runnable fixtures come afterward.
 
 ## REACH in plain language
 
 **Current through UC301, 6 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+
+### Start with a result that seems to vanish
+
+Think of a free scalar as one kind of field quantity along a line. The field has no self-interaction. A calculation can still join entries at two positions. At positive smoothing width $\epsilon$, consider a first step that leaves a term equal to $\epsilon$. Its limiting value is zero. If the next step is the Gaussian contraction at coincident positions, the term is multiplied by $1/\epsilon$ in normalized units. At width $0.1$ the product is $0.1\times10=1$. At width $0.01$ it is $0.01\times100=1$. Replacing the first term with its limiting zero gives zero at the join. The fixed normalization for a unit-area Gaussian is $1/\sqrt{2\pi}$.
+
+This is why an intermediate result needs to carry how the term changes with the smoothing width. At fixed nonzero separation, the Gaussian retreats toward the collision and the same small term vanishes after the join. The model proves how to keep this kind of information through the allowed quantum operations and how to combine local calculations over their common region. The pedagogical example is a test of reuse. A computational advantage for standard field calculations remains unestablished. [Public worked example](../../docs/campaigns/REACH_READER_GUIDE.md#start-with-one-calculation) · [Exact coincidence calculation](EXT-015/RENORMALIZED_QUANTUM_STRUCTURE_111.md#6-exact-finite-readout-defect-and-the-corrected-cochain-comparison)
+
 
 ### The field and the collision problem
 
