@@ -1,65 +1,106 @@
 from fractions import Fraction as F
 from itertools import product
-from math import factorial
 from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"research/csm-001"))
 import certificate_transport as m
 
-class CertificateTransportTests(unittest.TestCase):
-    def test_integer_kernel_and_stationarity(self):
-        for w in (0,1,2,64,128,256):
-            p=m.power(w); d=m.D**w
-            self.assertTrue(all(sum(row)==d for row in p))
-            self.assertTrue(all(sum(col)==d for col in zip(*p)))
-        self.assertEqual(m.power(3),m.multiply(m.power(2),m.power(1)))
+class TransportTests(unittest.TestCase):
+    def test_closure_and_coefficients(self):
+        c=m.columns()
+        base=m.Basis([m.ONE,*c.values()])
+        contrast=m.Basis([m.ONE,*m.gaps(c).values()])
+        self.assertEqual((len(base.vs),len(contrast.vs)),(7,5))
+        for u in m.A:
+            for b,r in ((base,10),(contrast,9)):
+                self.assertEqual(len(m.Basis(b.vs+[m.apply(u,v) for v in b.vs]).vs),r)
+        self.assertEqual(len(m.closure(base.vs).vs),10)
+        self.assertEqual(len(m.closure(contrast.vs).vs),10)
+        b,extras=m.transport_basis()
+        self.assertEqual(len(extras),3)
+        for v,u,z in product(b.vs,m.A,(None,0,1)):
+            w=m.apply(u,v,z)
+            coeff=b.coordinates(w)
+            self.assertEqual(w,tuple(sum(a*x for a,x in zip(coeff,col)) for col in zip(*b.vs)))
+        # Independence: rank via unrelated row elimination.
+        rows=[list(row) for row in zip(*b.vs)]
+        rank=0
+        for j in range(len(b.vs)):
+            k=next((i for i in range(rank,len(rows)) if rows[i][j]),None)
+            if k is None:continue
+            rows[rank],rows[k]=rows[k],rows[rank]
+            rows[rank]=[x/rows[rank][j] for x in rows[rank]]
+            for i in range(rank+1,len(rows)):
+                a=rows[i][j]
+                rows[i]=[x-a*y for x,y in zip(rows[i],rows[rank])]
+            rank+=1
+        self.assertEqual(rank,10)
 
-    def test_mixing_and_contraction(self):
-        self.assertGreater(m.mixing(64),F(1,10))
-        self.assertGreater(m.mixing(128),F(1,100))
-        self.assertLess(m.mixing(256),F(27,100000))
-        self.assertLess(m.mixing(512),F(8,100000000))
-        self.assertTrue(all(m.mixing(w)>=m.mixing(2*w) for w in (64,128,256)))
+    def test_opposite_decision_obstruction(self):
+        p,q,fp,fq=m.opposing_contexts()
+        self.assertEqual(sum(p),1)
+        self.assertEqual(sum(q),1)
+        self.assertGreaterEqual(min(*p,*q),0)
+        c=m.columns()
+        for v in c.values():self.assertEqual(m.expectation(p,v),m.expectation(q,v))
+        self.assertEqual(max(range(3),key=fp.__getitem__),0)
+        self.assertEqual(max(range(3),key=fq.__getitem__),2)
+        self.assertEqual(fp[0]-fp[2],fq[2]-fq[0])
+        self.assertGreater(fp[0]-fp[2],F(1,100))
+        self.assertLess(fp[1],min(fp[0],fp[2]))
+        self.assertLess(fq[1],min(fq[0],fq[2]))
 
-    def test_exact_symmetry_and_all_policies(self):
-        q=m.exact_tests(); t=m.exact_tests(1)
-        for z,u in product(m.Z,m.A):
-            self.assertEqual(q[z,u],t[z,-u])
-        for p in product(m.A,repeat=2):
-            pp,g=m.transport(p,F(1,100),reflect=True)
-            self.assertEqual(m.regret(q,p),m.regret(t,pp))
-            self.assertEqual(g,F(1,100))
+    def test_residual_and_missing_relation(self):
+        c=m.columns();b=m.Basis([m.ONE,*c.values()])
+        v=m.apply(-1,m.sub(c[0,1],c[0,-1]))
+        with self.assertRaises(ValueError):b.coordinates(v)
+        for p in (m.model.prior(-1),m.model.prior(1)):
+            bd=m.point_bounds(b,p,F(0))
+            lo,hi=m.transport_with_residual(b,v,bd)
+            self.assertLessEqual(lo,m.expectation(p,v))
+            self.assertGreaterEqual(hi,m.expectation(p,v))
+        with self.assertRaises(ValueError):m.interval([1],[])
+        with self.assertRaises(ValueError):m.interval([1],[(1,0)])
 
-    def test_transport_bound_from_every_initial_state(self):
-        q=m.exact_tests(); w=64; beta=m.mixing(w); d=m.D**(w+4)
-        for row in m.power(w):
-            p=m.r.advance(row,-1)
-            vals={}
-            for z,u in product(m.Z,m.A):
-                x=m.r.branch(p,z)
-                for _ in range(3):x=m.r.advance(x,u)
-                vals[z,u]=F(sum(a*k for a,k in zip(x,m.K)),d)
-            for policy in product(m.A,repeat=2):
-                self.assertLessEqual(abs(sum(vals[z,u]-q[z,u] for z,u in enumerate(policy))),beta)
-                self.assertLessEqual(m.regret(vals,policy),m.regret(q,policy)+2*beta)
+    def test_direct_transport_and_regret(self):
+        p=tuple((x+y)/2 for x,y in zip(m.model.prior(-1),m.model.prior(1)))
+        b,_=m.transport_basis();c=m.columns()
+        bounds=m.point_bounds(b,p,F(1,10000))
+        for word in ((),(-1,),(0,),(1,),(-1,1,0)):
+            q=m.context(p,word)
+            for v in c.values():
+                w=v
+                for u in reversed(word):w=m.apply(u,w)
+                lo,hi=m.interval(b.coordinates(w),bounds)
+                self.assertLessEqual(lo,m.expectation(q,v))
+                self.assertGreaterEqual(hi,m.expectation(q,v))
+            best=sum(max(m.expectation(q,c[z,u]) for u in m.A) for z in (0,1))
+            for pol in product(m.A,repeat=2):
+                actual=best-sum(m.expectation(q,c[z,pol[z]]) for z in (0,1))
+                self.assertLessEqual(actual,m.regret_bound(b,bounds,word,pol))
+        self.assertEqual(m.regret_bound(b,bounds,(-1,),(1,0)),0)
+        self.assertEqual(m.regret_bound(b,bounds,(0,),(1,0)),0)
+        self.assertLess(m.regret_bound(b,bounds,(1,),(-1,0)),F(4,1000))
 
-    def test_confidence_rounding_and_invalid_evidence(self):
-        self.assertGreater(sum(F(6**j,factorial(j)) for j in range(7)),240)
-        self.assertGreaterEqual(m.radius(8192)**2,F(3,8192))
-        with self.assertRaises(ValueError):m.certify({u:(10,10) for u in m.A},10,F(0))
-        with self.assertRaises(ValueError):m.transport((1,0),F(0),F(-1))
+    def test_washout_contraction(self):
+        for j in range(m.N):
+            self.assertEqual(sum(m.model.P[0][i][j] for i in range(m.N)),1)
+        self.assertLess(m.contraction64(),F(1,4))
+        self.assertGreater(m.contraction64(),F(21,100))
 
-    def test_frozen_single_trajectory_cohort(self):
-        for seed in range(8):
-            p=m.trial(seed,256,8192)
-            self.assertEqual(p["policy"],(1,0))
-            self.assertEqual(p["mirror"],(-1,0))
-            self.assertEqual(p["regret"],0)
-            self.assertEqual(p["mirror_regret"],0)
-            self.assertLessEqual(p["gap"]+2*m.mixing(256),F(1,25))
-            self.assertEqual(p["attempts"],6389760)
-        # Cost and sample count include the unobserved wait.
-        self.assertEqual(m.trial(0,128,8192)["attempts"],3244032)
+    def test_single_path_calibration(self):
+        k,bd,cost,r,eta=m.reset_free_calibration()
+        self.assertEqual(k,[8192,856,633,976,3079,3442,3113,4108,4046,3749])
+        self.assertEqual(cost,15859712)
+        self.assertEqual(eta,F(1,1024))
+        self.assertGreaterEqual(r*r,F(3,8192))
+        b,_=m.transport_basis()
+        p=tuple(F(1,m.N) for _ in range(m.N))
+        for v,(l,h) in zip(b.vs,bd):
+            self.assertLessEqual(l,m.expectation(p,v))
+            self.assertGreaterEqual(h,m.expectation(p,v))
+        self.assertGreater(m.regret_bound(b,bd,(0,),(1,0)),F(3,100))
+        with self.assertRaises(ValueError):m.reset_free_calibration(0)
 
 if __name__=="__main__":unittest.main()
