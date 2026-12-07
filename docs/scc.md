@@ -1198,6 +1198,10 @@ within the specified kernel class, even allowing arbitrary local signature maps.
 
 The [direct-sum manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/81914d83ab7bd7a30fbaeac2eedd8d48c6ce81ae/research/SCC-001/DIRECT_SUM_ACQUISITION.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/81914d83ab7bd7a30fbaeac2eedd8d48c6ce81ae/research/SCC-001/direct_sum_acquisition_replay.py) give the proofs, the finite selector certificate, 75,904 exhaustive product checks, 12,000 actual-bank tests and 2,400 packing evaluations. Author-derived exploratory mathematics, not independent certification. For two obstructed $T_1$ blocks, unrestricted cost remains between five and six. The next question is whether rank loss or interacting feedback actually permits five, or whether a further target-intrinsic defect law forbids it. Universal additivity is already false; the objective is to identify the precise conditions that prevent shared acquisition.
 
+## Projective gate-plane compatibility
+
+[The next necessary-compatibility result](research/three_tests_of_necessity.md#vi-transporting-necessary-compatibility) retains all three nonzero slopes of an actual Boolean product's operand plane. Exact zero-error game depth changes by at most one per acquired gate; a fixed-reference induction gives a robust lower bound under arbitrary reuse. The six-input fixture has exactly two viable query slopes but their sum is obstructed: all 651 planes exclude a three-gate realization, forcing at least four gates, with a uniform error floor of one input in 16 for three gates. A five-gate upper witness exists. The same research derives the exact contraction law for the cubic extension quotient. See [MATHSOLVE #1496](https://github.com/grandchallenge/MATHSOLVE/pull/1496). Scalar game depth still has the input-dimension ceiling; actual descendant gate synchronization is the remaining obligation.
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -1220,6 +1224,7 @@ The [direct-sum manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/819
 | Cubic compatibility extension and selector demand | Author proof; exact exhaustive replay | Intrinsic quadratic obstruction; five-gate single-output lower bound, input-dimension ceiling |
 | Indexed factorization rigidity | Author proof; exact regression | Same ranks, distinct exact mixed costs at saturation |
 | Direct-sum packing and localization | Author proof; complete finite base certificate and exact regression | Universal additivity false; conditional additivity; rank-loss embeddings open |
+| Cubic quotient transport and three-slope gate planes | Author proof; exact replay | Four-gate single-output lower bound, robust error floor; descendant synchronization and superlinear demand open |
 | Explicit unrestricted single-target acquisition law | Open | Requires a depth-independent synchronized-history obstruction |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.

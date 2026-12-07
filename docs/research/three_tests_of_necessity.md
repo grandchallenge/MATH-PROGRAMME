@@ -356,3 +356,111 @@ $$
 The lower bound is a theorem in the unrestricted AND-count model for this target, not an empirical circuit-search estimate. It is not a superlinear complexity bound. Affine cell dimension alone has an absolute ceiling given by the input dimension. The [full derivation](https://github.com/grandchallenge/MATHSOLVE/blob/462d95a86ba3ef7eb548acfb9d7a34b3896d72fe/research/SCC-001/CUBIC_EXTENSION_OBSTRUCTION.md) records the proof, replay contract and claim boundary. The exact-head replay and same-system logical review passed; independent mathematical adjudication and Lean certification have not been performed.
 
 The new research question is how to transport these joint obstruction systems under actual computational acquisition. We must preserve their dependencies and shared realization, without confusing independently revealed consequences with newly acquired computational structure. That is the next step toward a calculus of necessary compatibility.
+
+## VI. Transporting necessary compatibility
+
+*Continuation, 7 December 2026 UTC.* The [next protected research tranche](https://github.com/grandchallenge/MATHSOLVE/pull/1496) establishes two different transport laws: one for the extension obstruction of Section V, and one for the actual computational products. The distinction matters. Acquiring a compatible vector-space direction is not the same as acquiring a Boolean gate.
+
+### How the cubic obstruction changes
+
+Keep the notation of Section V. Suppose the nonzero class $[v]$ is a zero of the obstruction map, so that $W'=W+\langle v\rangle$ is compatible. Write $H=K(W)/W$ and define the linear map
+
+$$
+\tau_v:H\longrightarrow W^*,\qquad
+\tau_v([z])(u)=T(u,v,z).
+$$
+
+Changing representatives of $v$ or $z$ by a vector in $W$ does not change this map, because both directions lie in $K(W)$. Its kernel contains the class of $v$ by alternation. The new candidate space is exactly
+
+$$
+K(W')/W'\cong \ker\tau_v/\langle[v]\rangle.
+$$
+
+Indeed the new third-order conditions are precisely those involving the new direction and one old direction. If the old quotient had dimension $d$ and the rank of the new linear map is $\rho$, the new quotient has dimension $d'=d-\rho-1$.
+
+What happens to the quadratic equations? The old equations restrict to the kernel and descend through the quotient by the new direction: their value on $v$ is zero, and their polar pairing with $v$ vanishes there. The only extra equation is $D_p(v,z)=0$, which is well-defined on the same quotient. Thus compatible extension has an exact contraction law, with the previously acquired relations retained.
+
+If the weighted equation-space dimension is $\sigma=2s-\ell$, restriction and descent cannot increase it. Adding one quadratic equation increases it by at most two. Therefore $\sigma'\le \sigma+2$ and the change of the parity slack is exactly
+
+$$
+(d'-\sigma')-(d-\sigma)=-1-\rho-(\sigma'-\sigma).
+$$
+
+The quotient removes directions that have already been acquired. The rank measures genuinely new linear restrictions on the remaining directions, and the span of restricted quadratic equations removes their redundancies. This is a compositional law for compatibility of subspaces, not a cumulative lower bound on gates.
+
+### A product provides three compatible eliminations
+
+The earlier affine-refinement argument deliberately forgets some gate structure. It chooses one operand to split a cell into two parts. The actual product offers a more stringent constraint.
+
+Let $V$ denote the available feature span, including constants and original inputs, and let $g=uv$ with $u,v\in V$. On any region where $g$ is not already available, the classes of $u$ and $v$ are independent modulo constants. A nonconstant sum is their third nonzero direction. All three give valid eliminations of the very same product:
+
+| Fixed function | Old-feature expression for $g$ |
+| --- | --- |
+| $u=0$ | $0$ |
+| $u=1$ | $v$ |
+| $v=0$ | $0$ |
+| $v=1$ | $u$ |
+| $u+v=0$ | $u$ |
+| $u+v=1$ | $0$ |
+
+The last two rows follow from the Boolean identity $u^2=u$. This is not three acquisitions. It is one acquisition with three necessarily compatible alternative continuations. The quotient by constants is important: changing a representative simply exchanges its two branches.
+
+For a target function $f$ and a region $C$, let $E_0(V,C)$ be the minimum weighted disagreement of an available feature with the target on the region, with fixed nonnegative point weights. Consider the following recursive lower bound for the remaining error with a budget of $t$ products:
+
+$$
+\begin{aligned}
+c_t(h)&=E_{t-1}(V,C_{h,0})+E_{t-1}(V,C_{h,1}),\\
+E_t(V,C)&=\min\left(E_0(V,C),\
+\min_P\max_{h\in P\setminus\{0\}}c_t(h)\right).
+\end{aligned}
+$$
+
+Here $P$ ranges over two-dimensional subspaces of the restricted available features modulo constants, and the region $C_{h,b}$ is the level set of a representative of the nonzero class $h$. If no plane exists, only the stop option is available. This is an auxiliary minimax game, not a circuit construction. We choose a plane, an adversary chooses one of its three slopes, and both complementary branches contribute to the disagreement count.
+
+To prove the lower bound, fix one actual circuit producing a function $a$ with at most $t$ further products. If its first product adds no new feature on the region, eliminate it there. Otherwise choose its actual operand plane. For every one of the three slopes the first product is an old feature on both branches. The remaining products, after substitution, still form a legal continuation with at most $t-1$ products. Induction bounds the two errors by their distances to the same fixed circuit output $a$. Those distances sum to the original error, for every slope. Consequently
+
+$$
+E_t(V,C)\le \mathrm{distance}_w(f,a;C).
+$$
+
+For one product this lower bound is exact: two affine-in-features labels on the branches of one query are realized by one product and free affine combinations. For larger budgets the game relaxes the common future circuit, and equality is not asserted.
+
+The plane game is hereditary under restriction to any smaller region. If a plane loses rank on the smaller region, one of its three nonzero directions becomes constant. Select its appropriate branch and continue. Otherwise all three choices restrict to the same complementary splits on the smaller region. Induction and nonnegative weights establish restriction monotonicity. This is why the sum direction, not merely two chosen basis directions, must be retained.
+
+For exact completion with positive weights, let $P_V(f;C)$ be the minimum zero-error game depth. Enlarging the feature span cannot increase it. Heredity and the actual gate plane establish the unit resource transport
+
+$$
+0\le P_V(f;C)-P_{V+\langle uv\rangle}(f;C)\le1.
+$$
+
+An arbitrary optimized weighted game error does not automatically obey the analogous one-step inequality. The robust bound above instead follows by induction against one fixed actual circuit, so no unjustified sum of independently optimized errors is needed.
+
+### A strict six-input obstruction
+
+Consider the six-input Boolean function with truth-table mask `0xe99bb66eb98f26e0`, whose bit at position $x$ gives its value at binary input $x$. The [protected proof and exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/956f3c06fa5327cb73c5488734364908fd61ea44/research/SCC-001/PROJECTIVE_GATE_PLANE_COMPATIBILITY.md) specify two two-product branch circuits on five inputs. One selector product combines them into the single target, giving a five-product upper bound.
+
+At a budget of three products, the exact two-round continuation scores of the 63 nonzero initial linear queries have the following histogram:
+
+| Score (incorrect truth-table entries) | Number of slopes |
+| ---: | ---: |
+| 0 | 2 |
+| 4 | 45 |
+| 8 | 16 |
+
+The only zero-score slopes have integer coefficient masks 32 and 58, representing $x_5$ and $x_1+x_3+x_4+x_5$ (inputs numbered from zero). Their sum has mask 26, representing $x_1+x_3+x_4$. The score of this third direction is four.
+
+Two distinct viable directions therefore exist, but their whole plane is not viable. There are exactly $63\cdot62/6=651$ two-dimensional planes in the six-dimensional space. Testing all of them gives a minimum worst-direction score of four. The stop error cannot improve it.
+
+Hence every circuit with at most three products disagrees with the target on at least four of its 64 possible inputs:
+
+$$
+C_{\times}(f)\ge4,\qquad
+\Pr[f\ne\widetilde f]\ge1/16\quad
+\text{for every circuit using at most three products}.
+$$
+
+The ordinary affine-tree method permits depth three, since fixing the selector leaves a two-product circuit. The elementary degree and essential-input bounds are also three: the target has degree four and six essential directions modulo affine functions. The new joint condition exceeds both. The exact circuit optimum remains four or five; the error floor is a lower bound, not a measured optimum.
+
+The [standard-library Python replay](https://github.com/grandchallenge/MATHSOLVE/blob/956f3c06fa5327cb73c5488734364908fd61ea44/research/SCC-001/projective_gate_plane_replay.py) checks the 63 slope scores, all 651 planes and the explicit upper witness on all 64 inputs, as well as 327 cubic-extension transitions and 80 weighted region/actual-gate tests. The result received exact-head logical review and protected integration, not independent mathematical certification.
+
+The mathematical advance is that the demand arises from a relation among alternative continuations which an actual gate is forced to satisfy. It is stronger than testing the alternatives one at a time. It still cannot produce a superlinear bound by scalar game depth alone: repeated affine-coordinate planes suffice to reach one-dimensional regions in at most $n-1$ rounds. The next task is to retain the identity and common coefficients of the subsequent gates across these three eliminations, so that the same future computational history, not three separately fitted ones, must satisfy the transported obligations.
