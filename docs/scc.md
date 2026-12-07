@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 12 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 13 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -1202,6 +1202,123 @@ The [direct-sum manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/819
 
 [The next necessary-compatibility result](research/three_tests_of_necessity.md#vi-transporting-necessary-compatibility) retains all three nonzero slopes of an actual Boolean product's operand plane. Exact zero-error game depth changes by at most one per acquired gate; a fixed-reference induction gives a robust lower bound under arbitrary reuse. The six-input fixture has exactly two viable query slopes but their sum is obstructed: all 651 planes exclude a three-gate realization, forcing at least four gates, with a uniform error floor of one input in 16 for three gates. A five-gate upper witness exists. The same research derives the exact contraction law for the cubic extension quotient. See [MATHSOLVE #1496](https://github.com/grandchallenge/MATHSOLVE/pull/1496). Scalar game depth still has the input-dimension ceiling; actual descendant gate synchronization is the remaining obligation.
 
+## VII-O. The cost of composing acquired relationships
+
+!!! info "Result status and theorem spine"
+    **Support:** author-derived algebraic identities, exact integer combinatorics and bounded finite regression.
+
+    **Boundary:** exact common-bank transport and an actual dependency-graph capacity law with no global depth allowance. The explicit unrestricted gate demand remains linear; no independent certification.
+
+    **Spine:** common derivatives → joint-kernel products → exact merger counterexample → spectral forest recursion → junction charge → missing target-forced dependency obstruction.
+
+### A shared bank, not separate accounts for every use
+
+Write each formal mixed gate as
+
+$$
+g=(a+u)(b+v),
+$$
+
+where the fresh operand coordinates $a,b$ eventually evaluate as sums of local functions, and $u,v$ are affine combinations of earlier mixed outputs. This is the common lift of the actual history. Let $\Delta_z h(x)=h(x+z)+h(x)$ on the formal raw cube. Include the constant function and all translations of differences of previously acquired gates in one space $U$. Translation here is on the formal cube, not a new operation granted for free to the original decision circuit.
+
+Let $I$ be the augmentation-zero part of the binary translation algebra: its elements are binary combinations of shifts whose coefficients sum to zero. Each $T\in I$ operates linearly on a truth function. The differences $\Delta_z$ for nonzero $z$ form a basis of $I$.
+
+The new bank has an exact dimension increment. Define the joint map and its residual on the kernel by
+
+$$
+J(T)=(Tv\bmod 1,Tu\bmod 1),
+$$
+
+$$
+K(T)=T(uv)+uTv+vTu\bmod U,\qquad T\in\ker J.
+$$
+
+Then the increase in dimension is exactly
+
+$$
+\dim U'-\dim U=2+\mathrm{rank}\,J+\mathrm{rank}\,K.
+$$
+
+The two fresh directions are the derivatives in the two new coordinates, namely $a+u$ and $b+v$. To verify the formula, change the formal truth-space coordinates to $a'=a+u$ and $b'=b+v$. An old difference operator applied to the new gate gives a linear term in each fresh coordinate, with coefficients $Tv,Tu$, and a remaining term $T(uv)+uTv+vTu$. Quotient by the old bank and the two fresh directions. First count the joint coefficient image, then the residual on its kernel. Rank-nullity gives the displayed identity. This change of truth-space coordinates is not an assertion of an independent local change of either signature map.
+
+For a difference in a single direction, the remaining term is the product $(\Delta_z u)(\Delta_z v)$. In a binary relation among paired derivative directions, the sum of these products can remain nonzero even when their linear coefficients cancel. This is the precise new innovation. Its dimension must not be estimated by independently counting every derivative of every operand.
+
+### A single composition can expose a tensor product
+
+Take two independent serial chains of length $p$, using disjoint formal coordinates. In each chain the new gate uses just its preceding output in at least one operand. The last output of either chain has full binary translation rank $R=2^{p+1}$. This follows from the exact transport law: its old derivative directions are nested, so each new serial gate doubles the full translation rank.
+
+The shared bank just before a merger has dimension $2R-3$: each last derivative bank has dimension $R-1$, and their intersection is the constants. Adjoin just one mixed gate with the two last outputs in its separate operands. Its translation bank is a tensor product because the two factors depend on disjoint coordinate groups. The new shared derivative bank has dimension $R^2-1$.
+
+The exact joint-kernel innovation has dimension $(R-2)^2$. Indeed differences taken independently in the two old coordinate groups annihilate the individual operands when composed, while their application to the product gives the product of the separate differences. Modulo the old bank these products span the tensor product of the two old derivative spaces modulo constants. This is one acquired multiplication relation, exposing many independent consequences at once.
+
+Thus even the logarithm of the common bank dimension can jump by an unbounded amount at a single gate. Removing duplicated accounts for shared ancestors was necessary, but not sufficient to obtain a constant per-gate charge.
+
+### Count the actual dependencies, not a depth allowance
+
+The second law concerns the real sign table of the decision function. In the formal lift, each gate has a fresh pair of frequency bits. Reading the gates backwards, an inactive gate permits only the zero pair; an active gate permits all four pairs. Its flag is its output coefficient plus the contributions from later gates that use it. This is an exact count of the nonzero Walsh coefficients, not an assumption that different expansion terms are independent.
+
+First suppose the actual mixed graph is an outward forest: each gate has at most one predecessor, but may have arbitrarily many successors. At a gate with a predecessor, its frequency pair contributes one nonzero linear bit to that predecessor's flag. Let $a_i,b_i$ count the surviving assignments in the descendant subtree with that bit zero and one, respectively.
+
+The children's signals combine by parity. If their even and odd counts are $E_i,O_i$, an output coefficient of one gives the pair $(O_i+2E_i,2E_i)$, while zero gives $(E_i+2O_i,2O_i)$. Each pair has first entry at least its second, so $E_i\geq O_i$. Induction shows that the all-ones output mask maximizes both counts simultaneously. The maximum is therefore obtained from the same actual dependency tree, without separate choices for different outputs.
+
+For this maximizing mask put $T_i=a_i+b_i$, $D_i=a_i-b_i$ and
+
+$$
+P_i=\prod_{j\,\text{child of }i}T_j,\qquad Q_i=\prod_{j\,\text{child of }i}D_j.
+$$
+
+The exact recursion is
+
+$$
+T_i=(5P_i+3Q_i)/2,\qquad D_i=(P_i-Q_i)/2.
+$$
+
+At a leaf the pair is $(T_i,D_i)=(4,0)$. Multiply the $T_i$ of the roots to obtain the maximum support of the forest. Every shared predecessor is counted once; arbitrarily deep chains and branching are permitted.
+
+For a general dependency DAG, choose a set $Z$ of junction gates whose removal leaves a forest. Fix their frequency pairs and ignore their own survival constraints. There are at most $4^{|Z|}$ choices. Each retained flag has only a fixed offset from the deleted frequencies, so the exact forest maximum bounds each choice. Consequently the real rank of the actual sign table satisfies
+
+$$
+\mathrm{rank}_{\mathbb R}((-1)^F)
+\leq 4^{|Z|}\prod_{i\,\text{retained root}}T_i.
+$$
+
+This holds for every valid deletion set. It is a bound on an arbitrary actual history, not a restriction requiring that the computation itself be a forest.
+
+### Why wiring matters
+
+<figure class="scc-plate">
+  <a href="../assets/scc/26-dependency-forest.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/26-dependency-forest.svg" alt="Two seven-gate dependency trees have identical layer sizes one, two, three, one and four internal gates. The deepest gate attaches to different branches. Their exact maximum formal Walsh support is respectively 2560 and 2848."></a>
+  <figcaption><strong>Plate XXVI.</strong> Same gate count, depth distribution and feedback rank, different exact spectral capacity. Each arrow denotes use of the predecessor's output; the numbers are maxima over output masks of the formal lift, not actual gate complexity of a prescribed target.</figcaption>
+</figure>
+
+At a retained internal vertex, $D_j/T_j\leq1/5$ for each child. Its factor in the telescoping capacity product is at most $14/5$, rather than four. If $s$ is the total mixed gate count and $h$ counts internal vertices of the retained forest, the logarithmic capacity bound becomes
+
+$$
+\log_2\mathrm{rank}_{\mathbb R}((-1)^F)
+\leq 2s-\bigl(2-\log_2(14/5)\bigr)h.
+$$
+
+This is an actual dependency-profile charge, with at most two bits of capacity per gate. The graph's maximum depth is not used. Choosing a different admissible deletion set can strengthen the estimate; the formula is not a claim that the optimized profile is invariant under circuit rewrites.
+
+For inner product on two strings of length $n$, the sign table has orthogonal rows, hence real rank $2^n$. An approximating sign table with uniform error $E<1/4$ has rank at least $(1-4E)2^n$: projection onto the orthogonal complement of its column space cannot have squared norm larger than the squared sign-table error. Thus
+
+$$
+2s\geq n+\log_2(1-4E)+\bigl(2-\log_2(14/5)\bigr)h.
+$$
+
+The target imposes a robust additional charge on the retained feedback profile, even for deeply reused histories. The unrestricted optimum for even $n$ at zero error is still $n/2$, attained by independent paired products. The profile cannot be assumed to contain many internal gates merely because a target has high rank.
+
+### What is conserved, and what remains open?
+
+The exact joint derivative transport explains what is newly composed at a gate. The spectral profile counts capacity along the common graph without charging a reused ancestor again. The merger example shows why a raw dimension, even after taking its logarithm, cannot become a universal bounded acquisition potential. Nor does a high rank alone force a particular expensive dependency pattern.
+
+The next theorem must connect a target's simultaneous multiplication relations to a necessary dependency or composition cost in every realization, controlling hidden directions and interacting feedback. Counting the consequences of a composition is not that theorem.
+
+The [technical proof](https://github.com/grandchallenge/MATHSOLVE/blob/0be1111bcf584260dec0fa85ea5d1e4328133188/research/SCC-001/TRANSLATION_BANK_TRANSPORT.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/0be1111bcf584260dec0fa85ea5d1e4328133188/research/SCC-001/translation_bank_replay.py) establish the joint-quotient identities, serial rank law, tensor merger, exact forest maximum and arbitrary-DAG deletion bound. Regression checks 240 arbitrary old-function triples, 720 actual mask transports, 192 bank updates, 78 serial masks, two tensor mergers, 45 forests, 80 arbitrary DAGs, 1,818 output masks and 749 valid deletion sets. These finite checks support but do not replace the symbolic proofs.
+
+**Reader's reconstruction:** calculate the capacity pair for a leaf and then a node with one leaf child. Compute both trees in Plate XXVI from the leaves back to the root. Identify exactly where the two recursions differ, despite matching layer counts. Then explain why one merger of two independently acquired derivative banks does not constitute the acquisition of all the individual tensor directions separately.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -1225,7 +1342,8 @@ The [direct-sum manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/819
 | Indexed factorization rigidity | Author proof; exact regression | Same ranks, distinct exact mixed costs at saturation |
 | Direct-sum packing and localization | Author proof; complete finite base certificate and exact regression | Universal additivity false; conditional additivity; rank-loss embeddings open |
 | Cubic quotient transport and three-slope gate planes | Author proof; exact replay | Four-gate single-output lower bound, robust error floor; descendant synchronization and superlinear demand open |
-| Explicit unrestricted single-target acquisition law | Open | Requires a depth-independent synchronized-history obstruction |
+| Exact derivative-bank transport and graph capacity | Author proof; exact regression | Tensor merger excludes bounded log-rank charge; actual forest-deletion profile, explicit linear demand |
+| Explicit unrestricted single-target acquisition law | Open | Requires target-forced compositional kernel demand |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
 
@@ -1235,7 +1353,7 @@ These are bounded exact truth-table regressions, not formal proofs of the univer
 
 Start with Plates I and II; reconstruct the four-variable histogram in Plate III by listing the sixteen square-free monomials. Then verify the identity in Plate V and test what changes if the extra variables in Plate VII cease to be independent. A contributor can replay the exact finite fixtures with Node.js, without installing third-party packages.
 
-The next executable research step is to derive a hierarchy of simultaneous continuation constraints on one shared signature and actual mixed dependencies, testing against equality, selector saturation and interpolation counterfamilies. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
+The next executable research step is to derive a target-forced compositional kernel charge for interacting feedback, testing against the exact derivative-bank merger, forest capacities, selector saturation and interpolation counterfamilies. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
 
 !!! info "Research surface authority"
     **LIVE:** [SCC-001 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309).

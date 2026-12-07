@@ -361,3 +361,24 @@ for x,label in [(28,"Block A"),(407,"Block B")]:
     p += [rect(x,420,325,76,WHITE,RULE,4),txt(x+162,446,label,20,INK,"middle"),txt(x+162,476,"Independent local feature bank",16,MUTED,"middle")]
 p += [txt(380,531,"If u, q, uq are retained and u, q are independent,",19,INK,"middle"),txt(380,558,"they must lie in the same block.",22,TEAL,"middle",serif=True),txt(380,590,"Rank-tight selector kernels only; arbitrary feedback remains open.",17,MUTED,"middle")]
 write("25-direct-sum-packing","25","Packing versus localization",614,"Exact cost example: two independent G1 targets each need two mixed gates, while their sum needs three. A separate schematic illustrates the product-localization condition for rank-tight selector kernels. Local products are uncharged.",p)
+
+# XXVI: two literal dependency trees, identical layer and feedback-rank profiles.
+p=[txt(28,78,"Same layers, different dependency capacity",25,serif=True),
+   txt(28,105,"Seven gates; depth profile (1, 2, 3, 1); feedback rank 4.",18,MUTED)]
+for ox,parents,cap,label in [(28,(-1,0,0,1,1,2,4),2560,"Tree A"),
+                              (400,(-1,0,0,1,1,2,5),2848,"Tree B")]:
+    xs=[ox+160,ox+82,ox+246,ox+38,ox+126,ox+246,ox+(126 if parents[6]==4 else 246)]
+    ys=[173,235,235,297,297,297,359]
+    p += [txt(ox+160,139,label,23,INK,"middle",serif=True)]
+    for i,par in enumerate(parents):
+        if par>=0:p += [line(xs[par],ys[par]+17,xs[i],ys[i]-17,TEAL,1.7,True)]
+    for i,(x,y) in enumerate(zip(xs,ys)):
+        p += [circle(x,y,17,PALE if i in parents else WHITE,TEAL),
+              txt(x,y+6,i,17,INK,"middle",weight="700")]
+    p += [txt(ox+160,411,"Maximum Walsh support",16,MUTED,"middle"),
+          txt(ox+160,448,f"{cap:,}",34,TEAL,"middle",weight="700")]
+p += [line(380,128,380,461),line(24,475,736,475),
+      txt(28,507,"Only the attachment of the deepest gate differs.",21,INK,serif=True),
+      txt(28,538,"The same depth and feedback rank do not determine capacity.",18,MUTED)]
+write("26-dependency-forest","26","Actual dependency geometry",565,
+      "Literal rooted dependency trees on seven vertices, with parent lists -1,0,0,1,1,2,4 and -1,0,0,1,1,2,5. Both have depth counts 1,2,3,1 and feedback rank four. The exact all-mask formal Walsh support maxima are 2560 and 2848.",p)
