@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 6 December 2026 · through L5-57"
+!!! info "Research status · 7 December 2026 · through L5-58"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -1561,7 +1561,178 @@ Finally, neither the fixed-tail strict-high hypothesis on an interval nor a unif
 **Support:** conditional pure-tail absolute cubic absorption and actual weak-equation positive stock identity; [Protected L5-57](https://github.com/grandchallenge/MATHSOLVE/blob/665c88965c7148126b0a306935a311ee21dec667/work_packages/NS_CI_R014_A2_L5_57_C2_POSITIVE_STOCK_ABSORPTION.md). No independent certification.
 
 
-## 17. What would count as success?
+## 17. L5-58: conservative cross-scale transfer and observation-sensitive stock
+
+L5-57 pays pure strict-high renewal from a positive weighted energy stock. To combine such stocks across scales, we must distinguish actual physical energy transfer from the weight assigned to that transfer by different observation banks. The present result proves exact conservation across fixed frequency cuts and exposes a sharp limitation of the global positive majorant, even for a single activated bank.
+
+### Fixed frequency cuts share one signed flux
+
+Let $P_{\le k}$ be the orthogonal Fourier projection to the ball of radius $k>0$. Define
+
+$$
+e(k,t)=\tfrac12\|P_{\le k}u\|_2^2,\quad
+d(k,t)=\nu\|\nabla P_{\le k}u\|_2^2,\quad
+\Pi(k,t)=-\int_{\mathbb R^3}(u\otimes u):\nabla P_{\le k}u\,dx.
+$$
+
+The convention is that positive $\Pi$ transfers energy out of the ball. For actual Leray–Hopf solutions,
+
+$$
+e(k,b)-e(k,a)+\int_a^b d(k,t)\,dt=-\int_a^b\Pi(k,t)\,dt.
+$$
+
+The projected equation is absolutely continuous in $L^2$ at each fixed cutoff: the Laplacian is bounded on its Fourier support, and the pressure-projected derivative of the $L^1$ stress maps to $L^2$ by its bounded compact Fourier symbol. Smooth Fourier approximations give the projected distributional equation and its endpoints by weak $L^2$ continuity. Testing by the projected field is legitimate, and orthogonality and solenoidality remove the pressure. No sharp-cutoff multiplier bound in other $L^p$ spaces is needed.
+
+At almost every time write $u=u_{\le k}+u_{>k}$. Solenoidality and spatial integration by parts give
+
+$$
+\Pi(k)=\langle u_{\le k},(u\cdot\nabla)u_{>k}\rangle
+=-\langle u_{>k},(u\cdot\nabla)u_{\le k}\rangle.
+$$
+
+The low field and its gradient are bounded by Fourier Cauchy–Schwarz; the actual velocity belongs to $H^1$ at almost every time, justifying these products and integration by parts. The low-low tested transport vanishes. Each fixed solenoidal advector's contribution transporting the full velocity has the same skew identity. A spatially constant advector has exactly zero cross-cut flux by Fourier orthogonality.
+
+For a finite fixed partition $0<k_0<\cdots<k_N$, put $e_i=e(k_i)-e(k_{i-1})$ and $d_i=d(k_i)-d(k_{i-1})$. Subtract the two fixed-ball identities:
+
+$$
+\boxed{
+e_i(b)-e_i(a)+\int_a^b d_i\,dt
+=\int_a^b[\Pi(k_{i-1})-\Pi(k_i)]\,dt.
+}
+$$
+
+An outward boundary flux is debited from the lower band and credited to the adjacent upper band, with the same sign convention. Internal entries cancel exactly when the balances are summed. A nonlocal triad can cross several cuts; intermediate bands record equal incoming and outgoing flux, not new physical energy. This does not bound the sum of absolute fluxes, and it does not establish full energy equality by taking the terminal cutoff to infinity. No time derivative of the selector is used.
+
+### The weighted stock assigns a price to each boundary transfer
+
+For a nonnegative radial continuously differentiable spectral weight $m$ vanishing below a positive cutoff and tending to zero at infinity, assume
+
+$$
+\int_0^\infty |m'(k)|(1+k^{1/2})\,dk<\infty.
+$$
+
+With unitary Fourier normalization, let
+
+$$
+e_m=\tfrac12\int m(|\xi|)|\widehat u(\xi)|^2\,d\xi,\qquad
+d_m=\nu\int|\xi|^2m(|\xi|)|\widehat u(\xi)|^2\,d\xi.
+$$
+
+Because $m(r)=-\int_r^\infty m'(k)\,dk$, Fubini gives $e_m=-\int m'e\,dk$ and $d_m=-\int m'd\,dk$. The fixed-ball ledger then gives
+
+$$
+\boxed{
+e_m(b)-e_m(a)+\int_a^b d_m\,dt
+=\int_a^b\int_0^\infty m'(k)\Pi(k,t)\,dk\,dt.
+}
+$$
+
+The signed integral is well defined without an additional regularity assumption. Set $E=\sup_t\|u(t)\|_2$ and $g=\|\nabla u\|_2$. Interpolation and Sobolev imply $\|u\|_4^2\le CE^{1/2}g^{3/2}$. Consequently
+
+$$
+|\Pi(k)|\le\|u\|_4^2\|\nabla P_{\le k}u\|_2
+\le CE^{1/2}g^{3/2}\min(kE,g)
+\le CEg^2 k^{1/2}.
+$$
+
+The last bound uses $\min(x,y)\le\sqrt{xy}$. It is integrable in time under Leray and in frequency under the stated derivative moment. The energy and dissipation exchanges follow from $e(k)\le E^2/2$ and $d(k)\le\nu g^2$. The sharp projections are strongly continuous in the radius in $L^2$, so there is no measurability ambiguity. This proves the weighted identity and its absolute continuity without assuming the full kinetic energy equality.
+
+Take the L5-57 weight $m_{s,K_0}(r)=H(r/K_0)^2r^{-2s}$, where the smooth high-pass symbol $H$ is zero below one and one above two. For $1/4<s<1$ the derivative moment holds: beyond $2K_0$ the derivative has magnitude $2sr^{-2s-1}$, and the transition is compact and avoids zero. This includes $s=1/2$. The weighted energy and dissipation are precisely the previous positive stock $\mathcal E_s$ and $\mathcal D_s$.
+
+To recover the complementary replenishment exactly, split $h=H(D/K_0)u$, $v=u-h$ and define
+
+$$
+\begin{aligned}
+\Pi_h(k)&=-\int(h\otimes h):\nabla P_{\le k}u\,dx,\\
+\Pi_J(k)&=-\int(v\otimes v+v\otimes h+h\otimes v):\nabla P_{\le k}u\,dx.
+\end{aligned}
+$$
+
+Their sum is $\Pi$. Uniform $L^4$ boundedness of the smooth multipliers gives the same integrable bound for each tensor. At almost every time the Bochner integral of $\nabla P_{\le k}u$ against $-m'(k)$ equals $\nabla m(D)u$ in $L^2$, by Plancherel and $\int|m'|<\infty$. It follows that the two L5-57 sources are exactly
+
+$$
+\mathcal T_s=\int_0^\infty m_{s,K_0}'(k)\Pi_h(k)\,dk,\qquad
+\mathcal I_s=\int_0^\infty m_{s,K_0}'(k)\Pi_J(k)\,dk.
+$$
+
+The test is exactly $H(D/K_0)|D|^{-2s}h=m_{s,K_0}(D)u$. These split sources are not separately antisymmetric transfers between the cutoff regions. In particular the signed complementary input is not an absolute debit from the lower field alone, nor a bound on mixed pair renewal.
+
+For multiple fixed weighted stocks the physical flux is still recorded only once at each boundary, with the sum of their signed prices. If the weights are piecewise constant on a finite partition, the coefficient of an interior boundary flux is simply $w_{i+1}-w_i$. Equal weights cancel; different weights leave a signed valuation defect. The signed conservation law alone does not bound that defect.
+
+### The price of unrestricted cross-bank normalization
+
+The L5-57 bank stock is $\mathcal P_s=\lambda^4\mathcal E_s/(\nu K_0^\alpha)$, with $\alpha=2(1-s)$. To count a fixed relative loss we normalize by $A_0=\nu\lambda R$. Test the reference family of all dyadic observed scales $\lambda_q\ge\lambda_{\min}\ge4$, with a fixed remote factor $L$, cutoffs $K_{0,q}=L\lambda_q$, and a common $R>0$. This is a calculation about the proposed aggregate majorant, not an assumption that all banks are activated or satisfy the strict-high interval hypothesis. The normalized stock has spectral weight
+
+$$
+w_q(r)=\frac{\lambda_q^{1+2s}}{\nu^2RL^\alpha}
+H(r/(L\lambda_q))^2r^{-2s}.
+$$
+
+For $r\ge2L\lambda_{\min}$, let $W(r)=\sum_qw_q(r)$. Only $\lambda_q<r/L$ contribute, and geometric summation of $\lambda_q^{1+2s}$ yields the upper bound $Cr/(\nu^2RL^3)$. For the lower bound choose the largest dyadic $\lambda_q\le r/(2L)$, so $\lambda_q>r/(4L)$ and the high-pass factor is one. This proves
+
+$$
+\boxed{
+\frac{c_s r}{\nu^2RL^3}\le W(r)\le\frac{C_s r}{\nu^2RL^3}.
+}
+$$
+
+By Tonelli, even when the sums are infinite,
+
+$$
+\sum_q\frac{\mathcal P_{s,q}}{A_{0,q}}
+=\tfrac12\int W(|\xi|)|\widehat u|^2\,d\xi,
+\qquad
+\sum_q\frac{\mathcal L_{s,q}}{A_{0,q}}
+=\nu\int|\xi|^2W(|\xi|)|\widehat u|^2\,d\xi.
+$$
+
+Thus the unrestricted aggregate stock and expenditure recover the high-frequency critical $H^{1/2}$ and $H^{3/2}$ squared norms, not the kinetic energy and Leray gradient norms. The finite truncations have the same comparisons below their terminal relative cutoff, with uniform constants. The infinite weight grows rather than decays; the weighted flux identity cannot be passed to that limit without additional estimates. Using bounded $H^{1/2}$ and time-integrable squared $H^{3/2}$ to fund this ledger would already yield $L^4_tL^6_x$ by interpolation and Sobolev, the objective that the argument is meant to establish.
+
+Varying the remote factor or selecting a sparse family may change this conclusion; no impossibility is asserted for every selected family. But multiplying the reference bank credits by nonnegative factors $\beta_q$ to make their aggregate bounded by kinetic energy requires $\beta_q\lambda_q$ to stay bounded: test the single term at $r=2L\lambda_q$. A mere attenuation of the ledger in this way cannot retain a uniform per-bank credit.
+
+### Actual activated data with invisible high-tail stock
+
+The previous result concerns an unrestricted reference family. A stronger single-bank separator shows that observation blindness is already present before any cross-bank counting.
+
+Fix viscosity, a sufficiently large normalized overshoot $R$, and a real divergence-free Schwartz field $f$ with compact Fourier support in the scale-one annulus and positive initial bank maximum $a_0$. Such a field is obtained by projecting smooth symmetric Fourier bumps near opposite unit wavevectors onto a transverse direction; cap averaging gives a nonzero bank response. For dyadic $\lambda$ increasing without bound, define
+
+$$
+u_{\rm low}(x)=(\nu R/a_0)\lambda f(\lambda x).
+$$
+
+Its observed initial amplitude is exactly $\nu R\lambda$, and its squared energy norm is of order $\lambda^{-1}$. Fix a sufficiently large remote factor $L$, let $K_0=L\lambda$, $K_h=4L\lambda$, and choose a nonzero real Schwartz scalar $b$ with smooth even Fourier transform supported in the unit ball. Define the actual initial data
+
+$$
+z_\lambda=\mathbb P[e_2b(x)\cos(K_hx_1)],
+\qquad u_\lambda(0)=u_{\rm low}+z_\lambda.
+$$
+
+The remote field has support in the two radius-one Fourier balls centered at $\pm K_he_1$. The transverse Leray projection differs from the identity on $e_2$ there by $O(K_h^{-1})$. Thus its supremum is uniformly bounded, and by Plancherel on the disjoint caps $\|z_\lambda\|_2^2\to\|b\|_2^2/2>0$. The complete smooth finite-energy initial field has bounded kinetic energy and admits a local classical unforced solution. Every high-wave LP shell is strictly subthreshold for large $\lambda$, while all other shells above a fixed multiple of $\lambda$ are zero. The actual selector is comparable to $\lambda$ by activation and support. Choose $L$ above the required comparison constants; the fixed high pass removes the low field and preserves the remote field, so $h(0)=z_\lambda$. The initial strict-high margin also persists on some short interval for each fixed $\lambda$ by classical Sobolev continuity; no uniform lifetime is asserted.
+
+The positive stock normalized by the active bank satisfies
+
+$$
+\frac{\mathcal P_s(0)}{A_0}
+=\frac{\lambda^3\mathcal E_s(0)}{\nu^2RK_0^\alpha}
+\ge c_{s,L,b}\frac{\lambda}{\nu^2R}\longrightarrow\infty,
+$$
+
+because the high-tail energy has nonzero mass at order $K_h$, and $\alpha+2s=2$. Yet every high-shell pair product has Fourier support in the radius-two balls centered at zero and at $\pm2K_he_1$. None meets the observed annulus between $\lambda/4$ and $4\lambda$ for sufficiently large $\lambda$. The pressure projection and the divided-symbol heat resolvent do not enlarge that support. Therefore at every bank point and label, exactly,
+
+$$
+\boxed{F_h(0)=0,\qquad B_h(0)=0.}
+$$
+
+The global positive stock becomes arbitrarily large while the actual observed pair force and signed resolvent stock vanish. It is an energetically substantial but spectrally invisible reservoir. This is a snapshot separator for the *majorant*, not a large destructive-force or time-integrated counterexample, and not a counterexample to A2. It does not depend on quantitatively calibrating the smallness condition of L5-57.
+
+### The next resource must be observation-sensitive
+
+Exact cross-cut conservation and weighted complementary pricing are now available. But the stock needed by the coherence argument cannot be indiscriminate global high-tail energy. A successful positive ledger must distinguish pair correlations capable of reaching the observed band from energy that cannot contribute to it. It must also retain controlled renewal, be compatible with transport, and admit shared accounting across selected observations. Low-output projected tensors and localized pair-density majorants are natural candidates; positivity and nonlinear estimates must be proved, not inferred from the signed resolvent. The mixed pair renewal, near-active residual, exact inverse-square endpoint, threshold calibration, fixed-tail selection and episode packing remain open.
+
+**Support:** exact fixed-cut and weighted weak-equation flux identities, critical aggregate weight comparison, and actual smooth activated-bank invisible-stock separator; [Protected L5-58](https://github.com/grandchallenge/MATHSOLVE/blob/de375853131a7b9c4b23294f15159b7ace9f8fde/work_packages/NS_CI_R014_A2_L5_58_C2_CROSS_SCALE_FLUX_LEDGER.md). No independent certification.
+
+
+## 18. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -1570,10 +1741,10 @@ Finally, neither the fixed-tail strict-high hypothesis on an interval nor a unif
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Transport-reduced fixed-tail ledger; conditional absorption of absolute strict-high self-renewal in a softened positive stock | Control complementary replenishment and exact inverse-square endpoint; carry stock across banks and charge migration |
+| Local nonlinear interference | Conditional strict-high stock absorption; exact cross-cut flux and weighted pricing; critical aggregate and invisible-stock separators | Construct observation-sensitive positive pair stock with controlled renewal and shared transfer; resolve endpoint, migration and packing |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** analyze complementary replenishment in the positive stock and mixed pair ledgers modulo transport, seeking signed transfer accounting across adjacent scale stocks without double charging. Preserve the fixed-tail and threshold conditions, test the exact inverse-square endpoint and establish a uniform selected-interval estimate or separator. Near-active stress, migration and episode packing remain open. No A2 or general regularity claim is made.
+**First executable step:** construct an observation-sensitive positive pair-correlation stock, for example from low-output projected tensors or localized pair densities. Prove that it majorizes relevant signed stock and controls renewal without charging spectrally invisible energy, and test transport and shared transfer across banks. Mixed renewal, exact inverse-square endpoint, threshold calibration, fixed-tail selection, migration and episode packing remain open. No A2 or general regularity claim is made.
