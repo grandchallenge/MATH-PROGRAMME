@@ -10,7 +10,7 @@
 
 **Support route:** hand examples, exact finite fixtures, and source-linked mathematical proofs with reviewed scopes.
 
-**First example:** follow two colleagues as they divide a field calculation between two intervals and exchange one intermediate result. [The worked example](../../docs/campaigns/REACH_READER_GUIDE.md#you-take-the-left-interval) leads into the graduate examples and runnable fixtures.
+**First example:** find the change of slope at the corner of the model’s joining weight. [The worked example](../../docs/campaigns/REACH_READER_GUIDE.md#the-change-of-slope-at-a-corner) then shows why this change matters for a later contraction.
 
 ## REACH in plain language
 
