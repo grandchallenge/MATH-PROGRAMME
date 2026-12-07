@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 14 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 15 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -1427,6 +1427,133 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/2852
 **Reader's reconstruction:** take the two branch subspaces of one selector and suppose each loses the entire deficit. Show that their evaluation kernels must coincide with the global evaluation kernel inside $C$. Use disjointness of the formal slots to force that kernel to vanish. Explain why this forces visibility on the opposite side rather than visibility of every row-side feature.
 
 
+## VII-Q. The five-gate obstruction: corrections and common spectra
+
+!!! info "Result status and theorem spine"
+    **Support:** author-derived propositions, complete finite certificates on the specified base and five-gate formal histories, and exact regression.
+
+    **Boundary:** the separate-block two-gate-plus-correction strategy is excluded. All four rank-two interaction sectors retain candidates after spectral screening; the unrestricted five-versus-six question remains open.
+
+    **Spine:** residual correction rank → visible-side certificate → rank-two common kernel → indexed singular spectrum → exact candidate census.
+
+### Two gates cannot leave just one separable correction
+
+For the obstructed base table $T_1$, define the least remaining centered binary rank after a two-mixed-gate computation:
+
+$$
+\rho_2(T_1)=\min_{C_{\mathrm{mixed}}(G)\leq2}
+\mathrm{rank}_{\mathbb F_2} C_{T_1+G}.
+$$
+
+This definition allows arbitrary local functions and any two-gate feedback. Pairing four of the six separated directions of $T_1$ gives a two-gate computation with residual rank two. The question is whether a more ingenious kernel can leave a residual of rank one.
+
+With no feedback the two-gate centered rank is at most four, so adding one separated product cannot reach the required rank six. With feedback, the canonical two-gate kernel is, up to free affine terms,
+
+$$
+H=(p+uv)q+cuv,\qquad c\in\mathbb F_2.
+$$
+
+The offset includes the choice of output mask and the translation needed to center the raw maps. Adding one rank-one correction gives seven formal factor slots. If their two evaluated banks have dimensions $d_x,d_y$, the centered rank is at least $d_x+d_y-7$. Both dimensions must be at least six because the target has rank six. Consequently at least one bank has dimension exactly six. All its factors belong to the target bank. The opposite bank need not be fully visible.
+
+This is the central reduction. On the visible side the features are
+
+$$
+u,v,q,t,uq,vq,a,\qquad t=p+uv,
+$$
+
+where $a$ supplies the correction. Each belongs to a specified six-dimensional bank on 16 points. The first five features must have rank at least four because the remaining two add at most two dimensions. Enumerate those five features by choosing $q,u,v$ and testing their products in the bank. Then enumerate $t,a$ subject to total rank six, and both offsets.
+
+The opposite local map is allowed to choose any raw signature $(U,V,Q,T)$ with $T=P+UV$, and any correction bit $d$, independently at every point. Its possible coefficient vectors are
+
+$$
+uV(Q+c)+vU(Q+c)+qT+tQ+(uq)V+(vq)U+ad.
+$$
+
+The opposite target coefficient set must be contained in this set. This is an exact finite membership test, not a fit of separate factors to separate observations. Both choices of visible bank must be checked. The complete counts are 110,592 row-visible configurations and 1,105,920 column-visible configurations; none fits. The canonical base passes the same test as a positive control.
+
+Hence
+
+$$
+\rho_2(T_1)=2.
+$$
+
+For a sum of $b$ independent blocks, compute any two-gate kernel separately on each block. The remaining centered rank is the sum of the component ranks, at least $2b$. Even if the final depth-one correction uses arbitrary local functions across all blocks, it needs at least $b$ mixed products. This strategy cannot save a gate. In particular, two obstructed blocks cannot be computed by two separate two-gate kernels followed by one shared depth-one correction. The conclusion does not cover a correction that consumes previous mixed outputs, or initial kernels whose signatures already mix the blocks.
+
+### Exact common form at feedback rank two
+
+Choose the largest-pivot echelon basis of the two-dimensional feedback space, and write its acquired combinations as $h_1,h_2$. Formal expansion and Boolean idempotence give
+
+$$
+h_1=Q_1,\qquad h_2=Q_2+Lh_1,
+$$
+
+$$
+H=Q_0+Ah_1+Bh_2+\epsilon h_1h_2.
+$$
+
+The quadratics $Q_i$, affine functions $A,B,L$, and bit $\epsilon$ come from the same actual triangular feedback matrix and output mask. They are not free parameters for independent fits. Eliminating the two features gives
+
+$$
+H=Q_0+Q_2B+Q_1(A+LB+\epsilon Q_2+\epsilon L).
+$$
+
+This exact identity retains lower-degree contributions from repeated variables. It separates two kinds of interaction: a nonconstant $L$, which carries an earlier feedback direction into a later one, and a nonzero $\epsilon$, which retains the product of the two directions in the output. The four combinations exhaust the rank-two histories in the specified echelon convention; they are not asserted to classify all affine-equivalence orbits.
+
+### The spectrum must fit the same indexed embedding
+
+The target $F=T_1\oplus T_1$ has 256 distinct sign rows and columns modulo sign. A five-gate common lift has 1,024 raw signatures on each side. Distinctness forces the actual local maps to be injective, though not surjective. Thus the target sign matrix is a signed submatrix of a single translation kernel.
+
+Write $\lambda_i$ for the decreasing singular values of the target sign matrix divided by the square root of its number of entries, and $w_i$ for the decreasing absolute normalized Walsh coefficients of the formal kernel. Selection of rows and columns is a contraction before normalization, so
+
+$$
+\lambda_i\leq4w_i.
+$$
+
+A second necessary law does not need injectivity. Each formal frequency gives one separated sign outer product with normalized nuclear norm $w_i$. Remove the first $k$ terms. The remaining matrix has nuclear norm at most their remaining weight. The optimal nuclear-norm approximation error of the target at rank $k$ is its singular-value tail. Therefore
+
+$$
+\sum_{i>k}\lambda_i\leq\sum_{i>k}w_i.
+$$
+
+The nuclear norm is the sum of singular values. The first inequality tests their individual sizes; the second tests all remaining weight after a shared rank budget is used. Neither is a sufficient condition for an indexed embedding.
+
+The exact base sign Gram characteristic polynomial is
+
+$$
+z^6(z-48)(z-32)(z-24)^4(z-16)
+(z^3-64z^2+1024z-3072).
+$$
+
+This gives rational lower bounds for the ten nonzero base singular values. Taking their pair products gives 100 lower bounds for the two-block target, without a floating eigensolver. In particular its normalized nuclear norm exceeds $299/32$.
+
+### The complete five-gate spectral census
+
+The common Walsh magnitude histogram can be updated without expanding all truth tables. Each last-gate output has four disjoint frequency fibres, with the corresponding preceding masks and magnitudes halved. A mask not using the last gate keeps its preceding histogram. This is the exact transport of VII-O, now retaining magnitudes as well as support.
+
+There are 1,048,576 strictly triangular feedback matrices on five gates. Across their output masks, 14,082,649 descriptions have no syntactically dead gate. These are descriptions, not inequivalent kernels or actual target realizations. Apply the real-rank threshold 100, the integer nuclear threshold 300 after multiplication by 32, the individual singular-value inequalities and the tail inequalities, using rational lower bounds for the target.
+
+| Feedback rank | Live descriptions | Support at least 100 | All spectral tests |
+| ---: | ---: | ---: | ---: |
+| 0 | 1 | 1 | 0 |
+| 1 | 1,320 | 1,302 | 1,224 |
+| 2 | 187,056 | 184,176 | 169,164 |
+| 3 | 3,894,912 | 3,711,744 | 3,215,376 |
+| 4 | 9,999,360 | 9,998,064 | 6,038,208 |
+
+The earlier algebraic results exclude ranks zero and one even though the spectral tests alone leave some rank-one descriptions. The new rank-two reduction splits the remaining candidates into four sectors.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/28-five-gate-sectors.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/28-five-gate-sectors.svg" alt="Exact rank-two census in four interaction sectors: neither interaction, 13752 of 13752; output interaction only, 16560 of 17352; earlier-to-later feedback only, 69876 of 77976; both interactions, 68976 of 77976. All four retain descriptions after spectral tests."></a>
+  <figcaption><strong>Plate XXVIII.</strong> Literal counts of five-gate rank-two descriptions in the chosen echelon convention. The surviving counts pass necessary spectral conditions only; they do not establish any actual indexed realization.</figcaption>
+</figure>
+
+The two-gate correction certificate eliminates an entire packing strategy, while the spectral census narrows the remaining common histories. Every rank-two interaction sector retains candidates. Ranks three and four also remain possible on present evidence. The unrestricted optimum is still five or six.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/84063108edca299c5010c83cc3efa02e1f9c09da/research/SCC-001/FIVE_GATE_INDEXED_RIGIDITY.md), [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/84063108edca299c5010c83cc3efa02e1f9c09da/research/SCC-001/five_gate_rigidity_replay.py) and [integer census](https://github.com/grandchallenge/MATHSOLVE/blob/84063108edca299c5010c83cc3efa02e1f9c09da/research/SCC-001/five_gate_spectral_census.cpp) record the complete certificate and its limits. The replay verifies 1,216,512 correction configurations, 136,448 rank-two point identities and 1,490 independent Walsh magnitude histograms. The census compiles with a standard C++17 compiler.
+
+**Reader's reconstruction:** prove that seven formal slots realizing a centered rank-six table force visibility on at least one side. Then derive the nuclear-tail inequality by deleting the first $k$ separated frequency terms. Explain why the surviving counts in Plate XXVIII are not a count of realizations.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -1452,6 +1579,7 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/2852
 | Cubic quotient transport and three-slope gate planes | Author proof; exact replay | Four-gate single-output lower bound, robust error floor; descendant synchronization and superlinear demand open |
 | Exact derivative-bank transport and graph capacity | Author proof; exact regression | Tensor merger excludes bounded log-rank charge; actual forest-deletion profile, explicit linear demand |
 | Hidden selector rank loss | Author proof; complete finite base certificates | Exact overlap charge; obstructed direct sums cannot save gates at feedback rank at most one |
+| Separable correction rigidity and five-gate spectral census | Author proof; complete finite certificates | Block-local correction packing excluded; common indexed embeddings still open |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
@@ -1462,7 +1590,7 @@ These are bounded exact truth-table regressions, not formal proofs of the univer
 
 Start with Plates I and II; reconstruct the four-variable histogram in Plate III by listing the sixteen square-free monomials. Then verify the identity in Plate V and test what changes if the extra variables in Plate VII cease to be independent. A contributor can replay the exact finite fixtures with Node.js, without installing third-party packages.
 
-The next executable research step is to bound hidden quotient overlap and classify the two-feedback sector, testing the five-gate two-block obstruction before extending to arbitrary interacting feedback. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
+The next executable research step is to constrain the common indexed embeddings in the four rank-two interaction sectors and higher feedback ranks, retaining shared translation displacements and target-side multiplication relations rather than only singular magnitudes. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
 
 !!! info "Research surface authority"
     **LIVE:** [SCC-001 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309).
