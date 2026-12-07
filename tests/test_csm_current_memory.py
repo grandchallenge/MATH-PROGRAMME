@@ -48,6 +48,12 @@ class CurrentMemoryTests(unittest.TestCase):
         (lo,hi),(ml,mh)=z.resolvent(a,b,c,10)
         self.assertGreater(lo,1/(10+a));self.assertLess(hi,F(1,10))
         self.assertTrue(0<ml<=mh<a)
+        _,(m1lo,_)=z.resolvent(a,b,c,1)
+        _,(_,m40hi)=z.resolvent(a,b,c,40)
+        self.assertGreater(m1lo,m40hi) # disjoint certified diffusion intervals
+        lo,hi=z.correlation(a,b,c,F(1,20))
+        _,bare_hi=z.exp_bounds(a/20)
+        self.assertGreater(lo,bare_hi)
     def test_hermite_enclosure(self):
         for x in (0,F(1,100),1,50,300):
             lo,hi=z.exp_bounds(x)
