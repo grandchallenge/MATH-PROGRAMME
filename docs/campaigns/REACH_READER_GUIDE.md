@@ -1,25 +1,72 @@
 ---
-description: An illustrated reader guide to collision information, renormalization and gluing for the one-dimensional free scalar field studied by REACH.
+description: An illustrated reader guide that works through one disappearing term before explaining how singular free-field calculations fit together.
 ---
 
 # What survives a collision?
 
-<p class="page-deck">A reader’s guide to the renormalized free scalar. Follow two field positions as they come together, then see why a cover by two separate intervals misses nine products.</p>
+<p class="page-deck">Suppose part of a calculation tends to zero. Can you save that zero and still get the right answer when you use it in the next step?</p>
 
 [Download the illustrated reader guide (PDF)](../assets/reach-reader-guide.pdf)
 
-!!! note "Research status · 4 December 2026"
-    The proofs cover the declared one-dimensional Gaussian/Wick model and its controlled singular kernels. They give a renormalized quantum structure, a liquid model that retains collision information, completed gluing, and effective gluing across Weiss covers. An explicit quantum model now preserves every collision class of the controlled sources and supports Wick products across overlapping regions. The original support-stage equivalence fails in ZFC. The original strong completion criterion remains unmet.
+## Start with one calculation
 
-## What happens when two slots meet?
+REACH studies a field on a line. **Scalar** means there is one kind of quantity at each point. **Free** means the field has no self-interaction. We still ask questions about several positions at once. When two positions meet, one of the model's rules for joining them can become singular.
 
-A scalar field associates one quantity with each place on a line. A local observable tests the field against a smooth function supported in a region. When we combine several tests, the kernels that describe their joint behavior have several positions, called **slots**.
+For the calculation below we use a **smoothing width**, written $\epsilon$. We perform both steps at a positive width and then see what happens as the width approaches zero. At coincidence, one rule for joining two field entries multiplies by $1/\epsilon$ in the units used here. We will explain where that factor comes from after doing the arithmetic.
 
-As two positions come together, part of a kernel can concentrate along their coincidence. The construction first controls that approach with a regulator. It then subtracts the singular terms and keeps a record of how they approached the collision. Further operations use the record. A separate readout gives the finite physical answer.
+### Can you save the zero?
+
+Suppose the first step of a calculation leaves a term equal to $\epsilon$. Its limiting value is zero. If the next step joins two entries at the same point, what happens to that term?
+
+In each row, the first number in the multiplication is the small term. The second comes from the join.
+
+| Width | Both steps |
+| ---: | --- |
+| 0.1 | 0.1 × 10 = 1 |
+| 0.01 | 0.01 × 100 = 1 |
+| 0.001 | 0.001 × 1,000 = 1 |
+
+Each row uses the **same width in both steps**. Each time we divide the width by ten, the small term is divided by ten and the joining factor is multiplied by ten. Their product stays at 1. If we save the zero too early, the second step has a different input and gives zero.
+
+[![Two routes from the first step at width 0.01. Saving only its limiting value gives zero times 100. Keeping the value at that width gives 0.01 times 100, which is one.](../assets/reach/keep-the-width-through-a-collision.png)](../assets/reach/keep-the-width-through-a-collision.png)
+
+*The first step tends to zero. The two steps together give a finite contribution.*
+
+A **record** for this example says “the term equals the width.” That tells you how to evaluate it at whichever width the next step uses. Storing only its limiting value erases the difference between this term and one that was exactly zero from the start.
+
+### Why does it matter that the positions meet?
+
+The joining rule in this example uses a **Gaussian**, a bell-shaped curve centered at zero separation. As the width shrinks, the bell becomes narrower and taller while keeping its total area. The height at its center grows like $1/\epsilon$. For the usual unit-area Gaussian it is $1/(\sqrt{2\pi}\,\epsilon)$. We scaled out the fixed factor $1/\sqrt{2\pi}$ in the table.
 
 [![Two Gaussian profiles on the same scale. The narrower profile has a taller peak at zero separation.](../assets/reach/gaussian-collision.png)](../assets/reach/gaussian-collision.png)
 
-*The Gaussian regulator concentrates near zero separation. The total area under the curve stays one as the peak grows taller and narrower. Select any figure to open it at full size.*
+*Read the curve at the separation between the two positions. At zero separation the tall peak can bring back the small term.*
+
+<details id="try-a-fixed-separation">
+<summary>What if the two positions stay a fixed distance apart?</summary>
+<p>At that distance you are on the flank of the bell. As the width shrinks, the bell retreats toward zero separation and its value at your fixed distance tends to zero. The small term then vanishes even after the join. The finite contribution in the table depends on the collision.</p>
+</details>
+
+## From one join to a reusable calculation
+
+The example tells us why a finite answer and an intermediate result serve different purposes. A finite answer is what we report at the end. An intermediate record needs enough information for the next permitted operation to give the right result. The research proves rules for keeping and using those records for a specified class of singular calculations in this free field.
+
+Now imagine doing one calculation on a left interval and another on a right interval, with a strip in common. A combined calculation must use the same data for that shared strip. The model's gluing theorem says how the two calculations fit together over the common interval. It applies to the proved class and uses the retained records. [See how calculations on overlapping regions are combined](#can-calculations-on-overlapping-regions-be-combined)
+
+This is a gain in how we can assemble and reuse calculations. The multiplication in the table is elementary. A speed advantage over standard Wick calculations and new physical predictions remain unestablished.
+
+## Where to go from here
+
+- **See the spatial information a record can contain.** Continue to the next section for three ways to tell what happened when two positions met.
+- **See what happens in a later operation.** Follow [one second contraction that recovers a vanished signal](#can-a-second-contraction-recover-a-vanished-signal).
+- **See the boundary of the result.** Read [why some earlier parameter families fall outside the completed model](#does-the-completed-model-cover-every-earlier-parameter-family).
+
+The sections below are research notes. You can jump to the example that answers your question.
+
+## What happens when two slots meet?
+
+A **slot** is a position variable in a field calculation. For a pair of slots there are two kinds of spatial motion to track. Both positions can move together, or their separation can change while their midpoint stays fixed. The arithmetic above tracked the smoothing width. The following measurements ask what the record can distinguish about those two spatial motions.
+
 
 For two positions $x_1,x_2$, let $c$ be their midpoint and $z=x_1-x_2$ their separation. The three pair-collision measurements use these tests:
 
@@ -616,6 +663,8 @@ In the illustration the shared rows differ in just two columns. The proof arrang
 This failure follows whenever a family of size $\aleph_1$ can eventually dominate every function on the natural numbers. That is a weaker assumption than the continuum hypothesis. Under it, the global space of failures has real dimension $2^{\aleph_1}$, even though each column gives zero. The partition principle PH1 gives the opposite verdict under its own assumptions. The same classes remain distinct even after passing to the intermediate smooth description and allowing bounded-stage corrections there. Evaluating them on actual observables sends them all to zero. The free-field quantum and gluing theorems use ordinary ZFC throughout. [Proof of the sharp conditional result](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6b1dda3b25124a3355b053eb0380635926d26999/research/condensed-qft/EXT-015/R3_DOMINATING_NUMBER_PHANTOM_SIZE_UC273.md)
 
 ## Where the original programme stands
+
+The original strong completion criterion remains unmet. The results below identify what has been proved and where the comparison fails.
 
 | Question | Supported result |
 | --- | --- |
