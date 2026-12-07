@@ -1,16 +1,33 @@
 ---
-description: An illustrated reader guide that works through one disappearing term before explaining how singular free-field calculations fit together.
+description: Why local quantum calculations need a record of what happens when positions meet, explained through one free-field example on a line.
 ---
 
 # What survives a collision?
 
-<p class="page-deck">Suppose part of a calculation tends to zero. Can you save that zero and still get the right answer when you use it in the next step?</p>
+<p class="page-deck">Quantum field theory describes what happens in small regions. REACH asks what each local calculation must pass on so it can be used in a larger one.</p>
+
+!!! note "What REACH has established"
+    Reviewed proofs give a rule for combining a specified class of singular calculations for a free scalar field on a line. The result covers overlapping regions. Whether the method simplifies standard physics calculations remains open.
 
 [Download the illustrated reader guide (PDF)](../assets/reach-reader-guide.pdf)
 
-## Start with one calculation
+## Why physicists care about coincident positions
 
-REACH studies a field on a line. **Scalar** means there is one kind of quantity at each point. **Free** means the field has no self-interaction. We still ask questions about several positions at once. When two positions meet, one of the model's rules for joining them can become singular.
+Suppose you want to know how much energy is in a small region. Some terms in the energy density involve products of fields or their derivatives at the same point. In quantum field theory the field is defined through smooth weighted averages. Even the simplest square at a point needs its own definition. A standard way to approach it is to separate the positions or smooth the calculation at a small width, then account for the singular part as that separation or width goes to zero. This is one place where **renormalization** enters. [Hollands and Wald on local quantum observables](https://arxiv.org/abs/1401.2026)
+
+Two local readings may use different ranges of positions. Let the first range constrain $x$ and the second constrain $y$. The blue rectangle in each panel shows which pairs $(x,y)$ can occur. The diagonal shows pairs with equal positions. You can see exactly where a shared-position contribution could enter the calculation.
+
+[![Two plots show blue rectangles of allowed position pairs. Separate intervals give a rectangle away from the diagonal x equals y. Overlapping intervals give a rectangle containing a thick segment of that diagonal.](../assets/reach/where-local-field-readings-meet.png)](../assets/reach/where-local-field-readings-meet.png)
+
+*The panel on the left uses the intervals from −2 to −1 and from 1 to 2. The panel on the right uses −2 to 1 and −1 to 2. Only the right panel allows equal positions. The drawing omits endpoint marks.*
+
+## The question REACH isolates
+
+Imagine calculating two pieces separately because you want to use each again as the regions move or overlap. **What must each calculation hand over so that combining the pieces gives the same answer as doing the calculation together?** A single finished number can hide how the piece responds when another operation forces positions to meet. That is the risk the example below exposes. The broader idea of organizing quantum observables by region comes from the theory of factorization algebras. [Costello and Gwilliam on combining observables](https://assets.cambridge.org/97811071/63102/excerpt/9781107163102_excerpt.pdf)
+
+REACH keeps the geometry simple. Its field lives on a line and has one kind of quantity, hence **scalar**. It has no self-interaction, hence **free**. The model still has a singular joining rule at coincidence. Working here lets us test how two steps fit together while tracking what happens near that one shared position.
+
+## Start with one calculation
 
 For the calculation below we use a **smoothing width**, written $\epsilon$. We perform both steps at a positive width and then see what happens as the width approaches zero. At coincidence, one rule for joining two field entries multiplies by $1/\epsilon$ in the units used here. We will explain where that factor comes from after doing the arithmetic.
 
@@ -47,13 +64,27 @@ The joining rule in this example uses a **Gaussian**, a bell-shaped curve center
 <p>At that distance you are on the flank of the bell. As the width shrinks, the bell retreats toward zero separation and its value at your fixed distance tends to zero. The small term then vanishes even after the join. The finite contribution in the table depends on the collision.</p>
 </details>
 
+### Let the separation shrink along with the width
+
+The fixed-distance case tells us what happens when the positions stay apart. What if their distance is always one smoothing width? A Gaussian at that distance is about $0.607$ of its peak at every width. The small term then leaves about $0.607$ in the table's normalized units. The two positions meet in the limit, and the answer remembers how they approached. This is information an intermediate record can carry.
+
+At zero separation the normalized answer is $1$. With separation fixed at $1$, it tends to $0$. With separation equal to the width, it stays at $e^{-1/2}$. You can check all three by substituting the separation $z$ into $\exp(-z^2/(2\epsilon^2))$. This is the normalized Gaussian times the small term from the first step. [Replay the bounded contact example in Wolfram Language](../assets/wolfram/reach_collision_exhibit.wl)
+
 ## From one join to a reusable calculation
 
 The example tells us why a finite answer and an intermediate result serve different purposes. A finite answer is what we report at the end. An intermediate record needs enough information for the next permitted operation to give the right result. The research proves rules for keeping and using those records for a specified class of singular calculations in this free field.
 
 Now imagine doing one calculation on a left interval and another on a right interval, with a strip in common. A combined calculation must use the same data for that shared strip. The model's gluing theorem says how the two calculations fit together over the common interval. It applies to the proved class and uses the retained records. [See how calculations on overlapping regions are combined](#can-calculations-on-overlapping-regions-be-combined)
 
-This is a gain in how we can assemble and reuse calculations. The multiplication in the table is elementary. A speed advantage over standard Wick calculations and new physical predictions remain unestablished.
+The work has three linked steps.
+
+1. Keep a record of the approach to coincidence. The worked example shows the information that a finite endpoint can erase.
+2. Check that the permitted quantum operations respect the rule for negligible differences. This lets the record serve as an input for further steps.
+3. Combine the resulting calculations across regions. The theorem identifies what the two pieces have to share on their overlap.
+
+The arithmetic illustrates the first step. Analytic proofs establish the second and third for the specified model using ordinary set theory. [Quantum operations and the exact finite-readout test](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6d62912eae2c3f37004822513204d29864bc75d9/research/condensed-qft/EXT-015/RENORMALIZED_QUANTUM_STRUCTURE_111.md) · [How local quantum calculations fit together](#how-do-local-quantum-calculations-fit-together)
+
+The result gives a way to assemble and reuse calculations. A speed advantage over standard Wick calculations and new physical predictions remain unestablished.
 
 ## Where to go from here
 
