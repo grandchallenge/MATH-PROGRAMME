@@ -10,7 +10,7 @@
 
 **Support route:** hand examples, exact finite fixtures, and source-linked mathematical proofs with reviewed scopes.
 
-**First example:** follow a contribution that vanishes by itself and survives one later join. The graduate examples and runnable fixtures come afterward.
+**First example:** follow two colleagues as they divide a field calculation between two intervals and exchange one intermediate result. [The worked example](../../docs/campaigns/REACH_READER_GUIDE.md#you-take-the-left-interval) leads into the graduate examples and runnable fixtures.
 
 ## REACH in plain language
 

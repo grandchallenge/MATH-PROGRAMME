@@ -1,41 +1,38 @@
 ---
-description: Why local quantum calculations need a record of what happens when positions meet, explained through one free-field example on a line.
+description: Two people divide a free-field calculation between them. A term that tends to zero shows what must pass between them when their regions overlap.
 ---
 
 # What survives a collision?
 
-<p class="page-deck">Quantum field theory describes what happens in small regions. REACH asks what each local calculation must pass on so it can be used in a larger one.</p>
+<p class="page-deck">You and a colleague divide a quantum field calculation between you. When you put the pieces together, your colleague hands you a zero. What do you do with it?</p>
 
 !!! note "What REACH has established"
     Reviewed proofs give a rule for combining a specified class of singular calculations for a free scalar field on a line. The result covers overlapping regions. Whether the method simplifies standard physics calculations remains open.
 
 [Download the illustrated reader guide (PDF)](../assets/reach-reader-guide.pdf)
 
-## Why physicists care about coincident positions
+<span id="why-physicists-care-about-coincident-positions"></span>
 
-Suppose you want to know how much energy is in a small region. Some terms in the energy density involve products of fields or their derivatives at the same point. In quantum field theory the field is defined through smooth weighted averages. Even the simplest square at a point needs its own definition. A standard way to approach it is to separate the positions or smooth the calculation at a small width, then account for the singular part as that separation or width goes to zero. This is one place where **renormalization** enters. [Hollands and Wald on local quantum observables](https://arxiv.org/abs/1401.2026)
+## You take the left interval
 
-Each reading averages the field over a region. To see where a collision can enter the calculation, pick one position from each average. Both rows in each drawing use the same number line. The colored bars show the positions allowed for each reading. The filled dots show one possible choice.
+Your colleague takes the right. You want to do the two pieces once and use them again as the regions change. If you were calculating how much energy a quantum field has in a region, some terms would involve products of fields or their derivatives at the same position. A quantum field is defined through smooth averages. Getting a product at a point takes a further step. One approach is to smooth at a small width and account for the singular terms as that width shrinks. This is one place where **renormalization** enters. [Hollands and Wald on local quantum observables](https://arxiv.org/abs/1401.2026)
+
+For your trial calculation, keep just one kind of field on a line, with no self-interaction. This is REACH’s free scalar. Each of you averages the field over a region. Pick one position from each average to see where the two pieces can meet. Both rows in each drawing use the same number line. The bars show the possible positions, and the dots show one choice.
 
 [![Two drawings with aligned number lines. At the top, the blue and green regions are apart, so no position belongs to both. At the bottom, the regions share the range between minus one and one. Both filled dots are at zero.](../assets/reach/where-local-field-readings-meet.png)](../assets/reach/where-local-field-readings-meet.png)
 
-*With separate regions, the two readings always use different positions. With overlapping regions, both can use position 0. Choosing 0 for both readings gives a collision. Each bar excludes its hollow endpoints.*
+*Enlarge the two regions as in the lower panel. Now you and your colleague can both choose position 0. Choosing 0 for both readings gives a collision. Each bar excludes its hollow endpoints.*
 
-## The question REACH isolates
+<span id="the-question-reach-isolates"></span>
+<span id="start-with-one-calculation"></span>
 
-Imagine calculating two pieces separately because you want to use each again as the regions move or overlap. **What must each calculation hand over so that combining the pieces gives the same answer as doing the calculation together?** A single finished number can hide how the piece responds when another operation forces positions to meet. That is the risk the example below exposes. The broader idea of organizing quantum observables by region comes from the theory of factorization algebras. [Costello and Gwilliam on combining observables](https://assets.cambridge.org/97811071/63102/excerpt/9781107163102_excerpt.pdf)
+## Your colleague writes zero
 
-REACH keeps the geometry simple. Its field lives on a line and has one kind of quantity, hence **scalar**. It has no self-interaction, hence **free**. The model still has a singular joining rule at coincidence. Working here lets us test how two steps fit together while tracking what happens near that one shared position.
+Stay with those two dots at 0. You need one term from your colleague’s calculation to finish the join. “It goes to zero,” she says, and writes down $0$.
 
-## Start with one calculation
+Ask to see the line above it. At a positive smoothing width $\epsilon$, her term equals $\epsilon$. She let the width go to zero before handing over the result. For your next step the width still has a positive value. At coincidence, the rule for joining these two entries multiplies that term by $1/\epsilon$ in the units of the table.
 
-For the calculation below we use a **smoothing width**, written $\epsilon$. We perform both steps at a positive width and then see what happens as the width approaches zero. At coincidence, one rule for joining two field entries multiplies by $1/\epsilon$ in the units used here. We will explain where that factor comes from after doing the arithmetic.
-
-### Can you save the zero?
-
-Suppose the first step of a calculation leaves a term equal to $\epsilon$. Its limiting value is zero. If the next step joins two entries at the same point, what happens to that term?
-
-In each row, the first number in the multiplication is the small term. The second comes from the join.
+<span id="can-you-save-the-zero"></span>
 
 | Width | Both steps |
 | ---: | --- |
@@ -43,48 +40,44 @@ In each row, the first number in the multiplication is the small term. The secon
 | 0.01 | 0.01 × 100 = 1 |
 | 0.001 | 0.001 × 1,000 = 1 |
 
-Each row uses the **same width in both steps**. Each time we divide the width by ten, the small term is divided by ten and the joining factor is multiplied by ten. Their product stays at 1. If we save the zero too early, the second step has a different input and gives zero.
+At width $0.01$, your colleague’s $0$ gives $0\times100=0$. Her line of working gives $0.01\times100=1$. Try a width ten times smaller. Her term is divided by ten and your factor is multiplied by ten. The product stays at 1.
 
 [![Two routes from the first step at width 0.01. Saving only its limiting value gives zero times 100. Keeping the value at that width gives 0.01 times 100, which is one.](../assets/reach/keep-the-width-through-a-collision.png)](../assets/reach/keep-the-width-through-a-collision.png)
 
-*The first step tends to zero. The two steps together give a finite contribution.*
+*At width 0.01, the two ways of passing on the first step give different results.*
 
-A **record** for this example says “the term equals the width.” That tells you how to evaluate it at whichever width the next step uses. Storing only its limiting value erases the difference between this term and one that was exactly zero from the start.
+Your colleague answered a question about her term by itself. You needed it as an input to a second operation. The zero she handed over could equally well have meant a term that was zero at every width. You now have a reason to ask which zero you were given.
 
-### Why does it matter that the positions meet?
+<span id="why-does-it-matter-that-the-positions-meet"></span>
 
-The joining rule in this example uses a **Gaussian**, a bell-shaped curve centered at zero separation. As the width shrinks, the bell becomes narrower and taller while keeping its total area. The height at its center grows like $1/\epsilon$. For the usual unit-area Gaussian it is $1/(\sqrt{2\pi}\,\epsilon)$. We scaled out the fixed factor $1/\sqrt{2\pi}$ in the table.
+## Move your colleague’s dot
+
+Where did the 100 come from? Your joining rule reads the height of a **Gaussian**, a bell-shaped curve whose horizontal coordinate is the distance between the two dots. With both dots at 0 you read the peak. When you reduce its width, the bell grows taller to keep its area at one. The peak is $1/(\sqrt{2\pi}\,\epsilon)$. The table measures it in units of $1/\sqrt{2\pi}$, giving exactly 100 at width $0.01$.
 
 [![Two Gaussian profiles on the same scale. The narrower profile has a taller peak at zero separation.](../assets/reach/gaussian-collision.png)](../assets/reach/gaussian-collision.png)
 
-*Read the curve at the separation between the two positions. At zero separation the tall peak can bring back the small term.*
+*The bell tells you what to multiply by. Read its height at the separation between your dot and your colleague’s.*
 
 <details id="try-a-fixed-separation">
 <summary>What if the two positions stay a fixed distance apart?</summary>
-<p>At that distance you are on the flank of the bell. As the width shrinks, the bell retreats toward zero separation and its value at your fixed distance tends to zero. The small term then vanishes even after the join. The finite contribution in the table depends on the collision.</p>
+<p>Keep your dot at 0 and let your colleague choose 1. As the width shrinks, the height at this fixed distance tends to zero. Her small term now vanishes even after the join.</p>
 </details>
 
-### Let the separation shrink along with the width
+<span id="let-the-separation-shrink-along-with-the-width"></span>
 
-The fixed-distance case tells us what happens when the positions stay apart. What if their distance is always one smoothing width? A Gaussian at that distance is about $0.607$ of its peak at every width. The small term then leaves about $0.607$ in the table's normalized units. The two positions meet in the limit, and the answer remembers how they approached. This is information an intermediate record can carry.
+Try a third choice. At every width, your colleague moves her dot to position $\epsilon$ while yours stays at 0. Her dot is now always one width from the peak. The normalized product stays at about $0.607$. Both dots end up at 0, just as in the table. You can tell by the final answer how differently they approached.
 
-At zero separation the normalized answer is $1$. With separation fixed at $1$, it tends to $0$. With separation equal to the width, it stays at $e^{-1/2}$. You can check all three by substituting the separation $z$ into $\exp(-z^2/(2\epsilon^2))$. This is the normalized Gaussian times the small term from the first step. [Replay the bounded contact example in Wolfram Language](../assets/wolfram/reach_collision_exhibit.wl)
+You can check the three choices by substituting the separation $z$ into $\exp(-z^2/(2\epsilon^2))$. That expression is the joining factor times your colleague’s term. It gives $1$ at $z=0$, tends to $0$ at fixed $z=1$, and equals $e^{-1/2}$ at $z=\epsilon$. [Replay the three cases in Wolfram Language](../assets/wolfram/reach_collision_exhibit.wl)
 
-## From one join to a reusable calculation
+<span id="from-one-join-to-a-reusable-calculation"></span>
 
-The example tells us why a finite answer and an intermediate result serve different purposes. A finite answer is what we report at the end. An intermediate record needs enough information for the next permitted operation to give the right result. The research proves rules for keeping and using those records for a specified class of singular calculations in this free field.
+## What should she send you?
 
-Now imagine doing one calculation on a left interval and another on a right interval, with a strip in common. A combined calculation must use the same data for that shared strip. The model's gluing theorem says how the two calculations fit together over the common interval. It applies to the proved class and uses the retained records. [See how calculations on overlapping regions are combined](#can-calculations-on-overlapping-regions-be-combined)
+For this term, one line will do. “At width $\epsilon$, the term equals $\epsilon$.” You can use that line for any of the three choices of position. It is an example of a **record** you can pass from one calculation to the next. In a larger calculation the record carries information about the positions as well as the width.
 
-The work has three linked steps.
+That brings you back to the two intervals. You want to put the pieces together over the region they share and get the answer you would have found by doing the calculation together. To do that, you need a safe rule for deciding which differences between records to discard. REACH proves that the permitted quantum operations respect that rule and that calculations on overlapping regions fit together over their common region for the specified class. Liquid mathematics gives the continuously varying records a setting in which those operations can be defined. This kind of organization by region comes from factorization algebras. [Costello and Gwilliam on combining observables](https://assets.cambridge.org/97811071/63102/excerpt/9781107163102_excerpt.pdf)
 
-1. Keep a record of the approach to coincidence. The worked example shows the information that a finite endpoint can erase.
-2. Check that the permitted quantum operations respect the rule for negligible differences. This lets the record serve as an input for further steps.
-3. Combine the resulting calculations across regions. The theorem identifies what the two pieces have to share on their overlap.
-
-The arithmetic illustrates the first step. Analytic proofs establish the second and third for the specified model using ordinary set theory. [Quantum operations and the exact finite-readout test](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6d62912eae2c3f37004822513204d29864bc75d9/research/condensed-qft/EXT-015/RENORMALIZED_QUANTUM_STRUCTURE_111.md) · [How local quantum calculations fit together](#how-do-local-quantum-calculations-fit-together)
-
-The result gives a way to assemble and reuse calculations. A speed advantage over standard Wick calculations and new physical predictions remain unestablished.
+The three choices of dot illustrate the problem. The full rules come from analytic proofs in ordinary set theory. They give a way to assemble and reuse the specified calculations. A speed advantage over standard Wick calculations and new physical predictions remain unestablished. [Quantum operations and the exact finite-readout test](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6d62912eae2c3f37004822513204d29864bc75d9/research/condensed-qft/EXT-015/RENORMALIZED_QUANTUM_STRUCTURE_111.md) · [How local quantum calculations fit together](#how-do-local-quantum-calculations-fit-together)
 
 ## Where to go from here
 
@@ -96,7 +89,7 @@ The sections below are research notes. You can jump to the example that answers 
 
 ## What happens when two slots meet?
 
-A **slot** is a position variable in a field calculation. For a pair of slots there are two kinds of spatial motion to track. Both positions can move together, or their separation can change while their midpoint stays fixed. The arithmetic above tracked the smoothing width. The following measurements ask what the record can distinguish about those two spatial motions.
+A **slot** is a position variable in the calculation. Your dot and your colleague’s each fill a slot. You already moved one dot at a time. Now try moving both by the same amount, then moving them in opposite directions. The first move changes their midpoint and the second changes their separation. The tests below distinguish these two ways the pair can move.
 
 
 For two positions $x_1,x_2$, let $c$ be their midpoint and $z=x_1-x_2$ their separation. The three pair-collision measurements use these tests:
