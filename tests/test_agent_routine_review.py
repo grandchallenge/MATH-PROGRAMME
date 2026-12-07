@@ -1555,3 +1555,130 @@ class ErdosBoundedReturnRoutingTests(unittest.TestCase):
         self.data[self.component]=original
         pr,files=self.envelope();files=[f for f in files if f["filename"]!=self.companions[0]];pr["changed_files"]-=1
         self.assertIsNone(self.evaluate(pr,files))
+
+
+class MethodologyReferenceRoutingTests(unittest.TestCase):
+    """The SPS-shaped closure is classified, never approved."""
+
+    def setUp(self):
+        import hashlib
+        self.hash = lambda b: hashlib.sha1(b"blob " + str(len(b)).encode() + b"\0" + b).hexdigest()
+        self.article = "docs/research/structural_proof_seeking.md"
+        self.index = mod.METHOD_INDEX
+        self.charter = mod.METHOD_CHARTER
+        self.reader = "docs/index.md"
+        self.label = "Structural Proof-Seeking (SPS)"
+        self.before = {
+            self.index: b"# Methods\n\n## Research methods and standards\n\n- Old link\n",
+            self.charter: b"# Charter\n\n## Articles\n\nUnchanged article.\n\n## Operational compact\n",
+            self.reader: b"# Home\n\n## Foundations of inquiry\n\nExisting text.\n",
+        }
+        self.after = {
+            self.article: ("# " + self.label + "\n\nMethod, not certification.\n").encode(),
+            self.index: self.before[self.index].replace(
+                b"- Old link", ("- [" + self.label +
+                    "](../research/structural_proof_seeking.md) — the named GCL research method.\n\n- Old link").encode()),
+            self.charter: self.before[self.charter].replace(
+                b"## Operational compact", ("## Method of inquiry\n\n[" + self.label +
+                    "](research/structural_proof_seeking.md) names the existing GCL research methodology, including the Enrichment–Transformation–Descent principle. It serves these articles without adding an approval or certification mechanism.\n\n## Operational compact").encode()),
+            self.reader: self.before[self.reader].replace(
+                b"Existing text.", ("[" + self.label +
+                    "](research/structural_proof_seeking.md) is the GCL method.\n\nExisting text.").encode()),
+        }
+        self.pr = {"state": "open", "draft": False,
+                   "head": {"sha": HEAD, "repo": {"full_name": mod.REPOSITORY}},
+                   "base": {"ref": "main", "sha": BASE},
+                   "user": {"login": "fyremael"}}
+
+    def manifest(self):
+        return [{"filename": path, "sha": self.hash(raw),
+                 "status": "modified" if path in self.before else "added"}
+                for path, raw in self.after.items()]
+
+    def fetch(self, prefix, path, revision, token):
+        self.assertIn(revision, (BASE, HEAD))
+        raw = (self.before if revision == BASE else self.after)[path]
+        return raw, self.hash(raw)
+
+    def eligible(self, files=None):
+        files = self.manifest() if files is None else files
+        with patch.object(mod, "fetch_exact_file", side_effect=self.fetch):
+            return mod.bounded_methodology_reference_not_applicable(
+                {**self.pr, "changed_files": len(files)}, files, HEAD,
+                token="read", prefix="/test")
+
+    def test_byte_checked_sps_reference_closure(self):
+        self.assertTrue(self.eligible())
+        self.after.pop(self.charter)
+        self.after.pop(self.reader)
+        self.assertTrue(self.eligible())
+
+    def test_operational_and_index_rewrites_are_rejected(self):
+        for path, old, new in (
+                (self.charter, b"Unchanged article.", b"Changed article."),
+                (self.charter, b"without adding", b"while adding"),
+                (self.index, b"- Old link", b"- Removed reference"),
+                (self.index, b"../research/structural_proof_seeking.md", b"../research/other.md"),
+                (self.reader, b"Existing text.", b"Changed claim."),
+                (self.reader, b"is the GCL method.", b"<script>bad</script>"),
+                (self.reader, b"research/structural_proof_seeking.md", b"research/other.md")):
+            with self.subTest(path=path, replacement=new):
+                saved = self.after[path]
+                self.after[path] = saved.replace(old, new)
+                self.assertNotEqual(saved, self.after[path])
+                self.assertFalse(self.eligible())
+                self.after[path] = saved
+
+    def test_protected_specialist_and_unbound_companions_rejected(self):
+        for path in ("ci/agent_routine_review.py", "docs/governance/CONTROL.md",
+                     "docs/domains/rh_a26_why_the_proof_works.md",
+                     "fixtures/formal/Proof.lean", "docs/research/another_method.md"):
+            with self.subTest(path=path):
+                rows = self.manifest() + [{"filename": path, "sha": "1"*40, "status": "added"}]
+                self.assertFalse(self.eligible(rows))
+        rows = self.manifest()
+        rows[0]["sha"] = "0"*40
+        with self.assertRaisesRegex(mod.RoutineReviewError, "blob does not match"):
+            self.eligible(rows)
+
+    def test_runtime_is_get_only_and_rechecks_head(self):
+        for drift in (False, True):
+            with self.subTest(drift=drift), tempfile.TemporaryDirectory() as temp:
+                event = Path(temp)/"event.json"
+                summary = Path(temp)/"summary.md"
+                event.write_text(json.dumps({"inputs": {"pr_number": 4171}}))
+                reads = []
+                rows = self.manifest()
+                def api(method, path, *, token, payload=None):
+                    self.assertEqual(method, "GET")
+                    if path.endswith("/files?per_page=100"):
+                        return rows
+                    if path.endswith("/pulls/4171"):
+                        reads.append(path)
+                        pr = copy.deepcopy(self.pr)
+                        pr["changed_files"] = len(rows)
+                        if drift and len(reads) > 1:
+                            pr["head"]["sha"] = "f"*40
+                        return pr
+                    raise AssertionError(path)
+                with patch.dict(os.environ, {"GITHUB_EVENT_PATH": str(event),
+                        "GITHUB_EVENT_NAME": "workflow_dispatch",
+                        "GITHUB_TOKEN": "read", "GITHUB_STEP_SUMMARY": str(summary)}):
+                    with patch.object(mod, "api", side_effect=api), \
+                         patch.object(mod, "fetch_exact_file", side_effect=self.fetch), \
+                         patch.object(mod, "exact_specialist_disposition") as specialist, \
+                         patch.object(mod, "required_contexts_green") as checks:
+                        if drift:
+                            with self.assertRaisesRegex(mod.RoutineReviewError, "changed during abstention"):
+                                mod.main()
+                            self.assertFalse(summary.exists())
+                        else:
+                            self.assertEqual(mod.main(), 0)
+                            result = summary.read_text()
+                            self.assertIn("methodology_note_with_byte_checked_reference_companions", result)
+                            for field in ("app_approval", "claim_promotion", "review_posted",
+                                          "admission_granted", "protected_checks_waived",
+                                          "semantic_review_validated"):
+                                self.assertIn('"' + field + '": false', result)
+                        specialist.assert_not_called()
+                        checks.assert_not_called()
