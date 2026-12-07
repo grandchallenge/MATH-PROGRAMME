@@ -1558,7 +1558,7 @@ At the exact inverse-square endpoint $s=1$, the exponent $\alpha$ is zero. The c
 
 Finally, neither the fixed-tail strict-high hypothesis on an interval nor a uniform bound for the signed complementary replenishment and the mixed pair renewal $W_J$ follows from A2 here. The complementary source can include harmless advection, and its signed energy contribution is not a bound on its absolute pair force. The next task is to identify actual transfer between adjacent scale stocks modulo transport, paying replenishment of one scale by expenditure from another without double counting. Cross-bank stock accounting, residual near-active stress, migration and episode packing remain open.
 
-**Support:** conditional pure-tail absolute cubic absorption and actual weak-equation positive stock identity; [L5-57 mathematical argument](https://github.com/grandchallenge/MATHSOLVE/pull/1493). No independent certification.
+**Support:** conditional pure-tail absolute cubic absorption and actual weak-equation positive stock identity; [Protected L5-57](https://github.com/grandchallenge/MATHSOLVE/blob/665c88965c7148126b0a306935a311ee21dec667/work_packages/NS_CI_R014_A2_L5_57_C2_POSITIVE_STOCK_ABSORPTION.md). No independent certification.
 
 
 ## 17. What would count as success?
