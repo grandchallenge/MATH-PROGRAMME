@@ -402,3 +402,24 @@ for i,(a,b,row,col) in enumerate(((2,2,8,48),(2,3,0,2),(3,2,0,2))):
 p += [txt(28,571,"Both column branches nonzero: total dimension at most five.",18,MUTED)]
 write("27-hidden-selector","27","Quotient reuse and split rigidity",600,
       "Schematic of three independent branch directions projecting onto one common quotient direction, so overlap is two. Literal balanced split profiles for the obstructed base: row counts 8,0,0 and column counts 48,2,2 at dimension pairs (2,2),(2,3),(3,2).",p)
+
+# XXVIII: exact rank-two counts, with no claim of realized embeddings.
+p=[txt(28,78,"Four interaction sectors survive",26,serif=True),
+   txt(28,105,"Five-gate descriptions at feedback rank two.",18,MUTED),
+   txt(28,148,"Interaction",17,MUTED),
+   txt(474,148,"Live",17,MUTED,"end"),
+   txt(706,148,"Pass spectral tests",17,MUTED,"end")]
+for i,(label,live,remaining) in enumerate((
+    ("Neither",13752,13752),("Output product only",17352,16560),
+    ("Earlier-to-later only",77976,69876),("Both",77976,68976))):
+    y=161+i*66
+    p += [rect(24,y,712,58,WHITE,RULE,3),
+          txt(40,y+24,label,19,INK),
+          rect(40,y+35,280,10,PALE,PALE,2),
+          rect(40,y+35,280*remaining/live,10,TEAL,TEAL,2),
+          txt(474,y+34,f"{live:,}",21,INK,"end"),
+          txt(706,y+34,f"{remaining:,}",21,TEAL,"end")]
+p += [line(24,438,736,438),txt(28,472,"Necessary tests are not realizations.",23,INK,serif=True),
+      txt(28,503,"The unrestricted five-versus-six question remains open.",18,MUTED)]
+write("28-five-gate-sectors","28","Five-gate spectral screening",532,
+      "Exact rank-two counts: neither interaction 13752 live and surviving; output product only 17352 live and 16560 surviving; earlier-to-later only 77976 live and 69876 surviving; both 77976 live and 68976 surviving. Bars show surviving proportions, not probabilities of realizability.",p)
