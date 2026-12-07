@@ -1729,7 +1729,7 @@ The global positive stock becomes arbitrarily large while the actual observed pa
 
 Exact cross-cut conservation and weighted complementary pricing are now available. But the stock needed by the coherence argument cannot be indiscriminate global high-tail energy. A successful positive ledger must distinguish pair correlations capable of reaching the observed band from energy that cannot contribute to it. It must also retain controlled renewal, be compatible with transport, and admit shared accounting across selected observations. Low-output projected tensors and localized pair-density majorants are natural candidates; positivity and nonlinear estimates must be proved, not inferred from the signed resolvent. The mixed pair renewal, near-active residual, exact inverse-square endpoint, threshold calibration, fixed-tail selection and episode packing remain open.
 
-**Support:** exact fixed-cut and weighted weak-equation flux identities, critical aggregate weight comparison, and actual smooth activated-bank invisible-stock separator; [L5-58 mathematical argument](https://github.com/grandchallenge/MATHSOLVE/pull/1503). No independent certification.
+**Support:** exact fixed-cut and weighted weak-equation flux identities, critical aggregate weight comparison, and actual smooth activated-bank invisible-stock separator; [Protected L5-58](https://github.com/grandchallenge/MATHSOLVE/blob/de375853131a7b9c4b23294f15159b7ace9f8fde/work_packages/NS_CI_R014_A2_L5_58_C2_CROSS_SCALE_FLUX_LEDGER.md). No independent certification.
 
 
 ## 18. What would count as success?
