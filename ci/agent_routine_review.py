@@ -12,6 +12,7 @@ import base64
 import hashlib
 import json
 import os
+import posixpath
 import re
 import sys
 import urllib.error
@@ -464,6 +465,122 @@ def bounded_public_presentation_not_applicable(pr: dict, files: list[dict],
     return True
 
 
+# Methodology articles may have reference-only companions in otherwise
+# excluded operative surfaces. Prove those edits at the byte level; never
+# classify arbitrary changes to the Charter or methods index as presentation.
+METHOD_INDEX = "docs/archives/methods.md"
+METHOD_CHARTER = "docs/PROGRAMME_CHARTER.md"
+METHOD_ARTICLE = re.compile(r"docs/research/[a-z0-9][a-z0-9_-]*[.]md")
+METHOD_LABEL = re.compile(r"[\w ()–—-]{1,100}", re.UNICODE)
+
+
+def _single_added_block(before: bytes, after: bytes) -> str | None:
+    """Return a single line-aligned insertion, with all old bytes preserved."""
+    if b"\r" in before or b"\r" in after:
+        return None
+    old, new = before.splitlines(keepends=True), after.splitlines(keepends=True)
+    count = len(new) - len(old)
+    if count <= 0:
+        return None
+    start = 0
+    while start < len(old) and old[start] == new[start]:
+        start += 1
+    if old[start:] != new[start + count:]:
+        return None
+    return b"".join(new[start:start + count]).decode("utf-8").strip("\n")
+
+
+def bounded_methodology_reference_not_applicable(
+    pr: dict, files: list[dict], head: str, *, token: str, prefix: str,
+) -> bool:
+    """Recognize one new method note with link-only companion edits.
+
+    This is negative applicability, not authority over method content or
+    a Charter amendment. All existing operative text must remain unchanged.
+    Neither the candidate title nor its assertions are evidence of truth.
+    """
+    verify_specialist_envelope(pr, files, head)
+    if not 2 <= len(files) <= 10:
+        return False
+    roots, excluded = protected_reader_roots()
+    registry = load_domains()
+    rows = {}
+    for row in files:
+        if not isinstance(row, dict):
+            return False
+        path = row.get("filename")
+        if (not isinstance(path, str) or path in rows
+                or row.get("previous_filename") is not None
+                or row.get("status") not in ("added", "modified")
+                or not re.fullmatch(r"[a-f0-9]{40}", str(row.get("sha") or ""))
+                or protected_path(path) or path in {RH_GUIDE, RH_AUDIT}
+                or path in RH_PLATES or domain_for_paths([path], registry) is not None):
+            return False
+        rows[path] = row
+    articles = [path for path, row in rows.items()
+                if METHOD_ARTICLE.fullmatch(path) and row["status"] == "added"]
+    if len(articles) != 1 or METHOD_INDEX not in rows:
+        return False
+    article = articles[0]
+    if not public_presentation_path(article, roots, excluded):
+        return False
+    name = article.removeprefix("docs/")
+    raw, blob = fetch_exact_file(prefix, article, head, token)
+    if blob != rows[article]["sha"]:
+        raise RoutineReviewError("method article blob does not match exact head")
+    if not raw or len(raw) > 100_000:
+        return False
+    first = raw.decode("utf-8").splitlines()[0]
+    if not first.startswith("# ") or not METHOD_LABEL.fullmatch(first[2:]):
+        return False
+    label = first[2:]
+    for path, row in rows.items():
+        if path == article:
+            continue
+        if row["status"] != "modified":
+            return False
+        if path not in (METHOD_INDEX, METHOD_CHARTER) and (
+                not path.endswith(".md") or
+                not public_presentation_path(path, roots, excluded)):
+            return False
+        before, _ = fetch_exact_file(prefix, path, pr["base"]["sha"], token)
+        after, blob = fetch_exact_file(prefix, path, head, token)
+        if blob != row["sha"]:
+            raise RoutineReviewError("method companion blob does not match exact head")
+        block = _single_added_block(before, after)
+        if block is None:
+            return False
+        if path == METHOD_INDEX:
+            link = "- [" + label + "](../" + name + ")"
+            # One catalogue link, optional plain-language description.
+            if block != link and not re.fullmatch(
+                    re.escape(link) + r" — [\w (),.–—-]{1,160}", block):
+                return False
+        elif path == METHOD_CHARTER:
+            # A named reference section, not an edit to the Articles.
+            # Permit only the fixed non-operative designation sentence.
+            link = "[" + label + "](" + name + ")"
+            pattern = (r"## Method of inquiry\n\n" + re.escape(link) +
+                       r" names the existing GCL research methodology"
+                       r"(?:, including the [\w ()–—-]{1,100} principle)?"
+                       r"\. It serves these articles without adding an approval or certification mechanism\.")
+            anchor = b"## Operational compact"
+            if (not re.fullmatch(pattern, block) or before.count(anchor) != 1
+                    or b"## Method of inquiry" in before
+                    or after != before.replace(anchor, block.encode("utf-8") + b"\n\n" + anchor, 1)):
+                return False
+        else:
+            # Reader companions must be one added paragraph pointing to the
+            # same article, not a rewrite of existing explanatory claims.
+            target = posixpath.relpath(article, posixpath.dirname(path))
+            if ("\n" in block or len(block) > 600
+                    or not re.fullmatch(r"[\w (),. :;–—-]*" +
+                                        re.escape("[" + label + "](" + target + ")") +
+                                        r"[\w (),. :;–—-]*", block)):
+                return False
+    return True
+
+
 # A non-approving route for bounded research handoffs plus their mandatory
 # reference-index link. This deliberately does NOT extend the App's routine
 # material-approval profiles or protected specialist-domain admission registry.
@@ -818,7 +935,7 @@ def report_documentary_review_not_applicable(
         "admission_granted": False,
     }
     message = (
-        "NOT_APPLICABLE_NO_APPROVAL: exact-head public presentation material "
+        "NOT_APPLICABLE_NO_APPROVAL: exact-head bounded documentary material "
         "is outside this narrow automated reviewer's approval authority. "
         "No GitHub review, certification, protected-check waiver, or claim "
         "promotion was issued. Existing protected policy and any substantive "
@@ -1113,6 +1230,9 @@ def main() -> int:
                 if any(row["filename"].startswith("tests/") for row in files)
                 else "public_documentation_presentation_surface"
             )
+        if editorial_scope is None and bounded_methodology_reference_not_applicable(
+                pr, files, head, token=read_token, prefix=prefix):
+            editorial_scope = "methodology_note_with_byte_checked_reference_companions"
         if editorial_scope is not None:
             # This route is a no-approval diagnostic, not a replacement
             # source-semantic or mathematical reviewer. Recheck exact head,
