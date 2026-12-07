@@ -65,7 +65,7 @@ Input $\alpha=1/3$; operation checks the elementary criterion $\int_0^1t^{-\beta
 
 ## From the river to the critical scale
 
-**Research edition · 7 December 2026 · L5-58.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results include scalar and geometric models, a sufficient coherence theorem for actual whole-space Navier–Stokes, and an exact moving-probe loss-charge dichotomy for Leray–Hopf dynamics. An optimized annular envelope now places far-low relative strain in a common finite A2/Leray budget; L5-54 bounds strict-high pairs in a sufficient amplitude corridor and excludes a generic instantaneous common-budget estimate by an actual smooth initial-data example. L5-55 supplies an exact heat-pair stock/renewal ledger and extends the snapshot to actual short-time evolution, excluding a homogeneous integrated estimate without initial stock. L5-56 removes coarse advection from a convergent fixed remote-pair ledger and makes its entire coarse deformation summable under A2 and Leray. L5-57 absorbs absolute pure strict-high self-renewal into a softened positive stock on fixed-tail intervals at sufficiently small threshold. L5-58 establishes exact cross-cut conservation and weighted flux pricing, but unrestricted normalized positive stocks recover critical energy; actual activated-bank data can have diverging global positive stock with zero observed pair stress. Observation-sensitive stock, complementary renewal, the exact inverse-square endpoint and episode packing remain open. No global regularity, finite-time breakdown, or certification claim is made.
+**Research edition · 7 December 2026 · L5-59.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results include scalar and geometric models, a sufficient coherence theorem for actual whole-space Navier–Stokes, and an exact moving-probe loss-charge dichotomy for Leray–Hopf dynamics. An optimized annular envelope now places far-low relative strain in a common finite A2/Leray budget; L5-54 bounds strict-high pairs in a sufficient amplitude corridor and excludes a generic instantaneous common-budget estimate by an actual smooth initial-data example. L5-55 supplies an exact heat-pair stock/renewal ledger and extends the snapshot to actual short-time evolution, excluding a homogeneous integrated estimate without initial stock. L5-56 removes coarse advection from a convergent fixed remote-pair ledger and makes its entire coarse deformation summable under A2 and Leray. L5-57 absorbs absolute pure strict-high self-renewal into a softened positive stock on fixed-tail intervals at sufficiently small threshold. L5-58 establishes exact cross-cut conservation and weighted flux pricing, but unrestricted normalized positive stocks recover critical energy; actual activated-bank data can have diverging global positive stock with zero observed pair stress. L5-59 gives positive observable heat-stock depletion but proves that invisible strict-high triads can generate visible pair force from zero observable stock. Hidden correlation renewal, transport and episode packing remain open. No global regularity, finite-time breakdown, or certification claim is made.
 
 For the complete mathematical development, including the estimates, the smooth compression construction and their exact sources, read [Where does the compression go?](NS_CI_001_PACKET_DYNAMICS.md). This guide is its accessible companion, not a replacement for the full derivation.
 
@@ -521,6 +521,30 @@ Yet the product of any two remote shells has Fourier support near zero or $\pm8L
 The [full mathematical development](NS_CI_001_PACKET_DYNAMICS.md#17-l5-58-conservative-cross-scale-transfer-and-observation-sensitive-stock) gives the fixed-cut weak balance, priced flux formula, critical normalization calculation and explicit spectral separator. The next task is to construct a positive resource sensitive to the pair correlations that can reach an observation bank, rather than the entire high-tail energy. Its renewal, transport and shared accounting across observations must still be established.
 
 
+
+### Can invisible correlations become visible? (L5-59)
+
+Rather than count all the energy of the high tail, define its hypothetical future force $G(t,\sigma)$ if the present tail were allowed to evolve by viscosity alone, compensating for the heat decay of the observed band. Its positive stock is
+
+$$
+\mathcal S(t)=\int_0^\infty\|G(t,\sigma)\|_{\rm bank}\,d\sigma.
+$$
+
+This stock measures only interference able to reach the observed band. It is zero for the invisible reservoir of L5-58, and it bounds the magnitude of the signed heat-resolvent stock. The actual equation gives $(\partial_t-\partial_\sigma)G=\mathcal R$, where $\mathcal R$ contains the nonlinear sources of the two inputs. The resulting weak-equation budget is
+
+$$
+\mathcal S(b)+\int_a^b\|F_h(t)\|_{\rm bank}\,dt
+\le\mathcal S(a)+\int_a^b\int_0^\infty
+\|\mathcal R(t,\sigma)\|_{\rm bank}\,d\sigma\,dt.
+$$
+
+Under pure viscosity this is an equality: the future profile simply shifts forward in its heat time. The source is integrable on any fixed bank by Leray, but the estimate is not uniform across increasing observation scales.
+
+There is a new obstruction. Three remote transverse Fourier carriers can have no pair sum in the observed annulus, yet their triple sum can lie inside it. A pressure-projected cubic calculation gives nonzero renewal of the observed pair force. Replacing the carriers by narrow smooth Fourier caps produces actual real divergence-free finite-energy initial data, with a separate activated low packet. All remote shells stay below their thresholds on a short classical solution interval. Initially both the observable stock and force vanish, but the pure high nonlinear renewal is nonzero. The actual force then becomes visible; its generation near the chosen output cannot be cancelled by the initial complementary interactions.
+
+Thus present pair visibility cannot pay for all its own future renewal. The [full mathematical development](NS_CI_001_PACKET_DYNAMICS.md#18-l5-59-positive-observable-heat-stock-and-cubic-visibility) proves the weak depletion inequality and the explicit cubic separator. The next question is whether a finite hierarchy of hidden correlations, rather than all tail energy or just the visible pairs, can provide the missing resource. No repeated coherence-loss trajectory or counterexample to A2 is established.
+
+
 ## 8. First executable step
 
-Construct an observation-sensitive positive pair-correlation stock and prove renewal and transport bounds that do not charge spectrally invisible high-tail energy. Test shared accounting across selected banks without double spending. Complementary renewal, the inverse-square endpoint, threshold calibration, residual stress, migration and packing remain open. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.
+Construct a positive heat-weighted stock of potential visibility beyond pairs. Test whether a finite hierarchy of correlations admits a uniform budget, with transport and shared accounting across selected banks. Near-active stress, mixed renewal, threshold calibration, selection and packing remain open. No A2 or global regularity claim is made.
