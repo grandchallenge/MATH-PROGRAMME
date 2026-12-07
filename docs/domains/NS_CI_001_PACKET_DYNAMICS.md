@@ -1889,7 +1889,7 @@ The last inequality follows from the nonzero cubic symbol at zero heat time and 
 
 The observation-sensitive pair stock is therefore not dynamically closed. Invisible correlations of order three can generate pair visibility. The next target is a positive stock of potential visibility, testing whether a finite higher-order hierarchy can control renewal with a uniform physical budget. Transport compatibility, cross-bank selection and mixed sources remain open.
 
-**Support:** exact weak heat-future depletion ledger, fixed-scale renewal estimate and actual strict-high cubic visibility separator; [L5-59 mathematical argument](https://github.com/grandchallenge/MATHSOLVE/pull/1508). No independent certification.
+**Support:** exact weak heat-future depletion ledger, fixed-scale renewal estimate and actual strict-high cubic visibility separator; [Protected L5-59](https://github.com/grandchallenge/MATHSOLVE/blob/406751c83ed1b0141f567be008faac0631580f48/work_packages/NS_CI_R014_A2_L5_59_C2_OBSERVABLE_CORRELATION_STOCK.md). No independent certification.
 
 
 ## 19. What would count as success?
