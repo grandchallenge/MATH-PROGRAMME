@@ -1,9 +1,9 @@
 {
   "schema_version": "2.0.0",
   "projection_id": "MATH-CORE-EXTERNAL-SEMANTIC-CATALOG-001",
-  "catalog_release_id": "GCL-CATALOG-TWO-PROVIDER-001",
-  "mathforge_commit": "638190868060e60e109197af602fda4fb80fd02b",
-  "node_count": 17288,
+  "catalog_release_id": "GCL-CATALOG-FOUR-PROVIDER-001",
+  "mathforge_commit": "dd228a0fed2ffa2a6c84a376f66b830a09068535",
+  "node_count": 18562,
   "node_ranges": [
     {
       "provider_id": "RM-AMPHORA-001",
@@ -103,6 +103,56 @@
       "first_catalog_id": "GCL-CAT-FC-85C5E4618F5120E9",
       "last_catalog_id": "GCL-CAT-FC-8AB81D4B92E0C50F",
       "node_count": 1232,
+      "mode": "READ_ONLY_PROVENANCE_BOUND"
+    },
+    {
+      "provider_id": "OAI-MATH-2026",
+      "snapshot_id": "OAI-MATH-1581D4CB",
+      "artifact_path": "catalog/entries/openai-math-00000.jsonl",
+      "artifact_sha256": "65246f3a3927a8b578f8c0ad48e6aa7039936777627bf0e0fa5f796dc76cd8e3",
+      "first_catalog_id": "GCL-CAT-OAI-00000",
+      "last_catalog_id": "GCL-CAT-OAI-00179",
+      "node_count": 180,
+      "mode": "READ_ONLY_PROVENANCE_BOUND"
+    },
+    {
+      "provider_id": "OAI-MATH-2026",
+      "snapshot_id": "OAI-MATH-1581D4CB",
+      "artifact_path": "catalog/entries/openai-math-00001.jsonl",
+      "artifact_sha256": "634851a068ca4ece742e0800ce6870b31359bb258182f210cbb8a9036bb94b65",
+      "first_catalog_id": "GCL-CAT-OAI-00180",
+      "last_catalog_id": "GCL-CAT-OAI-00359",
+      "node_count": 180,
+      "mode": "READ_ONLY_PROVENANCE_BOUND"
+    },
+    {
+      "provider_id": "OAI-MATH-2026",
+      "snapshot_id": "OAI-MATH-1581D4CB",
+      "artifact_path": "catalog/entries/openai-math-00002.jsonl",
+      "artifact_sha256": "9e57310a63624e66be63373cdd6b211fbbd20ef239ff6b77f1eb4967001e9531",
+      "first_catalog_id": "GCL-CAT-OAI-00360",
+      "last_catalog_id": "GCL-CAT-OAI-00539",
+      "node_count": 180,
+      "mode": "READ_ONLY_PROVENANCE_BOUND"
+    },
+    {
+      "provider_id": "OAI-MATH-2026",
+      "snapshot_id": "OAI-MATH-1581D4CB",
+      "artifact_path": "catalog/entries/openai-math-00003.jsonl",
+      "artifact_sha256": "0840c365fe9d74b280463636496b7806e8989c8dfbe35cf983df48392d644d64",
+      "first_catalog_id": "GCL-CAT-OAI-00540",
+      "last_catalog_id": "GCL-CAT-OAI-00718",
+      "node_count": 179,
+      "mode": "READ_ONLY_PROVENANCE_BOUND"
+    },
+    {
+      "provider_id": "ANT-MATH-2026",
+      "snapshot_id": "ANT-MATH-6BB031D7",
+      "artifact_path": "catalog/entries/anthropic-math-00000.jsonl",
+      "artifact_sha256": "8b97eb486cdaf239aaf4eda42a3b4ba29b7d2c70ce7dee014c6e8d2b6220c4f0",
+      "first_catalog_id": "GCL-CAT-ANT-7EBDCC565CA98B54B18FE56CFFA310E4CDB4E3C76BAEF7864543220B60D9C9C2",
+      "last_catalog_id": "GCL-CAT-ANT-82EEE986AD05A0322A2057ACA5846F2F74731C1000A4E9889CAA42618C2924A1",
+      "node_count": 555,
       "mode": "READ_ONLY_PROVENANCE_BOUND"
     }
   ],

@@ -3,23 +3,23 @@
   "registry_id": "MATHFORGE-EXTERNAL-SOURCE-IMPORTS",
   "source_foundry": {
     "repository": "grandchallenge/MATHFORGE",
-    "commit": "638190868060e60e109197af602fda4fb80fd02b",
+    "commit": "dd228a0fed2ffa2a6c84a376f66b830a09068535",
     "registry_artifact": {
       "kind": "external_provider_registry",
       "path": "governance/external_sources.json",
-      "git_blob_sha1": "01edc3108a6292c36a9e8820b5262631e7db7623",
-      "sha256": "22defed8f755c716ee756d127a8943c2c0f50531eaafa5d1385decb83b659daf"
+      "git_blob_sha1": "6151c773a46642378511783427e508992178d2fe",
+      "sha256": "31c3ded6361feb390281efee17ea8306c0c92be0e10a78c38c29a213772e20f1"
     }
   },
-  "verified_at": "2026-09-23",
+  "verified_at": "2026-12-07",
   "catalog_release": {
-    "catalog_release_id": "GCL-CATALOG-TWO-PROVIDER-001",
-    "entry_count": 17288,
+    "catalog_release_id": "GCL-CATALOG-FOUR-PROVIDER-001",
+    "entry_count": 18562,
     "manifest_artifact": {
       "kind": "semantic_catalog_manifest",
       "path": "catalog/manifest.json",
-      "git_blob_sha1": "4eb09fa37451e7644c870525db64fa6cc73a609b",
-      "sha256": "9bd37b7f655dc652ab3b7174e3785ec97fb8ee230c97e1f3a8be77ec254f4dc2"
+      "git_blob_sha1": "582ce81e469c4e43181f8adaecc94d3fe9d12a69",
+      "sha256": "6b7b869a38e0249c94489035b63263fd3b21f86ecb26ed6c0f9dda6b065df885"
     },
     "relation_artifacts": [
       {
@@ -145,6 +145,84 @@
           "path": "catalog/entries/formal-conjectures-00001.jsonl",
           "git_blob_sha1": "49c3fc04c06cff45698dfd66b995020891aa3e4e",
           "sha256": "b9284333f076b0b4b702f08d977c8e0bdede815599e22750e0c70c5ee214c54f"
+        }
+      ],
+      "programme_disposition": "READ_ONLY_SEMANTIC_CATALOG",
+      "claim_boundary": "Programme imports this exact MATHFORGE snapshot as read-only provenance and tiered catalog metadata. It does not adopt provider status as Programme status, create a Solve result, mutate the canonical Claim Ledger, prove a mathematical claim, or issue or imply a MATHCERT certificate."
+    },
+    {
+      "provider_id": "OAI-MATH-2026",
+      "legacy_source_ids": [],
+      "snapshot_id": "OAI-MATH-1581D4CB",
+      "upstream_revision": "1581d4cbdd69a0faf34b2089614fe2a814316a6a",
+      "visibility": "public_metadata_only",
+      "inventory_count": 719,
+      "manifest_artifact": {
+        "kind": "snapshot_manifest",
+        "path": "catalog/providers/OAI-MATH-1581D4CB.json",
+        "git_blob_sha1": "6a20892ff496c9c0775cdc93414288396abc1493",
+        "sha256": "1f4fd97ff08e617425c534c0f7e9892ce448d490137ec7790a908601c9c0225e"
+      },
+      "composition_artifact": {
+        "kind": "composition_summary",
+        "path": "catalog/providers/OAI-MATH-1581D4CB-composition.json",
+        "git_blob_sha1": "c27522b5b2cb6cf455eea2c945238013ef045c78",
+        "sha256": "f028fc508ec7539f6e2d5859ee955e6119a015dffb7da3c13ea9d46cc6ca06ad"
+      },
+      "catalog_shards": [
+        {
+          "kind": "catalog_shard",
+          "path": "catalog/entries/openai-math-00000.jsonl",
+          "git_blob_sha1": "ef5500990fbe716c8e8a04c7e1d861cbfc03244f",
+          "sha256": "65246f3a3927a8b578f8c0ad48e6aa7039936777627bf0e0fa5f796dc76cd8e3"
+        },
+        {
+          "kind": "catalog_shard",
+          "path": "catalog/entries/openai-math-00001.jsonl",
+          "git_blob_sha1": "69ad9fbc761265fc0016a33fad14321e9a2ac2e2",
+          "sha256": "634851a068ca4ece742e0800ce6870b31359bb258182f210cbb8a9036bb94b65"
+        },
+        {
+          "kind": "catalog_shard",
+          "path": "catalog/entries/openai-math-00002.jsonl",
+          "git_blob_sha1": "55755bb40c17bf46eb9fd334cc846d5cdb0e60bb",
+          "sha256": "9e57310a63624e66be63373cdd6b211fbbd20ef239ff6b77f1eb4967001e9531"
+        },
+        {
+          "kind": "catalog_shard",
+          "path": "catalog/entries/openai-math-00003.jsonl",
+          "git_blob_sha1": "ed6d5c55b21717c04d03993d91589f721608f9cf",
+          "sha256": "0840c365fe9d74b280463636496b7806e8989c8dfbe35cf983df48392d644d64"
+        }
+      ],
+      "programme_disposition": "READ_ONLY_SEMANTIC_CATALOG",
+      "claim_boundary": "Programme imports this exact MATHFORGE snapshot as read-only provenance and tiered catalog metadata. It does not adopt provider status as Programme status, create a Solve result, mutate the canonical Claim Ledger, prove a mathematical claim, or issue or imply a MATHCERT certificate."
+    },
+    {
+      "provider_id": "ANT-MATH-2026",
+      "legacy_source_ids": [],
+      "snapshot_id": "ANT-MATH-6BB031D7",
+      "upstream_revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "visibility": "public_metadata_only",
+      "inventory_count": 555,
+      "manifest_artifact": {
+        "kind": "snapshot_manifest",
+        "path": "catalog/providers/ANT-MATH-6BB031D7.json",
+        "git_blob_sha1": "17fad4199565af257a563c00905fb6c07c4a9ec3",
+        "sha256": "df3ca5818880cd8f8b20a38c37b9584b274ef056eeef71b1d42675de07be7367"
+      },
+      "composition_artifact": {
+        "kind": "composition_summary",
+        "path": "catalog/providers/ANT-MATH-6BB031D7-composition.json",
+        "git_blob_sha1": "a6777d2a5016f555cde1ac238824aa6b185b1940",
+        "sha256": "3ebb799df3f60203014f132f4cf4cfe5e8973575260eacef40124a5f29315f14"
+      },
+      "catalog_shards": [
+        {
+          "kind": "catalog_shard",
+          "path": "catalog/entries/anthropic-math-00000.jsonl",
+          "git_blob_sha1": "90d9efff582b18f8c7bdfa8a17dadbccec30239a",
+          "sha256": "8b97eb486cdaf239aaf4eda42a3b4ba29b7d2c70ce7dee014c6e8d2b6220c4f0"
         }
       ],
       "programme_disposition": "READ_ONLY_SEMANTIC_CATALOG",

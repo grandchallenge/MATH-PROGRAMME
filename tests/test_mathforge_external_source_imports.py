@@ -59,6 +59,27 @@ class ExternalSourceImportTests(unittest.TestCase):
         entry["title"] = "∀ x, p x → q x"
         self.assertTrue(self.errors(public_index=mutated))
 
+    def test_new_source_only_entries(self):
+        counts = {}
+        for row in self.public_index["entries"]:
+            if row["provider"] in {"OAI-MATH-2026", "ANT-MATH-2026"}:
+                counts[row["provider"]] = counts.get(row["provider"], 0) + 1
+                self.assertEqual(row["visibility"], "metadata_only")
+                self.assertEqual(row["assurance"], "SOURCE_LOCKED")
+                self.assertFalse(row["campaign"])
+        self.assertEqual(counts, {"OAI-MATH-2026": 719, "ANT-MATH-2026": 555})
+
+    def test_rejects_source_only_promotion(self):
+        mutated = copy.deepcopy(self.public_index)
+        entry = next(e for e in mutated["entries"] if e["provider"] == "ANT-MATH-2026")
+        entry["assurance"] = "SEMANTICALLY_REVIEWED"
+        self.assertTrue(self.errors(public_index=mutated))
+
+    def test_rejects_generated_index_identity_drift(self):
+        mutated = copy.deepcopy(self.public_index)
+        mutated["entries"][0]["title"] = "Unsupported replacement"
+        self.assertTrue(self.errors(public_index=mutated))
+
     def test_rejects_unknown_assurance_tier(self):
         mutated = copy.deepcopy(self.public_index)
         mutated["entries"][0]["assurance"] = "CERTIFIED"

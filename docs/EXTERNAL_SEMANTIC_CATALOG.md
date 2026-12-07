@@ -19,6 +19,8 @@ This view presents immutable mathematical source records admitted through MATHFO
   <div id="catalog-results"></div>
 </div>
 
+The four-provider release contains 18,562 records: 14,056 ResearchMath problem records, 3,232 Formal Conjectures declaration records, 719 OpenAI manuscript-title records, and 555 Anthropic comparator-target records. These are heterogeneous provenance records, not a count of unique mathematical results. OpenAI and Anthropic enter this view as source-locked metadata; separate semantic review, formal replay and reviewed relation evidence are not implied. GCL's independent mathematical research remains governed by its own exact claim and proof records; cross-provider obligations must be expressed as reviewed relations, not provider-status imports.
+
 Only license-cleared text is displayed. DeepMind entries are public metadata only because individual declarations may retain third-party source terms. Historical superseded entries remain provenance-visible and are never silently rewritten.
 
 ## Pillar routing
