@@ -611,6 +611,48 @@ $$
 
 This closes the compact-reduction premise of the earlier weighted unfolding argument. It also gives a uniform bound on each fixed column by evaluation on finitely many representatives, and a Borel fundamental domain for the rational subgroup is available from its discreteness. The finiteness of the weighted integral still uses the specified Bessel decay and well-definedness of the finite-level test section. Neither the uniform global family bounds nor certification follows merely from compact reduction.
 
+#### Why the finite level and the Bessel character agree
+
+[Forge #708](https://github.com/grandchallenge/MATHFORGE/pull/708) establishes the well-definedness and reproduction of the folded test function.
+
+At this stage we want to use the real Bessel function as part of a global test function. A point in its finite support admits a factorization
+
+$$
+y_f=nhx_uk,\qquad n\in N_f,\quad h\in H_f,\quad k\in K_2 .
+$$
+
+Such a factorization is usually not unique. The formula for the test function must therefore have exactly the same value for every choice of factors. It is not enough that all the factors preserve the same broad geometric objects.
+
+First, the reference vectors defining the level form two filtrations in the completed lattice modulo the level modulus $g$. Subtracting the identity from a level element lowers each filtration, and the next lower step is invisible to the prescribed character. This proves both the subgroup property and character multiplicativity.
+
+Next, the rational hyperbolic frame and the reference frame agree modulo the level at primes dividing $g$. At primes away from $g$ there may still be denominators in the rational frame. The arithmetic lattice assigns successive powers of the extended different ideal to the isotropic directions. Their ratios show that the simple-root coordinates of an integral unipotent element lie in the inverse different. The finite additive character annihilates that ideal, by the rational trace identity. Together these facts give the exact character compatibility
+
+$$
+\chi_2(x_u^{-1}nx_u)=\psi_{\rm fin}(n)
+$$
+
+for every integral unipotent element. This is a compatibility at all finite places, not just a calculation modulo the level.
+
+The integral projection onto the complement of the hyperbolic pairs also shows that if $nh$ preserves the lattice, then each factor preserves it separately. With character compatibility, this allows all discrepancies between two factorizations to cancel against the column transformation law. The test function
+
+$$
+\Phi_T(y)=\psi_{\rm fin}(n)\chi_2(k)
+             T(W_u(y_\infty))(1,h)
+$$
+
+is now independent of those choices. It is continuous because the finite principal level acts trivially and the real Bessel function is continuous. The rational unipotent phases at infinity and at the finite places cancel, and the rational compact-unitary factor cancels by column covariance. Hence the function is invariant under the rational stabilizer.
+
+Finally, the compact real reproduction identity from the previous Bessel analysis passes through the linear functional supplied by the column $T$. Averaging over the finite level preserves the absolute value of the function. If the compact real kernel is bounded by $a$, the result is the adelic estimate
+
+$$
+|\Phi_T(y)|\le
+\frac{a}{\mu_f(K_2)}
+\int_{\Omega_i\times K_2}
+|\Phi_T(y\omega)|\,d\omega .
+$$
+
+The coefficient and compact averaging set work for every column. Together with compact stabilizer reduction and the weighted unfolding estimate, this proves the source FoldOK property within the previously established Bessel-decay and quotient-measure hypotheses. We can now proceed to summing the test function over rational translates and placing the resulting Poincare series in the prescribed automorphic Hilbert space.
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
