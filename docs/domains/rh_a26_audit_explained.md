@@ -2398,7 +2398,180 @@ is a Borel fundamental domain in the full ambient group: each orbit meets its fi
 
 With the previous MultPoly and SinfSection estimates, the compact-reduction hypothesis in the proof of IUnfold is now discharged. The implication in the source still takes WuDecay and PhWellDef as premises; the level character, quotient Haar and representation witnesses retain their stated roles. Given those premises in their established scope, the multiplicity-weighted integral is finite. In particular, compact reduction is not by itself a proof that the finite-level section is well defined or that it has the reproduction property.
 
-**Present mathematical boundary:** `RH_A26_FOLD_WELL_DEFINEDNESS_AND_REPRODUCTION_OPEN`. FinLevi, RatLevi, NDenseAt, NOCocompact, ClassFin, SCompact, ColBound, PsiUnit, PsiProd and SratFund reconstructed (ClassFin and ColBound at the specified level-subgroup-character premise). IUnfold is established as the source implication retaining MultPoly, WuDecay, PhWellDef and the specified setting witnesses. Next reconstruct KsetSplit, UnipotentConjugateInLevel, PhWellDef, measurability, covariance and reproduction for FoldOK, then InHH and the uniform global family estimates. No independent certification or fresh original Lean replay.
+## 72. Finite-level character compatibility and the folded test function
+
+[Protected reconstruction, Forge #708](https://github.com/grandchallenge/MATHFORGE/pull/708). Twenty-six original archive members byte matched. We use the source HidaSetting, the completed lattice and arithmetic counting of #704, the compact reduction of #706, and the real Bessel reproduction and weighted-integrability scope established in #702 and #691.
+
+Let $g=B.g>0$ be the source level modulus, $x=x_u$, $K=Kset$ and $M=L_f/gL_f$. The completed lattice $L_f$ is integral for its Hermitian pairing by rational self-duality and extension of scalars. The source InMod conditions are statements in $M$ over $\widehat O_E/g\widehat O_E$. Write $E_j=\langle e0_b:b<j\rangle$, $B_j=E_r+\langle bw_l:l<j\rangle$ and $Z=E_r+\langle z0\rangle$. The level $K_2$ is exactly the set of $s\in K$ satisfying
+
+$$
+(s-1)e0_a\in E_a,\quad
+(s-1)z0\in E_r,\quad
+(s-1)bw_i\in B_i
+$$
+
+
+in the quotient. Thus the difference from identity lowers the two filtrations $E_0,\ldots,E_r,Z$ and $E_0,\ldots,E_r=B_0,\ldots,B_k$. Multiplication preserves these conditions by the product expansion. On each top filtered module the inverse is a finite geometric series in $-(s-1)$, so the inverse also satisfies the conditions. No freeness or independence of the reference vectors modulo the level is needed.
+
+Define $w0_a=\mathrm{nxt}(e0,z0,a)$, the next isotropic vector or the last vector $z0$. The source character is $\chi_2(s)=\psi_{Ef}(A(s)/g)$ with
+
+$$
+A(s)=\sum_{a=0}^{r-1} h(f0_a,sw0_a)
++\sum_{i=0}^{k-2}h(bwd_i,s\,bw_{i+1}).
+$$
+
+
+All reference pairings of $f0_a$ with earlier $e0_b$ or with $w0_a$ vanish modulo $g$; the pairings of $bwd_i$ with all $e0_b$ and with other $bw_j$ also vanish. These are precisely the off-diagonal Gram conditions, including the split idempotent data of the source. The identity $st-s-t=(s-1)(t-1)-1$ shows that the cross terms on $w0_a$ land in $E_a$, and those on $bw_{i+1}$ land in $B_i$. The relevant pairings vanish modulo $g$, as do the constant terms. Hence $A(st)-A(s)-A(t)$ belongs to $g\widehat O_E$ and $\chi_2$ is multiplicative by the integral-character identity. Every finite scalar has an integral positive integer multiple, so its additive-character value has finite order and modulus one.
+
+The principal congruence subgroup $K_g(g)$ fixes all reference vectors modulo $g$, so lies in $K_2$ and has trivial character there. By the topology and lattice compactness of #706, $K_2$ is a compact open subgroup, of positive finite Haar measure; its character is locally constant. This proves LevelSubgroupCharacter and LevelSubgroupNormalized.
+
+For integral splitting, the actual source Lam_split, transported through the coordinate identification, is
+
+$$
+L_f=\bigoplus_a\widehat I_a e_a\;\oplus\;
+ L_{b,f}\;\oplus\;\bigoplus_a\widehat I_a^{-1}f_a,
+\qquad I_a=\mathfrak d^{-(r-a)} ,
+$$
+
+
+where $\mathfrak d$ is the extension to $E$ of the absolute different of $F$, and $L_b$ is orthogonal to the hyperbolic pairs and contains $z$. Completion is exact by the finite projective lattice argument. The projection
+
+$$
+p(v)=v-\sum_a h(f_a,v)e_a-\sum_a h(e_a,v)f_a
+$$
+
+
+preserves $L_f$. If $nh\in K$, $n\in N_f$, $h\in H_f$, and $v\in L_f$, put $q=hp(v)$. Then $nq-q\in U$, so $p(nq)=q$. Since $nq=nhp(v)$ belongs to $L_f$, so does $q$. Hence $hv=v-p(v)+q$ belongs to $L_f$. Apply the same proof to $(nh)^{-1}=(h^{-1}n^{-1}h)h^{-1}$. Normality of $N$ implies $h^{-1}$ also preserves $L_f$, and therefore both $h$ and $n$ lie in $K$. This is KsetSplit.
+
+Now let $n\in N_f\cap K$ and $s=x^{-1}nx$. The conjugation preserves $K$ since $x\in K$. We first prove $s\in K_2$. Only places dividing $g$ matter for this membership. At those places, the coprime multipliers in the reference-frame approximation are units, so the rational frame vectors are integral and agree with the reference vectors modulo $g$. The distinguished vector satisfies $x^{-1}z=z0$ modulo $g$. The integral dual hyperbolic coordinates give
+
+$$
+U_a\cap L_f\ \longrightarrow\ E_a
+$$
+
+in the local quotient: the coefficient of $e_b$ is $h(f_b,v)$, which is integral there. As $x$ fixes the hyperbolic pairs, $(s-1)e_a=(n-1)e_a\in U_a$ and $(s-1)x^{-1}z=x^{-1}(n-1)z\in U_r$. This gives the first two level conditions.
+
+For the $bw_i$ condition put $v=x\,bw_i$. Its hyperbolic $f_a$ coordinates are in $g\widehat O_E$ at these places, by the reference Gram relations and the fact that $x$ fixes the pairs. Subtracting $\sum_a h(e_a,v)f_a$ gives an integral vector $v'\in U^\perp$ congruent to $v$. Therefore $(n-1)v'\in U$, and $(s-1)bw_i$ lies in $E_r\subseteq B_i$ modulo $g$. Away from $g$ the quotient by $g$ is zero. This proves the required level membership, without assuming that the rational frame is integral away from $g$.
+
+The character calculation has a second, genuinely global part. Write $w_a=\mathrm{nxt}(e,z,a)$ and
+
+$$
+B(n)=\sum_{a=0}^{r-1}h(f_a,nw_a).
+$$
+
+For $a+1<r$, preservation of the completed lattice gives
+
+$$
+h(f_a,n e_{a+1})\in \widehat I_a\widehat I_{a+1}^{-1}
+=\widehat{\mathfrak d}^{-1}.
+$$
+
+For the last root $z$ is integral and the coordinate lies in $\widehat I_{r-1}=\widehat{\mathfrak d}^{-1}$. Thus $B(n)\in\widehat{\mathfrak d}^{-1}$. Here $\mathfrak d$ is the **extended different of $F$**, not an assumed equality with the absolute different of $E$.
+
+The finite additive character is trivial on this completed inverse ideal. Indeed for $a\in\mathfrak d^{-1}$, the rational trace $\mathrm{Tr}_{E/\mathbf Q}(a)$ is integral: its relative trace lies in the inverse different of $F$ by the integral trace pairing. The prescribed product identity for the finite and infinite characters therefore annihilates the diagonal rational element $a$. For a general finite adele in the completed inverse ideal, choose an integer clearing its denominators, approximate the resulting integral adele by an algebraic integer modulo that integer using the Chinese remainder theorem, and divide back. The original adele differs from a rational element of $\mathfrak d^{-1}$ by an integral adele. Additivity and triviality on integral adeles finish the proof of PsiDd.
+
+At the primes dividing $g$, the preceding reference congruences give $A(s)-B(n)\in g\widehat O_E$; the $bw$ terms vanish because their differences lie in $E_r$, which the dual $bwd$ vectors annihilate. At all other primes $A(s)$ is integral and $B(n)$ belongs to the inverse different, and $g$ is a unit. Hence globally
+
+$$
+\frac{A(x^{-1}nx)-B(n)}{g}\in\widehat{\mathfrak d}^{-1},
+\qquad
+\chi_2(x^{-1}nx)=\psi_{\rm fin}(n).
+$$
+
+This proves UnipotentConjugateInLevel.
+
+The simple-root sum $B(n)$ is additive on $N_f$: the product cross term on $w_a$ lands in $U_a$ and pairs to zero with $f_a$. It is invariant under conjugation by $H_f$, since $H_f$ fixes the rational frame. This gives the unipotent character homomorphism and its conjugation property. Combining these facts with integral splitting, whenever $x^{-1}nhx\in K_2$, each of $x^{-1}nx,x^{-1}hx$ belongs to $K_2$, and
+
+$$
+\chi_2(x^{-1}nhx)=\psi_{\rm fin}(n)\chi_2(x^{-1}hx).
+$$
+
+This is the exact LevelDec compatibility.
+
+For a column $T$, define the bounded linear functional $L_h(v)=T(v)(1,h)$. The source column covariance gives $L_{hq}=\chi_2(x^{-1}qx)L_h$ whenever $q\in H_f$ and $x^{-1}qx\in K_2$. If two factorizations satisfy
+
+$$
+y_f=nhxk=n'h'xk',
+$$
+
+put $m=h'^{-1}n'^{-1}nh'\in N_f$ and $q=h'^{-1}h\in H_f$. Then
+
+$$
+x^{-1}mqx=k'k^{-1}.
+$$
+
+LevelDec shows $x^{-1}qx\in K_2$, and its character identity gives
+
+$$
+\chi_2(k'k^{-1})
+=\frac{\psi_{\rm fin}(n)}{\psi_{\rm fin}(n')}
+ \chi_2(x^{-1}qx).
+$$
+
+Substitution in the column covariance proves
+
+$$
+\psi_{\rm fin}(n)\chi_2(k)L_h(v)
+=\psi_{\rm fin}(n')\chi_2(k')L_{h'}(v).
+$$
+
+This is PhWellDef: for $v=W_u(y_\infty)$ the formula defines a single value $\Phi_T(y)$. No measurable choice of the factors is required. The support $N_fH_fxK_2$ is clopen, being a union of cosets of the open subgroup $K_2$; its complement is also a union of such cosets. The right covariance
+
+$$
+\Phi_T(y(1,\kappa))=\chi_2(\kappa)\Phi_T(y)
+\quad(\kappa\in K_2)
+$$
+
+holds on the support by multiplying $k$, and off it by the stability of its complement. On every right coset of $K_g(g)$ the function is either zero or a fixed scalar multiple of $L_h(W_u(y_\infty))$. It is thus continuous and Borel measurable.
+
+For a rational stabilizer element write $\sigma=\nu\eta$ by RatLevi, with $\nu\in N(F)$ and $\eta\in H(F)$. The finite factors of $\sigma y$ are $\nu_f\eta_fn\eta_f^{-1},\eta_f h,k$. The real equivariance is
+
+$$
+W_u(\sigma_\infty y_\infty)
+=\psi_\infty(\nu_\infty)\pi_U(\eta_\infty)W_u(y_\infty).
+$$
+
+The column law implies $L_{\eta_fh}(\pi_U(\eta_\infty)v)=L_h(v)$. The two unipotent phases cancel by PsiProd, so $\Phi_T(\sigma y)=\Phi_T(y)$. The finite support and its complement are stable under these left translations. Thus the rational covariance holds everywhere.
+
+The exact real convolution identity in the source Wu_spec transfers through $L_h$: if $\beta(z)W_u(tz)$ is Bochner integrable and its integral equals $W_u(t)$, then
+
+$$
+\int_{G_\infty}\beta(z)\Phi_T(y(z,1))\,dz=\Phi_T(y)
+$$
+
+with absolute integrability. The finite decomposition remains fixed along this real integral, so bounded linearity of $L_h$ justifies passing it through the integral. Off the finite support the integrand is zero. Taking $\beta=X.ph$ establishes the reproduction clause of PhProps, together with the preceding measurability and covariance clauses.
+
+For the compact reproduction inequality, take the compactly supported real reproducing kernel $\alpha$ from WuReprod, with compact support contained in $\Omega_i\ni1$ and $|\alpha|\le a$. The previous identity with $\beta=\alpha$ gives
+
+$$
+|\Phi_T(y)|\le a\int_{\Omega_i}|\Phi_T(y(z,1))|\,dz.
+$$
+
+Right level covariance preserves absolute value, and $\mu_f(K_2)>0$ is finite. Tonelli gives
+
+$$
+\int_{\Omega_i\times K_2}|\Phi_T(y\omega)|\,d\omega
+=\mu_f(K_2)\int_{\Omega_i}|\Phi_T(y(z,1))|\,dz.
+$$
+
+Thus, with $\Omega_0=\Omega_i\times K_2$,
+
+$$
+|\Phi_T(y)|\le\frac{a}{\mu_f(K_2)}
+\int_{\Omega_0}|\Phi_T(y\omega)|\,d\omega .
+$$
+
+Both the coefficient and $\Omega_0$ are independent of $T$ and $y$. Every larger compact averaging set preserves the bound. This is PhReprod and the local averaging condition in IsFoldDatum.
+
+The IUnfold implication of #704 and #706 now has its previously missing PhWellDef premise. Within the established WuWeighted scope, for every column, compact $\Omega$ and measurable rational stabilizer fundamental domain $F_S$, it yields
+
+$$
+\int_{F_S}\mathrm{mult}(\Gamma,\Omega,y)|\Phi_T(y)|\,dy<\infty .
+$$
+
+The Borel fundamental domain constructed in #706 supplies the existence clause. These statements establish the actual source FoldOK under WuDecay and the prescribed HidaSetting witnesses. In the scope of #702 and #691 the weighted and compact reproduction hypotheses have the conventional reconstruction already described. Neither the full automorphic Hilbert-space inclusion InHH nor uniformity over the global arithmetic family follows merely from FoldOK; the summation and convolution-projector passage still need to be established.
+
+**Present mathematical boundary:** `RH_A26_FOLDED_SERIES_IN_HH_AND_UNIFORM_BOUNDS_OPEN`. LevelSubgroupCharacter, LevelSubgroupNormalized, KsetSplit, PsiDd, UnipotentConjugateInLevel, LevelDec, PhWellDef, PhProps and PhReprod reconstructed. FoldOK established under WuDecay and the prescribed HidaSetting witnesses, with weighted integrability and compact reproduction in the scope of #702/#691. Next reconstruct Pser absolute convergence and L2 passage, automorphic Hilbert-space inclusion InHH and its convolution projectors, then uniform global arithmetic estimates. No independent certification or fresh original Lean replay.
 
 
 
