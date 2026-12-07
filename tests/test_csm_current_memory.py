@@ -29,7 +29,7 @@ class CurrentMemoryTests(unittest.TestCase):
             exact=F(1,2)/s+F(1,2)/(s+2)
             bounds,memory=z.resolvent(a,b,c,s)
             self.assertEqual(bounds,(exact,exact))
-            self.assertEqual(memory,(1/(s+1),)*2)
+            self.assertEqual(memory,(F(1)/(s+1),)*2)
     def test_three_atom(self):
         atoms=[F(1,4),F(2),F(9)];p=[F(1,4),F(1,2),F(1,4)]
         a,b,c=[sum(w*x**j for w,x in zip(p,atoms)) for j in (1,2,3)]
