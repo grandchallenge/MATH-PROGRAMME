@@ -330,3 +330,34 @@ for k,s in enumerate(range(3,8)):
     p += [txt(120+k*82,401,s,18,INK,"middle")]
 p += [txt(28,146,"Context",16,MUTED),txt(28,165,"gates j",16,MUTED),txt(284,428,"Data-bearing gates s",18,MUTED,"middle"),txt(520,170,"×  Excluded",18,INK),txt(520,206,"?  Not excluded",18,INK),txt(520,242,"✓  Attained",18,TEAL,weight="700"),txt(520,275,"At s = 4:",18,MUTED),txt(520,302,"j ≥ 2",25,TEAL,serif=True),line(24,451,736,451),txt(28,484,"One actual history must satisfy both inequalities.",22,INK,serif=True),txt(28,510,"Passing a necessary bound does not certify a circuit.",17,MUTED)]
 write("23-necessary-continuation","23","Joint private acquisition",533,"Integer budget grid for two blocks. Necessary s>=4 and 2s+j>=10. The point s=4,j=2 is realized; other nonexcluded points are not claimed attainable.",p)
+
+# XXIV: literal row Gram incidence from the two exact indexed tables.
+A=[i|(g<<2)|(d<<3)|((i^j)<<4) for d,g,ii,jj in [(0,0,range(3),range(3)),(1,0,range(2),range(3)),(1,1,[0],[0])] for i in ii for j in jj]
+B=[(x&3)|(x&12)|((x&3)<<4 if x&4 else 0) for x in range(16)]
+def k2(z):
+    u,v,p,q=(z>>i&1 for i in range(4));return ((u&v)^p)&q
+T0=[sum(k2(x^y)<<y for y in range(16)) for x in range(16)]
+T1=[sum(((a&b).bit_count()&1)<<j for j,b in enumerate(B)) for a in A]
+p=[txt(28,78,"Same ranks, different acquisition",26,serif=True),txt(28,105,"Both: real rank 10 · centered binary rank 6",18,MUTED)]
+for ox,label,rows,cost,count in [(36,"Canonical T₀",T0,2,48),(414,"Obstructed T₁",T1,3,30)]:
+    p += [txt(ox+144,144,label,22,INK,"middle",serif=True)]
+    actual=0
+    for i in range(16):
+        for j in range(16):
+            on=i!=j and (rows[i]^rows[j]).bit_count()!=8
+            actual+=on and i<j
+            p += [rect(ox+j*18,160+i*18,16,16,RULE if i==j else (TEAL if on else WHITE),TEAL if on else RULE,1)]
+    assert actual==count
+    p += [txt(ox+144,479,f"{count} correlated pairs",20,INK,"middle"),txt(ox+144,512,f"Exact cost: {cost} mixed gates",20,TEAL,"middle",weight="700")]
+p += [line(380,130,380,524),line(24,535,736,535),rect(28,550,16,16,TEAL,TEAL,1),txt(53,563,"Nonzero inner product",16,MUTED),rect(280,550,16,16,WHITE,RULE,1),txt(305,563,"Orthogonal",16,MUTED),rect(530,550,16,16,RULE,RULE,1),txt(555,563,"Diagonal",16,MUTED)]
+write("24-indexed-rigidity","24","Indexed relationship geometry",586,"Literal sign-row Gram incidence. Canonical has 48 correlated unordered distinct pairs; obstructed has 30. Both have real rank ten and binary centered rank six; exact mixed costs two and three.",p)
+
+# XXV: exact pair packing, with a distinct conditional localization schematic.
+p=[txt(28,78,"Independent obstructions can share a gate",25,serif=True),txt(28,105,"Two copies of G₁: exact individual cost 2 each.",18,MUTED)]
+for x,label in [(28,"First target"),(400,"Second target")]:
+    p += [rect(x,127,332,78,WHITE,RULE,4),txt(x+166,154,label,20,INK,"middle",serif=True),txt(x+166,182,"1 baseline + 1 extra mixed gate",17,MUTED,"middle")]
+p += [line(194,205,380,246,TEAL,1.6,True),line(566,205,380,246,TEAL,1.6,True),rect(133,246,494,99,PALE,TEAL,4),txt(380,272,"Pack the two extra products",23,INK,"middle",serif=True),txt(380,305,"ab + cd = (a+d)(c+b) + ac + bd",22,INK,"middle",serif=True),txt(380,330,"Two baseline gates + one shared gate = 3",18,TEAL,"middle",weight="700"),line(24,366,736,366),txt(28,400,"A different contract can force additivity",24,INK,serif=True)]
+for x,label in [(28,"Block A"),(407,"Block B")]:
+    p += [rect(x,420,325,76,WHITE,RULE,4),txt(x+162,446,label,20,INK,"middle"),txt(x+162,476,"Independent local feature bank",16,MUTED,"middle")]
+p += [txt(380,531,"If u, q, uq are retained and u, q are independent,",19,INK,"middle"),txt(380,558,"they must lie in the same block.",22,TEAL,"middle",serif=True),txt(380,590,"Rank-tight selector kernels only; arbitrary feedback remains open.",17,MUTED,"middle")]
+write("25-direct-sum-packing","25","Packing versus localization",614,"Exact cost example: two independent G1 targets each need two mixed gates, while their sum needs three. A separate schematic illustrates the product-localization condition for rank-tight selector kernels. Local products are uncharged.",p)
