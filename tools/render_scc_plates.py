@@ -382,3 +382,23 @@ p += [line(380,128,380,461),line(24,475,736,475),
       txt(28,538,"The same depth and feedback rank do not determine capacity.",18,MUTED)]
 write("26-dependency-forest","26","Actual dependency geometry",565,
       "Literal rooted dependency trees on seven vertices, with parent lists -1,0,0,1,1,2,4 and -1,0,0,1,1,2,5. Both have depth counts 1,2,3,1 and feedback rank four. The exact all-mask formal Walsh support maxima are 2560 and 2848.",p)
+
+# XXVII: a schematic shared quotient and the complete balanced split profiles.
+p=[txt(28,78,"Hidden directions can be reused",26,serif=True),
+   txt(28,105,"Independent coefficient slots need not remain independent in a quotient.",17,MUTED)]
+for i,x in enumerate((44,286,528)):
+    p += [rect(x,131,188,57,WHITE,RULE,4),txt(x+94,165,f"Branch {i+1}",21,INK,"middle"),
+          line(x+94,188,380,231,TEAL,1.5,True)]
+p += [rect(199,231,362,70,PALE,TEAL,4),txt(380,259,"One hidden quotient direction",20,INK,"middle"),
+      txt(380,284,"Separate ranks: 3 · Joint rank: 1 · Overlap: 2",16,TEAL,"middle",weight="700"),
+      line(24,321,736,321),txt(28,353,"Obstructed base: exact balanced split profiles",23,INK,serif=True),
+      txt(28,388,"Branch dimensions",17,MUTED),
+      txt(456,388,"Row masks",17,MUTED,"end"),txt(706,388,"Column masks",17,MUTED,"end")]
+for i,(a,b,row,col) in enumerate(((2,2,8,48),(2,3,0,2),(3,2,0,2))):
+    y=403+46*i
+    p += [rect(24,y,712,40,PALE if i==0 else WHITE,RULE,3),
+          txt(48,y+27,f"({a}, {b})",21,INK),
+          txt(456,y+27,row,21,INK,"end"),txt(706,y+27,col,21,TEAL,"end")]
+p += [txt(28,571,"Both column branches nonzero: total dimension at most five.",18,MUTED)]
+write("27-hidden-selector","27","Quotient reuse and split rigidity",600,
+      "Schematic of three independent branch directions projecting onto one common quotient direction, so overlap is two. Literal balanced split profiles for the obstructed base: row counts 8,0,0 and column counts 48,2,2 at dimension pairs (2,2),(2,3),(3,2).",p)

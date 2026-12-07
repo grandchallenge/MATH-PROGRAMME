@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 13 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 14 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -1319,6 +1319,114 @@ The [technical proof](https://github.com/grandchallenge/MATHSOLVE/blob/0be1111bc
 **Reader's reconstruction:** calculate the capacity pair for a leaf and then a node with one leaf child. Compute both trees in Plate XXVI from the leaves back to the root. Identify exactly where the two recursions differ, despite matching layer counts. Then explain why one merger of two independently acquired derivative banks does not constitute the acquisition of all the individual tensor directions separately.
 
 
+## VII-P. When a composition hides its own factors
+
+!!! info "Result status and theorem spine"
+    **Support:** exact author-derived linear-algebra arguments, complete finite certificates on the specified base banks, and bounded replay of actual selector kernels.
+
+    **Boundary:** rank-loss acquisition law for independent selector kernels, with an exact lower bound for feedback rank at most one. Interacting higher-rank feedback remains open; no independent certification or unrestricted superlinear lower bound.
+
+    **Spine:** disjoint supports → local split capacity → common quotient loss → shared hidden directions → cross-side rigidity.
+
+### Localization without seeing the selector
+
+In VII-N the rank-tightness hypothesis ensured that every factor in a common selector kernel belonged to the target's feature bank. But a cheap realization may contain hidden factors. We cannot presume that a selector $q$ is itself visible in that bank.
+
+There is a stronger elementary obstruction. Suppose $V$ is a direct sum of local function spaces on independent blocks, each anchored at zero. If nonzero functions $a,b\in V$ have disjoint supports, then both belong to a single common block.
+
+Indeed, restrict to one block at a time. Writing $a=\sum_i a_i$ and $b=\sum_i b_i$ gives $a_i b_i=0$. Restricting to two blocks then gives $a_i b_j+b_i a_j=0$. Choose a point where a nonzero $a_i$ is one. There $b_i$ is zero, forcing all other $b_j$ to vanish. Since $b$ is nonzero, the same argument applied to it forces all other $a_j$ to vanish.
+
+In particular, if both $u$ and $qu$ belong to $V$ and are independent, the two nonzero functions $(1+q)u$ and $qu$ have disjoint support. The selector need not belong to $V$. The localization conclusion still holds.
+
+For a local bank $V_i$, define its split capacity
+
+$$
+\beta(V_i)=\max_q\min\left\{
+\dim\{v\in V_i:vq=0\},
+\dim\{v\in V_i:v(1+q)=0\}
+\right\}.
+$$
+
+The maximum ranges over all binary masks on that block, not just over available functions. It measures how large two subspaces with disjoint support can be simultaneously. If both halves of such a split are nonzero in the direct sum, the proof above places them in one common block.
+
+### Exact small certificates, with a scalable consequence
+
+Recall the canonical and obstructed tables $T_0,T_1$ from VII-M. Each centered row and column bank has dimension six, represented by 64 truth functions on 16 points. All 32,768 masks vanishing at the reference point can be checked exactly for each bank. The anchor value has no effect on supports.
+
+For both tables the split capacity is two. For the obstructed row bank, the only split profile with both dimensions at least two is $(2,2)$, occurring for eight masks. In its column bank the only such profiles are $(2,2),(2,3),(3,2)$, with respective counts 48, 2, 2. More generally, whenever both column halves are nonzero their total dimension is at most five.
+
+This is a complete finite certificate on the specified local functions. The consequences for arbitrarily many independent copies follow by the localization proof, not by extrapolating a finite experiment.
+
+### The accounting law for hidden factors
+
+Use the independent selector kernels of VII-N. There are $h$ selectors, $r_j$ source pairs feeding selector $j$, and $r=\sum_j r_j$. With $s$ mixed gates, the formal centered expansion has $R=2s+2r$ factor slots. Actual local maps may collapse any of these slots.
+
+Let $C$ be the span of the column coefficient vectors in the formal coefficient space $\mathbb F_2^R$, and let $M$ evaluate a coefficient vector as a row function. The actual target row bank is precisely $M(C)$, of dimension $v$. Define $e=\mathrm{codim}\,C$ and $\delta=R-v$. Rank-nullity gives
+
+$$
+\delta=e+\dim(\ker M\cap C).
+$$
+
+For each selector group change the source-product slots to the two branches $(1+q_j)u$ and $q_j u$. Each branch has a formal coefficient subspace of dimension $2r_j$. The branch's visible part is its intersection with $C$, evaluated by $M$. Its lost dimension is exactly the sum of its projection into the hidden quotient and its evaluation kernel.
+
+Choose the branch $S_j$ with smaller visible dimension. Since the two evaluated branches are disjoint in support, that dimension is at most two. Put $\pi:\mathbb F_2^R\to\mathbb F_2^R/C$ and define the overlap
+
+$$
+\Omega=\sum_j\dim\pi(S_j)-\dim\pi\left(\sum_jS_j\right).
+$$
+
+The source coefficient spaces are independent before evaluation, so their evaluation kernels can be charged without duplication. Their quotient projections need not be independent. The overlap measures exactly this reuse of hidden directions.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/27-hidden-selector.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/27-hidden-selector.svg" alt="Three formally independent branch directions project onto the same one-dimensional hidden quotient. Their separate ranks sum to three, their joint rank is one, and the overlap is two. A separate exact profile table gives obstructed row split dimensions two and two, and column dimensions two and two, two and three, three and two."></a>
+  <figcaption><strong>Plate XXVII.</strong> A schematic of the exact quotient accounting identity, together with literal split profiles of the obstructed base. The repeated hidden direction cannot be charged as three independent acquisitions.</figcaption>
+</figure>
+
+Counting the losses of the selected branches gives
+
+$$
+2r-2h\leq\delta+\Omega,
+\qquad v\leq2s+2h+\Omega.
+$$
+
+For a sum of $b$ independent base tables, $v=6b$, so
+
+$$
+s\geq3b-h-\Omega/2.
+$$
+
+This holds under arbitrary rank loss within the specified selector-kernel contract. The overlap is a property of the actual factorization, not an independently established target demand. It cannot be set to zero without proof.
+
+### Cross-side rigidity at feedback rank one
+
+A minimal history with just one independent feedback direction reduces to a single selector kernel. Its unique feedback vector is a sum of source products; chronology makes each of those products feedback-free. The remaining products use only that common sum. Expanding them and choosing a symplectic pair for their nonzero linear multiplier gives the single-selector form of VII-N, up to local output corrections.
+
+With one selector, the hidden overlap is necessarily zero, so every realization of a sum of $b$ base tables in this sector needs at least $3b-1$ mixed gates. This is attained if at least one component is canonical: compute that component with two gates and every other component using three depth-one gates.
+
+For obstructed components alone, even that saving is impossible. Suppose a realization used $3b-1$ gates. Then the total rank loss would be $\delta=2r-2$. If $r=1$, there is no rank loss and the five-feature certificate of VII-N excludes the kernel.
+
+If $r\geq2$, each visible row branch has dimension at least two, since a branch cannot lose more than the total deficit. The obstructed row split certificate forces both dimensions to be exactly two. Each branch therefore exhausts the whole rank deficit, including the evaluation kernel inside $C$. The two formal branch spaces are disjoint, so this kernel must be zero.
+
+It follows that the entire evaluated column-slot bank has the actual target rank. Every column feature is now visible, even though the original row-side factors could be hidden. The two full column branch spaces together retain at least $4r-\delta=2r+2$ dimensions, each having dimension at least two. They must localize to one common column block. But its disjoint-support dimension sum is at most five, whereas $2r+2\geq6$. This is a contradiction.
+
+Thus for any number of obstructed components,
+
+$$
+C_{\mathrm{mixed},\,\mathrm{feedback\ rank}\leq1}
+\left(\bigoplus_{i=1}^{b}T_1\right)=3b.
+$$
+
+The upper bound uses independent depth-one rank pairings; the lower bound permits arbitrary local maps and rank loss. The result is not an unrestricted direct-sum theorem. For two obstructed blocks the unrestricted optimum remains between five and six gates. A five-gate history, if it exists, necessarily has at least two independent feedback directions.
+
+### What remains to be acquired?
+
+The split profiles give an independently checkable target obstruction. The quotient law identifies a precise way in which several selectors could share hidden directions. The next task is to determine whether interacting feedback can use that overlap to bypass the cross-side obstruction, or whether its own acquisition requires additional gates.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/2852bdff244468c00fd5dc29dee9e4c0780d2b78/research/SCC-001/HIDDEN_SELECTOR_ACQUISITION.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/2852bdff244468c00fd5dc29dee9e4c0780d2b78/research/SCC-001/hidden_selector_replay.py) establish the theorem and its scope. Checks include 131,072 selector masks, 12,132 localization pairs, 1,200 abstract factorizations and 320 actual selector kernels with rank loss. The 22,639 point identities are exact. The proof for arbitrary numbers of blocks is algebraic, not an extrapolation from those fixtures.
+
+**Reader's reconstruction:** take the two branch subspaces of one selector and suppose each loses the entire deficit. Show that their evaluation kernels must coincide with the global evaluation kernel inside $C$. Use disjointness of the formal slots to force that kernel to vanish. Explain why this forces visibility on the opposite side rather than visibility of every row-side feature.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -1343,7 +1451,8 @@ The [technical proof](https://github.com/grandchallenge/MATHSOLVE/blob/0be1111bc
 | Direct-sum packing and localization | Author proof; complete finite base certificate and exact regression | Universal additivity false; conditional additivity; rank-loss embeddings open |
 | Cubic quotient transport and three-slope gate planes | Author proof; exact replay | Four-gate single-output lower bound, robust error floor; descendant synchronization and superlinear demand open |
 | Exact derivative-bank transport and graph capacity | Author proof; exact regression | Tensor merger excludes bounded log-rank charge; actual forest-deletion profile, explicit linear demand |
-| Explicit unrestricted single-target acquisition law | Open | Requires target-forced compositional kernel demand |
+| Hidden selector rank loss | Author proof; complete finite base certificates | Exact overlap charge; obstructed direct sums cannot save gates at feedback rank at most one |
+| Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
 
@@ -1353,7 +1462,7 @@ These are bounded exact truth-table regressions, not formal proofs of the univer
 
 Start with Plates I and II; reconstruct the four-variable histogram in Plate III by listing the sixteen square-free monomials. Then verify the identity in Plate V and test what changes if the extra variables in Plate VII cease to be independent. A contributor can replay the exact finite fixtures with Node.js, without installing third-party packages.
 
-The next executable research step is to derive a target-forced compositional kernel charge for interacting feedback, testing against the exact derivative-bank merger, forest capacities, selector saturation and interpolation counterfamilies. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
+The next executable research step is to bound hidden quotient overlap and classify the two-feedback sector, testing the five-gate two-block obstruction before extending to arbitrary interacting feedback. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
 
 !!! info "Research surface authority"
     **LIVE:** [SCC-001 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309).
