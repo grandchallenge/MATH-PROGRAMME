@@ -7,7 +7,7 @@ hide:
 
 !!! info "Research surface authority"
     **LIVE:** [HC-001 tracker #65](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65).  
-    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/59d82dfa88bad9ae97b8786415c748e3ecea48a2/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
+    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/97d6dc5707edc7d3f7a32f20997429dc28dd1e48/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
     **EXPOSITION:** this guide explains the admitted internal research and its limitations. It is not a certification or claim of a new Hodge case.
 
 ## 1. Status and reader orientation
@@ -16,11 +16,11 @@ hide:
 | --- | --- |
 | General rational Hodge conjecture | Open |
 | Restricted research target | HC-R021-A8-CM4-C2: Hodge-generic codimension-two classes in a specified degree-four CM/Weil abelian-eightfold deformation component |
-| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test and L023 evaluates it: rank 22 for the general-position Serre family. L024 constructs a different intrinsic monad; L025 proves the incident-residue obstruction for the stated split monad family. L026/L027 identify the coupled residue criterion. L028 realizes it on a split geometric control; L029 excludes a stable ambient-restriction mechanism under stated hypotheses. L030–L032 give a relational extension calculus, an actual intrinsic single-direction control on genuine RM with nonzero conormal boundary, and the two-level line-family obstruction. L033 forces the reverse morphisms into a trace radical, and L034 realizes the exact target character at the prescribed parameter using nonsplit simple graded constituents, but excludes every nonzero contracted Hamiltonian direction in that family. L035/L036 realize actual compatible nonzero radical maps, including at the exact target character, but prove that their common two-step factorization prevents simultaneous partial operators. L037/L038 reduce arbitrary ordered normal-line towers to an exact finite operator algebra and exclude two independent Hamiltonian directions at every depth. L039/L040 test genuinely non-scalar cotangent and tangent graded bundles; invariant generators and the exterior cup relation exclude the specified extensions, including arbitrary multiplicities in the cotangent–tangent orientation. L041 establishes a constant-rank paired Hamiltonian category; L042 excludes a concrete nonambient quotient-data modification; L043 realizes an actual simple nonsplit two-operator object with zero positive-degree Chern character. |
-| Support class | Internal Solve geometric proofs L012–L043, with exact finite arithmetic companions; not MATHCERT-certified |
+| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test and L023 evaluates it: rank 22 for the general-position Serre family. L024 constructs a different intrinsic monad; L025 proves the incident-residue obstruction for the stated split monad family. L026/L027 identify the coupled residue criterion. L028 realizes it on a split geometric control; L029 excludes a stable ambient-restriction mechanism under stated hypotheses. L030–L032 give a relational extension calculus, an actual intrinsic single-direction control on genuine RM with nonzero conormal boundary, and the two-level line-family obstruction. L033 forces the reverse morphisms into a trace radical, and L034 realizes the exact target character at the prescribed parameter using nonsplit simple graded constituents, but excludes every nonzero contracted Hamiltonian direction in that family. L035/L036 realize actual compatible nonzero radical maps, including at the exact target character, but prove that their common two-step factorization prevents simultaneous partial operators. L037/L038 reduce arbitrary ordered normal-line towers to an exact finite operator algebra and exclude two independent Hamiltonian directions at every depth. L039/L040 test genuinely non-scalar cotangent and tangent graded bundles; invariant generators and the exterior cup relation exclude the specified extensions, including arbitrary multiplicities in the cotangent–tangent orientation. L041 establishes a constant-rank paired Hamiltonian category; L042 excludes a concrete nonambient quotient-data modification; L043 realizes an actual simple nonsplit two-operator object with zero positive-degree Chern character. L044/L045 realize an actual simple paired object with nonzero second Chern character and the exact secant character on an irrational RM product comparison, not the fixed Jacobian; ordinary line-summand obstructions remain. |
+| Support class | Internal Solve geometric proofs L012–L045, with exact finite arithmetic companions; not MATHCERT-certified |
 | Not claimed | Both mixed vanishing relations, rank 20, integral marked-moduli identification, all-orders transport, or a new Hodge case |
 | Foundation | Classical complex projective algebraic geometry, characteristic zero, rational cohomology; actual cycles and locally free sheaves |
-| First executable step | Construct a simple paired-operator object with nonzero second Chern character; test actual operators and then the exact target and full characteristic classes |
+| First executable step | Replace the comparison's extra primitive divisor classes by intrinsic higher-rank characteristic geometry on the prescribed Jacobian; test the full characteristic relations |
 
 ## Reader entry and prerequisites
 
@@ -893,6 +893,82 @@ These are two actual determinant-preserving partial operators on the same nonspl
 
 This realizes an actual nonsplit two-operator object on the genuine RM divisor, with a single common geometry and irreducible paired-operator action. It is not the target: its positive-degree Chern character vanishes, and its actual Atiyah class and both residue classes are zero because the underlying bundle carries a flat connection. Merely obtaining both operators, or even a simple object for them, does not produce the nonzero characteristic data. The next meaningful construction must produce a simple paired-operator object with nonzero second Chern character, for example by making a non-horizontal modification with the full viable boundary image and then solving the actual operator equations. Alternative geometry and Route G remain open. The [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/59d82dfa88bad9ae97b8786415c748e3ecea48a2/work_packages/HC_R021_P4_HAMILTONIAN_CATEGORY_REPLAY.py) checks the line-contraction kernel, minor identities, modification discriminant and tensor-span dimensions; it does not replace the continuum proofs.
 
+### Primitive RM geometry and an exact-character simple paired control (L044/L045)
+
+The preceding objective is achievable on a special comparison fourfold with irrational RM eigenspaces, using additional algebraic divisor classes. The distinction from the prescribed genus-four Jacobian is essential: this is a positive comparison construction, not a new Hodge case or a transfer of the target to another moduli component.
+
+**The geometric resource.** The exact line-contraction formula of L041 is also sufficient for the two actual line partial operators: the first Chern coefficient matrix must be block diagonal and trace zero within each RM block. A nonzero rational algebraic divisor class $B$ satisfying these conditions is primitive against the polarization on the threefold. The Hodge index theorem gives a strictly negative pairing of its square with the polarization, so the line has nonzero second Chern character and is a simple paired object. This is not an ordinary flat connection on the line. On a source whose rational divisor classes are all block-scalar, this mechanism is unavailable.
+
+Choose a complex elliptic curve $E$ and the comparison $X_0=E^2_+\times E^2_-$. Let $P=P_+\otimes P_-$ be its product principal line and $D=c_1(P)$; each factor line is a product of two degree-one lines. The signs label the rational product factors, not the RM eigenspaces. Use the symmetric integral matrix and automorphism
+
+$$
+F=\begin{pmatrix}2&1\\1&1\end{pmatrix},
+\qquad f=\mathrm{diag}(F,F).
+$$
+
+Its polynomial is $z^2-3z+1$. Each eigenplane has complex dimension two, and neither is rational in the period lattice. Let $\lambda>1$ be the larger eigenvalue, $a=\lambda^{-4}$, $b=\lambda^4$. Then $H=(f^{-2})^*D=aD_1+bD_2$ with $ab=1$ and $a+b=47$. This is the relative secant normalization used earlier, now on the comparison. The Galois-conjugate spectral projectors and positivity used in L041 still apply; irrationality does not require the ambient abelian variety to be simple.
+
+Take the actual lines
+
+$$
+M_0=P_+\otimes P_-^{-1},\qquad
+M_1=(f^{-1})^*M_0,
+\qquad B_i=c_1(M_i).
+$$
+
+In each RM plane $B_0$ has diagonal entries $(1,-1)$. For $B_1$ they are $(\sqrt a,-\sqrt a)$ and $(\sqrt b,-\sqrt b)$ in the two planes. Thus both are trace zero and furnish actual line operator pairs. The square of a primitive diagonal block is minus its squared weight times the polarization block square. The product of two distinct primitive blocks is killed on multiplication by either corresponding polarization block. Consequently, as full rational cohomology classes rather than individual intersection numbers,
+
+$$
+DB_0^2=-D^3/3,\qquad DB_1^2=-H^3/3.
+$$
+
+This is the extra within-block geometry unavailable to the earlier scalar line constructions.
+
+**The exact character.** Fix any positive integer $q$. Lagrange's four-square theorem gives integers $m_j$, for four indices $j$, with $\sum_jm_j^2=4q$. Take even $k$ sufficiently large and a smooth connected divisor of class $S=kD$; its canonical line is $L=P^k|_Y$. Form the direct sum $V$ of sixteen actual lines
+
+$$
+M_{j,s,t}=(M_0^{k/2}\otimes M_1^{s m_j})^t|_Y,
+\qquad s,t\in\{1,-1\}.
+$$
+
+When $q$ is a square, use a single index with $m^2=q$ to get rank four instead. Tensor and dual rules provide actual determinant-preserving pairs $D_i$ on these sums. Opposite $t$ cancels all odd Chern components, while opposite $s$ cancels the cross term. With $r$ the rank, we get
+
+$$
+\mathrm{ch}_2(V)=rk^2B_0^2|_Y/8+rqB_1^2|_Y/2,
+$$
+
+and the two cohomology identities give
+
+$$
+i_*\mathrm{ch}_2(V)=-rS^3/24-rkqH^3/6.
+$$
+
+The half-normal twist has the even GRR multiplier $2\sinh(S/2)/S=1+S^2/24+\cdots$. Thus for $N=rk$ the supported sheaf has exactly the required numerical form
+
+$$
+\mathrm{ch}(i_*(V\otimes L^{1/2}))=N(D-qH^3/6).
+$$
+
+There is no square scaling of the prescribed integer parameter. Both contracted trace-free Atiyah classes vanish by the actual operator pairs; the induced pair also exists on the endomorphism bundle. The positive target discriminant pairings of L026 force both actual residues to be nonzero. Their Koszul boundaries agree by L027, and are individually zero since the bundle and its Atiyah class lift from the ambient fourfold. This is an actual compatible nonzero residue pair, not an assertion that the two full mixed characteristic classes vanish.
+
+**Simplicity in the paired-operator category.** The underlying bundle is an ordinary split sum of degree-zero lines. A holomorphic degree-zero subbundle must be a direct summand: put zero-slope Hermitian–Einstein metrics on the lines, and use the degree formula for a subbundle, in which the degree is minus the squared norm of its second fundamental form. Equality gives an orthogonal holomorphic splitting. Nonisomorphic degree-zero lines have no nonzero Hom, since an effective nonzero zero divisor would have positive degree. Hence such subbundles consist of constant subspaces of the isotypic multiplicity spaces. The base line operators agree on repeated types and preserve all such subspaces.
+
+We can change the actual pair without changing its characteristic classes. At a chosen point $y$, connect the labelled summands by bidirectional edges between all distinct vertices with equal $t$, and between $(j,s,t)$ and $(j,-s,-t)$. This graph is connected. Each equal-sign edge has twisted Hom line obtained by restriction of $P^k\otimes M_1^e$ for one of finitely many exponents $e$ independent of $k$; these are globally generated for large $k$. Across the other edges the line is $P^k\otimes M_0^{\pm k}=P_\pm^{2k}$, globally generated because its elliptic factors have degree at least two. Hence the edges correspond to actual twisted bundle morphisms nonzero at $y$.
+
+Choose a trace-zero diagonal correction $A$ with distinct eigenvalues at $y$, by multiplying a constant matrix by a section of $L$ nonzero there. Choose a trace-free off-diagonal correction $C$ with sections that are nonzero at $y$ on every directed edge and zero elsewhere. Define
+
+$$
+\nabla_1=D_1+A,\qquad \nabla_2=D_2+C.
+$$
+
+Any horizontal subobject is locally free by L041 and has degree zero. The base operators preserve it, so its fiber at $y$ would be invariant under both corrections. The diagonal correction forces a coordinate subset, and the connected off-diagonal graph forces a nonempty invariant subset to contain all vertices. Thus there is no proper nonzero horizontal subobject. The pair is simple in the paired-operator category, with nonzero second Chern character and exact supported secant character. This does not make the underlying bundle simple as a holomorphic bundle.
+
+**The remaining obstruction.** The comparison is a product with decomposable principal polarization, not the fixed Jacobian. The additional rational primitive divisor classes are not supplied on the fixed source. If that source has only block-scalar divisor classes, the line mechanism fails there. The parameter isogeny bridge L021 does not identify this comparison with the prescribed source.
+
+Even on the comparison the full characteristic action on the supported sheaf respects its underlying line-supported direct summands, regardless of the choice of operators. L017 says that six ordinary symmetric-block annihilators on such a summand would force its normalized divisor class to be block-scalar. Each normalized class here is nonzero and trace zero within the blocks, so this is impossible. At least one ordinary relation fails. Paired simplicity has not removed the underlying direct-summand obstruction; neither full mixed vanishing nor exact rank of the full obstruction is claimed.
+
+The [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/97d6dc5707edc7d3f7a32f20997429dc28dd1e48/work_packages/HC_R021_P4_PRIMITIVE_RM_REPLAY.py) checks both degree-six identities on all sixteen exterior entries and 256 integral-parameter and sixteen square-parameter character/connectivity fixtures. The continuum construction is proved separately. The new objective is to replace the comparison's extra primitive line classes with genuinely higher-rank characteristic geometry on the prescribed Jacobian, retaining actual paired operators and the exact character while removing the ordinary direct-summand obstruction. Alternative support and Route G remain open.
+
 ```text
 HC-R021: algebraic Weil component on the chosen deformation family
   -> Markman source and nonzero Weil projection           imported
@@ -924,7 +1000,9 @@ HC-R021: algebraic Weil component on the chosen deformation family
   -> L041: paired Hamiltonian category, constant rank     Solve
   -> L042: non-horizontal modification boundary test      Solve
   -> L043: simple nonsplit two-operator zero-Chern control Solve
-  -> simultaneous genuine RM target / Route G             OPEN
+  -> L044: primitive RM comparison line geometry           Solve
+  -> L045: exact-character simple paired comparison       Solve
+  -> simultaneous fixed-source target / Route G            OPEN
   -> all-orders transport or an adequate alternative      OPEN
   -> algebraic Weil class on the target component         OPEN
 ```
@@ -939,7 +1017,7 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 
 | Debt | Completion test |
 | --- | --- |
-| A3-MIX | L041–L043 establish the paired-operator category, reject a concrete nonambient modification and realize a simple zero-Chern control. Construct a simple object with nonzero second Chern character, then exact character and full mixed classes |
+| A3-MIX | L044/L045 realize exact-character simple paired geometry with nonzero second Chern character on a special irrational RM comparison. Fixed-source higher-rank primitive geometry and all eight characteristic relations remain open |
 | A3-SIMPLE | Negative for the constructed family by L020; supply a substitute only if the applicable transport theorem requires simplicity |
 | A3-CM-MARK | Pointwise rational comparison supplied by L021; integral marking and global family coverage not claimed |
 | A2 | Establish the all-orders stability needed for algebraicity transport after positive first-order evidence |
@@ -947,7 +1025,7 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 
 ## Trust quartet
 
-**Proved:** internally proved under the stated classical and source hypotheses: L012–L043, including the restricted constructions and the earlier six object-level lifts, nonsimplicity, rational-isogeny comparison, Serre and monad obstructions, coupled residue criterion, split-control realization, stable ambient RM exclusion, relative extension operator calculus, intrinsic one-direction control, two-level line-family exclusion, reverse trace radical, exact-character common-twist obstruction, compatible radical maps, the subquotient factorization obstruction, exact ordered tower calculus, all-depth Lie rigidity, the invariant-generator and cotangent–tangent exterior obstructions, the paired Hamiltonian category, non-horizontal modification bound and actual simple zero-Chern control. Checked: exact finite arithmetic and protected review/readback. Open: a different rank-20 object or separate equivariant route, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
+**Proved:** internally proved under the stated classical and source hypotheses: L012–L045, including the restricted constructions and the earlier six object-level lifts, nonsimplicity, rational-isogeny comparison, Serre and monad obstructions, coupled residue criterion, split-control realization, stable ambient RM exclusion, relative extension operator calculus, intrinsic one-direction control, two-level line-family exclusion, reverse trace radical, exact-character common-twist obstruction, compatible radical maps, the subquotient factorization obstruction, exact ordered tower calculus, all-depth Lie rigidity, the invariant-generator and cotangent–tangent exterior obstructions, the paired Hamiltonian category, non-horizontal modification bound and actual simple zero-Chern control, primitive RM line criterion and exact-character simple paired comparison. Checked: exact finite arithmetic and protected review/readback. Open: a different rank-20 object or separate equivariant route, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
 
 ## Challenge ladder
 
@@ -957,14 +1035,16 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 | Exploration | Compute the trace of a commutator of finite matrices | Explain the exact contradiction over dual numbers when $c\ne0$ |
 | Fixture | Expand $D^2H,DH^2$ using the two blocks; replay the 122-piece example | Both rational coefficients agree, not merely a single degree |
 | Lemma candidate | Verify the normal determinant of an intersection of complementary divisors | Adjunction gives the required subcanonical condition |
-| Open direction | Construct simple paired-operator objects with nonzero second Chern character | Evaluate actual operator relations, modification boundary image where applicable, residues and full characteristic classes |
+| Open direction | Replace extra comparison divisor classes by higher-rank primitive geometry on the prescribed Jacobian | Evaluate actual operator relations, residues, exact character and all eight characteristic classes without the line-summand obstruction |
 | Certification path | Package a precise claim and its dependencies for independent MATHCERT evidence when justified | No status promotion from CI or finite computations |
 
 ## First executable step
 
-L041–L043 establish the paired Hamiltonian category, the actual boundary constraint on non-horizontal elementary transforms, and a simple nonsplit two-operator control with zero Chern data. Construct a simple paired-operator object with nonzero second Chern character. For a modification compute the full boundary image, not just dimension, and solve both actual operator equations. Then require the exact target character, actual residues, both full mixed and six ordinary relations. Other supports and the distinct equivariant route remain open. A positive first-order result would still require all-orders transport and family coverage.
+L044/L045 give an actual simple paired comparison with nonzero second Chern character, exact secant character and two nonzero residues with zero common boundary. The extra primitive divisor classes are not supplied on the fixed Jacobian, and the underlying line summands fail an ordinary characteristic relation. Replace these line classes by intrinsic higher-rank geometry on the prescribed source, retaining actual operators, exact character and residues, then require both full mixed and six ordinary relations. Other supports and the distinct equivariant route remain open. A positive first-order result would still require all-orders transport and family coverage.
 
 ## Bibliography and source audit
+
+- [L044/L045: primitive RM geometry and exact-character paired comparison](https://github.com/grandchallenge/MATHSOLVE/blob/97d6dc5707edc7d3f7a32f20997429dc28dd1e48/work_packages/HC_R021_P4_PRIMITIVE_RM_PAIRED_CONTROL.md); [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/97d6dc5707edc7d3f7a32f20997429dc28dd1e48/work_packages/HC_R021_P4_PRIMITIVE_RM_REPLAY.py). Classical arithmetic input: [Lagrange four-square theorem](https://mathworld.wolfram.com/LagrangesFour-SquareTheorem.html).
 
 - [L041–L043: Hamiltonian category, intrinsic modification test and simple paired-operator control](https://github.com/grandchallenge/MATHSOLVE/blob/59d82dfa88bad9ae97b8786415c748e3ecea48a2/work_packages/HC_R021_P4_HAMILTONIAN_CATEGORY_MODIFICATIONS.md); [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/59d82dfa88bad9ae97b8786415c748e3ecea48a2/work_packages/HC_R021_P4_HAMILTONIAN_CATEGORY_REPLAY.py). Classical Tannaka reconstruction: [Deligne–Milne, Tannakian Categories](https://www.jmilne.org/math/xnotes/tc.html), LNM 900 (1982), Theorem 2.11.
 
@@ -996,6 +1076,6 @@ L041–L043 establish the paired Hamiltonian category, the actual boundary const
 - [Arbitrary-multiplicity local obstruction L014](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_MULTIPLICITY_TRACE_OBSTRUCTION.md), [smooth-divisor defect obstruction L015](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_DIVISOR_DEFECT_OBSTRUCTION.md).
 - Eyal Markman, [Secant sheaves on abelian n-folds with real multiplication and Weil classes on abelian 2n-folds with complex multiplication, v1](https://arxiv.org/abs/2509.23079v1), historical source lock; [v2](https://arxiv.org/abs/2509.23079v2), concordance for Question 11.2.2 and Example 11.2.7, Lemma 11.2.8.
 - E. Arrondo, *A home-made Hartshorne–Serre correspondence*, Rev. Mat. Complut. 20 (2007), 423–443; imported classical construction.
-- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/59d82dfa88bad9ae97b8786415c748e3ecea48a2/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/59d82dfa88bad9ae97b8786415c748e3ecea48a2/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7459202443).
+- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/97d6dc5707edc7d3f7a32f20997429dc28dd1e48/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/97d6dc5707edc7d3f7a32f20997429dc28dd1e48/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7473384971).
 
-**Reader's next move:** use the L041–L043 paired-operator category to target a simple object with nonzero second Chern character, then require the exact character, actual residue data, both operators and all eight full characteristic relations. Do not mistake an invariant Chern character for a deformable object.
+**Reader's next move:** use the L044/L045 primitive comparison to target genuine higher-rank characteristic data on the prescribed Jacobian, retaining the exact character, actual residue data, both operators and all eight full characteristic relations. Do not mistake an invariant Chern character for a deformable object.
