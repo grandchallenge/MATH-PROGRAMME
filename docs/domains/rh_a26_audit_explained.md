@@ -2753,7 +2753,51 @@ The source space HHX is the range of this composition, so $v_T$ belongs to HHX w
 
 We have now reconstructed the global inclusion with the exact source FoldOK and PhInt hypotheses, both available in the established #664/#691/#702/#708 scope with the specified setting witnesses. The mixed Gram identity above applies to the resulting columns and different words (enlarge the compact averaging witnesses using FoldOK). This is not yet a uniform Gram estimate, injectivity assertion, dimension equality or proof of the final global bounds.
 
-**Present mathematical boundary:** `RH_A26_UNIFORM_GRAM_ORBITAL_BOUNDS_OPEN`. PoincareSeriesFinite, PoincareSeriesMemLp, PoincareSeriesInner, FundBridge, PserMeas, PserRph, the two convolution fixing implications, InHH and PuLinear reconstructed in the established FoldOK/PhInt and specified setting scope. Next identify the diagonal block, bound nonidentity orbital pairings uniformly across the selected global family, and establish the finite column Gram comparison. No independent certification or fresh original Lean replay.
+## 74. Exact identity-cell Gram normalization
+
+The source-locked conventional reconstruction in [MATHFORGE #716](https://github.com/grandchallenge/MATHFORGE/pull/716) uses the supplied HidaSetting and Full data. All 29 source comparisons matched. It establishes the identity-cell part of the prescribed operator expansion, not FullExists or KExpansion.
+
+For an exact left fundamental domain $\Omega$ for a discrete rational subgroup of $N$, the set of $n\in N$ with $ny\in\Omega$ is itself a fundamental domain in $N$. Comparison of translated pieces by Haar invariance gives constant fibre mass $\mu_N(\Omega)$, positive and finite for the cocompact unipotent lattices on the diagonal.
+
+The frame identifies $H$ with the product of compact unitary groups. The supplied tensor inner-product and spanning identities give a unitary tensor-product identification of $V_\pi$. Local irreducibility implies product irreducibility by taking commuting operator blocks in one tensor factor at a time. With $d=\dim_{\mathbb C}V_\pi$, Schur averaging and the trace give
+
+$$
+\int_H \mathrm{rk1}(\pi(h)v,\pi(h)v)\,d\mu_H(h)
+=\frac{\mu_H(H)\|v\|^2}{d}I.
+$$
+
+The source quotient-measure identity and $\int\|W\|^2\,d\nu=1$ give rank-one operator integrability on finite-covolume domains. If $\gamma^{-1}\in N$,
+
+$$
+\mathrm{OO}(\Omega,\gamma)
+=\overline{\psi(\gamma^{-1})}
+\frac{\mu_N(\Omega)\mu_H(H)}{d}I.
+$$
+
+The conjugate comes from the second slot of the rank-one operator.
+
+**Trivial stabilizers.** A rational compact-unitary element satisfying the conjugated level condition preserves the full lattice on the positive-definite rational complement. Its isometry group is finite by boundedness of images of an integral basis. At either level prime the transported frame is integral with invertible Gram matrix modulo the prime. Orthogonal projection identifies the residual complement. The weight-vector flag gives a unitriangular action on the split component, with inverse transpose on its dual. The fixed frame is acted on trivially. Reduction is therefore unipotent. A torsion of order coprime to $p$ element in the principal congruence kernel of a DVR is trivial: writing $A=1+B$, the least valuation $l>0$ of the nonzero entries of $B$ is the valuation of $mB$ for $p\nmid m$, whereas the higher terms of $A^m-1$ have valuation at least $2l$. The order is thus a power of each of two distinct level primes, hence one. This proves the prescribed NeatKu condition.
+
+**Equal covolumes.** Put $U_h=N_f\cap(hx_u)K_2(hx_u)^{-1}$ and let $\Gamma_h$ be the real rational unipotent group satisfying this finite condition. The completion and level compatibility identify it with the column lattice stabilizer. For its positive finite covolume $F(h)$, rational density gives equality of relative indices, hence
+
+$$
+\frac{F(h)}{F(1)}
+=\frac{\mu_{N_f}(U_1)}{\mu_{N_f}(U_h)}.
+$$
+
+Since $U_h=hU_1h^{-1}$, this is a positive multiplicative character, invariant under rational $H(F)$ on the left by compact conjugation at infinity, and under the column level subgroup on the right. There are finitely many double classes. Its finite image must be trivial, so every column covolume equals that of $F_N$.
+
+**Identity blocks.** The identity flag condition places the same-word carrier in $S(F)$. Factor it into rational unipotent and compact-unitary components. A meeting with two columns forces them into the same double class; their indices coincide and NeatKu makes the compact-unitary component trivial. The carrier lies in the rational unipotent lattice automorphism group. All such carriers belong to the single identity double class, which exists by the identity isometry and row witnesses. Its stabilizer is the column unipotent lattice. The rational character product cancels the finite level character against the conjugated real inverse character. Thus with
+
+$$
+c_0(u)=\frac{\mu_f(K_2)\mu_N(F_N)\mu_H(H)}{d},
+$$
+
+the unique meeting diagonal block equals $I$ and all other blocks vanish. Only finitely many terms have nonzero blocks. This proves IdCellDiagC in the supplied Full scope.
+
+**Mixed words.** Conjugation by the unitriangular identity carrier preserves the simple-root character, since the first superdiagonal is additive under unitriangular multiplication. On the isotropic orthogonal quotient it induces a unitary identification of positive complements. The transported compact product representation differs from the prescribed representation for the other word only by inner conjugations. The source letter injection, positive letter separation and common base parameter imply distinct compact highest weights. There is no nonzero intertwiner, so the mixed compact rank-one average vanishes. This proves IdCellOffC with FundExists and OOIntAll retained. For infinite unipotent fibre mass, orbital norm integrability forces the product of vector norms to vanish almost everywhere for the quotient measure.
+
+**Present mathematical boundary:** `RH_A26_ORBITAL_SLAB_REGROUPING_AND_UNIFORM_BOUNDS_OPEN`. Identity-cell normalization and conditional mixed-word vanishing reconstructed in the supplied Full scope. Next establish slab regrouping, KExpansion, OOIntAll, amplitude invariance and the uniform nonidentity remainder. No independent replay or certification claimed.
 
 
 
