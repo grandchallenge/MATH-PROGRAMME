@@ -21,6 +21,8 @@ hide:
 
 ## Foundations of inquiry
 
+[Structural Proof-Seeking (SPS)](research/structural_proof_seeking.md) is the GCL method of discovering the structures and transformation laws that make mathematical conclusions demonstrable.
+
 <article class="dispatch-feature">
 <div class="dispatch-feature__text">
 <p class="home-kicker">Foundational essay · December 2026</p>
