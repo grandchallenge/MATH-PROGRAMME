@@ -28,8 +28,10 @@ def correlation(a,b,c,t,steps=256):
     if t<0:raise ValueError("nonnegative time")
     B=F(b)/a;p=a/B
     lo,_=exp_bounds(a*t,steps);_,hi=exp_bounds(B*t,steps)
-    # Jensen lower; Hermite interpolation upper (0,B,B).
-    return lo,1-p+p*hi
+    # First positive memory iterate; Jensen over the time simplex.
+    corr,_=exp_bounds((2*a+q)*t/3,steps)
+    # Hermite interpolation upper (0,B,B).
+    return lo+r*t*t*corr/2,1-p+p*hi
 
 def oracle(A):
     """Exact finite spectral moments of H=-G, normalized by variance.
