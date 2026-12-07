@@ -7,7 +7,7 @@
 
 ## 1. Status
 
-For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class), then [Section 12: canonical periods, the local class and the tame multiplier](#12-canonical-periods-the-local-class-and-the-tame-multiplier) and [Section 13: the ordinary center and the integral saturation test](#13-the-ordinary-center-and-the-integral-saturation-test), then [Section 14: residual localization for 53a1](#14-residual-localization-an-exact-cubic-field-proof-for-53a1) and [Section 15: direct integral Kato normalization and the primitive sign input](#15-direct-integral-kato-normalization-and-the-primitive-sign-input), then [Section 16: a finite-character residual witness](#16-a-finite-character-residual-witness-at-the-first-real-quadratic-layer) and [Section 17: auditing the actual integral comparison and Euler-system input](#17-auditing-the-actual-integral-comparison-and-euler-system-input), then [Section 18: a degree-four witness by a finite norm identity](#18-a-degree-four-witness-by-a-finite-norm-identity) and [Section 19: the degree-four witness on the original Euler-system tower](#19-the-degree-four-witness-on-the-original-euler-system-tower), then [Section 20: the actual integral period and local logarithm](#20-the-actual-integral-period-and-local-logarithm). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
+For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class), then [Section 12: canonical periods, the local class and the tame multiplier](#12-canonical-periods-the-local-class-and-the-tame-multiplier) and [Section 13: the ordinary center and the integral saturation test](#13-the-ordinary-center-and-the-integral-saturation-test), then [Section 14: residual localization for 53a1](#14-residual-localization-an-exact-cubic-field-proof-for-53a1) and [Section 15: direct integral Kato normalization and the primitive sign input](#15-direct-integral-kato-normalization-and-the-primitive-sign-input), then [Section 16: a finite-character residual witness](#16-a-finite-character-residual-witness-at-the-first-real-quadratic-layer) and [Section 17: auditing the actual integral comparison and Euler-system input](#17-auditing-the-actual-integral-comparison-and-euler-system-input), then [Section 18: a degree-four witness by a finite norm identity](#18-a-degree-four-witness-by-a-finite-norm-identity) and [Section 19: the degree-four witness on the original Euler-system tower](#19-the-degree-four-witness-on-the-original-euler-system-tower), then [Section 20: the actual integral period and local logarithm](#20-the-actual-integral-period-and-local-logarithm) and [Section 21: independent vanishing of the localized second cohomology](#21-independent-vanishing-of-the-localized-second-cohomology). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
 
 The Birch–Swinnerton-Dyer conjecture remains open. WP00–WP04 have normalized the source and statement lattice, built false-proof and theorem ledgers, audited computational/formal substrate, and selected restricted target `BSD-R2-A1`. That target remains unproved.
 
@@ -1330,3 +1330,86 @@ It is odd. An integral cohomology class divisible by 2 cannot have an odd integr
 The source packet does not prove the uniform R5 statement, certify the witness, or promote the historical operation. Continue via [MATHFORGE #239](https://github.com/grandchallenge/MATHFORGE/issues/239) and [MATHSOLVE #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
 
 Sources: [Kato (2004), §§4.7, 4.10, 5.5, 6.3, 8.3, 9.3, 12.5](https://www.numdam.org/item/AST_2004__295__117_0.pdf); [Berger (2003), pp100–101 and Proposition II.5](https://www.maths.tcd.ie/EMIS/journals/DMJDMV/vol-kato/berger.dm.pdf); [WP58A differential theorem](https://github.com/grandchallenge/MATHSOLVE/blob/bbeb4438da8ab82aefba94e3705d54b3f9677e0a/work_packages/BSD_R2_A1_WP58A_MODULAR_DIFFERENTIAL_2UNIT/01_MODULAR_DIFFERENTIAL_THEOREM.md).
+
+## 21. Independent vanishing of the localized second cohomology
+
+!!! info "Result status — 7 December 2026"
+    **Bounded internal theorem for 53a1.** [CURVE-52–54](https://github.com/grandchallenge/MATHSOLVE/pull/1502) proves that the ordinary global second Iwasawa cohomology of the elliptic Tate module vanishes at the height-one prime generated by 2. It uses the finite-layer residual localization theorem of Section 14 and standard Poitou–Tate duality, not the proposed Kato period or finite-character witness of Sections 16–20. The matching determinant lattice is consequently the entire localized first cohomology lattice. Actual nonvanishing of the specified analytic class and the broader BSD theorem remain separate.
+
+### A different route to the obstruction
+
+The preceding sections have sought a specific nonzero residual Kato class. If such a class is primitive in the ordinary first cohomology and belongs to the determinant image, the second cohomology must vanish at the relevant prime. But can we prove that vanishing without knowing the Kato class at all?
+
+For 53a1 the answer is yes. Section 14 established, by exact arithmetic in the residual cubic field, that localization at 2 is injective for every finite real cyclotomic layer. Poitou–Tate duality gives a way to turn this degree-one result into a degree-two result.
+
+Let $Q_n$ denote the degree $2^n$ number field layer, $V=E[2]$, and $S_n$ the places over 2, 53 and infinity. The Weil pairing identifies the residual representation with its Tate dual. Its global invariants are zero: the residual splitting field has group $S_3$, its only quadratic subfield is imaginary, and hence it is disjoint from the real abelian cyclotomic tower.
+
+Poitou–Tate identifies the kernel of degree-two localization with the dual of the kernel of degree-one localization for the Tate dual. The latter kernel is zero by Section 14. The last term of the finite-module Poitou–Tate sequence is the dual of global invariants, also zero. Thus localization is an isomorphism from global degree-two cohomology to the direct sum of its local degree-two groups.
+
+At real places complex conjugation acts as a transposition on the three nonzero two-torsion points. Its action on the two-dimensional residual module is the regular action of the group of order two. The real Tate cohomology is therefore zero in every degree. This is an explicit check at the prime 2, not a blanket assumption that real number fields have cohomological dimension two for all 2-primary representations.
+
+### The two local terms
+
+At each finite prime local Tate duality identifies degree-two cohomology with the dual of the invariant subspace of the Tate dual. Here the two relevant invariant spaces both have dimension one.
+
+At 2 the residual splitting extension is the quadratic field with square class -53. It is different from the first real cyclotomic quadratic extension, whose square class is 2. The procyclic tower has only one quadratic subextension, so these local fields remain disjoint. The residual local image is always the group of order two, with a one-dimensional fixed line.
+
+At 53 the residual inertia acts by a transposition, because the multiplicative reduction has minimal discriminant valuation one. Its subgroup of order two is normal in the local decomposition group. In $S_3$ the normalizer of a transposition subgroup is the subgroup itself, so the whole local image is again the group of order two. The cyclotomic tower is unramified at 53 and preserves this inertia image. Moreover 53 is 5 modulo 8, so its cyclotomic image generates the real procyclic group. There is exactly one prime above 53 at every layer.
+
+Consequently the two local groups and the global group have the following sizes at *every* layer.
+
+| Group | Dimension over the field with two elements |
+| --- | ---: |
+| Local degree two at 2 | 1 |
+| Local degree two at 53 | 1 |
+| Real Tate degree two | 0 |
+| Global degree two | 2 |
+
+More is true than a bound on dimensions. Corestriction on local degree-two cohomology is dual to restriction on local invariant vectors. Since the invariant lines do not change, the transition maps are isomorphisms. The single place above each prime is preserved by the cyclotomic action, which acts trivially on the one-dimensional spaces over the field with two elements.
+
+### From a finite calculation to the height-one theorem
+
+Let $\Lambda=\mathbb Z_2[[U]]$, where $U=[5]-1$. Its reduction modulo 2 is the formal power series ring $A=\mathbb F_2[[U]]$. Finite-layer Shapiro and the exact inverse limit identify residual degree-two Iwasawa cohomology with the compatible finite groups just computed. The possible derived-limit obstruction vanishes because the finite-layer degree-one groups are finite.
+
+The result is
+
+$$
+H^2_{\mathrm{Iw}}(V)\cong (A/(U))^2.
+$$
+
+Now use the exact sequence of coefficient modules obtained by multiplication by 2 on the actual integral Tate module. It gives an injection
+
+$$
+H^2_{\mathrm{Iw}}(T_2(E))/2H^2_{\mathrm{Iw}}(T_2(E))
+\hookrightarrow H^2_{\mathrm{Iw}}(V).
+$$
+
+Only injectivity is needed. Since $U$ annihilates the right hand side, it also annihilates the reduction of the integral second cohomology.
+
+Localize the Iwasawa ring at the height-one prime generated by 2. In this local ring $U$ is a unit, and the uniformizer is 2. The reduction of the localized second cohomology must be zero. Finite generation and Nakayama's lemma now give
+
+$$
+H^2_{\mathrm{Iw}}(T_2(E))_{(2)}=0.
+$$
+
+There is no assumption about a special value or a Kato class in this deduction. It is a fixed-curve algebraic theorem.
+
+### What this changes for the determinant problem
+
+Over the localized discrete valuation ring, protected WP60A-A1 identifies the ordinary determinant lattice with the zeroth Fitting ideal of second cohomology times the rank-one first cohomology lattice. The Fitting ideal of the zero module is the unit ideal. Thus the determinant lattice is the entire first cohomology lattice for the matching complex.
+
+The protected real-place determinant comparison contributes a unit factor, and its finite strict/Kummer control terms vanish after this localization. These comparisons remain explicit; the result does not identify the individual cohomology groups of every possible Selmer complex.
+
+The analytic question is now concentrated on whether the particular integral Kato class generates this free rank-one localized lattice. The order-three residual invariant argument of Section 15 proves that the reduction of ordinary first cohomology is torsion-free over $A$. Consequently the generator test is exactly nonvanishing modulo 2, detectable at a finite real cyclotomic layer. No separate positive second-cohomology length needs to be computed for this curve.
+
+This does not make an arbitrary integral class primitive. The finite-character witness of Sections 16–20 still needs the correct source normalization. Nor does the theorem establish a uniform statement for other curves or vanishing of every conventional Selmer Iwasawa invariant.
+
+### Evidence and next action
+
+The [exact arithmetic replay](https://github.com/grandchallenge/MATHSOLVE/blob/61d78540df7bf4942d0bf7bb9d6cda69fd09f731/work_packages/BSD_R5_CW_P2_CURVE/16_53A1_HEIGHT_ONE_H2_REPLAY.py) repeats the protected cubic-field localization certificate, checks the finite permutation action, normalizer and real Tate cohomology, and verifies the cyclotomic generator at layers through degree 4096. The all-layer statement follows from the valuation formula, not extrapolation from that finite check.
+
+**Proved:** localized ordinary second-cohomology vanishing and the matching determinant-lattice consequence. **Checked:** exact residual arithmetic and finite duality interfaces. **Open:** the actual normalized Kato class and broader BSD leading-term question. **External verification:** the applicable source and certification decisions; the internal theorem does not need a new reviewer identity to be developed or integrated.
+
+**First executable step:** investigate whether the residual localization criterion can be established for the other selected curves, while testing the actual Kato normalization for 53a1. Do not infer the other curves' local arithmetic from this one example.
+
+Sources: [Sharifi, Iwasawa Theory, Appendix A, Theorems A.0.3, A.0.6 and A.0.8](https://math.ucla.edu/~sharifi/notes/iwasawa-app-a.html); [protected CURVE-37–39 residual localization proof](https://github.com/grandchallenge/MATHSOLVE/blob/f49ea2a00c469d0c62c69fbe593c87f97cea09e4/work_packages/BSD_R5_CW_P2_CURVE/11_53A1_RESIDUAL_LOCALIZATION_TOWER.md); [CURVE-52–54 proof and replay](https://github.com/grandchallenge/MATHSOLVE/pull/1502). Continue through [MATHSOLVE #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
