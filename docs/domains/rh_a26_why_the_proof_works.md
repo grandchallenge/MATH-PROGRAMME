@@ -577,6 +577,40 @@ There is one more issue: an invariant function cannot simply be integrated over 
 
 The counting, covering and real section estimates are now reconstructed. Compact adelic reduction of the stabilizer is the remaining separate arithmetic premise for the unfolding argument. The constants obtained so far concern a fixed setting and its compact sets; the uniform global family bounds still require work.
 
+#### Why the rational stabilizer has compact adelic representatives
+
+[Forge #706](https://github.com/grandchallenge/MATHFORGE/pull/706) reconstructs the compact adelic reduction needed by the preceding unfolding estimate.
+
+There are two kinds of freedom inside the stabilizer. One consists of triangular unipotent transformations preserving the isotropic flag and acting trivially on its middle quotient. The other acts on the positive-definite complement of the hyperbolic pairs and the distinguished negative vector. These give the decomposition
+
+$$
+S=N\rtimes H.
+$$
+
+The decomposition is rational: the same linear algebra works at every place, including split and ramified finite places. At infinity the group $H$ is compact. But this alone does not give finitely many adelic classes.
+
+For $N$, use the finite exponential and logarithm of strictly triangular matrices. At each successive level of the triangular filtration the group law becomes addition. Rational coordinates are dense at the finite places, by the Chinese remainder theorem. At the real places, coordinates in a fixed integral lattice are instead discrete and have a compact parallelepiped of remainders. Clearing denominators in the finite exponential ensures that the rational real corrections respect the prescribed finite level. Thus we can first approximate the finite component, then reduce the resulting real component without losing control of the finite component.
+
+For $H$, associate to each finite adelic point a rational Hermitian lattice. Its underlying trace form is positive definite, integral after fixed rescaling, and has fixed covolume. Minkowski's second theorem gives bounded bases. There are only finitely many possible integral Gram matrices and integral matrices recording multiplication by the ring of integers in those bases. Recording the latter is essential: an isometry of trace forms need not by itself respect the number-field action. Together the two sets of data identify finitely many Hermitian lattice classes.
+
+Choose a compact open principal level $K_*$ inside the required conjugated level. Let $h_j$ represent the finitely many compact-unitary classes, and let $C_N$ be a compact set of real unipotent remainders. Then a suitable compact set is
+
+$$
+C_S=(C_N H_\infty)\times
+\left(K_*\bigcup_j h_jK_*\right).
+$$
+
+To reduce an adelic stabilizer point, first remove its rational compact-unitary representative, then approximate its finite unipotent component by a rational point, and finally reduce its real unipotent component at the same principal level. This order matters because finite approximation can introduce an arbitrarily large real component. The last correction leaves the finite component in the prescribed compact set.
+
+We obtain
+
+$$
+S_\infty\times S_f
+=S_{\rm rat}\bigl(C_S\cap(S_\infty\times S_f)\bigr).
+$$
+
+This closes the compact-reduction premise of the earlier weighted unfolding argument. It also gives a uniform bound on each fixed column by evaluation on finitely many representatives, and a Borel fundamental domain for the rational subgroup is available from its discreteness. The finiteness of the weighted integral still uses the specified Bessel decay and well-definedness of the finite-level test section. Neither the uniform global family bounds nor certification follows merely from compact reduction.
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
