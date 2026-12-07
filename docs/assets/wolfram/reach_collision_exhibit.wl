@@ -1,6 +1,6 @@
 (* Replay with wolframscript -file reach_collision_exhibit.wl.
    Exact finite checks for the reader's normalized Gaussian contact example.
-   The diagram uses the closures of the indicated open intervals. *)
+   The interval checks use the endpoints shown on the reader's number lines. *)
 ClearAll[width, separation, x, inverseWidth, positiveWidths, gaussian, normalized, contactRows,
   expectedRows, cases, overlapChecks, success];
 

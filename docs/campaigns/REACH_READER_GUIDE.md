@@ -15,11 +15,11 @@ description: Why local quantum calculations need a record of what happens when p
 
 Suppose you want to know how much energy is in a small region. Some terms in the energy density involve products of fields or their derivatives at the same point. In quantum field theory the field is defined through smooth weighted averages. Even the simplest square at a point needs its own definition. A standard way to approach it is to separate the positions or smooth the calculation at a small width, then account for the singular part as that separation or width goes to zero. This is one place where **renormalization** enters. [Hollands and Wald on local quantum observables](https://arxiv.org/abs/1401.2026)
 
-Two local readings may use different ranges of positions. Let the first range constrain $x$ and the second constrain $y$. The blue rectangle in each panel shows which pairs $(x,y)$ can occur. The diagonal shows pairs with equal positions. You can see exactly where a shared-position contribution could enter the calculation.
+Each reading averages the field over a region. To see where a collision can enter the calculation, pick one position from each average. Both rows in each drawing use the same number line. The colored bars show the positions allowed for each reading. The filled dots show one possible choice.
 
-[![Two plots show blue rectangles of allowed position pairs. Separate intervals give a rectangle away from the diagonal x equals y. Overlapping intervals give a rectangle containing a thick segment of that diagonal.](../assets/reach/where-local-field-readings-meet.png)](../assets/reach/where-local-field-readings-meet.png)
+[![Two drawings with aligned number lines. At the top, the blue and green regions are apart, so no position belongs to both. At the bottom, the regions share the range between minus one and one. Both filled dots are at zero.](../assets/reach/where-local-field-readings-meet.png)](../assets/reach/where-local-field-readings-meet.png)
 
-*The panel on the left uses the intervals from −2 to −1 and from 1 to 2. The panel on the right uses −2 to 1 and −1 to 2. Only the right panel allows equal positions. The drawing omits endpoint marks.*
+*With separate regions, the two readings always use different positions. With overlapping regions, both can use position 0. Choosing 0 for both readings gives a collision. Each bar excludes its hollow endpoints.*
 
 ## The question REACH isolates
 
