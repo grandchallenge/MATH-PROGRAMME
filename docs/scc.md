@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 10 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 11 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -969,6 +969,145 @@ The technical proof and replay are recorded in [MIXED_DEPTH_CAPACITY.md](https:/
 
 The [continuation of Three tests of necessity](research/three_tests_of_necessity.md#v-from-simultaneous-constraints-to-an-obstruction-to-extension) establishes a quadratic obstruction map on the quotient of candidate directions by an already compatible subspace. Its common zero locus, exact signed dual count and dependency-sensitive capacity bound distinguish separate feasibility from joint extension. For the actual nine-input selector-encoded target, exhaustive five-space exclusion and an independent local extension check prove that at least five AND gates are necessary, while nine suffice; every circuit with at most four AND gates errs on at least one input in 64 under uniform sampling. See [MATHSOLVE #1487](https://github.com/grandchallenge/MATHSOLVE/pull/1487). This is a finite single-output advance, not a superlinear or SAT bound.
 
+## VII-K. Compositional certificates of acquisition
+
+**Research continuation, 6 December 2026 UTC.** We now separate a certificate of computational structure from an evaluation of its consequences. The certificate specifies a semantic interface and a resource contract. The aim is to prove entire families of executions without listing every gate. The method is related to compositional resource analysis, but here the resource is the number of charged Boolean products.
+
+### Exact interfaces and the frame rule
+
+A computational state $V$ is a linear space of available Boolean functions, containing one. An exact certificate $V\to W$ asserts that legal products extend it to exactly $W$, retaining every intermediate feature. Remove redundant products and its charge is exactly $\dim W-\dim V$. This is independently optimal for attaining $W$, since every product introduces at most one independent direction.
+
+If $S$ already contains $V$, replay the certified history in $S$, skipping products already available. Inductively each replay state is the sum of $S$ and the corresponding original state; therefore all operands are available and the endpoint is $S+W$. The exact contextual charge is
+
+$$
+c_S(W)=\dim W-\dim(S\cap W).
+$$
+
+This is optimal even among continuations that use extra intermediates. Two certificates from the same initial state can therefore be composed with exact cost $\dim(W_1+W_2)-\dim V$. Shared acquired structure is paid for once. For many certificates, frame each one by the entire accumulated sum, not by independent pairwise overlap estimates.
+
+If banks $A,C$ are already available in $S$, their product bank $AC$ is the span of all products of their members. Bilinearity permits choosing bases and acquiring only independent basis products. The exact charge is $\dim(S+AC)-\dim S$.
+
+The certificate rules are atomic legal product, sequential composition, framing, product-bank acquisition, parameterized induction, and hiding. Hiding means a weaker advertised output contract; it does not erase the resource needed for its private realization.
+
+### Which interfaces can be attained exactly?
+
+Given $V\subseteq W$, repeatedly adjoin only products lying in $W$:
+
+$$
+W_0=V,\qquad
+W_{i+1}=W_i+\mathrm{span}\{uv:u,v\in W_i,\ uv\in W\}.
+$$
+
+Every round is legal because a basis can be selected from its safe products. At the fixed point every safe product is already available. Any other history staying inside $W$ is contained in that fixed point by induction. The fixed point is therefore the greatest exactly attainable interface inside $W$, and $W$ itself is exactly attainable precisely when the iteration reaches it. This is a mathematical characterization, not an efficient test on arbitrary succinct inputs.
+
+Exact attainable interfaces from a common state are closed under sums, but their ordinary intersections need not be attainable.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/21-certificate-hiding.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/21-certificate-hiding.svg" alt="Two legal histories compute ab then abc, or ac then abc. Each costs two products. Their intersection retains only abc beyond the affine space and cannot be attained by a legal first nonredundant gate. The union costs three products."></a>
+  <figcaption><strong>Plate XXI.</strong> Exact three-bit interface example. The converging arrows indicate taking the intersection, not executing another gate.</figcaption>
+</figure>
+
+The target $abc$ is available through either private intermediate $ab$ or $ac$. But the intersection of their two attained spaces adds only $abc$ to the original affine space. No product of affine functions has degree three, so no nonredundant first gate can remain in this intersection.
+
+For the conjunction of all $n$ inputs, the advertised endpoint adds one dimension, but the degree lower bound and explicit product chain give exact cost $n-1$. At least $n-2$ additional dimensions must be acquired privately. Hiding does not conserve the advertised rank charge. A sound certificate must retain its private realization witness, or a sound description of it.
+
+For an advertised interface $U$, the least cost is its rank gap over $V$, plus the minimum extra dimension of an exactly attainable interface containing $U$. This completion defect is exact, but minimizing it simply restates the acquisition problem. It is not an independently established lower bound.
+
+### A family theorem with an exponential execution
+
+Split the inputs into independent blocks with local unital banks $A_i$ of dimension $d_i$, containing their respective coordinate functions. Their sum has dimension $1+\sum_i(d_i-1)$. The joint tensor bank has dimension $\prod_i d_i$: products of independent local bases are independent on the Cartesian product.
+
+Two disjoint banks of dimensions $a,b$ can be merged in exactly $(a-1)(b-1)$ additional products. Multiply each nonconstant basis function of one by each nonconstant basis function of the other. These give the new independent tensor directions, with both operands already available. The semantic and resource step holds for all block sizes. By recursive merging in any binary tree, the total exact relative cost is
+
+$$
+\prod_i d_i-1-\sum_i(d_i-1).
+$$
+
+Acquiring the local banks initially may have its own cost. A larger ambient state may already contain mixed products; use the frame rule to account for that overlap.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/22-tensor-certificate.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/22-tensor-certificate.svg" alt="Four two-dimensional local banks merge into two four-dimensional banks at cost one each; the final sixteen-dimensional bank costs nine further products. Total eleven."></a>
+  <figcaption><strong>Plate XXII.</strong> Exact four-bit instance of the uniform tensor-fold certificate. The tree describes certified bank merges, not four individual gate operands.</figcaption>
+</figure>
+
+For one coordinate per block, $d_i=2$. The certificate proves that acquiring the full truth-function space needs exactly $2^n-n-1$ products. The induction proof requires no expansion of the exponentially many monomials or gate steps. The numerical cost has only a linear number of binary digits.
+
+This is a genuinely compressed mathematical proof of a large execution's semantics and exact resource requirement. It does not assert a compact certificate for every computation or polynomial-time discovery of these proofs.
+
+The distinction from single-output complexity is essential: equality on two blocks of $n$ bits needs only $n-1$ products, while a common local bank materializing every fixed-selector response needs $2^n-n-1$ products. The certificate is for the specified materialized family, not the cheap indexed decision.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/2e3e51d1d6b2a9c201c4aad1099f13fc33a57589/research/SCC-001/COMPOSITIONAL_CERTIFICATES.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/2e3e51d1d6b2a9c201c4aad1099f13fc33a57589/research/SCC-001/compositional_certificate_replay.py) provide the proof and boundaries. The replay independently enumerates all 67 interfaces above the affine space on three bits (59 exactly attainable), 3,953 frame executions, 3,481 join and internal-meet checks, 84 tensor families and 156 merges. It tests full banks through seven bits and hidden-interface conjunctions through eight bits. Author-derived proof and regression, not independent certification or a novelty assertion.
+
+**Next research objective:** derive necessary continuation interfaces from the single target itself. Exact contracts and parameterized resource proofs now compose, but a target must independently force the interfaces being certified. We cannot impose a large materialized bank simply because its consequences are definable.
+
+
+
+## VII-L. Necessary continuation certificates
+
+**Research continuation, 6 December 2026 (Vancouver).** The exact acquisition contracts above need not be chosen by a circuit designer. We now derive a necessary contract from the single indexed target itself, including an independent private-resource charge at a tight continuation budget.
+
+Split inputs into data $x$ and context $y$. In any actual history let $j$ count gates whose output depends only on context, including constants, and let $s$ count all data-bearing gates. They may interleave, and a context-only gate may use data-bearing predecessors. Retain the latter outputs as a symbolic bank, without claiming they can be computed in isolation.
+
+The actual ordered data-bearing gates have one common formal representation
+
+$$
+f(x,y)=A(x)+B(y)+H(Lx+R(y)).
+$$
+
+Here $A$ is affine, $L$ is linear into the $2s$ formal operand coordinates, and every coordinate of $R$ is an affine combination of context inputs and actual context-only gate outputs. The feedback and output masks in $H$ are shared across all contexts.
+
+Let $P(y)$ be the translation class of $f(\cdot,y)$ modulo affine functions of the data. If the restrictions are quadratic, this is exactly their polar matrix. Let $M$ count the classes, and $d$ be the codimension of the space of data directions whose derivative is constant for every restriction. The kernel of $L$ lies in that space.
+
+Take the quotient signature $C(y)=R(y)+\mathrm{im}\,L$. Equal signatures imply equivalent restrictions: their raw operand vectors differ by a common data translation. Thus the target class map factors through one common signature, not independent local readouts.
+
+Let $1+l$ be the dimension of the span of one and the signature coordinates, and $1+a$ the dimension of its intersection with the affine context space. Since at most $j$ new context directions were acquired, the actual history obeys
+
+$$
+\lceil\log_2 M\rceil\leq l\leq2s-d,\qquad j\geq l-a.
+$$
+
+Define $\rho_a(P)$ as the minimum, over all linear maps of rank $a$ on context, of the maximum number of distinct classes on any fibre. The affine forms in the actual signature can be used as its first $a$ coordinates. On each fibre only $l-a$ other bits remain, so
+
+$$
+\rho_a(P)\leq2^{l-a}.
+$$
+
+These obligations use the same $l,a,s,j$. When $M=2^q$ and $2s=d+q$, the signature fibres must coincide exactly with the target class fibres. If only constants are affine functions constant on these fibres, then all $q$ nonconstant signature directions must be acquired nonlinearly, and $j\geq q$.
+
+### An explicit tight private-acquisition family
+
+For each of $q$ blocks let data coordinates be $a_i,b_i,c_i$ and context coordinates $u_i,v_i$. Define
+
+$$
+h_i=u_iv_i,\qquad f=\sum_{i=1}^q a_i(b_i+c_i h_i).
+$$
+
+The polar class is exactly the vector of context products, and the common data radical is zero. Thus $M=2^q$ and $d=3q$. The zero-label fibre contains zero and every context unit vector, so it admits no nonconstant affine function constant throughout. It follows that $s\geq2q$ and, at equality, $j\geq q$. Computing the context products, then the two data products in each block, attains both minima jointly.
+
+The all-budget tradeoff follows from a separate incidence argument. For a context map of rank $a$ choose independent columns, with $p_i$ columns in context pair $i$. The zero fibre of each product permits the zero vector and selected unit vectors, while the one fibre is fixed. Summing over label fibres gives at least $\prod_i(p_i+2)$ distinct label/image incidences. Dividing by $2^a$ shows
+
+$$
+\rho_a(P)\geq2^{q-a/2}.
+$$
+
+Combining with the common signature bounds yields $l+j\geq2q$ and hence
+
+$$
+s\geq2q,\qquad 2s+j\geq5q.
+$$
+
+<figure class="scc-plate">
+  <a href="../assets/scc/23-necessary-continuation.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/23-necessary-continuation.svg" alt="For two blocks, four context classes require at least four data-bearing gates. At four data gates, at least two private context gates are required, and a six-gate construction attains this point. With zero private context gates, at least five data gates are required."></a>
+  <figcaption><strong>Plate XXIII.</strong> Necessary budget region for two blocks, with the tight conditional point marked. Other points passing the inequalities are not certified attainable.</figcaption>
+</figure>
+
+This is an exact conditional private-resource lower bound, not a bound for arbitrarily chosen auxiliary outputs. With zero context-only gates the data budget must be at least $\lceil5q/2\rceil$. The unconditional total lower bound is linear, and here matches the elementary nonlinear-dimension floor. The new achievement is the disjoint acquisition tradeoff, not a superlinear bound.
+
+The [technical proof](https://github.com/grandchallenge/MATHSOLVE/blob/a433dae3f8f32d2eb3dc04d2c71aebcbbff50344/research/SCC-001/NECESSARY_CONTINUATION_COSETS.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/a433dae3f8f32d2eb3dc04d2c71aebcbbff50344/research/SCC-001/necessary_continuation_replay.py) record 216 actual histories, 687 gates including 49 interleaved context-only gates, 4,704 common-history reconstructions, 755 equal-coset comparisons, 72 saturation cases, 2,897 affine direction spaces and 33,824 witness points. Author-derived only; no independent certification or novelty assertion.
+
+**Next:** develop a hierarchy of constraints on the induced functions of the same quotient signature and same formal computation. Counting the classes alone has an input-length ceiling. Overlapping context partitions must share the actual gate charges; summing overlapping bounds without justification is invalid.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -999,7 +1138,7 @@ These are bounded exact truth-table regressions, not formal proofs of the univer
 
 Start with Plates I and II; reconstruct the four-variable histogram in Plate III by listing the sixteen square-free monomials. Then verify the identity in Plate V and test what changes if the extra variables in Plate VII cease to be independent. A contributor can replay the exact finite fixtures with Node.js, without installing third-party packages.
 
-The next executable research step is to derive a capacity profile for actual mixed dependencies and a target-conditioned obstruction that survives growing mixed depth, testing it against equality, selector saturation and interpolation counterfamilies. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
+The next executable research step is to derive a hierarchy of simultaneous continuation constraints on one shared signature and actual mixed dependencies, testing against equality, selector saturation and interpolation counterfamilies. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
 
 !!! info "Research surface authority"
     **LIVE:** [SCC-001 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309).
