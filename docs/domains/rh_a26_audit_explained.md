@@ -2571,7 +2571,189 @@ $$
 
 The Borel fundamental domain constructed in #706 supplies the existence clause. These statements establish the actual source FoldOK under WuDecay and the prescribed HidaSetting witnesses. In the scope of #702 and #691 the weighted and compact reproduction hypotheses have the conventional reconstruction already described. Neither the full automorphic Hilbert-space inclusion InHH nor uniformity over the global arithmetic family follows merely from FoldOK; the summation and convolution-projector passage still need to be established.
 
-**Present mathematical boundary:** `RH_A26_FOLDED_SERIES_IN_HH_AND_UNIFORM_BOUNDS_OPEN`. LevelSubgroupCharacter, LevelSubgroupNormalized, KsetSplit, PsiDd, UnipotentConjugateInLevel, LevelDec, PhWellDef, PhProps and PhReprod reconstructed. FoldOK established under WuDecay and the prescribed HidaSetting witnesses, with weighted integrability and compact reproduction in the scope of #702/#691. Next reconstruct Pser absolute convergence and L2 passage, automorphic Hilbert-space inclusion InHH and its convolution projectors, then uniform global arithmetic estimates. No independent certification or fresh original Lean replay.
+## 73. Absolute Poincare convergence, Gram unfolding and InHH
+
+[Protected reconstruction, Forge #709](https://github.com/grandchallenge/MATHFORGE/pull/709). Twenty-seven original archive members byte matched. We reconstruct the actual PoincareSeriesFinite, PoincareSeriesMemLp and PoincareSeriesInner statements, and the actual InHH and PuLinear implications using #708, the preceding large-gap coefficient integrability and the specified HidaSetting witnesses.
+
+Let $G$ be locally compact, second-countable and Hausdorff, with left Haar measure $\mu$. Let $\Gamma$ be discrete, $S\le\Gamma$, and $D$ a transversal with unique factorization $\Gamma=SD$. The sets are countable by second countability. A discrete subgroup is closed: a sufficiently small neighborhood of identity has difference set meeting the subgroup only at identity, so its translates contain at most one group element. Consequently its intersection with each compact set is finite.
+
+A fundamental domain $F_S$ has translates covering up to a null set and disjoint up to null overlaps. Null-measurable domains may be replaced by Borel representatives without affecting these properties because the subgroups are countable. For nonnegative measurable $f$, partitioning and left invariance give
+
+$$
+\int_G f(y)\,d\mu(y)=
+\int_{F_S}\sum_{s\in S} f(sy)\,d\mu(y).
+$$
+
+If $f$ is invariant under $S$, then its integrals over any two $S$ fundamental domains agree, by partitioning one into intersections with the translates of the other and translating back. If $F_\Gamma$ is a fundamental domain for $\Gamma$, the union of $\delta F_\Gamma$ over $\delta\in D$ is an $S$ fundamental domain by the unique factorization, with the pieces disjoint up to null sets. Thus for nonnegative $f$ invariant under $S$,
+
+$$
+\int_{F_\Gamma}\sum_{\delta\in D} f(\delta x)\,d\mu(x)
+=\int_{F_S}f(y)\,d\mu(y).
+$$
+
+These nonnegative unfolding identities allow infinite values before any convergence has been proved.
+
+For a compact $\Omega$ containing identity the source multiplicity is
+
+$$
+m(x)=\sup_{y\in G}\#
+ \{\gamma\in\Gamma:x^{-1}\gamma y\in\Omega\}.
+$$
+
+It is at least one by choosing $y=x$. Fixing one $\gamma_0$ from any nonempty set counted here, we have $\gamma\gamma_0^{-1}\in x\Omega\Omega^{-1}x^{-1}$ for every other counted element. Hence $m(x)$ is at most the cardinality of the discrete subgroup intersected with this compact set; it is finite at each $x$. It is invariant under left multiplication by $\Gamma$ by relabeling $\gamma$. To see Borel measurability, $m(x)\ge j$ iff there exist $j$ distinct $\gamma_i\in\Gamma$ and $t\in\Omega$ with all $x^{-1}\gamma_ixt\in\Omega$, where we may normalize $\gamma_1=1$ by replacing the original tuple with $\gamma_i\gamma_1^{-1}$. For each tuple this defines a closed condition in $G\times\Omega$, whose projection is closed by compactness of $\Omega$. There are countably many tuples. The superlevel set is therefore Borel. This addresses the supremum over an uncountable space without assuming uniformity of the multiplicity.
+
+Let $\Phi$ be a measurable seed invariant under $S$ satisfying the FoldOK reproduction inequality
+
+$$
+|\Phi(g)|\le a\int_\Omega|\Phi(g\omega)|\,d\mu(\omega).
+$$
+
+Write $L=\int_{F_S}|\Phi|$, $M=\int_{F_S}m|\Phi|\lt\infty$ and $A(x)=\sum_{\delta\in D}|\Phi(\delta x)|$. Since $m\ge1$, $L\le M$. Left Haar invariance gives for each summand the upper bound $a\int_G1_\Omega(x^{-1}\delta^{-1}y)|\Phi(y)|\,d\mu(y)$. Sum and unfold this nonnegative integral over $F_S$. The coefficient of $|\Phi(y)|$ is
+
+$$
+\sum_{\delta\in D}\sum_{s\in S}
+1_\Omega(x^{-1}\delta^{-1}sy)\le m(x),
+$$
+
+since $(\delta,s)\mapsto\delta^{-1}s$ bijects onto $\Gamma$ by inversion of the unique factorization. Tonelli gives $A(x)\le a m(x)L\lt\infty$, proving pointwise absolute convergence. The complex sum $P$ is measurable as a countable limit and independent of the transversal by invariance under $S$. Both $A$ and $P$ are invariant under $\Gamma$ because right multiplication permutes the left $S$ cosets. Applying the quotient unfolding to $|\Phi|$ and $m|\Phi|$ gives
+
+$$
+\int_{F_\Gamma} A\,d\mu=L,\qquad
+\int_{F_\Gamma} mA\,d\mu=M.
+$$
+
+Multiply the pointwise bound by $A$ and integrate:
+
+$$
+\int_{F_\Gamma}|P|^2\,d\mu
+\le\int_{F_\Gamma}A^2\,d\mu
+\le aLM\le aM^2.
+$$
+
+These are precisely the source PoincareSeriesFinite and PoincareSeriesMemLp conclusions with their specified constants. There is no need for right invariance of Haar in these folding arguments, nor for bounded multiplicity across the quotient. In particular, $P$ has a well-defined $L^2$ class rather than a merely formal series.
+
+For two seeds $\Phi,\Phi'$ associated to $S,S'$, take the same compact averaging region (enlarge the two witnesses by their union, which FoldOK permits). Write $P,P'$ for the series and $A,A'$ for their absolute series. The first pointwise bound gives
+
+$$
+\int_{F_{S'}}|\Phi'(x)|A(x)\,d\mu(x)
+\le aLM'<\infty.
+$$
+
+By unfolding the absolute series $A'$ and using the ambient rational invariance of $A$, the left side equals $\int_{F_\Gamma}AA'$. Thus the complex pairing may be unfolded by absolute Fubini:
+
+$$
+\int_{F_\Gamma}P(x)\overline{P'(x)}\,d\mu(x)
+=\int_{F_{S'}}\sum_{\delta\in D}
+\Phi(\delta x)\overline{\Phi'(x)}\,d\mu(x).
+$$
+
+Choose representatives $r$ of $S\backslash\Gamma/S'$. In the orbit of $Sr$ under right $S'$ multiplication, the left-coset representatives are $rt$, where $t$ runs over representatives of $H_r\backslash S'$ and $H_r=S'\cap r^{-1}Sr$. The integrand $\Phi(rx)\overline{\Phi'(x)}$ is invariant under $H_r$. Unfold the inner sum in $t$ from $F_{S'}$ to a fundamental domain for $H_r$. Left translation by $r$ takes that domain to one for $J_r=S\cap rS'r^{-1}$. Let $F_r$ be any fundamental domain for $J_r$. First apply this regrouping to the nonnegative absolute expansion:
+
+$$
+\sum_r\int_{F_r}|\Phi(y)|\,|\Phi'(r^{-1}y)|\,d\mu(y)
+=\int_{F_{S'}}|\Phi'(x)|A(x)\,d\mu(x)<\infty .
+$$
+
+The resulting complex formula is justified by absolute integrability of every term and absolute convergence of the outer sum:
+
+$$
+\int_{F_\Gamma}P(x)\overline{P'(x)}\,d\mu(x)
+=\sum_r\int_{F_r}
+ \Phi(y)\overline{\Phi'(r^{-1}y)}\,d\mu(y).
+$$
+
+This proves the exact source PoincareSeriesInner, with the inverse on the second seed and the stabilizer intersection in the prescribed order. The formula identifies Gram entries but does not yet imply their diagonal dominance.
+
+For the automorphic application let $G=G_A$, $\Gamma=rr_{GF}$, and $F$ equal to B.fund. The setting supplies the Haar product and $F$ with its measurable covering and null-overlap conditions. This is FundBridge. The actual group is unimodular. At every local place the unitary algebraic group becomes a general linear group over an algebraic closure; conjugation on the matrix Lie algebra has determinant $\det(g)^n\det(g^{-1})^n=1$. Thus the local adjoint determinant is one, and the left-invariant local analytic Haar density is right invariant. For the finite restricted product, any element lies in an open subgroup which is the product of finitely many local groups with the compact integral groups elsewhere, so the product measure is right invariant there. This gives right invariance of the full adelic Haar product. In particular for every nonnegative measurable function $q$ invariant under $\Gamma$,
+
+$$
+\int_F q(xg)\,d\mu(x)=
+\int_{Fg}q(y)\,d\mu(y)=\int_F q(y)\,d\mu(y).
+$$
+
+The second equality is the fundamental-domain identity, since $Fg$ is another fundamental domain. This works without assuming finite quotient volume.
+
+For a measurable representative of an $L^2(F)$ class, a measurable extension to the group is obtained by choosing the first element of an enumeration of $\Gamma$ sending the point into $F$. Ambiguities occur only in a countable union of translates of null overlaps. The exceptional set is invariant and null, and the extension can be set to zero there. The source choice of orbit representative agrees with this selection off that set. The lift of any null set of $F$ to the group is null, and each right translate of it remains null. Therefore for a measurable invariant function $f$ representing the class $v$, the exact source right-regular specification represents $B.R(g)v$ by $x\mapsto f(xg)$ on $F$, almost everywhere for every fixed $g$. The preceding integral equality makes this translation isometric.
+
+We now use the actual seed $\Phi_T$ of #708. Its finite character covariance passes through the pointwise absolutely convergent series:
+
+$$
+P_T(y(1,\kappa))=\chi_2(\kappa)P_T(y)
+\quad(\kappa\in K_2).
+$$
+
+The source kernel is exactly
+
+$$
+e(\kappa)=\frac{1_{K_2}(\kappa)\overline{\chi_2(\kappa)}}{\mu_f(K_2)}.
+$$
+
+The positive finite volume and unitary character give $\|e\|_1=1$. The product of this kernel with the translated function is constant on $K_2$ and zero outside it, hence
+
+$$
+\int_{G_f}e(\kappa)P_T(y(1,\kappa))\,d\mu_f(\kappa)
+=P_T(y)
+$$
+
+at every point. This is the finite-level reproduction, not an assertion about a substitute kernel.
+
+For the real convolution, write $\phi=X.ph$ for the full source kernel, distinct from the compact averaging kernel used above. PhProps gives its absolutely integrable reproduction on each seed. PhInt supplies $\phi\in L^1(G_\infty)$; in the previous large-gap scope this follows from the weighted local lowest-vector coefficient bounds (weight at least one), finite formal degrees and the product formula for phInf. We do not infer PhInt from square-integrability alone. To justify the passage to the series set
+
+$$
+J(y)=\int_{G_\infty}|\phi(z)|A_T(y(z,1))\,dz .
+$$
+
+It is measurable and invariant under $\Gamma$. Using the quotient right-invariance identity and Tonelli,
+
+$$
+\int_F J(y)\,d\mu(y)=
+\|\phi\|_1\int_F A_T(y)\,d\mu(y)=\|\phi\|_1 L_T<\infty.
+$$
+
+Thus $J$ is finite almost everywhere on $F$, hence on $G$ by countable rational translation and invariance. At such points it bounds the sum of the absolute convolution integrals. Absolute Fubini and the seed reproduction give
+
+$$
+\int_{G_\infty}\phi(z)P_T(y(z,1))\,dz=P_T(y)
+$$
+
+almost everywhere on ambient Haar measure. This is the precise PserRph clause; a pointwise assertion everywhere is not needed.
+
+The remaining step concerns the actual Hilbert operators. A reproduced scalar function does not by itself identify the weak operator on equivalence classes. Suppose $v$ is represented on $F$ by a measurable function $f$ invariant under $\Gamma$, with $f\in L^2(F)$. For a measurable map $\iota:H\to G$, an integrable scalar kernel $b$ on a measure space $(H,\nu)$ and an operator $Q$ satisfying the actual weak specification,
+
+$$
+\langle u,Qv\rangle=\int_H b(t)
+ \langle u,R(\iota(t))v\rangle\,d\nu(t),
+$$
+
+the source inner product is conjugate-linear in its first argument. The right-regular identity above represents the matrix coefficient by integration of $\overline{u(x)}f(x\iota(t))$ over $F$. Cauchy-Schwarz and quotient right-invariance give
+
+$$
+\int_F |u(x)|\,|f(x\iota(t))|\,d\mu(x)
+\le\|u\|_2\|v\|_2 .
+$$
+
+Multiplying by $|b(t)|$ and integrating shows that the paired double integral is absolutely integrable, with bound $\|b\|_1\|u\|_2\|v\|_2$. Hence Fubini is justified. If the pointwise convolution of $f$ by $b$ reproduces $f$ almost everywhere, then
+
+$$
+\langle u,Qv\rangle
+=\int_F\overline{u(x)}
+\left(\int_H b(t)f(x\iota(t))\,d\nu(t)\right)d\mu(x)
+=\langle u,v\rangle .
+$$
+
+Since this holds for every test class $u$, we have $Qv=v$. This is a weak-operator proof of the actual fixing implications: it does not require pointwise evaluation of arbitrary Hilbert classes or finite quotient volume.
+
+Apply it to the real kernel $\phi$, with $\iota(z)=(z,1)$ and the operator $X.Rph$ specified by Rph_spec, then to the finite kernel $e$, with $\iota(\kappa)=(1,\kappa)$ and the operator $X.B.Re$ specified by Re_spec. The preceding reproduction and integrability identities show that both operators fix the class $v_T$ represented by $P_T$. Therefore
+
+$$
+X.B.Re\,(X.Rph\,v_T)=v_T .
+$$
+
+The source space HHX is the range of this composition, so $v_T$ belongs to HHX with preimage itself. PuFun takes its genuine $L^2$ branch, rather than the fallback zero branch. Pointwise absolute convergence, independence of representatives, square-integrability and this operator identity are all four InHH clauses. Linearity of the seed in the column $T$ passes through the absolutely convergent series and its $L^2$ class, proving PuLinear.
+
+We have now reconstructed the global inclusion with the exact source FoldOK and PhInt hypotheses, both available in the established #664/#691/#702/#708 scope with the specified setting witnesses. The mixed Gram identity above applies to the resulting columns and different words (enlarge the compact averaging witnesses using FoldOK). This is not yet a uniform Gram estimate, injectivity assertion, dimension equality or proof of the final global bounds.
+
+**Present mathematical boundary:** `RH_A26_UNIFORM_GRAM_ORBITAL_BOUNDS_OPEN`. PoincareSeriesFinite, PoincareSeriesMemLp, PoincareSeriesInner, FundBridge, PserMeas, PserRph, the two convolution fixing implications, InHH and PuLinear reconstructed in the established FoldOK/PhInt and specified setting scope. Next identify the diagonal block, bound nonidentity orbital pairings uniformly across the selected global family, and establish the finite column Gram comparison. No independent certification or fresh original Lean replay.
 
 
 
