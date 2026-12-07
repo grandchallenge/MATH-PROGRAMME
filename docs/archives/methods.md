@@ -8,6 +8,8 @@ These are supporting records, not necessarily current research instructions or c
 
 ## Research methods and standards
 
+- [Structural Proof-Seeking (SPS)](../research/structural_proof_seeking.md) — the named GCL research method and Enrichment–Transformation–Descent principle.
+
 - [External Agent Work Queue](../EXTERNAL_AGENT_WORK_QUEUE.md)
 - [Lean Colab Computational Skill](../lean-colab/SPEC.md)
 - [Lean Colab Run Matrix](../lean-colab/RUN_MATRIX.md)
