@@ -30,12 +30,14 @@ class FastCurrentTests(unittest.TestCase):
             self.assertTrue(all(F(1,8)<=F(2*c+5,2*n)<=F(1,3) for c in cols))
     def test_constants(self):
         v,U,_,_,_=old.canonical_bounds(1024)
-        a,c,C,u,theta,d=z.block_constants(1024,v,U)
-        n=z.minimum_side(a,c)
-        self.assertEqual(n%2,0);self.assertGreaterEqual(n*n*c,2*a*a)
-        self.assertGreater(d,0);self.assertLess(d,a)
-        rate,mass,lower=z.fast_mass_bound(u,C,a,n,1)
+        a,c,C,u,theta,d,f=z.block_constants(1024,v,U)
+        n=z.minimum_side(a,c,v)
+        self.assertEqual(n%2,0);self.assertGreaterEqual(n*n*c*v,2*a*a)
+        self.assertGreater(d,0);self.assertLess(d,a/U)
+        rate,mass,lower=z.fast_mass_bound(u,C,a,n,1,U)
         self.assertEqual(mass,d);self.assertTrue(0<lower<mass)
+        self.assertEqual(f,d*U/a)
+        self.assertGreater(z.block_constants(1024,v,U,True)[1],c)
     def test_spectral_mass(self):
         n=16;atoms=[(F(1,4),F(1,2)),(n*n,F(1,4)),(2*n*n,F(1,8))]
         a,m1,m2,_=z.split_moments(atoms,1)
