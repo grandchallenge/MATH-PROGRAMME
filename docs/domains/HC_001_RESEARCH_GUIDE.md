@@ -7,7 +7,7 @@ hide:
 
 !!! info "Research surface authority"
     **LIVE:** [HC-001 tracker #65](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65).  
-    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/3e87b9adb8717842977a6d54c1c463545add98fd/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
+    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/c41bc357649ef490ddcd0f15452dd80af06c0d44/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
     **EXPOSITION:** this guide explains the admitted internal research and its limitations. It is not a certification or claim of a new Hodge case.
 
 ## 1. Status and reader orientation
@@ -16,11 +16,11 @@ hide:
 | --- | --- |
 | General rational Hodge conjecture | Open |
 | Restricted research target | HC-R021-A8-CM4-C2: Hodge-generic codimension-two classes in a specified degree-four CM/Weil abelian-eightfold deformation component |
-| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test and L023 evaluates it: rank 22 for the general-position Serre family. L024 constructs a different intrinsic monad; L025 proves the incident-residue obstruction for the stated split monad family. L026/L027 identify the coupled residue criterion. L028 realizes it on a split geometric control; L029 excludes a stable ambient-restriction mechanism under stated hypotheses. L030–L032 give a relational extension calculus, an actual intrinsic single-direction control on genuine RM with nonzero conormal boundary, and the two-level line-family obstruction. L033 forces the reverse morphisms into a trace radical, and L034 realizes the exact target character at the prescribed parameter using nonsplit simple graded constituents, but excludes every nonzero contracted Hamiltonian direction in that family. L035/L036 realize actual compatible nonzero radical maps, including at the exact target character, but prove that their common two-step factorization prevents simultaneous partial operators. L037/L038 reduce arbitrary ordered normal-line towers to an exact finite operator algebra and exclude two independent Hamiltonian directions at every depth. L039/L040 test genuinely non-scalar cotangent and tangent graded bundles; invariant generators and the exterior cup relation exclude the specified extensions, including arbitrary multiplicities in the cotangent–tangent orientation. L041 establishes a constant-rank paired Hamiltonian category; L042 excludes a concrete nonambient quotient-data modification; L043 realizes an actual simple nonsplit two-operator object with zero positive-degree Chern character. L044/L045 realize an actual simple paired object with nonzero second Chern character and the exact secant character on an irrational RM product comparison, not the fixed Jacobian; ordinary line-summand obstructions remain. L046–L048 conditionally exclude all two-level split-line extensions with the positive target discriminant, and derive an exact first-jet criterion for non-horizontal divisor elementary transforms. |
-| Support class | Internal Solve geometric proofs L012–L048, with exact finite arithmetic companions; not MATHCERT-certified |
+| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test and L023 evaluates it: rank 22 for the general-position Serre family. L024 constructs a different intrinsic monad; L025 proves the incident-residue obstruction for the stated split monad family. L026/L027 identify the coupled residue criterion. L028 realizes it on a split geometric control; L029 excludes a stable ambient-restriction mechanism under stated hypotheses. L030–L032 give a relational extension calculus, an actual intrinsic single-direction control on genuine RM with nonzero conormal boundary, and the two-level line-family obstruction. L033 forces the reverse morphisms into a trace radical, and L034 realizes the exact target character at the prescribed parameter using nonsplit simple graded constituents, but excludes every nonzero contracted Hamiltonian direction in that family. L035/L036 realize actual compatible nonzero radical maps, including at the exact target character, but prove that their common two-step factorization prevents simultaneous partial operators. L037/L038 reduce arbitrary ordered normal-line towers to an exact finite operator algebra and exclude two independent Hamiltonian directions at every depth. L039/L040 test genuinely non-scalar cotangent and tangent graded bundles; invariant generators and the exterior cup relation exclude the specified extensions, including arbitrary multiplicities in the cotangent–tangent orientation. L041 establishes a constant-rank paired Hamiltonian category; L042 excludes a concrete nonambient quotient-data modification; L043 realizes an actual simple nonsplit two-operator object with zero positive-degree Chern character. L044/L045 realize an actual simple paired object with nonzero second Chern character and the exact secant character on an irrational RM product comparison, not the fixed Jacobian; ordinary line-summand obstructions remain. L046–L048 conditionally exclude all two-level split-line extensions with the positive target discriminant, and derive an exact first-jet criterion for non-horizontal divisor elementary transforms. L049 realizes actual higher-rank quotient data with the full joint cup image on genuine RM; L050 proves the independent quotient-residue trace obstruction for that ambient syzygy family. |
+| Support class | Internal Solve geometric proofs L012–L050, with exact finite arithmetic companions; not MATHCERT-certified |
 | Not claimed | Both mixed vanishing relations, rank 20, integral marked-moduli identification, all-orders transport, or a new Hodge case |
 | Foundation | Classical complex projective algebraic geometry, characteristic zero, rational cohomology; actual cycles and locally free sheaves |
-| First executable step | Verify the block-scalar Néron–Severi hypothesis on the individual source; construct higher-rank or intrinsic quotient data passing the joint boundary and first-jet tests |
+| First executable step | Construct intrinsic quotient correction geometry satisfying both matrix residue equations, then the exact first-jet test. Verify the earlier block-scalar hypothesis where used |
 
 ## Reader entry and prerequisites
 
@@ -1037,6 +1037,85 @@ For a fixed extended quotient line $R_0=T$, sufficiently positive $B$, and rank 
 
 The [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/3e87b9adb8717842977a6d54c1c463545add98fd/work_packages/HC_R021_P4_CANCELLATION_SECTORS_REPLAY.py) checks index arithmetic, exterior images, shared-input rank bounds and local lattice block identities. The geometric proofs are separate. The next construction should use genuine higher-rank extended or intrinsic quotient geometry, verify its joint boundary image and solve both first-jet systems, then test exact character and all eight characteristic classes. No fixed-source target has yet been constructed.
 
+### Higher-rank joint cup realization and quotient-residue trace (L049/L050)
+
+The generator boundary test from L048 is achievable by actual higher-rank quotient data on the genuine RM divisor, without assuming block-scalar Néron–Severi classes. But the quotient itself must also receive the prescribed residue, and this supplies another obstruction. The following construction assumes the divisor class $S=kD$ is sufficiently positive. Set $L=K_Y$, and use the paired bases in which $H^1(Y,L)=\Lambda^2 W$, with $W=H^1(X,\mathcal O_X)$ and the independent normal classes $\ell_1=y_1\wedge y_2$, $\ell_2=y_3\wedge y_4$.
+
+**Actual quotient with full joint image (L049).** Choose a surjective two-by-six matrix of ambient sections of $\mathcal O_X(S)$. Such a matrix exists for large $k$: evaluations are arbitrary by global generation, and rank drop has codimension five, exceeding the dimension four of the ambient variety. Restrict its kernel sequence to $Y$:
+
+$$
+0\to R_0\xrightarrow{i}\mathcal O_Y^6
+\xrightarrow{A}L^{\oplus2}\to0.
+$$
+
+The bundle $R_0$ has rank four. Because the entries extend to the ambient variety, their normal connecting images are zero. The induced map on first cohomology from $W^6$ to $H^1(L)^2$ vanishes by the normal cup formula. Therefore $H^1(R_0)\to W^6$ is surjective.
+
+Choose six classes $e_j\in H^1(R_0)$ whose images $E_j$ are the columns of a block-diagonal matrix with three identical blocks
+
+$$
+\begin{pmatrix}y_1&y_2\\y_3&y_4\end{pmatrix}.
+$$
+
+An extendable correction row $s:R_0\to L$ comes from six sections of $L$ on the trivial bundle; their normal connecting images are arbitrary elements of $W$. On each consecutive pair of rows choose those images to be $a y_1+b y_2$ and $c y_3+d y_4$. The cup values on the corresponding two columns are, up to a common sign,
+
+$$
+b\ell_1+d\ell_2,\qquad -a\ell_1-c\ell_2.
+$$
+
+All four coefficients are independently selectable, and the three blocks are independent. Thus the full required twelve-dimensional span of the two pure classes tensored with the six-dimensional generator space lies in the image of the joint cup map, already using extendable correction rows.
+
+For sufficiently positive $B$ proportional to $D|_Y$, choose a smooth connected divisor $Z$ and set $Q=R_0(B)|_Z$. Serre vanishing makes the connecting map from sections of $Q$ onto $H^1(R_0)$ surjective. The tuples of six sections with the specified connecting classes form an affine space. Because $R_0(B)$ is globally generated, varying the tuple by global lifts gives arbitrary evaluations at any point of $Z$. The rank-drop condition has codimension three, greater than the dimension two of the surface. Hence a generating tuple with the specified classes exists. Its elementary transform $V$ is an actual bundle of rank six. The section-extension hypothesis of L048 holds for sufficiently large $B$ by Serre duality and vanishing. Thus the actual generator boundary of this transform contains the full joint tensor span. Its discriminant is
+
+$$
+\Delta(V)=40B^2-24BS|_Y,
+$$
+
+which has positive polarization degree for large $B$, but is not the required independent secant character.
+
+**The independent quotient condition (L050).** For the more general sequence with kernel $R_0$ of rank $d=n-m$, source $\mathcal O_Y^n$, and target $L^{\oplus m}$, keep the same assumptions on ambient sections and section extension. Let $r>d$ be the number of quotient generators. Suppose a projective partial operator exists. Its polar residue has the form
+
+$$
+\rho=(d/r)\sigma I_r+s q,\qquad
+q s=-\sigma I_Q.
+$$
+
+Here $q$ is the quotient map and $\sigma$ is the normal displacement of $Z$ along the symbol. Each component of $s$ extends to a map $s_j:R_0\to L$ by the assumed vanishing. Write $h\in H^1(L)$ for the connecting image of $\sigma$, the contracted divisor class up to the common normal sign. Taking the boundary of the globally liftable residue gives one matrix equation; taking the boundary of the quotient identity gives another:
+
+$$
+s_j\cup e_k=-(d/r)h\delta_{jk},
+\qquad
+\sum_j e_j s_j=-hI_{R_0}.
+$$
+
+The first equation alone does not enforce the second. Tracing them on the original generator and quotient spaces gives the same scalar, so the obstruction is not a direct trace contradiction there.
+
+Dualize the kernel sequence and twist by $L$:
+
+$$
+0\to\mathcal O_Y^m\to L^{\oplus n}
+\to R_0^*\otimes L\to0.
+$$
+
+Its map from $H^1(\mathcal O_Y)^m$ to $H^1(L)^n$ is zero by the ambient section hypothesis. Thus the next map is injective. Let $\xi_j\in W^m$ be the connecting class of a correction row $s_j$; this measures its failure to extend across the trivial bundle of rank $n$. Push the quotient equation along $i$ on the output and apply the connecting map of the dual sequence. The right side lifts through $L^{\oplus n}$ and has zero boundary. The left side gives
+
+$$
+\sum_j E_j\wedge\xi_j=0.
+$$
+
+For each component of $\xi_j$, multiply this equation by the normal connecting image of any extendable row and sum over the $n$ entries. Exterior associativity gives $\sum_j(s\cup e_j)\wedge\xi_j=0$ for all extendable rows. If those rows supply the full joint tensor span, one can isolate either $\ell_1$ or $\ell_2$ in each single column. Therefore $\ell_1\wedge\xi_j=\ell_2\wedge\xi_j=0$. The two exterior multiplication kernels in $W$ are complementary planes, so every $\xi_j$ vanishes.
+
+All corrections now extend over $\mathcal O_Y^n$. Write $a$ for the matrix of extended rows and $E$ for the matrix of connecting columns. The first residue equation becomes $aE=-(d/r)hI_r$. The second, pushed along $i$ and using the cohomology injection above, becomes $Ea=-hI_n$. Cyclicity of trace for a degree-zero and a degree-one factor implies
+
+$$
+-dh=\mathrm{tr}(aE)=\mathrm{tr}(Ea)=-nh.
+$$
+
+For $m>0$ and $h\ne0$ this is impossible. The mismatch comes from the larger ambient generator rank after the intrinsic correction boundaries have been forced to vanish.
+
+This excludes the actual L049 transform for every nonzero Hamiltonian symbol, because the contracted class of a positive multiple of $D$ is nonzero. It also excludes all such ambient kernel sequences under the stated full-image-by-extendable-rows assumption. It is an obstruction at the globally liftable residue stage, so there is no need to test the first jet of an impossible residue. It does not exclude arbitrary intrinsic higher-rank quotient geometry.
+
+The [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/c41bc357649ef490ddcd0f15452dd80af06c0d44/work_packages/HC_R021_P4_HIGHER_RANK_CUP_REPLAY.py) verifies the joint image and exterior boundary kernel at even matrix sizes from two to twelve, together with the trace mismatch and discriminant calculation. The geometric existence and obstruction arguments are independent of these finite checks. The next target is to satisfy both matrix residue equations without forcing the correction rows to extend through a larger trivial object; then test the first jets, exact character and all eight characteristic relations on the same geometry.
+
 ```text
 HC-R021: algebraic Weil component on the chosen deformation family
   -> Markman source and nonzero Weil projection           imported
@@ -1073,6 +1152,8 @@ HC-R021: algebraic Weil component on the chosen deformation family
   -> L046: line cohomology cancellation selection        Solve
   -> L047: sector trace obstruction                       Solve
   -> L048: exact elementary-transform first-jet criterion Solve
+  -> L049: actual higher-rank joint cup realization        Solve
+  -> L050: quotient-residue trace obstruction              Solve
   -> simultaneous fixed-source target / Route G            OPEN
   -> all-orders transport or an adequate alternative      OPEN
   -> algebraic Weil class on the target component         OPEN
@@ -1088,7 +1169,7 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 
 | Debt | Completion test |
 | --- | --- |
-| A3-MIX | L046–L048 conditionally exclude split-line two-level extensions and extended line quotient transforms; the exact first-jet test applies to arbitrary divisor quotient bundles. Verify source NS and construct higher-rank data with full joint boundary image and actual operator solutions |
+| A3-MIX | L049 realizes actual full joint cup image; L050 excludes the stated ambient syzygy family by quotient-residue trace. Seek intrinsically nonextendable correction geometry satisfying both residue equations and exact first jets |
 | A3-SIMPLE | Negative for the constructed family by L020; supply a substitute only if the applicable transport theorem requires simplicity |
 | A3-CM-MARK | Pointwise rational comparison supplied by L021; integral marking and global family coverage not claimed |
 | A2 | Establish the all-orders stability needed for algebraicity transport after positive first-order evidence |
@@ -1096,7 +1177,7 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 
 ## Trust quartet
 
-**Proved:** internally proved under the stated classical and source hypotheses: L012–L048, including the restricted constructions and the earlier six object-level lifts, nonsimplicity, rational-isogeny comparison, Serre and monad obstructions, coupled residue criterion, split-control realization, stable ambient RM exclusion, relative extension operator calculus, intrinsic one-direction control, two-level line-family exclusion, reverse trace radical, exact-character common-twist obstruction, compatible radical maps, the subquotient factorization obstruction, exact ordered tower calculus, all-depth Lie rigidity, the invariant-generator and cotangent–tangent exterior obstructions, the paired Hamiltonian category, non-horizontal modification bound and actual simple zero-Chern control, primitive RM line criterion, exact-character simple paired comparison, conditional line selection and sector trace obstruction, and exact elementary-transform first-jet criterion. Checked: exact finite arithmetic and protected review/readback. Open: a different rank-20 object or separate equivariant route, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
+**Proved:** internally proved under the stated classical and source hypotheses: L012–L050, including the restricted constructions and the earlier six object-level lifts, nonsimplicity, rational-isogeny comparison, Serre and monad obstructions, coupled residue criterion, split-control realization, stable ambient RM exclusion, relative extension operator calculus, intrinsic one-direction control, two-level line-family exclusion, reverse trace radical, exact-character common-twist obstruction, compatible radical maps, the subquotient factorization obstruction, exact ordered tower calculus, all-depth Lie rigidity, the invariant-generator and cotangent–tangent exterior obstructions, the paired Hamiltonian category, non-horizontal modification bound and actual simple zero-Chern control, primitive RM line criterion, exact-character simple paired comparison, conditional line selection and sector trace obstruction, exact elementary-transform first-jet criterion, actual higher-rank joint cup realization and quotient-residue trace obstruction. Checked: exact finite arithmetic and protected review/readback. Open: a different rank-20 object or separate equivariant route, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
 
 ## Challenge ladder
 
@@ -1106,14 +1187,16 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 | Exploration | Compute the trace of a commutator of finite matrices | Explain the exact contradiction over dual numbers when $c\ne0$ |
 | Fixture | Expand $D^2H,DH^2$ using the two blocks; replay the 122-piece example | Both rational coefficients agree, not merely a single degree |
 | Lemma candidate | Verify the normal determinant of an intersection of complementary divisors | Adjunction gives the required subcanonical condition |
-| Open direction | Verify source NS; construct higher-rank or intrinsic quotient geometry | Evaluate full joint cup image, exact first-jet equations, residues, exact character and all eight characteristic relations |
+| Open direction | Intrinsic higher-rank quotient correction geometry | Satisfy both matrix residue equations, global polar lifting, exact first jets, target character and all eight characteristic relations |
 | Certification path | Package a precise claim and its dependencies for independent MATHCERT evidence when justified | No status promotion from CI or finite computations |
 
 ## First executable step
 
-L046–L048 close the specified two-level split-line and sufficiently positive extended-line quotient mechanisms conditional on block-scalar NS. The exact first-jet test for arbitrary non-horizontal divisor elementary transforms supplies a constructive interface. Verify the NS hypothesis on the individual source; construct higher-rank extended or intrinsic quotient data with full joint cup image, solve both polar first-jet systems on the same quotient, and require nonzero characteristic data, exact character, both full mixed and six ordinary relations. Other supports and the distinct equivariant route remain open. A positive first-order result would still require all-orders transport and family coverage.
+L049/L050 realize actual higher-rank quotient data with full joint cup image and positive discriminant degree but prove the independent quotient-residue trace obstruction in the stated ambient syzygy family. Construct intrinsically nonextendable correction geometry satisfying both matrix residue equations with global polar lifting, then solve both exact first-jet systems on that same geometry and require exact character, both full mixed and six ordinary relations. Verify the individual source NS hypothesis before applying earlier conditional L046–L048 exclusions; L049/L050 do not require it. Other supports and Route G remain open. A positive first-order result would still require all-orders transport and family coverage.
 
 ## Bibliography and source audit
+
+- [L049/L050: higher-rank joint cup realization and residue trace obstruction](https://github.com/grandchallenge/MATHSOLVE/blob/c41bc357649ef490ddcd0f15452dd80af06c0d44/work_packages/HC_R021_P4_HIGHER_RANK_CUP_RESIDUE.md); [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/c41bc357649ef490ddcd0f15452dd80af06c0d44/work_packages/HC_R021_P4_HIGHER_RANK_CUP_REPLAY.py).
 
 - [L046–L048: cancellation sectors and elementary-transform jets](https://github.com/grandchallenge/MATHSOLVE/blob/3e87b9adb8717842977a6d54c1c463545add98fd/work_packages/HC_R021_P4_CANCELLATION_SECTORS_AND_JETS.md); [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/3e87b9adb8717842977a6d54c1c463545add98fd/work_packages/HC_R021_P4_CANCELLATION_SECTORS_REPLAY.py).
 
@@ -1149,6 +1232,6 @@ L046–L048 close the specified two-level split-line and sufficiently positive e
 - [Arbitrary-multiplicity local obstruction L014](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_MULTIPLICITY_TRACE_OBSTRUCTION.md), [smooth-divisor defect obstruction L015](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_DIVISOR_DEFECT_OBSTRUCTION.md).
 - Eyal Markman, [Secant sheaves on abelian n-folds with real multiplication and Weil classes on abelian 2n-folds with complex multiplication, v1](https://arxiv.org/abs/2509.23079v1), historical source lock; [v2](https://arxiv.org/abs/2509.23079v2), concordance for Question 11.2.2 and Example 11.2.7, Lemma 11.2.8.
 - E. Arrondo, *A home-made Hartshorne–Serre correspondence*, Rev. Mat. Complut. 20 (2007), 423–443; imported classical construction.
-- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/3e87b9adb8717842977a6d54c1c463545add98fd/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/3e87b9adb8717842977a6d54c1c463545add98fd/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7477942518).
+- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/c41bc357649ef490ddcd0f15452dd80af06c0d44/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/c41bc357649ef490ddcd0f15452dd80af06c0d44/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7482614704).
 
-**Reader's next move:** use the L046–L048 selection and exact first-jet test to target higher-rank or intrinsic quotient data on the prescribed source, verifying the block-scalar NS assumption before applying the exclusions. Require full boundary image, actual operators, exact character and all eight characteristic relations. Do not mistake an invariant Chern character for a deformable object.
+**Reader's next move:** use L049/L050 to distinguish the full generator cup image from the independent quotient-residue condition. Seek intrinsic correction geometry satisfying both equations, then exact first jets, character and all eight characteristic relations. Do not mistake an invariant Chern character for a deformable object.
