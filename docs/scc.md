@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 15 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 16 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -1554,6 +1554,47 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/8406
 **Reader's reconstruction:** prove that seven formal slots realizing a centered rank-six table force visibility on at least one side. Then derive the nuclear-tail inequality by deleting the first $k$ separated frequency terms. Explain why the surviving counts in Plate XXVIII are not a count of realizations.
 
 
+## VII-R. When the opposite fibre must agree
+
+A rank-tight factorization makes every evaluated factor visible in the intrinsic target bank. The weaker condition of **row visibility** requires only that every evaluated row factor belong to that bank; formal slots may be redundant and the column factors may contain hidden directions. This is not a restriction on the local signature maps themselves.
+
+For a sum of $b$ copies of the obstructed table, the target row bank has dimension $6b$. In an independent-selector kernel of the type in VII-P, let $s$ be the mixed gate count and $k$ the number of selectors receiving just one source product. A selector receiving $m$ source pairs has row core spanned by $q,u_i,v_i,u_iq,v_iq$. Split it into the two disjoint-support branches. If both branches are nonzero, the support localization theorem forces them into one original block. The exact base selector profiles give core dimension at most $\max(4,2m+1)$; if a branch vanishes the bound also holds. Including the remaining slots yields
+
+$$
+6b\leq 2s+k.
+$$
+
+At equality, the core spaces form a direct sum and the remaining slots form a quotient basis. A singleton core has dimension four. Fixing an opposite coefficient vector modulo the sum of the cores fixes the opposite selector value. If two opposite coefficient vectors differ only within that singleton core $W$, their difference must lie in one of two subspaces,
+
+$$
+D_z=\mathrm{span}(q,uq+zu,vq+zv),\qquad z\in\mathbb F_2.
+$$
+
+The **same** choice of $z$ must accommodate every pair of vectors in an opposite fibre $C$ modulo $W$: $C+C\subseteq D_z$. Testing individual pairs with separate choices would discard the shared computational relationship.
+
+The complete fixed-base certificate checks the 36 rank-four selector triples on the obstructed row bank. Each gives four opposite fibres, and every one of those 144 fibres fails both choices. The reverse-side test finds a bad fibre for each of its 216 rank-four triples. The canonical positive control has 216 triples, all passing every fibre. Thus, in the row-visible independent-selector class,
+
+$$
+6b<2s+k\qquad(k>0).
+$$
+
+For two independent selectors this requires $s\geq3b$, even if the formal rank exceeds the target rank. In particular two singleton groups and an extra pair cannot realize the two-block target with five mixed gates unless some row factor is hidden. Their formal rank is fourteen; the target rank is twelve. The possible evaluated row/column ranks remaining are $(13,12),(13,13),(14,12)$. These are necessary possibilities, not constructions.
+
+### A common-period obstruction without a kernel restriction
+
+The row sign Gram graph connects two rows when their inner product is nonzero. The obstructed base has connected components of sizes nine and seven. Tensoring two copies gives four components of sizes 81, 63, 63 and 49. More generally the unique largest component has size $9^b$, always odd. In the common translation representation, a nonzero period shared by both signature images would permute rows and columns by simultaneous translation. It preserves absolute Gram entries even with local sign corrections and acts without fixed points. The unique odd component forbids such an involution. Hence the two signature period spaces intersect trivially.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/29-indexed-fibres.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/29-indexed-fibres.svg" alt="Exact base fibre tests: all 36 obstructed row triples fail, all 216 reverse triples fail, and all 216 canonical control triples pass. The two-block Gram graph has components 81,63,63,49; a shared translation cannot act freely on its unique odd largest component."></a>
+  <figcaption><strong>Plate XXIX.</strong> Complete finite fibre counts and the odd-component obstruction. The latter applies to arbitrary common kernels, not just independent selectors.</figcaption>
+</figure>
+
+If the images have period dimensions $p_X,p_Y$, then $p_X+p_Y\leq2s$. For two blocks and five gates, each image has 256 points, so the combined period deficiency $(8-p_X)+(8-p_Y)$ is at least six. Both images cannot be affine eight-flats. Partial translation matches still impose a rectangle constraint: if a row pair and a column pair have the same raw displacement, their four-corner Boolean difference is zero. The corresponding spans of differences of target coefficients must be orthogonal. This is a necessary indexed constraint even when neither image has a nonzero period.
+
+The [technical proof](https://github.com/grandchallenge/MATHSOLVE/blob/9ec4b5a0b224d9f29d5cee327e546aba1ee392ba/research/SCC-001/INDEXED_FIBRE_OBSTRUCTION.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/9ec4b5a0b224d9f29d5cee327e546aba1ee392ba/research/SCC-001/indexed_fibre_replay.py) include the complete base certificates, 600 selector expansions, 600 fixed-quotient identities, 180 common-period histories and 6,320 rectangle checks. The unrestricted five-versus-six question remains open. The next task is to handle hidden row directions without treating their quotient projection as a multiplication-preserving map, and to exploit common partial displacements in interacting kernels.
+
+**Reader's reconstruction:** explain why equality in the dimension sum makes all the extra-slot coefficients unique modulo the cores. Then show why a fixed-point-free involution on the 81-vertex component is impossible. Neither argument is merely a scalar rank bound.
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -1580,6 +1621,7 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/8406
 | Exact derivative-bank transport and graph capacity | Author proof; exact regression | Tensor merger excludes bounded log-rank charge; actual forest-deletion profile, explicit linear demand |
 | Hidden selector rank loss | Author proof; complete finite base certificates | Exact overlap charge; obstructed direct sums cannot save gates at feedback rank at most one |
 | Separable correction rigidity and five-gate spectral census | Author proof; complete finite certificates | Block-local correction packing excluded; common indexed embeddings still open |
+| Visible-bank indexed fibre and period obstruction | Author proof; complete finite base certificates | Two independent selectors need hidden row directions at five gates; arbitrary common periods excluded |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
