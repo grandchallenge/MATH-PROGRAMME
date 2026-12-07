@@ -1,0 +1,535 @@
+{
+  "datasets": {
+    "118_ieee": {
+      "central": {
+        "bytes": 492024,
+        "commits": 210,
+        "geometry_groups": 0,
+        "mean_gain": 0.8610839003281999,
+        "multi": 44
+      },
+      "dug": {
+        "bytes": 530376,
+        "commits": 205,
+        "geometry_groups": 0,
+        "mean_gain": 0.8426104178142105,
+        "multi": 3
+      },
+      "dug_no_geo": {
+        "bytes": 364870,
+        "commits": 211,
+        "geometry_groups": 0,
+        "mean_gain": 0.8490241707731743,
+        "multi": 3
+      },
+      "fresh_serial": {
+        "bytes": 802816,
+        "commits": 237,
+        "geometry_groups": 0,
+        "mean_gain": 0.8542757543157085,
+        "multi": 0
+      },
+      "sequential": {
+        "bytes": 370040,
+        "commits": 201,
+        "geometry_groups": 0,
+        "mean_gain": 0.8149641258447073,
+        "multi": 0
+      },
+      "singleton": {
+        "bytes": 333905,
+        "commits": 218,
+        "geometry_groups": 0,
+        "mean_gain": 0.8512510389680903,
+        "multi": 0
+      }
+    },
+    "300_ieee": {
+      "central": {
+        "bytes": 902120,
+        "commits": 167,
+        "geometry_groups": 0,
+        "mean_gain": 0.5695246266370891,
+        "multi": 39
+      },
+      "dug": {
+        "bytes": 964064,
+        "commits": 147,
+        "geometry_groups": 0,
+        "mean_gain": 0.5166723123809839,
+        "multi": 7
+      },
+      "dug_no_geo": {
+        "bytes": 641451,
+        "commits": 171,
+        "geometry_groups": 0,
+        "mean_gain": 0.5630828806723532,
+        "multi": 7
+      },
+      "fresh_serial": {
+        "bytes": 1369400,
+        "commits": 193,
+        "geometry_groups": 0,
+        "mean_gain": 0.5409551415098458,
+        "multi": 0
+      },
+      "sequential": {
+        "bytes": 705920,
+        "commits": 163,
+        "geometry_groups": 0,
+        "mean_gain": 0.5175331924817148,
+        "multi": 0
+      },
+      "singleton": {
+        "bytes": 570856,
+        "commits": 176,
+        "geometry_groups": 0,
+        "mean_gain": 0.5613641602722379,
+        "multi": 0
+      }
+    },
+    "wdbc": {
+      "central": {
+        "bytes": 174000,
+        "commits": 67,
+        "geometry_groups": 0,
+        "mean_gain": 0.05799199179705404,
+        "multi": 0
+      },
+      "dug": {
+        "bytes": 377600,
+        "commits": 58,
+        "geometry_groups": 0,
+        "mean_gain": 0.057991955997359144,
+        "multi": 0
+      },
+      "dug_no_geo": {
+        "bytes": 377600,
+        "commits": 58,
+        "geometry_groups": 0,
+        "mean_gain": 0.057991955997359144,
+        "multi": 0
+      },
+      "fresh_serial": {
+        "bytes": 2640888,
+        "commits": 46,
+        "geometry_groups": 0,
+        "mean_gain": 0.05789601775008092,
+        "multi": 0
+      },
+      "sequential": {
+        "bytes": 136768,
+        "commits": 57,
+        "geometry_groups": 0,
+        "mean_gain": 0.05799184845861812,
+        "multi": 0
+      },
+      "singleton": {
+        "bytes": 140638,
+        "commits": 67,
+        "geometry_groups": 0,
+        "mean_gain": 0.05799199179705404,
+        "multi": 0
+      }
+    }
+  },
+  "geometry_gate_passes": 0,
+  "material_wins_over_point001": {
+    "central": 7,
+    "dug": 1,
+    "dug_no_geo": 2
+  },
+  "phase_times": {
+    "central": {
+      "collect": 1038.0234375,
+      "commit": 2073.9281659999997,
+      "constraint": 0.0,
+      "exact": 869.7197791249996,
+      "geometry": 0.0,
+      "local": 0.0,
+      "proposal": 357.3087760000002,
+      "sync": 929.1989444999992
+    },
+    "dug": {
+      "collect": 875.13671875,
+      "commit": 1753.8898668124984,
+      "constraint": 259.68842500000005,
+      "exact": 309.24954512499994,
+      "geometry": 381.4326476249999,
+      "local": 641.2092234999999,
+      "proposal": 315.33166800000004,
+      "sync": 746.9916529999996
+    },
+    "dug_no_geo": {
+      "collect": 909.53515625,
+      "commit": 2061.8227218124994,
+      "constraint": 256.7244635,
+      "exact": 314.1781333125,
+      "geometry": 0.0,
+      "local": 662.4519615703125,
+      "proposal": 340.181976,
+      "sync": 777.3286784999993
+    },
+    "fresh_serial": {
+      "collect": 458.30859375,
+      "commit": 1980.3995789999997,
+      "constraint": 0.0,
+      "exact": 832.1601038124995,
+      "geometry": 0.0,
+      "local": 0.0,
+      "proposal": 1537.9441570625,
+      "sync": 454.2573097499999
+    },
+    "sequential": {
+      "collect": 830.62109375,
+      "commit": 1889.886811999999,
+      "constraint": 0.0,
+      "exact": 1572.2584719374997,
+      "geometry": 0.0,
+      "local": 0.0,
+      "proposal": 297.59096,
+      "sync": 679.7135342499997
+    },
+    "singleton": {
+      "collect": 1059.26953125,
+      "commit": 2142.6939757499995,
+      "constraint": 0.0,
+      "exact": 0.0,
+      "geometry": 0.0,
+      "local": 793.6729726171875,
+      "proposal": 371.62684,
+      "sync": 914.0648619999994
+    }
+  },
+  "regimes": [
+    {
+      "case": "118_ieee",
+      "commit_service": 0.5,
+      "gain": {
+        "central": 0.9751141682957384,
+        "dug": 0.9615934938851046,
+        "dug_no_geo": 0.9615934938851046,
+        "fresh_serial": 0.9690458331859068,
+        "sequential": 0.9521474084191238,
+        "singleton": 0.9636327493574438
+      },
+      "geometry_gate": false,
+      "group_winners": [
+        "central"
+      ],
+      "material_group_winners": [
+        "central"
+      ],
+      "rtt": 0.25
+    },
+    {
+      "case": "118_ieee",
+      "commit_service": 0.5,
+      "gain": {
+        "central": 0.8949817242643006,
+        "dug": 0.86562138627059,
+        "dug_no_geo": 0.86562138627059,
+        "fresh_serial": 0.8677491323681507,
+        "sequential": 0.8170596862919363,
+        "singleton": 0.876100904164939
+      },
+      "geometry_gate": false,
+      "group_winners": [
+        "central"
+      ],
+      "material_group_winners": [
+        "central"
+      ],
+      "rtt": 2.0
+    },
+    {
+      "case": "118_ieee",
+      "commit_service": 4.0,
+      "gain": {
+        "central": 0.9321428632090184,
+        "dug": 0.8959539887456082,
+        "dug_no_geo": 0.9101754046950249,
+        "fresh_serial": 0.9100561304869251,
+        "sequential": 0.8813543553384431,
+        "singleton": 0.9101754046950249
+      },
+      "geometry_gate": false,
+      "group_winners": [
+        "central"
+      ],
+      "material_group_winners": [
+        "central"
+      ],
+      "rtt": 0.25
+    },
+    {
+      "case": "118_ieee",
+      "commit_service": 4.0,
+      "gain": {
+        "central": 0.8448722775904364,
+        "dug": 0.8373623711786199,
+        "dug_no_geo": 0.8373623711786199,
+        "fresh_serial": 0.8341386889272773,
+        "sequential": 0.7788646215712268,
+        "singleton": 0.8382048069814275
+      },
+      "geometry_gate": false,
+      "group_winners": [
+        "central"
+      ],
+      "material_group_winners": [
+        "central"
+      ],
+      "rtt": 2.0
+    },
+    {
+      "case": "118_ieee",
+      "commit_service": 16.0,
+      "gain": {
+        "central": 0.7856019702044242,
+        "dug": 0.7772231223126457,
+        "dug_no_geo": 0.7856019702044242,
+        "fresh_serial": 0.8188262263334556,
+        "sequential": 0.75332592884442,
+        "singleton": 0.7856019702044242
+      },
+      "geometry_gate": false,
+      "group_winners": [],
+      "material_group_winners": [],
+      "rtt": 0.25
+    },
+    {
+      "case": "118_ieee",
+      "commit_service": 16.0,
+      "gain": {
+        "central": 0.7337903984052826,
+        "dug": 0.7179081444926946,
+        "dug_no_geo": 0.7337903984052826,
+        "fresh_serial": 0.7258385145925351,
+        "sequential": 0.7070327546030947,
+        "singleton": 0.7337903984052826
+      },
+      "geometry_gate": false,
+      "group_winners": [],
+      "material_group_winners": [],
+      "rtt": 2.0
+    },
+    {
+      "case": "300_ieee",
+      "commit_service": 0.5,
+      "gain": {
+        "central": 0.7540788004159741,
+        "dug": 0.7067149607289432,
+        "dug_no_geo": 0.7067149607289432,
+        "fresh_serial": 0.764949366412195,
+        "sequential": 0.7423514256172569,
+        "singleton": 0.7353525689409267
+      },
+      "geometry_gate": false,
+      "group_winners": [],
+      "material_group_winners": [],
+      "rtt": 0.25
+    },
+    {
+      "case": "300_ieee",
+      "commit_service": 0.5,
+      "gain": {
+        "central": 0.5734263165617489,
+        "dug": 0.6091318457441814,
+        "dug_no_geo": 0.6091318457441814,
+        "fresh_serial": 0.5542455637093483,
+        "sequential": 0.5094718880604049,
+        "singleton": 0.5686310017409427
+      },
+      "geometry_gate": false,
+      "group_winners": [
+        "central",
+        "dug",
+        "dug_no_geo"
+      ],
+      "material_group_winners": [
+        "central",
+        "dug",
+        "dug_no_geo"
+      ],
+      "rtt": 2.0
+    },
+    {
+      "case": "300_ieee",
+      "commit_service": 4.0,
+      "gain": {
+        "central": 0.6423429401829065,
+        "dug": 0.5931815631534905,
+        "dug_no_geo": 0.6475075887886231,
+        "fresh_serial": 0.6307358846061978,
+        "sequential": 0.6024613827836572,
+        "singleton": 0.6442716064980258
+      },
+      "geometry_gate": false,
+      "group_winners": [
+        "dug_no_geo"
+      ],
+      "material_group_winners": [
+        "dug_no_geo"
+      ],
+      "rtt": 0.25
+    },
+    {
+      "case": "300_ieee",
+      "commit_service": 4.0,
+      "gain": {
+        "central": 0.5293258215479267,
+        "dug": 0.5350160167955188,
+        "dug_no_geo": 0.5350160167955188,
+        "fresh_serial": 0.49235685973807103,
+        "sequential": 0.4724507545738063,
+        "singleton": 0.5398029124766776
+      },
+      "geometry_gate": false,
+      "group_winners": [],
+      "material_group_winners": [],
+      "rtt": 2.0
+    },
+    {
+      "case": "300_ieee",
+      "commit_service": 16.0,
+      "gain": {
+        "central": 0.48836013845401527,
+        "dug": 0.3735214962994493,
+        "dug_no_geo": 0.4564553148577979,
+        "fresh_serial": 0.45060384990983876,
+        "sequential": 0.417936705920872,
+        "singleton": 0.4564553148577979
+      },
+      "geometry_gate": false,
+      "group_winners": [
+        "central"
+      ],
+      "material_group_winners": [
+        "central"
+      ],
+      "rtt": 0.25
+    },
+    {
+      "case": "300_ieee",
+      "commit_service": 16.0,
+      "gain": {
+        "central": 0.42961374265996227,
+        "dug": 0.28246799156431995,
+        "dug_no_geo": 0.42367155711905585,
+        "fresh_serial": 0.35283932468342466,
+        "sequential": 0.36052699793429216,
+        "singleton": 0.42367155711905585
+      },
+      "geometry_gate": false,
+      "group_winners": [
+        "central"
+      ],
+      "material_group_winners": [
+        "central"
+      ],
+      "rtt": 2.0
+    },
+    {
+      "case": "wdbc",
+      "commit_service": 0.5,
+      "gain": {
+        "central": 0.05799203117103946,
+        "dug": 0.05799203117053502,
+        "dug_no_geo": 0.05799203117053502,
+        "fresh_serial": 0.0579920311380945,
+        "sequential": 0.05799203117053502,
+        "singleton": 0.05799203117103946
+      },
+      "geometry_gate": false,
+      "group_winners": [],
+      "material_group_winners": [],
+      "rtt": 0.25
+    },
+    {
+      "case": "wdbc",
+      "commit_service": 0.5,
+      "gain": {
+        "central": 0.057992025809346794,
+        "dug": 0.057992001038210506,
+        "dug_no_geo": 0.057992001038210506,
+        "fresh_serial": 0.057947240671831594,
+        "sequential": 0.057992001038210506,
+        "singleton": 0.057992025809346794
+      },
+      "geometry_gate": false,
+      "group_winners": [],
+      "material_group_winners": [],
+      "rtt": 2.0
+    },
+    {
+      "case": "wdbc",
+      "commit_service": 4.0,
+      "gain": {
+        "central": 0.057992031170218,
+        "dug": 0.05799203116887341,
+        "dug_no_geo": 0.05799203116887341,
+        "fresh_serial": 0.057992029679956036,
+        "sequential": 0.05799203116887341,
+        "singleton": 0.057992031170218
+      },
+      "geometry_gate": false,
+      "group_winners": [],
+      "material_group_winners": [],
+      "rtt": 0.25
+    },
+    {
+      "case": "wdbc",
+      "commit_service": 4.0,
+      "gain": {
+        "central": 0.057992025809346794,
+        "dug": 0.057991835784162726,
+        "dug_no_geo": 0.057991835784162726,
+        "fresh_serial": 0.05774878216938593,
+        "sequential": 0.057991835784162726,
+        "singleton": 0.057992025809346794
+      },
+      "geometry_gate": false,
+      "group_winners": [],
+      "material_group_winners": [],
+      "rtt": 2.0
+    },
+    {
+      "case": "wdbc",
+      "commit_service": 16.0,
+      "gain": {
+        "central": 0.057992001038210506,
+        "dug": 0.057992001038210506,
+        "dug_no_geo": 0.057992001038210506,
+        "fresh_serial": 0.057947240671831594,
+        "sequential": 0.057992001038210506,
+        "singleton": 0.057992001038210506
+      },
+      "geometry_gate": false,
+      "group_winners": [],
+      "material_group_winners": [],
+      "rtt": 0.25
+    },
+    {
+      "case": "wdbc",
+      "commit_service": 16.0,
+      "gain": {
+        "central": 0.057991835784162726,
+        "dug": 0.057991835784162726,
+        "dug_no_geo": 0.057991835784162726,
+        "fresh_serial": 0.05774878216938593,
+        "sequential": 0.057991190551716566,
+        "singleton": 0.057991835784162726
+      },
+      "geometry_gate": false,
+      "group_winners": [],
+      "material_group_winners": [],
+      "rtt": 2.0
+    }
+  ],
+  "strict_wins": {
+    "central": 7,
+    "dug": 1,
+    "dug_no_geo": 2
+  }
+}
