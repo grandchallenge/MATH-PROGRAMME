@@ -60,6 +60,37 @@ Every serious artifact should use this sequence. It may be compressed, but no st
 
 ## Public explanation as a research deliverable
 
+**Human Steward, 7 December 2026: Understanding should be as accessible as the research is rigorous.**
+
+For every consequential research advance, provide three complementary levels of
+public exposition, consistent with the organization-wide agent instructions:
+
+| Level | Audience | Purpose |
+| --- | --- | --- |
+| ELI5 | Everyone | Intuition and significance |
+| Educated layperson | Scientifically curious readers | Mechanism and implications |
+| Technical | Researchers | Mathematics, proofs and reproducible evidence |
+
+The levels describe the same finding and preserve the same claim boundary.
+The ELI5 entry introduces the problem, why it matters and what changed, using
+faithful illustrations or examples. The educated-lay entry explains the
+mechanism, methods, implications and limitations without assuming specialist
+knowledge. The technical entry retains exact statements, assumptions, proofs,
+source identities, replayable evidence and unresolved obligations; the existing
+nine-move pattern applies to the technical record and informs the other levels
+at their appropriate depth.
+
+Use [grandchallenge.ai](https://grandchallenge.ai/) as the public reading
+destination, linking the existing institutional Research Explained surface to
+the authoritative programme documentary pages and underlying evidence. A
+layered article with clear entry points can serve all three audiences; do not
+duplicate the claim ledger or create a new publisher. Apply this in the ordinary
+research cycle to honestly qualified advances, including negative results and
+provisional findings. Verify live delivery of the linked exposition and record
+any concrete remaining publication obligation in the existing live issue.
+This is an expository duty, not a certification or new research gate.
+
+
 A substantive source audit, mathematical reconstruction, obstruction, or verified computation is not fully communicated merely because its evidence PR has merged. Apply the existing [Research Surface Contract](RESEARCH_SURFACE_CONTRACT.md): the live issue records current progress; protected evidence fixes the permitted claim; the public MkDocs page teaches the object, obstruction, supported result, and open boundary. Do not create a second claim ledger or introduce a new publication authority.
 
 At each material protected-evidence transition, the responsible work package should check the current public page and publish a bounded reconciliation **in the same completion cycle** where possible:
