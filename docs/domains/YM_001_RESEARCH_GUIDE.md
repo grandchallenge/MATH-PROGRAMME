@@ -460,6 +460,182 @@ The canonical proof spine now isolates a new target: derive an actual one-step f
 **Working control:** a reversible four-state transfer can have a slow direction with one third of its squared norm in the coarse sector and two thirds in the fine sector. With eigenvalue $1-1/(2n^2)$, the direction survives $n$ steps. The limiting diagonal losses are $2/3$ and $1/3$, but the squared cross term is $2/9$, exhausting the Schur budget. Its bridge innovation is small. This is an abstract falsifier of a proof shortcut, not a counterexample to Wilson Yang–Mills.
 
 
+## Collective relaxation and the environmental information problem (December 2026)
+
+!!! info "Result status: exact conditional relaxation and a new environmental susceptibility criterion"
+    **Conditional on:** the finite fundamental SU(2) stationary Wilson transfer, retained subgraph and independent hidden-link geometry. The coherent-history comparison uses specified pinned endpoints. **Strongest supported claim:** arbitrarily many conditionally independent hidden trajectories relax with a maximal correlation bounded by $\tanh(\beta)^n$; a dimension-independent Fisher metric identifies the remaining collective susceptibility. A prescribed coherent history has a provable extensive relative density cost. **Not claimed:** a uniform susceptibility bound under the actual stationary law, full physical-size blocking, phase correspondence, physical mass gap or independent certification. **Foundation:** conditional probability, Haar integration, compact transfer operators, covariance projections and dominated finite-patch asymptotics. **Evidence:** [collective conditional relaxation](https://github.com/grandchallenge/MATHSOLVE/blob/0a21038654c18d880edf6b996f64f2f48d118047/work_packages/YM_D003_WILSON_CONDITIONAL_WORLDLINE_RELAXATION.md) and [latent field susceptibility and coherent histories](https://github.com/grandchallenge/MATHSOLVE/blob/4ea45532601c19d18f20d0311374ae4de2bdd25c/work_packages/YM_D003_WILSON_LATENT_FIELD_SUSCEPTIBILITY.md).
+
+### Many hidden links can relax together without paying for their number
+
+On an even cubic spatial torus of side $\ell\ge4$, hide positive x-directed links starting at vertices with even y and z coordinates. The set $H$ has $r=\ell^3/4$ links. Every spatial plaquette has at most one hidden link. Retain all other links, the set $R$. This is a growing set but not yet a full coarse graph at fixed physical blocking scale.
+
+Fix the retained links at every time of a finite interval and the complete configurations at the two endpoints. The unknown endpoint ground-state factors are then fixed. A hidden link follows an actual conditional Wilson path with weight
+
+$$
+\exp\left[\beta\sum_t U_t\cdot U_{t+1}
++\beta\sum_{t\,\mathrm{interior}}U_t\cdot s_t\right],
+$$
+
+where $s_t$ is the sum of four spatial staples and the measure is a product of normalized SU(2) Haar measures. Since no two hidden links share a spatial plaquette, their paths factorize exactly. The staples may be frustrated and may vary arbitrarily with time.
+
+For each path the forward and reverse conditional transitions have density proportional to $e^{\beta U\cdot V}$ times a positive destination-dependent field and message. The four-point log likelihood oscillation is at most $4\beta$. As in the earlier overlap comparison this bounds both forward and reverse total-variation row distances by $d=\tanh\beta$. Conditional expectation and its adjoint therefore both contract the oscillation of bounded real functions by $d$. Their positive compact composition has eigenvalues at most $d^2$ on centered functions: nonzero eigenfunctions are bounded by the compact positive kernel, and the oscillation inequality applies to each. This establishes a centered conditional L2 operator norm at most $d$, even for nonstationary single-link marginals. Composing over $n$ steps gives $d^n$.
+
+Tensorization is crucial. Each hidden link's conditional L2 space splits into constants and centered functions. In a product sector with $k\ge1$ centered factors the channel norm is at most $d^{nk}$. Thus the entire nonconstant collective sector has norm at most $d^n$, not $r d^n$. The bound covers arbitrary square-integrable functions of the hidden configuration. It is independent of the number of hidden links.
+
+For the stationary physical energy $\mathcal E_n(h)=\langle h,(I-K^n)h\rangle$, conditional covariance and reversibility now give
+
+$$
+\mathcal E_n(h)\ge(1-d^n)\mathbb E\,\mathrm{Var}(h(X_0)\mid\mathcal C_L),
+$$
+
+where $\mathcal C_L$ includes retained history and full endpoints of the buffered interval from $-L$ to $n+L$. This is a physical energy comparison, not a statement about a sampling chain.
+
+### Distant boundaries can be forgotten, nearby history cannot be discarded
+
+For positive messages $f,g$ define their log-ratio oscillation $D(f,g)=\mathrm{osc}(\log(f/g))$. The integral operator with kernel $e^{\beta U\cdot V}$ contracts this distance by $d$. To see this, interpolate geometrically between the two messages. The derivative of the log integral is a conditional expectation of their log-ratio, and the row overlap bounds its oscillation. Common field multiplication cancels in the ratio. Changing a fixed hidden endpoint initially costs at most $4\beta$ in oscillation; after $L$ edges its cost is at most $4\beta d^{L-1}$.
+
+For all hidden lines and both endpoints, the resulting pair density ratio has log-oscillation bounded by $\epsilon_L=8\beta r d^{L-1}$. Normalizing and mixing over actual endpoint values costs at most $e^{2\epsilon_L}$ in the energy comparison. At fixed finite spatial lattice and coupling, sending the buffer to infinity removes this cost by convergence of conditional expectations. With $\mathcal R_\infty$ the full retained temporal history, the result is
+
+$$
+\mathcal E_n(h)\ge(1-d^n)\mathbb E\,\mathrm{Var}(h(X_0)\mid\mathcal R_\infty).
+$$
+
+The order of limits here is fixed: this history limit is taken separately at each finite spatial lattice. No continuum/infinite-volume interchange is assumed. If the running law is $\beta\sim b\log(1/a)$ and $na\to T>0$, then $d^n\le\exp[-2n/(1+e^{2\beta})]$ tends to zero for $2b<1$. This sufficiency condition no longer depends on $r$, but concerns history-conditioned variance rather than instantaneous fine variance. The external existence specification does not give a numerical slope sufficient to assert this condition in our chart.
+
+Integrating out the hidden trajectories also generates retained interactions. For one hidden path its log partition function has mixed field Hessian equal to $\beta^2$ times its two-time covariance. The channel estimate bounds this Hessian at time separation $j$ by $\beta^2 d^j$ in unit field directions. Counting plaquettes (at most four affected hidden fields for one retained link, at most twelve staple-link occurrences per field) bounds the induced two-sided temporal interaction tail beyond distance $m$ by $96\beta^2d^m/(1-d)$ per retained link and time. Near-time interactions can remain large.
+
+The missing variance is exactly the difference between prediction from the full retained history and prediction from the retained slice alone. Since the two conditioning algebras are nested,
+
+$$
+\|Q_Rh\|^2=\mathbb E\,\mathrm{Var}(h\mid\mathcal R_\infty)
++\|\mathbb E[h\mid\mathcal R_\infty]-P_Rh\|^2 .
+$$
+
+The first term is controlled collectively; the second is not. A slow physical mode may be recoverable from neighboring retained slices even though every hidden path relaxes when those slices are prescribed. This is the environmental information problem.
+
+### The environment is an exact mixture, not an independent collection of fields
+
+Let $Z=X_{0,R}$, let $U$ be the hidden midpoint, and condition additionally on the two full neighboring slices $X_-$ and $X_+$. The unknown ground-state factors cancel. Given these variables the hidden law is a product of tilted Haar measures,
+
+$$
+d\nu_S(U)=\prod_{e\in H}
+\frac{e^{\beta U_e\cdot S_e}}{Z_1(\beta|S_e|)}\,d\omega(U_e),
+\qquad S_e=s_e(Z)+X_{-,e}+X_{+,e},
+$$
+
+with $Z_1(t)=2I_1(t)/t$. Given only the instantaneous retained links, the actual hidden law is a mixture of these products with mixing distribution $\sigma_z$, the conditional law of $S$ given $Z=z$. It is essential not to assume the field coordinates of $\sigma_z$ are independent.
+
+For $m_z(S)=\mathbb E_{\nu_S}h_z$ and $v_z(S)=\mathrm{Var}_{\nu_S}(h_z)$, total variance gives
+
+$$
+\|Q_Rh\|^2=W(h)+V(h),\qquad
+W(h)=\mathbb E[v_Z(S)],\quad
+V(h)=\mathbb E\,\mathrm{Var}_{\sigma_Z}(m_Z).
+$$
+
+The Markov property at the full neighboring slices implies that the retained-history predictor is the conditional expectation of $m_Z(S)$ given that history. Its additional variance beyond the retained midpoint is therefore bounded by $V(h)$. Conditioning on the neighboring slices also gives $W(h)\le2\mathcal E_1(h)$, because the one-step prediction variance is $\|h\|^2-\|Kh\|^2$.
+
+The actual environmental mixing law has a useful explicit density. Put $w(x)=e^{-\beta H_{sp}(x)/2}$, where $H_{sp}$ is the spatial Wilson deficit, and let $\psi$ be the positive ground state. Integrating out the hidden midpoint gives the density of the adjacent full slices conditional on the retained midpoint, relative to product Haar and up to normalization:
+
+$$
+\psi(x_-)w(x_-)\psi(x_+)w(x_+)
+\exp\left[\beta\sum_{e\in R}z_e\cdot(x_{-,e}+x_{+,e})\right]
+\prod_{e\in H}Z_1(\beta|s_e(z)+x_{-,e}+x_{+,e}|).
+$$
+
+The field law is the pushforward under the displayed field map. The product of Bessel factors is local in the hidden-link index, but the two endpoint weights still contain the actual unknown ground state. Replacing these weights by products would change the problem.
+
+For example, let $\mu(X_0)$ and $C(X_0)$ be the mean and covariance of the hidden-link quaternion vector at the next time conditional on the full midpoint. The past and future neighbors are independent with the same conditional law. Consequently
+
+$$
+\mathrm{Cov}_{\sigma_z}(S)=
+2\mathbb E[C(X_0)\mid Z=z]+4\mathrm{Cov}(\mu(X_0)\mid Z=z).
+$$
+
+The second term can encode coherent predictions across many links. Bounds on individual diagonal variances do not control its largest eigenvalue.
+
+### A dimension-independent metric for the remaining susceptibility
+
+A shift of $S_e$ changes the hidden conditional distribution through the score $\beta(U_e-\mathbb E U_e)$. Let $C_e$ be the positive definite covariance of $U_e$ in $\nu_S$. Exact differentiation yields $\nabla_{S_e}m_z=\beta\mathrm{Cov}_{\nu_S}(h_z,U_e)$. Centered coordinate functions of different hidden links are mutually orthogonal. Projecting the centered observable onto their span gives the exact inverse Fisher metric inequality
+
+$$
+\sum_e(\nabla_e m_z)^T(\beta^2C_e)^{-1}\nabla_e m_z
+\le v_z(S).
+$$
+
+The constant is one regardless of hidden-set size, and this applies even to nonlinear functions of the entire hidden slice. For $t=\beta|S_e|$, the covariance eigenvalues are $A'(t)$ in the radial direction and $A(t)/t$ in the transverse directions, where $A=Z_1'/Z_1$; at zero both are $1/4$. The earlier radial Haar estimate gives $C_e\preceq C_0(1+t)^{-1}I$. A scalar metric with weight $(1+t)/(C_0\beta^2)$ is therefore an alternative, more restrictive gradient budget.
+
+A sufficient target is a weighted variance inequality under the actual environmental field law:
+
+$$
+\mathrm{Var}_{\sigma_z}(m_z)
+\le M\int\sum_e(\nabla_e m_z)^T
+(\beta^2C_e)^{-1}\nabla_e m_z\,d\sigma_z.
+$$
+
+It is enough to prove this for attainable conditional predictors, or in integrated form over retained $z$; a full weighted Poincare inequality for arbitrary functions of the field is stronger than necessary. We have not proved it. If established, it gives $V(h)\le M W(h)$ and hence
+
+$$
+I-K\succeq\frac{1}{2(1+M)}Q_R.
+$$
+
+The earlier physical-time amplification then supplies a strict relative energy budget if $M(a)=o(1/a)$. Even $M(a)\le C/a$ can suffice by choosing a sufficiently long fixed physical time. We do not need a cutoff-independent environmental Poincare constant. The independent coarse gap, full physical blocking and phase correspondence still remain.
+
+For a necessary additive test choose local invariant loop observables $W_e$ with conditional means $m_e$ and variances $v_e$. Given $Z=z$, the within-environment variance of a weighted sum is $\sum_e c_e^2\mathbb E_{\sigma_z}v_e$, while its between-environment variance is $c^T\mathrm{Cov}_{\sigma_z}(m)c$. The latter matrix must be controlled relative to the former diagonal matrix for the accessible invariant coefficients. This is a genuine collective susceptibility test, not a sufficient condition for all nonlinear observables.
+
+### A coherent environment can amplify very small local differences
+
+A working control is necessary before trying to prove the weighted inequality. Use the same independent hidden set and fix full endpoint configurations at times -2 and 2 to identity. Fix the retained midpoint to identity. Compare two genuine retained histories. In the first all retained links are identity. In the second, at times -1 and 1 all retained x-links are the same quaternion $q_\theta$ with angle $\theta/\sqrt\beta$ from identity; all other retained links are identity. Every hidden link sees four identical retained spatial staples at each time. These configurations satisfy the exact plaquette incidence constraints; there is no independent fitting of effective fields.
+
+The hidden three-layer conditional path has four temporal bonds and four spatial anchors at each interior time. In coordinates $U_t=\exp(x_t/\sqrt\beta)$ its rigorous finite-patch Laplace limit has per-color precision
+
+$$
+L=\begin{pmatrix}6&-1&0\\-1&6&-1\\0&-1&6\end{pmatrix}
+$$
+
+and linear source $(4\theta,0,4\theta)$ in the displacement direction. The anchors dominate a positive quadratic norm uniformly in the scaled chart, with a finite constant depending on the fixed displacement. The scaled Haar Jacobian is bounded, so dominated convergence applies to moments as well as normalization. The midpoint variance per component is $3/17$, and the midpoint mean in the displaced direction is $4\theta/17$. Set $\theta=17/4$ so that this mean is one.
+
+For each hidden link use the genuine gauge-invariant spatial plaquette trace at the midpoint, scaled as $W_e=2\beta(1-u(U_p))$. It tends to the squared Gaussian norm. In the first history its mean and variance tend to $9/17$ and $54/289$; in the second they tend to $26/17$ and $258/289$. A single loop is noisy, but averaging many independent loops suppresses its conditional variance by $1/r$.
+
+In a test mixture assigning equal weights to these two conditional laws, the fraction of collective variance explained by the history tends exactly to
+
+$$
+\frac{289r}{289r+624}.
+$$
+
+It tends to one as the hidden set grows. Both histories have local mean plaquette deficit of order $1/\beta$. Thus small local deficits and conditional independence alone do not exclude coherent collective information. The binary mixing weights in this test are artificial, not actual stationary Wilson probabilities. We have falsified a proof shortcut, not the physical gap.
+
+### The actual Wilson weight pays for this specific coherent disturbance
+
+It is important to calculate the actual cost rather than infer typicality from the test mixture. Still with the same pinned endpoints and retained midpoint, compare the two continuous conditional retained-history densities after integrating the hidden paths. Let $I_\theta(\beta)$ be the single-line integral of the nonnegative deficit action. All retained-only spatial plaquettes have zero deficit in both specified histories; the $3r$ retained x-links each contribute four temporal deficits. The exact density ratio is
+
+$$
+\frac{p_\beta(\theta)}{p_\beta(0)}
+=e^{-12\beta r(1-\cos(\theta/\sqrt\beta))}
+\left(\frac{I_\theta(\beta)}{I_0(\beta)}\right)^r.
+$$
+
+The same Laplace limit gives the hidden free-energy change $20\theta^2/17$: minimize the quadratic energy with precision $L$ and source $(4\theta,0,4\theta)$, including its constant $4\theta^2$. The retained temporal cost is $6\theta^2$ per hidden line. Therefore
+
+$$
+\lim_{\beta\to\infty}\frac1r\log\frac{p_\beta(\theta)}{p_\beta(0)}
+=-\frac{122}{17}\theta^2 .
+$$
+
+The per-line limit is independent of hidden-set size. The specified coherent displaced history is exponentially disfavored in relative density. The mechanism is clear: collective observations can amplify a common signal, but generating this particular common signal costs extensive action. The actual stationary problem requires balancing the energy and entropy of all admissible competing environments, not just these two point configurations. A pointwise density ratio does not control the mass of neighborhoods or establish a Poincare constant; the endpoint boundary is pinned here and not the full stationary mixture.
+
+### Trust quartet and next decisive estimate
+
+| Question | Answer |
+| --- | --- |
+| What is proved? | Actual growing-set conditional factorization and relaxation; endpoint forgetting and temporal Hessian localization; exact stationary latent field mixture and covariance identities; dimension-independent Fisher metric charge; conditional susceptibility criterion; coherent-history test and actual pinned relative density cost. |
+| What is checked? | Five lattice sizes, exact conditional-channel and tensor controls; final latent-field replay includes 80 score projections, 9 mixture controls, 5 incidence budgets, 12 Gaussian ratio checks, 32 two-sided covariance identities and the exact free-energy coefficient. |
+| What remains open? | Actual collective susceptibility of the environmental mixing law on growing sets, successive-color physical blocking, independent coarse infrared coercivity, phase-compatible reconstruction and physical mass gap. |
+| What requires external verification? | Independent mathematical and source-semantic scrutiny and eventual certification. |
+
+**Next bounded proof attempt:** estimate the collective covariance of the actual conditional staple-field law with instantaneous retained geometry fixed, including its endpoint ground-state weights and the energy/entropy of competing coherent histories. First test the necessary additive loop-mean covariance inequality; then extend to the attainable nonlinear predictors. The proof target is a susceptibility growing more slowly than inverse physical mesh, or a different direct energy estimate. Do not replace the actual mixing law by independent fields, equate conditional history relaxation with an instantaneous physical gap, or assume global clustering.
+
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane requires a growing-complement one-step fine form or inherited-boundary budget with physical-time amplification, independent coarse coercivity and phase-compatible physical Gram transfer. Work against protected source locks and return an exact theorem, falsification, or named blocker.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane requires actual collective environmental susceptibility or an alternative instantaneous fine form, full physical blocking, independent coarse coercivity and phase-compatible physical Gram transfer. Work against protected source locks and return an exact theorem, falsification, or named blocker.
