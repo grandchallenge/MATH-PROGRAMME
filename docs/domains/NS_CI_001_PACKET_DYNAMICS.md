@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 6 December 2026 · through L5-55"
+!!! info "Research status · 6 December 2026 · through L5-56"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -1158,7 +1158,208 @@ The correct goal is a stock-inclusive ledger: carry initial pair credit forward 
 **Support:** exact finite-pair weak-equation normal form and classical whole-space short-time nonlinear separator; [Protected L5-55](https://github.com/grandchallenge/MATHSOLVE/blob/d624035e9645f5a87bfe6319c0ce8cb9043060f5/work_packages/NS_CI_R014_A2_L5_55_C2_PAIR_RESOLVENT_LEDGER.md). No independent certification.
 
 
-## 15. What would count as success?
+## 15. L5-56: transport-reduced pair renewal
+
+The heat-pair ledger must distinguish moving existing coherence from generating new coherence. This tranche removes coarse advection from the corrected response, proves convergence of an infinite fixed remote-pair ledger at one observation scale, and controls its entire coarse deformation using the A2 and Leray budgets.
+
+### The resolvent commutator preserves the viscous weight
+
+Fix comparable remote shell indices $p,j$ with $K=\max(\lambda_p,\lambda_j)$ much larger than the observed frequency $\lambda$. Extend the L5-55 resolvent by inserting smooth fixed annular cutoffs $\rho_p,\rho_j$ equal to one on the shell supports and their enlargements by a ball of radius $\lambda/32$. Their supports remain comparable to $K$, with uniform scaled derivative bounds. This ensures the resolvent accepts transported inputs, not just the original Fourier shells.
+
+Write
+
+$$
+B_{pj}(a,b)=-\int_0^\infty C_s[(A_s a)\otimes(H_s b)]\,ds,
+$$
+
+where $A_s=\rho_p(D)e^{\nu s\Delta}$, $H_s=\rho_j(D)e^{\nu s\Delta}$ and $C_s=T(t)e^{-\nu s\Delta}\mathbb P\nabla\cdot$. The inverse heat multiplier is confined to the fixed output annulus as before. For either input kernel $K_s$, scaled Fourier derivative estimates imply
+
+$$
+\|K_s\|_1+\||x|\nabla K_s\|_1
+\le C(1+\nu sK^2)^m e^{-c\nu sK^2}.
+$$
+
+Indeed finitely many derivatives of the rescaled compact symbol are bounded by a polynomial times the heat exponential; integration by parts then bounds the kernel and its weighted derivative. A weighted derivative has the same scaling as the original kernel. The analogous output kernel bounds in $L^1$ and $L^\infty$ are respectively $C\lambda$ and $C\lambda^4$ times $(1+\nu s\lambda^2)^m e^{16\nu s\lambda^2}$. The fixed bank's time compensation has uniformly bounded derivatives throughout its observation interval. Choosing $K/\lambda$ sufficiently large ensures that the product of input decay and output growth integrates to the respective resolvent weights $\lambda/(\nu K^2)$ and $\lambda^4/(\nu K^2)$.
+
+For any solenoidal bounded Lipschitz velocity $v$ and convolution operator $L$ with kernel $K_L$, integration by parts gives
+
+$$
+[v\cdot\nabla,L]f(x)=
+\int (v(x)-v(y))\cdot\nabla K_L(x-y)f(y)\,dy.
+$$
+
+Thus its norm on $L^r$, for $1\le r\le\infty$, is bounded by $\|\nabla v\|_\infty\||x|\nabla K_L\|_1$; its norm from $L^1$ to $L^\infty$ is bounded by the corresponding kernel supremum. Constant translation cancels exactly.
+
+Define the bilinear commutator
+
+$$
+\mathcal C_v(B;a,b)=v\cdot\nabla B(a,b)-B(v\cdot\nabla a,b)-B(a,v\cdot\nabla b).
+$$
+
+Leibniz expansion under the heat integral gives the sum of three linear commutators,
+
+$$
+\begin{aligned}
+\mathcal C_v(B;a,b)=-\int_0^\infty\big\{&
+[v\cdot\nabla,C_s]((A_s a)\otimes(H_s b))\\
+&+C_s(([v\cdot\nabla,A_s]a)\otimes(H_s b))\\
+&+C_s((A_s a)\otimes([v\cdot\nabla,H_s]b))\big\}\,ds.
+\end{aligned}
+$$
+
+Use the weighted kernel bounds above on each term. With $L_v=\|\nabla v\|_\infty$, the result is
+
+$$
+\boxed{
+\|\mathcal C_v(B_{pj};a,b)\|_\infty
+\le\frac{CL_v\lambda}{\nu K^2}\|a\|_\infty\|b\|_\infty,
+}
+$$
+
+$$
+\|\mathcal C_v(B_{pj};a,b)\|_\infty
+\le\frac{CL_v\lambda^4}{\nu K^2}\|a\|_2\|b\|_2.
+$$
+
+For the second bound use the input operators on $L^2$ and the output operator on the $L^1$ tensor product. No adverse ratio $K/\lambda$ appears. This is a derived commutator identity, not an assumption that the material derivative commutes with heat.
+
+### The actual transport-reduced shell equation
+
+Choose an instantaneous measurable coarse cutoff $0<\mu(t)\le\lambda/64$ and put $v=S_\mu u$, $w=u-v$. Both fields are solenoidal, and
+
+$$
+(u\cdot\nabla)u=(v\cdot\nabla)u+(w\cdot\nabla)v+(w\cdot\nabla)w.
+$$
+
+Write $T_p=\Delta_p\mathbb P$, $T_{\rm out}=T\mathbb P$, and $\mathscr D_v=\partial_t+v\cdot\nabla$. Then the actual projected shell and compensated output obey
+
+$$
+\mathscr D_v u_p=\nu\Delta u_p+E_p+M_p,
+$$
+
+$$
+E_p=[v\cdot\nabla,T_p]u-T_p[(w\cdot\nabla)v],
+\qquad M_p=-T_p\nabla\cdot(w\otimes w),
+$$
+
+$$
+\mathscr D_v Z=E_{\rm out}+F_w,
+$$
+
+$$
+E_{\rm out}=[v\cdot\nabla,T_{\rm out}]u-T_{\rm out}[(w\cdot\nabla)v],
+\qquad F_w=-T\mathbb P\nabla\cdot(w\otimes w).
+$$
+
+The coarse velocity shifts Fourier support by at most $\lambda/32$. In the two terms defining $E_{\rm out}$ we may replace the unfiltered partner by the L5-53 guard $U_g=g(D/\lambda)u$, whose symbol is one on $[\lambda/5,5\lambda]$ and supported in $(\lambda/8,8\lambda)$. Only those frequencies can reach the bank, including in the term involving $v\cdot\nabla T_{\rm out}u$. With $G=\|U_g\|_\infty$, the zeroth-order annular convolution bound and its commutator give $\|E_{\rm out}\|_{\rm bank}\le CL_vG$ at every point and label, not only at uncorrected maxima.
+
+Similarly choose shell guards $g_p$ equal to one on the shell and its shifts by at most $\lambda/32$, supported in fixed enlarged comparable annuli with bounded overlap. Write $H_p=\|g_p(D)u\|_2$. Then $\|u_p\|_2\le CH_p$ and $\|E_p\|_2\le CL_vH_p$. Its support lies within the enlarged shell accepted by the resolvent. At almost every time,
+
+$$
+\|M_p\|_2\le CK\|w\|_4^2\le CK\|u\|_4^2
+$$
+
+for $\lambda_p$ comparable to $K$, by the smooth projected derivative multiplier and uniform $L^4$ boundedness of the low pass.
+
+The exact heat-pair identity and commutator now give
+
+$$
+\boxed{\mathscr D_v B_{pj}=-F_{pj}+V_{pj}+W_{pj}},
+$$
+
+$$
+\begin{aligned}
+V_{pj}&=B_{pj}(E_p,u_j)+B_{pj}(u_p,E_j)+\mathcal C_v(B_{pj};u_p,u_j),\\
+W_{pj}&=B_{pj}(M_p,u_j)+B_{pj}(u_p,M_j).
+\end{aligned}
+$$
+
+The first term is the signed force delivered by the original pair, $V_{pj}$ is coarse deformation, and $W_{pj}$ is renewal from the above-cutoff velocity acting on itself. In particular $W_{pj}$ may still contain transport above the cutoff; it is not yet an invariant of all genuine destruction. The quantitative bounds are
+
+$$
+\|V_{pj}\|_{\rm bank}\le
+\frac{CL_v\lambda^4}{\nu K^2}H_pH_j,
+\qquad
+\|W_{pj}\|_{\rm bank}\le
+\frac{C\lambda^4}{\nu K}\|u\|_4^2(H_p+H_j).
+$$
+
+The weak-equation justification uses the fixed-shell absolute continuity in $L^2$ of L5-55, Bernstein, and the bounded bilinear maps. The support extension is important: the transported shell is not assumed to retain its original support. No time derivative of the coarse cutoff occurs.
+
+### A convergent infinite ledger at a fixed output scale
+
+Fix $K_0\ge C\lambda$ and a set $\Sigma$ of ordered comparable pairs with both frequencies at least $K_0$ and shell distance at most a fixed $d$. The set can be infinite but does not change during the episode. The triangle inequality for Fourier support makes noncomparable remote pairs irrelevant to the bank for a suitable $d,C$. Pairs straddling the fixed boundary remain in the residual. Fixed pairs can become active; this is not a claim that they stay above the selector.
+
+Define the nonnegative stock majorant
+
+$$
+S(t)=\frac{\lambda^4}{\nu}\sum_{(p,j)\in\Sigma}K^{-2}H_pH_j.
+$$
+
+With $E=\sup_J\|u\|_2$, finite partner count, guard overlap and Plancherel give
+
+$$
+S(t)\le\frac{C\lambda^4 E^2}{\nu K_0^2}.
+$$
+
+The signed stock sum converges uniformly in the bank norm and in time: its tail at frequencies above $L_0$ is at most $C\lambda^4 E^2/(\nu L_0^2)$. Spatial derivatives have the same estimate with an additional factor $\lambda$ per derivative because the output is annular. The sum of coarse deformation is bounded by $CL_vS$. The remaining renewal has the bound
+
+$$
+\sum_\Sigma\|W_{pj}\|_{\rm bank}
+\le\frac{C\lambda^4}{\nu K_0}E\|u\|_4^2.
+$$
+
+Here Cauchy–Schwarz in the shell index bounds the sum of inverse-frequency-weighted $H_p$ by $CE/K_0$. Leray gives $\|u\|_4^2\le CE^{1/2}\|\nabla u\|_2^{3/2}$ by interpolation and Sobolev, which is integrable on a finite interval. The same estimate for the tail tends to zero with its cutoff. The original force sum converges in time-integrated bank norm by finite partner count and the energy bound; its tail is also bounded by $C\lambda^4 L_0^{-2}\|\nabla u\|_2^2$. The Eulerian renewal of L5-55 has the same integrability estimate using $u\otimes u$. Thus finite sums pass to the limit in the integrated normal form; $B_\Sigma$ is absolutely continuous in the bank norm. This proves actual fixed-scale time integrability, not uniform control in $\lambda$.
+
+The velocity $v$ is bounded and spatially Lipschitz uniformly on the fixed observation interval by Bernstein and energy, since $\mu\le\lambda/64$. Its measurable-time flow exists and is invertible. The corrected response has bounded spatial derivatives and is absolutely continuous in time in the uniform norm, so its material identity can be integrated along this flow; alternatively pass from the finite-pair identities along the same flow using the convergence estimates above. Since the selected shell inputs of $w$ equal those of $u$, the pair force $F_\Sigma$ is exactly a subsum of $F_w$, with no duplicate coarse contribution. We obtain
+
+$$
+Z_{\rm corr}=Z+B_\Sigma,\qquad
+\boxed{\mathscr D_v Z_{\rm corr}
+=(F_w-F_\Sigma)+W_\Sigma+(E_{\rm out}+V_\Sigma).}
+$$
+
+The transport cancellation now holds for the **corrected** response, including at its own maximizing points, and does not rely on the old maximizing labels.
+
+### All coarse deformation fits one common budget
+
+Fix the initial envelope amplitude $A_0>0$ and choose, in the reference frequency units of L5-53,
+
+$$
+\theta=\frac{A_0}{A_0+G+S},\qquad
+\mu=\min(\lambda/64,(\theta\Lambda)^{2/3}).
+$$
+
+On the null set of infinite selector under A2 one may use the fixed upper cutoff. Both $G$ and $S$ depend on the actual velocity and fixed guards, not on the adaptive cutoff, so this is an algebraic choice without an implicit equation. Bernstein gives $L_v\le C\mu^{3/2}\|\nabla u\|_2$. Thus, with $D=\nu\|\nabla u\|_2^2$,
+
+$$
+\boxed{
+\frac{\|E_{\rm out}+V_\Sigma\|_{\rm bank}}{A_0}
+\le C\nu^{-1/2}\Lambda D^{1/2}.
+}
+$$
+
+Its integral is finite under A2 and Leray with a constant independent of the observation scale, remote cutoff, number of pairs, and guard/stock ratio. This generalizes L5-53 to the entire corrected fixed-tail ledger. The price is a potentially smaller coarse cutoff, leaving more terms in $w$.
+
+Since the coarse flow is onto, integrating the corrected equation along it and using the endpoint triangle inequality yields, for any subinterval $[a,b]$,
+
+$$
+\begin{aligned}
+\frac{A(a)-A(b)}{A_0}
+\le{}&\frac{\|B_\Sigma(a)\|_{\rm bank}+\|B_\Sigma(b)\|_{\rm bank}}{A_0}\\
+&+\int_a^b \frac{\|F_w-F_\Sigma+W_\Sigma\|_{\rm bank}}{A_0}\,dt\\
+&+C\nu^{-1/2}\int_a^b\Lambda D^{1/2}\,dt.
+\end{aligned}
+$$
+
+The vector endpoint terms telescope on adjacent intervals of the same bank and pair set along the same flow. The norm bounds for different banks or maximizing points do not automatically telescope. No differentiation of the selector or of maximizing labels is needed. At a first half crossing, either the endpoint stock allowance, the common strain budget, or the integrated residual supplies a fixed share of the loss. Persistent episodes still incur the selector charge. For disjoint episodes only the persistent and strain-funded branches have an established common finite count.
+
+The outstanding problem is uniform control of the residual cubic renewal and the stock across selected scales. Its fixed-scale integrability bound contains $\lambda^4/K_0$ before normalization; this is not summability across an increasing sequence of observed scales. The fixed remote ledger avoids selector re-entry derivatives but does not solve the cost of active factors or changing banks. The next step separates strict-high self-renewal from near-active replenishment, testing absorption into a positive viscous stock-expenditure ledger without double charging. Above-cutoff transport, omitted interactions, migration and episode packing remain open.
+
+**Support:** exact coarse commutator, convergent fixed-tail weak-equation normal form and conditional common deformation estimate; [Protected L5-56](https://github.com/grandchallenge/MATHSOLVE/blob/00a50e0de97e45399a3d5ccf5dea25f0f2c8dc02/work_packages/NS_CI_R014_A2_L5_56_C2_TRANSPORT_REDUCED_RENEWAL.md). No independent certification.
+
+
+## 16. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -1167,10 +1368,10 @@ The correct goal is a stock-inclusive ledger: carry initial pair credit forward 
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Optimized envelope; far-low budget; exact heat-pair stock/renewal ledger and actual short-time obstruction to a homogeneous integrated bound | Control initial stock across entries, transport-reduced regeneration and near-active stress; charge migration beyond the bank |
+| Local nonlinear interference | Optimized envelope; heat-pair stock ledger and short-time obstruction; convergent fixed-tail transport-reduced normal form with common coarse deformation budget | Control strict-high cubic self-renewal and near-active replenishment; carry stock across banks and charge migration |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** commute the heat-pair resolvent with coarse advection, separating harmless transport from genuine strain and triadic regeneration. Establish a stock-inclusive transfer estimate or a precise separator, including selector re-entry costs without repeatedly spending the same stock. Near-active stress, scale migration and episode packing remain open. No A2 or general regularity claim is made.
+**First executable step:** separate strict-high self-renewal from near-active replenishment in the transport-reduced cubic source. Test absorption into a positive viscous stock-expenditure ledger, or construct an exact separator. Control stock across banks without double charging; above-cutoff transport, residual stress, migration and episode packing remain open. No A2 or general regularity claim is made.

@@ -969,6 +969,34 @@ def validate_0007_selection(row,root=ROOT):
         if st['work_status']!='UNEXECUTED':
             ensure(prior['work_status']=='PROTECTED_ADMITTED' and re.fullmatch(r'grandchallenge/MATH-PROGRAMME@[0-9a-f]{40}',prior['protected_admission_ref'] or ''),'7: stage advanced without protected predecessor')
 
+def validate_0007_b(row,root=ROOT):
+    if row['problem_id']!=7:return
+    b=row['stage_work_items']['B']
+    if b['work_status'] not in ('VERIFIED_BOUNDED','PROTECTED_ADMITTED'):return
+    p='governance/erdos_proof_verification/evidence/0007/'
+    d=read(p+'B_BOUNDED_CAPACITY_REVIEW_001.json',root);g=read(p+'B_SOURCE_GRAPH_001.json',root);t=read(p+'B_CAPACITY_REPLAY_001.json',root);ret=read(p+'B_RETURN_BINDING_001.json',root)
+    ensure(b['review_status']=='ROLE_SCOPED_CRITICAL_PASS' and b['source_lock_receipt']=='governance/erdos_proof_verification/triage/0007.json'
+           and b['semantic_equivalence_receipt']==b['adversarial_review_receipt']==p+'B_BOUNDED_CAPACITY_PROOF_001.md'
+           and b['blocker']=='EXACT_EXTERNAL_KERNEL_AND_NATIVE_PROVIDER_BRIDGE_REPLAY_REQUIRED'
+           and b['formal_replay_receipt'] is None and b['axiom_report_receipt'] is None
+           and d['assignment_id']==ret['assignment_id']=='ERDOS-PV-0007-B'
+           and d['claim_sha']==ret['claim_sha']=='f06e20cbf63505743fed41868e1715220623360d'
+           and d['source_issue_body_sha256']==ret['source_issue_body_sha256']==row['source_issue_body_sha256']
+           and ret['return_comment_id']==7454920194 and ret['return_body_sha256']=='d981f2216fac2a3bbc75547adc72b9447c37c31bd6a69f2ee9c90eb394600bd9'
+           and d['provider_commit']==g['revision']=='76ed2325673ade215d8ce56e2c6d66bffd6d0ed4'
+           and d['target']=='odd_covering_lcm_gt_10000' and d['published_problem_status']=='SPECIAL_VERIFIABLE_OPEN'
+           and d['verified_scope']=='ORDINARY_COMPUTER_ASSISTED_BOUNDED_PERIOD_EXCLUSION_AND_IDEAL_EQUIVALENCE'
+           and d['prior_review_disposition']=='REVISE' and all(v is False for v in d['nonclaims'].values())
+           and set(d['nonclaims'])=={'global_solution','external_kernel_replayed','native_provider_bridge_compiled','november_preprint_proof_verified','mathcert_certified','independent_human_review','new_original_proof'},'7 B: bounded scope or return drift')
+    ensure(len(g['local_closure'])==d['local_modules']==8 and sum(g['sources'][f]['lines'] for f in g['local_closure'])==d['local_lines']==1837
+           and g['external_frontier']==['Mathlib'] and g['kernel_replayed'] is False and g['lexical_scan_only'] is True
+           and t['status']=='PASS' and t['odd_periods']==d['odd_periods']==5000 and len(t['certificates'])==d['capacity_certificates']==23
+           and t['range']==[1,10000] and min(x['strict_deficit'] for x in t['certificates'])==d['minimum_deficit']==75
+           and all(t[k]==v for k,v in d['controls'].items()) and t['global_solution'] is False and t['kernel_replayed'] is False,'7 B: replay scope drift')
+    for path,h in d['evidence_sha256'].items():
+        f=(root/path).resolve();ensure(f.is_relative_to(root.resolve()) and f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest()==h and path in b['evidence_refs'],'7 B: evidence hash mismatch')
+    ensure(p+'B_RETURN_BINDING_001.json' in b['evidence_refs'] and p+'B_BOUNDED_CAPACITY_REVIEW_001.json' in b['evidence_refs'],'7 B: missing receipt')
+
 def validate_row(row,source,phase_issues,root=ROOT):
     n=source['problem_id'];tag=f'problem {n}'
     ensure(row['problem_id']==n,tag+': wrong ID')
@@ -1015,6 +1043,7 @@ def validate_row(row,source,phase_issues,root=ROOT):
     validate_five_source_scope(row,root)
     validate_0006_selection(row,root)
     validate_0007_selection(row,root)
+    validate_0007_b(row,root)
 
 def validate(root=ROOT):
     registry=read(REG,root);source_path=root/SRC;source=read(SRC,root)

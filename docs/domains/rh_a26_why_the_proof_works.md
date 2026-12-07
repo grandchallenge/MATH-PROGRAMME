@@ -556,6 +556,61 @@ This lets us compare the regularized orbital pairing with an ordinary coefficien
 
 The important practical consequence is that the given local Bessel function inherits the weighted decay of the explicitly constructed packet. We no longer need to assume uniqueness for this transfer. The arithmetic estimates controlling the global sections remain separate obligations; this is not a proof of the Riemann Hypothesis or a general theorem about arbitrary smooth Bessel maps.
 
+#### Why counting rational translates does not exhaust the available decay
+
+[Forge #704](https://github.com/grandchallenge/MATHFORGE/pull/704) reconstructs the arithmetic counting and section estimates that connect local Bessel decay to global unfolding.
+
+The finite adelic conditions specify which rational matrices may carry one arithmetic lattice into another. The infinite-place conditions restrict their size. To count them by packing balls in a Euclidean space, we must first prove that two distinct allowed matrices cannot be arbitrarily close.
+
+Their difference can be singular. Instead of taking its determinant, we use its nonzero image and the Hermitian annihilator of its kernel. Self-duality of the source lattice links the indices of these two smaller lattices. Taking exterior volumes gives a separation bound at at least one infinite place. This is sufficient for disjoint product balls, yielding the exact source counting estimate.
+
+The lattice-size invariant $\tau_1(x)$ is positive and continuous. Under a real translation it decreases by at most the corresponding product of operator norms to the power $1/f$, where $f=[F:\mathbb Q]$. The rational translate count initially contains the power $4n^2 f$ of the inverse lattice size. The factors of $f$ cancel. Hence, for $c$ in a fixed compact set,
+
+$$
+\mathrm{mult}(\Omega,c(g,1))
+\le C\,\mathrm{normInf}(g)^{4n^2}.
+$$
+
+Our weighted Bessel integrability already accommodates this power, since its exponent $N_1$ is at least $4n^2$ in the indefinite-signature setting.
+
+There is one more issue: an invariant function cannot simply be integrated over all representatives of each stabilizer orbit. We construct a measurable thick section, choosing the first translated neighborhood met by each orbit and retaining the required compact family of representatives. The section has a uniformly bounded Haar mass on every orbit. Integrating the weighted Bessel function over it is therefore finite.
+
+The counting, covering and real section estimates are now reconstructed. Compact adelic reduction of the stabilizer is the remaining separate arithmetic premise for the unfolding argument. The constants obtained so far concern a fixed setting and its compact sets; the uniform global family bounds still require work.
+
+#### Why the rational stabilizer has compact adelic representatives
+
+[Forge #706](https://github.com/grandchallenge/MATHFORGE/pull/706) reconstructs the compact adelic reduction needed by the preceding unfolding estimate.
+
+There are two kinds of freedom inside the stabilizer. One consists of triangular unipotent transformations preserving the isotropic flag and acting trivially on its middle quotient. The other acts on the positive-definite complement of the hyperbolic pairs and the distinguished negative vector. These give the decomposition
+
+$$
+S=N\rtimes H.
+$$
+
+The decomposition is rational: the same linear algebra works at every place, including split and ramified finite places. At infinity the group $H$ is compact. But this alone does not give finitely many adelic classes.
+
+For $N$, use the finite exponential and logarithm of strictly triangular matrices. At each successive level of the triangular filtration the group law becomes addition. Rational coordinates are dense at the finite places, by the Chinese remainder theorem. At the real places, coordinates in a fixed integral lattice are instead discrete and have a compact parallelepiped of remainders. Clearing denominators in the finite exponential ensures that the rational real corrections respect the prescribed finite level. Thus we can first approximate the finite component, then reduce the resulting real component without losing control of the finite component.
+
+For $H$, associate to each finite adelic point a rational Hermitian lattice. Its underlying trace form is positive definite, integral after fixed rescaling, and has fixed covolume. Minkowski's second theorem gives bounded bases. There are only finitely many possible integral Gram matrices and integral matrices recording multiplication by the ring of integers in those bases. Recording the latter is essential: an isometry of trace forms need not by itself respect the number-field action. Together the two sets of data identify finitely many Hermitian lattice classes.
+
+Choose a compact open principal level $K_*$ inside the required conjugated level. Let $h_j$ represent the finitely many compact-unitary classes, and let $C_N$ be a compact set of real unipotent remainders. Then a suitable compact set is
+
+$$
+C_S=(C_N H_\infty)\times
+\left(K_*\bigcup_j h_jK_*\right).
+$$
+
+To reduce an adelic stabilizer point, first remove its rational compact-unitary representative, then approximate its finite unipotent component by a rational point, and finally reduce its real unipotent component at the same principal level. This order matters because finite approximation can introduce an arbitrarily large real component. The last correction leaves the finite component in the prescribed compact set.
+
+We obtain
+
+$$
+S_\infty\times S_f
+=S_{\rm rat}\bigl(C_S\cap(S_\infty\times S_f)\bigr).
+$$
+
+This closes the compact-reduction premise of the earlier weighted unfolding argument. It also gives a uniform bound on each fixed column by evaluation on finitely many representatives, and a Borel fundamental domain for the rational subgroup is available from its discreteness. The finiteness of the weighted integral still uses the specified Bessel decay and well-definedness of the finite-level test section. Neither the uniform global family bounds nor certification follows merely from compact reduction.
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)

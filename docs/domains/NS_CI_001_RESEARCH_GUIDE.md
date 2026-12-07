@@ -65,7 +65,7 @@ Input $\alpha=1/3$; operation checks the elementary criterion $\int_0^1t^{-\beta
 
 ## From the river to the critical scale
 
-**Research edition · 6 December 2026 · L5-55.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results include scalar and geometric models, a sufficient coherence theorem for actual whole-space Navier–Stokes, and an exact moving-probe loss-charge dichotomy for Leray–Hopf dynamics. An optimized annular envelope now places far-low relative strain in a common finite A2/Leray budget; L5-54 bounds strict-high pairs in a sufficient amplitude corridor and excludes a generic instantaneous common-budget estimate by an actual smooth initial-data example. L5-55 supplies an exact heat-pair stock/renewal ledger and extends the snapshot to actual short-time evolution, excluding a homogeneous integrated estimate without initial stock. Transport-reduced renewal, stock accounting, near-active stress and episode packing remain open. No global regularity, finite-time breakdown, or certification claim is made.
+**Research edition · 6 December 2026 · L5-56.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results include scalar and geometric models, a sufficient coherence theorem for actual whole-space Navier–Stokes, and an exact moving-probe loss-charge dichotomy for Leray–Hopf dynamics. An optimized annular envelope now places far-low relative strain in a common finite A2/Leray budget; L5-54 bounds strict-high pairs in a sufficient amplitude corridor and excludes a generic instantaneous common-budget estimate by an actual smooth initial-data example. L5-55 supplies an exact heat-pair stock/renewal ledger and extends the snapshot to actual short-time evolution, excluding a homogeneous integrated estimate without initial stock. L5-56 removes coarse advection from a convergent fixed remote-pair ledger and makes its entire coarse deformation summable under A2 and Leray. Uniform cubic renewal, stock accounting across banks, near-active stress and episode packing remain open. No global regularity, finite-time breakdown, or certification claim is made.
 
 For the complete mathematical development, including the estimates, the smooth compression construction and their exact sources, read [Where does the compression go?](NS_CI_001_PACKET_DYNAMICS.md). This guide is its accessible companion, not a replacement for the full derivation.
 
@@ -408,6 +408,57 @@ At the same time, the integrated selector, dissipation and mixed common budgets 
 The [full derivation](NS_CI_001_PACKET_DYNAMICS.md#14-l5-55-the-heat-pair-transfer-ledger) supplies both the exact resolvent and the actual nonlinear short-time proof. The next task is to remove harmless coarse transport from the renewal term, control the remaining strain and triadic regeneration, and carry the stock across selector entries without paying repeatedly for the same initial resource. This is the precise stock-inclusive question still open.
 
 
+
+### Follow the stock with the fluid (L5-56)
+
+An existing interference pattern can travel without being regenerated. The previous pair ledger distinguished initial stock and nonlinear renewal, but its nonlinear source still contained this transport. L5-56 follows the stock with a divergence-free coarse velocity $v=S_\mu u$. Its material derivative is $\mathscr D_v=\partial_t+v\cdot\nabla$.
+
+For a remote pair at frequency $K$, observed near frequency $\lambda$, the bilinear heat-pair resolvent has a transport commutator. It measures the difference between transporting the output and transporting both inputs:
+
+$$
+\mathcal C_v(B;a,b)=v\cdot\nabla B(a,b)-B(v\cdot\nabla a,b)-B(a,v\cdot\nabla b).
+$$
+
+The proof expands the heat integral into three ordinary convolution commutators. For each one the transport velocity appears only as the difference between two spatial points, bounded by its Lipschitz constant times their separation. Thus
+
+$$
+\|\mathcal C_v(B_{pj};a,b)\|_\infty
+\le \frac{C\lambda}{\nu K^2}\|\nabla v\|_\infty\|a\|_\infty\|b\|_\infty.
+$$
+
+Uniform translation cancels exactly, and the high-frequency viscous weight is retained. There is no extra factor proportional to the ratio of the high and observed frequencies. A corresponding estimate using the two input energies permits summation over infinitely many fixed comparable remote pairs at one output scale.
+
+The actual shell equation, split into the coarse velocity $v$ and remaining velocity $w=u-v$, now yields
+
+$$
+\mathscr D_v B_{pj}=-F_{pj}+V_{pj}+W_{pj}.
+$$
+
+Here $V_{pj}$ contains coarse deformation and the commutator, while $W_{pj}$ contains the heat-weighted nonlinear interactions of $w$ against itself. The latter may include transport by frequencies above the coarse cutoff; it is not yet a complete measure of genuine destruction.
+
+Fix a set $\Sigma$ of remote pairs throughout the observation interval, rather than repeatedly entering and leaving the set according to the instantaneous selector. The energy bound controls the convergence of its signed stock, and the Leray dissipation bound gives time integrability of its cubic source at this fixed observed frequency. The corrected response $Z_{\rm corr}=Z+B_\Sigma$ has material derivative
+
+$$
+\mathscr D_v Z_{\rm corr}
+=(F_w-F_\Sigma)+W_\Sigma+(E_{\rm out}+V_\Sigma).
+$$
+
+The terms in parentheses at the end are the entire coarse deformation of the corrected response. The other terms represent omitted interactions and above-cutoff renewal. This identity holds for actual Leray–Hopf solutions, not just a smooth model of a wavepacket.
+
+Let $A_0$ be the initial observed amplitude, $G$ the guard-band velocity amplitude and $S$ a positive energy-based majorant of the fixed-pair stock. As in L5-53, an adaptive coarse cutoff with $\theta=A_0/(A_0+G+S)$ and $\mu=\min(\lambda/64,(\theta\Lambda)^{2/3})$ in fixed frequency units gives
+
+$$
+\frac{\|E_{\rm out}+V_\Sigma\|_{\rm bank}}{A_0}
+\le C\nu^{-1/2}\Lambda D^{1/2}.
+$$
+
+The right side is integrable from A2 and Leray, independently of the number of remote pairs, their separation from the output scale and the stock-to-amplitude ratio. This is stronger than the previous bound on deformation of the uncorrected observer. The trade-off is that the cutoff can shrink and leave additional interactions in the residual.
+
+The stock is now transported rather than repeatedly initialized. On the same bank, fixed pair set and flow, the signed endpoint terms telescope across adjacent intervals. Different observation scales or maximizing points do not automatically share a single stock account. Nor does fixing the pair set prove that each pair stays strictly above the selector. The cubic source is integrable for a fixed scale, but that bound grows with the observation frequency; we still need uniform control across selected episodes.
+
+The [full mathematical development](NS_CI_001_PACKET_DYNAMICS.md#15-l5-56-transport-reduced-pair-renewal) supplies the commutator proof, weak-equation convergence and common budget. The next target is to distinguish strict-high self-renewal from near-active replenishment and test whether the former can be absorbed into viscous stock expenditure. The latter must be charged without counting a transfer twice. Stock across different banks, the remaining interactions and episode packing are still open.
+
+
 ## 8. First executable step
 
-Commute the heat-pair resolvent with coarse advection, isolate genuine strain and triadic renewal, and derive a stock-inclusive common-budget estimate or a precise separator. Account for selector re-entry without repeatedly paying the same stock. Near-active stress, migration outside the bank and episode packing remain open. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.
+Separate strict-high self-renewal from near-active replenishment in the transport-reduced cubic source. Test absorption into a positive viscous stock-expenditure ledger or derive a precise separator. Carry stock across banks without repeatedly paying for the same resource. Above-cutoff transport, near-active stress, migration and episode packing remain open. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.

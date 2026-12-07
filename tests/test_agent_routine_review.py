@@ -1417,3 +1417,141 @@ class CMResearchRoutingTests(unittest.TestCase):
                             self.assertIn(text, stdout.getvalue())
                     specialist.assert_not_called()
                     gate.assert_not_called()
+
+
+class ErdosBoundedReturnRoutingTests(unittest.TestCase):
+    """Negative applicability for the observed #4107 mixed material closure."""
+    def setUp(self):
+        import hashlib
+        self.hash = lambda raw: hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        self.head, self.base = "a"*40, "b"*40
+        self.cohort = mod.PV_ROOT + "coverage/cohorts/0001-0100.json"
+        self.evidence = [mod.PV_ROOT + "evidence/0007/" + name for name in (
+            "B_BOUNDED_CAPACITY_PROOF_001.md", "B_BOUNDED_CAPACITY_REVIEW_001.json",
+            "B_CAPACITY_REPLAY_001.json", "B_RETURN_BINDING_001.json", "B_SOURCE_GRAPH_001.json")]
+        self.component = "governance/policy_components/erdos0007_capacity.json"
+        self.companions = ["experiments/erdos_proof_verification/erdos0007_capacity.py", "tests/test_erdos0007_capacity.py"]
+        self.old = {"items": [{"problem_id": 7, "triage_decision": "SELECTED_WITH_MANIFEST",
+            "scope": "SOURCE_PROOF_OR_BOUNDED_RESULT", "mathcert_status": "NOT_SUBMITTED",
+            "certification_ref": None, "closure_status": "IN_PROGRESS", "source_issue_body_sha256": "d"*64,
+            "stage_work_items": {"A": {"work_status": "PROTECTED_ADMITTED", "protected_admission_ref": "grandchallenge/MATH-PROGRAMME@"+"c"*40},
+                "B": {"task_id": "ERDOS-PV-0007-B", "work_status": "UNEXECUTED", "review_status": "NOT_REVIEWED", "evidence_refs": [],
+                    "source_lock_receipt": None, "semantic_equivalence_receipt": None, "adversarial_review_receipt": None,
+                    "blocker": None, "formal_replay_receipt": None, "axiom_report_receipt": None, "protected_admission_ref": None},
+                "C": {"work_status": "UNEXECUTED"}, "D": {"work_status": "UNEXECUTED"}}},
+            {"problem_id": 8, "unchanged": True}]}
+        self.new = copy.deepcopy(self.old)
+        self.new["items"][0]["stage_work_items"]["B"].update(work_status="VERIFIED_BOUNDED",
+            review_status="ROLE_SCOPED_CRITICAL_PASS", evidence_refs=self.evidence+self.companions,
+            source_lock_receipt=mod.PV_ROOT+"triage/0007.json", semantic_equivalence_receipt=self.evidence[0],
+            adversarial_review_receipt=self.evidence[0], blocker="EXACT_KERNEL_REPLAY_REQUIRED")
+        self.data = {path: b"unexecuted candidate material" for path in self.evidence+self.companions+list(mod.PV_VALIDATORS)}
+        self.data[self.evidence[3]] = json.dumps({"record_type":"ERDOS_PV_B_CLAIM_AND_WORKER_RETURN/1", "assignment_id":"ERDOS-PV-0007-B",
+            "source_issue_body_sha256":"d"*64, "candidate_not_protected":True}).encode()
+        self.data[self.component] = json.dumps({"schema_version":"1.0.0", "component_id":"erdos0007_capacity",
+            "shards":["contracts","repository-regression"], "depends_on":[],
+            "paths":{"exact":self.companions,"prefixes":[],"test_prefixes":[]}}).encode()
+
+    def envelope(self):
+        self.data[self.cohort] = json.dumps(self.new).encode()
+        files = [{"filename":path,"sha":self.hash(raw),"status":"modified" if path in mod.PV_VALIDATORS or path==self.cohort else "added"}
+                 for path,raw in sorted(self.data.items())]
+        pr = {"state":"open","draft":False,"changed_files":len(files),"head":{"sha":self.head,"repo":{"full_name":mod.REPOSITORY}},
+              "base":{"sha":self.base,"ref":"main"},"user":{"login":"fyremael"}}
+        return pr, files
+
+    def fetch(self, prefix, path, revision, token):
+        if revision == self.base:
+            self.assertEqual(path,self.cohort)
+            raw = json.dumps(self.old).encode()
+        else:
+            self.assertEqual(revision,self.head)
+            raw = self.data[path]
+        return raw,self.hash(raw)
+
+    def evaluate(self, pr=None, files=None):
+        if pr is None:
+            pr,files=self.envelope()
+        with patch.object(mod,"fetch_exact_file",side_effect=self.fetch):
+            return mod.bounded_erdos_b_not_applicable(pr,files,self.head,token="read",prefix="/repos/test")
+
+    def test_observed_eleven_file_manifest_is_nonapproval_only(self):
+        pr,files=self.envelope()
+        self.assertEqual(len(files),11)
+        with self.assertRaisesRegex(mod.RoutineReviewError,"unresolved or mixed"):
+            mod.specialist_domain_for_file_manifest(files)
+        result=self.evaluate(pr,files)
+        self.assertEqual(result["assignment_id"],"ERDOS-PV-0007-B")
+        self.assertEqual(result["file_blobs"],{f["filename"]:f["sha"] for f in files})
+
+    def test_rejects_material_outside_scope(self):
+        for path in ("ci/agent_routine_review.py",".github/workflows/new.yml","governance/erdos_proof_verification/evidence/0008/B_OTHER.json",
+                     "governance/erdos_proof_verification/evidence/0007/C_KERNEL.json","fixtures/formal/Proof.lean","docs/unknown.md"):
+            with self.subTest(path=path):
+                pr,files=self.envelope();files.append({"filename":path,"status":"added","sha":"a"*40});pr["changed_files"]+=1
+                self.assertIsNone(self.evaluate(pr,files))
+        for mutation in ({"status":"removed"},{"previous_filename":"other.json"},{"sha":"not-a-hash"}):
+            pr,files=self.envelope();files[0].update(mutation)
+            self.assertIsNone(self.evaluate(pr,files))
+        pr,files=self.envelope();files.append(copy.deepcopy(files[-1]));pr["changed_files"]+=1
+        self.assertIsNone(self.evaluate(pr,files))
+
+    def test_rejects_claim_or_predecessor_changes(self):
+        saved=copy.deepcopy(self.new)
+        for field,value in (("mathcert_status","CERTIFIED"),("scope","FULL_ORIGINAL_CONJECTURE_SOLVED"),("closure_status","ADMITTED_BOUNDED_COMPLETE")):
+            self.new=copy.deepcopy(saved);self.new["items"][0][field]=value
+            self.assertIsNone(self.evaluate())
+        for field,value in (("formal_replay_receipt","pretend"),("protected_admission_ref","main@fake"),("evidence_refs",[]),("work_status","PROTECTED_ADMITTED")):
+            self.new=copy.deepcopy(saved);self.new["items"][0]["stage_work_items"]["B"][field]=value
+            self.assertIsNone(self.evaluate())
+        self.new=copy.deepcopy(saved);self.new["items"][1]["unchanged"]=False
+        self.assertIsNone(self.evaluate())
+        self.new=copy.deepcopy(saved);self.old["items"][0]["stage_work_items"]["A"]["work_status"]="VERIFIED_BOUNDED"
+        self.new["items"][0]["stage_work_items"]["A"]=copy.deepcopy(self.old["items"][0]["stage_work_items"]["A"])
+        self.assertIsNone(self.evaluate())
+
+    def test_rejects_blob_or_envelope_drift(self):
+        pr,files=self.envelope();files[0]["sha"]="f"*40
+        with self.assertRaisesRegex(mod.RoutineReviewError,"blob mismatch"):
+            self.evaluate(pr,files)
+        pr,files=self.envelope();pr["changed_files"]+=1
+        with self.assertRaisesRegex(mod.RoutineReviewError,"inventory incomplete"):
+            self.evaluate(pr,files)
+
+    def test_runtime_never_posts_approval_and_rechecks_head_and_base(self):
+        import io
+        from contextlib import redirect_stdout
+        for drift in (None,"head","base"):
+            with self.subTest(drift=drift), tempfile.TemporaryDirectory() as tmp:
+                pr,files=self.envelope();event=Path(tmp)/"event.json";event.write_text(json.dumps({"inputs":{"pr_number":4107}}));calls=[]
+                def api(method,path,*,token,payload=None):
+                    self.assertEqual(method,"GET");calls.append(path)
+                    if path.endswith("/files?per_page=100"): return copy.deepcopy(files)
+                    self.assertTrue(path.endswith("/pulls/4107"));out=copy.deepcopy(pr)
+                    if len(calls)>2 and drift:out[drift]["sha"]="f"*40
+                    return out
+                with patch.dict(os.environ,{"GITHUB_EVENT_PATH":str(event),"GITHUB_EVENT_NAME":"workflow_dispatch","GITHUB_TOKEN":"read","GITHUB_STEP_SUMMARY":""}), \
+                     patch.object(mod,"api",side_effect=api), patch.object(mod,"fetch_exact_file",side_effect=self.fetch), \
+                     patch.object(mod,"exact_specialist_disposition") as specialist, patch.object(mod,"required_contexts_green") as gate, redirect_stdout(io.StringIO()) as out:
+                    if drift:
+                        with self.assertRaises(mod.RoutineReviewError):mod.main()
+                        self.assertNotIn("NOT_APPLICABLE_NO_APPROVAL",out.getvalue())
+                    else:
+                        self.assertEqual(mod.main(),0)
+                        for value in ("NOT_APPLICABLE_NO_APPROVAL",'"review_posted": false','"app_approval": false','"mathematical_certification": false','"claim_promotion": false','"admission_granted": false','"protected_checks_waived": false'):
+                            self.assertIn(value,out.getvalue())
+                    specialist.assert_not_called();gate.assert_not_called()
+
+    def test_rejects_inconsistent_return_and_component_manifest(self):
+        original=self.data[self.evidence[3]]
+        for field,value in (("assignment_id","ERDOS-PV-0008-B"),("candidate_not_protected",False),("source_issue_body_sha256","e"*64)):
+            receipt=json.loads(original);receipt[field]=value;self.data[self.evidence[3]]=json.dumps(receipt).encode()
+            self.assertIsNone(self.evaluate())
+        self.data[self.evidence[3]]=original
+        original=self.data[self.component]
+        for field,value in (("shards",["contracts"]),("depends_on",["unrelated"]),("paths",{"exact":self.companions,"prefixes":["ci/"],"test_prefixes":[]})):
+            component=json.loads(original);component[field]=value;self.data[self.component]=json.dumps(component).encode()
+            self.assertIsNone(self.evaluate())
+        self.data[self.component]=original
+        pr,files=self.envelope();files=[f for f in files if f["filename"]!=self.companions[0]];pr["changed_files"]-=1
+        self.assertIsNone(self.evaluate(pr,files))

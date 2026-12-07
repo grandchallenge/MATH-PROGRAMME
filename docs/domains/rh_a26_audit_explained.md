@@ -2162,7 +2162,243 @@ If a scalar period is nonzero, fix that second pair and divide. All two-by-two m
 
 This closes actual reproduced quotient $L^2$ uniqueness and discharges the retained uniqueness premise in the weighted transfer of #691. The specified product quotient witness and finite tensor data remain hypotheses. Under those hypotheses the given local factors inherit the reference packet's weighted integrability, and Tonelli gives the global weighted integral and absolute compact reproduction. No general ThmM, full adjointness package, arbitrary-smooth-map BesselMultOne or certification is asserted.
 
-**Present mathematical boundary:** `RH_A26_ARITHMETIC_SECTION_ESTIMATES_OPEN`. Exact two-sided normalization and actual reproduced-L2 Bessel uniqueness are reconstructed; the retained uniqueness premise of the weighted transfer is discharged. Construct LatCount, OmCover and SinfSection, then the downstream uniform global and selected-family estimates. The specified quotient/source-data hypotheses remain; full general adjointness and arbitrary smooth-map uniqueness are not claimed. No certification or fresh original Lean replay.
+## 70. Arithmetic lattice separation, multiplicity and the bounded real section
+
+[Protected reconstruction, Forge #704](https://github.com/grandchallenge/MATHFORGE/pull/704). Thirty-two original archive source identities matched. The following is a conventional reconstruction using standard Dedekind lattice theory, the Minkowski embedding and theorem, and matrix polar decomposition.
+
+Write $O=\mathcal O_E$ for the ring of integers of the CM extension $E/F$, and $f=[F:\mathbb Q]$. The finite adelic lattice at $x$ is
+
+$$
+\Lambda_x=E^n\cap x_f L_f .
+$$
+
+The source full, finitely generated lattice $L$ is Hermitian self-dual by hypothesis. Clearing the finite denominators of the adelic transformation places $\Lambda_x$ between $mL$ and $m^{-1}L$. The primary decomposition of the finite quotient recovers each prescribed local lattice as the completion of this intersection. Duality commutes with completion for finite projective modules; since $x_f$ preserves the Hermitian form, $\Lambda_x$ is self-dual as well. This argument does not assume that the lattice is free over the ring of integers.
+
+For an admissible rank $j$ submodule $B$, choose independent spanning vectors $b$ in $B$ and let $i=[B:Ob]$. Let $C_v$ be the matrix of these vectors in the source archimedean coordinates. Its height is
+
+$$
+H_x(B,b)=\frac{\prod_v\det(C_v^*C_v)}{i}.
+$$
+
+The real covolume of the embedded lattice in its span is $c_E^j H_x(B,b)$, where $c_E$ is the covolume of $O$ in the selected complex embeddings. In particular there is exactly one index in the denominator: complex exterior volume is squared when interpreted as real volume. Minkowski's first theorem yields a nonzero vector of squared length at most a fixed multiple of $H_x(B,b)^{1/(fj)}$. The shortest nonzero vector of the full discrete lattice is bounded away from zero, so the infimum defining $\tau_1(x)$ is positive. Local changes of archimedean coordinates have singular values uniformly near one; the exterior power $j$ cancels in the size root. The finite lattice is locally constant because its stabilizer is open. These observations prove continuity and the translation inequality
+
+$$
+\tau_1(x)\le \tau_1(x(g,1))\,\mathrm{normInf}(g)^{1/f}.
+$$
+
+The core separation argument works for a nonzero map $\delta:\Lambda_y\to\Lambda_x$ of any rank $j$. Let $U=(\ker\delta)^\perp$ for the Hermitian form. Choose vectors $u_c$ in $\Lambda_y$ whose images form a basis of the image, and a basis $b'_a$ of $U$ drawn from $\Lambda_y\cap U$. The image lattice and the saturated annihilator lattice have indices $i_1,i_2$ relative to these bases. Define $M_{ac}=h(b'_a,u_c)$. The pairing of $U$ and the quotient by the kernel is perfect. Let $R$ be the coordinate lattice of the image and $Q$ the conjugate row-coordinate lattice of the annihilator. Self-duality of $\Lambda_y$ gives the exact equality
+
+$$
+QM=R^\vee.
+$$
+
+Here the dual is taken for the ordinary row-column pairing. Local elementary divisors show $[O^j:R^\vee]=[R:O^j]$. Thus multiplying by $M$ and taking indices gives
+
+$$
+|\mathrm{Norm}_{E/\mathbb Q}\det M|
+=[O^j:O^jM]=i_1i_2.
+$$
+
+This establishes the source index inequality, in fact with equality.
+
+At each complex place let $A_v$ be the coordinate matrix of $\delta$, $C_v$ the input columns and $D_v$ the annihilator columns multiplied by the signature matrix. Then $\ker D_v^*=\ker A_v$, and $D_v^*C_v=\phi_v(M)$. Orthogonally projecting the input onto the column space of $D_v$ before applying $A_v$ does not change its image. The exterior norm estimate therefore gives
+
+$$
+\det((A_vC_v)^*A_vC_v)\det(D_v^*D_v)
+\le \|A_v\|_F^{2j}|\phi_v(\det M)|^2.
+$$
+
+Multiplying over places and dividing by the two indices cancels the field norm. Taking roots gives the exact separation
+
+$$
+(\tau_1(x)\tau_1(y))^f\le\prod_v\|A_v\|_F.
+$$
+
+For two distinct rational matrices satisfying the finite-place stabilizer condition, their difference maps $\Lambda_y$ into $\Lambda_x$. The separation above shows a distance at least $\rho=\tau_1(x)\tau_1(y)$ at some place. The Cartan bound gives a Frobenius radius $R_v=\sqrt n e^{r_v}$. Products of open balls of radius $\rho/2$ centered on the rational matrices are disjoint and contained in products of balls of radius $R_v+\rho/2$. Volume comparison yields
+
+$$
+|S|\le\prod_v(1+2R_v/\rho)^{2n^2}
+\le
+\left(\frac{3\sqrt n}{\tau_1(x)\tau_1(y)}\right)^{2n^2f}
+e^{2n^2\sum_v r_v}.
+$$
+
+This is LatCount with the exact constant. The polar decomposition identifies Cartan distance with the Euclidean norm of the logarithmic singular values. Exterior-power submultiplicativity and convex majorization give its triangle inequality. Choosing a single reference rational element in each nonempty finite count set reduces multiplicity to LatCount at $(x,x)$ with doubled radii. Hence
+
+$$
+\mathrm{mult}(\mathrm{Om}(r,K'),x)
+\le C_\Omega(r)\tau_1(x)^{-4n^2f}.
+$$
+
+The finite projection of a compact adelic set has a finite cover by right cosets of the open lattice stabilizer. Its archimedean projection has bounded Cartan radii. This proves OmCover. Right translation of the counting set preserves multiplicity, and finite unions are subadditive. Taking the positive minimum of $\tau_1$ on a fixed compact set of base points and applying the translation inequality gives MultPoly with exponent $4n^2$. This is no larger than the source weight $N_1$ when a negative signature is present; in the definite case the operator norms are one. No uniformity in the arithmetic family is inferred.
+
+For SinfSection, use the actual closed real stabilizer $S=NH$. The unipotent chart is unimodular, $H$ is compact, and conjugation by $H$ preserves unipotent Haar. Thus the pushforward of the specified product Haar by multiplication is two-sided Haar on $S$. For a compact $C$ in the real group put $C'=C\cap S$. Choose a compact identity neighborhood $V$ and a countable cover $W_i=(\mathrm{int}\,V)g_i$. Set
+
+$$
+O_i=SW_i,\quad P_i=C'W_i,\quad
+A=\bigcup_i\left(P_i\setminus\bigcup_{j<i}O_j\right).
+$$
+
+The indicator $a=1_A$ is measurable. If an orbit first meets $W_i$ at $tx$, then every $ctx$ for $c\in C'$ belongs to $A$. Any other representative $sx$ in $A$ must belong to the same first-index layer. Taking its quotient with $tx$ shows $st^{-1}\in C'VV^{-1}\cap S$. Right invariance therefore bounds every fibre integral by the finite constant
+
+$$
+\int_{N\times H}a(nhx)\,d\mu_N\,d\mu_H
+\le\mu_S(C'VV^{-1}\cap S)=B.
+$$
+
+This constructs the required section without a measurable choice of the witness $t$ and without using arithmetic unipotent cocompactness merely to prove right invariance.
+
+The weighted function $w=\|W_u\|\nu_{\rm Inf}^{N_1}$ is invariant under the real stabilizer, nonnegative and measurable. The prescribed quotient unfolding now gives
+
+$$
+\int_{G_\infty}w(x)a(x)\,dx
+\le B\int_{S\backslash G_\infty}w(x)\,d\nu_Q(x)<\infty
+$$
+
+using #702. For IUnfold we still require compact adelic rational reduction SCompact and the other specified level, column, equivariance and quotient witnesses. Given those, the approximate norm minimizer and the real-section witness can be chosen separately; compact reduction supplies a rational translate in the finite compact support with $a=1$. The resulting rational orbit-sum majorant unfolds to the finite weighted section integral times the finite-place Haar mass. Thus the source IUnfold implication is established with its retained premises; FoldOK and the uniform global and selected-family estimates are not yet independently reconstructed.
+
+## 71. Compact adelic reduction of the rational stabilizer
+
+[Protected reconstruction, Forge #706](https://github.com/grandchallenge/MATHFORGE/pull/706). Thirty-three original archive members byte matched. The following proof uses the actual source flag, level and Hermitian form. It replaces the polynomial Cayley coordinate reduction by finite exponential and logarithm coordinates and gives class finiteness using positive-definite trace lattices.
+
+Write $r=r_S$, $n=2r+k+1$. The source rational vectors $e_a,f_a$ form hyperbolic pairs, and $z$ is orthogonal to them with norm $-T$. Put $U=\langle e_a\rangle$, $U'=\langle f_a\rangle$, $W_0=(U+U')^\perp$ and $W=W_0\cap z^\perp$. These are rational direct summands; $W_0=Ez\perp W$. The supplied orthonormal complement frame and dimension identity show that $W$ is positive definite at every infinite place. The pointwise stabilizer of the fixed frame is $H=\mathrm U(W)$, extended by identity on the other summands.
+
+Over any algebra over $F$, use the Hermitian scalar algebra obtained by extension from $E$. The stabilizer $S$ consists of unitary elements satisfying $(g-1)e_a\in\langle e_b:b<a\rangle$ and $(g-1)z\in U$. The subgroup $N$ satisfies additionally $(g-1)U^\perp\subset U$. These are exactly the real and finite source conditions: the hyperbolic duals identify $U^\perp=U+W_0$ even over the finite scalar ring. In the ordered blocks $U,W_0,U'$ the matrix of $g$ is upper triangular by blocks. Its first diagonal block $A$ is unitriangular, the last is $(A^*)^{-1}$ and the middle block $B$ is unitary with $Bz=z$. Removing the identity extension of $B|_W$ leaves an element of $N$. The middle-block map has kernel $N$ and is split by $H$, so
+
+$$
+S=N\rtimes H=HN=NH .
+$$
+
+This is valid over the rational field and over both adelic components. Rational points satisfying the source conditions have their rational factors in these groups, by injectivity of the embeddings. Thus the source rational subgroup $S_{\rm rat}$ is the diagonal $S(F)$, and the subgroup Gam is the diagonal $H(F)$. The subgroup closure in the definition is algebraic, not a claim of topological density.
+
+For the unipotent group grade the basis by assigning levels $a,r,2r-a$ to $e_a,W_0,f_a$. Let $P_d$ consist of matrices lowering the level by at least $d$. The Gram matrix pairs complementary levels, so its adjoint preserves $P_d$. Products satisfy $P_iP_j\subset P_{i+j}$, and $P_{2r+1}=0$. The preceding block equations identify $N$ with the unitary locus in $1+P_1$. The skew-adjoint spaces
+
+$$
+\mathfrak n_d=\{Y\in P_d:Y^\dagger=-Y\}
+$$
+
+are linear over $F$, and their defining kernels commute with scalar extension. The polynomial maps
+
+$$
+\exp Y=\sum_{j=0}^{2r}\frac{Y^j}{j!},
+\qquad
+\log(1+A)=\sum_{j=1}^{2r}\frac{(-1)^{j+1}A^j}{j}
+$$
+
+are inverse on the corresponding nilpotent matrices, by the truncated one-variable identities. Adjoint takes the exponential to its inverse exactly for skew-adjoint logarithms. Consequently the maps identify $\mathfrak n_d$ with the group $N_d=N\cap(1+P_d)$; on successive quotients the group law is addition. The construction works in characteristic zero over the finite adelic algebra, with no assumption that these polynomials preserve an integral model without clearing denominators.
+
+The source congruence subgroups give the usual finite matrix topology. Indeed for some positive integer $b$ the completed lattice lies between $b\widehat O_E^n$ and $b^{-1}\widehat O_E^n$. If both a unitary matrix and its inverse differ from identity by entries in $b^2 q\widehat O_E$, the differences carry the completed lattice into $q$ times itself, so the matrix belongs to $K_g(q)$. Conversely membership in $K_g(q)$ bounds the difference entries by $(q/b^2)\widehat O_E$. The inverse is the Gram adjoint. These comparisons show equality of the identity neighborhood bases, and the lattice stabilizer is compact by the closed unitary and lattice-preservation conditions in a bounded product of local integral matrix spaces.
+
+All the reference vectors defining $K_2$ are in the finite lattice, and the modulus $g$ is positive. Thus the principal subgroup $K_g(g)$ is contained in $K_2$ directly from the congruence conditions. It is compact open. We use the smaller subgroup
+
+$$
+K_*=x_uK_g(g)x_u^{-1}
+$$
+
+rather than require character multiplicativity to obtain compact representatives. Given the source level-subgroup-character premise, $K_2$ is itself compact open, and the corresponding subgroup $K_u$ of $H_f$ contains $H_f\cap K_*$.
+
+For finite-place density, a finite adelic scalar lies in $D^{-1}\widehat O_F$ for some positive integer $D$. To approximate it in a neighborhood modulo $m\widehat O_F$, multiply by $D$ and choose an integral representative modulo $Dm$ by the Chinese remainder theorem. Dividing back by $D$ gives a rational approximation. Applying this in a rational basis of $\mathfrak n_1$ and taking the polynomial exponential proves NDenseAt: the approximating element is a diagonal rational unitary point, in the actual nilradical at both components.
+
+For real cocompactness, choose rational linear complements $L_d$ to $\mathfrak n_{d+1}$ in $\mathfrak n_d$. In a basis of each $L_d$, multiply the ring-of-integers lattice by a sufficiently divisible integer $m$. One integer works for the finitely many basis vectors, factorial denominators and congruence conditions: both $\exp Y-1$ and $\exp(-Y)-1$ then have entries sufficiently divisible to place the finite component of $\exp Y$ in $K_*$. Let $\Gamma_N$ be the real projection of the rational unipotent subgroup at this principal level. It lies in the actual NOinf, and it is discrete since compact finite components bound all rational denominators and the Minkowski embedding of the resulting fractional lattice is discrete.
+
+The embedded integral lattice in $L_d$ has a compact fundamental parallelepiped $Q_d$ at infinity. For $x\in N_d(\infty)$ reduce the projection of its logarithm modulo that lattice, writing it as $Y+Z$ with integral rational $Y$ and $Z\in Q_d$. On the successive quotient the group law is additive, so
+
+$$
+x=\exp(Y)x'\exp(Z),\qquad x'\in N_{d+1}(\infty).
+$$
+
+Iterating through the finite filtration, with rational factors collected on the left and compact remainder factors on the right in reversed order, gives
+
+$$
+N_\infty=\Gamma_N C_N,\qquad
+C_N=\exp(Q_{2r})\cdots\exp(Q_1).
+$$
+
+This proves NOCocompact at the prescribed level, not merely for unrestricted rational points. If $r=0$, the group is trivial and the compact remainder is the identity.
+
+We next establish finite classes for the definite unitary group $H$. Fix a full ring-of-integers lattice $M$ in $W$. For a finite adelic point $h_f$ define
+
+$$
+M(h_f)=W\cap h_f\widehat M.
+$$
+
+The completion and Chinese remainder argument from #704 recovers the exact local lattices from this rational intersection. Choose a positive integer $a$ so that the positive-definite trace form
+
+$$
+B(w,w')=a\,\mathrm{Tr}_{E/\mathbb Q}h(w,w')
+$$
+
+is integral on $M$. The same form is integral on every $M(h_f)$ because its local values are integral and the finite component preserves the Hermitian pairing. Their Euclidean covolumes for $B$ are constant: at each rational prime the determinant of the underlying rational-linear unitary transformation is the field norm of its determinant, hence one. In split places the conjugate factors must be taken together. Factoring the finite indices of a common lattice intersection over rational primes shows equality of global covolumes.
+
+The shortest nonzero length in the trace metric is therefore bounded below by one. Minkowski's second theorem bounds the largest successive minimum in terms of the common covolume and dimension. Choose independent vectors of bounded length; their integral span has uniformly bounded index in the full lattice by volume comparison. A superlattice of the integral coordinate lattice of index at most $J$ is contained in the lattice obtained by dividing by $J!$. There are finitely many such superlattices, and choosing a basis of each gives uniformly bounded integral bases for the original trace lattices.
+
+The integral Gram matrices in these bases have bounded entries. The integral matrices describing multiplication by a fixed integral basis of $O_E$ also have bounded entries: the real basis matrices and their inverses are uniformly bounded, the latter because the absolute determinant is fixed. There are finitely many simultaneous Gram and action data. Identical data yield a rational-linear trace isometry commuting with $O_E$, hence an isometry linear over $E$. Preservation of the trace pairing after multiplication by arbitrary elements of $E$, and nondegeneracy of the field trace, imply preservation of the original Hermitian form. This proves finiteness of the Hermitian lattice classes without a free $O_E$ basis hypothesis.
+
+The finite stabilizer of $\widehat M$ is compact open by the same lattice comparison as above. Equality of completed lattices identifies its double cosets with the Hermitian lattice classes. Intersecting this compact open stabilizer with $H_f\cap K_*$ has finite index, so refining the finite classes yields a finite cover
+
+$$
+H_f=\bigcup_{j=1}^J H(F)_f h_j(H_f\cap K_*).
+$$
+
+This gives ClassFin for the actual $K_u$ whenever the level-subgroup-character premise is given. No uniform bound on the number of classes over the arithmetic family is asserted.
+
+To assemble SCompact, set
+
+$$
+C_H=\bigcup_j h_j K_*,
+\qquad C_S=(C_N H_\infty)\times(K_*C_H).
+$$
+
+These are compact. For $y=(y_i,y_f)\in S_\infty\times S_f$, write $y_i=h_i n_i$ and $y_f=h_f n_f$. Choose diagonal rational $\eta\in H(F)$ such that $\eta_f^{-1}h_f=h_j\kappa=a_f$, with $\kappa\in H_f\cap K_*$. Put $a_i=\eta_i^{-1}h_i$. By normality of $N$,
+
+$$
+\eta^{-1}y=(m_i a_i,m_f a_f),
+\quad m_i=a_i n_i a_i^{-1},\quad
+m_f=a_f n_f a_f^{-1}.
+$$
+
+Finite density gives a diagonal rational $\nu\in N(F)$ with $\nu_f^{-1}m_f\in K_*$. Real cocompactness then gives diagonal rational $\gamma\in N(F)$ with $\gamma_f\in K_*$ and $\nu_i^{-1}m_i=\gamma_i c_N$, for some $c_N\in C_N$. Therefore
+
+$$
+\begin{aligned}
+\sigma&=\eta\nu\gamma\in S_{\rm rat},\\
+c&=(c_Na_i,\gamma_f^{-1}\nu_f^{-1}m_fa_f)
+\in C_S,\qquad y=\sigma c .
+\end{aligned}
+$$
+
+The real remainder belongs to $C_N H_\infty$ and the finite remainder to $K_* C_H$, since $K_*$ is a subgroup. This proves the actual compact-reduction proposition. No commuting of the rational factors is used. The finite approximation precedes the real reduction so that the latter can correct the potentially large real component introduced by the former.
+
+For ColBound, evaluate a given column $T$ on the finitely many representatives $h_j$. This gives bounded linear functionals $L_j$ on the specified finite-dimensional representation space. For $h_f=\eta_f h_j\kappa$ with $\kappa\in K_u$, covariance gives
+
+$$
+T(\xi)(1,h_f)
+=\psi_K(\kappa)L_j(\pi_{\rm Rep}(\eta_i^{-1})\xi).
+$$
+
+The level character has absolute value one and the real representation is unitary. Thus the maximum of the finitely many functional norms gives the required bound for this $T$.
+
+The finite additive character is unit modulus on the entire scalar ring: multiplying any finite adele by a sufficiently divisible positive integer makes it integral, so its character value raised to that power is one. This proves PsiUnit. For rational unipotent elements the character arguments are obtained from the single rational scalar
+
+$$
+a=\frac{1}{g}\sum_{b=0}^{r-1}
+h(f_b,\nu\,\mathrm{nxt}(e,z,b)).
+$$
+
+The finite value is the character of the finite inclusion of $a$ and the infinite value is the source $\psi_{E,\infty}(a)$, by transport of the Hermitian pairing. Their product is one by the specified rational character identity. This proves PsiProd.
+
+The diagonal rational subgroup is countable and discrete: bounded finite denominators give a discrete Minkowski lattice in real coordinates. The ambient matrix group is locally compact, Hausdorff and second countable. Choose a countable open cover by neighborhoods $W_j$ small enough that $W_jW_j^{-1}$ meets the rational stabilizer only at identity. Then
+
+$$
+F_S=\bigcup_j\left(W_j\setminus
+\bigcup_{i<j}S_{\rm rat}W_i\right)
+$$
+
+is a Borel fundamental domain in the full ambient group: each orbit meets its first neighborhood exactly once. Its rational translates are disjoint and cover the group. This gives the specified measure-theoretic SratFund.
+
+With the previous MultPoly and SinfSection estimates, the compact-reduction hypothesis in the proof of IUnfold is now discharged. The implication in the source still takes WuDecay and PhWellDef as premises; the level character, quotient Haar and representation witnesses retain their stated roles. Given those premises in their established scope, the multiplicity-weighted integral is finite. In particular, compact reduction is not by itself a proof that the finite-level section is well defined or that it has the reproduction property.
+
+**Present mathematical boundary:** `RH_A26_FOLD_WELL_DEFINEDNESS_AND_REPRODUCTION_OPEN`. FinLevi, RatLevi, NDenseAt, NOCocompact, ClassFin, SCompact, ColBound, PsiUnit, PsiProd and SratFund reconstructed (ClassFin and ColBound at the specified level-subgroup-character premise). IUnfold is established as the source implication retaining MultPoly, WuDecay, PhWellDef and the specified setting witnesses. Next reconstruct KsetSplit, UnipotentConjugateInLevel, PhWellDef, measurability, covariance and reproduction for FoldOK, then InHH and the uniform global family estimates. No independent certification or fresh original Lean replay.
 
 
 
