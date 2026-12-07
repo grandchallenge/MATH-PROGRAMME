@@ -10,6 +10,8 @@ hide:
 !!! info "Foundational essay · 4 December 2026"
     This is a GCL methodological thesis and research invitation. Its elementary mathematical examples are derived below; the proposed cross-domain calculus is open. The essay neither certifies a new theorem about RH nor establishes an unrestricted computational lower bound. It does not replace the programme's proof, source, review or certification requirements.
 
+This essay develops one branch of [Structural Proof-Seeking (SPS)](structural_proof_seeking.md), the broader GCL method of mathematical discovery.
+
 ## I. What impossibility reveals
 
 It is one thing to know that something cannot be done. It is another to understand why the world of possible mathematical objects leaves no room for it.

@@ -20,6 +20,10 @@
   <li><span>VIII</span><div><h3>Proof shall return to understanding.</h3><p>The final artifact should leave the reader with more than a verdict. It should reveal the object, the obstruction, the decisive move, the dependency boundary, and the reason the result is true.</p></div></li>
 </ol>
 
+## Method of inquiry
+
+[Structural Proof-Seeking (SPS)](research/structural_proof_seeking.md) names the existing GCL research methodology, including the Enrichment–Transformation–Descent principle. It serves these articles without adding an approval or certification mechanism.
+
 ## Operational compact
 
 <div class="compact-grid">
