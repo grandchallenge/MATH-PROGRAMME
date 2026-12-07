@@ -226,6 +226,7 @@ def profile_for_queue_binding(binding: dict[str, Any]) -> IntakeProfile:
             "QTR-C90-ST-C001-B002-IA-001": 1350,
             "QTR-C90-MP-C001-B001-IA-001": 1351,
             "QTR-C90-MP-C001-B002-IA-001": 1352,
+            "QTR-C90-QUAL-SP-C002-B000-IA-001": 1497,  # non-scoring qualification only
         }
         if (did not in pilot
                 or binding.get("github_issue_number") != pilot[did]
