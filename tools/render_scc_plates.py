@@ -423,3 +423,14 @@ p += [line(24,438,736,438),txt(28,472,"Necessary tests are not realizations.",23
       txt(28,503,"The unrestricted five-versus-six question remains open.",18,MUTED)]
 write("28-five-gate-sectors","28","Five-gate spectral screening",532,
       "Exact rank-two counts: neither interaction 13752 live and surviving; output product only 17352 live and 16560 surviving; earlier-to-later only 77976 live and 69876 surviving; both 77976 live and 68976 surviving. Bars show surviving proportions, not probabilities of realizability.",p)
+
+# XXIX: complete finite fibre certificate and a schematic odd-component argument.
+p=[txt(28,78,"The same selector must fit the whole fibre",25,serif=True),txt(28,105,"Exact exhaustive tests on the sixteen-point base tables.",18,MUTED)]
+p += [txt(38,142,"Bank",17,MUTED),txt(410,142,"Triples",17,MUTED,"end"),txt(550,142,"Fibres",17,MUTED,"end"),txt(714,142,"Pass all",17,MUTED,"end")]
+for i,(label,triples,fibres,ok) in enumerate([("Obstructed row",36,144,0),("Obstructed column",216,828,0),("Canonical control",216,648,216)]):
+    y=158+i*48;p += [rect(28,y,704,40,PALE if ok else WHITE,RULE,3),txt(42,y+26,label,20,INK),txt(410,y+26,triples,20,INK,"end"),txt(550,y+26,fibres,20,INK,"end"),txt(714,y+26,ok,20,TEAL if ok else GOLD,"end",weight="700")]
+p += [line(24,317,736,317),txt(28,353,"A different constraint on both signature maps",24,serif=True),txt(28,380,"Connected components of the two-block row Gram graph.",18,MUTED)]
+for i,(n,label) in enumerate([(81,"Unique largest"),(63,"Component"),(63,"Component"),(49,"Component")]):
+    x=28+180*i;p += [rect(x,403,164,94,PALE if i==0 else WHITE,TEAL if i==0 else RULE,4),txt(x+82,444,n,33,TEAL if i==0 else INK,"middle",weight="700",serif=True),txt(x+82,474,label,16,MUTED,"middle")]
+p += [txt(380,531,"81 is odd: no fixed-point-free involution on that component.",19,INK,"middle"),txt(380,560,"Therefore no nonzero translation period is shared by both images.",17,TEAL,"middle"),line(24,580,736,580),txt(28,610,"Five versus six remains open for general hidden embeddings.",19,MUTED)]
+write("29-indexed-fibres","29","Fibre and period rigidity",635,"Exact counts of rank-four selector triples and opposite fibres, with a schematic display of the four exact connected component sizes 81,63,63,49. The unique odd largest component excludes simultaneous nonzero translation periods. No claim that five gates are impossible in the unrestricted model.",p)
