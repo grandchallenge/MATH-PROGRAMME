@@ -51,6 +51,12 @@ All GCL workers and persistent controllers must follow [cross-project authentica
 
 Follow [operation-scoped recovery](docs/governance/OPERATION_SCOPED_RECOVERY_POLICY.md). A failed or explicitly denied mutation affects the exact invocation, not the entire research programme. Maintain the hold on a specifically denied operation without replaying or rerouting it; continue other genuinely independent authorized work, mathematical validation and read-only evidence gathering. Do not impose routine support escalation or renewed Human Steward approval on such independent work. Report mathematical checking, specialist review and protected admission as distinct states.
 
+## Binding caller-side CONTROL preflight
+
+Before every authenticated CONTROL `run_bash` call, enforce the Human Steward's 2026-12-06 principle: predictable failures belong in preflight; unpredictable failures belong in recovery. Apply the exact admitted [CONTROL caller contract](https://github.com/grandchallenge/CONTROL/blob/6ed17d3cf5c1da405e4a81bd7394636e387f1d7b/docs/CALLER_PREFLIGHT.md) using the [canonical portable guard](https://github.com/grandchallenge/CONTROL/blob/6ed17d3cf5c1da405e4a81bd7394636e387f1d7b/clients/bash-preflight.mjs) before invoking the existing transport. The complete command, including public research comments, whitespace and heredocs, must not exceed 8192 UTF-8 bytes. Validate encoding, timeout and working-directory syntax locally. Do not send a separate shell invocation to measure a prospective command.
+
+For larger authorized mathematical or engineering work, use the existing governed source staging and exact-byte verification procedure. Preserve transactional semantics, custody, public disclosure, compute placement, proof scope and admission requirements. Never automatically split a transaction or retry uncertain writes or explicitly denied operations. The existing runtime guard remains authoritative. This is a caller-side correction, not an additional research gate or new CI job.
+
 ## Research-first execution under CONTROL transport latency
 
 **Do mathematics rather than repeatedly diagnose the same infrastructure delay.**
