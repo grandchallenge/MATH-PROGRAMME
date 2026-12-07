@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 11 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 12 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -1108,6 +1108,96 @@ The [technical proof](https://github.com/grandchallenge/MATHSOLVE/blob/a433dae3f
 **Next:** develop a hierarchy of constraints on the induced functions of the same quotient signature and same formal computation. Counting the classes alone has an input-length ceiling. Overlapping context partitions must share the actual gate charges; summing overlapping bounds without justification is invalid.
 
 
+## VII-M. The geometry of a shared factorization
+
+The next step retains actual maps, rather than only dimensions. Grant any function of just one context for free, and charge only products whose output depends on both. An actual history of $s$ mixed gates, after granting its pure outputs, has the form
+
+$$
+F(x,y)=A(x)+B(y)+H(L(x)+R(y)).
+$$
+
+The signature maps take values in the same Boolean cube of dimension $2s$. The nonlinear kernel $H$ retains the ordered feedback of the mixed gates. This is a necessary representation of every actual history, not a separate fit for each row or column.
+
+Let $S_F$ be the real matrix with entries $(-1)^{F(x,y)}$, and $B_F$ the centered binary matrix with entries $F(x,y)+F(x,y_0)+F(x_0,y)+F(x_0,y_0)$. The first measures real sign relationships; the second removes purely local additions. For the rank $\kappa$ of the actual shared feedback matrix, two simultaneous necessary conditions are
+
+$$
+\mathrm{rank}_{\mathbb R}S_F\leq4^s(5/8)^{\kappa/2},
+\qquad
+\mathrm{rank}_{\mathbb F_2}B_F\leq2\sum_{j=1}^{\lfloor(\kappa+2)/2\rfloor}\binom{2s}{j}.
+$$
+
+The same history must satisfy both. Feedback allows higher binary interaction degree but reduces the capacity of its signed spectral lift. The [cross-field theorem](https://github.com/grandchallenge/MATHSOLVE/blob/3bf634e98e65ce2eb2e6fd061641fc3f9f4f5325/research/SCC-001/CROSS_FIELD_FACTORIZATION_CAPACITY.md) uses this tradeoff for a growing linear mixed-gate demand, without restricting depth. Aggregate ranks still cannot distinguish all factorization costs.
+
+### The first exact rigidity sector
+
+Suppose the table has $N=4^s$ rows and columns, distinct even up to a sign change, with real sign rank at least $5N/8$ and centered binary rank greater than $2s$. At budget $s$ the signature maps must be bijective: equal signatures give rows equal up to sign, and similarly for columns. The feedback rank and ordered spectral count force exactly one source gate for all feedback. After an invertible affine change of raw coordinates, with affine terms absorbed locally, the only possible kernel is
+
+$$
+K_s=(uv+p)q+\sum_{i=1}^{s-2}z_{2i-1}z_{2i}.
+$$
+
+Conversely that kernel has a realization with $s$ gates. This is an exact classification at this budget, not at arbitrary slack. It identifies the permissible indexed maps and shared composition, up to row and column permutations and local sign changes.
+
+Take two explicit sixteen-by-sixteen tables $T_0,T_1$. The first is the translation table of $K_2$. The second is a dot-product table on two prescribed sixteen-point subsets of the six-bit cube; the sets and exact edge-incidence construction are in the [indexed rigidity proof](https://github.com/grandchallenge/MATHSOLVE/blob/bcd5f64c17a62880c1ada1ed1a21a0921c52fcf3/research/SCC-001/INDEXED_FACTORIZATION_RIGIDITY.md). Both tables have real sign rank ten and centered binary rank six. Yet their nonzero row inner products have different patterns. Every row of $T_0$ has six correlated distinct rows; in $T_1$ twelve rows have four and four have three. Independent row and column permutations or local sign changes cannot change those counts.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/24-indexed-rigidity.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/24-indexed-rigidity.svg" alt="Two literal sixteen by sixteen row correlation matrices. The canonical table has 48 correlated unordered row pairs and exact cost two mixed gates. The obstructed table has 30 such pairs and exact cost three, despite equal real and binary ranks."></a>
+  <figcaption><strong>Plate XXIV.</strong> Literal incidence of nonzero absolute inner products between distinct sign rows. Both targets have the same dimensions and both ranks. Only one admits the canonical two-gate factorization. The other needs three mixed gates.</figcaption>
+</figure>
+
+Appending identical independent quadratic interaction blocks yields two families on $4s$ total input bits, both with real rank $5\cdot4^s/8$ and binary rank $2s+2$, but exact mixed costs $s$ and $s+1$. The arrangement of relationships, not only their number, can decide acquisition cost. This does not yet amplify the one-unit gap across many independently obstructed components.
+
+The [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/bcd5f64c17a62880c1ada1ed1a21a0921c52fcf3/research/SCC-001/indexed_factorization_replay.py) checks 886 histories, 120 affine normal forms and 130,944 raw factor-map evaluations. These support the exploratory proof, not independent certification.
+
+## VII-N. What composes, and what can be packed?
+
+**Research continuation, 6 December 2026 (Vancouver).** An acquisition law must account for the fact that a mixed multiplication can create two independent cross-context relationships at once. If $a,c$ are local to the first context and $b,d$ to the second, then
+
+$$
+ab+cd=(a+d)(c+b)+ac+bd.
+$$
+
+Only the first product on the right is mixed. The two local corrections are free in this model. Independence of targets therefore does not imply additivity of their mixed-gate optima.
+
+This failure persists even for targets with a real extra-gate obstruction. Let $x,y$ each have $2k$ bits and set
+
+$$
+G_k(x,y)=x\cdot y+(x_1x_2)(y_1y_2).
+$$
+
+Its sign matrix has full rank $4^k$: the first two coordinates give a four-by-four Walsh matrix with one sign flipped, which remains invertible, tensor an invertible Walsh matrix for the remaining bits. Its centered binary rank is $2k+1$. At budget $k$ the full sign rank forces zero feedback, which permits only $2k$ binary directions. Hence the exact individual cost is $k+1$, attained by pairing the linear interactions and acquiring the additional product.
+
+For $b$ independent copies, not necessarily the same size, put $T=\sum_i k_i$. Real ranks multiply and binary centered ranks add. The same argument excludes budget $T$, but the extra products may be packed in pairs:
+
+$$
+T+1\leq C_{\mathrm{mixed}}\left(\bigoplus_{i=1}^bG_{k_i}\right)\leq T+\left\lceil\frac b2\right\rceil.
+$$
+
+The two-component case is exact. In general at least $\lfloor b/2\rfloor$ gates are saved relative to the sum of individual optima. This is a genuine saving on actual gates and refutes universal direct-sum additivity, not merely a loss of resolution in a rank test. It does not determine the joint optimum for every $b$.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/25-direct-sum-packing.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/25-direct-sum-packing.svg" alt="Two independent targets G one each have exact mixed cost two. Jointly the extra products share one mixed gate with purely local corrections. The joint exact cost is three, not four. A separate rank-tight selector condition forces independent nonlinear features to one block."></a>
+  <figcaption><strong>Plate XXV.</strong> Exact nonadditivity for two copies with $k=1$, plus the distinct rank-tight localization principle. The saving concerns mixed gates; local computations are not free in the ordinary circuit model.</figcaption>
+</figure>
+
+### A positive direct-sum theorem under a factorization contract
+
+Return to the earlier $T_0,T_1$ examples. For a sum of $b_0$ canonical and $b_1$ obstructed components put $b=b_0+b_1$. At budget $2b$ the signature maps would be bijections and the table a full translation kernel. Such a kernel has the same absolute row inner-product histogram at every row. Tensoring preserves the variation of the obstructed table: the number of nonzero row inner products, including self, is $7^{b_0}5^j4^{b_1-j}$, where $j$ depends on the row's obstructed coordinates. All values $j=0,\ldots,b_1$ occur. Thus if $b_1>0$, unrestricted mixed cost is at least $2b+1$ and at most $2b+b_1$. This does not prove a separate extra gate for each obstructed copy.
+
+A stronger result uses the actual factor functions. Suppose a separated representation has exactly as many independent factor slots as its centered binary rank; call it rank-tight. Each evaluated factor then belongs to the target's row or column feature space. For a direct sum, that space is a direct sum of independent local block banks. If two independent features $u,q$ and their pointwise product $uq$ all lie in that space, their nonconstant parts must lie in one and the same block. Indeed the cross terms between blocks $i,j$ are $u_i\otimes q_j+q_i\otimes u_j$. Vanishing of all of them either makes $u,q$ proportional modulo constants, or localizes them to one block.
+
+A cubic selector kernel contains the five independent centered functions $u,v,q,uq,vq$. They must therefore localize to a single block. An exhaustive 63-selector finite certificate on the six-dimensional $T_1$ row bank proves that no such independent five-function group exists there. The canonical bank admits it. Two such groups cannot occupy one six-dimensional block without losing independence.
+
+More generally, a selector can receive a sum of $r_j$ independent source products. In a kernel built from disjoint groups $(p_j+\sum_i u_{ji}v_{ji})q_j$, with separate quadratic corrections and independent pair products, that selector requires $4r_j+1$ independent localized features when the factorization is rank-tight. Thus $r_j=1$ for these six-dimensional banks, and at most one selector can occupy each canonical block. The formal centered rank is $2s+2\sum_jr_j$. For the rank-tight realization of rank $6b$ this proves the exact minimum
+
+$$
+s=2b_0+3b_1
+$$
+
+within the specified kernel class, even allowing arbitrary local signature maps. This is an additive law for the retained multiplication relations, not a count of separate response tables. It does not yet cover interacting feedback groups or rank-loss embeddings, where a larger formal factor bank may cancel down to the target rank.
+
+The [direct-sum manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/81914d83ab7bd7a30fbaeac2eedd8d48c6ce81ae/research/SCC-001/DIRECT_SUM_ACQUISITION.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/81914d83ab7bd7a30fbaeac2eedd8d48c6ce81ae/research/SCC-001/direct_sum_acquisition_replay.py) give the proofs, the finite selector certificate, 75,904 exhaustive product checks, 12,000 actual-bank tests and 2,400 packing evaluations. Author-derived exploratory mathematics, not independent certification. For two obstructed $T_1$ blocks, unrestricted cost remains between five and six. The next question is whether rank loss or interacting feedback actually permits five, or whether a further target-intrinsic defect law forbids it. Universal additivity is already false; the objective is to identify the precise conditions that prevent shared acquisition.
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -1128,6 +1218,8 @@ The [technical proof](https://github.com/grandchallenge/MATHSOLVE/blob/a433dae3f
 | Actual mixed-context acquisition and robust counting | Author proof; exact regression | Exponential existential mixed-gate demand, not an explicit hard target |
 | Synchronized mixed-depth capacity | Author proof; exact regression | Explicit exponential demand at fixed depth; exact depth-one rigidity |
 | Cubic compatibility extension and selector demand | Author proof; exact exhaustive replay | Intrinsic quadratic obstruction; five-gate single-output lower bound, input-dimension ceiling |
+| Indexed factorization rigidity | Author proof; exact regression | Same ranks, distinct exact mixed costs at saturation |
+| Direct-sum packing and localization | Author proof; complete finite base certificate and exact regression | Universal additivity false; conditional additivity; rank-loss embeddings open |
 | Explicit unrestricted single-target acquisition law | Open | Requires a depth-independent synchronized-history obstruction |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
