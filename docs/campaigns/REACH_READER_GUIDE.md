@@ -18,11 +18,13 @@ For the calculation below we use a **smoothing width**, written $\epsilon$. We p
 
 Suppose the first step of a calculation leaves a term equal to $\epsilon$. Its limiting value is zero. If the next step joins two entries at the same point, what happens to that term?
 
-| Smoothing width | What the first step leaves | Factor from joining at the same point | Result of the join |
-| ---: | ---: | ---: | ---: |
-| 0.1 | 0.1 | 10 | 1 |
-| 0.01 | 0.01 | 100 | 1 |
-| 0.001 | 0.001 | 1,000 | 1 |
+In each row, the first number in the multiplication is the small term. The second comes from the join.
+
+| Width | Both steps |
+| ---: | --- |
+| 0.1 | 0.1 × 10 = 1 |
+| 0.01 | 0.01 × 100 = 1 |
+| 0.001 | 0.001 × 1,000 = 1 |
 
 Each row uses the **same width in both steps**. As the width shrinks, the first term gets smaller and the joining factor grows by the same amount. Their product stays at 1. If we save the zero too early, the second step has a different input and gives zero.
 
