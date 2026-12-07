@@ -1406,7 +1406,7 @@ This does not make an arbitrary integral class primitive. The finite-character w
 
 ### Evidence and next action
 
-The [exact arithmetic replay](https://github.com/grandchallenge/MATHSOLVE/blob/47dd3e6345ddc25551511c78ed297328e276f5ab/work_packages/BSD_R5_CW_P2_CURVE/16_53A1_HEIGHT_ONE_H2_REPLAY.py) repeats the protected cubic-field localization certificate, checks the finite permutation action, normalizer and real Tate cohomology, and verifies the cyclotomic generator at layers through degree 4096. The all-layer statement follows from the valuation formula, not extrapolation from that finite check.
+The [exact arithmetic replay](https://github.com/grandchallenge/MATHSOLVE/blob/61d78540df7bf4942d0bf7bb9d6cda69fd09f731/work_packages/BSD_R5_CW_P2_CURVE/16_53A1_HEIGHT_ONE_H2_REPLAY.py) repeats the protected cubic-field localization certificate, checks the finite permutation action, normalizer and real Tate cohomology, and verifies the cyclotomic generator at layers through degree 4096. The all-layer statement follows from the valuation formula, not extrapolation from that finite check.
 
 **Proved:** localized ordinary second-cohomology vanishing and the matching determinant-lattice consequence. **Checked:** exact residual arithmetic and finite duality interfaces. **Open:** the actual normalized Kato class and broader BSD leading-term question. **External verification:** the applicable source and certification decisions; the internal theorem does not need a new reviewer identity to be developed or integrated.
 
