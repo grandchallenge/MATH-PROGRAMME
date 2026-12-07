@@ -26,7 +26,7 @@ In each row, the first number in the multiplication is the small term. The secon
 | 0.01 | 0.01 × 100 = 1 |
 | 0.001 | 0.001 × 1,000 = 1 |
 
-Each row uses the **same width in both steps**. As the width shrinks, the first term gets smaller and the joining factor grows by the same amount. Their product stays at 1. If we save the zero too early, the second step has a different input and gives zero.
+Each row uses the **same width in both steps**. Each time we divide the width by ten, the small term is divided by ten and the joining factor is multiplied by ten. Their product stays at 1. If we save the zero too early, the second step has a different input and gives zero.
 
 [![Two routes from the first step at width 0.01. Saving only its limiting value gives zero times 100. Keeping the value at that width gives 0.01 times 100, which is one.](../assets/reach/keep-the-width-through-a-collision.png)](../assets/reach/keep-the-width-through-a-collision.png)
 
