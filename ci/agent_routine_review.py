@@ -2,13 +2,14 @@
 """Protected scoped reviewer and explicit, nonauthoritative abstention classifier.
 
 Only source-proved narrow transformations or independently protected specialist
-receipts can issue App approval. Bounded public presentation material may
-produce an exact-head NOT_APPLICABLE *without* posting a review. All other
-unknown material fails closed; GitHub review rules and merge queue remain active.
+receipts can issue App approval. Bounded public presentation and selected
+research-return material may produce an exact-head NOT_APPLICABLE *without*
+posting a review. All other unknown material fails closed; GitHub review rules and merge queue remain active.
 """
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import os
 import re
@@ -576,6 +577,153 @@ def bounded_cm_research_not_applicable(pr: dict, files: list[dict], head: str) -
     return modules > 0 and notes == 1
 
 
+# Negative applicability only: never an approval or certification profile.
+PV_ROOT = "governance/erdos_proof_verification/"
+PV_COHORT = re.compile(PV_ROOT + r"coverage/cohorts/[0-9]{4}-[0-9]{4}[.]json")
+PV_B_EVIDENCE = re.compile(PV_ROOT + r"evidence/([0-9]{4})/B_[A-Z0-9_]+[.](?:json|md)")
+PV_VALIDATORS = frozenset(("ci/validate_erdos_pv_full_coverage.py", "ci/test_erdos_pv_full_coverage.py"))
+
+
+def bounded_erdos_b_not_applicable(pr: dict, files: list[dict], head: str,
+                                  *, token: str, prefix: str) -> dict | None:
+    """Recognize a selected Phase B return, not its mathematical validity.
+
+    Require a single bounded ledger transition, new evidence, and exact
+    companions. Never import candidate code or alter specialist authority.
+    """
+    verify_specialist_envelope(pr, files, head)
+    if not all(isinstance(row, dict) for row in files):
+        return None
+    paths = [row.get("filename") for row in files]
+    if not all(isinstance(path, str) for path in paths):
+        return None
+    cohorts = [path for path in paths if PV_COHORT.fullmatch(path)]
+    evidence = {path for path in paths if PV_B_EVIDENCE.fullmatch(path)}
+    if len(cohorts) != 1 or not evidence or len(set(paths)) != len(paths):
+        return None
+    ids = {PV_B_EVIDENCE.fullmatch(path)[1] for path in evidence}
+    if len(ids) != 1:
+        return None
+    pid = ids.pop()
+    if not 1 <= int(pid) <= 1221:
+        return None
+    return_path = PV_ROOT + f"evidence/{pid}/B_RETURN_BINDING_001.json"
+    if return_path not in evidence:
+        return None
+    cohort = cohorts[0]
+    support = set(paths) - evidence - {cohort}
+    validators = support & PV_VALIDATORS
+    if validators and validators != PV_VALIDATORS:
+        return None
+    support -= validators
+    component = None
+    companions = set()
+    if support:
+        components = [path for path in support if re.fullmatch(
+            rf"governance/policy_components/erdos{pid}_[a-z0-9_]+[.]json", path)]
+        if len(components) != 1:
+            return None
+        component = components[0]
+        stem = Path(component).stem
+        companions = {f"experiments/erdos_proof_verification/{stem}.py", f"tests/test_{stem}.py"}
+        if support != companions | {component}:
+            return None
+    for row in files:
+        path = row["filename"]
+        expected_status = "modified" if path == cohort or path in validators else "added"
+        if (protected_path(path) or row.get("previous_filename") is not None
+                or row.get("status") != expected_status
+                or not re.fullmatch(r"[0-9a-f]{40}", str(row.get("sha") or ""))):
+            return None
+    def checked_blob(path, revision, expected=None):
+        raw, blob = fetch_exact_file(prefix, path, revision, token)
+        actual = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        if actual != blob or (expected is not None and blob != expected):
+            raise RoutineReviewError("Erdos bounded evidence blob mismatch")
+        return raw
+    base = pr["base"]["sha"]
+    by_path = {row["filename"]: row["sha"] for row in files}
+    before = json.loads(checked_blob(cohort, base))
+    after = json.loads(checked_blob(cohort, head, by_path[cohort]))
+    if not isinstance(before, dict) or not isinstance(after, dict):
+        return None
+    omit = lambda d, key: {k:v for k,v in d.items() if k != key}
+    if omit(before, "items") != omit(after, "items"):
+        return None
+    old_rows, new_rows = before.get("items"), after.get("items")
+    if not isinstance(old_rows, list) or not isinstance(new_rows, list) or len(old_rows) != len(new_rows):
+        return None
+    changed = [(a,b) for a,b in zip(old_rows,new_rows) if a != b]
+    if len(changed) != 1:
+        return None
+    old, new = changed[0]
+    if not isinstance(old, dict) or not isinstance(new, dict):
+        return None
+    if (old.get("problem_id") != int(pid) or new.get("problem_id") != int(pid)
+            or old.get("triage_decision") != "SELECTED_WITH_MANIFEST"
+            or old.get("scope") != "SOURCE_PROOF_OR_BOUNDED_RESULT"
+            or old.get("mathcert_status") != "NOT_SUBMITTED" or old.get("certification_ref") is not None
+            or old.get("closure_status") != "IN_PROGRESS"
+            or omit(old, "stage_work_items") != omit(new, "stage_work_items")):
+        return None
+    prev, nxt = old.get("stage_work_items"), new.get("stage_work_items")
+    if (not isinstance(prev, dict) or not isinstance(nxt, dict) or set(prev) != set("ABCD") or set(nxt) != set(prev)
+            or not all(isinstance(x,dict) for x in (*prev.values(),*nxt.values()))
+            or any(prev[k] != nxt[k] for k in "ACD")
+            or any(prev[k].get("work_status") != "UNEXECUTED" for k in "CD")):
+        return None
+    if prev["A"].get("work_status") != "PROTECTED_ADMITTED" or not re.fullmatch(
+            r"grandchallenge/MATH-PROGRAMME@[0-9a-f]{40}", str(prev["A"].get("protected_admission_ref") or "")):
+        return None
+    a,b = prev["B"], nxt["B"]
+    allowed = {"work_status", "review_status", "evidence_refs", "source_lock_receipt", "semantic_equivalence_receipt", "adversarial_review_receipt", "blocker"}
+    if (set(a) != set(b) or any(a[k] != b[k] for k in a if k not in allowed)
+            or a.get("task_id") != f"ERDOS-PV-{pid}-B" or a.get("work_status") != "UNEXECUTED"
+            or b.get("work_status") != "VERIFIED_BOUNDED" or b.get("review_status") != "ROLE_SCOPED_CRITICAL_PASS"
+            or any(b.get(k) is not None for k in ("formal_replay_receipt", "axiom_report_receipt", "protected_admission_ref"))
+            or b.get("source_lock_receipt") != PV_ROOT + f"triage/{pid}.json"
+            or not isinstance(b.get("blocker"), str) or not b["blocker"]):
+        return None
+    refs = b.get("evidence_refs")
+    if (not isinstance(refs, list) or not all(isinstance(x,str) for x in refs)
+            or len(refs) != len(set(refs)) or set(refs) != evidence | companions
+            or b.get("semantic_equivalence_receipt") not in evidence
+            or b.get("adversarial_review_receipt") not in evidence):
+        return None
+    for path in sorted(set(paths) - {cohort}):
+        raw = checked_blob(path, head, by_path[path])
+        if path == return_path:
+            r = json.loads(raw)
+            if (not isinstance(r,dict) or r.get("record_type") != "ERDOS_PV_B_CLAIM_AND_WORKER_RETURN/1"
+                    or r.get("assignment_id") != a["task_id"]
+                    or r.get("source_issue_body_sha256") != old.get("source_issue_body_sha256")
+                    or r.get("candidate_not_protected") is not True):
+                return None
+        if path == component:
+            c = json.loads(raw)
+            if (not isinstance(c,dict) or c.get("component_id") != Path(component).stem or c.get("schema_version") != "1.0.0"
+                    or c.get("shards") != ["contracts", "repository-regression"]
+                    or c.get("depends_on") != [] or c.get("paths") != {"exact": sorted(companions), "prefixes": [], "test_prefixes": []}):
+                return None
+    return {"assignment_id": a["task_id"], "candidate_base": base,
+            "candidate_head": head, "file_blobs": by_path}
+
+
+def report_erdos_b_not_applicable(record: dict) -> None:
+    receipt = {"record_type": "GCL_ERDOS_BOUNDED_RETURN_REVIEW_APPLICABILITY/1", **record,
+               "disposition": "NOT_APPLICABLE_NO_APPROVAL", "specialist_review": "NOT_PERFORMED",
+               "review_posted": False, "app_approval": False, "semantic_review_validated": False,
+               "mathematical_certification": False, "claim_promotion": False,
+               "admission_granted": False, "protected_checks_waived": False}
+    message = ("Bounded Erdős Phase B evidence return: automated approval is not applicable. "
+               "No specialist review was performed. Existing protected checks and claim-promotion requirements remain binding.")
+    print("::notice title=Bounded campaign reviewer abstained::" + message)
+    print(json.dumps(receipt, sort_keys=True))
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+            out.write("### " + message + "\n\n" + json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+
+
 def report_cm_research_not_applicable(head: str, files: list[dict]) -> None:
     record = {
         "record_type": "GCL_CM_RESEARCH_SPECIALIST_ROUTING/1",
@@ -933,7 +1081,8 @@ def main() -> int:
         # Research-only content has no protected automated approval class.
         # An expected abstention is a truthful NOT_APPLICABLE job result,
         # rather than a misleading test failure; it never posts a review.
-        # Mixed, malformed, or protected-path edits still fail closed or
+        # Only explicitly recognized bounded mixed closures may abstain.
+        # Unknown, malformed, or protected-path edits still fail closed or
         # require an independently protected specialist receipt.
         if bounded_research_not_applicable(pr, files, head):
             reviewer = exact_head_nonauthor_review(
@@ -1004,6 +1153,16 @@ def main() -> int:
                     or not bounded_cm_research_not_applicable(current, files, head)):
                 raise RoutineReviewError("CM research candidate changed during abstention")
             report_cm_research_not_applicable(head, files)
+            return 0
+        bounded_return = bounded_erdos_b_not_applicable(
+            pr, files, head, token=read_token, prefix=prefix,
+        )
+        if bounded_return is not None:
+            current = api("GET", f"{prefix}/pulls/{number}", token=read_token)
+            verify_specialist_envelope(current, files, head)
+            if current["base"]["sha"] != bounded_return["candidate_base"]:
+                raise RoutineReviewError("Erdos bounded candidate changed during abstention")
+            report_erdos_b_not_applicable(bounded_return)
             return 0
         evidence = exact_specialist_disposition(
             pr, files, head, read_token=read_token,
