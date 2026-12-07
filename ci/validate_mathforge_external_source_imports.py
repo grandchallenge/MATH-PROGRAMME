@@ -2,6 +2,7 @@
 """Validate the sole Programme authority for the MATHFORGE semantic catalog."""
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from collections import Counter
@@ -28,45 +29,84 @@ PROJECTION_SCHEMA_PATH = ROOT / "schemas" / "math_core_semantic_catalog_projecti
 PUBLIC_INDEX_PATH = ROOT / "docs" / "assets" / "external-semantic-catalog-index.json"
 
 # Replaced with the exact protected MATHFORGE readback before admission.
-EXPECTED_PROVIDER_COMMIT = "638190868060e60e109197af602fda4fb80fd02b"
-EXPECTED_ENTRY_COUNT = 17_288
-EXPECTED_PROVIDERS = {
-    "RM-AMPHORA-001": {
-        "legacy_source_ids": ["RM-AMPHORA-001"],
-        "snapshot_id": "RM-AMPHORA-001-F22D0F28",
-        "upstream_revision": "f22d0f28b55e6e777acf82e722d97ae982dff02e",
-        "visibility": "public_full_text",
-        "inventory_count": 14_056,
-    },
-    "FC-GDM": {
-        "legacy_source_ids": ["FC-GDM-001", "FC-GDM-002"],
-        "snapshot_id": "FC-GDM-85F86371",
-        "upstream_revision": "85f863718beeec7b58a3a1926ee92e3472bc2020",
-        "visibility": "public_metadata_only",
-        "inventory_count": 3_232,
-    },
-}
-# path -> (git blob sha1, sha256); generated from the protected MATHFORGE commit.
-EXPECTED_ARTIFACTS: dict[str, tuple[str, str]] = {
-    "catalog/entries/formal-conjectures-00000.jsonl": ("bde080f555ac1c07a6047fbab0137cd48d3a5cc3", "33d1929f630431fe731cf0880cd01312cee3c7fa043ed5f1d4499fa28c0533fd"),
-    "catalog/entries/formal-conjectures-00001.jsonl": ("49c3fc04c06cff45698dfd66b995020891aa3e4e", "b9284333f076b0b4b702f08d977c8e0bdede815599e22750e0c70c5ee214c54f"),
-    "catalog/entries/researchmath-00000.jsonl": ("f6ebd104e8003d35e3fef24d9d90f3bb6d1fe101", "4bc4ead2a587703acb0d544f9d02d56e0bd3c469971912a6c09630a3b41a1add"),
-    "catalog/entries/researchmath-00001.jsonl": ("08d72032414349d7417947fa69304a311f8c09d3", "ee498dd91851fff74f487c4c21c334e0c3da383cd50f600a7e3c2b2a709bd596"),
-    "catalog/entries/researchmath-00002.jsonl": ("e5d6e595c1f0c1352a2bd90e4abb91bf6b1b76ed", "ba9932103bb442855587e09b1fcf570aea6fec54ea69c60d4e0fe746c19f2d03"),
-    "catalog/entries/researchmath-00003.jsonl": ("5608a1120790523a0e2ff479b9150e0bfe34ccf8", "c63330c6e6567eaf48869b6a0935534d1b7c5dce08f2ab1b3859d0b41dadbbe9"),
-    "catalog/entries/researchmath-00004.jsonl": ("13183203281b6ff85ae928abc901b96f02da2b41", "71912f6d19e3f0c07b99140c3a6ba6ced91c7c55f31e37539ea625140bf19e70"),
-    "catalog/entries/researchmath-00005.jsonl": ("89c47dd64b6cb61d9a6a9be8158e9b003dde5c34", "eeb10ec8fb00f93c16d5f9556232e6bd5b20cec1ca7e810a62d225c7be85ce98"),
-    "catalog/entries/researchmath-00006.jsonl": ("77318f1c9ebcdc1da29e048970e9dc7d31922f1d", "8926fbbb45f3e60da4a8ce706588dbf0e7b3ed188f0bf1f9f6c20ca3a79665ba"),
-    "catalog/entries/researchmath-00007.jsonl": ("5818f689641fd417ee7d5918ae5a0bd3a9c96527", "8d347d23eb928af4f70a7e54754842ddab75fd9b8650e9cc27fe4d3acc542082"),
-    "catalog/manifest.json": ("4eb09fa37451e7644c870525db64fa6cc73a609b", "9bd37b7f655dc652ab3b7174e3785ec97fb8ee230c97e1f3a8be77ec254f4dc2"),
-    "catalog/providers/FC-GDM-85F86371-composition.json": ("bc0a92eeefc69e92a2e08c99f903b93f966257d8", "d63066c67be1aa341466da4fa85d6d1eb4530fe435d2f359e634eebb6982e4d1"),
-    "catalog/providers/FC-GDM-85F86371.json": ("5e74d0ceec81d313e9c858ec5bd4014fa543314f", "faa43f174717ef0126114b9bbd61bb9fdc827ce7eb9f64e56c1e63c7b15608db"),
-    "catalog/providers/RM-AMPHORA-001-F22D0F28-composition.json": ("7adc5cb304b5a82b6d9800e461cade887c142829", "10d555b41718107676039a2e42984229a613e420d134b1061af0bcc733d5aceb"),
-    "catalog/providers/RM-AMPHORA-001-F22D0F28.json": ("42521ace8b5a951f969cbd024b5211dae39e4477", "f5ed514bad9ad0a6ad39baa2e2eabaa3232c95f94f5892da7b925c53e6c264dc"),
-    "catalog/relations/relations.json": ("9bac7553de345d901e565f39d57bd78780864356", "0dbaf1a15a8f76d2bcb61db872d11e024adf7c3233ac930297f75cdbd8abab09"),
-    "catalog/relations/researchmath-duplicate-candidates.json": ("f4b544f87097214771e402ed1c9a5a27f7e93761", "90e49dcc14acba378faf4d89f2ba6b1b50d75c8511cf9ba12988d01502ec91f8"),
-    "governance/external_sources.json": ("01edc3108a6292c36a9e8820b5262631e7db7623", "22defed8f755c716ee756d127a8943c2c0f50531eaafa5d1385decb83b659daf"),
-}
+EXPECTED_PROVIDER_COMMIT = "dd228a0fed2ffa2a6c84a376f66b830a09068535"
+EXPECTED_ENTRY_COUNT = 18_562
+EXPECTED_PROVIDERS = {'ANT-MATH-2026': {'inventory_count': 555,
+                   'legacy_source_ids': [],
+                   'snapshot_id': 'ANT-MATH-6BB031D7',
+                   'upstream_revision': '6bb031d7ecd6f25331359cd20e5d4333f389da9b',
+                   'visibility': 'public_metadata_only'},
+ 'FC-GDM': {'inventory_count': 3232,
+            'legacy_source_ids': ['FC-GDM-001', 'FC-GDM-002'],
+            'snapshot_id': 'FC-GDM-85F86371',
+            'upstream_revision': '85f863718beeec7b58a3a1926ee92e3472bc2020',
+            'visibility': 'public_metadata_only'},
+ 'OAI-MATH-2026': {'inventory_count': 719,
+                   'legacy_source_ids': [],
+                   'snapshot_id': 'OAI-MATH-1581D4CB',
+                   'upstream_revision': '1581d4cbdd69a0faf34b2089614fe2a814316a6a',
+                   'visibility': 'public_metadata_only'},
+ 'RM-AMPHORA-001': {'inventory_count': 14056,
+                    'legacy_source_ids': ['RM-AMPHORA-001'],
+                    'snapshot_id': 'RM-AMPHORA-001-F22D0F28',
+                    'upstream_revision': 'f22d0f28b55e6e777acf82e722d97ae982dff02e',
+                    'visibility': 'public_full_text'}}
+# Exact protected source-artifact identities, not trust in mutable main.
+EXPECTED_ARTIFACTS: dict[str, tuple[str, str]] = {'catalog/entries/anthropic-math-00000.jsonl': ('90d9efff582b18f8c7bdfa8a17dadbccec30239a',
+                                                '8b97eb486cdaf239aaf4eda42a3b4ba29b7d2c70ce7dee014c6e8d2b6220c4f0'),
+ 'catalog/entries/formal-conjectures-00000.jsonl': ('bde080f555ac1c07a6047fbab0137cd48d3a5cc3',
+                                                    '33d1929f630431fe731cf0880cd01312cee3c7fa043ed5f1d4499fa28c0533fd'),
+ 'catalog/entries/formal-conjectures-00001.jsonl': ('49c3fc04c06cff45698dfd66b995020891aa3e4e',
+                                                    'b9284333f076b0b4b702f08d977c8e0bdede815599e22750e0c70c5ee214c54f'),
+ 'catalog/entries/openai-math-00000.jsonl': ('ef5500990fbe716c8e8a04c7e1d861cbfc03244f',
+                                             '65246f3a3927a8b578f8c0ad48e6aa7039936777627bf0e0fa5f796dc76cd8e3'),
+ 'catalog/entries/openai-math-00001.jsonl': ('69ad9fbc761265fc0016a33fad14321e9a2ac2e2',
+                                             '634851a068ca4ece742e0800ce6870b31359bb258182f210cbb8a9036bb94b65'),
+ 'catalog/entries/openai-math-00002.jsonl': ('55755bb40c17bf46eb9fd334cc846d5cdb0e60bb',
+                                             '9e57310a63624e66be63373cdd6b211fbbd20ef239ff6b77f1eb4967001e9531'),
+ 'catalog/entries/openai-math-00003.jsonl': ('ed6d5c55b21717c04d03993d91589f721608f9cf',
+                                             '0840c365fe9d74b280463636496b7806e8989c8dfbe35cf983df48392d644d64'),
+ 'catalog/entries/researchmath-00000.jsonl': ('f6ebd104e8003d35e3fef24d9d90f3bb6d1fe101',
+                                              '4bc4ead2a587703acb0d544f9d02d56e0bd3c469971912a6c09630a3b41a1add'),
+ 'catalog/entries/researchmath-00001.jsonl': ('08d72032414349d7417947fa69304a311f8c09d3',
+                                              'ee498dd91851fff74f487c4c21c334e0c3da383cd50f600a7e3c2b2a709bd596'),
+ 'catalog/entries/researchmath-00002.jsonl': ('e5d6e595c1f0c1352a2bd90e4abb91bf6b1b76ed',
+                                              'ba9932103bb442855587e09b1fcf570aea6fec54ea69c60d4e0fe746c19f2d03'),
+ 'catalog/entries/researchmath-00003.jsonl': ('5608a1120790523a0e2ff479b9150e0bfe34ccf8',
+                                              'c63330c6e6567eaf48869b6a0935534d1b7c5dce08f2ab1b3859d0b41dadbbe9'),
+ 'catalog/entries/researchmath-00004.jsonl': ('13183203281b6ff85ae928abc901b96f02da2b41',
+                                              '71912f6d19e3f0c07b99140c3a6ba6ced91c7c55f31e37539ea625140bf19e70'),
+ 'catalog/entries/researchmath-00005.jsonl': ('89c47dd64b6cb61d9a6a9be8158e9b003dde5c34',
+                                              'eeb10ec8fb00f93c16d5f9556232e6bd5b20cec1ca7e810a62d225c7be85ce98'),
+ 'catalog/entries/researchmath-00006.jsonl': ('77318f1c9ebcdc1da29e048970e9dc7d31922f1d',
+                                              '8926fbbb45f3e60da4a8ce706588dbf0e7b3ed188f0bf1f9f6c20ca3a79665ba'),
+ 'catalog/entries/researchmath-00007.jsonl': ('5818f689641fd417ee7d5918ae5a0bd3a9c96527',
+                                              '8d347d23eb928af4f70a7e54754842ddab75fd9b8650e9cc27fe4d3acc542082'),
+ 'catalog/manifest.json': ('582ce81e469c4e43181f8adaecc94d3fe9d12a69', '6b7b869a38e0249c94489035b63263fd3b21f86ecb26ed6c0f9dda6b065df885'),
+ 'catalog/providers/ANT-MATH-6BB031D7-composition.json': ('a6777d2a5016f555cde1ac238824aa6b185b1940',
+                                                          '3ebb799df3f60203014f132f4cf4cfe5e8973575260eacef40124a5f29315f14'),
+ 'catalog/providers/ANT-MATH-6BB031D7.json': ('17fad4199565af257a563c00905fb6c07c4a9ec3',
+                                              'df3ca5818880cd8f8b20a38c37b9584b274ef056eeef71b1d42675de07be7367'),
+ 'catalog/providers/FC-GDM-85F86371-composition.json': ('bc0a92eeefc69e92a2e08c99f903b93f966257d8',
+                                                        'd63066c67be1aa341466da4fa85d6d1eb4530fe435d2f359e634eebb6982e4d1'),
+ 'catalog/providers/FC-GDM-85F86371.json': ('5e74d0ceec81d313e9c858ec5bd4014fa543314f',
+                                            'faa43f174717ef0126114b9bbd61bb9fdc827ce7eb9f64e56c1e63c7b15608db'),
+ 'catalog/providers/OAI-MATH-1581D4CB-composition.json': ('c27522b5b2cb6cf455eea2c945238013ef045c78',
+                                                          'f028fc508ec7539f6e2d5859ee955e6119a015dffb7da3c13ea9d46cc6ca06ad'),
+ 'catalog/providers/OAI-MATH-1581D4CB.json': ('6a20892ff496c9c0775cdc93414288396abc1493',
+                                              '1f4fd97ff08e617425c534c0f7e9892ce448d490137ec7790a908601c9c0225e'),
+ 'catalog/providers/RM-AMPHORA-001-F22D0F28-composition.json': ('7adc5cb304b5a82b6d9800e461cade887c142829',
+                                                                '10d555b41718107676039a2e42984229a613e420d134b1061af0bcc733d5aceb'),
+ 'catalog/providers/RM-AMPHORA-001-F22D0F28.json': ('42521ace8b5a951f969cbd024b5211dae39e4477',
+                                                    'f5ed514bad9ad0a6ad39baa2e2eabaa3232c95f94f5892da7b925c53e6c264dc'),
+ 'catalog/relations/relations.json': ('9bac7553de345d901e565f39d57bd78780864356',
+                                      '0dbaf1a15a8f76d2bcb61db872d11e024adf7c3233ac930297f75cdbd8abab09'),
+ 'catalog/relations/researchmath-duplicate-candidates.json': ('f4b544f87097214771e402ed1c9a5a27f7e93761',
+                                                              '90e49dcc14acba378faf4d89f2ba6b1b50d75c8511cf9ba12988d01502ec91f8'),
+ 'governance/external_sources.json': ('6151c773a46642378511783427e508992178d2fe',
+                                      '31c3ded6361feb390281efee17ea8306c0c92be0e10a78c38c29a213772e20f1')}
+EXPECTED_PROJECTION_SHA256 = "13cfcb4cf53d925dcd29ea2f79287b8d645bdcce8fd5a758b406b492fd783a84"
+EXPECTED_PUBLIC_INDEX_SHA256 = "bc429c6eab1a52ef20acf71fcc8bc78cb80ca4aabd2a7099f546ea7f43768493"
 ALLOWED_TIERS = {"SOURCE_LOCKED", "NORMALIZED_REPLAYED", "SEMANTICALLY_REVIEWED", "CAMPAIGN_CONCORDANT"}
 ALLOWED_PREDICATES = {"same_statement", "formalizes", "specializes", "generalizes", "implies", "related", "duplicate_candidate", "conflicts", "rejected_match"}
 
@@ -108,8 +148,15 @@ def artifact_map(instance: dict[str, Any]) -> tuple[dict[str, tuple[str, str]], 
     }, errors
 
 
+def generated_digest(value: Any) -> str:
+    # Same deterministic serialization as the projection builder.
+    return hashlib.sha256((json.dumps(value, indent=2, ensure_ascii=True) + "\n").encode("utf-8")).hexdigest()
+
+
 def projection_errors(instance: dict[str, Any], registry: dict[str, Any]) -> list[str]:
     errors = schema_errors(instance, PROJECTION_SCHEMA_PATH, "MATH-CORE projection")
+    if generated_digest(instance) != EXPECTED_PROJECTION_SHA256:
+        errors.append("MATH-CORE projection: generated content identity drift")
     if instance.get("mathforge_commit") != EXPECTED_PROVIDER_COMMIT:
         errors.append("MATH-CORE projection: protected MATHFORGE commit drift")
     if instance.get("catalog_release_id") != registry.get("catalog_release", {}).get("catalog_release_id"):
@@ -142,6 +189,8 @@ def projection_errors(instance: dict[str, Any], registry: dict[str, Any]) -> lis
 
 def public_index_errors(instance: dict[str, Any], registry: dict[str, Any]) -> list[str]:
     errors: list[str] = []
+    if generated_digest(instance) != EXPECTED_PUBLIC_INDEX_SHA256:
+        errors.append("public semantic catalog: generated content identity drift")
     if instance.get("schema_version") != "2.0.0" or instance.get("mathforge_commit") != EXPECTED_PROVIDER_COMMIT:
         errors.append("public semantic catalog: identity drift")
     if instance.get("catalog_release_id") != registry.get("catalog_release", {}).get("catalog_release_id"):
@@ -170,6 +219,12 @@ def public_index_errors(instance: dict[str, Any], registry: dict[str, Any]) -> l
                 errors.append(f"public semantic catalog: restricted DeepMind entry exposed for {entry.get('id')}")
             if any(token in str(entry.get("title", "")) for token in (":=", "∀ ", "∃ ", "→")):
                 errors.append(f"public semantic catalog: probable Lean statement exposure for {entry.get('id')}")
+        elif entry.get("provider") in {"OAI-MATH-2026", "ANT-MATH-2026"}:
+            if (entry.get("visibility") != "metadata_only"
+                    or not str(entry.get("warning", "")).startswith("Metadata only")
+                    or entry.get("assurance") != "SOURCE_LOCKED"
+                    or entry.get("campaign")):
+                errors.append(f"public semantic catalog: source-only boundary drift for {entry.get('id')}")
         elif entry.get("provider") == "RM-AMPHORA-001" and entry.get("visibility") != "full_text":
             errors.append(f"public semantic catalog: ResearchMath visibility drift for {entry.get('id')}")
     return errors
@@ -187,7 +242,7 @@ def import_errors(
     if foundry.get("commit") != EXPECTED_PROVIDER_COMMIT:
         errors.append("external catalog imports: protected MATHFORGE commit drift")
     release = instance.get("catalog_release", {})
-    if release.get("catalog_release_id") != "GCL-CATALOG-TWO-PROVIDER-001" or release.get("entry_count") != EXPECTED_ENTRY_COUNT:
+    if release.get("catalog_release_id") != "GCL-CATALOG-FOUR-PROVIDER-001" or release.get("entry_count") != EXPECTED_ENTRY_COUNT:
         errors.append("external catalog imports: catalog release identity or count drift")
     providers = instance.get("providers", [])
     by_id = {item.get("provider_id"): item for item in providers if isinstance(item, dict)}
@@ -221,7 +276,7 @@ def main() -> int:
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print("Programme semantic catalog import is pinned to protected MATHFORGE artifacts: 17,288 read-only entries, license-gated publication, typed projection, and no result, claim, or certificate authority")
+    print("Programme semantic catalog import is pinned to protected MATHFORGE artifacts: 18,562 read-only entries, license-gated publication, typed projection, and no result, claim, or certificate authority")
     return 0
 
 
