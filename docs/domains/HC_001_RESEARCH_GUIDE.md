@@ -955,7 +955,7 @@ There is no square scaling of the prescribed integer parameter. Both contracted 
 
 We can change the actual pair without changing its characteristic classes. At a chosen point $y$, connect the labelled summands by bidirectional edges between all distinct vertices with equal $t$, and between $(j,s,t)$ and $(j,-s,-t)$. This graph is connected. Each equal-sign edge has twisted Hom line obtained by restriction of $P^k\otimes M_1^e$ for one of finitely many exponents $e$ independent of $k$; these are globally generated for large $k$. Across the other edges the line is $P^k\otimes M_0^{\pm k}=P_\pm^{2k}$, globally generated because its elliptic factors have degree at least two. Hence the edges correspond to actual twisted bundle morphisms nonzero at $y$.
 
-Choose a trace-zero diagonal correction $A$ with distinct eigenvalues at $y$, by multiplying a constant matrix by a section of $L$ nonzero there. Choose a trace-free off-diagonal correction $C$ with the nonzero-at-$y$ sections on every directed edge and zero elsewhere. Define
+Choose a trace-zero diagonal correction $A$ with distinct eigenvalues at $y$, by multiplying a constant matrix by a section of $L$ nonzero there. Choose a trace-free off-diagonal correction $C$ with sections that are nonzero at $y$ on every directed edge and zero elsewhere. Define
 
 $$
 \nabla_1=D_1+A,\qquad \nabla_2=D_2+C.
