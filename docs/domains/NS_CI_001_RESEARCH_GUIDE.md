@@ -65,7 +65,7 @@ Input $\alpha=1/3$; operation checks the elementary criterion $\int_0^1t^{-\beta
 
 ## From the river to the critical scale
 
-**Research edition · 6 December 2026 · L5-56.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results include scalar and geometric models, a sufficient coherence theorem for actual whole-space Navier–Stokes, and an exact moving-probe loss-charge dichotomy for Leray–Hopf dynamics. An optimized annular envelope now places far-low relative strain in a common finite A2/Leray budget; L5-54 bounds strict-high pairs in a sufficient amplitude corridor and excludes a generic instantaneous common-budget estimate by an actual smooth initial-data example. L5-55 supplies an exact heat-pair stock/renewal ledger and extends the snapshot to actual short-time evolution, excluding a homogeneous integrated estimate without initial stock. L5-56 removes coarse advection from a convergent fixed remote-pair ledger and makes its entire coarse deformation summable under A2 and Leray. Uniform cubic renewal, stock accounting across banks, near-active stress and episode packing remain open. No global regularity, finite-time breakdown, or certification claim is made.
+**Research edition · 6 December 2026 · L5-57.** We have identified a precise obstruction to converting compression into a viscosity-scale charge, and a conditional way around it using coherent band reconstruction. The results include scalar and geometric models, a sufficient coherence theorem for actual whole-space Navier–Stokes, and an exact moving-probe loss-charge dichotomy for Leray–Hopf dynamics. An optimized annular envelope now places far-low relative strain in a common finite A2/Leray budget; L5-54 bounds strict-high pairs in a sufficient amplitude corridor and excludes a generic instantaneous common-budget estimate by an actual smooth initial-data example. L5-55 supplies an exact heat-pair stock/renewal ledger and extends the snapshot to actual short-time evolution, excluding a homogeneous integrated estimate without initial stock. L5-56 removes coarse advection from a convergent fixed remote-pair ledger and makes its entire coarse deformation summable under A2 and Leray. L5-57 absorbs absolute pure strict-high self-renewal into a softened positive stock on fixed-tail intervals at sufficiently small threshold. Complementary replenishment, the exact inverse-square endpoint, cross-bank stock accounting and episode packing remain open. No global regularity, finite-time breakdown, or certification claim is made.
 
 For the complete mathematical development, including the estimates, the smooth compression construction and their exact sources, read [Where does the compression go?](NS_CI_001_PACKET_DYNAMICS.md). This guide is its accessible companion, not a replacement for the full derivation.
 
@@ -459,6 +459,43 @@ The stock is now transported rather than repeatedly initialized. On the same ban
 The [full mathematical development](NS_CI_001_PACKET_DYNAMICS.md#15-l5-56-transport-reduced-pair-renewal) supplies the commutator proof, weak-equation convergence and common budget. The next target is to distinguish strict-high self-renewal from near-active replenishment and test whether the former can be absorbed into viscous stock expenditure. The latter must be charged without counting a transfer twice. Stock across different banks, the remaining interactions and episode packing are still open.
 
 
+
+### Can the high tail replenish itself? (L5-57)
+
+The previous ledger separates transport, stored stress and nonlinear renewal. L5-57 answers a narrower question affirmatively: the *absolute* internal nonlinear renewal of a fixed remote strict-high tail can be paid by the viscous expenditure of a positive stock, with a sufficiently small threshold.
+
+Take a fixed smooth high-pass tail $h=(1-S_{K_0})u$ and complementary velocity $v=S_{K_0}u$, with $K_0$ sufficiently larger than both the observed frequency $\lambda$ and the selector $\Lambda(t)$ throughout the interval (almost everywhere). Thus every shell of $h$ is strictly subthreshold. This is a condition on the interval, not something already proved from A2. The actual projected equation for $h$ splits into its internal tensor $h\otimes h$ and the complementary tensors $v\otimes v+v\otimes h+h\otimes v$.
+
+For $0<s<1$, define
+
+$$
+\mathcal E_s=\tfrac12\||D|^{-s}h\|_2^2,\qquad
+\mathcal D_s=\nu\||D|^{1-s}h\|_2^2.
+$$
+
+The stock is positive and discounts fine frequencies. Its exact weak-equation balance consists of viscous expenditure, an internal transfer $\mathcal T_s$, and signed complementary replenishment $\mathcal I_s$. The internal transfer satisfies $|\mathcal T_s|\le C_sc_0\mathcal D_s$. The proof uses separated-frequency interactions, in which the smaller input is bounded by its strict-high threshold, and comparable-frequency interactions, in which two $L^2$ input norms are tested against the threshold bound on the output. Summing the latter requires the positive exponent $\alpha=2(1-s)$.
+
+Rescale the stock and its expenditure to match the observed bank:
+
+$$
+\mathcal P_s=\frac{\lambda^4}{\nu K_0^\alpha}\mathcal E_s,\qquad
+\mathcal L_s=\frac{\lambda^4}{\nu K_0^\alpha}\mathcal D_s.
+$$
+
+The absolute sum of heat-weighted pair renewal terms from the internal tensor is bounded by $C_sc_0\mathcal L_s$, before any cancellation of their vectors. If $\eta_s=C_sc_0<1$, the signed stock balance gives
+
+$$
+\mathcal P_s(b)+(1-\eta_s)\int_I\mathcal L_s\,dt
+\le\mathcal P_s(a)+\int_I\mathcal I_s^{\rm bank}\,dt,
+$$
+
+with $\mathcal I_s^{\rm bank}$ the complementary input in the same units. Thus internal renewal on the interval can cost at most $\eta_s/(1-\eta_s)$ times the net stock expenditure plus complementary input. In this ledger, it need not be assigned a separate unlimited allowance. The estimate majorizes the signed heat-resolvent stock, not the actual signed force itself, which might be small by cancellation.
+
+**Two restrictions matter.** The threshold must satisfy the displayed smallness condition for the chosen exponent; one cannot silently replace the campaign's selector by a stricter selector and assume A2 still holds. And the exact inverse-square weight corresponds to $s=1$. At that endpoint the geometric summation becomes a shell count, so the present proof does not give a uniform bound there. This is a limitation of the proof, not an endpoint counterexample.
+
+The complementary renewal, the stock normalized by observed amplitude across different banks, and the selection and packing of fixed-tail intervals are still open. The [full mathematical development](NS_CI_001_PACKET_DYNAMICS.md#16-l5-57-positive-stock-absorption-of-strict-high-self-renewal) supplies the actual weak-equation stock identity and the absolute cubic estimate. The next challenge is to trace complementary input across adjacent scale stocks: credit a receiving scale only when the supplying scale has paid the corresponding expenditure, without counting the same transfer twice.
+
+
 ## 8. First executable step
 
-Separate strict-high self-renewal from near-active replenishment in the transport-reduced cubic source. Test absorption into a positive viscous stock-expenditure ledger or derive a precise separator. Carry stock across banks without repeatedly paying for the same resource. Above-cutoff transport, near-active stress, migration and episode packing remain open. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.
+Analyze complementary replenishment modulo transport and seek signed transfer accounting across adjacent scale stocks, without paying for one transfer twice. Preserve the fixed-tail and threshold hypotheses and test the exact inverse-square endpoint. Cross-bank stock, residual stress, migration and packing remain open. Do not reopen L3/L4 or elevate WP06 evidence without a new protected bridge theorem. The full source-linked [technical development](NS_CI_001_PACKET_DYNAMICS.md) gives the foundation profile, proof-debt table and exact scale fixture.

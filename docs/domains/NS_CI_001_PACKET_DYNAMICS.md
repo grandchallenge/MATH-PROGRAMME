@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 6 December 2026 · through L5-56"
+!!! info "Research status · 6 December 2026 · through L5-57"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -1359,7 +1359,209 @@ The outstanding problem is uniform control of the residual cubic renewal and the
 **Support:** exact coarse commutator, convergent fixed-tail weak-equation normal form and conditional common deformation estimate; [Protected L5-56](https://github.com/grandchallenge/MATHSOLVE/blob/00a50e0de97e45399a3d5ccf5dea25f0f2c8dc02/work_packages/NS_CI_R014_A2_L5_56_C2_TRANSPORT_REDUCED_RENEWAL.md). No independent certification.
 
 
-## 16. What would count as success?
+## 16. L5-57: positive stock absorption of strict-high self-renewal
+
+The signed heat-resolvent ledger distinguishes stored stress from renewal. L5-57 constructs a positive majorant whose viscous expenditure absorbs the pure strict-high cubic renewal, on a fixed-tail interval and at a sufficiently small strict-high threshold. The remaining resource is complementary replenishment. The result does not close the exact inverse-square endpoint or the global selected-episode budget.
+
+### A fixed remote tail of the actual velocity
+
+Fix a subinterval $I=[a,b]$ of the L5-53 observation window at frequency $\lambda$. Use a real even smooth low-pass $S_{K_0}$ equal to one on $|k|\le K_0$, zero on $|k|\ge2K_0$, and between zero and one. Write
+
+$$
+H=1-S_{K_0},\qquad h=Hu,\qquad v=S_{K_0}u.
+$$
+
+Choose $K_0$ sufficiently large compared with both $\lambda$ and the actual selector $\Lambda(t)$ almost everywhere on $I$. The fixed comparison constants depend only on the LP partition and the remote-pair support separation. In particular, every LP shell meeting the high-pass support must have $p>Q(t)$. This is an interval hypothesis, not a consequence of A2. No differentiation of the selector or moving cutoff is used. The high-pass operator is smooth and need not be orthogonal; $h$ and $v$ overlap in the transition region. It is an exact algebraic split, not an orthogonal energy decomposition.
+
+Since $H$ commutes with the LP blocks and is bounded on $L^\infty$ uniformly in $K_0$, the nonzero shells $h_p=\Delta_p h$ satisfy
+
+$$
+\|h_p\|_\infty\le Cc_0\nu\lambda_p,\qquad
+a_p=\|h_p\|_2,\qquad \lambda_p\ge cK_0.
+$$
+
+The shell equation splits exactly into
+
+$$
+\partial_t h_p=\nu\Delta h_p+N_p^h+J_p,
+$$
+
+$$
+N_p^h=-\Delta_p H\mathbb P\nabla\cdot(h\otimes h),
+\quad
+J_p=-\Delta_p H\mathbb P\nabla\cdot(v\otimes v+v\otimes h+h\otimes v).
+$$
+
+The first source is entirely internal to the selected tail, while the second contains at least one complementary factor. This split identifies the pure high self-renewal, not necessarily all destructive renewal modulo transport.
+
+The observed force $F_h=-T\mathbb P\nabla\cdot(h\otimes h)$ involves only comparable ordered pairs $p,j$ within a fixed shell distance $d$, by Fourier support. With the L5-55 heat resolvent on those pairs, put
+
+$$
+\begin{aligned}
+B_h&=\sum_{p,j}B_{pj}(h_p,h_j),\\
+W_h&=\sum_{p,j}\big[B_{pj}(N_p^h,h_j)+B_{pj}(h_p,N_j^h)\big],\\
+W_J&=\sum_{p,j}\big[B_{pj}(J_p,h_j)+B_{pj}(h_p,J_j)\big].
+\end{aligned}
+$$
+
+The actual weak-equation identity is $\partial_t B_h=-F_h+W_h+W_J$. The fixed-tail convergence of L5-56 applies: the stock converges uniformly in time in the bank norm by the energy bound, and the source sums converge in time-integrated bank norm using $\|N_p^h\|_2+\|J_p\|_2\le C\lambda_p\|u\|_4^2$ and the geometric inverse-frequency square sum. Leray interpolation makes $\|u\|_4^2$ time-integrable. No differentiating a selector-dependent infinite sum is required.
+
+### Soften the inverse-square weight
+
+For $0<s<1$ write $\alpha=2(1-s)>0$ and use the positive stock and dissipation
+
+$$
+\mathcal E_s=\tfrac12\||D|^{-s}h\|_2^2,\qquad
+\mathcal D_s=\nu\||D|^{1-s}h\|_2^2.
+$$
+
+The notation $|D|$ denotes the Fourier multiplier $|k|$. The two quantities are finite in $L^\infty_t$ and $L^1_t$ respectively from Leray, since the tail avoids zero frequency. Scale the stock and its expenditure to match the observed bank:
+
+$$
+\mathcal P_s=\frac{\lambda^4}{\nu K_0^\alpha}\mathcal E_s,\qquad
+\mathcal L_s=\frac{\lambda^4}{\nu K_0^\alpha}\mathcal D_s
+=\frac{\lambda^4}{K_0^\alpha}\||D|^{1-s}h\|_2^2.
+$$
+
+The following estimate is stronger than a signed cancellation estimate: it controls the sum of the absolute renewal contributions before summing their vectors.
+
+$$
+\boxed{
+\sum_{p,j}
+\big(\|B_{pj}(N_p^h,h_j)\|_{\rm bank}
++\|B_{pj}(h_p,N_j^h)\|_{\rm bank}\big)
+\le C_s c_0\mathcal L_s.
+}
+$$
+
+To prove this, use both the $L^2\times L^2$ resolvent estimate and the mixed norm estimate
+
+$$
+\|B_{pj}(f,g)\|_{\rm bank}
+\le\frac{C\lambda^4}{\nu K^2}\|f\|_1\|g\|_\infty,\qquad
+K=\max(\lambda_p,\lambda_j).
+$$
+
+The latter follows from the L5-55 heat representation: the input heat kernels with fixed annular cutoffs act on $L^1$ and $L^\infty$, and the differentiated compensated output kernel maps their product in $L^1$ to $L^\infty$. Integrating the high input decay against the low inverse heat growth preserves the divisor $\nu K^2$. The exchanged mixed norm is equally valid.
+
+Decompose the quadratic source $N_p^h$ into separated and comparable input pairs $r,l$. In the separated case, the larger input index is within a fixed distance of the output index $p$. Put the smaller input in $L^\infty$; summation of its threshold bound yields at most $Cc_0\nu\lambda_p$. The larger input remains in $L^2$. The multiplier $\Delta_p H\mathbb P\nabla\cdot$ has integral kernel norm at most $C\lambda_p$, with uniform constants because the high-pass transition, when present, is at comparable scale. Therefore
+
+$$
+\|N_p^{\rm sep}\|_2
+\le Cc_0\nu\lambda_p^2\sum_{|r-p|\le C}a_r.
+$$
+
+In the comparable case, both input indices are at least $p-C$ up to fixed constants. Use both input norms in $L^2$ and obtain
+
+$$
+\|N_p^{\rm comp}\|_1
+\le C\lambda_p
+\sum_{r\ge p-C}\sum_{|l-r|\le C}a_ra_l.
+$$
+
+The source decomposition follows by taking LP partial sums in $L^2$ and passing their products in $L^1$ through the fixed multiplier. The comparable products are absolutely summable in $L^1$ before filtering; the separated contributions have finitely many large input shells and a geometrically bounded small-input sum.
+
+For separated inputs the $L^2\times L^2$ resolvent bound gives
+
+$$
+\|B_{pj}(N_p^{\rm sep},h_j)\|_{\rm bank}
+\le Cc_0\lambda^4\sum_{|r-p|\le C}a_ra_j.
+$$
+
+For comparable inputs, use the mixed norm and the threshold $\|h_j\|_\infty\le Cc_0\nu\lambda_j$. Since $p,j$ are comparable, this gives
+
+$$
+\|B_{pj}(N_p^{\rm comp},h_j)\|_{\rm bank}
+\le Cc_0\lambda^4
+\sum_{r\ge p-C}\sum_{|l-r|\le C}a_ra_l.
+$$
+
+Multiply each estimate by $(\lambda_p/K_0)^\alpha$. For the first, finite neighbor count and $2a_ra_j\le a_r^2+a_j^2$ bound the weighted sum by $C_s c_0\lambda^4 K_0^{-\alpha}\sum_r\lambda_r^\alpha a_r^2$. For the second, interchange nonnegative sums and use the crucial geometric summation
+
+$$
+\sum_{p\le r+C}\lambda_p^\alpha
+\le\frac{C\,2^{C\alpha}}{1-2^{-\alpha}}\lambda_r^\alpha.
+$$
+
+The finite comparable-input neighbor count and the same elementary product inequality give the identical weighted bound. The exchanged renewal terms obey the exchanged mixed-norm estimates. Since the nonzero input and source shells satisfy $\lambda_p\ge cK_0$, dropping the extra positive weight costs at most a fixed constant. The LP square sum is equivalent to $\||D|^{1-s}h\|_2^2$ by Plancherel and finite overlap. This proves the boxed absolute-renewal estimate uniformly in the number of shells and terminal frequency.
+
+### The actual positive stock identity
+
+The weak high-pass equation yields
+
+$$
+\mathcal E_s(b)-\mathcal E_s(a)+\int_I\mathcal D_s\,dt
+=\int_I(\mathcal T_s+\mathcal I_s)\,dt,
+$$
+
+where
+
+$$
+\begin{aligned}
+\mathcal T_s&=\int_{\mathbb R^3}(h\otimes h):\nabla H|D|^{-2s}h\,dx,\\
+\mathcal I_s&=\int_{\mathbb R^3}(v\otimes v+v\otimes h+h\otimes v):
+\nabla H|D|^{-2s}h\,dx.
+\end{aligned}
+$$
+
+The test includes the adjoint $H$, since the high-pass equation has a source filtered by $H$. The pressure projector disappears because the test is divergence-free. The complementary input $\mathcal I_s$ is signed; it is not assumed to be positive.
+
+The same two triad cases prove
+
+$$
+|\mathcal T_s|\le C_s c_0\mathcal D_s.
+$$
+
+Indeed, the differentiated test on shell $p$ has $L^2$ norm bounded by $C_s\lambda_p^{1-2s}a_p$ and $L^\infty$ norm bounded by $C_s c_0\nu\lambda_p^\alpha$. For separated tensor inputs, use the lower $L^\infty$ sum bounded by $Cc_0\nu\lambda_p$ and the larger $L^2$ input at a comparable scale. The sum is bounded by $C_s c_0\nu\sum_p\lambda_p^\alpha a_p^2$ using finite neighbor count. For comparable inputs, use the two $L^2$ norms and the test's $L^\infty$ bound; the same geometric sum over output shells gives the identical bound. Thus neither signed cancellation of the nonlinear energy transfer nor orthogonality of the smooth high pass is assumed.
+
+For the weak justification, first insert a smooth fixed upper cutoff $S_L$ into the high-pass equation and test the weighted $L^2$ norm of $S_Lh$. This fixed band avoids zero, is absolutely continuous in $L^2$ by the projected weak equation, and has bounded time derivative in $L^2$ for each fixed $L$. The corresponding test on the original tensor is $\nabla H|D|^{-2s}S_L^2h$. Its shell multiplier bounds are uniform in $L$ and preserve support. At almost every time the absolute triadic majorants just proved are finite, and each fixed-shell test converges; dominated convergence in shell sums and time passes the self-transfer because $\mathcal D_s$ is integrable. For mixed terms, $v$ is bounded in spatial $L^2$ and $L^\infty$ at the fixed cutoff, so the tensors are bounded in $L^2$; the weighted tests converge in $L^2_tL^2$ by Plancherel and the Leray gradient bound. Dissipation passes by dominated convergence, and endpoint stock converges at every weakly continuous velocity representative (upper tails of the negative norm are uniformly bounded by $CL^{-2s}\sup\|u\|_2^2$). The limiting identity gives absolute continuity of the positive stock. No full-velocity energy equality or assumed regularity is required.
+
+### Absorption and the replenishment obligation
+
+Take $\eta_s=C_sc_0<1$, with the constant bounding both the absolute renewal and weighted self-transfer. For example the exponent $s=1/2$ is available under a sufficiently small threshold. This is a conditional threshold requirement; the proof does not assume that A2 for the campaign's selector passes to a stricter threshold.
+
+Scaling the complementary input by $\mathcal I_s^{\rm bank}=\lambda^4\mathcal I_s/(\nu K_0^\alpha)$ gives
+
+$$
+\boxed{
+\mathcal P_s(b)+(1-\eta_s)\int_I\mathcal L_s\,dt
+\le \mathcal P_s(a)+\int_I\mathcal I_s^{\rm bank}\,dt.
+}
+$$
+
+In particular the total absolute pure-tail renewal is bounded by
+
+$$
+\begin{aligned}
+&\int_I\sum_{p,j}
+\big(\|B_{pj}(N_p^h,h_j)\|_{\rm bank}
++\|B_{pj}(h_p,N_j^h)\|_{\rm bank}\big)\,dt\\
+&\quad\le\frac{\eta_s}{1-\eta_s}
+\left[\mathcal P_s(a)-\mathcal P_s(b)+
+\int_I\mathcal I_s^{\rm bank}\,dt\right].
+\end{aligned}
+$$
+
+The bracket is nonnegative by the stock inequality; replacing the signed input by its positive part gives a looser positive-resource estimate. Internal renewal therefore needs no separate unlimited allowance in this ledger. It is paid by the positive stock's expenditure and input from the complementary velocity. This is not an estimate by a fraction of the actual signed pair force, which can vanish through cancellation.
+
+The positive stock also majorizes the original signed heat-resolvent stock:
+
+$$
+\|B_h\|_{\rm bank}\le
+\frac{C\lambda^4}{\nu}\sum_{p,j}K^{-2}a_pa_j
+\le C\mathcal P_s.
+$$
+
+The last comparison uses $K\ge cK_0$, the softened weight $K^{-2}\le CK_0^{-\alpha}K^{-2s}$ and finite neighbor count. The observed force satisfies $\|F_h\|_{\rm bank}\le C\lambda^4\|h\|_2^2\le C\mathcal L_s$ by lower frequency support. The available initial energy gives only $\mathcal P_s(a)\le C\lambda^4 E^2/(\nu K_0^2)$, where $E=\sup_I\|u\|_2$. Dividing by the observed amplitude does not make this uniform across all selected scales.
+
+At the exact inverse-square endpoint $s=1$, the exponent $\alpha$ is zero. The comparable-input geometric sum becomes the number of eligible output shells. In a band of $N$ shells this proof loses a factor of order $N$; it does not establish that the exact endpoint inequality is false. The positive softened stock thus resolves a bounded absorption problem, not the endpoint summation.
+
+Finally, neither the fixed-tail strict-high hypothesis on an interval nor a uniform bound for the signed complementary replenishment and the mixed pair renewal $W_J$ follows from A2 here. The complementary source can include harmless advection, and its signed energy contribution is not a bound on its absolute pair force. The next task is to identify actual transfer between adjacent scale stocks modulo transport, paying replenishment of one scale by expenditure from another without double counting. Cross-bank stock accounting, residual near-active stress, migration and episode packing remain open.
+
+**Support:** conditional pure-tail absolute cubic absorption and actual weak-equation positive stock identity; [Protected L5-57](https://github.com/grandchallenge/MATHSOLVE/blob/665c88965c7148126b0a306935a311ee21dec667/work_packages/NS_CI_R014_A2_L5_57_C2_POSITIVE_STOCK_ABSORPTION.md). No independent certification.
+
+
+## 17. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -1368,10 +1570,10 @@ The outstanding problem is uniform control of the residual cubic renewal and the
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Optimized envelope; heat-pair stock ledger and short-time obstruction; convergent fixed-tail transport-reduced normal form with common coarse deformation budget | Control strict-high cubic self-renewal and near-active replenishment; carry stock across banks and charge migration |
+| Local nonlinear interference | Transport-reduced fixed-tail ledger; conditional absorption of absolute strict-high self-renewal in a softened positive stock | Control complementary replenishment and exact inverse-square endpoint; carry stock across banks and charge migration |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** separate strict-high self-renewal from near-active replenishment in the transport-reduced cubic source. Test absorption into a positive viscous stock-expenditure ledger, or construct an exact separator. Control stock across banks without double charging; above-cutoff transport, residual stress, migration and episode packing remain open. No A2 or general regularity claim is made.
+**First executable step:** analyze complementary replenishment in the positive stock and mixed pair ledgers modulo transport, seeking signed transfer accounting across adjacent scale stocks without double charging. Preserve the fixed-tail and threshold conditions, test the exact inverse-square endpoint and establish a uniform selected-interval estimate or separator. Near-active stress, migration and episode packing remain open. No A2 or general regularity claim is made.
