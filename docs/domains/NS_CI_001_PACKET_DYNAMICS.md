@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 7 December 2026 · through L5-59"
+!!! info "Research status · 7 December 2026 · through L5-60"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -1892,7 +1892,94 @@ The observation-sensitive pair stock is therefore not dynamically closed. Invisi
 **Support:** exact weak heat-future depletion ledger, fixed-scale renewal estimate and actual strict-high cubic visibility separator; [Protected L5-59](https://github.com/grandchallenge/MATHSOLVE/blob/406751c83ed1b0141f567be008faac0631580f48/work_packages/NS_CI_R014_A2_L5_59_C2_OBSERVABLE_CORRELATION_STOCK.md). No independent certification.
 
 
-## 19. What would count as success?
+## 19. L5-60: quartic visibility beyond pairs and triads
+
+The previous separator concerns a pair-only resource. Adding the pure cubic renewal profile is not sufficient either. The obstruction is geometric but must be checked against the full incompressible interaction symbol, not merely against the existence of a four-wave sum.
+
+### The next source in the hierarchy
+
+Keep the fixed high-pass field $h=Hu$, the compensated heat profile $G(t,\sigma;h)$ and the pure high-tail vector field $N(h)=-H\mathbb P\nabla\cdot(h\otimes h)$. At fixed actual and auxiliary times, take polynomial directional derivatives in $h$:
+
+$$
+\mathcal C=D_hG[N(h)],\qquad
+\mathcal Q=D_h\mathcal C[N(h)].
+$$
+
+Here $\mathcal C$ is the pure cubic renewal of L5-59. If $G=\mathcal A(h,h)$ for a symmetric bilinear map $\mathcal A$, then
+
+$$
+\mathcal Q=2\mathcal A(N(h),N(h))+2\mathcal A(DN(h)[N(h)],h).
+$$
+
+Both contributions retain the full pressure projection and the fixed high pass at internal outputs. Define $\mathcal S_2=\mathcal S$ as before, and $\mathcal S_3=\int_0^\infty\|\mathcal C(t,\sigma;h(t))\|_{\rm bank}\,d\sigma$. These are finite continuous stocks on a local smooth solution interval, by high Sobolev continuity and the same exponential heat decay on the remote support. No general Leray quartic estimate is assumed.
+
+### Four-wave support geometry and exact projection
+
+In units of observed frequency one, choose a large positive $K$ and transverse polarizations
+
+$$
+\begin{array}{ll}
+k_1=(K,0,0), & a_1=(0,1,0),\\
+k_2=(0,K,0), & a_2=(0,0,1),\\
+k_3=(2K,3K,0), & a_3=(3,-2,0),\\
+k_4=(-3K,-4K,1), & a_4=(4,-3,0).
+\end{array}
+$$
+
+Every polarization is perpendicular to its carrier, and the four carriers sum to $q=e_3$. A signed sum with net counts $n_i$ has horizontal components $K(n_1+2n_3-3n_4,n_2+3n_3-4n_4)$. With $\sum_i|n_i|\le4$, vanishing horizontal components force either all counts zero or all counts equal to $1$ or $-1$. This follows by substituting $n_1=3n_4-2n_3$ and $n_2=4n_4-3n_3$ into the bound on the sum of absolute values. Thus no pair or triple reaches the observed annulus: opposite pairs reach zero, and the other sums have horizontal magnitude at least $K$. Only permutations of the four positive carriers reach $q$ with four leaves. All proper nonempty subsets of those four carriers have remote outputs.
+
+For a subset $S$, write $k_S=\sum_{i\in S}k_i$. Match Taylor coefficients of the quadratic projected convective symbol, with the ordered nonempty partitions $A\sqcup B=S$:
+
+$$
+v_{\{i\}}=a_i,\qquad
+v_S=\frac{1}{|S|-1}P_{k_S}
+\sum_{A\sqcup B=S}(v_A\cdot k_B)v_B,
+\qquad P_k=I-kk^{\mathsf T}/|k|^2.
+$$
+
+The coefficient at order $|S|-1$ is $(-i)^{|S|-1}v_S$. At proper subsets the high-pass symbol is one. At the final output the observed force has the pressure projection but not a high-pass cutoff. Its second time derivative has the four-leaf coefficient $6i v_{\{1,2,3,4\}}$. Evaluation of the ordered recursion gives the strictly positive first component
+
+$$
+(v_{\{1,2,3,4\}})_1=
+\frac{K^2(153504K^8+189392K^6+70782K^4+6817K^2+189)}
+{6(2K^2+1)(13K^2+1)(18K^2+1)(20K^2+1)}.
+$$
+
+The protected argument includes a standalone exact SymPy replay, evaluated in the authoring runtime, with the rational value at $K=64$. This is a symbolic coefficient calculation, not a numerical simulation of an infinite-energy wave solution.
+
+### Transfer to the actual whole-space dynamics
+
+Multiply the carrier wavevectors by the observed frequency $\lambda$; the coefficient of the second force derivative scales by $\lambda^3$. Replace each signed carrier with a narrow smooth nonnegative even Fourier bump multiplied by the transverse projector and a sufficiently small positive amplitude. This gives real solenoidal Schwartz high data $z$. The support gaps remain exact after shrinking the bumps. Near the output $\lambda e_3$, the imaginary first component of the symmetrized quartic symbol stays positive by continuity, and convolution of the four bumps is positive near the resultant. The bank label with direction $e_3$ sees it. No other signed quadruple can cancel that component.
+
+Add a real solenoidal low packet near $\pm\lambda e_1$, normalized to bank amplitude $A_0=\nu R\lambda$ with $R$ sufficiently large. Choose $K_0=L\lambda$ above the fixed selector comparison constants and the high carriers sufficiently remote relative to $K_0$. The high pass removes the low packet and preserves $z$. Small high amplitudes put every high shell strictly below its threshold; classical high Sobolev continuity preserves these margins on some positive interval. The total initial field is smooth and finite-energy and has a local classical unforced solution.
+
+Initially, for every auxiliary heat time,
+
+$$
+G(0,\sigma)=\mathcal C(0,\sigma)=0,\qquad
+\mathcal S_2(0)=\mathcal S_3(0)=0,
+$$
+
+yet
+
+$$
+\int_0^\infty\|\mathcal Q(0,\sigma)\|_{\rm bank}\,d\sigma>0.
+$$
+
+The last inequality follows from the nonzero quartic coefficient at zero auxiliary time and continuity. The pure quartic renewal therefore cannot be bounded by a finite multiple of these two current observable stocks alone, even for arbitrarily small strictly subthreshold high amplitudes. Smooth continuity extends the obstruction to a sufficiently short positive-time interval.
+
+In actual evolution, the fixed Fourier subprojection of the force near $\lambda e_3$ has zero constant and linear Taylor coefficients. Terms with at most three high leaves either have a large horizontal sum or have zero net high counts; the low packet along $e_1$ cannot turn those sums into $\lambda e_3$. Shrinking the caps preserves these exclusions. Thus mixed four-leaf terms cannot cancel the pure high quartic coefficient near the designated output. Linear heat and compensation terms have too few leaves to reach it at second order. The actual projected force has a nonzero quadratic Taylor coefficient and the pair stock becomes positive. The whole force need not have zero first derivative at other outputs.
+
+This is a specific failure of pair-plus-pure-cubic observable closure, not a proof against every degree-three resource that might retain correlations at intermediate frequencies, and not a proof that no finite-order closure exists. It is not a half-crossing or repeated regeneration trajectory.
+
+### Structural direction
+
+Rather than accumulate indefinitely many individual carrier examples, seek a convergent nonlinear-future observation functional or a generating-function hierarchy under a quantified smallness condition. The decisive test is a scale-uniform estimate on its stock and nonlinear input without counting invisible energy as in L5-58. Strict-high amplitude by itself is not assumed to imply contraction of that future evolution. Transport, mixed replenishment, selection, packing and the restricted A2 theorem remain open.
+
+**Support:** exact ordered binary-tree calculation and local smooth whole-space visibility separator; [L5-60 mathematical argument](https://github.com/grandchallenge/MATHSOLVE/pull/1510). No independent certification.
+
+
+## 20. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -1901,10 +1988,10 @@ The observation-sensitive pair stock is therefore not dynamically closed. Invisi
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Observable heat-future stock with exact depletion; actual invisible strict-high triad generates visible pair force | Control hidden higher-order correlation renewal and shared transport; resolve selection, migration and packing |
+| Local nonlinear interference | Observable heat-stock depletion; actual cubic and quartic visibility separators exclude the pair-only and pair-plus-pure-cubic stocks | Test a structural nonlinear-future closure with uniform stock/source budget, transport and shared accounting |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** construct and test a heat-weighted stock of potential visibility beyond pairs. Determine whether a finite higher-order correlation hierarchy closes with a common physical budget or whether further hidden correlations force another resource. Establish transport and cross-bank accounting; mixed renewal, near-active stress, threshold calibration, selection and packing remain open. No A2 or general regularity claim is made.
+**First executable step:** investigate a convergent nonlinear-future observation functional or generating-function hierarchy under a quantified strict-high smallness condition. Test scale-uniform stock and source estimates rather than extrapolating the cubic and quartic examples to all orders. Transport, mixed renewal, selection, migration and packing remain open. No A2 or general regularity claim is made.
