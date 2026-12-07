@@ -704,6 +704,21 @@ $$
 
 The domain $F_r$ belongs to the intersection of the two stabilizers after conjugation. The sum is absolutely convergent. This brings the global problem into focus: identify the principal diagonal contributions and bound the remaining orbital terms uniformly. Absolute convergence at a fixed setting is not itself a uniform bound over the arithmetic family.
 
+#### Why the identity cell contributes exactly the identity
+
+Compact Schur averaging gives the scalar identity, and the trace fixes its scalar. With the prescribed Haar measures the normalization is
+
+$$
+c_0(u)=\frac{\mu_f(K_2)\mu_N(F_N)\mu_H(H)}
+{\dim_{\mathbb C}V_\pi}.
+$$
+
+Two arithmetic facts matter. Rational stabilizers at the prescribed level are trivial, since their finite order must be a power of each of two distinct primes. The unipotent fundamental domains for different columns also have equal covolume: comparison of their finite subgroup indices by rational density produces a positive modulus homomorphism with finite image.
+
+Exactly one identity term meets each diagonal column, and its character phases cancel. The normalization makes that block the identity. For distinct words the compact representations are inequivalent, and their mixed Schur average vanishes under the orbital-integrability hypotheses.
+
+This is an exact identity-cell calculation, not yet a bound on the other cells or an assertion about the full Gram matrix. See [MATHFORGE #716](https://github.com/grandchallenge/MATHFORGE/pull/716).
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
