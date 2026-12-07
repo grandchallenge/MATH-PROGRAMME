@@ -653,6 +653,57 @@ $$
 
 The coefficient and compact averaging set work for every column. Together with compact stabilizer reduction and the weighted unfolding estimate, this proves the source FoldOK property within the previously established Bessel-decay and quotient-measure hypotheses. We can now proceed to summing the test function over rational translates and placing the resulting Poincare series in the prescribed automorphic Hilbert space.
 
+#### From a folded test function to a global automorphic object
+
+[Forge #709](https://github.com/grandchallenge/MATHFORGE/pull/709) completes the passage to the prescribed automorphic Hilbert space within the established decay and setting hypotheses.
+
+The construction sums translates of the test function over representatives of the rational cosets:
+
+$$
+P_T(x)=\sum_{\delta\in S(\mathbb Q)\backslash\Gamma}
+\Phi_T(\delta x).
+$$
+
+Why should this infinite sum converge? The answer is not cancellation. Consider instead the sum $A_T(x)$ of the absolute values of its terms. The compact averaging inequality for the seed lets us replace each term by an integral over a translated compact region. The number of times those regions overlap is bounded by the arithmetic multiplicity $m(x)$. Consequently
+
+$$
+A_T(x)\le a\,m(x)L_T,\qquad
+L_T=\int_{F_S}|\Phi_T(y)|\,dy .
+$$
+
+Here $F_S$ is a fundamental domain for the rational stabilizer. The multiplicity is finite at every fixed observation point, though it is not bounded uniformly over the entire quotient. The previous weighted unfolding argument supplies the second finite integral
+
+$$
+M_T=\int_{F_S}m(y)|\Phi_T(y)|\,dy .
+$$
+
+Now the integral of the absolute series over a fundamental domain for the ambient rational group is exactly $L_T$. The integral of that series multiplied by $m$ is exactly $M_T$. The same inequality that gave convergence therefore also gives the square-integrability estimate
+
+$$
+\int_{F_\Gamma}|P_T(x)|^2\,dx
+\le aL_TM_T\le aM_T^2.
+$$
+
+There is one further issue. Belonging to the ambient Hilbert space does not imply belonging to the particular subspace that encodes the chosen representation and level. The infinite sum must still be fixed by the specified real and finite convolution operators. On the finite side this follows from character covariance and the normalized conjugate-character kernel. On the real side the kernel is integrable but need not have compact support. Integrating the absolute series against this kernel on the automorphic quotient gives a finite integral, which justifies exchanging the convolution and the series almost everywhere. Both reproducing identities then pass to the actual Hilbert operators by their weak integral definitions.
+
+Thus, if $v_T$ denotes the square-integrable class of $P_T$, we have
+
+$$
+R_{\rm ph}v_T=v_T,\qquad R_e v_T=v_T.
+$$
+
+In particular $v_T$ belongs to the range of the composition $R_eR_{\rm ph}$, the prescribed space HHX.
+
+The final useful identity at this stage concerns the inner products of two such constructed vectors. Unfolding one of the two series and grouping by rational double cosets expresses the Gram pairing as a sum of orbital integrals:
+
+$$
+\int_{F_\Gamma}P_T(y)\overline{P_{T'}(y)}\,dy
+=\sum_r\int_{F_r}
+ \Phi_T(y)\overline{\Phi_{T'}(r^{-1}y)}\,dy .
+$$
+
+The domain $F_r$ belongs to the intersection of the two stabilizers after conjugation. The sum is absolutely convergent. This brings the global problem into focus: identify the principal diagonal contributions and bound the remaining orbital terms uniformly. Absolute convergence at a fixed setting is not itself a uniform bound over the arithmetic family.
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
