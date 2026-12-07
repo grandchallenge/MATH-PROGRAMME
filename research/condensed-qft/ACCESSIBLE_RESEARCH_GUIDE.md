@@ -16,6 +16,12 @@
 
 **Current through UC301, 6 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
+### Why this small problem matters
+
+A field in quantum theory is mathematically specified by its smooth weighted averages. Quantities such as energy density involve local products of fields or their derivatives. Defining those products at a shared position is a separate step. The REACH model keeps just one spatial coordinate and a free scalar so we can study a specific question about local calculations. What must each calculation save when it will be reused in a larger calculation that brings two positions together? [Broader quantum-field context](https://arxiv.org/abs/1401.2026) · [Illustrated entry to the REACH problem](../../docs/campaigns/REACH_READER_GUIDE.md#why-physicists-care-about-coincident-positions)
+
+The hand examples need only multiplication and the idea of a limit. The exact fixture compares fixed separation with a separation that shrinks at the smoothing width. It prints $1$, $0$, and $e^{-1/2}$ for coincidence, fixed separation, and separation equal to the width. The computation checks those particular cases. The analytic quantum and gluing proofs supply the general results for the declared source class. [Exact contact fixture](../../docs/assets/wolfram/reach_collision_exhibit.wl) · [The admitted source-level quantum result](EXT-015/QUANTUM_STRUCTURE_ACCEPTANCE_113.md)
+
 ### Start with a result that seems to vanish
 
 Think of a free scalar as one kind of field quantity along a line. The field has no self-interaction. A calculation can still join entries at two positions. At positive smoothing width $\epsilon$, consider a first step that leaves a term equal to $\epsilon$. Its limiting value is zero. If the next step is the Gaussian contraction at coincident positions, the term is multiplied by $1/\epsilon$ in normalized units. At width $0.1$ the product is $0.1\times10=1$. At width $0.01$ it is $0.01\times100=1$. Replacing the first term with its limiting zero gives zero at the join. The fixed normalization for a unit-area Gaussian is $1/\sqrt{2\pi}$.
