@@ -441,3 +441,25 @@ for x,y,label in [(28,136,"Block 1"),(544,136,"Block 2"),(28,300,"Block 3"),(544
     p += [rect(x,y,188,65,WHITE,RULE,4),txt(x+94,y+40,label,22,INK,"middle",serif=True)]
 p += [line(216,168,544,168,TEAL,2),line(122,201,122,300,TEAL,2),rect(303,147,154,42,PALE,TEAL,3),txt(380,174,"q₁ q₂",23,INK,"middle",serif=True),rect(53,230,138,42,PALE,TEAL,3),txt(122,257,"q₁ q₃",23,INK,"middle",serif=True),txt(380,241,"H has dimension 2",20,TEAL,"middle",weight="700"),txt(380,269,"Sum of block dimensions = 4",18,MUTED,"middle"),line(24,392,736,392),txt(28,425,"What this excludes at five gates",23,serif=True),txt(28,458,"Row rank 13, two independent singleton selectors:",18,INK),txt(28,486,"visible raw sources and selectors cannot realize the target.",18,TEAL,weight="700"),txt(28,525,"Hidden raw inputs and interacting kernels remain open.",18,MUTED)]
 write("30-hidden-incidence","30","Hidden product incidence",550,"Schematic equality example: two hidden products on distinct edges give four block incidences. The bound concerns actual visible-source product classes. The rank-thirteen raw-visible two-selector sector is excluded, not general five-gate histories.",p)
+
+# XXXI: literal incompatible cycles, with their common label-parity vector.
+p=[txt(28,78,"The same labels demand opposite values",25,serif=True),
+   txt(28,105,"Two exact cycles in a five-row/five-column T1 restriction.",18,MUTED)]
+for nodes,ids,labels,positions,title,x in [
+    ([(192,162),(292,235),(254,332),(130,332),(92,235)],[0,3,1,2,4],[3,6,10,6,9],[(256,187),(290,289),(192,357),(91,289),(126,187)],"Row cycle",192),
+    ([(568,162),(674,332),(462,332)],[0,2,3],[3,10,9],[(639,241),(568,357),(497,241)],"Column cycle",568)]:
+    p += [txt(x,137,title,23,INK,"middle",serif=True)]
+    for i,(xx,yy) in enumerate(nodes):
+        nx,ny=nodes[(i+1)%len(nodes)]
+        p += [line(xx,yy,nx,ny,TEAL,2)]
+    for (xx,yy),i in zip(nodes,ids):
+        p += [circle(xx,yy,17,PALE,TEAL),txt(xx,yy+6,i,18,INK,"middle")]
+    for (xx,yy),v in zip(positions,labels):p += [txt(xx,yy,v,20,MUTED,"middle")]
+p += [line(380,120,380,405),
+      txt(192,392,"t₃ + t₉ + t₁₀ = 1",24,INK,"middle"),
+      txt(568,392,"t₃ + t₉ + t₁₀ = 0",24,INK,"middle"),
+      line(24,423,736,423),txt(28,460,"Both cannot hold in one computation.",24,serif=True),
+      txt(28,489,"Every individual displacement test passes.",18,MUTED),
+      txt(28,520,"Global cycle consistency fails, even with an arbitrary kernel.",18,TEAL)]
+write("31-common-cycles","31","Global cycle compatibility",550,
+      "Literal row and column cycles in the second T1 restriction. Their label parities agree but their offset sums are respectively one and zero; the embedding cannot be realized by any common kernel.",p)
