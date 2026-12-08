@@ -1446,7 +1446,7 @@ $$
 
 The residual module is free of rank one over $A$, with base direction $\theta$. The rational point $(0,0)$ on the actual minimal Weierstrass equation has Kummer direction $u$. Global reciprocity and local Tate duality identify the full integral base reduction with that rational-point line, using the protected rank-one and finite Tate–Shafarevich hypotheses.
 
-The coefficient sequence for multiplication by 2 gives an injection of $G/2G$ into $J$ with cokernel $H[2]$. By Section 21, $H/2H$ embeds into $(A/(U))^2$. Completeness makes $H$ a finite module over $\mathbb Z_2$ with at most two generators. The unramified local tower at 53 and Tate uniformization give positive $\mathbb Z_2$-rank, so the dimension of $H[2]$ is at most one. The base reduction must belong to both distinct lines just described and is therefore zero. These two facts determine the entire ideal:
+The coefficient sequence for multiplication by 2 gives an injection of $G/2G$ into $J$ with cokernel $H[2]$. By Section 21, $H/2H$ embeds into $(A/(U))^2$. Completeness makes $H$ a finite module over $\mathbb Z_2$ with at most two generators. The unramified local tower at 53 and Tate uniformization give positive rank over $\mathbb Z_2$, so the dimension of $H[2]$ is at most one. The base reduction must belong to both distinct lines just described and is therefore zero. These two facts determine the entire ideal:
 
 $$
 J\cong A,\qquad G\cong\Lambda,\qquad
