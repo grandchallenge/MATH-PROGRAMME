@@ -364,3 +364,30 @@ where $p_{A,\ell}$ is its uniform finite-energy lower probability. This is a phy
 
 The fixed-range cell problem is a concrete means of improving trial correctors, not a proof of density closure. The optimized energies form nested upper bounds when the exact projected local spaces increase, and the original local current trial is contained once support includes its bond neighborhoods (after its retained subtraction). What remains is to show uniform approximation of the true inverse-energy minimizer by these local cell correctors as support grows, or produce a bounded-rate collective witness beyond the additive rigidity class. The constants above are not uniform in support, and no interchange of growing support and thermodynamic limit is justified. In particular failure of a fixed-range cell fit is not evidence of finite-rate memory. No independent specialist certification, susceptibility limit, or full residual convergence is asserted.
 
+
+
+### Exact finite canonical chirality cell calculation
+
+As a concrete first cell fit, take the reflection-odd, particle-hole-odd translation sum in one physical layer
+
+$$
+\Phi(\eta)=\sum_{r,c}\sum_{d\in\{-1,1\}}
+\eta_{r,c}\eta_{r,c+1}(\eta_{r+d,c}-\eta_{r+d,c+1}).
+$$
+
+Use the sum of this observable over the two physical layers, with scalar coefficient $t$. Complementing all bits negates this translation sum: the linear and quadratic terms in the complement expansion cancel by translations and the paired row offsets. Consequently in the two transformed layers it is the difference of their respective chirality sums. This corrector is layer-even and has the relevant longitudinal current symmetry.
+
+The density force in the cell problem is a common factor $n(1-e^{ik})/\sqrt{\chi_n}$ times the real horizontal occupation difference, and zero for other bonds. Remove that common factor and fit the scalar real coefficient. The exact per-cell objective on the canonical 4 by 4 bilayer is $j_0+2tc+t^2(M_{\rm intra}+M_{\rm rung})$. Its minimizer is $t=-c/(M_{\rm intra}+M_{\rm rung})$ and its gain is $c^2/(M_{\rm intra}+M_{\rm rung})$.
+
+The oracle enumerates the 65536 configurations of one transformed layer, with integer weights and common rational rate denominator. For an intralayer representative horizontal and vertical edge the one-layer weight is multiplied by the total weight of the other layer at its count. The two intralayer copies cancel the Dirichlet factor one half. For the representative rung, group one-layer configurations by count, bit at the rung, and aligned bond increment of its flip. Store weight, weighted chirality change and weighted squared chirality change. The physical rung is active on equal transformed bits; the rate depends on the sum of their flip increments. The grouped squared difference of the chirality changes is evaluated exactly as in WP54. Translation invariance permits a single representative of each edge type. The partition is the exact count-collision weighted product partition. The rational output is not Monte Carlo data.
+
+| Aligned weight A | Optimal t (approx.) | Relative reduction of the bare cell objective | Rung share of chirality energy |
+| --- | ---: | ---: | ---: |
+| 4 | -0.265930 | 1.28356e-4 | 32.3583% |
+| 16 | -0.316561 | 1.79474e-9 | 35.6955% |
+| 1024 | -0.319999 | 6.35275e-24 | 35.9999% |
+
+At A=1 the exact cross term is zero, as required for the gradient exclusion process; at A=2 and A=1024 the exact gain is strictly positive. The gain at A=1024 is too small for subtraction of rounded floating-point energies, but the exact rational calculation resolves it. The isolated ordered 4 by 4 sample is not representative of the asymptotic defect population at fixed A. These are zero-wavevector finite cell objective fits, not finite-volume exact resolvent improvements or estimates of the limiting diffusion coefficient.
+
+The first local replay found one inline mathematical delimiter spacing defect, repaired without changing mathematical content. Corrected ten-test replay, source gate and exact finite sweep capture e3c5af621f7a4ad1b3b0443282b64960. The symbolic rank fixture uses every monomial shape on a two-cell bilayer support: omitting rungs leaves two independent singleton count directions, adding rungs leaves exactly one; the isolated-particle derivatives vanish exactly. These fixtures check the local algebra, not independent certification of the general asymptotic argument.
+
