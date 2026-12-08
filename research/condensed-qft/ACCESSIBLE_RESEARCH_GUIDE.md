@@ -10,7 +10,7 @@
 
 **Support route:** hand examples, exact finite fixtures, and source-linked mathematical proofs with reviewed scopes.
 
-**First example.** Where does a vibrating string store its energy? Comparing the crest with the flank gives a physical reason to multiply a quantity by itself at one position. The illustrated introduction follows that question through point separation in quantum physics to the model’s first contraction. [Begin with the string](../../docs/campaigns/REACH_READER_GUIDE.md#where-does-a-string-store-its-energy)
+**First example.** A string sounding a pure note and a string at rest both have zero average displacement over a full cycle. Only one carries the energy of a vibration. The illustrated introduction traces what the average loses, how local products enter a measured force, and why keeping only a limiting value can change a later answer in the free scalar model. [Begin with the string](../../docs/campaigns/REACH_READER_GUIDE.md)
 
 ## REACH in plain language
 

@@ -1,17 +1,19 @@
 ---
-description: Where does a vibrating string store its energy? The answer leads to a question about quantum fields and what a calculation must remember when two positions meet.
+description: A ringing string and a silent one can have exactly the same average position. A calculation in a quantum field shows what can go wrong when a correct zero is all you save.
 ---
 
 # What survives a collision?
 
-<p class="page-deck">Where does a vibrating string store its energy? For a classical string you can read the answer from its shape. Following the same question into quantum physics reveals how a term that seems to vanish can still change the answer to a calculation.</p>
+<p class="page-deck">Touch a ringing string and the note dies. You can hear the difference. Could someone given only the string’s average position tell which one you heard?</p>
 
 <span id="why-physicists-care-about-coincident-positions"></span>
 <span id="you-take-the-left-interval"></span>
 
 ## Where does a string store its energy?
 
-Imagine watching a taut string vibrate in slow motion between two fixed ends. Take the simplest model of a string under constant tension. Each point moves only up and down. When the string sounds its lowest note alone, it bows out in a single smooth arch. Freeze the picture just as it is about to swing back. For that instant the whole string is still. Which of the two marked places stores more of the vibration’s energy per unit length?
+Watch the midpoint of an ideal string sounding its lowest note. Every upward displacement has an equal downward one half a cycle later. Over a complete cycle its average displacement from rest is exactly zero. Once you mute the string and it settles, the average is zero again. Write the two averages in a notebook and cover the labels. Nothing on the page can tell you which zero came from the ringing string. Measuring the average to more decimal places would do nothing to help.
+
+The ringing string carries energy. Where is it? Picture a taut string under constant tension, free to move up and down between fixed ends. Freeze it at the turn of its swing. Every point is momentarily still. Which of the two marked places stores more of the vibration’s energy per unit length?
 
 [![A string arches between two fixed ends. At a quarter of the way across, the marked flank tilts upward. At the highest point, the marked crest is level. Short tangent lines show the two slopes.](../assets/reach/string-energy.png)](../assets/reach/string-energy.png)
 
@@ -23,11 +25,13 @@ The crest has travelled farthest. But lay a tiny ruler along the string there an
 
 The height of the string is an example of a *field*. It gives a quantity at each position. In a quantum theory the starting rules tell us about a field averaged over a region. Asking for its energy in that region can require the square of the field or of its slope. Averaging the field and squaring the answer would answer a different question. Two opposite slopes, for instance, average to zero even though each stores energy.
 
-Physicists have a way to give the local square a meaning. Start with two positions, put one factor at each, and keep track of their separation. As the positions come together, part of the expression can grow without bound. Keeping the gap visible lets you identify the part to subtract. In 1976 S. M. Christensen used this method, called *point separation*, to work out which terms diverge in the energy and stresses of a quantum field in curved spacetime. [Christensen’s original paper](https://doi.org/10.1103/PhysRevD.14.2490)
+These products enter predictions you can check in a laboratory. In 1998 U. Mohideen and Anushree Roy brought a metal-coated sphere close to a plate and measured their Casimir attraction by how far a tiny lever bent. One way to calculate such a force is to add up the electromagnetic stress around an object. That stress depends on products of field components at the same place. [The sphere and plate experiment](https://arxiv.org/abs/physics/9805038) · [How field products enter the force calculation, §III](https://doi.org/10.1103/PhysRevA.88.022514)
+
+How do you form a product at one place? One method starts with two positions, one for each factor. As the positions come together, part of the expression can grow without bound. Keeping the gap visible lets you identify what to subtract. Physicists call this *point separation*. [Christensen’s original paper](https://doi.org/10.1103/PhysRevD.14.2490)
 
 ## What must an unfinished calculation remember?
 
-REACH studies one field on a line, with no self-interaction. Physicists call it a *free scalar field*. A “collision” here is the moment two positions in a formula coincide. We can examine it at a small smoothing width and then shrink that width towards zero. Suppose one term tends to zero. **Is it safe to cross it out if another operation still has to use it?**
+The force on the lever is a question for electromagnetism. In a simpler theory we can follow a single contribution through the steps of a calculation. REACH asks what that first step has to pass on. We study one field on a line, with no self-interaction, called a *free scalar field*. When two positions in its formula coincide, we call that a “collision”. We smooth the collision over a small width, then shrink the width towards zero. **If a term tends to zero, can we cross it out before the next step?**
 
 For this model the answer depends on what comes next. A later operation at the collision can grow at exactly the rate the term shrinks. Keep the term and it makes a finite contribution. Cross it out and that contribution disappears. REACH gives precise rules for what to keep between steps.
 
@@ -100,7 +104,7 @@ The same expression also checks what happens away from contact. In normalized un
 
 ## What REACH adds
 
-The string gave us a reason to care about products at one place. The quantum example gives us a criterion for deciding what can be discarded on the way there. If an allowed later step can still detect a difference, the calculation must keep it. In our pair, the crucial information was how the coefficient shrank with the smoothing width.
+Recall the two zeros in the notebook. Averaging the string’s motion erased the distinction between a note and silence. Here a different operation erases information. Taking the width to zero too soon makes two inputs look identical, even though the next calculation gives zero for one and a full unit for the other in our chosen units. Making the width still smaller never reduces that discrepancy. Someone who receives just the intermediate zero has no way to recover the missing unit.
 
 For a general input in the model, the record also keeps track of how the positions approach one another. REACH defines which differences between records count as negligible and proves that the allowed quantum operations respect that rule. This is what lets a partial calculation serve as input to a larger one. Liquid mathematics supplies a common setting for continuously varying records and for matching the information they share on overlapping regions. [How local quantum calculations fit together](#how-do-local-quantum-calculations-fit-together)
 
