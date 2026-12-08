@@ -59,3 +59,31 @@ class FastCurrentTests(unittest.TestCase):
         with self.assertRaises(ValueError):z.motif_currents(0)
         with self.assertRaises(ValueError):z.block_constants(4,1,2)
         with self.assertRaises(ValueError):z.fast_mass_bound(2,1,1,4,1)
+
+    def test_physical_time_integral_compressed_comparison(self):
+        # Independent exact 2-by-2 matrix exponential formula for the full
+        # positive generator. Spectral fixtures, not a bilayer simulation.
+        from math import exp, sqrt, hypot, expm1
+        a, w = 1.0, 0.5
+        for n in (8, 32, 128, 1024):
+            tau = n**(-1.5)
+            for b in (2.0, float(n*n)):
+                R = sqrt(w*b)
+                gap = hypot(a-b, 2*R)
+                hi = (a+b+gap)/2
+                lo = (a*b-R*R)/hi
+                g = R/gap*(exp(-tau*hi)-exp(-tau*lo))
+                g0 = R*expm1(-tau*b)/b
+                self.assertLessEqual(g*g, a*tau+1e-14)
+                for zeta in (1.0, 10.0):
+                    residual = abs(R+(b+zeta)*g)/sqrt(b+zeta)
+                    filtered = exp(-tau*b)*R/sqrt(b+zeta)
+                    bound = sqrt(zeta*a*tau)+a*tau*sqrt(a*(1+zeta*tau))
+                    self.assertLessEqual(abs(residual-filtered), bound+1e-12)
+                    self.assertLessEqual(sqrt(b+zeta)*abs(g-g0),
+                                         a*tau*sqrt(a*(1+zeta*tau))+1e-12)
+                    if n == 1024:
+                        if b == 2.0:
+                            self.assertGreater(residual, 0.25)
+                        else:
+                            self.assertLess(residual, 0.001)
