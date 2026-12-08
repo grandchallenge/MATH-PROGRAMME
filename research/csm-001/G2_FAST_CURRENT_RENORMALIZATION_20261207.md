@@ -512,3 +512,29 @@ This proves a genuine collective exclusion beyond Section 9: smooth bounded nonl
 
 The proof concerns pairings with a specified family of physical observables, not spectral projections of these observables under $B$. It does not rule out a collective eigenfunction involving growing wavevector bands, phase geometry or other microscopic information, nor an observable obtained by evolving a density function for a macroscopic time. It also does not assert the result uniformly over support growing with $n$ or for the growing-time corrector of Section 8. In particular weak decoupling against fixed smooth density tests cannot be used to infer the inverse-energy norm convergence. The missing step remains a dynamical approximation of the full bounded-energy current-coupled test class by an adequately controlled family, or a constructive witness outside these exclusions. The new static CLT and jump concentration are derived here from the existing WP57 contour and canonical bounds; no novelty or independent certification claim.
 
+
+
+### Exact finite-volume checks and finite-size boundary
+
+The oracle enumerates the 65536 states of one transformed 4 by 4 layer, with integer Gibbs weights, grouping the first integer cosine sum $Y$ and its exact microscopic generator action by count. The physical integer density sum is $F=Y_1-Y_2$. Count collision gives its exact second and fourth moments and the pairings $\mathbb E HF\,F$ and $\mathbb E HF\,F^3$. Independent jump-form evaluation uses
+
+$$
+\mathbb E HF\,F^3
+=3\mathbb E[\Gamma F^2]-\frac14\mathbb E\sum_e c_e(\Delta_e F)^4,
+\qquad
+\Gamma=\frac12\sum_e c_e(\Delta_e F)^2.
+$$
+
+This follows by the cubic difference identity and exchange reversibility. Rungs do not jump $F$ and thus contribute zero to this particular pairing; their influence on evolved currents is not omitted. The code also checks the count-weighted squared characteristic at the integer-density argument $\pi$ against direct even/odd count-collision pairing. These checks are exact rational arithmetic and test the microscopic algebra, not the thermodynamic CLT.
+
+| Aligned weight A | Finite standardized fourth moment | Finite diffusive cubic residual pairing |
+| --- | ---: | ---: |
+| 1 | 2.872845 | 0 |
+| 2 | 5.216859 | -7.817099 |
+| 4 | 676.953887 | -920.302729 |
+| 1024 | 1.18059e22 | -4.12317e12 |
+
+The last column is the pairing $\langle R,Z^3\rangle$ with the standardized first cosine and diffusive generator; subtracting the retained linear component from the cubic leaves this pairing unchanged. Its nonzero finite value is not a finite-rate spectral witness. The tiny 4 by 4 ordered ensemble has very rare defects and correspondingly huge standardized high moments. In particular these numbers cannot be extrapolated to growing $n$. The theorem above applies to bounded smooth tests, not this unbounded cubic family; the finite computation explicitly shows why a finite-volume exact Gaussian closure must not be substituted for the asymptotic proof.
+
+The source gate, all eleven scoped regressions and the exact finite sweep passed at candidate revision 364cd127b45466f25302cb05ae588ec3555402a4, CHAD capture 5e5bfa1ddc544e9b8683c24a9d263253. The subsequent document-only addition of these results requires its own final exact-head source and test readback.
+
