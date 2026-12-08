@@ -1,96 +1,128 @@
 ---
-description: Two people divide a free-field calculation between them. A term that tends to zero shows what must pass between them when their regions overlap.
+description: A ringing string and a silent one can have exactly the same average position. A calculation in a quantum field shows what can go wrong when a correct zero is all you save.
 ---
 
 # What survives a collision?
 
-<p class="page-deck">You and a colleague divide a quantum field calculation between you. When you put the pieces together, your colleague hands you a zero. What do you do with it?</p>
-
-!!! note "What REACH has established"
-    Reviewed proofs give a rule for combining a specified class of singular calculations for a free scalar field on a line. The result covers overlapping regions. Whether the method simplifies standard physics calculations remains open.
-
-[Download the illustrated reader guide (PDF)](../assets/reach-reader-guide.pdf)
+<p class="page-deck">Touch a ringing string and the note dies. You can hear the difference. Could someone given only the string’s average position tell which one you heard?</p>
 
 <span id="why-physicists-care-about-coincident-positions"></span>
+<span id="you-take-the-left-interval"></span>
 
-## You take the left interval
+## Where does a string store its energy?
 
-Your colleague takes the right. You want to do the two pieces once and use them again as the regions change. If you were calculating how much energy a quantum field has in a region, some terms would involve products of fields or their derivatives at the same position. A quantum field is defined through smooth averages. Getting a product at a point takes a further step. One approach is to smooth at a small width and account for the singular terms as that width shrinks. This is one place where **renormalization** enters. [Hollands and Wald on local quantum observables](https://arxiv.org/abs/1401.2026)
+Watch the midpoint of an ideal string sounding its lowest note. Every upward displacement has an equal downward one half a cycle later. Over a complete cycle its average displacement from rest is exactly zero. Once you mute the string and it settles, the average is zero again. Write the two averages in a notebook and cover the labels. Nothing on the page can tell you which zero came from the ringing string. Measuring the average to more decimal places would do nothing to help.
 
-For your trial calculation, keep just one kind of field on a line, with no self-interaction. This is REACH’s free scalar. Each of you averages the field over a region. Pick one position from each average to see where the two pieces can meet. Both rows in each drawing use the same number line. The bars show the possible positions, and the dots show one choice.
+The ringing string carries energy. Where is it? Picture a taut string under constant tension, free to move up and down between fixed ends. Freeze it at the turn of its swing. Every point is momentarily still. Which of the two marked places stores more of the vibration’s energy per unit length?
 
-[![Two drawings with aligned number lines. At the top, the blue and green regions are apart, so no position belongs to both. At the bottom, the regions share the range between minus one and one. Both filled dots are at zero.](../assets/reach/where-local-field-readings-meet.png)](../assets/reach/where-local-field-readings-meet.png)
+[![A string arches between two fixed ends. At a quarter of the way across, the marked flank tilts upward. At the highest point, the marked crest is level. Short tangent lines show the two slopes.](../assets/reach/string-energy.png)](../assets/reach/string-energy.png)
 
-*Enlarge the two regions as in the lower panel. Now you and your colleague can both choose position 0. Choosing 0 for both readings gives a collision. Each bar excludes its hollow endpoints.*
+*The solid curve is the shape of the string at the turn of its swing, with its height exaggerated to show the tilt. The dashed line is its resting position.*
+
+The crest has travelled farthest. But lay a tiny ruler along the string there and it lies level. On the flank the ruler tilts. A sloping piece spans the same horizontal distance along a longer diagonal, and stretching a string under tension takes work. For gentle slopes the extra energy per unit length is proportional to the square of the slope. So the flank stores more at this instant. To locate the energy, we had to multiply the slope at one place by itself. [The energy calculation for a taut string, §4.4](https://davidmorin.physics.fas.harvard.edu/sites/g/files/omnuum12331/files/2025-10/waves_transverse.pdf#page=18)
+
+## What changes for a quantum field?
+
+The height of the string is an example of a *field*. It gives a quantity at each position. In a quantum theory the starting rules tell us about a field averaged over a region. Asking for its energy in that region can require the square of the field or of its slope. Averaging the field and squaring the answer would answer a different question. Two opposite slopes, for instance, average to zero even though each stores energy.
+
+These products enter predictions you can check in a laboratory. In 1998 U. Mohideen and Anushree Roy brought a metal-coated sphere close to a plate and measured their Casimir attraction by how far a tiny lever bent. One way to calculate such a force is to add up the electromagnetic stress around an object. That stress depends on products of field components at the same place. [The sphere and plate experiment](https://arxiv.org/abs/physics/9805038) · [How field products enter the force calculation, §III](https://doi.org/10.1103/PhysRevA.88.022514)
+
+How do you form a product at one place? One method starts with two positions, one for each factor. As the positions come together, part of the expression can grow without bound. Keeping the gap visible lets you identify what to subtract. Physicists call this *point separation*. [Christensen’s original paper](https://doi.org/10.1103/PhysRevD.14.2490)
+
+## What must an unfinished calculation remember?
+
+The force on the lever is a question for electromagnetism. In a simpler theory we can follow a single contribution through the steps of a calculation. REACH asks what that first step has to pass on. We study one field on a line, with no self-interaction, called a *free scalar field*. When two positions in its formula coincide, we call that a “collision”. We smooth the collision over a small width, then shrink the width towards zero. **If a term tends to zero, can we cross it out before the next step?**
+
+For this model the answer depends on what comes next. A later operation at the collision can grow at exactly the rate the term shrinks. Keep the term and it makes a finite contribution. Cross it out and that contribution disappears. REACH gives precise rules for what to keep between steps.
+
+!!! note "What the research establishes"
+    Reviewed proofs show how to reuse such records for the specified quantum operations on the line and how to combine calculations on overlapping intervals. Whether this offers a computational advantage in standard field calculations remains open.
+
+To see the difficulty for yourself, hold the first position fixed and slide the second past it. The next graph shows the weight the model gives the pair as their separation changes. [Download the illustrated reader guide (PDF)](../assets/reach-reader-guide.pdf)
+
+## The change of slope at a corner
+
+A **contraction** joins two entries in the calculation using a weight. One such weight in our model is $P(z)=|z|/2$, where $z$ is the signed separation. Both $z=2$ and $z=-2$ give weight 1. The positions coincide at $z=0$.
+
+[![The graph of P of z equals the absolute value of z divided by two. The left arm has slope minus one half, the right arm has slope plus one half, and they meet at the origin.](../assets/reach/wick-kernel-corner.png)](../assets/reach/wick-kernel-corner.png)
+
+*The horizontal axis is the separation. The graph gives the weight used in the calculation.*
+
+<details id="try-the-slope-change">
+<summary>How much does the slope change when you cross 0?</summary>
+<p>On the right the slope is +½. On the left it is −½. Subtract the left slope from the right slope and you get 1.</p>
+</details>
+
+On either straight piece the slope stays constant. Every bit of its change occurs at the corner. Across any interval containing the corner, the total change is 1, however short the interval. This is what it means here to say that the second derivative is a unit point mass at 0. The next section shows how the model resolves that change over a positive width. [The model’s joining weights and their derivative identity](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6d62912eae2c3f37004822513204d29864bc75d9/research/condensed-qft/EXT-015/GAUSSIAN_WICK_COLLISION_NORMAL_FORM_105.md#4-the-actual-gaussianwick-kernels-are-represented-exactly)
 
 <span id="the-question-reach-isolates"></span>
-<span id="start-with-one-calculation"></span>
-
-## Your colleague writes zero
-
-Stay with those two dots at 0. You need one term from your colleague’s calculation to finish the join. “It goes to zero,” she says, and writes down $0$.
-
-Ask to see the line above it. At a positive smoothing width $\epsilon$, her term equals $\epsilon$. She let the width go to zero before handing over the result. For your next step the width still has a positive value. At coincidence, the rule for joining these two entries multiplies that term by $1/\epsilon$ in the units of the table.
-
-<span id="can-you-save-the-zero"></span>
-
-| Width | Both steps |
-| ---: | --- |
-| 0.1 | 0.1 × 10 = 1 |
-| 0.01 | 0.01 × 100 = 1 |
-| 0.001 | 0.001 × 1,000 = 1 |
-
-At width $0.01$, your colleague’s $0$ gives $0\times100=0$. Her line of working gives $0.01\times100=1$. Try a width ten times smaller. Her term is divided by ten and your factor is multiplied by ten. The product stays at 1.
-
-[![Two routes from the first step at width 0.01. Saving only its limiting value gives zero times 100. Keeping the value at that width gives 0.01 times 100, which is one.](../assets/reach/keep-the-width-through-a-collision.png)](../assets/reach/keep-the-width-through-a-collision.png)
-
-*At width 0.01, the two ways of passing on the first step give different results.*
-
-Your colleague answered a question about her term by itself. You needed it as an input to a second operation. The zero she handed over could equally well have meant a term that was zero at every width. You now have a reason to ask which zero you were given.
-
 <span id="why-does-it-matter-that-the-positions-meet"></span>
+<span id="move-your-colleagues-dot"></span>
 
-## Move your colleague’s dot
+## Round the corner and measure the change
 
-Where did the 100 come from? Your joining rule reads the height of a **Gaussian**, a bell-shaped curve whose horizontal coordinate is the distance between the two dots. With both dots at 0 you read the peak. When you reduce its width, the bell grows taller to keep its area at one. The peak is $1/(\sqrt{2\pi}\,\epsilon)$. The table measures it in units of $1/\sqrt{2\pi}$, giving exactly 100 at width $0.01$.
+Average the graph over nearby separations with a Gaussian of width $\epsilon$. This rounds the corner. The slope now changes smoothly over a short stretch. The graph below measures how fast that slope changes. It is a bell-shaped curve with total area 1. Make the width smaller and the curve packs that same area nearer to zero. The smoothed weight is written $P_\epsilon$, and its second derivative is the Gaussian $\kappa_\epsilon$.
 
-[![Two Gaussian profiles on the same scale. The narrower profile has a taller peak at zero separation.](../assets/reach/gaussian-collision.png)](../assets/reach/gaussian-collision.png)
+[![Two Gaussian profiles. As the smoothing width decreases the curve has a taller, narrower peak at zero separation.](../assets/reach/gaussian-collision.png)](../assets/reach/gaussian-collision.png)
 
-*The bell tells you what to multiply by. Read its height at the separation between your dot and your colleague’s.*
+*The Gaussian gives the change of slope per unit of separation. Its area gives the total change.*
 
 <details id="try-a-fixed-separation">
-<summary>What if the two positions stay a fixed distance apart?</summary>
-<p>Keep your dot at 0 and let your colleague choose 1. As the width shrinks, the height at this fixed distance tends to zero. Her small term now vanishes even after the join.</p>
+<summary>What happens if you look at one fixed positive separation?</summary>
+<p>The Gaussian there tends to zero as the width shrinks. Its total area stays one because the change of slope concentrates near zero separation.</p>
 </details>
+
+The peak height is $\kappa_\epsilon(0)=1/(\sqrt{2\pi}\,\epsilon)$. That inverse width comes from the model’s actual contraction. It can turn a term that is small before contraction into a finite contribution afterward.
+
+<span id="start-with-one-calculation"></span>
+<span id="can-you-save-the-zero"></span>
+<span id="your-colleague-writes-zero"></span>
+
+## Two inputs with the same finite answer
+
+The model admits a pair of entries both supported at the same point, with the labels that select the Gaussian contraction. Compare two inputs for that rule. One is identically zero. In the other, the pair has coefficient $\epsilon$. If we take the finite answer at width zero at this stage, both inputs give zero.
+
+Now contract at positive width. The second input has coefficient $\epsilon$, and the Gaussian at separation zero contributes $1/(\sqrt{2\pi}\,\epsilon)$. Their product is the same finite number at every width. In units of $1/\sqrt{2\pi}$, the comparison is:
+
+| Before contraction | After contraction |
+| --- | --- |
+| 0 | 0 × 100 = 0 |
+| 0.01 | 0.01 × 100 = 1 |
+
+[![At width 0.01, replacing the small coefficient by its limiting zero gives zero after contraction. Keeping 0.01 through the contraction gives one in normalized units.](../assets/reach/keep-the-width-through-a-collision.png)](../assets/reach/keep-the-width-through-a-collision.png)
+
+*The two inputs can share a finite answer and still give different answers under the next operation.*
+
+This is a test of the actual model. Any rule that receives only the finite answer would receive the same input, zero, in both cases. It could not reproduce both contracted results. [The exact two-slot calculation, equation 111.16](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6d62912eae2c3f37004822513204d29864bc75d9/research/condensed-qft/EXT-015/RENORMALIZED_QUANTUM_STRUCTURE_111.md#6-exact-finite-readout-defect-and-the-corrected-cochain-comparison)
 
 <span id="let-the-separation-shrink-along-with-the-width"></span>
 
-Try a third choice. At every width, your colleague moves her dot to position $\epsilon$ while yours stays at 0. Her dot is now always one width from the peak. The normalized product stays at about $0.607$. Both dots end up at 0, just as in the table. You can tell by the final answer how differently they approached.
-
-You can check the three choices by substituting the separation $z$ into $\exp(-z^2/(2\epsilon^2))$. That expression is the joining factor times your colleague’s term. It gives $1$ at $z=0$, tends to $0$ at fixed $z=1$, and equals $e^{-1/2}$ at $z=\epsilon$. [Replay the three cases in Wolfram Language](../assets/wolfram/reach_collision_exhibit.wl)
+The same expression also checks what happens away from contact. In normalized units the product is $\exp(-z^2/(2\epsilon^2))$. At $z=0$ it is $1$. With $z$ fixed at $1$ it tends to $0$. With $z=\epsilon$ it is $e^{-1/2}$ at every width. The first and third cases end at the same separation and give different limits. [Replay the three cases in Wolfram Language](../assets/wolfram/reach_collision_exhibit.wl)
 
 <span id="from-one-join-to-a-reusable-calculation"></span>
+<span id="what-should-she-send-you"></span>
 
-## What should she send you?
+## What REACH adds
 
-For this term, one line will do. “At width $\epsilon$, the term equals $\epsilon$.” You can use that line for any of the three choices of position. It is an example of a **record** you can pass from one calculation to the next. In a larger calculation the record carries information about the positions as well as the width.
+Recall the two zeros in the notebook. Averaging the string’s motion erased the distinction between a note and silence. Here a different operation erases information. Taking the width to zero too soon makes two inputs look identical, even though the next calculation gives zero for one and a full unit for the other in our chosen units. Making the width still smaller never reduces that discrepancy. Someone who receives just the intermediate zero has no way to recover the missing unit.
 
-That brings you back to the two intervals. You want to put the pieces together over the region they share and get the answer you would have found by doing the calculation together. To do that, you need a safe rule for deciding which differences between records to discard. REACH proves that the permitted quantum operations respect that rule and that calculations on overlapping regions fit together over their common region for the specified class. Liquid mathematics gives the continuously varying records a setting in which those operations can be defined. This kind of organization by region comes from factorization algebras. [Costello and Gwilliam on combining observables](https://assets.cambridge.org/97811071/63102/excerpt/9781107163102_excerpt.pdf)
+For a general input in the model, the record also keeps track of how the positions approach one another. REACH defines which differences between records count as negligible and proves that the allowed quantum operations respect that rule. This is what lets a partial calculation serve as input to a larger one. Liquid mathematics supplies a common setting for continuously varying records and for matching the information they share on overlapping regions. [How local quantum calculations fit together](#how-do-local-quantum-calculations-fit-together)
 
-The three choices of dot illustrate the problem. The full rules come from analytic proofs in ordinary set theory. They give a way to assemble and reuse the specified calculations. A speed advantage over standard Wick calculations and new physical predictions remain unestablished. [Quantum operations and the exact finite-readout test](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6d62912eae2c3f37004822513204d29864bc75d9/research/condensed-qft/EXT-015/RENORMALIZED_QUANTUM_STRUCTURE_111.md) · [How local quantum calculations fit together](#how-do-local-quantum-calculations-fit-together)
+The change of slope at a corner is standard mathematics. The research result concerns the larger class for which the intermediate operations and gluing work together. The rules are proved on that class, and their usefulness as a faster method for standard calculations remains open.
 
 ## Where to go from here
 
-- **See the spatial information a record can contain.** Continue to the next section for three ways to tell what happened when two positions met.
-- **See what happens in a later operation.** Follow [one second contraction that recovers a vanished signal](#can-a-second-contraction-recover-a-vanished-signal).
-- **See the boundary of the result.** Read [why some earlier parameter families fall outside the completed model](#does-the-completed-model-cover-every-earlier-parameter-family).
-
-The sections below are research notes. You can jump to the example that answers your question.
+Begin with the next section if you want to see what two position variables mean in a local calculation. Then follow [a second contraction that recovers a vanished signal](#can-a-second-contraction-recover-a-vanished-signal) or [the theorem for overlapping regions](#can-calculations-on-overlapping-regions-be-combined). The longer guide contains the exact source links and the [limits of the completed model](#does-the-completed-model-cover-every-earlier-parameter-family).
 
 ## What happens when two slots meet?
 
-A **slot** is a position variable in the calculation. Your dot and your colleague’s each fill a slot. You already moved one dot at a time. Now try moving both by the same amount, then moving them in opposite directions. The first move changes their midpoint and the second changes their separation. The tests below distinguish these two ways the pair can move.
+A **slot** is one position variable in the calculation. The bars below give the possible positions for two slots on the same ruler. The top pair of bars keeps the slots apart. The bottom pair allows two choices at 0, so the separation can be 0.
 
+[![Two drawings on the same number line. In the first, the allowed positions in the two regions do not overlap. In the second, both slots can be at zero, shown by the two aligned dots.](../assets/reach/where-local-field-readings-meet.png)](../assets/reach/where-local-field-readings-meet.png)
+
+*The filled dots show a choice of positions. The hollow circles mark excluded endpoints.*
+
+Move the two filled dots in the same direction by the same amount. Their midpoint changes and their separation stays fixed. Move them in opposite directions by the same amount and the separation changes while the midpoint stays fixed. The next tests distinguish these two motions.
 
 For two positions $x_1,x_2$, let $c$ be their midpoint and $z=x_1-x_2$ their separation. The three pair-collision measurements use these tests:
 

@@ -73,7 +73,13 @@ def build(forge: Path, forge_commit: str, public_path: Path, projection_path: Pa
     for entry in entries(forge):
         metadata_only = entry["licensing"]["redistribution_class"] != "full_text"
         if metadata_only:
-            title = entry.get("formal_language", {}).get("declaration_name", entry["catalog_id"])
+            if (entry["provider_id"] == "OAI-MATH-2026"
+                    and entry["statement_kind"] == "other"
+                    and entry["representations"]["normalization_method"] == "verbatim manuscript-title whitespace normalization v1"):
+                # This admitted source is manuscript TITLE metadata, not paper text.
+                title = entry["representations"]["original"]
+            else:
+                title = entry.get("formal_language", {}).get("declaration_name", entry["catalog_id"])
             warning = "Metadata only; source text is withheld under the entry's redistribution disposition."
         else:
             title = entry["representations"]["original"].splitlines()[0][:240]

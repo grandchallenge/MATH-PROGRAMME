@@ -28,6 +28,8 @@ These are supporting records, not necessarily current research instructions or c
 - [Erdős #665 — conflict amplification and constructive repair (unadjudicated handoff)](../handoffs/ERDOS-665-CONFLICT-AMPLIFICATION-001.md)
 - [Erdős #665 — arithmetic conflict amplification near incidence capacity (unadjudicated handoff)](../handoffs/ERDOS-665-ARITHMETIC-CONFLICT-001.md)
 - [Erdős #665 — exact deletion spectrum and exceptional-line rigidity (unadjudicated handoff)](../handoffs/ERDOS-665-DELETION-SPECTRUM-001.md)
+- [Erdős #665 — sparse flexibility, determining sets and entropy (unadjudicated handoff)](../handoffs/ERDOS-665-SPARSE-FLEXIBILITY-001.md)
+- [Erdős #665 — local arc clusters and parity-cover obstruction (unadjudicated handoff)](../handoffs/ERDOS-665-LOCAL-CLUSTERS-001.md)
 - [OpenMath 2026 Participant Trial](../campaigns/OPENMATH_2026_PARTICIPANT_TRIAL.md)
 - [OpenMath 2026 Campaign Charter](../campaigns/OPENMATH_2026_CHARTER.md)
 - [OpenMath 2026 Sprint Profile](../campaigns/OPENMATH_2026_SPRINT_PROFILE.md)

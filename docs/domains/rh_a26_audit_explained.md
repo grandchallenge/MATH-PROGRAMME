@@ -18,6 +18,25 @@ hide:
 
 **Start here:** [Why the proof works — four illustrated plates](rh_a26_why_the_proof_works.md). A reader-first account of the submitted proof, from independent arithmetic information to the exclusion of zeros.
 
+## Editorial standard and current boundary
+
+The public guide and this audit serve different purposes. The guide follows mathematical dependency, with motivating examples before abstract constructions. The audit preserves the precise hypotheses, proofs, limitations, source identities and verification evidence.
+
+**RH-A26 editorial standard (8 December 2026).** For future additions to the guide:
+
+1. Begin with the question that necessitates a construction, then state its mathematical role.
+2. Introduce definitions before use, and give the simplest illuminating exact example or counterexample. Clearly separate examples from proofs of the actual setting.
+3. Explain what each material hypothesis prevents. Identify the key mechanism of the proof, not just the operations performed.
+4. State the result with its scope, then connect it to the next mathematical obligation. Integrate it into the appropriate dependency chapter rather than append a chronological progress report.
+5. Distinguish local normalization, independence, collective coverage and uniform estimates. Never replace a stronger requirement by a weaker illustrative one.
+6. Keep source and admission receipts in the audit; link to precise derivations from the guide. Preserve deep links, mathematics, diagrams and claim boundaries when reorganizing.
+
+Editorial review checks these requirements alongside mathematical rendering, terminology and scope. It does not replace specialist review or alter certification authority.
+
+**Current reconstruction, 8 December 2026:** The conventional local coefficient, nonvanishing, Bessel packet and reproduced-space uniqueness chain is reconstructed in the specified large-gap setting. Arithmetic reduction, the folded seed, global Hilbert-space inclusion and exact orbital Gram expansion are reconstructed under their specified witnesses. The normalized identity contribution and absolute convergence of the remaining orbital series are established in the supplied Full/TypedRed setting. See [Forge #702](https://github.com/grandchallenge/MATHFORGE/pull/702), [#708](https://github.com/grandchallenge/MATHFORGE/pull/708), [#709](https://github.com/grandchallenge/MATHFORGE/pull/709), [#716](https://github.com/grandchallenge/MATHFORGE/pull/716) and [#718](https://github.com/grandchallenge/MATHFORGE/pull/718). Nonrelevant orbital vanishing, uniform remainder and family bounds, the outstanding arithmetic mass and moment comparisons, the genuine global family construction and complete simultaneous-window production remain open reconstruction obligations. FullExists is not established by the conditional orbital argument.
+
+The original Lemma K dependency closure (27,910 modules), joined target and separate target kernel replay are documented in [Forge #661](https://github.com/grandchallenge/MATHFORGE/pull/661). This is target-level verification, not full RH/GRH kernel verification. The downstream headline dependency trace and bounded conventional reconstructions are distinct evidence classes. No independent certification of RH or Dirichlet GRH is claimed here. The opening dated warning is a historical checkpoint; the present boundary is also recorded at the end of this dossier.
+
 ## 1. The question
 
 The Riemann Hypothesis concerns the hidden regularity of prime numbers. It asserts that every *nontrivial* zero of the analytically continued Riemann zeta function has real part one-half:
@@ -2753,7 +2772,91 @@ The source space HHX is the range of this composition, so $v_T$ belongs to HHX w
 
 We have now reconstructed the global inclusion with the exact source FoldOK and PhInt hypotheses, both available in the established #664/#691/#702/#708 scope with the specified setting witnesses. The mixed Gram identity above applies to the resulting columns and different words (enlarge the compact averaging witnesses using FoldOK). This is not yet a uniform Gram estimate, injectivity assertion, dimension equality or proof of the final global bounds.
 
-**Present mathematical boundary:** `RH_A26_UNIFORM_GRAM_ORBITAL_BOUNDS_OPEN`. PoincareSeriesFinite, PoincareSeriesMemLp, PoincareSeriesInner, FundBridge, PserMeas, PserRph, the two convolution fixing implications, InHH and PuLinear reconstructed in the established FoldOK/PhInt and specified setting scope. Next identify the diagonal block, bound nonidentity orbital pairings uniformly across the selected global family, and establish the finite column Gram comparison. No independent certification or fresh original Lean replay.
+## 74. Exact identity-cell Gram normalization
+
+The source-locked conventional reconstruction in [MATHFORGE #716](https://github.com/grandchallenge/MATHFORGE/pull/716) uses the supplied HidaSetting and Full data. All 29 source comparisons matched. It establishes the identity-cell part of the prescribed operator expansion, not FullExists or KExpansion.
+
+For an exact left fundamental domain $\Omega$ for a discrete rational subgroup of $N$, the set of $n\in N$ with $ny\in\Omega$ is itself a fundamental domain in $N$. Comparison of translated pieces by Haar invariance gives constant fibre mass $\mu_N(\Omega)$, positive and finite for the cocompact unipotent lattices on the diagonal.
+
+The frame identifies $H$ with the product of compact unitary groups. The supplied tensor inner-product and spanning identities give a unitary tensor-product identification of $V_\pi$. Local irreducibility implies product irreducibility by taking commuting operator blocks in one tensor factor at a time. With $d=\dim_{\mathbb C}V_\pi$, Schur averaging and the trace give
+
+$$
+\int_H \mathrm{rk1}(\pi(h)v,\pi(h)v)\,d\mu_H(h)
+=\frac{\mu_H(H)\|v\|^2}{d}I.
+$$
+
+The source quotient-measure identity and $\int\|W\|^2\,d\nu=1$ give rank-one operator integrability on finite-covolume domains. If $\gamma^{-1}\in N$,
+
+$$
+\mathrm{OO}(\Omega,\gamma)
+=\overline{\psi(\gamma^{-1})}
+\frac{\mu_N(\Omega)\mu_H(H)}{d}I.
+$$
+
+The conjugate comes from the second slot of the rank-one operator.
+
+**Trivial stabilizers.** A rational compact-unitary element satisfying the conjugated level condition preserves the full lattice on the positive-definite rational complement. Its isometry group is finite by boundedness of images of an integral basis. At either level prime the transported frame is integral with invertible Gram matrix modulo the prime. Orthogonal projection identifies the residual complement. The weight-vector flag gives a unitriangular action on the split component, with inverse transpose on its dual. The fixed frame is acted on trivially. Reduction is therefore unipotent. A torsion of order coprime to $p$ element in the principal congruence kernel of a DVR is trivial: writing $A=1+B$, the least valuation $l>0$ of the nonzero entries of $B$ is the valuation of $mB$ for $p\nmid m$, whereas the higher terms of $A^m-1$ have valuation at least $2l$. The order is thus a power of each of two distinct level primes, hence one. This proves the prescribed NeatKu condition.
+
+**Equal covolumes.** Put $U_h=N_f\cap(hx_u)K_2(hx_u)^{-1}$ and let $\Gamma_h$ be the real rational unipotent group satisfying this finite condition. The completion and level compatibility identify it with the column lattice stabilizer. For its positive finite covolume $F(h)$, rational density gives equality of relative indices, hence
+
+$$
+\frac{F(h)}{F(1)}
+=\frac{\mu_{N_f}(U_1)}{\mu_{N_f}(U_h)}.
+$$
+
+Since $U_h=hU_1h^{-1}$, this is a positive multiplicative character, invariant under rational $H(F)$ on the left by compact conjugation at infinity, and under the column level subgroup on the right. There are finitely many double classes. Its finite image must be trivial, so every column covolume equals that of $F_N$.
+
+**Identity blocks.** The identity flag condition places the same-word carrier in $S(F)$. Factor it into rational unipotent and compact-unitary components. A meeting with two columns forces them into the same double class; their indices coincide and NeatKu makes the compact-unitary component trivial. The carrier lies in the rational unipotent lattice automorphism group. All such carriers belong to the single identity double class, which exists by the identity isometry and row witnesses. Its stabilizer is the column unipotent lattice. The rational character product cancels the finite level character against the conjugated real inverse character. Thus with
+
+$$
+c_0(u)=\frac{\mu_f(K_2)\mu_N(F_N)\mu_H(H)}{d},
+$$
+
+the unique meeting diagonal block equals $I$ and all other blocks vanish. Only finitely many terms have nonzero blocks. This proves IdCellDiagC in the supplied Full scope.
+
+**Mixed words.** Conjugation by the unitriangular identity carrier preserves the simple-root character, since the first superdiagonal is additive under unitriangular multiplication. On the isotropic orthogonal quotient it induces a unitary identification of positive complements. The transported compact product representation differs from the prescribed representation for the other word only by inner conjugations. The source letter injection, positive letter separation and common base parameter imply distinct compact highest weights. There is no nonzero intertwiner, so the mixed compact rank-one average vanishes. This proves IdCellOffC with FundExists and OOIntAll retained. For infinite unipotent fibre mass, orbital norm integrability forces the product of vector norms to vanish almost everywhere for the quotient measure.
+
+
+## 75. Exact orbital regrouping and absolute convergence
+
+The [source-locked reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/718) works in the supplied Full, TypedRed, FoldOK and InHH setting. It compares 49 locked archive members. It does not construct Full, replay the original Lean source, or independently certify the theorem.
+
+For a column with finite representative $a_\rho$, the supported quotient is partitioned into slabs $\Omega_\rho\times a_\rho K_2$. Rational unipotent density and the column decomposition give coverage; LevelDec and NeatKu give uniqueness. Exact Borel fundamental domains exist for the discrete rational lattice groups, without requiring finite covolume. Product Haar integration then disintegrates the mixed unfolded form with the factor $\mathrm{vol}(K_2)$.
+
+Let $\Phi_T$ be the seed and $B_T$ its absolute Poincare series. The earlier nonnegative unfolding and square-integrability results imply
+
+$$
+\int_{S\backslash G(\mathbb A)}|\Phi_T|B_{T'}
+=\int_{\Gamma\backslash G(\mathbb A)}B_T B_{T'}<\infty.
+$$
+
+This gives integrability on every supported slab. For a general arithmetic carrier $\gamma$, lattice transport puts its finite comparison element in the integral stabilizer with the normal flag congruences. The split weight quotient has the typed finite Levi action. Lifting an inverse Levi element to an integral isometry on the split complement, with inverse adjoint on the paired component, corrects the comparison into $K_2$. Consequently the carrier has support at the base source column even when it does not meet a given pair of columns.
+
+The normal character is multiplicative on the integral normal-flag subgroup. For an element of the orbital stabilizer, the two finite conjugate comparisons have equal normal character; the rational product identities then give equal real unipotent characters. The rank-one integrand is invariant under the orbital stabilizer. Exact fundamental-domain comparison gives domain independence; left and right unipotent changes of carrier alter the real operator and finite character by inverse phases.
+
+For absolute convergence, choose finitely many column coordinate functionals. Their absolute values dominate the two vector norms on the supported points. For each fixed source row, unfold the orbital norm integrals back to its column domain. The resulting rational transporter map has finite fibres, bounded by a finite sum over pairs of target rows. Indeed the transporter quotient acts on the positive definite projected lattice in the orthogonal quotient of the isotropic flag. That lattice has finite isometry group; the kernel is the lattice unipotent subgroup. The two transporter keys coincide only when both the term class and the unipotent coset coincide.
+
+Tonelli and the slab majorant now give
+
+$$
+\sum_t\int_{\Omega_t}
+\|W(y)\|\|W'(\gamma_t^{-1}y)\|\,dy<\infty.
+$$
+
+The bound is for the fixed supplied data, not uniform in the varying arithmetic parameters. Since the rank-one operator has norm equal to the product of vector norms, the orbital operators are Bochner integrable and absolutely summable. Finite block and row dimensions give the two absolute series required by AbsConvT.
+
+For fixed column representatives $a,a'$, meeting carriers satisfy $a^{-1}\gamma_f a'\in K_2$. Their right stabilizer classes identify, by inversion, with the contributing left rational cosets. The source lattice unipotent action partitions these classes into the actual meeting GRel terms, with stabilizer $N_\Lambda\cap\gamma N'_{\Lambda'}\gamma^{-1}$. Integrating over the translates of the column domain recovers the orbital domains. This justifies the complex regrouping by the absolute integrability already proved.
+
+With the inner product conjugate-linear in its first variable, the inverse finite character of the second seed agrees with the first-slot conjugation of the character-weighted orbital block. Summation over the finite column sets therefore gives the source KExpansion identity
+
+$$
+K_{\rm form}(T,T')=
+\left\langle\left(\sum_t A_t\right)v_{T'},v_T\right\rangle.
+$$
+
+Combining with the identity-cell calculation identifies the assembled normalized Gram matrix as $K=I+E$. This is an equality of the actual Gram form, not a formal proposed decomposition. Nonrelevant vanishing and the uniform operator-norm estimate on the remaining terms are still open in the reconstruction.
+
+**Present mathematical boundary:** RH_A26_NONRELEVANT_VANISHING_AND_UNIFORM_REMAINDER_OPEN.
 
 
 

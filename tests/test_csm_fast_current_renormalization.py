@@ -1,0 +1,89 @@
+from pathlib import Path
+from fractions import Fraction as F
+import importlib.util,unittest
+root=Path(__file__).resolve().parents[1]/"research/csm-001"
+def load(n):
+    s=importlib.util.spec_from_file_location(n,root/(n+".py"))
+    m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+z=load("fast_current_renormalization");old=load("canonical_static_memory")
+class FastCurrentTests(unittest.TestCase):
+    def test_motif(self):
+        for A in (1,2,4,16,1024):
+            p2=F(1,1+A**2);p4=F(1,1+A**4)
+            x=z.motif_currents(A);y=z.motif_currents(A,True)
+            self.assertEqual(x,(-p4-p2,F(1,2),p2))
+            self.assertEqual(y,(-p2,-F(1,2),p4+p2))
+            self.assertEqual(sum(x)-sum(y),F(A**4-1,A**4+1))
+            self.assertEqual(tuple(a-b for a,b in zip(x,y)),(-p4,1,-p4))
+    def test_weighted_motif(self):
+        # Exact discrete Helmholtz recurrence d_left+d_right=2*cos(theta)*d_mid.
+        for c in (F(-1,2),0,F(1,2),1):
+            d=(F(3),F(5),10*c-3)
+            A=4
+            x=z.motif_currents(A);y=z.motif_currents(A,True)
+            self.assertEqual(sum(w*(a-b) for w,a,b in zip(d,x,y)),5*(1-2*F(c)/(1+A**4)))
+    def test_packing(self):
+        for n in (160,162,200,512,1024):
+            rows=list(range(0,10*(n//10),10))
+            cols=[c for c in rows if 8*c>=n and 4*c<=n]
+            self.assertGreaterEqual(len(rows)*len(cols),F(n*n,3200))
+            self.assertTrue(all(F(1,8)<=F(2*c+5,2*n)<=F(1,3) for c in cols))
+    def test_constants(self):
+        v,U,_,_,_=old.canonical_bounds(1024)
+        a,c,C,u,theta,d,f=z.block_constants(1024,v,U)
+        n=z.minimum_side(a,c,v)
+        self.assertEqual(n%2,0);self.assertGreaterEqual(n*n*c*v,2*a*a)
+        self.assertGreater(d,0);self.assertLess(d,a/U)
+        rate,mass,lower=z.fast_mass_bound(u,C,a,n,1,U)
+        self.assertEqual(mass,d);self.assertTrue(0<lower<mass)
+        self.assertEqual(f,d*U/a)
+        self.assertGreater(z.block_constants(1024,v,U,True)[1],c)
+    def test_spectral_mass(self):
+        n=16;atoms=[(F(1,4),F(1,2)),(n*n,F(1,4)),(2*n*n,F(1,8))]
+        a,m1,m2,_=z.split_moments(atoms,1)
+        u=m1/(n*n);C=m2/n**4
+        rate,mass,lower=z.fast_mass_bound(u,C,a,n,5)
+        _,_,_,actual=z.split_moments(atoms,rate)
+        self.assertLessEqual(mass,actual)
+        self.assertLessEqual(lower,sum(w*x/(5+x) for x,w in atoms))
+    def test_trial(self):
+        # Exact quadratic candidate gain on a finite compressed spectrum.
+        n=8;atoms=[(n*n,F(1,4)),(2*n*n,F(1,8))]
+        a,m1,m2,_=z.split_moments(atoms,1)
+        u=m1/n**2;C=m2/n**4;t=u/(2*C)
+        gain,norm=z.trial_gain(u,C,a,n,1)
+        self.assertLessEqual(gain,2*t*m1/n**2-t*t*(m2+m1)/n**4)
+        self.assertGreaterEqual(norm,t*t*m1/n**4)
+        self.assertGreater(gain,0)
+    def test_invalid(self):
+        with self.assertRaises(ValueError):z.motif_currents(0)
+        with self.assertRaises(ValueError):z.block_constants(4,1,2)
+        with self.assertRaises(ValueError):z.fast_mass_bound(2,1,1,4,1)
+
+    def test_physical_time_integral_compressed_comparison(self):
+        # Independent exact 2-by-2 matrix exponential formula for the full
+        # positive generator. Spectral fixtures, not a bilayer simulation.
+        from math import exp, sqrt, hypot, expm1
+        a, w = 1.0, 0.5
+        for n in (8, 32, 128, 1024):
+            tau = n**(-1.5)
+            for b in (2.0, float(n*n)):
+                R = sqrt(w*b)
+                gap = hypot(a-b, 2*R)
+                hi = (a+b+gap)/2
+                lo = (a*b-R*R)/hi
+                g = R/gap*(exp(-tau*hi)-exp(-tau*lo))
+                g0 = R*expm1(-tau*b)/b
+                self.assertLessEqual(g*g, a*tau+1e-14)
+                for zeta in (1.0, 10.0):
+                    residual = abs(R+(b+zeta)*g)/sqrt(b+zeta)
+                    filtered = exp(-tau*b)*R/sqrt(b+zeta)
+                    bound = sqrt(zeta*a*tau)+a*tau*sqrt(a*(1+zeta*tau))
+                    self.assertLessEqual(abs(residual-filtered), bound+1e-12)
+                    self.assertLessEqual(sqrt(b+zeta)*abs(g-g0),
+                                         a*tau*sqrt(a*(1+zeta*tau))+1e-12)
+                    if n == 1024:
+                        if b == 2.0:
+                            self.assertGreater(residual, 0.25)
+                        else:
+                            self.assertLess(residual, 0.001)

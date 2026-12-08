@@ -1,10 +1,12 @@
 # Why the proof works
 
-<p class="page-deck">Four overview plates and a deeper illustrated reconstruction explaining the mathematical strategy of the November 2026 Alpöge–Claude Riemann Hypothesis and Dirichlet GRH submission. Grand Challenge Labs · Mathematics Programme.</p>
+<p class="page-deck">Four overview plates and seven chapters explaining the mathematical strategy of the November 2026 Alpöge–Claude Riemann Hypothesis and Dirichlet GRH submission. Grand Challenge Labs · Mathematics Programme.</p>
 
 The submitted proof does not look for zeros one at a time. Instead, it establishes a chain of restrictions on the arithmetic behind the functions, intended to make a zero on the wrong side of the critical line impossible, at any height.
 
-This is an explanation of the submitted argument, not a claim that GCL has independently completed its audit. [Read the full GCL reconstruction and evidence dossier](rh_a26_audit_explained.md).
+This explains the submitted argument and the conventional reconstructions admitted so far; GCL has not independently certified RH or Dirichlet GRH. [Read the full GCL reconstruction and evidence dossier](rh_a26_audit_explained.md).
+
+Read the four plates for the overall argument, then follow Chapters 1–7 for the mathematical mechanisms. The examples are explanatory models, not substitute proofs. The [editorial standard and current evidence boundary](rh_a26_audit_explained.md#editorial-standard-and-current-boundary) distinguish reconstruction from certification.
 
 ## Plate I. BOdd: distinguish the independent information
 
@@ -80,11 +82,39 @@ The claim covers Dirichlet GRH, not every possible generalized Riemann hypothesi
 
 [Exact headline proof trace](https://github.com/grandchallenge/MATHFORGE/pull/647) · [Original external verification dossier](https://math.mit.edu/~drew/grh/).
 
-## Inside the analytic bridge: why the arithmetic can control cancellation
+<a id="inside-the-analytic-bridge-why-the-arithmetic-can-control-cancellation"></a>
 
-The four plates above give the direction of the proof. Here we open the difficult machinery between the third and fourth plates. The following reconstructions are drawn from the actual selected-family Theorem S route and the final character-sum argument. A conditional reconstruction explains why a conclusion follows from specified inputs; it does not independently establish that those inputs hold.
+## 1. The destination: turn arithmetic into linear algebra
 
-### A. Build many directions without losing control of their overlap
+### A two-vector problem that explains the strategy
+
+Consider two unit vectors in a real inner-product space, the first $(1,0)$ and the second $(a,\sqrt{1-a^2})$, with $0\le a\le1$. Their Gram matrix records their inner products:
+
+$$
+G=\begin{pmatrix}1&a\\a&1\end{pmatrix}.
+$$
+
+Its eigenvalues are $1+a$ and $1-a$. When $a=1$ the vectors are identical, despite both having norm one. For $a=1/2$ the smallest eigenvalue is $1/2$; every linear combination has squared norm at least half the squared norm of its coefficient vector. The difference is control of overlap, not normalization alone.
+
+For a linear map $P$ from a finite-dimensional coefficient space into a Hilbert space, its Gram operator is $G=P^*P$. It satisfies
+
+$$
+\langle x,Gx\rangle=\|Px\|^2.
+$$
+
+If we can write $G=I+E$, with $\|E\|\lt1$ in operator norm, then
+
+$$
+\|Px\|^2\ge(1-\|E\|)\|x\|^2.
+$$
+
+So no nonzero coefficient vector is sent to zero. This is a sufficient criterion for independence, not the full selected-family theorem. That theorem also needs an aggregate estimate on how much of the target is reached. A single unit vector in a ten-dimensional space has Gram matrix $I$ but reaches only one tenth of the space.
+
+The submitted argument constructs automorphic vectors using arithmetic labels and local representation data. It must construct the vectors, compare their overlaps, and transfer collective control to an arithmetic growth bound. The next chapters supply these mechanisms; the last explains how the growth bound excludes zeros.
+
+<a id="a-build-many-directions-without-losing-control-of-their-overlap"></a>
+
+### Build many directions without losing control of their overlap
 
 ![Supporting plate A: deliberately separated labels and uniformly distributed frame energy](../assets/rh-a26-bridge-a.svg)
 
@@ -114,109 +144,20 @@ There is also an exact dimension cost for imposing sum-zero conditions. Each fre
 
 [Frame compression and missing dimensions](https://github.com/grandchallenge/MATHFORGE/pull/652) · [Rank and overlap normalization](https://github.com/grandchallenge/MATHFORGE/pull/653) · [Separated parameters and error assembly](https://github.com/grandchallenge/MATHFORGE/pull/654).
 
-### B. Count locally, glue globally, and preserve the coefficient one
 
-![Supporting plate B: discriminant gluing and symmetry-weighted counting](../assets/rh-a26-bridge-b.svg)
+## 2. Construct a local vector with the right symmetry and decay
 
-Why should the correct overlap scale be exactly $d_ud_v/D_*$, rather than ten times that quantity? Here $d_u,d_v$ are column dimensions and $D_*$ is the reference target dimension. The answer is an exact mass normalization.
+### What a coefficient can tell us
 
-At a prime of the base field with residue-field size $q$, a prescribed pairing of $m$ columns in ambient dimension $n$ may have $c$ radical directions (directions pairing to zero with all the prescribed vectors). The number of injective realizations divided by $q^{2nm-m^2}$ is
+If a group acts unitarily by operators $\sigma(g)$, a matrix coefficient is a function $g\mapsto\langle v,\sigma(g)w\rangle$. It translates information about vectors into an ordinary function on a group. A Bessel function is a vector-valued analogue adapted to a smaller subgroup: moving the argument by a subgroup element changes the value by a specified representation and scalar phase. This symmetry will let us glue local functions into an arithmetic object.
 
-$$
-\prod_{j=n-m-c+1}^{n}(1-\eta^j q^{-j}),
-\qquad n\ge m+c,
-$$
+Why insist on a coefficient of the actual representation? An explicit decaying function could have the wrong transformation law, and a genuine coefficient could have insufficient decay. Nor does decay imply nonvanishing. We must establish all three properties for the same object. The following stages handle decay and identification, nonvanishing, and uniqueness. The formulas are the source's large-gap construction, not claims about all representations.
 
-where $\eta=1$ for the split local algebra and $\eta=-1$ for the inert quadratic field. In the split case, count two injective frames over the field of $q$ elements with a prescribed mutual pairing: choose the first frame, then count lifts for the second. In the inert case, count a single injective frame over the field of $q^2$ elements with a prescribed Hermitian pairing: choose orthonormal vectors for the nonsingular part, then independent isotropic vectors in successive orthogonal quotients. Both normalized counts give this product. The GCL audit includes a conventional derivation of the finite-field formula, including characteristic two; it is not a separate non-author attestation.
+### Decay and representation identification
 
-To combine the prime-by-prime data, fix complementary integral lattices $M,T$. Their discriminant modules $A=M^\#/M$ and $B=T^\#/T$ record the gap between each lattice and its dual. A self-dual lattice extending both, with the specified intersections, corresponds exactly to an identification $\phi:A\to B$ that reverses the pairing: $b_B(\phi x,\phi y)=-b_A(x,y)$. Its graph is its own annihilator in the direct sum. Once one such identification exists, all the others differ by a pairing-preserving automorphism of $B$. Consequently the number of gluings equals the order of that automorphism group. Primary decomposition combines the finitely many nontrivial local gluing choices.
+<a id="b-continued-why-a-representation-weight-gap-produces-decay"></a>
 
-Counting global equivalence classes requires accounting for their symmetries. For an equivariant map $\pi:X\to Y$ with finite fibres, finite stabilizers and finitely many base orbits,
-
-$$
-\sum_{[x]\in X/G}\frac1{|G_x|}
-=\sum_{[y]\in Y/G}\frac{|\pi^{-1}(y)|}{|G_y|}.
-$$
-
-This follows because each orbit in a fibre has size $|G_y|/|G_x|$. It is the reason a mass can multiply by the number of compatible local choices without overcounting. The source uses this identity with the complement genus mass and its Jordan invariants, yielding a row count of the form
-
-$$
-\nu(Z)=C_{\rm arith}\,\Delta_Z^{k-1}
-\prod_{\mathfrak p}\alpha_{\mathfrak p}(Z).
-$$
-
-Here $\Delta_Z$ is the square root of the absolute norm of the scaled Gram determinant. The constant is a specific global mass and Euler-factor expression, not an adjustable fitting parameter. If the prescribed data are nonintegral the gluing set is empty and a local factor is zero.
-
-At the actual level used in the proof, trivial stabilizers also turn the column mass into a class count: each class contributes one independent copy of the representation space. The column dimensions, level indices, local volumes and formal degree then cancel to give exactly $d_ud_v/D_*$. The generic overlap estimate has this leading scale multiplied by corrections approaching one. For example, each rational prime has at most $f$ primes of a field of degree $f$ above it, so
-
-$$
-\sum_{\mathfrak p}N(\mathfrak p)^{-t}\le f2^{2-t},\qquad t\ge2.
-$$
-
-This follows by grouping integers in dyadic intervals. It controls the aggregate of infinitely many small prime corrections. The precise selected-family proof uses the constant-one mass theorem; our earlier abstract Theorem S route was corrected in the source audit.
-
-**Why it matters:** near-uniform coverage depends on sharp normalization. The mass calculation explains the coefficient one; the density estimate ensures that the arithmetic corrections do not destroy it. The actual complement genus mass, norm and model compatibility identities still require independent reconstruction.
-
-[Mass cancellation and density absorption](https://github.com/grandchallenge/MATHFORGE/pull/655) · [Concrete selected-family route and finite-field counts](https://github.com/grandchallenge/MATHFORGE/pull/656) · [Discriminant gluing, global mass and row convergence](https://github.com/grandchallenge/MATHFORGE/pull/658).
-
-### B continued. Why the local integrals share the same normalization
-
-A representation lets a group act on a space of vectors. A Bessel map extracts a particular kind of coefficient from those vectors; its transformation rule records how the coefficient responds to the local symmetry group. Before normalizing such a coefficient, one must know it is genuinely nonzero.
-
-The source selects a smooth vector $v$ with $Bv\ne0$ from a positive quotient integral. It then approximates $v$ by a vector $a$ whose orbit under the maximal compact group spans a finite-dimensional space (a vector of finite K-type). The relevant approximation is in a differential seminorm $P$, not merely in the Hilbert norm. If $\|Bx\|\le C P(x)$ on smooth vectors, choose $P(v-a)<\|Bv\|/(|C|+1)$. Then $\|Bv-Ba\|<\|Bv\|$, so $Ba$ cannot vanish. Normalization now becomes legitimate. The positivity and density estimates used here remain independent audit obligations.
-
-A second ingredient is uniqueness. If two maps with the same Bessel transformation rule have a nontrivial linear relation $\alpha B+\beta l=0$ and $l$ is nonzero, then $\alpha\ne0$ and $B=-(\beta/\alpha)l$. The source obtains this multiplicity-one relation from its gapped representation estimates. The resulting scalar relating the two local integrals is nonzero and can be cancelled in their prescribed normalization. This does not say the entire representation is one-dimensional.
-
-The arithmetic pairing between two flag frames $F,G$ is especially rigid. Its cross-Gram matrix $Z=F^*JG$ (where $J$ is the ambient Hermitian form) has one nonzero entry per row and column, reversing the order within each consecutive block. An allowed stabilizer transformation on the second frame is block upper-unitriangular: its diagonal is one, its free entries are above the diagonal within each block, and all other entries vanish. If that matrix is $C$, the compatible transformation on the first frame is $A=(ZC^{-1}Z^{-1})^*$. Thus $A^*ZC=Z$ exactly.
-
-Write $W=[F\ G]$ and $H=W^*JW$. Under the source's positive-point gap, $H$ is invertible. The actual ambient transformation is
-
-$$
-Y=I+W(\mathrm{diag}(A,C)-I)H^{-1}W^*J.
-$$
-
-It acts as the prescribed pair of matrices on the combined frame and as the identity on its orthogonal complement. The self-pairings, cross-pairing and the source's separate unipotent membership conditions ensure this is the required stabilizer element. Dual-coordinate readback recovers the free entries, and the zero-kernel argument shows that no unseen stabilizer directions remain.
-
-For a fixed left translation by coordinates $a_{ij}$, the free coordinates change according to
-
-$$
-c_{ij}\longmapsto c_{ij}+a_{ij}+\sum_{i<m<j}a_{im}c_{mj}.
-$$
-
-The extra terms only involve shorter index gaps. In increasing gap order the transformation is triangular, translating each complex coordinate by a function of earlier ones; the real Jacobian determinant is one. This explains why the pinned product measure is Haar-invariant, without choosing an arbitrary extra scalar. In the unscaled arithmetic frames, the alternating signs of adjacent reversed entries also match the real root-coordinate sums of the two words, so their character factors cancel exactly against one another's complex conjugates.
-
-**Why it matters:** these mechanisms explain why local integral normalization can be transported coherently into the global row formula. They do not imply that two different arithmetic objects have small overlap. Absolute convergence, the uniform coefficient estimates, and the arithmetic generic and nongeneric interaction bounds are additional requirements.
-
-[Quotient measures and tensor factorization](https://github.com/grandchallenge/MATHFORGE/pull/659) · [Local Bessel pin and actual stabilizer chart](https://github.com/grandchallenge/MATHFORGE/pull/660).
-
-### B continued. Why the infinite overlap sum is legitimate
-
-An overlap formula involves infinitely many orbit integrals. Even if each integral exists, exchanging their order requires a summable bound on their absolute sizes.
-
-The source first removes the hyperbolic flag pairs and one negative vector from the Hermitian space. They exhaust its negative signature at every real place. The orthogonal residual space therefore has a positive-definite rational trace form. Its projected arithmetic lattice has only finitely many isometries: an isometry must send each lattice basis vector to one of finitely many vectors of the same length. The full stabilizer need not be finite; its residual action is finite modulo the prescribed unipotent subgroup.
-
-For each fixed arithmetic setting, the source labels the preimages of a Poincaré-series index by a finite set of such residual representatives and lattice labels. Equality of two labels implies equality of the original double-coset term and then of its transversal representative. If the resulting fibre bound is $M$, nonnegative weights satisfy
-
-$$
-\sum_i G(\phi(i))\le M\sum_\delta G(\delta).
-$$
-
-This is a finite-multiplicity bound for a fixed setting, not a uniform bound as the arithmetic parameters grow.
-
-The analytic step is different. Finite orthonormal coordinate columns majorize a vector norm by the sum of the absolute scalar coordinates, with coefficient one. For a scalar column $P$, a compact reproduction estimate and a quotient integrability condition give the folding bound
-
-$$
-\sum_{\delta\in D}|P(\delta x)|
-\le a\,m(x)\int_F |P(y)|\,dy.
-$$
-
-Here $D$ is a rational coset transversal, $F$ a subgroup fundamental domain, and $m(x)$ counts the maximal local overlap of translates of the compact reproducing set. This function is finite at each point but need not be uniformly bounded. The weighted integral of the second column against $m$ must be finite. Unfolding the resulting nonnegative product and applying the arithmetic fibre bound controls the sum of all the absolute orbit integrals. The argument uses nonnegative integration before it exchanges any conditionally convergent complex terms.
-
-**Why it matters:** this reconstructs the actual absolute-convergence implication, including its arithmetic finite-fibre mechanism. It still requires the genuine weighted Bessel decay, compact reproduction and multiplicity estimates supplying the folding hypothesis. It does not establish family-uniform near-orthogonality.
-
-[Finite Levi fibres and slab convergence](https://github.com/grandchallenge/MATHFORGE/pull/662).
-
-### B continued. Why a representation-weight gap produces decay
+#### Why a representation-weight gap produces decay
 
 The next step explains why the weighted integral required by the folding argument can be finite. For a self-adjoint noncompact Lie-algebra matrix $Y=U\mathrm{diag}(y_j)U^*$, Cauchy–Binet expresses each leading minor of its exponential as an average:
 
@@ -244,55 +185,12 @@ The intuition is that a large weight gap suppresses growth faster than the group
 
 [Weighted decay and folding reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/664) records the conventional derivations and their exact remaining premises. This is conditional analytic progress, not independent closure of all the Bessel hypotheses.
 
-### B continued. Why the decaying function is the actual coefficient
 
-The determinant calculation constructs an operator-valued function $\Psi_M$; the arithmetic proof needs a coefficient of a genuine representation. The source bridges them by embedding the compact lowest-K-type space into the right regular representation on $L^2(G)$:
+<a id="b-continued-why-the-full-casimir-has-the-required-value"></a>
 
-$$
-(Jv)(x)=\langle u,\Psi_M(x)v\rangle .
-$$
+#### Why the full Casimir has the required value
 
-Here $u$ is fixed and nonzero. Compact equivariance makes $J$ intertwine the compact group action. Continuity, Haar positivity and $\Psi_M(1)=I$ show $J$ is nonzero. Schur's lemma gives $J^*J=bI$ with $b>0$.
-
-The crucial rigidity input is a compact Casimir gap. Applying $m$ noncompact derivatives produces finite-dimensional layers; a highest vector in the new orthogonal layer has compact Casimir at least $c_K(\Lambda)+2m(h-n+1)$, with $\Lambda$ the lowest weight and $h-n+1>0$. Therefore the generated space contains no new highest vector of weight $\Lambda$. An analytic-vector estimate permits passage from these finite layers to the closed representation space.
-
-Orthogonally project a translated vector $R(g)Jv$ onto the original compact-type space, writing the projection as $Jq$. The source averages the orthogonal remainder against a compact matrix coefficient. Rigidity forces this average to vanish. It has a continuous representative, so evaluation at the identity and compact Schur orthogonality force $q=\Psi_M(g)v$. Thus $J^*R(g)J=b\Psi_M(g)$.
-
-In a direct sum of two representations with the same lowest compact type and Casimir value, the diagonal and anti-diagonal compact data are orthogonal. The same rigidity propagates that orthogonality to every translate. Their orbit Gram matrices agree, so the orbit-span map extends to a unitary equivalence $U$. Normalizing $j=b^{-1/2}UJ$ gives
-
-$$
-j^*\sigma(g)j=\Psi_M(g).
-$$
-
-This identifies the exact coefficient whose decay the preceding argument estimates. The conventional reconstruction is conditional on the source's Bochner layer bound, Casimir/Fock identity, smooth-vector estimates and compact highest-weight inputs; it does not yet establish these independently. [Coefficient identification audit](https://github.com/grandchallenge/MATHFORGE/pull/665).
-
-### B continued. Why new derivative layers have higher Casimir energy
-
-The preceding rigidity argument requires more than a qualitative gap. At each noncompact derivative slot, the source introduces a self-adjoint cross-operator $X_i$ coupling the matrix-unit action to the original compact type. On one slot, its eigenvalues have the exact alternative
-
-$$
-\theta\ge h-n+1
-\quad\text{or}\quad
-\theta\le-h-1.
-$$
-
-Here $h>npq+1$ is the prescribed cross-sign weight gap and $n=p+q$. The formula comes from expanding the compact Casimir and comparing the highest weight of the original representation with the weight shifted by one noncompact root.
-
-The negative modes have a lower-root highest weight. A signed full-Casimir identity rules out that weight at the stipulated eigenvalue. Their one-slot contraction therefore vanishes. Moving such a slot through a longer derivative word changes the word only by commutators, which belong to an earlier derivative layer. Consequently a tensor representing a genuinely new orthogonal layer has no negative component in any slot.
-
-The compact Casimir of this tensor is the sum of a nonnegative factor term, the original compact Casimir and twice the sum of the cross-operators. Each positive slot contributes at least $h-n+1$ per unit squared norm. This gives
-
-$$
-c_K(\mu)-c_K(\Lambda)\ge 2m(h-n+1).
-$$
-
-This explains why the original lowest compact type cannot recur at positive derivative degree. The upper Casimir bound from the same filtration also supplies the derivative-growth majorant needed for the analytic-vector Taylor series.
-
-[Bochner reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/667) establishes these conventional implications under the given full-Casimir scalar and smooth datum hypotheses. The actual scalar for the discrete series, the constructed function's Casimir identity, and the smooth $L^2$ derivative bridge remain to be independently reconstructed.
-
-### B continued. Why the full Casimir has the required value
-
-The preceding argument uses a particular full Casimir scalar. The source establishes that value independently, rather than assuming it in the rigidity proof.
+To identify the explicit decaying function with the actual representation, we need rigidity of its lowest compact type. One input is a particular full Casimir scalar. The source establishes that value independently, rather than assuming it in the rigidity proof.
 
 A lower-root shift of the lowest compact weight would strictly decrease its Vogan norm, contradicting the definition of the lowest type. To exploit this exclusion, the source adds a finite exterior-algebra factor. Its creation and annihilation operators obey the canonical anticommutation relations. A wedge of the negative-weight physical modes minimizes the pairing of the spin weight with the decreasing parameter $\lambda$. Compact highest-weight duality constructs a nonzero tensor highest vector $x$ of weight $\mu=\lambda-\rho_C+\rho_H$, where $\rho_H$ is the half sum of the roots oriented from the positive-sign block to the negative-sign block.
 
@@ -312,27 +210,12 @@ $$
 
 where $C$ acts on the material factor. A nonzero material coefficient inherits this scalar; centrality and compact irreducibility extend it to the lowest type. Analytic closure and symmetry then extend it to the smooth representation domain.
 
-[The Fock–Dirac reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/668) supplies this previously retained premise on the actual discrete-series side, using standard finite-dimensional compact highest-weight theory and the smooth datum. The constructed function's own differential Casimir identity and the pointwise-to-smooth $L^2$ bridge remain separate obligations.
+[The Fock–Dirac reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/668) supplies this previously retained premise on the actual discrete-series side, using standard finite-dimensional compact highest-weight theory and the smooth datum. The constructed function's own differential Casimir identity and the pointwise-to-smooth $L^2$ bridge are the next two steps.
 
-### B continued. Why pointwise derivatives are genuine Hilbert-space derivatives
 
-The regular representation acts on square-integrable functions. It is not sufficient that a scalar function is smooth pointwise; every differentiated function must have the required integrability and the orbit map must be differentiable in the Hilbert norm.
+<a id="b-continued-why-the-constructed-function-has-the-same-casimir"></a>
 
-The source uses the logarithmic radius $h(g)=\log\|g\|_F^2$, whose directional derivative along $g\exp(tX)$ has absolute value at most $2\|X\|_F$. Smooth cutoffs in this radius have compact support and controlled derivatives. Integration by parts is therefore justified before global derivative integrability is established.
-
-The crucial second-order operator is the signed Casimir difference $T=2C_K-C$, not the indefinite full Casimir alone. With weight $w=e^{2ah}$ for $a\ge0$, the cutoff energy argument gives
-
-$$
-\sum_{ij}\|E_{ij}u\|_w^2\le A\|u\|_w^2+\|Tu\|_w^2
-$$
-
-with a finite constant independent of cutoff radius. Monotone convergence proves this inequality on the entire group. The full Casimir commutes with derivative words, while compact derivatives preserve their length filtration. Thus $T$ preserves each finite derivative layer. Induction proves that every derivative word is square-integrable, without assuming the integrability of the next layer.
-
-For the resulting regular representation vector, the scalar fundamental theorem of calculus along a translated curve becomes a Hilbert-valued integral, justified by square integrability and Fubini. Strong continuity then identifies its norm derivative with the class of the corresponding scalar derivative. Repeating the argument in smooth local group coordinates establishes genuine smoothness of the regular representation orbit.
-
-[The smooth L² reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/670) establishes this analytic bridge under the finite compact-type and Casimir eigenfunction hypotheses. For the constructed function $\Psi_M$, its actual differential Casimir identity remains to be established independently; integrability alone does not supply it.
-
-### B continued. Why the constructed function has the same Casimir
+#### Why the constructed function has the same Casimir
 
 The remaining coefficient-identification premise is the differential Casimir of the constructed function itself. The source starts with the leading principal minors $\Delta_r$ and the integral weight $\mu=\lambda+\rho$:
 
@@ -362,9 +245,89 @@ $$
 \mathcal C\Psi_M=(\|\lambda\|^2-\|\rho\|^2)\Psi_M.
 $$
 
-Normalization at the identity follows from Schur averaging. Bi-compact equivariance follows from polar decomposition. In the actual large-gap regime, the previously reconstructed decay supplies square integrability, the smooth-vector bridge supplies genuine differentiated regular-representation vectors, and rigidity identifies the normalized coefficient $j^*\sigma(g)j=\Psi_M(g)$. This completes the conventional coefficient-identification chain under standard compact representation theory and the actual parameter inequalities; it is not a new kernel replay, proof of the sharp general Haar threshold, or proof that the Bessel projection is nonzero. [Differential Casimir reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/672).
+Normalization at the identity follows from Schur averaging. Bi-compact equivariance follows from polar decomposition. In the actual large-gap regime, decay supplies square integrability. The next steps show that the differentiated vectors belong to the regular representation and that rigidity identifies the normalized coefficient $j^*\sigma(g)j=\Psi_M(g)$. Together these steps complete the conventional coefficient-identification chain under standard compact representation theory and the actual parameter inequalities; it is not a new kernel replay, proof of the sharp general Haar threshold, or proof that the Bessel projection is nonzero. [Differential Casimir reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/672).
 
-### B continued. Why the Gaussian seed cannot vanish
+
+<a id="b-continued-why-pointwise-derivatives-are-genuine-hilbert-space-derivatives"></a>
+
+#### Why pointwise derivatives are genuine Hilbert-space derivatives
+
+The regular representation acts on square-integrable functions. It is not sufficient that a scalar function is smooth pointwise; every differentiated function must have the required integrability and the orbit map must be differentiable in the Hilbert norm.
+
+The source uses the logarithmic radius $h(g)=\log\|g\|_F^2$, whose directional derivative along $g\exp(tX)$ has absolute value at most $2\|X\|_F$. Smooth cutoffs in this radius have compact support and controlled derivatives. Integration by parts is therefore justified before global derivative integrability is established.
+
+The crucial second-order operator is the signed Casimir difference $T=2C_K-C$, not the indefinite full Casimir alone. With weight $w=e^{2ah}$ for $a\ge0$, the cutoff energy argument gives
+
+$$
+\sum_{ij}\|E_{ij}u\|_w^2\le A\|u\|_w^2+\|Tu\|_w^2
+$$
+
+with a finite constant independent of cutoff radius. Monotone convergence proves this inequality on the entire group. The full Casimir commutes with derivative words, while compact derivatives preserve their length filtration. Thus $T$ preserves each finite derivative layer. Induction proves that every derivative word is square-integrable, without assuming the integrability of the next layer.
+
+For the resulting regular representation vector, the scalar fundamental theorem of calculus along a translated curve becomes a Hilbert-valued integral, justified by square integrability and Fubini. Strong continuity then identifies its norm derivative with the class of the corresponding scalar derivative. Repeating the argument in smooth local group coordinates establishes genuine smoothness of the regular representation orbit.
+
+[The smooth L² reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/670) establishes this analytic bridge under the finite compact-type and Casimir eigenfunction hypotheses. For the constructed function $\Psi_M$, the differential Casimir identity above supplies this eigenfunction hypothesis. Integrability alone would not supply it.
+
+
+<a id="b-continued-why-new-derivative-layers-have-higher-casimir-energy"></a>
+
+#### Why new derivative layers have higher Casimir energy
+
+The rigidity argument in the next section requires more than a qualitative gap. At each noncompact derivative slot, the source introduces a self-adjoint cross-operator $X_i$ coupling the matrix-unit action to the original compact type. On one slot, its eigenvalues have the exact alternative
+
+$$
+\theta\ge h-n+1
+\quad\text{or}\quad
+\theta\le-h-1.
+$$
+
+Here $h>npq+1$ is the prescribed cross-sign weight gap and $n=p+q$. The formula comes from expanding the compact Casimir and comparing the highest weight of the original representation with the weight shifted by one noncompact root.
+
+The negative modes have a lower-root highest weight. A signed full-Casimir identity rules out that weight at the stipulated eigenvalue. Their one-slot contraction therefore vanishes. Moving such a slot through a longer derivative word changes the word only by commutators, which belong to an earlier derivative layer. Consequently a tensor representing a genuinely new orthogonal layer has no negative component in any slot.
+
+The compact Casimir of this tensor is the sum of a nonnegative factor term, the original compact Casimir and twice the sum of the cross-operators. Each positive slot contributes at least $h-n+1$ per unit squared norm. This gives
+
+$$
+c_K(\mu)-c_K(\Lambda)\ge 2m(h-n+1).
+$$
+
+This explains why the original lowest compact type cannot recur at positive derivative degree. The upper Casimir bound from the same filtration also supplies the derivative-growth majorant needed for the analytic-vector Taylor series.
+
+[Bochner reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/667) establishes these conventional implications under the given full-Casimir scalar and smooth datum hypotheses. The preceding steps give these inputs in the stipulated large-gap setting; independent certification is a separate question.
+
+
+<a id="b-continued-why-the-decaying-function-is-the-actual-coefficient"></a>
+
+#### Why the decaying function is the actual coefficient
+
+The determinant calculation constructs an operator-valued function $\Psi_M$; the arithmetic proof needs a coefficient of a genuine representation. The source bridges them by embedding the compact lowest-K-type space into the right regular representation on $L^2(G)$:
+
+$$
+(Jv)(x)=\langle u,\Psi_M(x)v\rangle .
+$$
+
+Here $u$ is fixed and nonzero. Compact equivariance makes $J$ intertwine the compact group action. Continuity, Haar positivity and $\Psi_M(1)=I$ show $J$ is nonzero. Schur's lemma gives $J^*J=bI$ with $b>0$.
+
+The crucial rigidity input is a compact Casimir gap. Applying $m$ noncompact derivatives produces finite-dimensional layers; a highest vector in the new orthogonal layer has compact Casimir at least $c_K(\Lambda)+2m(h-n+1)$, with $\Lambda$ the lowest weight and $h-n+1>0$. Therefore the generated space contains no new highest vector of weight $\Lambda$. An analytic-vector estimate permits passage from these finite layers to the closed representation space.
+
+Orthogonally project a translated vector $R(g)Jv$ onto the original compact-type space, writing the projection as $Jq$. The source averages the orthogonal remainder against a compact matrix coefficient. Rigidity forces this average to vanish. It has a continuous representative, so evaluation at the identity and compact Schur orthogonality force $q=\Psi_M(g)v$. Thus $J^*R(g)J=b\Psi_M(g)$.
+
+In a direct sum of two representations with the same lowest compact type and Casimir value, the diagonal and anti-diagonal compact data are orthogonal. The same rigidity propagates that orthogonality to every translate. Their orbit Gram matrices agree, so the orbit-span map extends to a unitary equivalence $U$. Normalizing $j=b^{-1/2}UJ$ gives
+
+$$
+j^*\sigma(g)j=\Psi_M(g).
+$$
+
+This identifies the exact coefficient whose decay the preceding argument estimates. The preceding derivations give the Bochner layer bound, Casimir/Fock identity and smooth-vector estimates in the stated setting, using standard compact highest-weight theory. This is conventional reconstruction, not a new independent replay. [Coefficient identification audit](https://github.com/grandchallenge/MATHFORGE/pull/665).
+
+
+### From a coefficient to a nonzero Bessel function
+
+A period is an integral of a coefficient against a subgroup character. Oscillation can erase a nonzero coefficient: the integral of $e^{it}$ over a full circle is zero, whereas multiplying by $e^{-it}$ before integrating yields the circle's positive length. The Gaussian argument matches the character phase to the coefficient before taking a limit; the shift argument carries nonvanishing to the desired parameter. A reference witness is not yet the actual arithmetic function.
+
+<a id="b-continued-why-the-gaussian-seed-cannot-vanish"></a>
+
+#### Why the Gaussian seed cannot vanish
 
 The [Bessel seed reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/677) now connects the normalized coefficient to a nonzero integral. The lowest weights vary as $\Lambda_t=td+\Lambda_0$. A special Cayley frame is built from Lagrange interpolation; its signed moment identities match the phase of the unipotent character to the infinitesimal coefficient phase. This is why the conjugate character cancels the leading oscillation.
 
@@ -376,9 +339,31 @@ $$
 
 The real part of the quadratic form $B$ is strictly positive away from zero, forced by the same uniform majorant. Whitening this real part and diagonalizing the imaginary part reduce the limiting integral to a product of nonzero one-dimensional complex Gaussian integrals. Compact Schur orthogonality turns this scalar nonvanishing into the required vector-integral witness for every sufficiently large integer $t$.
 
-The interlacing walk from this seed to the arithmetic parameter preserves the cross-sign gaps and avoids the forbidden half-integer midpoints. However, nonvanishing survives that walk only if the actual Capelli unit-shift implications hold. The next section reconstructs their evaluation, quotient and analytic arguments, initially retaining the source K-type shift lemmas as premises; these are reconstructed below.
+The interlacing walk from this seed to the arithmetic parameter preserves the cross-sign gaps and avoids the forbidden half-integer midpoints. However, nonvanishing survives that walk only if the actual Capelli unit-shift implications hold. First establish the algebraic constraint on the shifted lowest type, then explain why the Capelli cofactor produces a nonzero witness in that type.
 
-### B continued. Why Capelli cofactors preserve nonvanishing
+
+<a id="b-continued-why-the-shifted-lowest-type-is-forced"></a>
+
+#### Why the shifted lowest type is forced
+
+Before proving the shift mechanism, the [K-type reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/686) discharges the remaining four shift premises. A Casimir eigenvalue by itself is not enough to distinguish representations: different weight vectors can have the same squared length. We need both an algebraic direction constraint and a length constraint.
+
+The holomorphic scalar model starts with a vector annihilated by all lower-triangular generators. Tensoring with the standard representation gives a descending flag, with one distinct Euler eigenvalue at each step. In its selected eigenspace every weight is obtained from the shifted starting weight by adding positive roots; the starting weight space has dimension at most one. A compact-equivariant free-word construction transfers this restriction to the material representation. The key is not that one scalar evaluation is injective, but that vanishing on a compact-stable subspace forces all differentiated matrix coefficients to vanish by the compact averaging formula. Signed reversal of the indices gives the dual shift.
+
+Every nonzero unitary image of the selected tensor contains a compact highest type. A polynomial spectral projection shows that the search can start from the finite tensor of the original lowest type. Among types with bounded weight prefix sums, choose one of minimum nonnegative root height. A negative first-layer component would give another highest type of strictly smaller height, contradicting minimality. Hence the negative first-layer sector vanishes. The earlier Fock-Dirac argument now fixes its Casimir without assuming it is already the desired lowest type.
+
+Let the intended shifted parameter be $\lambda^*=\lambda\pm e_s$. The cone constraint writes the candidate as $\ell=\lambda^*+\beta$, with $\beta$ a nonnegative integral sum of positive roots. Both Casimirs agree, so
+
+$$
+0=2\langle\lambda^*,\beta\rangle+\|\beta\|^2.
+$$
+
+Strict decreasing order makes the first term nonnegative. Consequently $\beta=0$. The desired shifted type exists in every nonzero intertwining image, and its source highest line is unique. This is what makes the Capelli quotient-survival argument in the next section work. A weight constraint and a scalar constraint together force the desired representation type.
+
+
+<a id="b-continued-why-capelli-cofactors-preserve-nonvanishing"></a>
+
+#### Why Capelli cofactors preserve nonvanishing
 
 A nonzero Gaussian seed is not enough: a representation with an adjacent parameter could have zero Bessel period. The [Capelli reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/680) supplies the actual unit-shift mechanism.
 
@@ -396,9 +381,12 @@ $$
 
 This is exactly what the interlacing walk keeps away from zero. The selected tensor therefore has nonzero period. The period-null space is Lie-invariant, and the source's shifted highest-line and quotient-highest-type lemmas ensure the shifted lowest type survives this null space. A square-integrable reproducing identity then recovers a nonzero period of a translated shifted reference coefficient.
 
-The analytic estimates are essential. The polynomial logarithm bounds nilpotent Haar sublevels, and a compactly supported kernel fixing the lowest compact type transfers differentiation to the kernel without sacrificing decay. These bounds justify differentiation and the final Fubini interchange. Both shift implications are thus reconstructed relative to the source K-type lemmas and the earlier rigidity results. The walk now reaches BesselNZ at the target parameter in this scope. The next section reconstructs geometric transport to BesselAll and identification with the actual Bessel data; the K-type premises are discharged in the subsequent highest-weight argument.
+The analytic estimates are essential. The polynomial logarithm bounds nilpotent Haar sublevels, and a compactly supported kernel fixing the lowest compact type transfers differentiation to the kernel without sacrificing decay. These bounds justify differentiation and the final Fubini interchange. Both shift implications are thus reconstructed relative to the source K-type lemmas and the earlier rigidity results. The walk now reaches BesselNZ at the target parameter in this scope. The preceding highest-weight argument supplies the K-type premises. The next step is geometric transport to the actual Bessel data.
 
-### B continued. Why the witness survives a change of Bessel data
+
+<a id="b-continued-why-the-witness-survives-a-change-of-bessel-data"></a>
+
+#### Why the witness survives a change of Bessel data
 
 The [actual-data transport reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/683) removes the restriction to one specially chosen witness. Imagine the original Gaussian construction as a coordinate system in which nonvanishing can be demonstrated. The actual arithmetic problem may use a different frame, a different nonzero character and different Haar normalizations. We must show that these changes cannot erase the witness.
 
@@ -416,25 +404,12 @@ $$
 
 The positive constant is the reciprocal product of the two Haar normalization factors. Changing the Cayley map and the realization of the lowest compact type also preserves the witness. A nonzero vector in an irreducible compact type spans the whole type under compact translates. If all diagonal periods for that vector vanished, bi-compact covariance and sesquilinearity would force every pair of coefficient vectors to give zero. This contradicts the witness.
 
-Finally the previous rigidity and normalized coefficient identity apply to the actual discrete series at the arithmetic parameter. The GapBig inequality supplies all the required gap margins. Evaluation of the actual operator-valued integral on a suitable compact test vector gives the nonzero transported period, so the operator itself is nonzero. This establishes the source BesselNVG conclusion with the K-type premises discharged in the next section. It is not an assertion of gap-free nonvanishing or of certification of RH.
+Finally the previous rigidity and normalized coefficient identity apply to the actual discrete series at the arithmetic parameter. The GapBig inequality supplies all the required gap margins. Evaluation of the actual operator-valued integral on a suitable compact test vector gives the nonzero transported period, so the operator itself is nonzero. This establishes the source BesselNVG conclusion with the K-type premises discharged above. It is not an assertion of gap-free nonvanishing or of certification of RH.
 
-### B continued. Why the shifted lowest type is forced
 
-The [K-type reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/686) discharges the remaining four shift premises. A Casimir eigenvalue by itself is not enough to distinguish representations: different weight vectors can have the same squared length. We need both an algebraic direction constraint and a length constraint.
+<a id="b-continued-why-the-nonzero-bessel-packet-has-finite-mass"></a>
 
-The holomorphic scalar model starts with a vector annihilated by all lower-triangular generators. Tensoring with the standard representation gives a descending flag, with one distinct Euler eigenvalue at each step. In its selected eigenspace every weight is obtained from the shifted starting weight by adding positive roots; the starting weight space has dimension at most one. A compact-equivariant free-word construction transfers this restriction to the material representation. The key is not that one scalar evaluation is injective, but that vanishing on a compact-stable subspace forces all differentiated matrix coefficients to vanish by the compact averaging formula. Signed reversal of the indices gives the dual shift.
-
-Every nonzero unitary image of the selected tensor contains a compact highest type. A polynomial spectral projection shows that the search can start from the finite tensor of the original lowest type. Among types with bounded weight prefix sums, choose one of minimum nonnegative root height. A negative first-layer component would give another highest type of strictly smaller height, contradicting minimality. Hence the negative first-layer sector vanishes. The earlier Fock-Dirac argument now fixes its Casimir without assuming it is already the desired lowest type.
-
-Let the intended shifted parameter be $\lambda^*=\lambda\pm e_s$. The cone constraint writes the candidate as $\ell=\lambda^*+\beta$, with $\beta$ a nonnegative integral sum of positive roots. Both Casimirs agree, so
-
-$$
-0=2\langle\lambda^*,\beta\rangle+\|\beta\|^2.
-$$
-
-Strict decreasing order makes the first term nonnegative. Consequently $\beta=0$. The desired shifted type exists in every nonzero intertwining image, and its source highest line is unique. This is what makes the earlier Capelli quotient-survival argument work. Combined with the Gaussian seed, nonresonant walk, analytic estimates and actual-data transport, it reconstructs BesselNVG under its stated large-gap assumptions. The next work concerns the passage from local Bessel data to the global arithmetic estimates, not another proof of the same nonvanishing statement.
-
-### B continued. Why the nonzero Bessel packet has finite mass
+#### Why the nonzero Bessel packet has finite mass
 
 The [packet reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/688) answers a different question from nonvanishing: does the nonzero local function have finite mass, and can its defining integral be safely interchanged with reproducing kernels?
 
@@ -460,7 +435,14 @@ The packet can therefore be normalized. The absolute bound controls the joint in
 
 It remains to identify the given local automorphic function with a Bessel map and then transfer the weighted bounds across places. A normalized reference packet is not by itself the required global arithmetic estimate.
 
-### B continued. Why the given Bessel function belongs to the representation
+
+### Why existence is not uniqueness
+
+An equation such as $P^2=P$ says that $P$ is a projection, not that its range is one-dimensional. The orthogonal projection of three-dimensional space onto a plane has infinitely many unit vectors in its range. To transfer estimates from a reference Bessel function to the given function, the source must prove that its reproduced equivariant space has dimension one. The kernel argument below establishes that extra restriction.
+
+<a id="b-continued-why-the-given-bessel-function-belongs-to-the-representation"></a>
+
+#### Why the given Bessel function belongs to the representation
 
 The [projector reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/691) identifies the given local function, rather than only constructing a reference packet. It uses a shorter argument than the original infinitesimal-decay route.
 
@@ -486,9 +468,12 @@ $$
 
 The normalized reference packet has the same kind of Bessel map. If the two maps are proportional by the source multiplicity-one theorem, the given function inherits the reference packet's weighted integrability and compact reproducing kernel. The finite product over real places then inherits the global weighted estimate through the quotient product formula.
 
-The distinction matters for the audit: the identification of W is reconstructed without the source's general infinitesimal-decay estimate, but an independent reconstruction of multiplicity one still requires the analytic leaves identified earlier. We retain that theorem as an input rather than silently treating it as established. The remaining arithmetic counting and section estimates are also separate.
+This identification does not itself prove multiplicity one. The next sections reconstruct that additional result for the actual reproduced space. The arithmetic counting and section estimates are also separate.
 
-### B continued. Why multiplicity one is a rank-one problem
+
+<a id="b-continued-why-multiplicity-one-is-a-rank-one-problem"></a>
+
+#### Why multiplicity one is a rank-one problem
 
 The [kernel and symmetry reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/692) reduces uniqueness for the actual reproduced square-integrable functions to a concrete Gram kernel. Let S be the Bessel subgroup, rho its unitary action on the target space, and d the formal degree for the chosen Haar measure. The period kernel is
 
@@ -510,6 +495,7 @@ The remaining rank identity is approached through the source's regular-cell symm
 
 That limiting comparison is the remaining obstruction. Positivity and symmetry alone do not imply rank one. The audit now isolates the tail-integral majorants, regularized averaging and normalization identities required to complete this implication.
 
+
 #### Why the regularized integral has the right value
 
 The [regularization reconstruction (Forge #696)](https://github.com/grandchallenge/MATHFORGE/pull/696) explains how to compare the orbital norm with the group pairing without interchanging divergent integrals.
@@ -520,7 +506,8 @@ $$
 \beta_\tau(F,F')=\beta_{\infty,\tau}(F,F').
 $$
 
-This is an equality under the stated majorant and measure-normalization premises. The proof reconstructs the scalar tail bounds and the flag-translation identities needed to assemble the majorant. The remaining task is to connect those scalar bounds to the exact group and unipotent flag minors by the source's one-step geometric recursions. The rank-one Bessel conclusion is not yet unconditional.
+This is an equality under the stated majorant and measure-normalization premises. The proof reconstructs the scalar tail bounds and the flag-translation identities needed to assemble the majorant. The remaining task is to connect those scalar bounds to the exact group and unipotent flag minors by the source's one-step geometric recursions. The rank-one Bessel conclusion requires the following geometric and measure-normalization steps.
+
 
 #### How flag volumes supply the missing integrability
 
@@ -535,6 +522,7 @@ $$
 The terms on the right involve only scalar sums and a complex coordinate. The coordinate change preserves Lebesgue measure. Thus each step of the matrix-group calculation really does reduce to the scalar integrals proved earlier, with no unaccounted Jacobian. Both the whole-group and unipotent-subgroup integrability inductions close, and the resulting common flag-volume majorant supplies the required XiExists statement.
 
 One further distinction matters: the one-step integration over a null vector and its stabilizer is now reconstructed, but the final two-sided Bessel-cell measure still needs its own proof. That is the remaining normalization obligation before applying the rank-one criterion.
+
 
 #### Why the Bessel function is now unique in the space we need
 
@@ -556,7 +544,49 @@ This lets us compare the regularized orbital pairing with an ordinary coefficien
 
 The important practical consequence is that the given local Bessel function inherits the weighted decay of the explicitly constructed packet. We no longer need to assume uniqueness for this transfer. The arithmetic estimates controlling the global sections remain separate obligations; this is not a proof of the Riemann Hypothesis or a general theorem about arbitrary smooth Bessel maps.
 
-#### Why counting rational translates does not exhaust the available decay
+
+<a id="b-continued-why-the-local-integrals-share-the-same-normalization"></a>
+
+#### Why the local integrals share the same normalization
+
+A representation lets a group act on a space of vectors. A Bessel map extracts a particular kind of coefficient from those vectors; its transformation rule records how the coefficient responds to the local symmetry group. Before normalizing such a coefficient, one must know it is genuinely nonzero.
+
+The source selects a smooth vector $v$ with $Bv\ne0$ from a positive quotient integral. It then approximates $v$ by a vector $a$ whose orbit under the maximal compact group spans a finite-dimensional space (a vector of finite K-type). The relevant approximation is in a differential seminorm $P$, not merely in the Hilbert norm. If $\|Bx\|\le C P(x)$ on smooth vectors, choose $P(v-a)<\|Bv\|/(|C|+1)$. Then $\|Bv-Ba\|<\|Bv\|$, so $Ba$ cannot vanish. Normalization now becomes legitimate. This particular argument uses positivity and smooth density hypotheses; the nonvanishing and uniqueness constructions above address the required witness in the stated setting.
+
+A second ingredient is uniqueness. If two maps with the same Bessel transformation rule have a nontrivial linear relation $\alpha B+\beta l=0$ and $l$ is nonzero, then $\alpha\ne0$ and $B=-(\beta/\alpha)l$. The source obtains this multiplicity-one relation from its gapped representation estimates. The resulting scalar relating the two local integrals is nonzero and can be cancelled in their prescribed normalization. This does not say the entire representation is one-dimensional.
+
+The arithmetic pairing between two flag frames $F,G$ is especially rigid. Its cross-Gram matrix $Z=F^*JG$ (where $J$ is the ambient Hermitian form) has one nonzero entry per row and column, reversing the order within each consecutive block. An allowed stabilizer transformation on the second frame is block upper-unitriangular: its diagonal is one, its free entries are above the diagonal within each block, and all other entries vanish. If that matrix is $C$, the compatible transformation on the first frame is $A=(ZC^{-1}Z^{-1})^*$. Thus $A^*ZC=Z$ exactly.
+
+Write $W=[F\ G]$ and $H=W^*JW$. Under the source's positive-point gap, $H$ is invertible. The actual ambient transformation is
+
+$$
+Y=I+W(\mathrm{diag}(A,C)-I)H^{-1}W^*J.
+$$
+
+It acts as the prescribed pair of matrices on the combined frame and as the identity on its orthogonal complement. The self-pairings, cross-pairing and the source's separate unipotent membership conditions ensure this is the required stabilizer element. Dual-coordinate readback recovers the free entries, and the zero-kernel argument shows that no unseen stabilizer directions remain.
+
+For a fixed left translation by coordinates $a_{ij}$, the free coordinates change according to
+
+$$
+c_{ij}\longmapsto c_{ij}+a_{ij}+\sum_{i<m<j}a_{im}c_{mj}.
+$$
+
+The extra terms only involve shorter index gaps. In increasing gap order the transformation is triangular, translating each complex coordinate by a function of earlier ones; the real Jacobian determinant is one. This explains why the pinned product measure is Haar-invariant, without choosing an arbitrary extra scalar. In the unscaled arithmetic frames, the alternating signs of adjacent reversed entries also match the real root-coordinate sums of the two words, so their character factors cancel exactly against one another's complex conjugates.
+
+**Why it matters:** these mechanisms explain why local integral normalization can be transported coherently into the global row formula. They do not imply that two different arithmetic objects have small overlap. Absolute convergence, the uniform coefficient estimates, and the arithmetic generic and nongeneric interaction bounds are additional requirements.
+
+[Quotient measures and tensor factorization](https://github.com/grandchallenge/MATHFORGE/pull/659) · [Local Bessel pin and actual stabilizer chart](https://github.com/grandchallenge/MATHFORGE/pull/660).
+
+
+## 3. Pass from local vectors to an arithmetic test function
+
+### Why the finite places cannot be ignored
+
+For intuition, take rational numbers subject to congruences at finitely many primes and a bound on their ordinary absolute value. Congruences restrict residues; real bounds restrict size. Neither alone gives simultaneous control. An adele packages real and finite-place coordinates, with integrality at almost all finite places. Rational objects enter all coordinates at once. The actual setting uses matrices preserving Hermitian forms rather than numbers.
+
+A stabilizer consists of transformations preserving specified flag data. A fundamental domain chooses one representative per orbit so that integration does not repeatedly count the same orbit. Compare the additive quotient of the real line by the integers: every real number has a representative in [0,1), and a periodic function gives the same value at every representative. Compact reduction and the character product identity are the arithmetic versions of these two requirements. Neither is automatic for a noncompact matrix group.
+
+### Why counting rational translates does not exhaust the available decay
 
 [Forge #704](https://github.com/grandchallenge/MATHFORGE/pull/704) reconstructs the arithmetic counting and section estimates that connect local Bessel decay to global unfolding.
 
@@ -575,9 +605,10 @@ Our weighted Bessel integrability already accommodates this power, since its exp
 
 There is one more issue: an invariant function cannot simply be integrated over all representatives of each stabilizer orbit. We construct a measurable thick section, choosing the first translated neighborhood met by each orbit and retaining the required compact family of representatives. The section has a uniformly bounded Haar mass on every orbit. Integrating the weighted Bessel function over it is therefore finite.
 
-The counting, covering and real section estimates are now reconstructed. Compact adelic reduction of the stabilizer is the remaining separate arithmetic premise for the unfolding argument. The constants obtained so far concern a fixed setting and its compact sets; the uniform global family bounds still require work.
+The counting, covering and real section estimates are now reconstructed. Compact adelic reduction of the stabilizer is the next separate arithmetic premise for the unfolding argument. The constants obtained so far concern a fixed setting and its compact sets; the uniform global family bounds still require work.
 
-#### Why the rational stabilizer has compact adelic representatives
+
+### Why the rational stabilizer has compact adelic representatives
 
 [Forge #706](https://github.com/grandchallenge/MATHFORGE/pull/706) reconstructs the compact adelic reduction needed by the preceding unfolding estimate.
 
@@ -611,7 +642,8 @@ $$
 
 This closes the compact-reduction premise of the earlier weighted unfolding argument. It also gives a uniform bound on each fixed column by evaluation on finitely many representatives, and a Borel fundamental domain for the rational subgroup is available from its discreteness. The finiteness of the weighted integral still uses the specified Bessel decay and well-definedness of the finite-level test section. Neither the uniform global family bounds nor certification follows merely from compact reduction.
 
-#### Why the finite level and the Bessel character agree
+
+### Why the finite level and the Bessel character agree
 
 [Forge #708](https://github.com/grandchallenge/MATHFORGE/pull/708) establishes the well-definedness and reproduction of the folded test function.
 
@@ -652,6 +684,13 @@ $$
 $$
 
 The coefficient and compact averaging set work for every column. Together with compact stabilizer reduction and the weighted unfolding estimate, this proves the source FoldOK property within the previously established Bessel-decay and quotient-measure hypotheses. We can now proceed to summing the test function over rational translates and placing the resulting Poincare series in the prescribed automorphic Hilbert space.
+
+
+## 4. Construct global vectors and compute their inner products
+
+### Periodization: a simple model
+
+Let $f$ be the indicator of [0,1) on the real line. The sum of $f(x+j)$ over all integers $j$ equals one for every real $x$. Reindexing proves periodicity, and integrating on [0,1) reproduces the integral of $f$ on the line. This is a model of folding and unfolding. For an integrable seed with infinitely many nonzero translates, integrability alone does not ensure pointwise convergence everywhere. The arithmetic argument needs a compact reproduction estimate and an overlap count. These justify absolute convergence before reindexing complex terms. The actual vectors must also be fixed by the prescribed representation and level projectors.
 
 #### From a folded test function to a global automorphic object
 
@@ -704,11 +743,143 @@ $$
 
 The domain $F_r$ belongs to the intersection of the two stabilizers after conjugation. The sum is absolutely convergent. This brings the global problem into focus: identify the principal diagonal contributions and bound the remaining orbital terms uniformly. Absolute convergence at a fixed setting is not itself a uniform bound over the arithmetic family.
 
-### C. Turn missing directions into a bound on growth
+
+<a id="b-continued-why-the-infinite-overlap-sum-is-legitimate"></a>
+
+#### Why the infinite overlap sum is legitimate
+
+An overlap formula involves infinitely many orbit integrals. Even if each integral exists, exchanging their order requires a summable bound on their absolute sizes.
+
+The source first removes the hyperbolic flag pairs and one negative vector from the Hermitian space. They exhaust its negative signature at every real place. The orthogonal residual space therefore has a positive-definite rational trace form. Its projected arithmetic lattice has only finitely many isometries: an isometry must send each lattice basis vector to one of finitely many vectors of the same length. The full stabilizer need not be finite; its residual action is finite modulo the prescribed unipotent subgroup.
+
+For each fixed arithmetic setting, the source labels the preimages of a Poincaré-series index by a finite set of such residual representatives and lattice labels. Equality of two labels implies equality of the original double-coset term and then of its transversal representative. If the resulting fibre bound is $M$, nonnegative weights satisfy
+
+$$
+\sum_i G(\phi(i))\le M\sum_\delta G(\delta).
+$$
+
+This is a finite-multiplicity bound for a fixed setting, not a uniform bound as the arithmetic parameters grow.
+
+The analytic step is different. Finite orthonormal coordinate columns majorize a vector norm by the sum of the absolute scalar coordinates, with coefficient one. For a scalar column $P$, a compact reproduction estimate and a quotient integrability condition give the folding bound
+
+$$
+\sum_{\delta\in D}|P(\delta x)|
+\le a\,m(x)\int_F |P(y)|\,dy.
+$$
+
+Here $D$ is a rational coset transversal, $F$ a subgroup fundamental domain, and $m(x)$ counts the maximal local overlap of translates of the compact reproducing set. This function is finite at each point but need not be uniformly bounded. The weighted integral of the second column against $m$ must be finite. Unfolding the resulting nonnegative product and applying the arithmetic fibre bound controls the sum of all the absolute orbit integrals. The argument uses nonnegative integration before it exchanges any conditionally convergent complex terms.
+
+**Why it matters:** this reconstructs the actual absolute-convergence implication, including its arithmetic finite-fibre mechanism. The preceding local and arithmetic chapters supply the required weighted Bessel decay, compact reproduction and multiplicity inputs within the stated setting. It does not establish family-uniform near-orthogonality.
+
+[Finite Levi fibres and slab convergence](https://github.com/grandchallenge/MATHFORGE/pull/662).
+
+
+### Compare the global vectors by their Gram operator
+
+Now that the vectors exist in the correct Hilbert space, return to the linear algebra of Chapter 1. The inner product of two periodizations is not just an inner product of their seeds; translations create additional interactions. A double coset groups translations differing by changes of representatives in the two stabilizers. An orbital integral is the contribution of one such class. We must establish that all contributions sum to the inner product, then identify the distinguished identity class. Absolute convergence permits regrouping, but does not control the size of the sum.
+
+A compact group average explains the identity class. Average the orthogonal projection onto a unit vector in the Euclidean plane over all rotations. Integrating squared sine and cosine gives half the identity. In a complex irreducible representation the analogous trace argument gives $I/d$ under probability Haar measure, with $d$ the dimension. The arithmetic covolume and level factors are required because the source uses its own Haar measures, not probability measure everywhere.
+
+#### Why the identity cell contributes exactly the identity
+
+In the actual compact representation, Schur averaging gives the scalar identity, and the trace fixes its scalar. With the prescribed Haar measures the normalization is
+
+$$
+c_0(u)=\frac{\mu_f(K_2)\mu_N(F_N)\mu_H(H)}
+{\dim_{\mathbb C}V_\pi}.
+$$
+
+Two arithmetic facts matter. Rational stabilizers at the prescribed level are trivial, since their finite order must be a power of each of two distinct primes. The unipotent fundamental domains for different columns also have equal covolume: comparison of their finite subgroup indices by rational density produces a positive modulus homomorphism with finite image.
+
+Exactly one identity term meets each diagonal column, and its character phases cancel. The normalization makes that block the identity. For distinct words the compact representations are inequivalent, and their mixed Schur average vanishes under the orbital-integrability hypotheses.
+
+This establishes the exact identity-cell part of the operator expansion, not a bound on its other cells. See [MATHFORGE #716](https://github.com/grandchallenge/MATHFORGE/pull/716).
+
+
+#### How the orbit sum becomes the actual Gram matrix
+
+The identity-cell calculation matters only if the orbital operators really add up to the Gram operator of the constructed vectors. This requires a separate summability and regrouping argument.
+
+The first step partitions the supported adelic quotient into column slabs. A second partition, now by rational unipotent orbits, unfolds each meeting term onto its own real fundamental domain. The arithmetic of the finite level ensures that the character phases agree under changes of representative.
+
+To justify the rearrangement, one also needs control of the terms that do not meet a particular column pair. A finite family of column coordinate functionals dominates the norm of each Bessel vector. The rational transporter map has bounded fibres for the fixed row system, because the induced isometry group of a positive definite lattice is finite. Together with square integrability this gives an absolutely convergent operator sum.
+
+Thus in the supplied Full and TypedRed setting the assembled normalized column Gram operator is genuinely
+
+$$
+K=I+E,\qquad E=\sum_{t\ {\rm nonidentity}} A_t.
+$$
+
+The identity term is exact, and the remaining sum converges. What has not yet been established is the uniform smallness of the remainder required for positive definiteness. See [the orbital expansion reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/718).
+
+
+## 5. Count the surviving interactions and control collective coverage
+
+### Exact normalization before error estimates
+
+A finite sum of errors need not be small when the number of terms is large. Absolute summability at a fixed setting gives no bound as the setting varies. A further simplification sought in the source is character cancellation on a common stabilizer: if an integral $J$ satisfies $J=\chi(r)J$ for a unit scalar different from one, then $J=0$. This is the mechanism behind nonrelevant orbital vanishing; the required character witness and compact averaging remain open in GCL's reconstruction.
+
+The surviving terms require uniform estimates, including the exact arithmetic mass and aggregate overlap scale. The following mass calculation explains why the target coefficient is one rather than an unspecified constant. The collective frame estimate in Chapter 1 is the destination, not a result already proved for the complete source family.
+
+<a id="b-count-locally-glue-globally-and-preserve-the-coefficient-one"></a>
+
+### Count locally, glue globally, and preserve the coefficient one
+
+![Supporting plate B: discriminant gluing and symmetry-weighted counting](../assets/rh-a26-bridge-b.svg)
+
+Why should the correct overlap scale be exactly $d_ud_v/D_*$, rather than ten times that quantity? Here $d_u,d_v$ are column dimensions and $D_*$ is the reference target dimension. The answer is an exact mass normalization.
+
+At a prime of the base field with residue-field size $q$, a prescribed pairing of $m$ columns in ambient dimension $n$ may have $c$ radical directions (directions pairing to zero with all the prescribed vectors). The number of injective realizations divided by $q^{2nm-m^2}$ is
+
+$$
+\prod_{j=n-m-c+1}^{n}(1-\eta^j q^{-j}),
+\qquad n\ge m+c,
+$$
+
+where $\eta=1$ for the split local algebra and $\eta=-1$ for the inert quadratic field. In the split case, count two injective frames over the field of $q$ elements with a prescribed mutual pairing: choose the first frame, then count lifts for the second. In the inert case, count a single injective frame over the field of $q^2$ elements with a prescribed Hermitian pairing: choose orthonormal vectors for the nonsingular part, then independent isotropic vectors in successive orthogonal quotients. Both normalized counts give this product. The GCL audit includes a conventional derivation of the finite-field formula, including characteristic two; it is not a separate non-author attestation.
+
+To combine the prime-by-prime data, fix complementary integral lattices $M,T$. Their discriminant modules $A=M^\#/M$ and $B=T^\#/T$ record the gap between each lattice and its dual. A self-dual lattice extending both, with the specified intersections, corresponds exactly to an identification $\phi:A\to B$ that reverses the pairing: $b_B(\phi x,\phi y)=-b_A(x,y)$. Its graph is its own annihilator in the direct sum. Once one such identification exists, all the others differ by a pairing-preserving automorphism of $B$. Consequently the number of gluings equals the order of that automorphism group. Primary decomposition combines the finitely many nontrivial local gluing choices.
+
+Counting global equivalence classes requires accounting for their symmetries. For an equivariant map $\pi:X\to Y$ with finite fibres, finite stabilizers and finitely many base orbits,
+
+$$
+\sum_{[x]\in X/G}\frac1{|G_x|}
+=\sum_{[y]\in Y/G}\frac{|\pi^{-1}(y)|}{|G_y|}.
+$$
+
+This follows because each orbit in a fibre has size $|G_y|/|G_x|$. It is the reason a mass can multiply by the number of compatible local choices without overcounting. The source uses this identity with the complement genus mass and its Jordan invariants, yielding a row count of the form
+
+$$
+\nu(Z)=C_{\rm arith}\,\Delta_Z^{k-1}
+\prod_{\mathfrak p}\alpha_{\mathfrak p}(Z).
+$$
+
+Here $\Delta_Z$ is the square root of the absolute norm of the scaled Gram determinant. The constant is a specific global mass and Euler-factor expression, not an adjustable fitting parameter. If the prescribed data are nonintegral the gluing set is empty and a local factor is zero.
+
+At the actual level used in the proof, trivial stabilizers also turn the column mass into a class count: each class contributes one independent copy of the representation space. The column dimensions, level indices, local volumes and formal degree then cancel to give exactly $d_ud_v/D_*$. The generic overlap estimate has this leading scale multiplied by corrections approaching one. For example, each rational prime has at most $f$ primes of a field of degree $f$ above it, so
+
+$$
+\sum_{\mathfrak p}N(\mathfrak p)^{-t}\le f2^{2-t},\qquad t\ge2.
+$$
+
+This follows by grouping integers in dyadic intervals. It controls the aggregate of infinitely many small prime corrections. The precise selected-family proof uses the constant-one mass theorem; our earlier abstract Theorem S route was corrected in the source audit.
+
+**Why it matters:** near-uniform coverage depends on sharp normalization. The mass calculation explains the coefficient one; the density estimate ensures that the arithmetic corrections do not destroy it. The actual complement genus mass, norm and model compatibility identities still require independent reconstruction.
+
+[Mass cancellation and density absorption](https://github.com/grandchallenge/MATHFORGE/pull/655) · [Concrete selected-family route and finite-field counts](https://github.com/grandchallenge/MATHFORGE/pull/656) · [Discriminant gluing, global mass and row convergence](https://github.com/grandchallenge/MATHFORGE/pull/658).
+
+
+## 6. Convert collective coverage into growth control
+
+The vectors alone do not prove a bound on primes. They must transfer information between arithmetic lattices without excessive loss of dimension or size. The next mechanism controls the distribution of these losses rather than just its worst case. It is conditional on the actual uniform family estimates of Chapter 5.
+
+<a id="c-turn-missing-directions-into-a-bound-on-growth"></a>
+
+### Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
 
-A slope records a logarithmic size per independent direction in a lattice. The proof must bound the average size loss after mapping and restricting lattices, not merely the largest possible loss. If adjusted source slopes have mean at least $s$ and none exceeds $s+u$, the fraction below $s-\tau$ is at most $u/(u+\tau)$. Otherwise the mean would be below $s$. The frame inequality transfers this count to the target, with explicit allowances for diagonal defects and discarded directions.
+For a simple illustration, imagine three logarithmic sizes 0, 2 and 4. Their mean is 2, yet one direction falls below that mean by 2. Their average positive deficit is 2/3. Counting how many directions fall below each threshold, then integrating the count, gives exactly that average. A slope records a logarithmic size per independent direction in a lattice. The proof must bound the average size loss after mapping and restricting lattices, not merely the largest possible loss. If adjusted source slopes have mean at least $s$ and none exceeds $s+u$, the fraction below $s-\tau$ is at most $u/(u+\tau)$. Otherwise the mean would be below $s$. The frame inequality transfers this count to the target, with explicit allowances for diagonal defects and discarded directions.
 
 For a target whose minimum slope is at least $s-H$, the average positive deficit is the integral of the fraction of slopes below $s-\tau$ for $0\le\tau\le H$. The elementary integral
 
@@ -731,11 +902,18 @@ on sufficiently large simultaneous windows. Here $G_m$ is a positively weighted 
 
 [Geometric error budget](https://github.com/grandchallenge/MATHFORGE/pull/651) · [Slope integration](https://github.com/grandchallenge/MATHFORGE/pull/652) · [Character projection and exponent accounting](https://github.com/grandchallenge/MATHFORGE/pull/650).
 
-### D. Why a zero cannot survive such a window
+
+## 7. Turn the growth bound into exclusion of zeros
+
+The arithmetic chapters seek a signed upper bound on a suitable character sum on arbitrarily large common windows. This is exactly the kind of bound the last analytic argument needs. The bridge is a transform: a zero of an L-function creates a pole of its logarithmic derivative, whose influence on high derivatives cannot be reconciled with the window bound. This mechanism can be understood separately from the production of the windows.
+
+<a id="d-why-a-zero-cannot-survive-such-a-window"></a>
+
+### Why a zero cannot survive such a window
 
 ![Supporting plate D: a zero forces a pole whose derivative growth contradicts the window bound](../assets/rh-a26-bridge-d.svg)
 
-This is the decisive analytical step. For a character $\chi$, the prime-power ramp is
+A simple pole already exhibits the mechanism: for $f(z)=1/(z-b)$, the absolute value of its factorial-normalized derivative of order $j$ at $z$ is $|z-b|^{-(j+1)}$. Two poles at different distances from the evaluation point contribute at different exponential rates in $j$. This is the decisive analytical step in the submitted argument. For a character $\chi$, the prime-power ramp is
 
 $$
 S_\chi(y)=\sum_{n\le y}\Lambda(n)\chi(n)(y/n-1).
@@ -753,16 +931,16 @@ For any hypothetical zero with real part $\beta>1/2$, choose $1/2<\theta<\beta$ 
 
 [Final Landau window criterion](https://github.com/grandchallenge/MATHFORGE/pull/649) · [Exact exponent transfer](https://github.com/grandchallenge/MATHFORGE/pull/650).
 
-### Where the audit still has work to do
 
-The mechanisms above are documented in protected MATHFORGE records. In particular, the finite-field density formula, discriminant gluing classification, symmetry-weighted mass transfer, scalar error algebra, frame dimension inequality and conditional derivative contradiction have conventional mathematical derivations. The numerical checks accompanying them are supplementary diagnostics, not proof of a universal theorem.
 
-The unresolved independent reconstruction concerns the actual complement genus-mass and Jordan norm identities, the differential-density, orbit-decay and coefficient-cap estimates, multiplicity-one and arithmetic section inputs underlying the reconstructed weighted-decay and absolute-convergence implications, the genuine generic and nongeneric row estimates, the special diagonal count, and the theta/Green and family construction that supplies the complete simultaneous window. These are substantive hypotheses, not interchangeable with the scalar bounds they imply. The source has named formal proofs for them; an open GCL reconstruction obligation is not evidence of a defect in the submission.
+<a id="where-the-audit-still-has-work-to-do"></a>
 
-## What GCL has actually checked
+<a id="what-gcl-has-actually-checked"></a>
 
-The four foundations have passed targeted original-source compilation, axiom checks and selected kernel replay. The original Lemma K dependency closure has now compiled successfully on CHAD, the exact four-input joined theorem has been checked with only the three standard classical axioms, and separate target kernel replay has passed. The complete 27,910-module artifact reconciliation is retained in [MATHFORGE PR #661](https://github.com/grandchallenge/MATHFORGE/pull/661). This is target-level verification, not full RH/GRH kernel verification. The downstream route has been traced to the five actual headline declarations; the analytic bridge reconstructions above are admitted as bounded mathematical audit contributions, but independent reconstruction of all analytic estimates and full local downstream kernel verification are not yet established. External full-proof verification is a distinct and stronger form of evidence than source tracing alone.
+## Where the argument stands
 
-The plates are schematic explanations of the submitted proof, with exact finite illustrations where specified. Their figures are vector graphics, not measured datasets. They make no new proof or certification claim.
+Within the specified setting, we have reconstructed the local-to-global construction, exact identity contribution and absolute orbital expansion. The outstanding task in the current part of the proof is to establish nonrelevant orbital cancellation and control the surviving interactions uniformly across the chosen arithmetic family. This is needed before the collective coverage estimate can be applied to the genuine families.
 
-[Follow the live audit](https://github.com/grandchallenge/MATHFORGE/issues/577) · [Full GCL evidence and reconstruction](rh_a26_audit_explained.md).
+The arithmetic mass, remaining orbital and moment estimates, global family existence and the production of the complete simultaneous window are separate obligations. The final analytic exclusion mechanism is conditional on the stated window hypotheses. An open GCL reconstruction obligation is not evidence of a defect in the submission.
+
+[Read the mathematical audit and its current evidence boundary](rh_a26_audit_explained.md#editorial-standard-and-current-boundary). The figures here are schematic illustrations, not measured datasets or independent certification. [Follow the live audit](https://github.com/grandchallenge/MATHFORGE/issues/577).
