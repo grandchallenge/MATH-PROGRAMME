@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 17 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 18 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -1636,6 +1636,116 @@ The [technical proof](https://github.com/grandchallenge/MATHSOLVE/blob/021e60670
 
 **Reader's reconstruction:** use an information set for $H$ to prove the incidence bound, and construct the equality case using independent edge products. Then expand $(q_0+\epsilon h)(u_0+\eta h)$ using $h^2=h$. Which terms prevent applying the visible-source theorem once a raw operand is hidden?
 
+## VII-T. One displacement, one globally consistent assignment
+
+!!! info "Result status and theorem spine"
+    **Support:** author-derived exact compatibility theorem and complete finite certificates for the specified restrictions and near-full matching sets.
+
+    **Boundary:** fixed injective maps admit an exact common-kernel feasibility test; high-overlap matches are excluded independently of feedback. The unrestricted five-versus-six interval remains open.
+
+    **Spine:** equal-sum collisions → diagonal separability → common cycle equations → paired affine rigidity → partial-matching exclusion.
+
+### Local agreement is not global agreement
+
+Write the indexed table as
+
+$$
+F_{ij}=P_i+Q_j+H(x_i+y_j),
+$$
+
+where the two signature maps are injective, local additions are free, and the common kernel is temporarily allowed to be arbitrary. Arithmetic is binary. Failure in this relaxed model excludes the proposed embedding regardless of the kernel's gate cost.
+
+For each nonzero displacement $h$ shared by both signature sets, collect the row and column pairs having that displacement. Each collection is a matching. Orient the pairs as $e=(i,i')$ and $f=(j,j')$. Their four-corner sum must vanish because each kernel argument occurs twice. Once this holds, the diagonal value
+
+$$
+D_h(e,f)=F_{ij}+F_{i'j'}
+$$
+
+does not depend on either orientation. Equal signature sums force
+
+$$
+P_i+P_{i'}+Q_j+Q_{j'}=D_h(e,f).
+$$
+
+Consequently the entire diagonal matrix must be additive across its pair indices: there must be functions $u_h,v_h$ with $D_h(e,f)=u_h(e)+v_h(f)$. This requires the same local correction difference for every occurrence of a matched pair.
+
+Fix one such decomposition per displacement. All compatible local differences have the form
+
+$$
+P_i+P_{i'}=u_h(e)+t_h,\qquad
+Q_j+Q_{j'}=v_h(f)+t_h.
+$$
+
+The same bit $t_h$ is used across both sides. Draw the graph of matched pairs on each index set, retaining the displacement as its edge label. An edge assignment comes from vertex values precisely when every cycle has zero sum. If $\ell(c)$ records the parity of the displacement labels around a cycle and $w(c)$ is the sum of its local offsets, the global system is
+
+$$
+\ell(c)\cdot t=w(c).
+$$
+
+A spanning forest on each side supplies a complete fundamental cycle basis. If this one joint binary linear system is consistent, integrate the vertex corrections along the forest paths. The corrected table is constant on every occupied signature sum, defining a common kernel. Conversely any common kernel requires every equation. The three levels together are necessary and sufficient for fixed maps and an arbitrary kernel. For a particular gate kernel its values on occupied sums must additionally agree with the corrected table, using the same corrections.
+
+### Two strict obstructions inside the existing target
+
+The first five-row/five-column restriction of the obstructed base passes all ordinary common-displacement rectangles. Yet its diagonal matrix at displacement 13 is
+
+$$
+\begin{pmatrix}0&1\\0&0\end{pmatrix}.
+$$
+
+Its four entries have odd sum, so no local correction differences can fit it.
+
+The second restriction passes every rectangle and every diagonal test. Its row and column cycles demand different values of the same three hidden bits.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/31-common-cycles.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/31-common-cycles.svg" alt="Literal row cycle 0,3,1,2,4,0 labelled 3,6,10,6,9 and column cycle 0,2,3,0 labelled 3,10,9. The first requires t3 plus t9 plus t10 equal one; the second requires zero."></a>
+  <figcaption><strong>Plate XXXI.</strong> Exact incompatible cycles in a restriction of the obstructed table. Label 6 occurs twice and cancels. All individual displacement tests pass, yet a common assignment is impossible.</figcaption>
+</figure>
+
+There is also a linear obstruction space. Let $D$ span differences of cell coordinate vectors with equal signature sums. Send each cell vector to its row and column coordinate vectors by a boundary map $\partial$. A corrected table is constant on every sum fibre precisely when the original table annihilates $D\cap\ker\partial$. Its dimension is
+
+$$
+|I||J|-|x(I)+y(J)|-\dim\partial(D).
+$$
+
+The boundary image has even coordinate sum on each side, so in a five-gate lift with 256 rows and 256 columns there are at least 64,002 independent linear conditions on tables for fixed signature maps. This is a constraint count, not a lower bound on acquisition expenditure: the unknown maps may vary.
+
+### Paired affine geometry of partial matches
+
+Use the exact centered feature presentation of the target, with feature vectors $a_i,b_j$ paired in a binary space of dimension $r$. For a shared displacement, let $\tau,\sigma$ exchange partners on matched row and column endpoints. The additive diagonal condition says that the affine direction spaces generated by
+
+$$
+(a_i,a_{\tau(i)}),\qquad(b_j,b_{\sigma(j)})
+$$
+
+are orthogonal in the direct-sum pairing. Their dimensions sum to at most $2r$.
+
+If both endpoint feature sets affinely span the whole space, each paired direction space projects surjectively onto each coordinate. Both must have dimension exactly $r$; hence the matched permutations extend to affine maps with invertible linear parts $M,N$ satisfying
+
+$$
+M^TN=I.
+$$
+
+Both maps are involutions and have no fixed points on their respective matched sets. This constraint holds even when the actual signature maps are highly nonlinear. We have transferred the unknown embedding problem to an intrinsic geometry of the target's paired feature sets.
+
+### Exact quantitative restriction on the two-block target
+
+For a finite binary point set $A$, define its additive score at a point as the number of ordered triples in $A$ summing to that point. Every affine automorphism preserves this score. The obstructed row base has twelve points of score 136, three of score 94, and one of score 46. The score multiplies under Cartesian products. Thus the full row feature set of any number of blocks has a unique minimum and cannot admit a fixed-point-free affine involution.
+
+The column base has maximum absolute nontrivial character sum eight out of sixteen. Its product sets have at most three quarters of their points on any proper affine hyperplane. If a displacement matches all rows, affine rigidity therefore limits the matched column endpoints to three quarters of the total.
+
+For two blocks, every 254-point row subset still affinely spans the twelve-dimensional feature space. An exhaustive score census over all 32,640 omitted pairs excludes 32,631 by an odd invariant score class. The remaining nine require a separate finite search of affine involutions: choose images of independent augmented points, extending linearly while preserving membership, difference profiles and the involution identity. Every compatible image is tried. None survives. Hence, for any injective common-kernel embedding of the two-block target,
+
+$$
+\boxed{|I_h|\geq254\quad\Longrightarrow\quad |J_h|\leq192.}
+$$
+
+These are numbers of matched vertices, not pairs. This exclusion requires neither a depth allowance nor a feedback-rank restriction. It does not imply that a five-gate embedding must have such a large overlap. The remaining obligation is to constrain all smaller partial matchings simultaneously, not to infer an unrestricted six-gate bound.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/de8ab70622cc018b0a4dd6f3ba757d5acde7565d/research/SCC-001/COMMON_DISPLACEMENT_COMPATIBILITY.md) gives the complete arguments and explicit coefficient lists of both witnesses. The [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/de8ab70622cc018b0a4dd6f3ba757d5acde7565d/research/SCC-001/common_displacement_replay.py) checks 8,192 exhaustive tables, 1,200 seeded comparisons, the two strict witnesses, all omitted pairs and all nine residual affine searches.
+
+**Reader's reconstruction:** derive the cycle condition by adding local vertex differences along a closed path. Then explain why matching every row and more than three quarters of the columns forces an affine automorphism of the full row feature set, even when the signature maps are not affine.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -1664,6 +1774,7 @@ The [technical proof](https://github.com/grandchallenge/MATHSOLVE/blob/021e60670
 | Separable correction rigidity and five-gate spectral census | Author proof; complete finite certificates | Block-local correction packing excluded; common indexed embeddings still open |
 | Visible-bank indexed fibre and period obstruction | Author proof; complete finite base certificates | Two independent selectors need hidden row directions at five gates; arbitrary common periods excluded |
 | Hidden product incidence | Author proof; exact finite base certificates and regression | Sharp two-block quotient charge; rank-thirteen raw-visible sector excluded |
+| Common-displacement cycle and affine rigidity | Author proof; complete finite certificates | Exact fixed-map feasibility; near-full matching obstruction; smaller-overlap embeddings open |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
@@ -1674,7 +1785,7 @@ These are bounded exact truth-table regressions, not formal proofs of the univer
 
 Start with Plates I and II; reconstruct the four-variable histogram in Plate III by listing the sixteen square-free monomials. Then verify the identity in Plate V and test what changes if the extra variables in Plate VII cease to be independent. A contributor can replay the exact finite fixtures with Node.js, without installing third-party packages.
 
-The next executable research step is to constrain the common indexed embeddings in the four rank-two interaction sectors and higher feedback ranks, retaining shared translation displacements and target-side multiplication relations rather than only singular magnitudes. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
+The next executable research step is to constrain simultaneous lower-overlap matchings through the common cycle system and actual gate-kernel values, rather than count independent displacement capacities. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
 
 !!! info "Research surface authority"
     **LIVE:** [SCC-001 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309).
