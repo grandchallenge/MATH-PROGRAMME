@@ -1413,3 +1413,72 @@ The [exact arithmetic replay](https://github.com/grandchallenge/MATHSOLVE/blob/6
 **First executable step:** investigate whether the residual localization criterion can be established for the other selected curves, while testing the actual Kato normalization for 53a1. Do not infer the other curves' local arithmetic from this one example.
 
 Sources: [Sharifi, Iwasawa Theory, Appendix A, Theorems A.0.3, A.0.6 and A.0.8](https://math.ucla.edu/~sharifi/notes/iwasawa-app-a.html); [protected CURVE-37–39 residual localization proof](https://github.com/grandchallenge/MATHSOLVE/blob/f49ea2a00c469d0c62c69fbe593c87f97cea09e4/work_packages/BSD_R5_CW_P2_CURVE/11_53A1_RESIDUAL_LOCALIZATION_TOWER.md); [CURVE-52–54 proof and replay](https://github.com/grandchallenge/MATHSOLVE/pull/1502). Continue through [MATHSOLVE #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
+
+## 22. Finding the exact residual direction and testing it directly
+
+!!! info "Result status — 8 December 2026"
+    **Protected bounded research:** [CURVE-55–57](https://github.com/grandchallenge/MATHSOLVE/pull/1513) identifies the residual universal norm direction and the precise integral reduction defect on 53a1. **Additional internal research candidate:** [CURVE-58](https://github.com/grandchallenge/MATHSOLVE/pull/1519) proves a direct local pairing test for that direction, with exact arithmetic replay and role-separated internal scrutiny. Neither result assumes the proposed analytic period normalization. The actual normalized Kato class, uniform BSD and certification remain open.
+
+### Everyone: a detector with two possible readings
+
+Imagine a signal that has to remain compatible as it passes through a sequence of increasingly fine measurements. At the starting level, all signals of the kind we seek have the same invisible reading. At the next level only one nonzero pattern is possible. We have found that pattern and constructed a detector that responds to it and not to zero. What remains is to establish that the signal produced by Kato's analytic construction actually triggers the detector.
+
+### Educated layperson: why the first layer matters
+
+The earlier result established that there is no second-cohomology obstruction at the relevant localized prime. It did not identify the particular element produced by the analytic construction. At the prime two, reducing integral information to binary information at the rational base field can obscure the entire compatible tower.
+
+For this curve the residual tower has a single generator over a formal power series ring. Its base direction is represented by a root of an explicit cubic polynomial. The integral rational-point direction is different. Compatibility with both forces the base reduction to vanish, but it leaves one possible nonzero reduction in the first quadratic extension.
+
+This is an exact restriction, not a numerical search for a likely class. A direct calculation using the norm of an actual formal elliptic-curve point shows that the remaining possible class has a nonzero local pairing. Crucially, the calculation needs neither a special value nor a comparison of analytic periods.
+
+### Technical: the exact image of integral reduction
+
+Continue with the ordinary open-S complex of Section 21. Write $G=H^1_{\mathrm{Iw}}(T_2(E))$, $J=H^1_{\mathrm{Iw}}(E[2])$, $H=H^2_{\mathrm{Iw}}(T_2(E))$, $A=\mathbb F_2[[U]]$ and $\Lambda=\mathbb Z_2[[U]]$.
+
+The exact coefficient sequence at $U$ identifies the base residual connecting map with cup product by the character of $\mathbb Q(\sqrt2)/\mathbb Q$. On the protected cubic-field basis $\theta$, $u=2\theta-1$ and $\pi=\theta^2+3\theta-1$, its coordinates at 2 and 53 are
+
+$$
+\begin{pmatrix}
+0&1&0\\
+0&0&1
+\end{pmatrix}.
+$$
+
+The residual module is free of rank one over $A$, with base direction $\theta$. The rational point $(0,0)$ on the actual minimal Weierstrass equation has Kummer direction $u$. Global reciprocity and local Tate duality identify the full integral base reduction with that rational-point line, using the protected rank-one and finite Tate–Shafarevich hypotheses.
+
+The coefficient sequence for multiplication by 2 gives an injection of $G/2G$ into $J$ with cokernel $H[2]$. By Section 21, $H/2H$ embeds into $(A/(U))^2$. Completeness makes $H$ a finite module over $\mathbb Z_2$ with at most two generators. The unramified local tower at 53 and Tate uniformization give positive $\mathbb Z_2$-rank, so the dimension of $H[2]$ is at most one. The base reduction must belong to both distinct lines just described and is therefore zero. These two facts determine the entire ideal:
+
+$$
+J\cong A,\qquad G\cong\Lambda,\qquad
+\operatorname{im}(G/2G\longrightarrow J)=UJ.
+$$
+
+At the first real quadratic layer the sole possible nonzero integral residual value is the restriction of $\theta$. The explicit arithmetic and its module-theoretic proof are in [the protected CURVE-55–57 record](https://github.com/grandchallenge/MATHSOLVE/blob/bb6cd4020167b2325918fa29e81f29a5a003a106/work_packages/BSD_R5_CW_P2_CURVE/17_53A1_EXACT_RESIDUAL_NORM_DIRECTION.md), with [companion replay](https://github.com/grandchallenge/MATHSOLVE/blob/bb6cd4020167b2325918fa29e81f29a5a003a106/work_packages/BSD_R5_CW_P2_CURVE/17_53A1_EXACT_RESIDUAL_NORM_REPLAY.py).
+
+### Technical: the direct local pairing
+
+The new candidate CURVE-58 computes the local mod-2 Tate pairing with the very same formal point used in Section 20, but by a different method. Let $K=\mathbb Q_2(\sqrt2)$ and take the actual formal coordinate $t=\sqrt2$. The equation for $w=-1/y$ gives $w=w_0+w_1t$ with $(w_0,w_1)=(4,2)$ modulo 8. This follows from an exact fixed-point calculation in the ring of integers.
+
+The residual representation is the sum-zero plane of the three-dimensional permutation module of the cubic roots. Its Weil pairing is the restriction of the dot product. The norm-kernel representative of the base class is $2\theta$. By corestriction and Shapiro, the local pairing is the product of two ordinary Hilbert symbols, one over the rational factor and one over the ramified quadratic factor $L$ of the cubic algebra.
+
+With $X=4x$ and $X_\theta=-2+2\theta-\theta^2$, the norm of the formal-point Kummer square class is
+
+$$
+q=(6-X_\theta-2w_0)^2-8(1+w_1)^2.
+$$
+
+At the rational root $r$, which is 7 modulo 32, this is 1 modulo 8 and thus a square. In the quadratic factor $X_\theta/2$ is $6+4\theta$ modulo 8. Hence $q/4$ is 7 modulo 8 and has square class -1, by Hensel's lemma. The norm projection formula reduces the nontrivial local symbol to a rational one:
+
+$$
+(2\theta,-1)_L=(8/r,-1)_2=(2r,-1)_2=-1.
+$$
+
+The rational-factor symbol is +1. Their product is -1, so the actual local invariant of the mod-2 cup product is
+
+$$
+\operatorname{inv}_K(\operatorname{res}\theta\cup\delta P_t)=1/2.
+$$
+
+The [candidate proof](https://github.com/grandchallenge/MATHSOLVE/blob/79f780b65676190100f8d02af8926c53c05b7268/work_packages/BSD_R5_CW_P2_CURVE/18_53A1_DIRECT_LOCAL_PAIRING.md) and [exact arithmetic replay](https://github.com/grandchallenge/MATHSOLVE/blob/79f780b65676190100f8d02af8926c53c05b7268/work_packages/BSD_R5_CW_P2_CURVE/18_53A1_DIRECT_LOCAL_PAIRING_REPLAY.py) record the full derivation and finite checks. The analytic pairing calculation and the direct residual calculation are consistent; this does not establish that the analytic class is nonzero.
+
+**Trust quartet:** protected bounded theorem for the residual direction and integral defect; further internally reviewed direct Hilbert-symbol calculation with passing exact replay; open actual Kato quotient/period/adjunction source-semantic decision and selected-instance R5 adjudication; independent certification not claimed. Continue through [MATHSOLVE #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396), [MATHFORGE #239](https://github.com/grandchallenge/MATHFORGE/issues/239) and the [supporting source-review assignment](https://github.com/grandchallenge/MATH-PROGRAMME/issues/4151).
