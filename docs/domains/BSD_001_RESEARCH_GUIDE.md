@@ -1417,7 +1417,7 @@ Sources: [Sharifi, Iwasawa Theory, Appendix A, Theorems A.0.3, A.0.6 and A.0.8](
 ## 22. Finding the exact residual direction and testing it directly
 
 !!! info "Result status — 8 December 2026"
-    **Protected bounded research:** [CURVE-55–57](https://github.com/grandchallenge/MATHSOLVE/pull/1513) identifies the residual universal norm direction and the precise integral reduction defect on 53a1. **Additional internal research candidate:** [CURVE-58](https://github.com/grandchallenge/MATHSOLVE/pull/1519) proves a direct local pairing test for that direction, with exact arithmetic replay and role-separated internal scrutiny. Neither result assumes the proposed analytic period normalization. The actual normalized Kato class, uniform BSD and certification remain open.
+    **Protected bounded research:** [CURVE-55–57](https://github.com/grandchallenge/MATHSOLVE/pull/1513) identifies the residual universal norm direction and the precise integral reduction defect on 53a1. **Protected bounded internal research:** [CURVE-58](https://github.com/grandchallenge/MATHSOLVE/pull/1519) proves a direct local pairing test for that direction, with exact arithmetic replay and role-separated internal scrutiny. Neither result assumes the proposed analytic period normalization. The actual normalized Kato class, uniform BSD and certification remain open.
 
 ### Everyone: a detector with two possible readings
 
@@ -1450,14 +1450,14 @@ The coefficient sequence for multiplication by 2 gives an injection of $G/2G$ in
 
 $$
 J\cong A,\qquad G\cong\Lambda,\qquad
-\operatorname{im}(G/2G\longrightarrow J)=UJ.
+\mathrm{im}(G/2G\longrightarrow J)=UJ.
 $$
 
 At the first real quadratic layer the sole possible nonzero integral residual value is the restriction of $\theta$. The explicit arithmetic and its module-theoretic proof are in [the protected CURVE-55–57 record](https://github.com/grandchallenge/MATHSOLVE/blob/bb6cd4020167b2325918fa29e81f29a5a003a106/work_packages/BSD_R5_CW_P2_CURVE/17_53A1_EXACT_RESIDUAL_NORM_DIRECTION.md), with [companion replay](https://github.com/grandchallenge/MATHSOLVE/blob/bb6cd4020167b2325918fa29e81f29a5a003a106/work_packages/BSD_R5_CW_P2_CURVE/17_53A1_EXACT_RESIDUAL_NORM_REPLAY.py).
 
 ### Technical: the direct local pairing
 
-The new candidate CURVE-58 computes the local mod-2 Tate pairing with the very same formal point used in Section 20, but by a different method. Let $K=\mathbb Q_2(\sqrt2)$ and take the actual formal coordinate $t=\sqrt2$. The equation for $w=-1/y$ gives $w=w_0+w_1t$ with $(w_0,w_1)=(4,2)$ modulo 8. This follows from an exact fixed-point calculation in the ring of integers.
+The new bounded result CURVE-58 computes the local mod-2 Tate pairing with the very same formal point used in Section 20, but by a different method. Let $K=\mathbb Q_2(\sqrt2)$ and take the actual formal coordinate $t=\sqrt2$. The equation for $w=-1/y$ gives $w=w_0+w_1t$ with $(w_0,w_1)=(4,2)$ modulo 8. This follows from an exact fixed-point calculation in the ring of integers.
 
 The residual representation is the sum-zero plane of the three-dimensional permutation module of the cubic roots. Its Weil pairing is the restriction of the dot product. The norm-kernel representative of the base class is $2\theta$. By corestriction and Shapiro, the local pairing is the product of two ordinary Hilbert symbols, one over the rational factor and one over the ramified quadratic factor $L$ of the cubic algebra.
 
@@ -1476,9 +1476,9 @@ $$
 The rational-factor symbol is +1. Their product is -1, so the actual local invariant of the mod-2 cup product is
 
 $$
-\operatorname{inv}_K(\operatorname{res}\theta\cup\delta P_t)=1/2.
+\mathrm{inv}_K(\mathrm{res}\theta\cup\delta P_t)=1/2.
 $$
 
-The [candidate proof](https://github.com/grandchallenge/MATHSOLVE/blob/79f780b65676190100f8d02af8926c53c05b7268/work_packages/BSD_R5_CW_P2_CURVE/18_53A1_DIRECT_LOCAL_PAIRING.md) and [exact arithmetic replay](https://github.com/grandchallenge/MATHSOLVE/blob/79f780b65676190100f8d02af8926c53c05b7268/work_packages/BSD_R5_CW_P2_CURVE/18_53A1_DIRECT_LOCAL_PAIRING_REPLAY.py) record the full derivation and finite checks. The analytic pairing calculation and the direct residual calculation are consistent; this does not establish that the analytic class is nonzero.
+The [protected proof](https://github.com/grandchallenge/MATHSOLVE/blob/748223a5e263d983ed980fd84422d38f730447f3/work_packages/BSD_R5_CW_P2_CURVE/18_53A1_DIRECT_LOCAL_PAIRING.md) and [exact arithmetic replay](https://github.com/grandchallenge/MATHSOLVE/blob/748223a5e263d983ed980fd84422d38f730447f3/work_packages/BSD_R5_CW_P2_CURVE/18_53A1_DIRECT_LOCAL_PAIRING_REPLAY.py) record the full derivation and finite checks. The analytic pairing calculation and the direct residual calculation are consistent; this does not establish that the analytic class is nonzero.
 
 **Trust quartet:** protected bounded theorem for the residual direction and integral defect; further internally reviewed direct Hilbert-symbol calculation with passing exact replay; open actual Kato quotient/period/adjunction source-semantic decision and selected-instance R5 adjudication; independent certification not claimed. Continue through [MATHSOLVE #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396), [MATHFORGE #239](https://github.com/grandchallenge/MATHFORGE/issues/239) and the [supporting source-review assignment](https://github.com/grandchallenge/MATH-PROGRAMME/issues/4151).
