@@ -2134,7 +2134,7 @@ The first is uniformly bounded; the second grows without bound. Adding the usual
 
 The next task is a collective condition supported by actual selected dynamics, or a more local correlation-sensitive contraction that avoids adding every separated shell's critical norm. Complementary replenishment modulo transport, changing-bank stock and episode packing remain open.
 
-**Support:** conditional nonlinear future flow, normalized stock and actual forced ledger, and strict-high collective-smallness separator; [L5-61 mathematical argument](https://github.com/grandchallenge/MATHSOLVE/pull/1521). No independent certification.
+**Support:** conditional nonlinear future flow, normalized stock and actual forced ledger, and strict-high collective-smallness separator; [Protected L5-61](https://github.com/grandchallenge/MATHSOLVE/blob/2e225642dbdaac279cf50e5bbfdedb345b4c8051/work_packages/NS_CI_R014_A2_L5_61_C2_NONLINEAR_FUTURE_STOCK.md). No independent certification.
 
 
 ## 21. What would count as success?
