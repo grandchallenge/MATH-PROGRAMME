@@ -1555,3 +1555,113 @@ Transport all source classes by one lattice isomorphism obtained from the common
 The [protected research proof](https://github.com/grandchallenge/MATHSOLVE/blob/f48c0c071486a4ce99bdc1278dec924036391bcc/work_packages/BSD_R5_CW_P2_CURVE/19_53A1_PATH_FREE_NORMALIZED_GENERATOR.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/f48c0c071486a4ce99bdc1278dec924036391bcc/work_packages/BSD_R5_CW_P2_CURVE/19_53A1_PATH_FREE_NORMALIZED_REPLAY.py) record the argument and arithmetic. The replays cover the finite modular symbols, original-tower smoothing, direct Hilbert pairing, unaveraged quadratic trace and 1024 coefficient controls. They are not an independent source verdict.
 
 **Trust quartet:** proved exact integral character detector from protected algebraic arithmetic; internally reconstructed normalized generator and auxiliary witness under stated source interfaces; open material source adjudication and governed selected-instance R5 admission; independent certification not claimed. The reduced review packet is linked from [MATHFORGE #239](https://github.com/grandchallenge/MATHFORGE/issues/239#issuecomment-7512585366), with nonauthor evidence assignment [#4151](https://github.com/grandchallenge/MATH-PROGRAMME/issues/4151). Continue through [MATHSOLVE #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
+
+## 24. Exact integral cohomology and the base-field index
+
+!!! info "Result status — 8 December 2026"
+    **Bounded internal theorem for 53a1.** [CURVE-62–64](https://github.com/grandchallenge/MATHSOLVE/blob/74e765a44ffbb86394d8dd5a19ba7c40c535248a/work_packages/BSD_R5_CW_P2_CURVE/20_53A1_EXACT_INTEGRAL_BASE_INDEX.md) identifies the full ordinary integral second Iwasawa cohomology by its two local terms. The image of the rank-one first cohomology at the base field is exactly twice the integral Mordell–Weil Kummer line. No analytic source normalization enters this result.
+
+### Educated layperson: one factor of two is unavoidable
+
+The earlier results established that an integral norm-compatible generator has zero binary reduction at the base field. That does not make its integral base value zero. The present calculation determines exactly how much divisibility is unavoidable: one factor of two, and no more. Thus a generator produces twice an odd multiple of the Kummer class of the rational point.
+
+The reason is an actual finite torsion obstruction in the global second cohomology. We can measure its precise size through the local two-torsion point of the original curve.
+
+### Technical: determine the integral second cohomology
+
+At 2 the unique nonzero local two-torsion point has monic-cubic coordinate $X_r=-2+2r-r^2$, with $r=7$ modulo 32. On the ramified quadratic factor, with uniformizer $b$, the other root coordinate is $X_b=-2+2b-b^2$. The quadratic component of the extended Kummer map at that point is $X_r-X_b=7$ modulo 8. Its square class is minus one, by Hensel's lemma. The real cyclotomic tower cannot make it a square: the unique quadratic extension after adjoining the ramified cubic factor is obtained by adjoining the square root of 2, and the resulting biquadratic field does not contain the square root of minus one. Therefore the local two-torsion point never admits a half; the entire local 2-primary torsion along the tower has order two.
+
+At 53 the unramified tower splits the multiplicative reduction. The Tate parameter has valuation one. A torsion class represented in the Tate quotient must therefore come from a root of unity, and every 2-power root of unity occurs in the unramified tower. Local duality and the compatible inverse limits identify the two local second cohomology groups with $\mathbb Z/2$ and $\mathbb Z_2$, respectively. The former has trivial cyclotomic action; the latter has no cyclotomic invariants.
+
+Global localization onto these two groups is surjective by finite-module Poitou–Tate and exact inverse limits. Section 22 had already bounded the global second cohomology as a rank-one integral module with a single nonzero cyclic finite torsion summand. Its order-two element is the image of the explicit residual norm direction under the multiplication-by-two connecting map. Local duality identifies its evaluation on the local two-torsion point with the Kummer pairing. The quadratic factor is the Hilbert symbol $(b/r,-1)$, which by the norm projection formula is $(2/r^3,-1)_2=-1$. Hence the order-two element maps nontrivially to the local group of order two. A cyclic torsion summand of larger order would send its order-two element to zero, because that element would be divisible by two.
+
+Thus localization is an isomorphism and
+
+$$
+H^2_{\mathrm{Iw}}(T_2(E))\cong \mathbb Z_2\oplus\mathbb Z/2
+$$
+
+as an integral 2-adic module. Its invariants under the cyclotomic generator form exactly the finite summand. Specialization gives the exact sequence
+
+$$
+0\longrightarrow G/UG\longrightarrow H^1(\mathbb Q,T_2(E))
+\longrightarrow H^2_{\mathrm{Iw}}(T_2(E))[U]\longrightarrow0.
+$$
+
+The middle group is the rank-one integral Kummer lattice generated by the point $P=(0,0)$. The final group has order two. Consequently the specialization image is exactly
+
+$$
+2\mathbb Z_2\,\kappa(P).
+$$
+
+The following three tests for an integral class in the free rank-one Iwasawa module are equivalent: it generates the whole module; its quadratic-character detector of Section 23 is odd; its base-field Kummer coefficient has valuation one.
+
+The [exact arithmetic replay](https://github.com/grandchallenge/MATHSOLVE/blob/74e765a44ffbb86394d8dd5a19ba7c40c535248a/work_packages/BSD_R5_CW_P2_CURVE/20_53A1_EXACT_INTEGRAL_BASE_INDEX_REPLAY.py) verifies the square-class and Hilbert-symbol inputs, including an exhaustive 4096-pair norm exclusion. The cohomology and specialization conclusions use the mathematical proof, not a simulation. This concerns the ordinary global complex, not an arbitrary Selmer complex.
+
+## 25. Exact signed reciprocity and the target Kato congruence
+
+!!! info "Result status — 8 December 2026"
+    **Bounded author-system source reconstruction.** [CURVE-65–67](https://github.com/grandchallenge/MATHSOLVE/pull/1531) identifies exact signed input coefficients, computes the finite reciprocity measurement of the specified auxiliary family, and deduces the requested base congruence for Kato's primitive-coinvariant normalized class under the explicit common comparison and local adjunction. The material source decision and governed selected-instance admission remain separate. No leading-term BSD formula or independent certification is claimed.
+
+### Educated layperson: the signs matter beyond binary arithmetic
+
+Earlier we knew that the four source path inputs were all odd. That is enough for a binary witness, but not for an integral base value. A plus sign and a minus sign agree modulo two, yet the integer smoothing factors they produce can have different divisibility. We now compute the actual signs and distinguish the normalized class from the smoothed Euler-system class. This is why we do not infer the normalization from a binary calculation alone.
+
+### Technical: the imaginary Manin vector fixes the signed source coefficients
+
+The real Manin functional in Section 16 had values $1,-1,-1,1$ on the four conductor-8 paths. Replacing the conjugation relation by its negative, and retaining the Manin and Hecke relations, gives the primitive imaginary functional with values $1,-1,1,-1$. The rank-modulo-101 certificate is again 53, and the full two primitive integer vectors agree modulo two.
+
+The imaginary path functional is anti-invariant on homology. Poincare duality reverses the conjugation sign, so this functional is invariant on the cohomological source quotient. By the same canonical path pairing, integral path generation and common lattice transport as in Section 23, the functional gives the exact primitive plus-coinvariant coordinate. For the chosen source parameters $a=1$, $A=8$, $c=11$, $d=59$, the four input paths are $1,3,3,1$ modulo 8, with coordinates $1,-1,-1,1$ up to common sign.
+
+Let $z$ denote the normalized Kato map on the actual primitive input, transported by the common homothety, twisted and corestricted to the real tower. After the twist the real normalized map factors through the conjugation coinvariant. The four actual outputs are therefore exactly $z,-z,-z,z$. A primitive integral plus-eigenvector of the exchanged basis would instead give twice a primitive coinvariant output. This is a genuinely different convention at 2.
+
+Kato's printed Lemma 13.10(1) has the four alternating coefficients, and the auxiliary Euler-factor product is empty since the denominator is a power of 2. After the Tate twist the smoothing exponents are one in the mixed terms. The exact signed identity for the transported auxiliary class is consequently
+
+$$
+C=M z,\qquad M=(c^2+c[c])(d^2+d[d]).
+$$
+
+The plus signs are essential integrally. The earlier modulo-two norm identity is unchanged. At the trivial character and the quadratic character of conductor 8 the multiplier has the two exact evaluations
+
+$$
+M(1)=467280,\qquad M(\chi_8)=376420.
+$$
+
+Their valuations are four and two, respectively.
+
+### Technical: directly measure the auxiliary class
+
+Kato's Theorems 6.6 and 9.7 give a finite reciprocity formula for the actual auxiliary class, not just for the normalized map. At conductor 8 the exponents of the smoothing scalars in the finite formula are both one, by §4.2.4. The signed input vector in the character-weighted sum gives precisely $376420$ times the primitive plus projection. The Gauss sum is $2\sqrt2$, the real modular-symbol sum is four, and the differential scalar from WP58A is odd. With the actual common period comparison and ordinary local adjunction, the unaveraged real trace gives
+
+$$
+D(C)=\pm376420\,v_\gamma\eta B/C_{\mathrm{Neron}},
+$$
+
+where each of $v_\gamma,\eta,B,C_{\mathrm{Neron}}$ is a 2-adic unit (the input coordinate, Manin period scale, anti-invariant formal logarithm coefficient and differential scalar respectively). Thus $D(C)=4$ modulo 8. On the other hand the exact integral detector satisfies
+
+$$
+D(C)=376420D(z).
+$$
+
+Cancellation of this specified scalar in the 2-adic integers makes $D(z)$ odd. This is a second route through the primary finite reciprocity formula to the normalized-generator implication; it is not an independent verification of the common comparison and local adjunction used in both routes.
+
+Section 24 now gives the precise base-field arithmetic target
+
+$$
+z_0=2v\,\kappa(P),\qquad v\in\mathbb Z_2^\times,
+\qquad z_0\equiv2\kappa(P)\pmod4.
+$$
+
+The actual smoothed auxiliary class has augmentation multiplier 467280, and hence
+
+$$
+C_0\equiv32\kappa(P)\pmod{64}.
+$$
+
+These are distinct congruences for distinct normalization contracts. Replacing the primitive coinvariant input by the integral plus eigenvector would give valuation two rather than one. The auxiliary class has valuation five. None of these factors may be silently removed.
+
+The [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/a328fd87115feed51006e4c7d7faddfe6f4ffa17/work_packages/BSD_R5_CW_P2_CURVE/21_53A1_SIGNED_SOURCE_BASE_REPLAY.py) verifies the signed Manin vector, all four source coefficients, both evaluations, the unchanged residual degree-four norm, and 1024 odd-unit controls including the incorrect unsigned and integral-plus-eigenvector negative controls.
+
+**Evidence boundary:** the algebraic base index is proved independently of the analytic class; the signed primary-source argument obtains the precise base congruence under the named comparison and adjunction interfaces. The material source decision on those interfaces and the actual chosen Euler-system class remains with [MATHFORGE #239](https://github.com/grandchallenge/MATHFORGE/issues/239), supported by [#4151](https://github.com/grandchallenge/MATH-PROGRAMME/issues/4151). No direct computation of the original étale Siegel-unit cocycle or independent source verdict has been asserted. The rank-one leading-term formula is a further obligation, not an automatic consequence of this congruence.
+
+Sources: [Kato (2004), §4.2.4, Theorems 6.6, 9.7 and 12.5, Lemma 13.10(1)](https://www.numdam.org/item/AST_2004__295__117_0.pdf), printed pp143,163,189,221,230; [Berger, Proposition II.5](https://www.maths.tcd.ie/EMIS/journals/DMJDMV/vol-kato/berger.dm.pdf). The source formula of Burns–Kurihara–Sano, arXiv:1910.07404v2, §2.1, was consulted for comparison, not applied as an odd-prime theorem at 2. Continue through [MATHSOLVE #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
