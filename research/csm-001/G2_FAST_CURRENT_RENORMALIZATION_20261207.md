@@ -174,3 +174,80 @@ The local motif calculation uses exact rational heat-bath rates. For illustratio
 The regression suite verifies the column-resolved current formula and weighted Fourier recurrence algebra, block packing, susceptibility-scaled constants, spectral tail moment inequalities, exact quadratic trial gain and invalid contracts. The spectral fixtures test the inequality independently of the bilayer; they do not simulate its spectrum. The explicit constants and onset size are extremely conservative, and no practically sized correction or measured effective diffusion coefficient is claimed. The stronger pure-phase probability bound is optional and requires the inherited WP51 regime and a sufficiently large n without explicit threshold.
 
 We have established a physical instance of WP55's fast-rate alternative in the interacting growing bilayer, while retaining the relevant linear density band. It is not merely a general criterion: the L-defect current, its independent conditional switches and locality moment bounds force nonzero fast inverse-energy mass. The construction also supplies a vanishing-norm trial correction with nonvanishing energy gain. The remaining decisive current-replacement problem is to control the unresolved inverse-energy residual after improving the local current corrector (or find a coupled finite-rate witness). Neither the fast contribution nor the omitted sine obstruction of WP57 decides that alternative. Limiting susceptibility, complete effective coefficient and stochastic/predictive density-algebra closure remain open. No originality claim or independent certification; source-semantic and non-author specialist review required.
+
+
+## 8. WP58 continuation: microscopic time-integrated current replacement
+
+Internal analytical candidate; exact starting protected revision 364c46ea20ff0eca1319b98a84c05e69da71475e. This is the same physical current-replacement investigation, not a new work package. Keep the complete physical heat-bath generator including rungs and the same fixed retained linear Fourier band. Set $a_0=20/v$. We construct a quasi-local, vanishing-norm corrector which exhausts the current contribution above an explicit mesoscopic cutoff. We do not assert that the remaining spectrum is negligible.
+
+### Physical corrector and exact compressed comparison
+
+For a microscopic time window $T>0$, put $\tau=T/n^2$ and define
+
+$$
+g(T)=-Q\int_0^T e^{-tH}HZ\,dt=Qe^{-\tau L}Z.
+$$
+
+The continuity identity in Section 2 expresses this as the negative time integral of actual horizontal bond currents evolved by the full microscopic generator. The rung exchanges affect their evolution. This is a forward physical evolution, not an inverse of the macroscopic compressed operator. In the first-cosine symmetry sector the retained projection is scalar: $Pe^{-sL}Z=c(s)Z$, where $c(s)=\langle Z,e^{-sL}Z\rangle$. The other retained Fourier modes, sine and odd phase remain orthogonal by the WP58 symmetries. Positivity and the first moment give $0\le 1-c(s)\le as$, with $a\le a_0$.
+
+In diffusive time the projected evolution equation yields exactly
+
+$$
+g(T)=-\int_0^\tau e^{-(\tau-s)B}R\,c(s)\,ds.
+$$
+
+Compare with the compressed time integral
+
+$$
+g^0=-\frac{1-e^{-\tau B}}{B}R.
+$$
+
+Let $\eta_n(d\lambda)=\lambda^{-1}\langle R,E_B(d\lambda)R\rangle$ as above, of mass at most $a$. The nonnegative multiplier of $-R$ in $g(T)$ is bounded pointwise by $(1-e^{-\tau\lambda})/\lambda$. The multiplier for $g(T)-g^0$ is nonnegative and at most $a\tau$ times that same function. Since $(1-e^{-x})^2\le\min(1,x)$ for $x\ge0$, these inequalities imply
+
+$$
+\|g(T)\|^2,\ \|g^0\|^2\le a\tau,\qquad
+\|(B+z)^{1/2}(g(T)-g^0)\|\le a\tau\sqrt{a(1+z\tau)}.
+$$
+
+Define the unresolved current $r(T)=R+(B+z)g(T)$, with $z>0$ fixed. For the compressed trial, $R+(B+z)g^0=e^{-\tau B}R+zg^0$. Thus the reverse triangle inequality gives the following quantitative estimate directly for the physical trial:
+
+$$
+\left|\sqrt{\langle r(T),(B+z)^{-1}r(T)\rangle}
+-\sqrt{\int e^{-2\tau\lambda}\frac{\lambda}{\lambda+z}\eta_n(d\lambda)}\right|
+\le \sqrt{za\tau}+a\tau\sqrt{a(1+z\tau)}.
+$$
+
+No spectral gap or approximation of the equilibrium material by independent defects is used. In particular, take $T_n=\sqrt n$, $\tau_n=n^{-3/2}$, and $\Lambda_n=n^{3/2}\log n$. The correction has squared norm at most $a_0 n^{-3/2}$. The integral on the right is at most
+
+$$
+\int_{(0,\Lambda_n)}\frac{\lambda}{\lambda+z}\eta_n(d\lambda)+a_0/n^2.
+$$
+
+For the original WP58 fast window $[\theta n^2,\infty)$ the contribution to that integral is at most $a_0 e^{-2\theta\sqrt n}$. Hence the trial captures all the originally certified fast current mass in the inverse-energy variational sense, not just the positive fraction captured by the original one-step trial. It also exhausts the inverse-energy residual above $\Lambda_n$. This latter assertion follows in norm from the displayed comparison, which holds equally after an orthogonal spectral projection of the residual. Rates diverging more slowly than $\Lambda_n$ are not excluded.
+
+### Physical locality of the corrector
+
+The heat bath can be realized by independent rate-one Poisson clocks on the physical edges, each with independent uniform update marks. An update reads the endpoints and the interaction neighbors of the endpoints, at most ten physical sites, and changes only its endpoints. All supports have bounded diameter (at most three in the physical bilayer graph including rungs). A horizontal current is a bounded function of the same kind of support. For each such current, truncate its forward evolution to the ball of radius $\ell_n=\lceil n^{3/4}\rceil$ about its support, retaining clocks whose entire read support lies in the ball and fixing the exterior. Use the same clocks and marks for the full and restricted process.
+
+A disagreement in the observed current by time $T_n$ requires a backward time-ordered chain of overlapping clock supports from the observation to the boundary. Such a chain has length at least $\lfloor\ell_n/3\rfloor$; the number of choices of the next edge is bounded by a constant $D$ independent of $n$ (for example $D=1000$ suffices from degree at most five and read support size at most ten). For a fixed chain of $k$ edges, even with repeated edges, the expected number of ordered distinct clock events in a time interval of length $T_n$ is $T_n^k/k!$ by the Poisson factorial moment formula. The union bound is consequently at most
+
+$$
+10\sum_{k\ge\lfloor\ell_n/3\rfloor}\frac{(DT_n)^k}{k!}.
+$$
+
+This is exponentially small in $\ell_n$ for sufficiently large $n$, because $\ell_n/T_n$ tends to infinity. The same estimate holds uniformly in the initial canonical configuration and for every time up to $T_n$. Truncation changes each expected current by at most twice this probability, since currents lie in $[-1,1]$.
+
+Use these truncated expectations in the continuity-current integral, with the same Fourier differences and projection $Q$, to define $\widetilde g_n$. There are $2n^2$ horizontal physical bonds and $n^2|b_i-b_j|\le9$; hence the unprojected difference is bounded in supremum norm by $36T_n/\sqrt v$ times the displayed probability bound. Projection contracts equilibrium norm. Each bond contribution to $H$ has operator norm at most two (indeed it is a conditional heat-bath projection complement), so $\|B\|\le\|L\|\le10n^4$. Multiplication by $(B+z)^{1/2}$ still leaves an error tending to zero. Consequently
+
+$$
+\|(B+z)^{1/2}(\widetilde g_n-g(T_n))\|\longrightarrow0.
+$$
+
+The localized corrector is thus an explicit sum of physically evolved local currents, with submacroscopic support radius and a known finite retained projection subtraction. It preserves the same residual estimate up to an error tending to zero. This is a constructive analytical localization, not a claim of efficient exact enumeration of these growing balls.
+
+### The remaining material question
+
+For any fixed $0<\epsilon<M<\infty$, the spectral integral in the estimate retains asymptotically all its weight on $[\epsilon,M]$ since $\tau_n\to0$. A positive lower bound on the inverse-energy mass in such a window therefore obstructs this vanishing-norm current replacement. More generally any sequence of test observables $f_n\in Q$ satisfying $\|f_n\|=1$, $\sup_n\langle f_n,Bf_n\rangle<\infty$, and $|\langle f_n,r(T_n)\rangle|\ge c>0$ gives a nonvanishing residual by energy Cauchy-Schwarz. To show a finite-positive-rate spectral channel rather than only an obstruction to the particular trial, one must in addition control the current's coupling on a bounded spectral interval away from zero. A witness supported in such an interval suffices. No such witness has yet been established in the physical first-cosine sector.
+
+The remaining upper bound is a physical intermediate/slow current replacement estimate: control the weighted mass below $\Lambda_n$ (including any finite-rate component), or use further physical correctors to remove the mesoscopic contribution and isolate bounded-rate mass. It is not justified to infer a finite-rate channel simply from failure of this particular upper bound. The original fast renormalization theorem is preserved, and the full residual convergence, effective diffusivity and nonlinear density closure remain unproved. No external certification or novelty claim.
+
