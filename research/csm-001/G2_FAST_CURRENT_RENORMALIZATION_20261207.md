@@ -251,3 +251,143 @@ For any fixed $0<\epsilon<M<\infty$, the spectral integral in the estimate retai
 
 The remaining upper bound is a physical intermediate/slow current replacement estimate: control the weighted mass below $\Lambda_n$ (including any finite-rate component), or use further physical correctors to remove the mesoscopic contribution and isolate bounded-rate mass. It is not justified to infer a finite-rate channel simply from failure of this particular upper bound. The original fast renormalization theorem is preserved, and the full residual convergence, effective diffusivity and nonlinear density closure remain unproved. No external certification or novelty claim.
 
+
+## 9. WP58 continuation: physical local conservation rigidity and cell correctors
+
+Internal analytical candidate, based on protected revision d4a8a2266ba428c3050301180fe6c7e417b92182, with Section 8 admitted via PR #4201. Work remains on current replacement, not a new work package. Fix the microscopic support independently of $n$ throughout the following argument. We exclude a whole class of possible finite-rate witnesses and derive a local equilibrium cell problem for the physical corrector. The exclusion concerns Rayleigh energy of the additive observable itself, not its spectral projection onto a collective low-rate mode.
+
+### Canonical static bound for general local Fourier sums
+
+Use complex first axial Fourier weights, $k=2\pi/n$, and define
+
+$$
+T_k\phi=\frac1n\sum_{u\in\mathbb Z_n^2} e^{iku_c}\phi(\tau_u\eta).
+$$
+
+Here $\phi$ is any cylinder function on a fixed finite set of physical bits, and the translation convention places its support at $u$. Work in the corresponding complex translation sector, with conjugate-first inner product. The retained direction is $Z_k=T_k q/\sqrt{\chi_n}$; the other Fourier labels, constant and collective phase have different translation characters. For sufficiently large $n$, cosine and sine have equal susceptibility and zero cross covariance, so this is the unit-normalized complex version of Section 1. Reflection identifies the two real diagonal current problems.
+
+For each fixed support there is a uniform constant $C$ such that
+
+$$
+\mathbb E_\pi |T_k\phi|^2\le C n\|\phi\|_\infty^2.
+$$
+
+To prove it, first use the unconditioned product of the two transformed periodic Ising layers. WP57 Sections 2–4 give an exponentially small probability of a long contour in either layer. Conditional on both short gases and the two global orientation signs, translation invariance makes the mean of the Fourier sum zero. WP57's two-copy covariance estimate also applies to functions depending on both layers: condition on the second layer, apply the one-layer bound to the first conditional covariance, and apply the second-layer bound to the covariance of the first-layer conditional means. Both terms are bounded by a support-dependent constant times the same geometric distance envelope, uniformly in the fixed signs. For complex functions split real and imaginary parts or use the conjugate covariance bound. Summing the covariance row over translations therefore gives an unconditioned second moment bounded independently of $n$ on the short event. The long-event contribution is at most $n^2\|\phi\|_\infty^2$ times the exponentially small probability. Finally the exact canonical law conditions the two independent layers on equal transformed count; WP57 Section 5 gives collision probability bounded below by a constant times $1/n$. Dividing the unconditioned second moment by that probability proves the displayed bound. This is a deliberately weaker bound than a canonical mixing theorem, which is not needed here.
+
+### Local conservation rigidity, including rung exchange
+
+Expand cylinder functions in square-free monomials of occupation bits, with a layer label on each site. In a Fourier sum, translation of a monomial changes its coefficient only by a unit-modulus phase. Choose one representative of each nonempty translation orbit of monomials in the fixed support. Discard constants (the Fourier sum vanishes), and discard the total singleton density direction, which $Q$ annihilates. Use the difference of upper and lower singleton monomials and all degree at least two orbit representatives as a basis of a finite-dimensional coefficient space $W$. Enlarge the support to include both singletons if necessary. This represents the whole projected fixed-support additive space without imposing any a priori bound on its coefficients.
+
+For a physical bond $e$ at the origin, let $\eta^e$ denote the swap of its two endpoint bits, and set
+
+$$
+D_{k,e}\phi=\sum_u e^{iku_c}[\phi(\tau_u\eta^e)-\phi(\tau_u\eta)].
+$$
+
+Only finitely many terms are nonzero, on a fixed enlarged set of sites. There are five bond types: two axial directions in each layer and the rung. At $k=0$, the joint map $D_0$ over these five types is injective on $W$. Indeed if all local derivatives vanish identically, the unweighted translation sum of the polynomial on any sufficiently large torus is invariant under every adjacent physical transposition. Such transpositions generate all permutations of its physical bits, including across layers because rungs are present. Thus the polynomial is a function only of total count on the entire Boolean cube. Uniqueness of the multilinear expansion implies that coefficients of monomials of each degree are equal under arbitrary permutations. For every fixed degree at least two occurring in the polynomial, choose a subset of that size with two arbitrarily distant sites: its coefficient is zero because the original support is bounded. Hence the coefficient of every monomial of that degree is zero. On a sufficiently large torus distinct translation orbits of the bounded shapes remain distinct; the coefficient for a representative equals its orbit coefficient (or a common positive multiplicity). So every degree at least two coefficient in $W$ vanishes. The degree-one coefficients in the two layers must be equal by the rung transposition, whereas $W$ has only their difference. This proves injectivity.
+
+The proof uses the whole Boolean cube only to classify polynomial identities, not as the physical equilibrium ensemble. The identities are tested by local patterns, all of which have positive probability bounded uniformly below in the actual half-filled canonical ensemble: the finite-energy transposition argument of Section 3 gives at least $(4A^8)^{-K}$ for each prescribed pattern on a fixed set of $K$ bits, when $n^2$ is sufficiently large relative to $K$. For an active bond the rate is at least $1/(1+A^8)$; inactive swaps have zero difference. Finite-dimensional injectivity therefore gives, for a fixed coefficient norm on $W$ and a constant $d>0$ independent of $n$,
+
+$$
+\frac12\sum_e \mathbb E_\pi c_e |D_{0,e}\phi|^2\ge d\|\phi\|_W^2.
+$$
+
+In particular this bound uses all five physical bond types. It would be false on the stated quotient with rungs omitted because each layer would have its own conserved singleton count.
+
+### Quantitative exclusion of fixed-range additive slow witnesses
+
+Write $f=QT_k\phi=T_k\phi-\gamma Z_k$, with $\gamma=\langle Z_k,T_k\phi\rangle$. The preceding static bound and equivalence of norms in the fixed coefficient space give $|\gamma|\le C\sqrt n\|\phi\|_W$. Put
+
+$$
+D^Q_{k,e}\phi=D_{k,e}\phi-\gamma D_{k,e}q/\sqrt{\chi_n}.
+$$
+
+The zero-wavevector difference of the density is exactly zero for every bond. For horizontal bonds $|D_{k,e}q|\le |1-e^{ik}|$, and the vertical and rung differences are zero. Also $D_{k,e}\phi-D_{0,e}\phi$ is bounded pointwise by $C |k|\|\phi\|_W$, since only a fixed finite set of translated local summands contributes. Using the uniform susceptibility floor, the projected differences consequently satisfy
+
+$$
+\max_e\|D^Q_{k,e}\phi-D_{0,e}\phi\|_\infty
+\le C n^{-1/2}\|\phi\|_W.
+$$
+
+The physical Dirichlet form and translation invariance give exactly
+
+$$
+\langle f,Bf\rangle=\frac{n^2}{2}\sum_e\mathbb E_\pi c_e|D^Q_{k,e}\phi|^2.
+$$
+
+The factor follows because each type has $n^2$ bonds, each jump of $T_k\phi$ has the factor $1/n$, and $L=n^2H$. The lower bound on $D_0$ survives the vanishing perturbation by the triangle inequality in the weighted jump norm. For all sufficiently large $n$,
+
+$$
+\langle f,Bf\rangle\ge c n^2\|\phi\|_W^2,\qquad
+\|f\|^2\le C n\|\phi\|_W^2.
+$$
+
+Thus on the projected fixed-support additive subspace $V_{n,\ell}$,
+
+$$
+\boxed{\langle f,Bf\rangle\ge c_{A,\ell}n\|f\|^2.}
+$$
+
+The constants and onset may depend very badly on fixed support. The result holds even for coefficients depending on $n$, since both estimates are homogeneous in the full coefficient vector. It excludes normalized bounded-energy additive witnesses of any fixed microscopic support, including defect and energy Fourier sums, after the conserved mode is retained. It also excludes energy-norm approximation of a normalized bounded-energy witness by this subspace with a bounded energy error and vanishing norm error. It does not imply a spectral gap of $B$ on its whole space, nor that spectral projections of local observables onto bounded rates vanish. A slow spectral projection can be collective even when the observable from which it is projected has large Rayleigh energy.
+
+### The physical local cell problem
+
+This rigidity gives an improved, optimizable local corrector whose coefficients require only local equilibrium marginals. For $g=QT_k\phi/n$ set
+
+$$
+U_{n,e}=n D_{k,e}q/\sqrt{\chi_n}.
+$$
+
+The variational objective from WP54 is exactly
+
+$$
+\mathcal J_n(\phi,z)=\frac12\sum_e\mathbb E_\pi c_e |U_{n,e}+D^Q_{k,e}\phi|^2+z\|g\|^2.
+$$
+
+Instead of solving the macroscopic inverse, compute the minimizer on $W$ of the finite local quadratic
+
+$$
+J_{n,\ell}(\phi)=\frac12\sum_e\mathbb E_\pi c_e |U_{n,e}+D_{0,e}\phi|^2.
+$$
+
+Every matrix entry is a local pattern probability times explicitly known heat-bath rates and swap derivatives. The susceptibility is the previously retained normalization. This is the actual bilayer cell problem, with the rung rows included despite $U_{n,e}=0$ on rungs. Strict convexity follows from the uniform lower bound on $D_0$. The forcing is bounded by the susceptibility floor and $n|1-e^{ik}|\le2\pi$. Both the local minimizer and the minimizer of $\mathcal J_n$ are bounded in $W$ by comparing to the zero trial and using the lower jump bounds. On this bounded coefficient set the two objectives differ uniformly by $O(n^{-1/2})$ for fixed $z>0$, using the projected-difference estimate and $z\|g\|^2=O(n^{-1})$. Hence the explicit local minimizer produces a vanishing-norm physical corrector, with squared norm $O(n^{-1})$, whose variational error relative to the *best correction in this fixed-support subspace* tends to zero. The exact Galerkin minimizer has residual orthogonal to the subspace in the ordinary Hilbert inner product; the local minimizer has the same variational gain up to $o(1)$.
+
+There is also a physical lower bound on the local objective, distinct from rigidity. For a horizontal upper bond prescribe a finite pattern with one isolated occupied endpoint and all other sites in the swap derivative support and rate neighborhood empty. Every unweighted translated polynomial has the same sum before and after moving this isolated particle by one cell in that pattern: degree at least two monomial differences vanish, and the upper singleton count is unchanged. Thus $D_{0,e}\phi=0$ on this event for every $\phi$. The heat-bath active rate there is $1/2$ (the aligned bond count is unchanged). Since $n|1-e^{ik}|\ge4$ and $\chi_n\le U$, this single pattern gives
+
+$$
+\inf_{\phi\in W}J_{n,\ell}(\phi)\ge 4p_{A,\ell}/U>0,
+$$
+
+where $p_{A,\ell}$ is its uniform finite-energy lower probability. This is a physical isolated-defect transport contribution which no fixed-range cell correction can cancel. It is not uniform in support size and does not prove positive full limiting diffusivity.
+
+### Remaining obligation
+
+The fixed-range cell problem is a concrete means of improving trial correctors, not a proof of density closure. The optimized energies form nested upper bounds when the exact projected local spaces increase, and the original local current trial is contained once support includes its bond neighborhoods (after its retained subtraction). What remains is to show uniform approximation of the true inverse-energy minimizer by these local cell correctors as support grows, or produce a bounded-rate collective witness beyond the additive rigidity class. The constants above are not uniform in support, and no interchange of growing support and thermodynamic limit is justified. In particular failure of a fixed-range cell fit is not evidence of finite-rate memory. No independent specialist certification, susceptibility limit, or full residual convergence is asserted.
+
+
+
+### Exact finite canonical chirality cell calculation
+
+As a concrete first cell fit, take the reflection-odd, particle-hole-odd translation sum in one physical layer
+
+$$
+\Phi(\eta)=\sum_{r,c}\sum_{d\in\{-1,1\}}
+\eta_{r,c}\eta_{r,c+1}(\eta_{r+d,c}-\eta_{r+d,c+1}).
+$$
+
+Use the sum of this observable over the two physical layers, with scalar coefficient $t$. Complementing all bits negates this translation sum: the linear and quadratic terms in the complement expansion cancel by translations and the paired row offsets. Consequently in the two transformed layers it is the difference of their respective chirality sums. This corrector is layer-even and has the relevant longitudinal current symmetry.
+
+The density force in the cell problem is a common factor $n(1-e^{ik})/\sqrt{\chi_n}$ times the real horizontal occupation difference, and zero for other bonds. Remove that common factor and fit the scalar real coefficient. The exact per-cell objective on the canonical 4 by 4 bilayer is $j_0+2tc+t^2(M_{\rm intra}+M_{\rm rung})$. Its minimizer is $t=-c/(M_{\rm intra}+M_{\rm rung})$ and its gain is $c^2/(M_{\rm intra}+M_{\rm rung})$.
+
+The oracle enumerates the 65536 configurations of one transformed layer, with integer weights and common rational rate denominator. For an intralayer representative horizontal and vertical edge the one-layer weight is multiplied by the total weight of the other layer at its count. The two intralayer copies cancel the Dirichlet factor one half. For the representative rung, group one-layer configurations by count, bit at the rung, and aligned bond increment of its flip. Store weight, weighted chirality change and weighted squared chirality change. The physical rung is active on equal transformed bits; the rate depends on the sum of their flip increments. The grouped squared difference of the chirality changes is evaluated exactly as in WP54. Translation invariance permits a single representative of each edge type. The partition is the exact count-collision weighted product partition. The rational output is not Monte Carlo data.
+
+| Aligned weight A | Optimal t (approx.) | Relative reduction of the bare cell objective | Rung share of chirality energy |
+| --- | ---: | ---: | ---: |
+| 4 | -0.265930 | 1.28356e-4 | 32.3583% |
+| 16 | -0.316561 | 1.79474e-9 | 35.6955% |
+| 1024 | -0.319999 | 6.35275e-24 | 35.9999% |
+
+At A=1 the exact cross term is zero, as required for the gradient exclusion process; at A=2 and A=1024 the exact gain is strictly positive. The gain at A=1024 is too small for subtraction of rounded floating-point energies, but the exact rational calculation resolves it. The isolated ordered 4 by 4 sample is not representative of the asymptotic defect population at fixed A. These are zero-wavevector finite cell objective fits, not finite-volume exact resolvent improvements or estimates of the limiting diffusion coefficient.
+
+The first local replay found one inline mathematical delimiter spacing defect, repaired without changing mathematical content. Corrected ten-test replay, source gate and exact finite sweep capture e3c5af621f7a4ad1b3b0443282b64960. The symbolic rank fixture uses every monomial shape on a two-cell bilayer support: omitting rungs leaves two independent singleton count directions, adding rungs leaves exactly one; the isolated-particle derivatives vanish exactly. These fixtures check the local algebra, not independent certification of the general asymptotic argument.
+

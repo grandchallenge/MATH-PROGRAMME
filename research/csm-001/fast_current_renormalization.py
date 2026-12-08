@@ -78,3 +78,103 @@ def split_moments(atoms,rate):
     if rate<=0 or any(x<=0 or w<0 for x,w in atoms):raise ValueError("invalid atoms")
     return (sum(w for x,w in atoms),sum(x*w for x,w in atoms),
             sum(x*x*w for x,w in atoms),sum(w for x,w in atoms if x>=rate))
+
+
+# WP58 fixed-support physical cell problem.
+def local_swap_polynomial(shape, edge):
+    """Integer monomial coefficients of D_0 on a translated occupation shape.
+
+    Sites are (row, column, layer); translations preserve the layer label.
+    No torus or equilibrium approximation is used in this local identity.
+    """
+    i,j=edge
+    shifts={(v[0]-s[0],v[1]-s[1]) for v in edge for s in shape if v[2]==s[2]}
+    out={}
+    for dr,dc in shifts:
+        p=tuple(sorted((r+dr,c+dc,l) for r,c,l in shape))
+        q=tuple(sorted(j if s==i else i if s==j else s for s in p))
+        if p==q:continue
+        out[q]=out.get(q,0)+1
+        out[p]=out.get(p,0)-1
+    return {p:a for p,a in out.items() if a}
+
+
+def local_derivative_rank(shapes, edges):
+    """Exact rank of the joint swap-derivative map on a finite monomial list."""
+    cols=[{(i,p):a for i,e in enumerate(edges)
+           for p,a in local_swap_polynomial(s,e).items()} for s in shapes]
+    pivots={}
+    for col in cols:
+        v={k:F(a) for k,a in col.items()}
+        while v:
+            k=min(v);a=v[k]
+            if k not in pivots:
+                pivots[k]={p:b/a for p,b in v.items()}
+                break
+            for p,b in pivots[k].items():
+                v[p]=v.get(p,F(0))-a*b
+                if not v[p]:del v[p]
+    return len(pivots)
+
+
+def chirality_cell_oracle(A):
+    """Exact zero-wavevector one-stencil cell fit on the canonical 4x4 bilayer.
+
+    The local corrector is the sum over layers of a reflection-odd L-triad
+    chirality; the horizontal force is eta_j-eta_i, zero on other bonds.
+    Factorized transformed layers and grouped rung moments avoid enumerating
+    the full half-filled 32-bit sector. This is a finite cell objective,
+    not the exact nonzero-wavevector projected resolvent.
+    """
+    from collections import defaultdict
+    from math import lcm
+    if type(A) is not int or A<1:raise ValueError("integer aligned weight required")
+    m=16;size=1<<m
+    def bit(x,i):return (x>>i)&1
+    def at(r,c):return 4*(r%4)+(c%4)
+    edges=[(i,at(i//4,i%4+1)) for i in range(m)]+[(i,(i+4)%m) for i in range(m)]
+    nb=[[] for _ in range(m)]
+    for i,j in edges:nb[i].append(j);nb[j].append(i)
+    def flip(x,i):return sum(1-2*int(bit(x,i)==bit(x,j)) for j in nb[i])
+    masks=[]
+    for r in range(4):
+        for c in range(4):
+            a,b=at(r,c),at(r,c+1)
+            for d in (-1,1):
+                masks.append(((1<<a)|(1<<b)|(1<<at(r+d,c)),
+                              (1<<a)|(1<<b)|(1<<at(r+d,c+1))))
+    phi=[sum(int(x&p==p)-int(x&q==q) for p,q in masks) for x in range(size)]
+    if any(phi[x]!=-phi[(size-1)^x] for x in range(size)):
+        raise ArithmeticError("chirality must be particle-hole odd")
+    weights=[A**sum(bit(x,i)==bit(x,j) for i,j in edges) for x in range(size)]
+    counts=[0]*(m+1)
+    for x,w in enumerate(weights):counts[x.bit_count()]+=w
+    Z=sum(w*w for w in counts)
+    rates={d:F(A)**d/(1+F(A)**d) for d in range(-8,9,2)}
+    D=lcm(*(p.denominator for p in rates.values()))
+    rr={d:int(D*p) for d,p in rates.items()}
+    bare=cross=intra=0
+    groups=defaultdict(lambda:[0,0,0])
+    for x,w in enumerate(weights):
+        k=x.bit_count();cw=counts[k]*w
+        d0=flip(x,0);b0=bit(x,0)
+        for j in (1,4):
+            if b0==bit(x,j):continue
+            rate=rr[d0+flip(x,j)-2]
+            delta=phi[x^(1<<0)^(1<<j)]-phi[x]
+            h=bit(x,j)-b0 if j==1 else 0
+            bare+=cw*rate*h*h
+            cross+=cw*rate*h*delta
+            intra+=cw*rate*delta*delta
+        delta=phi[x^1]-phi[x]
+        row=groups[k,b0,d0]
+        row[0]+=w;row[1]+=w*delta;row[2]+=w*delta*delta
+    rung=0
+    for (k,b,d),(w,u,v) in groups.items():
+        for h in range(-4,5,2):
+            W,U,V=groups.get((k,b,h),(0,0,0))
+            rung+=rr[d+h]*(v*W+w*V-2*u*U)
+    j0,c,mi,mr=F(bare,Z*D),F(cross,Z*D),F(intra,Z*D),F(rung,2*Z*D)
+    M=mi+mr
+    if M<=0:raise ArithmeticError("degenerate chirality")
+    return j0,c,mi,mr,-c/M,j0-c*c/M
