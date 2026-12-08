@@ -1,9 +1,9 @@
 {
   "schema_version": "2.0.0",
   "projection_id": "MATH-CORE-EXTERNAL-SEMANTIC-CATALOG-001",
-  "catalog_release_id": "GCL-CATALOG-FOUR-PROVIDER-001",
-  "mathforge_commit": "dd228a0fed2ffa2a6c84a376f66b830a09068535",
-  "node_count": 18562,
+  "catalog_release_id": "GCL-CATALOG-FIVE-PROVIDER-001",
+  "mathforge_commit": "4f827dfde597e1d5636faa6e9159b396a52484d9",
+  "node_count": 18572,
   "node_ranges": [
     {
       "provider_id": "RM-AMPHORA-001",
@@ -153,6 +153,16 @@
       "first_catalog_id": "GCL-CAT-ANT-7EBDCC565CA98B54B18FE56CFFA310E4CDB4E3C76BAEF7864543220B60D9C9C2",
       "last_catalog_id": "GCL-CAT-ANT-82EEE986AD05A0322A2057ACA5846F2F74731C1000A4E9889CAA42618C2924A1",
       "node_count": 555,
+      "mode": "READ_ONLY_PROVENANCE_BOUND"
+    },
+    {
+      "provider_id": "COGENTIC-26",
+      "snapshot_id": "COGENTIC-3F540F42",
+      "artifact_path": "catalog/entries/cogentic-00000.jsonl",
+      "artifact_sha256": "a91c413a95981115719b97af59b8022de5e72f5ccb7e6862f161afb9993c3a8e",
+      "first_catalog_id": "GCL-CAT-COG-4176B8051D87F34128A75B30E4759A57C960481D86C60195E9BAD2BBCDC72133",
+      "last_catalog_id": "GCL-CAT-COG-DB769485EE92FB53252807DB1324B989A23B795A4496EA6008796E56B52FDCDE",
+      "node_count": 10,
       "mode": "READ_ONLY_PROVENANCE_BOUND"
     }
   ],

@@ -78,6 +78,10 @@ def build(forge: Path, forge_commit: str, public_path: Path, projection_path: Pa
                     and entry["representations"]["normalization_method"] == "verbatim manuscript-title whitespace normalization v1"):
                 # This admitted source is manuscript TITLE metadata, not paper text.
                 title = entry["representations"]["original"]
+            elif (entry["provider_id"] == "COGENTIC-26"
+                    and entry["statement_kind"] == "other"
+                    and entry["representations"]["normalization_method"] == "source directory label metadata; not theorem text or manuscript title"):
+                title = entry["representations"]["original"]
             else:
                 title = entry.get("formal_language", {}).get("declaration_name", entry["catalog_id"])
             warning = "Metadata only; source text is withheld under the entry's redistribution disposition."
