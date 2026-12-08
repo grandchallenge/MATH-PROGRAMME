@@ -391,3 +391,124 @@ At A=1 the exact cross term is zero, as required for the gradient exclusion proc
 
 The first local replay found one inline mathematical delimiter spacing defect, repaired without changing mathematical content. Corrected ten-test replay, source gate and exact finite sweep capture e3c5af621f7a4ad1b3b0443282b64960. The symbolic rank fixture uses every monomial shape on a two-cell bilayer support: omitting rungs leaves two independent singleton count directions, adding rungs leaves exactly one; the isolated-particle derivatives vanish exactly. These fixtures check the local algebra, not independent certification of the general asymptotic argument.
 
+
+## 10. WP58 continuation: canonical density fluctuation law and collective current decoupling
+
+Internal analytical candidate at protected starting revision 64e8950c2f8b3f649160d73e7d4c0fc6743e0ae3, with Section 9 admitted via PR #4214. Remain in the actual physical current-replacement problem. We prove joint static Gaussian limits of standardized fixed nonzero density waves and use the microscopic jump form to exclude a new class of collective residual witnesses. This is not a dynamical CLT, a proof of a Gaussian process, or completeness of the local correctors.
+
+### Exact canonical conditioning in Fourier space
+
+Use the physical model and fixed $A\ge1024$ of Sections 1 and 9. Let $\mu_n$ be the unconditioned one-layer periodic transformed Ising law, $N=\sum_i u_i$ its up count, and let $Y_n$ be the vector of one-layer Fourier sums with any fixed finite set of orthonormal real nonzero sine/cosine weights. The wavevectors are fixed integers as $n$ grows, and the modes are distinct for sufficiently large $n$. Each weight is bounded in absolute value by $C/n$. Let $b_0=1/n$ be the normalized constant weight.
+
+The canonical law of the two transformed layers is the product law conditioned on equal counts. The physical cell density vector is $F_n=Y_n^{(1)}-Y_n^{(2)}$. The collision probability is $c_n=\sum_j\mu_n(N=j)^2$; WP57 gives $nc_n\ge c_*>0$ (here $c_*$ denotes the collision lower constant, not the motif constant of Section 3). Define the one-layer characteristic function
+
+$$
+\varphi_n(t,\theta)=\mathbb E_{\mu_n}\exp(i tN+i\theta\cdot Y_n).
+$$
+
+The integer count indicator is exactly its Fourier integral on $[-\pi,\pi]$. Independence of the two layers before conditioning gives
+
+$$
+\mathbb E_{\pi_n}e^{i\theta\cdot F_n}
+=\frac{\int_{-\pi}^{\pi}|\varphi_n(t,\theta)|^2dt}
+{\int_{-\pi}^{\pi}|\varphi_n(t,0)|^2dt}.
+$$
+
+Both numerator and denominator use the actual one-layer Gibbs law, not independent sites. The squared modulus is crucial: the same real Fourier test is applied with opposite signs to the two transformed layers.
+
+### Joint low-wavevector CLT in the short gas
+
+Use precisely WP57 Sections 2–4: the probability of a long contour under $\mu_n$ is at most $3n^2 2^{-n}$; conditional on no long contour the law is the oriented short-gas spin field multiplied by an independent fair sign. In the oriented field let $p_n=\mathbb E u_i^o$, $X_i=u_i^o-p_n$, and $C_n(h)=\mathbb E X_0X_h$. The stated two-copy bound gives uniform exponential summability of $C_n(h)$ and its first distance moment on the torus. Define
+
+$$
+s_n=\sum_h C_n(h)=\mathrm{Var}\left(\frac{1}{n}\sum_i X_i\right).
+$$
+
+This is nonnegative and uniformly bounded. Along any subsequence on which $s_n\to s$, the covariance matrix of the centered constant weight and the fixed nonzero orthonormal Fourier weights tends to $sI$. Indeed for weights $b_j,b_l$ its entry is $\sum_h C_n(h)\sum_i b_j(i)b_l(i+h)$. The difference of the inner sum from $\delta_{jl}$ is bounded by $C\,\mathrm{dist}(0,h)/n$ using the fixed-wavevector translation difference in Euclidean norm; summability gives error $O(1/n)$.
+
+Here is an explicit CLT argument, so that summable two-point correlations alone are not being assumed sufficient. For fixed real $u,\theta$, form the centered sum $S_n=\sum_i [u b_0(i)+\sum_j\theta_j b_j(i)]X_i$. Partition the torus into disjoint square interiors of side $\lfloor n^{1/3}\rfloor$, with intervening gaps of width $\lceil K\log n\rceil$ and a gap across the periodic seam. The omitted area fraction tends to zero, so the omitted sum has variance tending to zero by the uniform covariance row bound and the $C/n$ weights. For each interior, its centered sum is bounded in absolute value by $C n^{-1/3}$. The characteristic function of all interiors differs from the product of their individual characteristic functions by at most $C n^2 q^{\lceil K\log n\rceil}$ with $q=19/20$: telescope one interior at a time and apply WP57's covariance estimate to the exponential of that interior sum and the product of exponentials of the preceding interiors, each bounded by one (split into real and imaginary parts). Choose fixed $K$ large enough that this tends to zero. The difference between the variance of the total interior sum and the sum of interior variances tends to zero by the summable covariance tail at the gap distance and the normalized weights (each pair in different interiors is separated by the gap). The independent-interior product converges to the Gaussian characteristic function: use the centered Taylor expansion of each exponential, with summed third-order remainder bounded by the maximum absolute interior sum times the bounded sum of interior variances; the sum of squared individual variances also tends to zero. This proves, including the case $s=0$,
+
+$$
+\mathbb E_o\exp\left(i\frac{u}{n}(N^o-p_n n^2)+i\theta\cdot Y_n^o\right)
+\longrightarrow \exp[-s(u^2+|\theta|^2)/2].
+$$
+
+The proof uses the arbitrary-separated-set WP57 covariance bound, not only its two-point specialization. No limit of $p_n$ or $s_n$ is presumed.
+
+### The exact count constraint does not destroy the nonzero-wavevector limit
+
+For fixed $u,\theta$, write $t=u/n$ and restore the two short-gas orientations and the long-event error. The complemented short field has count $n^2-N^o$ and Fourier vector $-Y_n^o$. The preceding CLT yields, along the chosen subsequence,
+
+$$
+\varphi_n(u/n,\theta)
+=e^{i u n/2}\cos[u n(p_n-1/2)]e^{-s(u^2+|\theta|^2)/2}+o(1).
+$$
+
+The phases can oscillate with $n$; no convergence of the phase factor is asserted. Comparing with the same expansion at $\theta=0$, we get pointwise convergence to zero of the difference
+
+$$
+|\varphi_n(u/n,\theta)|^2-e^{-s|\theta|^2}|\varphi_n(u/n,0)|^2.
+$$
+
+To integrate this difference over the expanding domain, use the FULL periodic Gibbs law rather than the short-gas conditioning. Given one checkerboard class, the other consists of independent bits with success probabilities in $[c,1-c]$, $c=(1+A^4)^{-1}$. Each independent factor has argument $t+\sum_j\theta_j b_j(i)$, whose perturbation of $t$ is at most $C_\theta/n$. For $|u|\ge 2C_\theta$ and $|u|\le\pi n$, its distance to $2\pi\mathbb Z$ is at least $|u|/(2n)$ by the circle triangle inequality. The Bernoulli characteristic modulus bound used in WP57 and $\sin(d/2)\ge d/\pi$ for circle distance $d\le\pi$ give a uniform integrable Gaussian tail $|\varphi_n(u/n,\theta)|\le\exp(-\kappa_A u^2)$ for such $u$, with some $\kappa_A>0$. On the remaining bounded interval use modulus at most one. This argument does not condition the checkerboard law on phase orientation. Extend both squared moduli by zero outside $[-\pi n,\pi n]$. Dominated convergence of their difference, together with $\int_{-\pi n}^{\pi n}|\varphi_n(u/n,0)|^2du=2\pi n c_n\ge 2\pi c_*$, gives
+
+$$
+F_n\ \Rightarrow\ \mathcal N(0,2s I)
+$$
+
+along the subsequence. WP57 supplies a uniform fourth moment and a positive lower variance for every fixed nonzero Fourier weight (WP53's checkerboard cancellation holds for the fixed low-wavevector band at sufficiently large $n$). Thus the physical susceptibility $\chi_{n,j}=\mathbb E F_{n,j}^2$ converges to $2s$ on that subsequence and $2s\ge v>0$. The fourth moment justifies passing the second moment through weak convergence. Define $Z_{n,j}=F_{n,j}/\sqrt{\chi_{n,j}}$. Since every subsequence admits a further subsequence with convergent $s_n$, the standardized vector obeys the full-sequence limit
+
+$$
+\boxed{(Z_{n,1},\ldots,Z_{n,d})\Rightarrow\mathcal N(0,I_d).}
+$$
+
+The proof gives common subsequential susceptibility limits but not uniqueness of the unstandardized susceptibility limit. It is a static canonical equilibrium result, with no path Gaussianity or dynamical closure assumed.
+
+### Local physical jump averages concentrate despite the canonical constraint
+
+We need one additional estimate to relate the Gaussian equilibrium law to the actual generator. A local observable below is allowed to depend on both physical layers. Consider an average of at most $C n^2$ uniformly bounded translates of fixed-support cylinder functions, with deterministic coefficients of size at most $C/n^2$; functions and coefficients may depend on $n$ and position subject to these uniform bounds. Require each local function to be invariant under simultaneous physical particle-hole reversal. Such averages $V_n$ satisfy
+
+$$
+\mathbb E_{\pi_n}|V_n-\mathbb E_{\pi_n}V_n|^2=O(n^{-1}).
+$$
+
+Proof: in the unconditioned product measure the two-layer long-event probability is exponentially small. The short-gas plus orientation has $p_n\ge3/4$: a site reversed relative to the all-plus field requires at least one polymer fill covering it, and WP57's count of such polymers bounds the probability by $81\sum_{\ell\ge4}(\ell+1)^2(16/A)^\ell<1/4$. For the last inequality one may use $(\ell+1)^2\le4^\ell$ and sum a geometric series at $64/A\le1/16$; nonempty even connected polymers have at least four edges. In opposite orientations the two layer counts have means separated by at least $n^2/2$ and variance of their difference $O(n^2)$ by WP57's oriented covariance row estimate. Chebyshev bounds the unconditioned probability of count collision in opposite short orientations by $O(n^{-2})$. Division by the canonical collision probability makes the probability of these opposite orientations $O(n^{-1})$, and the conditional long-event probability remains exponentially small. The two same-orientation short product laws have identical means of every simultaneous physical particle-hole invariant function, since physical reversal complements both transformed layers. In each such product law the covariance of two fixed-support local functions has an exponential distance envelope, by conditioning on one layer and applying WP57's two-copy bound in each layer as in Section 9. Summing over pairs with the indicated deterministic coefficient bounds gives variance $O(n^{-2})$ about the common same-orientation product mean. The canonical expectation of its nonnegative squared deviation restricted to these good orientations is at most this unconditioned expectation divided by $c_n$, hence $O(n^{-1})$. The other events contribute at most a uniform constant times their $O(n^{-1})$ probability. Minimizing squared deviation at the actual canonical mean proves the assertion. This is a concentration estimate for local jump averages, not canonical mixing of arbitrary observables.
+
+### Collective density functions cannot witness a remaining fixed-rate current
+
+Work in the real first-cosine sector and retain the fixed linear band and optional odd phase of Section 1. Include all its density waves, and any further fixed finite set of nonzero Fourier waves, in the standardized vector $\mathbf Z_n$. Let $Z=Z_{n,1}$ be the target. Take any fixed bounded real $C^2$ function $h$ of this vector with bounded first and second derivatives, and put $f_n=Qh(\mathbf Z_n)$.
+
+For a fixed support take a physical cell correction $g_n$ of Section 9, with bounded local coefficients, in the real cosine target symmetry sector (layer-even, particle-hole odd, and reflection-even in the target coordinate). This includes the fixed-support exact Galerkin minimizer on a symmetry-invariant stencil space: symmetry projection cannot worsen the strictly convex objective, because the target has these symmetries and the generator, equilibrium and retained projection commute with them. A local representative can be symmetrized under particle-hole and layer exchange before its spatial sum; reflected translated representatives remain fixed-support after enlarging that support by a fixed amount. Also allow $g_n=0$. Let $W_n=Z+g_n$ and $r_n=Q L W_n+zg_n$. Section 9 gives $\|g_n\|\to0$ and bounded energy. Its unprojected spatial-sum form has coefficients of order $1/n^2$; each physical swap changes that sum by at most $C/n^2$. The subtracted retained density component has coefficient $O(n^{-1/2})$ by Section 9's static bound (only the target cosine survives the symmetries), so its jump is also $O(n^{-2})$. The same jump bound holds for every standardized fixed density wave by its Fourier derivative and susceptibility floor.
+
+The exact reversible Dirichlet form and Taylor expansion give
+
+$$
+\langle LW_n,h(\mathbf Z_n)\rangle
+=\sum_j\mathbb E_{\pi_n}[\Gamma_{n,j}\,\partial_j h(\mathbf Z_n)]+O(n^{-2}),
+\quad
+\Gamma_{n,j}=\frac{n^2}{2}\sum_e c_e\,\Delta_e W_n\,\Delta_e Z_{n,j}.
+$$
+
+There are $5n^2$ bonds, and the Taylor remainder in a jump of $h$ is $O(n^{-4})$, so its product with the jump of $W_n$ gives the stated error after scaling. Each bracket $\Gamma_{n,j}$ is a local physical jump average of the preceding type: its summands have coefficients of size $O(n^{-2})$, fixed support and bounded local factors, and are particle-hole even (both jumps reverse sign, the rate is invariant). The preceding concentration estimate and bounded derivatives permit replacing $\Gamma_{n,j}$ in this expectation by its mean with error $O(n^{-1/2})$. Its mean is exactly $\langle LW_n,Z_{n,j}\rangle$. Translation and reflection symmetries force this mean to vanish except at the target cosine. Set $d_n=\langle LW_n,Z\rangle$, bounded by the energy bounds (no limit or positivity of this cross coefficient required). Thus
+
+$$
+\langle LW_n,h(\mathbf Z_n)\rangle
+=d_n\,\mathbb E_{\pi_n}\partial_1h(\mathbf Z_n)+o(1).
+$$
+
+The projection onto the retained space subtracts precisely $d_n\,\mathbb E_{\pi_n} Z h(\mathbf Z_n)$ in this pairing; the constant, other waves and odd phase have zero coupling by symmetry. The mass term $z\langle g_n,f_n\rangle$ vanishes since $\|g_n\|\to0$. Combining the results,
+
+$$
+\langle r_n,f_n\rangle
+=d_n\left(\mathbb E_{\pi_n}\partial_1h(\mathbf Z_n)-
+\mathbb E_{\pi_n} Z h(\mathbf Z_n)\right)+o(1)\longrightarrow0.
+$$
+
+The final convergence follows from the joint static Gaussian limit: the derivative is bounded continuous, and the second expectation converges by uniform integrability from the bounded second moment of $Z$ and bounded $h$. Gaussian integration by parts equates their limits. The test has bounded norm and bounded diffusive energy: its jump is $O(n^{-2})$ by the Lipschitz bound, and the subtracted fixed linear modes have bounded energy. The odd phase projection vanishes because the density vector is layer-even. For any fixed $h$ whose projected Gaussian variance is positive, $\|f_n\|$ is bounded away from zero (joint convergence and second-moment uniform integrability give convergence of all fixed retained projection coefficients); normalization therefore preserves the vanishing pairing.
+
+This proves a genuine collective exclusion beyond Section 9: smooth bounded nonlinear functions of any fixed finite density-wave collection, projected off the retained linear band, cannot give a nonvanishing bounded-energy dual pairing with the bare residual or the residual of a bounded-coefficient fixed-support symmetry-compatible cell correction. For example a nondegenerate density-cubic-type witness can be tested with a smooth bounded truncation, but unbounded polynomial observables are not automatically covered without additional uniform jump and moment estimates.
+
+### Boundary of the result
+
+The proof concerns pairings with a specified family of physical observables, not spectral projections of these observables under $B$. It does not rule out a collective eigenfunction involving growing wavevector bands, phase geometry or other microscopic information, nor an observable obtained by evolving a density function for a macroscopic time. It also does not assert the result uniformly over support growing with $n$ or for the growing-time corrector of Section 8. In particular weak decoupling against fixed smooth density tests cannot be used to infer the inverse-energy norm convergence. The missing step remains a dynamical approximation of the full bounded-energy current-coupled test class by an adequately controlled family, or a constructive witness outside these exclusions. The new static CLT and jump concentration are derived here from the existing WP57 contour and canonical bounds; no novelty or independent certification claim.
+
