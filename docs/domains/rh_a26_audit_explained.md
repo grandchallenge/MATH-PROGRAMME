@@ -18,6 +18,25 @@ hide:
 
 **Start here:** [Why the proof works — four illustrated plates](rh_a26_why_the_proof_works.md). A reader-first account of the submitted proof, from independent arithmetic information to the exclusion of zeros.
 
+## Editorial standard and current boundary
+
+The public guide and this audit serve different purposes. The guide follows mathematical dependency, with motivating examples before abstract constructions. The audit preserves the precise hypotheses, proofs, limitations, source identities and verification evidence.
+
+**RH-A26 editorial standard (8 December 2026).** For future additions to the guide:
+
+1. Begin with the question that necessitates a construction, then state its mathematical role.
+2. Introduce definitions before use, and give the simplest illuminating exact example or counterexample. Clearly separate examples from proofs of the actual setting.
+3. Explain what each material hypothesis prevents. Identify the key mechanism of the proof, not just the operations performed.
+4. State the result with its scope, then connect it to the next mathematical obligation. Integrate it into the appropriate dependency chapter rather than append a chronological progress report.
+5. Distinguish local normalization, independence, collective coverage and uniform estimates. Never replace a stronger requirement by a weaker illustrative one.
+6. Keep source and admission receipts in the audit; link to precise derivations from the guide. Preserve deep links, mathematics, diagrams and claim boundaries when reorganizing.
+
+Editorial review checks these requirements alongside mathematical rendering, terminology and scope. It does not replace specialist review or alter certification authority.
+
+**Current reconstruction, 8 December 2026:** The conventional local coefficient, nonvanishing, Bessel packet and reproduced-space uniqueness chain is reconstructed in the specified large-gap setting. Arithmetic reduction, the folded seed, global Hilbert-space inclusion and exact orbital Gram expansion are reconstructed under their specified witnesses. The normalized identity contribution and absolute convergence of the remaining orbital series are established in the supplied Full/TypedRed setting. See [Forge #702](https://github.com/grandchallenge/MATHFORGE/pull/702), [#708](https://github.com/grandchallenge/MATHFORGE/pull/708), [#709](https://github.com/grandchallenge/MATHFORGE/pull/709), [#716](https://github.com/grandchallenge/MATHFORGE/pull/716) and [#718](https://github.com/grandchallenge/MATHFORGE/pull/718). Nonrelevant orbital vanishing, uniform remainder and family bounds, the outstanding arithmetic mass and moment comparisons, the genuine global family construction and complete simultaneous-window production remain open reconstruction obligations. FullExists is not established by the conditional orbital argument.
+
+The original Lemma K dependency closure (27,910 modules), joined target and separate target kernel replay are documented in [Forge #661](https://github.com/grandchallenge/MATHFORGE/pull/661). This is target-level verification, not full RH/GRH kernel verification. The downstream headline dependency trace and bounded conventional reconstructions are distinct evidence classes. No independent certification of RH or Dirichlet GRH is claimed here. The opening dated warning is a historical checkpoint; the present boundary is also recorded at the end of this dossier.
+
 ## 1. The question
 
 The Riemann Hypothesis concerns the hidden regularity of prime numbers. It asserts that every *nontrivial* zero of the analytically continued Riemann zeta function has real part one-half:
