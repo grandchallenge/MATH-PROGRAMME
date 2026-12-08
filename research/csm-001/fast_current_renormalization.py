@@ -178,3 +178,57 @@ def chirality_cell_oracle(A):
     M=mi+mr
     if M<=0:raise ArithmeticError("degenerate chirality")
     return j0,c,mi,mr,-c/M,j0-c*c/M
+
+
+def canonical_collective_oracle(A):
+    """Exact 4x4 canonical characteristic and cubic jump-form checks.
+
+    Y is the integer first axial cosine sum of one transformed layer;
+    F=Y1-Y2. H is the full microscopic bilayer positive generator.
+    Rungs have zero jump on F, so their contribution to this specific
+    Dirichlet pairing vanishes (not their contribution to current evolution).
+    """
+    from math import lcm
+    if type(A) is not int or A<1:raise ValueError("integer aligned weight required")
+    m=16
+    b=[(1,0,-1,0)[i%4] for i in range(m)]
+    edges=[(i,4*(i//4)+(i+1)%4) for i in range(m)]
+    edges += [(i,(i+4)%m) for i in range(m)]
+    nb=[[] for _ in range(m)]
+    for i,j in edges:
+        nb[i].append(j);nb[j].append(i)
+    rates={d:F(A)**d/(1+F(A)**d) for d in range(-8,9,2)}
+    D=lcm(*(p.denominator for p in rates.values()))
+    rr={d:int(D*p) for d,p in rates.items()}
+    # count, Y^2, Y^4, Y*HY, Y^3*HY, 2Gamma, 2Gamma*Y^2,
+    # even and odd Y counts; HY and 2Gamma scaled by D.
+    rows=[[0]*9 for _ in range(m+1)]
+    def bit(x,i):return (x>>i)&1
+    for x in range(1<<m):
+        bits=[bit(x,i) for i in range(m)]
+        w=A**sum(bits[i]==bits[j] for i,j in edges)
+        y=sum(v*h for v,h in zip(b,bits))
+        flips=[sum(1-2*int(bits[i]==bits[j]) for j in nb[i]) for i in range(m)]
+        hy=activity=0
+        for i,j in edges[:m]:
+            if bits[i]==bits[j]:continue
+            rate=rr[flips[i]+flips[j]-2]
+            hy+=rate*(b[i]-b[j])*(bits[i]-bits[j])
+            activity+=rate
+        row=rows[x.bit_count()]
+        vals=(1,y*y,y**4,y*hy,y**3*hy,activity,activity*y*y)
+        for i,v in enumerate(vals):row[i]+=w*v
+        row[7+(y%2)]+=w
+    Z=sum(w*w for w,*_ in rows)
+    second=F(sum(2*w*y2 for w,y2,*_ in rows),Z)
+    fourth=F(sum(2*w*y4+6*y2*y2 for w,y2,y4,*_ in rows),Z)
+    energy=F(sum(2*w*c1 for w,y2,y4,c1,*_ in rows),Z*D)
+    cubic=F(sum(2*w*c3+6*c1*y2 for w,y2,y4,c1,c3,*_ in rows),Z*D)
+    gamma_y2=F(sum(w*gy2+g*y2 for w,y2,y4,c1,c3,g,gy2,*_ in rows),Z*D)
+    fourth_jump=F(sum(2*w*g for w,y2,y4,c1,c3,g,*_ in rows),Z*D)
+    # Squared conditional characteristic at theta=pi (Y integer),
+    # versus direct count-equal parity pairing.
+    char_sq=F(sum((ev-od)**2 for *_,ev,od in rows),Z)
+    char_pairs=F(sum(ev*ev+od*od-2*ev*od for *_,ev,od in rows),Z)
+    return (second,fourth,energy,cubic,gamma_y2,fourth_jump,
+            char_sq,char_pairs,cubic-energy*fourth/second)
