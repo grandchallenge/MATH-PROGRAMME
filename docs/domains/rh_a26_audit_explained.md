@@ -2797,7 +2797,47 @@ the unique meeting diagonal block equals $I$ and all other blocks vanish. Only f
 
 **Mixed words.** Conjugation by the unitriangular identity carrier preserves the simple-root character, since the first superdiagonal is additive under unitriangular multiplication. On the isotropic orthogonal quotient it induces a unitary identification of positive complements. The transported compact product representation differs from the prescribed representation for the other word only by inner conjugations. The source letter injection, positive letter separation and common base parameter imply distinct compact highest weights. There is no nonzero intertwiner, so the mixed compact rank-one average vanishes. This proves IdCellOffC with FundExists and OOIntAll retained. For infinite unipotent fibre mass, orbital norm integrability forces the product of vector norms to vanish almost everywhere for the quotient measure.
 
-**Present mathematical boundary:** `RH_A26_ORBITAL_SLAB_REGROUPING_AND_UNIFORM_BOUNDS_OPEN`. Identity-cell normalization and conditional mixed-word vanishing reconstructed in the supplied Full scope. Next establish slab regrouping, KExpansion, OOIntAll, amplitude invariance and the uniform nonidentity remainder. No independent replay or certification claimed.
+
+## 75. Exact orbital regrouping and absolute convergence
+
+The [source-locked reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/718) works in the supplied Full, TypedRed, FoldOK and InHH setting. It compares 49 locked archive members. It does not construct Full, replay the original Lean source, or independently certify the theorem.
+
+For a column with finite representative $a_\rho$, the supported quotient is partitioned into slabs $\Omega_\rho\times a_\rho K_2$. Rational unipotent density and the column decomposition give coverage; LevelDec and NeatKu give uniqueness. Exact Borel fundamental domains exist for the discrete rational lattice groups, without requiring finite covolume. Product Haar integration then disintegrates the mixed unfolded form with the factor $\mathrm{vol}(K_2)$.
+
+Let $\Phi_T$ be the seed and $B_T$ its absolute Poincare series. The earlier nonnegative unfolding and square-integrability results imply
+
+$$
+\int_{S\backslash G(\mathbb A)}|\Phi_T|B_{T'}
+=\int_{\Gamma\backslash G(\mathbb A)}B_T B_{T'}<\infty.
+$$
+
+This gives integrability on every supported slab. For a general arithmetic carrier $\gamma$, lattice transport puts its finite comparison element in the integral stabilizer with the normal flag congruences. The split weight quotient has the typed finite Levi action. Lifting an inverse Levi element to an integral isometry on the split complement, with inverse adjoint on the paired component, corrects the comparison into $K_2$. Consequently the carrier has support at the base source column even when it does not meet a given pair of columns.
+
+The normal character is multiplicative on the integral normal-flag subgroup. For an element of the orbital stabilizer, the two finite conjugate comparisons have equal normal character; the rational product identities then give equal real unipotent characters. The rank-one integrand is invariant under the orbital stabilizer. Exact fundamental-domain comparison gives domain independence; left and right unipotent changes of carrier alter the real operator and finite character by inverse phases.
+
+For absolute convergence, choose finitely many column coordinate functionals. Their absolute values dominate the two vector norms on the supported points. For each fixed source row, unfold the orbital norm integrals back to its column domain. The resulting rational transporter map has finite fibres, bounded by a finite sum over pairs of target rows. Indeed the transporter quotient acts on the positive definite projected lattice in the orthogonal quotient of the isotropic flag. That lattice has finite isometry group; the kernel is the lattice unipotent subgroup. The two transporter keys coincide only when both the term class and the unipotent coset coincide.
+
+Tonelli and the slab majorant now give
+
+$$
+\sum_t\int_{\Omega_t}
+\|W(y)\|\|W'(\gamma_t^{-1}y)\|\,dy<\infty.
+$$
+
+The bound is for the fixed supplied data, not uniform in the varying arithmetic parameters. Since the rank-one operator has norm equal to the product of vector norms, the orbital operators are Bochner integrable and absolutely summable. Finite block and row dimensions give the two absolute series required by AbsConvT.
+
+For fixed column representatives $a,a'$, meeting carriers satisfy $a^{-1}\gamma_f a'\in K_2$. Their right stabilizer classes identify, by inversion, with the contributing left rational cosets. The source lattice unipotent action partitions these classes into the actual meeting GRel terms, with stabilizer $N_\Lambda\cap\gamma N'_{\Lambda'}\gamma^{-1}$. Integrating over the translates of the column domain recovers the orbital domains. This justifies the complex regrouping by the absolute integrability already proved.
+
+With the inner product conjugate-linear in its first variable, the inverse finite character of the second seed agrees with the first-slot conjugation of the character-weighted orbital block. Summation over the finite column sets therefore gives the source KExpansion identity
+
+$$
+K_{\rm form}(T,T')=
+\left\langle\left(\sum_t A_t\right)v_{T'},v_T\right\rangle.
+$$
+
+Combining with the identity-cell calculation identifies the assembled normalized Gram matrix as $K=I+E$. This is an equality of the actual Gram form, not a formal proposed decomposition. Nonrelevant vanishing and the uniform operator-norm estimate on the remaining terms are still open in the reconstruction.
+
+**Present mathematical boundary:** RH_A26_NONRELEVANT_VANISHING_AND_UNIFORM_REMAINDER_OPEN.
 
 
 

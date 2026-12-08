@@ -719,6 +719,22 @@ Exactly one identity term meets each diagonal column, and its character phases c
 
 This is an exact identity-cell calculation, not yet a bound on the other cells or an assertion about the full Gram matrix. See [MATHFORGE #716](https://github.com/grandchallenge/MATHFORGE/pull/716).
 
+#### How the orbit sum becomes the actual Gram matrix
+
+The identity-cell calculation matters only if the orbital operators really add up to the Gram operator of the constructed vectors. The next reconstruction closes that logical gap.
+
+The first step partitions the supported adelic quotient into column slabs. A second partition, now by rational unipotent orbits, unfolds each meeting term onto its own real fundamental domain. The arithmetic of the finite level ensures that the character phases agree under changes of representative.
+
+To justify the rearrangement, one also needs control of the terms that do not meet a particular column pair. A finite family of column coordinate functionals dominates the norm of each Bessel vector. The rational transporter map has bounded fibres for the fixed row system, because the induced isometry group of a positive definite lattice is finite. Together with square integrability this gives an absolutely convergent operator sum.
+
+Thus the normalized Gram operator is genuinely
+
+$$
+K=I+E,\qquad E=\sum_{t\ {\rm nonidentity}} A_t.
+$$
+
+The identity term is exact, and the remaining sum converges. What has not yet been established is the uniform smallness of the remainder required for positive definiteness. See [the orbital expansion reconstruction](https://github.com/grandchallenge/MATHFORGE/pull/718).
+
 ### C. Turn missing directions into a bound on growth
 
 ![Supporting plate C: count weak directions at each threshold and integrate](../assets/rh-a26-bridge-c.svg)
