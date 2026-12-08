@@ -710,6 +710,56 @@ It tends to zero as physical volume grows. Any uniform gap argument also applyin
 
 **Trust quartet:** commutator identity, loop incidence, coverage bound, horizontal projector formula and Gaussian dispersion proved; 128 rational quaternion forms, five exact loop incidence counts, 32 projector and 32 coverage controls replayed on the exact candidate, with five floating dispersion checks; actual physical-scale frustration, rare-region control, quantum energy bridge, phase and gap open; independent verification required before certification.
 
+## A diagnostic correction: thin-loop frustration is not infrared coercivity (December 7, 2026)
+
+!!! info "Result status: actual stationary Wilson estimates, not a mass-gap proof"
+    **Conditional on:** the finite fundamental SU(2) stationary chart and square loops of side $k$ with spatial period at least $2k$. **Strongest claim:** at fixed physical contour length and logarithmic running, the two thin loop holonomies approach independent Haar, and their centered commutator loses its low physical-energy spectral weight. **Not claimed:** renormalized holonomy convergence, a gap on all physical states, phase correspondence, or independent certification. **Evidence:** [protected proof and exact-candidate replay](https://github.com/grandchallenge/MATHSOLVE/blob/34becc5317a48238852c3faa85980a2382c2d02e/work_packages/YM_D003_WILSON_THIN_LOOP_SPECTRAL_CONTROL.md).
+
+### Conditional microscopic randomness accumulates along a thin loop
+
+Choose the xy and xz squares of side $k$ at a common vertex. Their opposite x-directed sides each contain $k$ exclusive links. No two selected links share a spatial plaquette. Conditional on the two full neighboring slices and every other midpoint link, their law factors exactly into the six-staple Haar tilts. Each factor is a translate of the central density
+
+$$
+p_t(q)=\frac{e^{tq_0}}{Z_1(t)},\qquad
+t\le6\beta,\qquad Z_1(t)=2I_1(t)/t.
+$$
+
+In the irreducible representation of dimension $d$, its Fourier scalar is $I_d(t)/I_1(t)$, by the SU(2) character integral. The integer-order Bessel ratios decrease with order: the ratio $I_{j+1}/I_j$ equals the mean of $x$ under the positive density proportional to $e^{tx}(1-x^2)^{j-1/2}$, by integration by parts. Thus the largest nonconstant Fourier scalar is at most $I_2/I_1$. The tilted Haar radial integral bounds its defect from one below by $c/(1+t)$. The squared Haar L2 density norm is $Z_1(2t)/Z_1(t)^2$, at most $C(1+t)^{3/2}$ by the same radial estimates.
+
+Multiplication by fixed group elements preserves Haar L2 norms, and convolution of the selected independent factors contracts the centered density norm. The resulting single-loop density differs from Haar in L2 by at most
+
+$$
+\epsilon=C(1+\beta)^{3/4}e^{-c(k-1)/(1+\beta)}.
+$$
+
+The pair's joint density differs from Haar product in L1 by at most $2\epsilon$. These bounds are uniform in the conditioned environment, including frustration and endpoint values. They therefore also hold after averaging the remaining midpoint links or conditioning only on the previous full slice. At $ka\to L>0$ and $\beta=O(\log(1/a))$, the error vanishes faster than any power of the mesh. This is related to the established length-dependent ultraviolet divergence of thin Wilson lines; see [Monahan](https://doi.org/10.1103/PhysRevD.97.054507). The present estimate uses the actual conditional Wilson kernel rather than perturbation theory.
+
+### Raw holonomy incompatibility has abundant coverage, but is spectrally fast
+
+For $J=2|u\times v|^2$ with independent Haar quaternions, the imaginary squared norms have first and second moments $3/4$ and $5/8$, and the angle cosine of the two axes is uniform on [-1,1]. Thus the Haar mean of $J$ is $3/4$, its second moment is $5/6$, and its variance is $13/48$. The stationary Wilson moments approach these constants.
+
+On each prescribed cube of $k^3$ sites, partition the basepoints into $k^2$ groups of size $k$: hold x fixed, take y through the block and choose z by a cyclic offset of y. Within a group, the exclusive opposite sides are disjoint and no two selected links share a spatial plaquette. Conditional on the rest and both adjacent slices, its $k$ loop pairs are independent. For sufficiently small error, each has mean deficit at least $1/2$ and hence probability at least $1/8$ of deficit at least $1/4$, since $0\le J\le2$. Hoeffding's inequality and a union bound over groups give
+
+$$
+\Pr(\#\{x\in B:J_x\ge1/4\}<k^3/16)\le k^2e^{-k/128}.
+$$
+
+This verifies the preceding geometric coverage hypothesis with high probability for each prescribed block, not simultaneously at arbitrary spatial volume. It controls the connection Laplacian, not the physical Hamiltonian.
+
+To test physical relevance, center $f=J-\mathbb E_\pi J$. Its stationary squared norm tends to $13/48$. The uniform conditional Haar bound implies $\|Kf\|_2=O(\epsilon)$, using prediction from the previous full slice. Let $H_a=-(1/a)\log K$ be the normalized physical energy generator in this chart. For its spectral projection onto energies from zero to $M$,
+
+$$
+\|E_{[0,M]}f\|^2\le e^{2aM}\|Kf\|^2.
+$$
+
+For each fixed finite physical energy threshold this tends to zero, although the original variance does not vanish. Thus the raw commutator's nontrivial fluctuations have vanishing low-energy spectral weight. A thin loop can exhibit almost maximal random noncommutativity from ultraviolet perimeter fluctuations alone. It cannot, by that fact alone, establish dynamically generated infrared mass. The conclusion does not exclude slow physical modes with negligible overlap with this bounded raw observable.
+
+### Revised geometric target
+
+We should now require a physically resolved geometric observable, not just a contour of fixed length assembled from bare links. Gauge-covariant smoothing at a fixed physical radius is one candidate; properly renormalized extended observables are another, but scalar renormalization need not preserve group-valued holonomies. Neither has yet been matched to the reviewed phase. A new geometric comparison and an actual physical-energy identity are required on the same resolved variables. In particular the weighted orbit-curvature approach depends on the ground-state weight, as in [Mondal](https://doi.org/10.1007/JHEP12(2023)191); unweighted connection coercivity is not enough.
+
+**Trust quartet:** proved uniform conditional Fourier contraction, raw joint Haar limit, Haar moments, block coverage and physical spectral exclusion; checked six lattice geometries, exact moments and coverage constants, and 180 floating Bessel order controls; open resolved geometry, a physical coercivity mechanism, phase correspondence and mass gap; independent mathematical scrutiny required before promotion.
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane now prioritizes a physical-length non-Abelian holonomy estimate under the actual running family and a valid configuration-space physical-energy bridge, with the massless Maxwell control mandatory. Prior conditional information and Schur tools remain auxiliary; phase correspondence and the full physical gap remain open. Work against protected source locks and return an exact theorem, falsification, or named blocker.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane now requires a physically resolved non-Abelian geometric observable with retained finite-energy spectral content, source correspondence and an actual physical-energy estimate; bare thin-loop frustration is insufficient. Keep the Maxwell control mandatory and the previous information and Schur tools auxiliary. Phase correspondence and the full physical gap remain open.
