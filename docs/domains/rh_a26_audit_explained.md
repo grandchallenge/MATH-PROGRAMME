@@ -33,7 +33,7 @@ The public guide and this audit serve different purposes. The guide follows math
 
 Editorial review checks these requirements alongside mathematical rendering, terminology and scope. It does not replace specialist review or alter certification authority.
 
-**Current reconstruction, 8 December 2026:** The conventional local coefficient, nonvanishing, Bessel packet and reproduced-space uniqueness chain is reconstructed in the specified large-gap setting. Arithmetic reduction, the folded seed, global Hilbert-space inclusion and exact orbital Gram expansion are reconstructed under their specified witnesses. The normalized identity contribution and absolute convergence of the remaining orbital series are established in the supplied Full/TypedRed setting. See [Forge #702](https://github.com/grandchallenge/MATHFORGE/pull/702), [#708](https://github.com/grandchallenge/MATHFORGE/pull/708), [#709](https://github.com/grandchallenge/MATHFORGE/pull/709), [#716](https://github.com/grandchallenge/MATHFORGE/pull/716) and [#718](https://github.com/grandchallenge/MATHFORGE/pull/718). Nonrelevant orbital vanishing, uniform remainder and family bounds, the outstanding arithmetic mass and moment comparisons, the genuine global family construction and complete simultaneous-window production remain open reconstruction obligations. FullExists is not established by the conditional orbital argument.
+**Current reconstruction, 8 December 2026:** The conventional local coefficient, nonvanishing, Bessel packet and reproduced-space uniqueness chain is reconstructed in the specified large-gap setting. Arithmetic reduction, the folded seed, global Hilbert-space inclusion and exact orbital Gram expansion are reconstructed under their specified witnesses. The normalized identity contribution and absolute convergence of the remaining orbital series are established in the supplied Full/TypedRed setting. See [Forge #702](https://github.com/grandchallenge/MATHFORGE/pull/702), [#708](https://github.com/grandchallenge/MATHFORGE/pull/708), [#709](https://github.com/grandchallenge/MATHFORGE/pull/709), [#716](https://github.com/grandchallenge/MATHFORGE/pull/716) and [#718](https://github.com/grandchallenge/MATHFORGE/pull/718). The nonrelevant orbital vanishing is now reconstructed in [Forge #722](https://github.com/grandchallenge/MATHFORGE/pull/722). Uniform relevant remainder and family bounds, the outstanding arithmetic mass and moment comparisons, the genuine global family construction and complete simultaneous-window production remain open reconstruction obligations. FullExists is not established by the conditional orbital argument.
 
 The original Lemma K dependency closure (27,910 modules), joined target and separate target kernel replay are documented in [Forge #661](https://github.com/grandchallenge/MATHFORGE/pull/661). This is target-level verification, not full RH/GRH kernel verification. The downstream headline dependency trace and bounded conventional reconstructions are distinct evidence classes. No independent certification of RH or Dirichlet GRH is claimed here. The opening dated warning is a historical checkpoint; the present boundary is also recorded at the end of this dossier.
 
@@ -2856,7 +2856,42 @@ $$
 
 Combining with the identity-cell calculation identifies the assembled normalized Gram matrix as $K=I+E$. This is an equality of the actual Gram form, not a formal proposed decomposition. Nonrelevant vanishing and the uniform operator-norm estimate on the remaining terms are still open in the reconstruction.
 
-**Present mathematical boundary:** RH_A26_NONRELEVANT_VANISHING_AND_UNIFORM_REMAINDER_OPEN.
+## 76. Nonrelevant orbital cancellation
+
+[Protected reconstruction, Forge #722](https://github.com/grandchallenge/MATHFORGE/pull/722), with 31 locked source-member comparisons. We reconstruct RCocompactC, NonRelCharC and LemmaVC in the specified Full setting, using the actual integrability and character-triviality result of #718.
+
+**The common intersection.** Let the two rational flags be $F_1,F_2=\gamma F_{u'}$ (with $F_1=F_u$). Each has a self-dual filtration consisting of its isotropic prefix spaces $U_a$, followed by $U^\perp$ and the reversed orthogonal prefix spaces. Skew-adjoint maps lowering the isotropic flag and sending $U^\perp$ into $U$ lower every step, by adjointness. For a unitary unipotent $n$, the same is true of $n-1$, using the triangular inverse. Thus the algebra of lowering endomorphisms is nilpotent of index at most $2r+1$ and stable under the Hermitian adjoint. Intersect the two lowering algebras and take the skew-adjoint part $L$. This is a kernel linear over $F$, with $F$ the totally real base field. Row reduction over $F$ commutes with scalar extension to the real places, where the CM extension becomes complex. Finite polynomial exponentials and logarithms give inverse bijections between the resulting real Lie algebra and the closed common unipotent group $R$. Indeed $\log(n)^*=-\log(n)$ and $\exp(Y)^*\exp(Y)=1$. The source ROinf is the real image of the rational elements in this common group preserving both $\Lambda$ and $\gamma\Lambda'$. Its discreteness follows from the faithful Minkowski lattice embedding.
+
+**Compact reduction.** Filter $L$ by the number of steps lowered in the first flag, writing $L_k$ for maps lowering at least $k$ steps. Products of lowering maps add their orders, so the corresponding subgroups $R_k$ have additive successive quotients $L_k(\mathbb R)/L_{k+1}(\mathbb R)$ via logarithm. Choose a rational basis adapted to this filtration. Clear denominators in matrices of all basis endomorphisms in both rational lattice bases, with integer multiplier $b$. Scaling the basis further by $(2r+1)!$ ensures that each integral combination $Y$ has both $\exp(Y)$ and $\exp(-Y)$ preserving both lattices: every exponential coefficient $Y^j/j!$ is integral on both. The projected integral combinations form full lattices in each successive additive quotient. Reduce the logarithmic coordinates in each quotient to a fixed closed parallelepiped, writing
+
+$$
+x=\exp(Y)y\exp(Z),\qquad y\in R_{k+1},
+$$
+
+where $\exp(Y)$ is in ROinf and $Z$ is a bounded real complement remainder. Iteration gives a compact product covering $R$ modulo ROinf. This is RCocompactC via a logarithmic filtration argument, rather than the source's Cayley-coordinate reduction. No compactness of the entire ambient quotient is claimed.
+
+**Nontrivial phase.** The source Relevant compares the trace of the sum of adjacent flag coordinates of a common rational skew-adjoint lowering map. Nonrelevance implies failure of this equality for the actual carrier flags (they themselves are an admissible representative). Choose $Y\in L$ with $\delta=\mathrm{Tr}_{E/F}(\ell_{F_1}(Y)-\ell_{F_2}(Y))\ne0$. Since $E/F$ is CM, $\delta$ equals the difference plus its conjugate. With $N$ the number of infinite places, take $s=g/(2N\delta)$ in $F$ and $n=\exp(sY)$. For each successor vector $w_a$, the constant term pairs to zero with the dual $f_a$, and $Y^j w_a\in U_a$ for $j\ge2$. Hence
+
+$$
+h(f_a,nw_a)=s\,\mathrm{coef}_{e_a}(Yw_a).
+$$
+
+The same computation on the transported flag uses the transported dual. The character exponent difference is $2\pi i/g$ times the sum of the infinite-place images of $s\delta=g/(2N)$. Therefore the common-group element $r=n_\infty$ has mismatch $\chi(r)=-1$. This establishes NonRelCharC. The character is continuous and multiplicative because simple-root coordinates add under the unipotent product. It is trivial on ROinf by #718; the new witness is not required to be in ROinf.
+
+**Averaging on the actual quotient.** Write $\Gamma_R$ for ROinf, $\mu$ for ambient left Haar and $\nu$ for left Haar on $R$. Choose an exact Borel fundamental domain $D$ in a compact covering set of $R$. Its mass is positive and finite by compactness and countable covering. Right translation $Dr$ is again a fundamental domain for $\Gamma_R$, so equality of domain masses forces the modular function of $R$ to be one. Inversion also preserves $\nu$. Since $\chi$ is trivial on the discrete subgroup, its integral over $D$ is unchanged by changing fundamental domain. Right translation by the element with phase minus one forces $\int_D\chi=0$.
+
+Let $\Omega$ be the exact ambient orbital domain and $f$ the rank-one operator integrand, which is genuinely Bochner integrable there by #718. It satisfies $f(rx)=\chi(r)f(x)$. To avoid assuming a left action of $R$ on the discrete left quotient, put $H(r,x)=1_\Omega(r^{-1}x)f(x)$. This is invariant under the diagonal left action of $\Gamma_R$ on $R\times G_\infty$. The two sets $R\times\Omega$ and $D\times G_\infty$ are exact domains for this action. For fixed $x$, the set of $s\in R$ with $sx\in\Omega$ is a fundamental domain in $R$, of mass $\nu(D)$. Inversion and Tonelli give $\int_{R\times\Omega}\|H\|=\nu(D)\int_\Omega\|f\|$, which is finite; domain comparison gives the same finite norm integral on the other domain. Thus vector-valued Fubini and left Haar invariance justify
+
+$$
+\nu(D)\int_\Omega f\,d\mu
+=\int_{R\times\Omega}H
+=\int_{D\times G_\infty}H
+=\left(\int_D\chi\,d\nu\right)\int_\Omega f\,d\mu=0.
+$$
+
+The positive mass implies the orbital integral is zero. Every block of a nonrelevant term is either zero or a scalar multiple of this integral, so LemmaVC follows. Absolute summability permits deletion of all nonrelevant terms from the exact Gram expansion. Uniform bounds for the surviving relevant nonidentity terms and the arithmetic moments still remain. No Full existence, new original-source Lean replay or independent certification is asserted.
+
+**Present mathematical boundary:** RH_A26_RELEVANT_ORBITAL_UNIFORM_MOMENTS_OPEN.
 
 
 

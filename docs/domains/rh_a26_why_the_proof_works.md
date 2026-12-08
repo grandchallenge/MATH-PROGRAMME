@@ -817,7 +817,39 @@ The identity term is exact, and the remaining sum converges. What has not yet be
 
 ### Exact normalization before error estimates
 
-A finite sum of errors need not be small when the number of terms is large. Absolute summability at a fixed setting gives no bound as the setting varies. A further simplification sought in the source is character cancellation on a common stabilizer: if an integral $J$ satisfies $J=\chi(r)J$ for a unit scalar different from one, then $J=0$. This is the mechanism behind nonrelevant orbital vanishing; the required character witness and compact averaging remain open in GCL's reconstruction.
+A finite sum of errors need not be small when the number of terms is large. Absolute summability at a fixed setting gives no bound as the setting varies. We can, however, eliminate some terms by exact character cancellation before estimating the rest.
+
+### Which interactions cancel exactly?
+
+Before estimating a large sum, ask which terms need not be estimated at all. Consider the function $e^{2\pi it}$ on the circle of circumference one. Translating its argument by half a circumference multiplies its value by minus one, but leaves the integral over the circle unchanged. The integral therefore equals its own negative and is zero. This is character cancellation, rather than a smallness estimate.
+
+The orbital problem has a similar structure, with one important complication. Two flags determine a common real unipotent group $R$: the transformations that are triangular with respect to both flags and trivial on their respective orthogonal quotients. The rational transformations preserving both lattices form a discrete subgroup $\Gamma_R$. The two Bessel characters agree on $\Gamma_R$, so their ratio defines a phase on the left cosets of this subgroup in $R$. A character here is a multiplicative map to unit complex numbers.
+
+To see why compactness matters, recall the circle as the quotient of the real line by the integers. Every point has a representative in a bounded interval. In the common unipotent group, logarithms are finite matrix polynomials because the matrices are nilpotent. Their successive triangular layers have rational bases. Clearing denominators simultaneously in both lattices and reducing one layer at a time gives a compact set of representatives for the quotient by $\Gamma_R$. Density of rational matrices alone would not give this conclusion.
+
+Next the source calls a term nonrelevant if the two infinitesimal character functionals disagree on the common rational Lie algebra, in the sense of its representative-based definition. Choose a common infinitesimal transformation $Y$ with nonzero trace difference $\delta$. If $g$ is the level modulus and $N$ the number of infinite places, exponentiating the real scalar multiple
+
+$$
+sY,\qquad s=\frac{g}{2N\delta},
+$$
+
+produces an element $r$ of $R$ with the exact phase mismatch
+
+$$
+\chi(r)=\psi_u(r)\overline{\psi_{u'}(\gamma^{-1}r\gamma)}=-1.
+$$
+
+The rational trace difference is what makes the same scaling work at every infinite place. Higher powers of $Y$ in the exponential cannot affect the simple-root coordinates: they move the flag vectors into earlier subspaces annihilated by the corresponding dual coordinate.
+
+Averaging the character over the compact quotient gives zero, just as in the circle example. Because the discrete subgroup need not be normal, we cannot simply translate the left quotient of the entire ambient group by $r$. The precise argument compares two fundamental domains in a product of the common unipotent group and the ambient group. Absolute orbital integrability, established in Chapter 4, justifies this comparison and the exchange of integrals.
+
+The result is exact: the orbital operator of every nonrelevant term vanishes. The reconstructed Gram expansion thus becomes
+
+$$
+K=I+\sum_{\substack{t\ {\rm relevant}\\t\ {\rm nonidentity}}}A_t.
+$$
+
+Only the surviving terms need quantitative control. The character witness, compact reduction and averaging are proved in the specified source setting in [MATHFORGE #722](https://github.com/grandchallenge/MATHFORGE/pull/722). They do not yet bound the surviving sum uniformly.
 
 The surviving terms require uniform estimates, including the exact arithmetic mass and aggregate overlap scale. The following mass calculation explains why the target coefficient is one rather than an unspecified constant. The collective frame estimate in Chapter 1 is the destination, not a result already proved for the complete source family.
 
@@ -939,7 +971,7 @@ For any hypothetical zero with real part $\beta>1/2$, choose $1/2<\theta<\beta$ 
 
 ## Where the argument stands
 
-Within the specified setting, we have reconstructed the local-to-global construction, exact identity contribution and absolute orbital expansion. The outstanding task in the current part of the proof is to establish nonrelevant orbital cancellation and control the surviving interactions uniformly across the chosen arithmetic family. This is needed before the collective coverage estimate can be applied to the genuine families.
+Within the specified setting, we have reconstructed the local-to-global construction, exact identity contribution and absolute orbital expansion. The nonrelevant orbital cancellation is now reconstructed. The outstanding task in the current part of the proof is to control the surviving relevant interactions uniformly across the chosen arithmetic family. This is needed before the collective coverage estimate can be applied to the genuine families.
 
 The arithmetic mass, remaining orbital and moment estimates, global family existence and the production of the complete simultaneous window are separate obligations. The final analytic exclusion mechanism is conditional on the stated window hypotheses. An open GCL reconstruction obligation is not evidence of a defect in the submission.
 
