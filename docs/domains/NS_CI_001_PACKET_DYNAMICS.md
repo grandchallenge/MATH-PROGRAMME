@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 7 December 2026 · through L5-58"
+!!! info "Research status · 8 December 2026 · through L5-61"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -1732,7 +1732,412 @@ Exact cross-cut conservation and weighted complementary pricing are now availabl
 **Support:** exact fixed-cut and weighted weak-equation flux identities, critical aggregate weight comparison, and actual smooth activated-bank invisible-stock separator; [Protected L5-58](https://github.com/grandchallenge/MATHSOLVE/blob/de375853131a7b9c4b23294f15159b7ace9f8fde/work_packages/NS_CI_R014_A2_L5_58_C2_CROSS_SCALE_FLUX_LEDGER.md). No independent certification.
 
 
-## 18. What would count as success?
+## 18. L5-59: positive observable heat-stock and cubic visibility
+
+The L5-58 separator showed that a global energy stock can count waves that cannot contribute to the observed pair force. Here we replace it with a positive stock of the force profile itself. It has an exact heat-depletion law and finite nonlinear input at a fixed bank. But its zero set is not invariant under strict-high nonlinear evolution.
+
+### The heat-future observable
+
+Keep the fixed smooth remote high pass $H=1-S_{K_0}$, $h=Hu$, $v=u-h$, with $K_0$ sufficiently larger than $\lambda$. Keep the compensated annular bank $T(t)$ of L5-53. Introduce an auxiliary heat time $\sigma\ge0$, distinct from actual evolution time, and define
+
+$$
+G(t,\sigma)=-T(t)e^{-\nu\sigma\Delta}\mathbb P\nabla\cdot
+[(e^{\nu\sigma\Delta}h(t))\otimes(e^{\nu\sigma\Delta}h(t))].
+$$
+
+The inverse heat is only a compact output multiplier. In the bank norm $X=C_0(\mathbb R^3\times\text{bank labels};\mathbb C^3)$, with compact label space, put
+
+$$
+F_h(t)=G(t,0),\qquad B_h(t)=\int_0^\infty G(t,\sigma)\,d\sigma,
+\qquad \boxed{\mathcal S(t)=\int_0^\infty\|G(t,\sigma)\|_X\,d\sigma.}
+$$
+
+The signed $B_h$ is the L5-57 heat resolvent (the comparable-shell decomposition converges by the previous estimates). Thus $\|B_h\|_X\le\mathcal S$. Unlike a quadratic norm of the whole tail, $\mathcal S$ can vanish for nonzero $h$. In particular it vanishes for the spectrally invisible L5-58 fixture, since the heat multipliers preserve Fourier support. Uniform translations preserve the stock.
+
+If $E=\sup_J\|u\|_2$, then Plancherel on the high support gives $\|e^{\nu\sigma\Delta}h\|_2\le E e^{-\nu\sigma K_0^2}$. Integration of the compact output symbol gives a kernel supremum bound $C\lambda^4e^{16\nu\sigma\lambda^2}$ uniformly over the compensated window. Hence
+
+$$
+\|G(t,\sigma)\|_X\le C\lambda^4E^2
+e^{-\nu\sigma(2K_0^2-16\lambda^2)},\qquad
+\mathcal S(t)\le C\lambda^4E^2/(\nu K_0^2).
+$$
+
+The improvement is spectral relevance, not a scale-uniform normalized energy bound.
+
+### Depletion and nonlinear renewal
+
+The actual fixed-tail equation is $h_t=\nu\Delta h+N$, where
+
+$$
+N=N_h+J_h,\quad N_h=-H\mathbb P\nabla\cdot(h\otimes h),\quad
+J_h=-H\mathbb P\nabla\cdot(v\otimes v+v\otimes h+h\otimes v).
+$$
+
+Define the renewed force profile
+
+$$
+\begin{aligned}
+\mathcal R(t,\sigma)=-T(t)e^{-\nu\sigma\Delta}\mathbb P\nabla\cdot
+\big[ &(e^{\nu\sigma\Delta}N)\otimes(e^{\nu\sigma\Delta}h)\\
+&+(e^{\nu\sigma\Delta}h)\otimes(e^{\nu\sigma\Delta}N)\big].
+\end{aligned}
+$$
+
+Its pure and complementary parts use the two respective sources. The time derivative of the compensated bank equals $-\nu\Delta T$. Therefore the two input heat derivatives and the output compensation cancel between actual and auxiliary time, giving
+
+$$
+\boxed{(\partial_t-\partial_\sigma)G=\mathcal R.}
+$$
+
+For the weak justification, at each positive heat time the smoothed high-pass field has an absolutely continuous $L^2$ representative: the smoothed Laplacian and smoothed projected derivative of the actual $L^1$ stress are bounded in $L^2$ at fixed positive heat time. The time-integrated equation identifies endpoints by weak $L^2$ continuity. On compact positive heat-time strips the differentiated heat multipliers have uniform bounds, so the product rule holds in the bank norm by $L^2\times L^2$ multiplication into $L^1$ and the bounded output kernel. No strong time continuity of the full velocity is assumed.
+
+At almost every actual time, Plancherel, the high support and the derivative heat estimate yield
+
+$$
+\|e^{\nu\sigma\Delta}N\|_2
+\le C(\nu\sigma)^{-1/2}e^{-\nu\sigma K_0^2/2}\|u\|_4^2.
+$$
+
+The same bound holds for each split source, by uniform smooth-cutoff $L^4$ boundedness. Multiply by the other input heat bound and the compact output kernel bound. Integrating the resulting $\sigma^{-1/2}$ singularity against the high-frequency exponential gives
+
+$$
+\int_0^\infty\|\mathcal R(t,\sigma)\|_X\,d\sigma
+\le \frac{C\lambda^4E}{\nu K_0}\|u(t)\|_4^2.
+$$
+
+Leray interpolation gives $\|u\|_4^2\le CE^{1/2}\|\nabla u\|_2^{3/2}$, integrable on a finite actual interval. This is a fixed-scale result, not a common scale-uniform budget.
+
+For the scalar norm $g=\|G\|_X$, the reverse triangle inequality along the characteristics of $\partial_t-\partial_\sigma$ yields $(\partial_t-\partial_\sigma)g\le\|\mathcal R\|_X$. On compact positive heat-time strips $g$ is locally Lipschitz by the uniform smoothed derivative bounds; thus the inequality can be integrated on $[a,b]\times[\epsilon,M]$ with continuous boundary traces:
+
+$$
+\begin{aligned}
+&\int_\epsilon^M[g(b,\sigma)-g(a,\sigma)]\,d\sigma+
+\int_a^b g(t,\epsilon)\,dt\\
+&\quad\le\int_a^b g(t,M)\,dt+
+\int_a^b\int_\epsilon^M\|\mathcal R(t,\sigma)\|_X\,d\sigma\,dt.
+\end{aligned}
+$$
+
+The upper boundary vanishes by uniform exponential decay. At each actual time the heat semigroup approximates $h(t)$ strongly in $L^2$ as $\epsilon\downarrow0$, and the output kernels converge uniformly; hence $G(t,\epsilon)\to F_h(t)$ in the bank norm. The energy majorant and integrable source estimate justify dominated convergence of every term. This proves the positive stock ledger at all endpoints:
+
+$$
+\boxed{
+\mathcal S(b)+\int_a^b\|F_h(t)\|_X\,dt
+\le\mathcal S(a)+\int_a^b\int_0^\infty\|\mathcal R(t,\sigma)\|_X\,d\sigma\,dt.
+}
+$$
+
+For pure heat there is equality, since $G(b,\sigma)=G(a,\sigma+b-a)$. For actual evolution the nonlinear source is explicitly retained. Adjacent intervals telescope the same scalar stock without repeated initial credit, provided the bank and tail stay fixed. This is not yet a material commutator estimate for nonuniform coarse transport or a shared cross-bank ledger.
+
+### Actual invisible triads generate visible pairs
+
+The strict-high threshold alone does not control pure renewal by the present observable stock or its present force. Fix $K_0=L\lambda$ with large fixed $L$, $K=4K_0$, and $q=\lambda e_3$. Consider the three remote carrier wavevectors and transverse polarizations
+
+$$
+\begin{array}{ll}
+k_1=(K,0,0), & a_1=(0,1,0),\\
+k_2=(0,K,0), & a_2=(0,0,1),\\
+k_3=(-K,-K,\lambda), & a_3=(1,-1,0).
+\end{array}
+$$
+
+Every $k_i\cdot a_i=0$ and $k_1+k_2+k_3=q$. The six signed carriers have pair sums either zero or of magnitude comparable to $K$, outside the observation annulus. The only triples near $q$ are permutations of the three positive carriers: cancellation of the horizontal components requires equal net signed counts of each type, and three entries permit only one positive of each or one negative of each, giving $q$ or $-q$.
+
+Compute the projected symbols on the positive unit-amplitude carriers, with conjugate negative carriers understood. Write $P_k=I-kk^{\mathsf T}/|k|^2$. The quadratic source at $k_i+k_j$ from both orderings has coefficient $-i n_{ij}$, where
+
+$$
+n_{ij}=P_{k_i+k_j}[(a_i\cdot k_j)a_j+(a_j\cdot k_i)a_i].
+$$
+
+The high pass is one at these pair sums. The cubic derivative of the force at $q$ from this source and the remaining carrier $a_r$ is
+
+$$
+C_{ij}=-P_q[(n_{ij}\cdot q)a_r+(a_r\cdot q)n_{ij}].
+$$
+
+Multiplication of the projector matrices gives
+
+$$
+\begin{aligned}
+C_{12}&=(-K\lambda,K\lambda,0),\\
+C_{13}&=(K\lambda,-2K\lambda^3/(K^2+\lambda^2),0),\\
+C_{23}&=(0,K\lambda(K^2-\lambda^2)/(K^2+\lambda^2),0).
+\end{aligned}
+$$
+
+Thus the actual pressure-projected cubic symbol is nonzero:
+
+$$
+\boxed{
+C_{12}+C_{13}+C_{23}
+=\frac{2K\lambda(K^2-\lambda^2)}{K^2+\lambda^2}\,e_2.
+}
+$$
+
+The carrier calculation is not an infinite-energy solution. To obtain finite-energy real solenoidal Schwartz data $z$, put the same nonnegative even smooth Fourier bump of radius $\delta$ near each $\pm k_i$, with vector amplitude $\gamma P_\xi a_i$ and fixed sufficiently small $\gamma>0$. Choose $\delta$ sufficiently small relative to $\lambda$ and the nonzero symbol. By continuity the full symmetrized cubic symbol's second component stays positive near the three positive caps; all intermediate pair frequencies avoid zero and the high pass equals one there. Convolution of the three positive bumps is positive near the resultant. The bank label $r=1,n=e_3$ has positive multiplier near $q$, so the cubic renewal remains nonzero after observation. Negative triples near $-q$ cannot cancel that Fourier component. The pair products themselves still miss the whole bank, even after arbitrary heat evolution.
+
+Add a real solenoidal Schwartz low packet with Fourier support in narrow caps near $\pm\lambda e_1$ and bank amplitude $A_0=\nu R_0\lambda$ at sufficiently large fixed $R_0$. By choosing $L$ sufficiently large and the high amplitudes sufficiently small, the actual initial selector is comparable to $\lambda$, the high pass removes the low packet and preserves $z$, and every high shell lies strictly below its threshold with a margin. Local classical existence and strong high Sobolev continuity preserve this margin on some positive interval, with no uniform lifespan asserted. The mixed cubic contributions at time zero cannot cancel the result near $q$: two high carriers and a low carrier can produce low output only if the high carriers cancel, leaving a frequency near $\pm\lambda e_1$, not $q$. One high and two low are remote, and the all-low source is removed by the high pass. Shrinking the cap widths keeps all these supports disjoint. The linear and explicit compensation derivatives preserve the initially invisible pair support.
+
+Consequently the actual smooth solution satisfies
+
+$$
+\mathcal S(0)=0,\quad \|F_h(0)\|_X=0,\quad
+\int_0^\infty\|\mathcal R_{\rm self}(0,\sigma)\|_X\,d\sigma>0.
+$$
+
+The last inequality follows from the nonzero cubic symbol at zero heat time and continuity in heat time. The actual force has a nonzero time derivative in the observed Fourier neighborhood of $q$, and hence the force and stock are positive in norm for sufficiently small positive times. Smooth continuity also gives a positive lower bound on the pure renewal integral near zero, while both the force and stock tend to zero. Thus no finite pointwise multiple of either current observable stock or current force alone bounds the pure renewal, even on actual fixed strict-high intervals. We do not assert that complementary renewal vanishes at other output frequencies, nor that the generated force produces an actual half-amplitude loss or repeats indefinitely.
+
+The observation-sensitive pair stock is therefore not dynamically closed. Invisible correlations of order three can generate pair visibility. The next target is a positive stock of potential visibility, testing whether a finite higher-order hierarchy can control renewal with a uniform physical budget. Transport compatibility, cross-bank selection and mixed sources remain open.
+
+**Support:** exact weak heat-future depletion ledger, fixed-scale renewal estimate and actual strict-high cubic visibility separator; [Protected L5-59](https://github.com/grandchallenge/MATHSOLVE/blob/406751c83ed1b0141f567be008faac0631580f48/work_packages/NS_CI_R014_A2_L5_59_C2_OBSERVABLE_CORRELATION_STOCK.md). No independent certification.
+
+
+## 19. L5-60: quartic visibility beyond pairs and triads
+
+The previous separator concerns a pair-only resource. Adding the pure cubic renewal profile is not sufficient either. The obstruction is geometric but must be checked against the full incompressible interaction symbol, not merely against the existence of a four-wave sum.
+
+### The next source in the hierarchy
+
+Keep the fixed high-pass field $h=Hu$, the compensated heat profile $G(t,\sigma;h)$ and the pure high-tail vector field $N(h)=-H\mathbb P\nabla\cdot(h\otimes h)$. At fixed actual and auxiliary times, take polynomial directional derivatives in $h$:
+
+$$
+\mathcal C=D_hG[N(h)],\qquad
+\mathcal Q=D_h\mathcal C[N(h)].
+$$
+
+Here $\mathcal C$ is the pure cubic renewal of L5-59. If $G=\mathcal A(h,h)$ for a symmetric bilinear map $\mathcal A$, then
+
+$$
+\mathcal Q=2\mathcal A(N(h),N(h))+2\mathcal A(DN(h)[N(h)],h).
+$$
+
+Both contributions retain the full pressure projection and the fixed high pass at internal outputs. Define $\mathcal S_2=\mathcal S$ as before, and $\mathcal S_3=\int_0^\infty\|\mathcal C(t,\sigma;h(t))\|_{\rm bank}\,d\sigma$. These are finite continuous stocks on a local smooth solution interval, by high Sobolev continuity and the same exponential heat decay on the remote support. No general Leray quartic estimate is assumed.
+
+### Four-wave support geometry and exact projection
+
+In units of observed frequency one, choose a large positive $K$ and transverse polarizations
+
+$$
+\begin{array}{ll}
+k_1=(K,0,0), & a_1=(0,1,0),\\
+k_2=(0,K,0), & a_2=(0,0,1),\\
+k_3=(2K,3K,0), & a_3=(3,-2,0),\\
+k_4=(-3K,-4K,1), & a_4=(4,-3,0).
+\end{array}
+$$
+
+Every polarization is perpendicular to its carrier, and the four carriers sum to $q=e_3$. A signed sum with net counts $n_i$ has horizontal components $K(n_1+2n_3-3n_4,n_2+3n_3-4n_4)$. With $\sum_i|n_i|\le4$, vanishing horizontal components force either all counts zero or all counts equal to $1$ or $-1$. This follows by substituting $n_1=3n_4-2n_3$ and $n_2=4n_4-3n_3$ into the bound on the sum of absolute values. Thus no pair or triple reaches the observed annulus: opposite pairs reach zero, and the other sums have horizontal magnitude at least $K$. Only permutations of the four positive carriers reach $q$ with four leaves. All proper nonempty subsets of those four carriers have remote outputs.
+
+For a subset $S$, write $k_S=\sum_{i\in S}k_i$. Match Taylor coefficients of the quadratic projected convective symbol, with the ordered nonempty partitions $A\sqcup B=S$:
+
+$$
+v_{\{i\}}=a_i,\qquad
+v_S=\frac{1}{|S|-1}P_{k_S}
+\sum_{A\sqcup B=S}(v_A\cdot k_B)v_B,
+\qquad P_k=I-kk^{\mathsf T}/|k|^2.
+$$
+
+The coefficient at order $|S|-1$ is $(-i)^{|S|-1}v_S$. At proper subsets the high-pass symbol is one. At the final output the observed force has the pressure projection but not a high-pass cutoff. Its second time derivative has the four-leaf coefficient $6i v_{\{1,2,3,4\}}$. Evaluation of the ordered recursion gives the strictly positive first component
+
+$$
+(v_{\{1,2,3,4\}})_1=
+\frac{K^2(153504K^8+189392K^6+70782K^4+6817K^2+189)}
+{6(2K^2+1)(13K^2+1)(18K^2+1)(20K^2+1)}.
+$$
+
+The protected argument includes a standalone exact SymPy replay, evaluated in the authoring runtime, with the rational value at $K=64$. This is a symbolic coefficient calculation, not a numerical simulation of an infinite-energy wave solution.
+
+### Transfer to the actual whole-space dynamics
+
+Multiply the carrier wavevectors by the observed frequency $\lambda$; the coefficient of the second force derivative scales by $\lambda^3$. Replace each signed carrier with a narrow smooth nonnegative even Fourier bump multiplied by the transverse projector and a sufficiently small positive amplitude. This gives real solenoidal Schwartz high data $z$. The support gaps remain exact after shrinking the bumps. Near the output $\lambda e_3$, the imaginary first component of the symmetrized quartic symbol stays positive by continuity, and convolution of the four bumps is positive near the resultant. The bank label with direction $e_3$ sees it. No other signed quadruple can cancel that component.
+
+Add a real solenoidal low packet near $\pm\lambda e_1$, normalized to bank amplitude $A_0=\nu R\lambda$ with $R$ sufficiently large. Choose $K_0=L\lambda$ above the fixed selector comparison constants and the high carriers sufficiently remote relative to $K_0$. The high pass removes the low packet and preserves $z$. Small high amplitudes put every high shell strictly below its threshold; classical high Sobolev continuity preserves these margins on some positive interval. The total initial field is smooth and finite-energy and has a local classical unforced solution.
+
+Initially, for every auxiliary heat time,
+
+$$
+G(0,\sigma)=\mathcal C(0,\sigma)=0,\qquad
+\mathcal S_2(0)=\mathcal S_3(0)=0,
+$$
+
+yet
+
+$$
+\int_0^\infty\|\mathcal Q(0,\sigma)\|_{\rm bank}\,d\sigma>0.
+$$
+
+The last inequality follows from the nonzero quartic coefficient at zero auxiliary time and continuity. The pure quartic renewal therefore cannot be bounded by a finite multiple of these two current observable stocks alone, even for arbitrarily small strictly subthreshold high amplitudes. Smooth continuity extends the obstruction to a sufficiently short positive-time interval.
+
+In actual evolution, the fixed Fourier subprojection of the force near $\lambda e_3$ has zero constant and linear Taylor coefficients. Terms with at most three high leaves either have a large horizontal sum or have zero net high counts; the low packet along $e_1$ cannot turn those sums into $\lambda e_3$. Shrinking the caps preserves these exclusions. Thus mixed four-leaf terms cannot cancel the pure high quartic coefficient near the designated output. Linear heat and compensation terms have too few leaves to reach it at second order. The actual projected force has a nonzero quadratic Taylor coefficient and the pair stock becomes positive. The whole force need not have zero first derivative at other outputs.
+
+This is a specific failure of pair-plus-pure-cubic observable closure, not a proof against every degree-three resource that might retain correlations at intermediate frequencies, and not a proof that no finite-order closure exists. It is not a half-crossing or repeated regeneration trajectory.
+
+### Structural direction
+
+Rather than accumulate indefinitely many individual carrier examples, seek a convergent nonlinear-future observation functional or a generating-function hierarchy under a quantified smallness condition. The decisive test is a scale-uniform estimate on its stock and nonlinear input without counting invisible energy as in L5-58. Strict-high amplitude by itself is not assumed to imply contraction of that future evolution. Transport, mixed replenishment, selection, packing and the restricted A2 theorem remain open.
+
+**Support:** exact ordered binary-tree calculation and local smooth whole-space visibility separator; [Protected L5-60](https://github.com/grandchallenge/MATHSOLVE/blob/d959a388be6da88c44851a1c24e88313cac0c087/work_packages/NS_CI_R014_A2_L5_60_C2_QUARTIC_VISIBILITY.md). No independent certification.
+
+
+## 20. L5-61: a convergent nonlinear future stock
+
+The cubic and quartic separators do not require indefinite enumeration of higher-order correlations. A single positive stock can include the entire autonomous nonlinear future, under an explicit collective smallness hypothesis. The hypothesis is stronger than the individual strict-high shell bounds.
+
+### Autonomous high-tail flow
+
+Keep the fixed smooth high pass $H=1-S_{K_0}$ with symbol between zero and one, supported above $K_0\ge8\lambda$, and the fixed compensated observation bank $T(t)$. For a Fourier integrable field use the norms
+
+$$
+X^r(f)=\int_{\mathbb R^3}|\xi|^r|\widehat f(\xi)|\,d\xi,\qquad r=-1,0,1.
+$$
+
+The $X^{-1}$ norm is invariant under the Navier–Stokes spatial-amplitude scaling. Consider the auxiliary autonomous equation on real solenoidal high-supported fields,
+
+$$
+\partial_\sigma z=\nu\Delta z-H\mathbb P\nabla\cdot(z\otimes z),
+\qquad z(0)=h.
+$$
+
+Denote its solution by $\Phi_\sigma(h)$. This is the isolated projected tail, not the full physical unforced equation. The high support is invariant because $H$ removes the low outputs of the nonlinear term. No orthogonality of the smooth $H$ is needed.
+
+Put $a=\nu K_0^2/4$ and use the weighted mild-solution norm
+
+$$
+Y(z)=\sup_{\sigma\ge0}e^{a\sigma}X^{-1}(z(\sigma))
++\nu\int_0^\infty e^{a\sigma}X^1(z(\sigma))\,d\sigma.
+$$
+
+Since $\nu|\xi|^2-a\ge3\nu|\xi|^2/4$ on the high support, direct Fourier integration and Fubini give the linear heat and forced heat estimates
+
+$$
+Y(e^{\nu\sigma\Delta}f)\le C X^{-1}(f),\qquad
+Y\left(\int_0^\sigma e^{\nu(\sigma-r)\Delta}g(r)\,dr\right)
+\le C\int_0^\infty e^{ar}X^{-1}(g(r))\,dr.
+$$
+
+For the bilinear source the derivative cancels the negative frequency weight,
+
+$$
+X^{-1}(H\mathbb P\nabla\cdot(z\otimes w))
+\le C X^0(z)X^0(w).
+$$
+
+Fourier Cauchy–Schwarz yields $X^0(z)^2\le X^{-1}(z)X^1(z)$, so $\int e^{2a\sigma}X^0(z)^2\,d\sigma\le Y(z)^2/\nu$. Consequently the nonlinear Duhamel map has bilinear norm at most $C/\nu$ in $Y$. Picard contraction for $X^{-1}(h)\le\epsilon_*\nu$, with a fixed sufficiently small $\epsilon_*>0$, proves
+
+$$
+Y(\Phi(h))\le C X^{-1}(h),\qquad
+Y(\Phi(h)-\Phi(g))\le C X^{-1}(h-g).
+$$
+
+All constants are independent of the remote cutoff and observation scale. The Fourier scalar absolute-value inequality also gives
+
+$$
+X^{-1}(z(b))+\nu\int_a^b X^1(z)\,dt
+\le X^{-1}(z(a))+C\int_a^b X^{-1}(z)X^1(z)\,dt.
+$$
+
+Reducing $\epsilon_*$ if needed, the nonlinear term absorbs into half the viscosity. The initial-data ball is invariant; time translation and uniqueness give the semigroup law. If the datum is finite-energy, the heat energy estimate on Picard iterates also bounds their $L^\infty_tL^2_x$ and $L^2_t\dot H^1_x$ norms using the small $L^2_tX^0$ norm. The limit is finite-energy, without assuming a kinetic energy identity for the smooth projected auxiliary equation.
+
+### The nonlinear future observable
+
+Define
+
+$$
+\mathcal S_{\rm NL}(t,h)=\int_0^\infty
+\left\|-T(t)e^{-\nu\sigma\Delta}\mathbb P\nabla\cdot
+(\Phi_\sigma(h)\otimes\Phi_\sigma(h))\right\|_{\rm bank}\,d\sigma.
+$$
+
+The apparent inverse heat evolution acts only inside the compact output multiplier. Its differentiated symbol has magnitude at most $C\lambda e^{16\nu\lambda^2\sigma}$, and $2a\ge16\nu\lambda^2$. The preceding weighted $X^0$ estimate proves
+
+$$
+\boxed{\mathcal S_{\rm NL}(t,h)\le C\lambda X^{-1}(h)^2/\nu.}
+$$
+
+For initial observation amplitude $A_0=\nu\lambda R$, the relative stock therefore satisfies
+
+$$
+\boxed{\frac{\mathcal S_{\rm NL}(t,h)}{A_0}
+\le\frac C R\left(\frac{X^{-1}(h)}{\nu}\right)^2.}
+$$
+
+This is uniform in scale on the collective small-data ball. It counts potential interference, not just present pair visibility. The narrow-cap cubic and quartic examples of L5-59/60 belong to the small ball when their high amplitudes are sufficiently reduced, and their nonzero projected coefficients generate a nonzero auxiliary future force. The entire nonlinear future is included without an asserted convergence of a formal Taylor series. The difference estimate on the two nonlinear flows gives the local Lipschitz bound
+
+$$
+|\mathcal S_{\rm NL}(t,h)-\mathcal S_{\rm NL}(t,g)|
+\le\frac{C\lambda}{\nu}(X^{-1}(h)+X^{-1}(g))X^{-1}(h-g).
+$$
+
+Spatial translation commutes with the autonomous equation and preserves the bank supremum. Nonuniform deformation is not controlled by this argument.
+
+### Exact expenditure and the actual complementary source
+
+Write $F(t,h)=-T(t)\mathbb P\nabla\cdot(h\otimes h)$. By the semigroup law and the compensation identity $T(t+d)=T(t)e^{-\nu d\Delta}$ on its fixed output,
+
+$$
+\boxed{\mathcal S_{\rm NL}(t+d,\Phi_d(h))
++\int_0^d\|F(t+r,\Phi_r(h))\|_{\rm bank}\,dr
+=\mathcal S_{\rm NL}(t,h).}
+$$
+
+The proof is the substitution of auxiliary time $\sigma+d$ in the terminal stock integral. Pure nonlinear renewal is now included in the flow whose observable is being expended; it requires no separate cubic or quartic allowance.
+
+For an actual sufficiently smooth finite-energy solution on a compact interval $I$ in the observation window, let $h=Hu$, $v=u-h$, and retain the actual complementary source
+
+$$
+J_h=-H\mathbb P\nabla\cdot(v\otimes v+v\otimes h+h\otimes v).
+$$
+
+Assume $\sup_I X^{-1}(h)\le\epsilon\nu$ with $\epsilon\le\epsilon_*$ sufficiently small, continuous $X^{-1}$ and $X^0$ representatives, and integrable $X^{-1}(J_h)$. Uniform sufficiently high Sobolev bounds on a compact classical interval ensure these regularity conditions. Compare the actual tail on a short segment starting at $s$ with $\Phi_r(h(s))$. Their mild difference $e$ has zero initial value and the complementary source $J_h$. The unweighted Duhamel norm estimate gives
+
+$$
+Y_0(e)\le C\int_{\rm segment}X^{-1}(J_h)\,dt
++C\nu^{-1/2}(\|h\|_{L^2X^0}+\|\Phi\|_{L^2X^0})Y_0(e),
+$$
+
+where $Y_0$ is the unweighted supremum $X^{-1}$ plus $\nu$ times the integrated $X^1$. The second term absorbs for sufficiently short segments and sufficiently small collective radius. Thus $Y_0(e)\le C\int_{\rm segment}X^{-1}(J_h)\,dt$ and the difference's $L^2X^0$ norm is at most $\nu^{-1/2}Y_0(e)$. The Lipschitz estimate bounds the endpoint stock discrepancy by $C\epsilon\lambda\int_{\rm segment}X^{-1}(J_h)\,dt$. The integrated force discrepancy is bounded by
+
+$$
+C\lambda\nu^{-1/2}(\|h\|_{L^2X^0}+\|\Phi\|_{L^2X^0})
+\int_{\rm segment}X^{-1}(J_h)\,dt.
+$$
+
+The coefficient in parentheses tends uniformly to zero as the segment length tends to zero. For the actual field this follows from absolute continuity of the time integral. For the reference flow, the initial states $h(s)$ form a compact set in $X^{-1}$ and their images in $L^2X^0$ are compact by the Lipschitz solution map. A finite-net argument gives uniform absolute continuity on short intervals. Summing the exact autonomous expenditure identities, applying these errors and taking a vanishing mesh proves
+
+$$
+\boxed{\mathcal S_{\rm NL}(b,h(b))+
+\int_a^b\|F(t,h(t))\|_{\rm bank}\,dt
+\le\mathcal S_{\rm NL}(a,h(a))+
+C\epsilon\lambda\int_a^b X^{-1}(J_h(t))\,dt.}
+$$
+
+No differentiability of the norm integral is assumed. In relative units the source coefficient is $C\epsilon/(\nu R)$. The source includes complementary transport and has not been bounded by common A2/Leray densities. The argument holds on the stated smooth intervals, not arbitrary Leray intervals. It does not telescope across changing cutoffs or banks.
+
+### Individual shell bounds are not collective smallness
+
+Take a real nonzero solenoidal Schwartz profile $f$ with Fourier support in a compact annulus and well-separated dyadic scales $K_i=K_*2^{mi}$, with fixed sufficiently large $m$. Set
+
+$$
+h_N(x)=\delta\nu\sum_{i=1}^N K_i f(K_i x).
+$$
+
+Each LP shell meets at most one support. For sufficiently small fixed $\delta>0$, every shell is strictly subthreshold with a uniform margin. The Fourier supports are disjoint, so
+
+$$
+\|h_N\|_2^2=\delta^2\nu^2\|f\|_2^2\sum_{i=1}^N K_i^{-1}
+\le C\delta^2\nu^2/K_*,
+\qquad
+X^{-1}(h_N)=N\delta\nu X^{-1}(f).
+$$
+
+The first is uniformly bounded; the second grows without bound. Adding the usual activated low packet and choosing $K_*$ sufficiently remote gives actual smooth finite-energy initial data with selector comparable to the fixed observed frequency, independently of $N$. Strict margins persist locally for each finite datum. Thus per-shell strict-high smallness and bounded kinetic energy do not imply the collective small ball, even at an activated bank. No failure of a large-data auxiliary flow is proved, and no divergence along a single trajectory is asserted.
+
+The next task is a collective condition supported by actual selected dynamics, or a more local correlation-sensitive contraction that avoids adding every separated shell's critical norm. Complementary replenishment modulo transport, changing-bank stock and episode packing remain open.
+
+**Support:** conditional nonlinear future flow, normalized stock and actual forced ledger, and strict-high collective-smallness separator; [Protected L5-61](https://github.com/grandchallenge/MATHSOLVE/blob/2e225642dbdaac279cf50e5bbfdedb345b4c8051/work_packages/NS_CI_R014_A2_L5_61_C2_NONLINEAR_FUTURE_STOCK.md). No independent certification.
+
+
+## 21. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -1741,10 +2146,10 @@ Exact cross-cut conservation and weighted complementary pricing are now availabl
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Conditional strict-high stock absorption; exact cross-cut flux and weighted pricing; critical aggregate and invisible-stock separators | Construct observation-sensitive positive pair stock with controlled renewal and shared transfer; resolve endpoint, migration and packing |
+| Local nonlinear interference | Conditional convergent nonlinear future stock with exact expenditure and forced balance; collective norm separator | Derive collective smallness from selected dynamics or find correlation-sensitive contraction; bound mixed sources and packing |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** construct an observation-sensitive positive pair-correlation stock, for example from low-output projected tensors or localized pair densities. Prove that it majorizes relevant signed stock and controls renewal without charging spectrally invisible energy, and test transport and shared transfer across banks. Mixed renewal, exact inverse-square endpoint, threshold calibration, fixed-tail selection, migration and episode packing remain open. No A2 or general regularity claim is made.
+**First executable step:** derive a collective contractivity condition from actual selected dynamics, or build a local correlation-sensitive norm in which strict-high shell smallness closes the nonlinear future. Bound complementary input modulo transport and account across selected banks. The disjoint-scale separator excludes direct inference of critical Fourier smallness. A2 remains open.
