@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 16 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 17 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -1595,6 +1595,47 @@ The [technical proof](https://github.com/grandchallenge/MATHSOLVE/blob/9ec4b5a0b
 
 **Reader's reconstruction:** explain why equality in the dimension sum makes all the extra-slot coefficients unique modulo the cores. Then show why a fixed-point-free involution on the 81-vertex component is impossible. Neither argument is merely a scalar rank bound.
 
+## VII-S. Hidden products have a block incidence budget
+
+A hidden quotient is not a function algebra. Multiplying two projected functions need not give the projection of their actual product. Instead, let $V=\bigoplus_i V_i$ be the visible, anchored target feature bank on independent blocks, and let $W$ be its actual evaluated extension. Put $H=W/V$ and $d=\dim H$. The anchored truth-function space splits into tensor components indexed by subsets of blocks. For visible $q,u\in V$ the pair component of their actual product on distinct blocks $i,j$ is
+
+$$
+\mathcal C_q(u)_{ij}=q_i\otimes u_j+u_i\otimes q_j.
+$$
+
+If $q$ occupies multiple blocks, the kernel of this cross-component map is just $\mathrm{span}(q)$: the vanishing rank-one tensor identities force the same proportionality on every occupied block and zero elsewhere. Thus for a visible source subspace $U$ with $qU\subseteq W$,
+
+$$
+\dim(U+\mathrm{span}(q))-1\leq d
+$$
+
+when $q$ is nonlocal. In particular one hidden direction cannot accommodate the two products of a visible independent triple $q,u,v$ with a nonlocal selector.
+
+For each block $i$, collect the hidden product classes $qu+V$ for visible sources $u$ and visible selectors $q$ supported on that block. Denote their joint span by $H_i$. The quotient components they occupy are only the singleton block $i$ and the pairs incident to $i$. Choose $d$ coordinate entries whose restrictions give an isomorphism on the hidden space $H$. Each coordinate can support at most two of the subspaces $H_i$, giving the sharp bound
+
+$$
+\sum_i\dim H_i\leq 2d.
+$$
+
+This is a joint charge rather than a separate charge for every use. A product $q_iq_j$ can be used at both endpoints, and independent products on distinct edges attain equality. If the hidden quotient is one-dimensional and is shared between selectors in distinct blocks, the shared class is forced to be that very selector product: its quotient support is only the pair, and equality of the rank-one tensors identifies each outside factor with the other selector.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/30-hidden-incidence.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/30-hidden-incidence.svg" alt="Two independent hidden products q1 q2 and q1 q3 are incident to four block demands in total. Each quotient direction can serve both endpoints. The rank-13 two-selector kernel is excluded if its raw source and selector functions are visible."></a>
+  <figcaption><strong>Plate XXX.</strong> Sharp schematic hidden incidence charge: two independent edge products, four block incidences. This counts dimensions of actual product classes, not original gates or individual uses.</figcaption>
+</figure>
+
+### One hidden direction is not enough if the raw operands remain visible
+
+For the two-singleton-plus-pair five-gate kernel, the target bank has rank twelve and there are fourteen formal row slots: two five-slot cores and four extra slots. Suppose the actual row bank has rank thirteen, and all six raw source and selector functions are visible. The two cores together must span at least nine dimensions. The three raw functions in each core must be independent, so each selector is local by the preceding bound.
+
+If neither core hides a product, both have dimension at most four. If only one hides a product, the other has dimension four and its opposite-fibre obstruction survives: the cores are independent and the four extra slots form a quotient basis. If both hide products on the same block, their combined span has dimension at most eight. If both hide products on distinct blocks, the common direction is $q_1q_2$. Removing the external selector terms leaves two local four-dimensional cores. The remaining extra slots again fix the opposite selector values on each fibre; the other core contributes only a multiple of the local selector. This is already in the permitted fibre subspace $D_z$. The complete base certificate in VII-R excludes the fibre again.
+
+Thus every realization in this rank-thirteen independent-selector class must hide a raw source or selector itself. The unrestricted five-versus-six question remains open: hidden raw operands, rank fourteen and general interacting feedback are not excluded. In particular this terminal incidence budget does not by itself prove an amortized charge on original mixed gates.
+
+The [technical proof](https://github.com/grandchallenge/MATHSOLVE/blob/021e606708b2978aa4f04fb6d7e898de4c0093de/research/SCC-001/HIDDEN_PRODUCT_INCIDENCE.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/021e606708b2978aa4f04fb6d7e898de4c0093de/research/SCC-001/hidden_product_incidence_replay.py) verify 176 cross-product kernels, 800 seeded incidence spaces, the 36 base cores and 144 incompatible fibres, and 46,656 shared-coefficient variations.
+
+**Reader's reconstruction:** use an information set for $H$ to prove the incidence bound, and construct the equality case using independent edge products. Then expand $(q_0+\epsilon h)(u_0+\eta h)$ using $h^2=h$. Which terms prevent applying the visible-source theorem once a raw operand is hidden?
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -1622,6 +1663,7 @@ The [technical proof](https://github.com/grandchallenge/MATHSOLVE/blob/9ec4b5a0b
 | Hidden selector rank loss | Author proof; complete finite base certificates | Exact overlap charge; obstructed direct sums cannot save gates at feedback rank at most one |
 | Separable correction rigidity and five-gate spectral census | Author proof; complete finite certificates | Block-local correction packing excluded; common indexed embeddings still open |
 | Visible-bank indexed fibre and period obstruction | Author proof; complete finite base certificates | Two independent selectors need hidden row directions at five gates; arbitrary common periods excluded |
+| Hidden product incidence | Author proof; exact finite base certificates and regression | Sharp two-block quotient charge; rank-thirteen raw-visible sector excluded |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
