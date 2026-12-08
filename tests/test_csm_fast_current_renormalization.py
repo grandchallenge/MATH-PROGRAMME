@@ -87,3 +87,42 @@ class FastCurrentTests(unittest.TestCase):
                             self.assertGreater(residual, 0.25)
                         else:
                             self.assertLess(residual, 0.001)
+
+    def test_local_additive_conservation_rigidity(self):
+        from itertools import combinations
+        bits=[(0,c,l) for c in (0,1) for l in (0,1)]
+        shapes=set()
+        for k in range(1,len(bits)+1):
+            for s in combinations(bits,k):
+                r,c,_=min(s)
+                shapes.add(tuple(sorted((a-r,b-c,l) for a,b,l in s)))
+        shapes=sorted(shapes)
+        edges=[((0,0,l),v) for l in (0,1)
+               for v in ((0,1,l),(1,0,l))]
+        rung=((0,0,0),(0,0,1))
+        self.assertEqual(z.local_derivative_rank(shapes,edges),len(shapes)-2)
+        self.assertEqual(z.local_derivative_rank(shapes,edges+[rung]),len(shapes)-1)
+        for s in shapes:
+            # On a lone particle, every zero-wavevector horizontal swap
+            # derivative vanishes, regardless of the local coefficient.
+            p=z.local_swap_polynomial(s,edges[0])
+            for site in edges[0]:
+                self.assertEqual(sum(a for mon,a in p.items()
+                                     if set(mon)<={site}),0)
+
+    def test_canonical_chirality_cell(self):
+        # Exact finite physical equilibrium, including the grouped rung term.
+        for A in (1,2):
+            bare,c,mi,mr,t,fit=z.chirality_cell_oracle(A)
+            self.assertGreater(bare,0)
+            self.assertGreater(mi,0)
+            self.assertGreater(mr,0)
+            self.assertEqual(c+t*(mi+mr),0)
+            self.assertEqual(fit,bare+2*t*c+t*t*(mi+mr))
+            self.assertGreater(fit,0)
+            if A==1:
+                self.assertEqual(c,0)
+                self.assertEqual(fit,bare)
+            else:
+                self.assertNotEqual(c,0)
+                self.assertLess(fit,bare)
