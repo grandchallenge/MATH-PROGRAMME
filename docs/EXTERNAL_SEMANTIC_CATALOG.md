@@ -19,7 +19,7 @@ This view presents immutable mathematical source records admitted through MATHFO
   <div id="catalog-results"></div>
 </div>
 
-The four-provider release contains 18,562 records: 14,056 ResearchMath problem records, 3,232 Formal Conjectures declaration records, 719 OpenAI manuscript-title records, and 555 Anthropic comparator-target records. These are heterogeneous provenance records, not a count of unique mathematical results. OpenAI and Anthropic enter this view as source-locked metadata; separate semantic review, formal replay and reviewed relation evidence are not implied. GCL's independent mathematical research remains governed by its own exact claim and proof records; cross-provider obligations must be expressed as reviewed relations, not provider-status imports.
+The five-provider release contains 18,572 records: 14,056 ResearchMath problem records, 3,232 Formal Conjectures declaration records, 719 OpenAI manuscript-title records, 555 Anthropic comparator-target records, and 10 COGENTIC manuscript-family records. These are heterogeneous provenance records, not a count of unique mathematical results. OpenAI, Anthropic and COGENTIC enter this view as source-locked metadata; separate semantic review, formal replay and reviewed relation evidence are not implied. GCL's independent mathematical research remains governed by its own exact claim and proof records; cross-provider obligations must be expressed as reviewed relations, not provider-status imports.
 
 Only license-cleared text is displayed. DeepMind entries are public metadata only because individual declarations may retain third-party source terms. Historical superseded entries remain provenance-visible and are never silently rewritten.
 
@@ -40,3 +40,5 @@ must carry a complete Chaidez dossier governed by
 requires `CAMPAIGN_CONCORDANT` assurance and a reviewed typed relation. The
 dossier describes the proposed local work and its limits; it does not upgrade
 the source assertion, establish a claim, or authorize certification.
+
+COGENTIC retains both immutable source editions under one family identity. Public labels are source-directory metadata, not theorem statements. No formal verification or experimental cohort activation is implied.

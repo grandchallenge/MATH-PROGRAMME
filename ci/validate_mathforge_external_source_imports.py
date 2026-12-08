@@ -29,13 +29,18 @@ PROJECTION_SCHEMA_PATH = ROOT / "schemas" / "math_core_semantic_catalog_projecti
 PUBLIC_INDEX_PATH = ROOT / "docs" / "assets" / "external-semantic-catalog-index.json"
 
 # Replaced with the exact protected MATHFORGE readback before admission.
-EXPECTED_PROVIDER_COMMIT = "dd228a0fed2ffa2a6c84a376f66b830a09068535"
-EXPECTED_ENTRY_COUNT = 18_562
+EXPECTED_PROVIDER_COMMIT = "4f827dfde597e1d5636faa6e9159b396a52484d9"
+EXPECTED_ENTRY_COUNT = 18_572
 EXPECTED_PROVIDERS = {'ANT-MATH-2026': {'inventory_count': 555,
                    'legacy_source_ids': [],
                    'snapshot_id': 'ANT-MATH-6BB031D7',
                    'upstream_revision': '6bb031d7ecd6f25331359cd20e5d4333f389da9b',
                    'visibility': 'public_metadata_only'},
+ 'COGENTIC-26': {'inventory_count': 10,
+                 'legacy_source_ids': [],
+                 'snapshot_id': 'COGENTIC-3F540F42',
+                 'upstream_revision': '3f540f420bfae7e6ce48365a68d0ae003feb2f87',
+                 'visibility': 'public_metadata_only'},
  'FC-GDM': {'inventory_count': 3232,
             'legacy_source_ids': ['FC-GDM-001', 'FC-GDM-002'],
             'snapshot_id': 'FC-GDM-85F86371',
@@ -54,6 +59,8 @@ EXPECTED_PROVIDERS = {'ANT-MATH-2026': {'inventory_count': 555,
 # Exact protected source-artifact identities, not trust in mutable main.
 EXPECTED_ARTIFACTS: dict[str, tuple[str, str]] = {'catalog/entries/anthropic-math-00000.jsonl': ('90d9efff582b18f8c7bdfa8a17dadbccec30239a',
                                                 '8b97eb486cdaf239aaf4eda42a3b4ba29b7d2c70ce7dee014c6e8d2b6220c4f0'),
+ 'catalog/entries/cogentic-00000.jsonl': ('0fb64f224bade2ff69b129e5c17e9edba27dc163',
+                                          'a91c413a95981115719b97af59b8022de5e72f5ccb7e6862f161afb9993c3a8e'),
  'catalog/entries/formal-conjectures-00000.jsonl': ('bde080f555ac1c07a6047fbab0137cd48d3a5cc3',
                                                     '33d1929f630431fe731cf0880cd01312cee3c7fa043ed5f1d4499fa28c0533fd'),
  'catalog/entries/formal-conjectures-00001.jsonl': ('49c3fc04c06cff45698dfd66b995020891aa3e4e',
@@ -82,11 +89,15 @@ EXPECTED_ARTIFACTS: dict[str, tuple[str, str]] = {'catalog/entries/anthropic-mat
                                               '8926fbbb45f3e60da4a8ce706588dbf0e7b3ed188f0bf1f9f6c20ca3a79665ba'),
  'catalog/entries/researchmath-00007.jsonl': ('5818f689641fd417ee7d5918ae5a0bd3a9c96527',
                                               '8d347d23eb928af4f70a7e54754842ddab75fd9b8650e9cc27fe4d3acc542082'),
- 'catalog/manifest.json': ('582ce81e469c4e43181f8adaecc94d3fe9d12a69', '6b7b869a38e0249c94489035b63263fd3b21f86ecb26ed6c0f9dda6b065df885'),
+ 'catalog/manifest.json': ('593c6ff9005aa230d61443c62fe04c008f354e2e', '29d8301d31c4c32e20837038b31950df94c8abb68b507555018c904b55271223'),
  'catalog/providers/ANT-MATH-6BB031D7-composition.json': ('a6777d2a5016f555cde1ac238824aa6b185b1940',
                                                           '3ebb799df3f60203014f132f4cf4cfe5e8973575260eacef40124a5f29315f14'),
  'catalog/providers/ANT-MATH-6BB031D7.json': ('17fad4199565af257a563c00905fb6c07c4a9ec3',
                                               'df3ca5818880cd8f8b20a38c37b9584b274ef056eeef71b1d42675de07be7367'),
+ 'catalog/providers/COGENTIC-3F540F42-composition.json': ('9f83224d71c7446d734720994b22694656e44490',
+                                                          '067dc09f2b28fd765e74cc3e517fcec4d17700ef07c5bbd1c6da55ecf9d83a2c'),
+ 'catalog/providers/COGENTIC-3F540F42.json': ('92f6bd0318fd13601db6ebab85dc956f1c13669f',
+                                              '633b680b0eb2a55bd3bfad5a475276b5be0c22ce171de6c12c0b3d8c5fa12fde'),
  'catalog/providers/FC-GDM-85F86371-composition.json': ('bc0a92eeefc69e92a2e08c99f903b93f966257d8',
                                                         'd63066c67be1aa341466da4fa85d6d1eb4530fe435d2f359e634eebb6982e4d1'),
  'catalog/providers/FC-GDM-85F86371.json': ('5e74d0ceec81d313e9c858ec5bd4014fa543314f',
@@ -103,10 +114,10 @@ EXPECTED_ARTIFACTS: dict[str, tuple[str, str]] = {'catalog/entries/anthropic-mat
                                       '0dbaf1a15a8f76d2bcb61db872d11e024adf7c3233ac930297f75cdbd8abab09'),
  'catalog/relations/researchmath-duplicate-candidates.json': ('f4b544f87097214771e402ed1c9a5a27f7e93761',
                                                               '90e49dcc14acba378faf4d89f2ba6b1b50d75c8511cf9ba12988d01502ec91f8'),
- 'governance/external_sources.json': ('6151c773a46642378511783427e508992178d2fe',
-                                      '31c3ded6361feb390281efee17ea8306c0c92be0e10a78c38c29a213772e20f1')}
-EXPECTED_PROJECTION_SHA256 = "13cfcb4cf53d925dcd29ea2f79287b8d645bdcce8fd5a758b406b492fd783a84"
-EXPECTED_PUBLIC_INDEX_SHA256 = "bc429c6eab1a52ef20acf71fcc8bc78cb80ca4aabd2a7099f546ea7f43768493"
+ 'governance/external_sources.json': ('35da8b30bf989174aebd681f3232cc5b33ff450e',
+                                      '9e38c966e0496ef46b765d3e9a08fbbda917b574e528f735871bc31081ea5cf7')}
+EXPECTED_PROJECTION_SHA256 = "43e4a3b7e8c987bae010c9223188407ab812d6f02a0b7ee94a9aa87e72089450"
+EXPECTED_PUBLIC_INDEX_SHA256 = "152f411caabb502a7ad7d9ca76bdd10dd5a2943cb6739fc147bcb924f37afd8a"
 ALLOWED_TIERS = {"SOURCE_LOCKED", "NORMALIZED_REPLAYED", "SEMANTICALLY_REVIEWED", "CAMPAIGN_CONCORDANT"}
 ALLOWED_PREDICATES = {"same_statement", "formalizes", "specializes", "generalizes", "implies", "related", "duplicate_candidate", "conflicts", "rejected_match"}
 
@@ -219,7 +230,7 @@ def public_index_errors(instance: dict[str, Any], registry: dict[str, Any]) -> l
                 errors.append(f"public semantic catalog: restricted DeepMind entry exposed for {entry.get('id')}")
             if any(token in str(entry.get("title", "")) for token in (":=", "∀ ", "∃ ", "→")):
                 errors.append(f"public semantic catalog: probable Lean statement exposure for {entry.get('id')}")
-        elif entry.get("provider") in {"OAI-MATH-2026", "ANT-MATH-2026"}:
+        elif entry.get("provider") in {"OAI-MATH-2026", "ANT-MATH-2026", "COGENTIC-26"}:
             if (entry.get("visibility") != "metadata_only"
                     or not str(entry.get("warning", "")).startswith("Metadata only")
                     or entry.get("assurance") != "SOURCE_LOCKED"
@@ -242,7 +253,7 @@ def import_errors(
     if foundry.get("commit") != EXPECTED_PROVIDER_COMMIT:
         errors.append("external catalog imports: protected MATHFORGE commit drift")
     release = instance.get("catalog_release", {})
-    if release.get("catalog_release_id") != "GCL-CATALOG-FOUR-PROVIDER-001" or release.get("entry_count") != EXPECTED_ENTRY_COUNT:
+    if release.get("catalog_release_id") != "GCL-CATALOG-FIVE-PROVIDER-001" or release.get("entry_count") != EXPECTED_ENTRY_COUNT:
         errors.append("external catalog imports: catalog release identity or count drift")
     providers = instance.get("providers", [])
     by_id = {item.get("provider_id"): item for item in providers if isinstance(item, dict)}
@@ -276,7 +287,7 @@ def main() -> int:
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print("Programme semantic catalog import is pinned to protected MATHFORGE artifacts: 18,562 read-only entries, license-gated publication, typed projection, and no result, claim, or certificate authority")
+    print("Programme semantic catalog import is pinned to protected MATHFORGE artifacts: 18,572 read-only entries, license-gated publication, typed projection, and no result, claim, or certificate authority")
     return 0
 
 

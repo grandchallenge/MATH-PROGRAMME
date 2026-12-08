@@ -62,12 +62,12 @@ class ExternalSourceImportTests(unittest.TestCase):
     def test_new_source_only_entries(self):
         counts = {}
         for row in self.public_index["entries"]:
-            if row["provider"] in {"OAI-MATH-2026", "ANT-MATH-2026"}:
+            if row["provider"] in {"OAI-MATH-2026", "ANT-MATH-2026", "COGENTIC-26"}:
                 counts[row["provider"]] = counts.get(row["provider"], 0) + 1
                 self.assertEqual(row["visibility"], "metadata_only")
                 self.assertEqual(row["assurance"], "SOURCE_LOCKED")
                 self.assertFalse(row["campaign"])
-        self.assertEqual(counts, {"OAI-MATH-2026": 719, "ANT-MATH-2026": 555})
+        self.assertEqual(counts, {"OAI-MATH-2026": 719, "ANT-MATH-2026": 555, "COGENTIC-26": 10})
 
     def test_rejects_source_only_promotion(self):
         mutated = copy.deepcopy(self.public_index)

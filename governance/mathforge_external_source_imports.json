@@ -3,23 +3,23 @@
   "registry_id": "MATHFORGE-EXTERNAL-SOURCE-IMPORTS",
   "source_foundry": {
     "repository": "grandchallenge/MATHFORGE",
-    "commit": "dd228a0fed2ffa2a6c84a376f66b830a09068535",
+    "commit": "4f827dfde597e1d5636faa6e9159b396a52484d9",
     "registry_artifact": {
       "kind": "external_provider_registry",
       "path": "governance/external_sources.json",
-      "git_blob_sha1": "6151c773a46642378511783427e508992178d2fe",
-      "sha256": "31c3ded6361feb390281efee17ea8306c0c92be0e10a78c38c29a213772e20f1"
+      "git_blob_sha1": "35da8b30bf989174aebd681f3232cc5b33ff450e",
+      "sha256": "9e38c966e0496ef46b765d3e9a08fbbda917b574e528f735871bc31081ea5cf7"
     }
   },
-  "verified_at": "2026-12-07",
+  "verified_at": "2026-12-08",
   "catalog_release": {
-    "catalog_release_id": "GCL-CATALOG-FOUR-PROVIDER-001",
-    "entry_count": 18562,
+    "catalog_release_id": "GCL-CATALOG-FIVE-PROVIDER-001",
+    "entry_count": 18572,
     "manifest_artifact": {
       "kind": "semantic_catalog_manifest",
       "path": "catalog/manifest.json",
-      "git_blob_sha1": "582ce81e469c4e43181f8adaecc94d3fe9d12a69",
-      "sha256": "6b7b869a38e0249c94489035b63263fd3b21f86ecb26ed6c0f9dda6b065df885"
+      "git_blob_sha1": "593c6ff9005aa230d61443c62fe04c008f354e2e",
+      "sha256": "29d8301d31c4c32e20837038b31950df94c8abb68b507555018c904b55271223"
     },
     "relation_artifacts": [
       {
@@ -223,6 +223,36 @@
           "path": "catalog/entries/anthropic-math-00000.jsonl",
           "git_blob_sha1": "90d9efff582b18f8c7bdfa8a17dadbccec30239a",
           "sha256": "8b97eb486cdaf239aaf4eda42a3b4ba29b7d2c70ce7dee014c6e8d2b6220c4f0"
+        }
+      ],
+      "programme_disposition": "READ_ONLY_SEMANTIC_CATALOG",
+      "claim_boundary": "Programme imports this exact MATHFORGE snapshot as read-only provenance and tiered catalog metadata. It does not adopt provider status as Programme status, create a Solve result, mutate the canonical Claim Ledger, prove a mathematical claim, or issue or imply a MATHCERT certificate."
+    },
+    {
+      "provider_id": "COGENTIC-26",
+      "legacy_source_ids": [],
+      "snapshot_id": "COGENTIC-3F540F42",
+      "upstream_revision": "3f540f420bfae7e6ce48365a68d0ae003feb2f87",
+      "visibility": "public_metadata_only",
+      "inventory_count": 10,
+      "manifest_artifact": {
+        "kind": "snapshot_manifest",
+        "path": "catalog/providers/COGENTIC-3F540F42.json",
+        "git_blob_sha1": "92f6bd0318fd13601db6ebab85dc956f1c13669f",
+        "sha256": "633b680b0eb2a55bd3bfad5a475276b5be0c22ce171de6c12c0b3d8c5fa12fde"
+      },
+      "composition_artifact": {
+        "kind": "composition_summary",
+        "path": "catalog/providers/COGENTIC-3F540F42-composition.json",
+        "git_blob_sha1": "9f83224d71c7446d734720994b22694656e44490",
+        "sha256": "067dc09f2b28fd765e74cc3e517fcec4d17700ef07c5bbd1c6da55ecf9d83a2c"
+      },
+      "catalog_shards": [
+        {
+          "kind": "catalog_shard",
+          "path": "catalog/entries/cogentic-00000.jsonl",
+          "git_blob_sha1": "0fb64f224bade2ff69b129e5c17e9edba27dc163",
+          "sha256": "a91c413a95981115719b97af59b8022de5e72f5ccb7e6862f161afb9993c3a8e"
         }
       ],
       "programme_disposition": "READ_ONLY_SEMANTIC_CATALOG",
