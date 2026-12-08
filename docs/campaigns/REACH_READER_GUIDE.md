@@ -1,22 +1,44 @@
 ---
-description: A worked calculation with the free scalar field shows why a rule at coincident positions can disappear if an intermediate record is reduced to its finite answer too soon.
+description: Where does a vibrating string store its energy? The answer leads to a question about quantum fields and what a calculation must remember when two positions meet.
 ---
 
 # What survives a collision?
 
-<p class="page-deck">The model gives us a V-shaped graph. Its slope is constant on either side, yet it changes by one at the corner. That change is the part of the calculation we need to keep.</p>
-
-!!! note "What REACH has established"
-    Reviewed mathematical proofs give rules for composing a specified class of singular calculations for a free scalar field on a line. The rules also cover overlapping regions. A computational advantage over standard methods remains open.
-
-[Download the illustrated reader guide (PDF)](../assets/reach-reader-guide.pdf)
+<p class="page-deck">Where does a vibrating string store its energy? For a classical string you can read the answer from its shape. Following the same question into quantum physics reveals how a term that seems to vanish can still change the answer to a calculation.</p>
 
 <span id="why-physicists-care-about-coincident-positions"></span>
 <span id="you-take-the-left-interval"></span>
 
+## Where does a string store its energy?
+
+Imagine watching a taut string vibrate in slow motion between two fixed ends. Take the simplest model of a string under constant tension. Each point moves only up and down. When the string sounds its lowest note alone, it bows out in a single smooth arch. Freeze the picture just as it is about to swing back. For that instant the whole string is still. Which of the two marked places stores more of the vibration’s energy per unit length?
+
+[![A string arches between two fixed ends. At a quarter of the way across, the marked flank tilts upward. At the highest point, the marked crest is level. Short tangent lines show the two slopes.](../assets/reach/string-energy.png)](../assets/reach/string-energy.png)
+
+*The solid curve is the shape of the string at the turn of its swing, with its height exaggerated to show the tilt. The dashed line is its resting position.*
+
+The crest has travelled farthest. But lay a tiny ruler along the string there and it lies level. On the flank the ruler tilts. A sloping piece spans the same horizontal distance along a longer diagonal, and stretching a string under tension takes work. For gentle slopes the extra energy per unit length is proportional to the square of the slope. So the flank stores more at this instant. To locate the energy, we had to multiply the slope at one place by itself. [The energy calculation for a taut string, §4.4](https://davidmorin.physics.fas.harvard.edu/sites/g/files/omnuum12331/files/2025-10/waves_transverse.pdf#page=18)
+
+## What changes for a quantum field?
+
+The height of the string is an example of a *field*. It gives a quantity at each position. In a quantum theory the starting rules tell us about a field averaged over a region. Asking for its energy in that region can require the square of the field or of its slope. Averaging the field and squaring the answer would answer a different question. Two opposite slopes, for instance, average to zero even though each stores energy.
+
+Physicists have a way to give the local square a meaning. Start with two positions, put one factor at each, and keep track of their separation. As the positions come together, part of the expression can grow without bound. Keeping the gap visible lets you identify the part to subtract. In 1976 S. M. Christensen used this method, called *point separation*, to work out which terms diverge in the energy and stresses of a quantum field in curved spacetime. [Christensen’s original paper](https://doi.org/10.1103/PhysRevD.14.2490)
+
+## What must an unfinished calculation remember?
+
+REACH studies one field on a line, with no self-interaction. Physicists call it a *free scalar field*. A “collision” here is the moment two positions in a formula coincide. We can examine it at a small smoothing width and then shrink that width towards zero. Suppose one term tends to zero. **Is it safe to cross it out if another operation still has to use it?**
+
+For this model the answer depends on what comes next. A later operation at the collision can grow at exactly the rate the term shrinks. Keep the term and it makes a finite contribution. Cross it out and that contribution disappears. REACH gives precise rules for what to keep between steps.
+
+!!! note "What the research establishes"
+    Reviewed proofs show how to reuse such records for the specified quantum operations on the line and how to combine calculations on overlapping intervals. Whether this offers a computational advantage in standard field calculations remains open.
+
+To see the difficulty for yourself, hold the first position fixed and slide the second past it. The next graph shows the weight the model gives the pair as their separation changes. [Download the illustrated reader guide (PDF)](../assets/reach-reader-guide.pdf)
+
 ## The change of slope at a corner
 
-A calculation with a quantum field can have several position variables. One operation, a **contraction**, uses a weight that depends on the separation of two of those positions. The model studied here is a single free scalar field on a line. One of its weights is $P(z)=|z|/2$, where $z$ is the signed separation. Both $z=2$ and $z=-2$ give weight 1. The positions coincide at $z=0$.
+A **contraction** joins two entries in the calculation using a weight. One such weight in our model is $P(z)=|z|/2$, where $z$ is the signed separation. Both $z=2$ and $z=-2$ give weight 1. The positions coincide at $z=0$.
 
 [![The graph of P of z equals the absolute value of z divided by two. The left arm has slope minus one half, the right arm has slope plus one half, and they meet at the origin.](../assets/reach/wick-kernel-corner.png)](../assets/reach/wick-kernel-corner.png)
 
