@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 7 December 2026 · through L5-60"
+!!! info "Research status · 8 December 2026 · through L5-61"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -1976,10 +1976,168 @@ This is a specific failure of pair-plus-pure-cubic observable closure, not a pro
 
 Rather than accumulate indefinitely many individual carrier examples, seek a convergent nonlinear-future observation functional or a generating-function hierarchy under a quantified smallness condition. The decisive test is a scale-uniform estimate on its stock and nonlinear input without counting invisible energy as in L5-58. Strict-high amplitude by itself is not assumed to imply contraction of that future evolution. Transport, mixed replenishment, selection, packing and the restricted A2 theorem remain open.
 
-**Support:** exact ordered binary-tree calculation and local smooth whole-space visibility separator; [L5-60 mathematical argument](https://github.com/grandchallenge/MATHSOLVE/pull/1510). No independent certification.
+**Support:** exact ordered binary-tree calculation and local smooth whole-space visibility separator; [Protected L5-60](https://github.com/grandchallenge/MATHSOLVE/blob/d959a388be6da88c44851a1c24e88313cac0c087/work_packages/NS_CI_R014_A2_L5_60_C2_QUARTIC_VISIBILITY.md). No independent certification.
 
 
-## 20. What would count as success?
+## 20. L5-61: a convergent nonlinear future stock
+
+The cubic and quartic separators do not require indefinite enumeration of higher-order correlations. A single positive stock can include the entire autonomous nonlinear future, under an explicit collective smallness hypothesis. The hypothesis is stronger than the individual strict-high shell bounds.
+
+### Autonomous high-tail flow
+
+Keep the fixed smooth high pass $H=1-S_{K_0}$ with symbol between zero and one, supported above $K_0\ge8\lambda$, and the fixed compensated observation bank $T(t)$. For a Fourier integrable field use the norms
+
+$$
+X^r(f)=\int_{\mathbb R^3}|\xi|^r|\widehat f(\xi)|\,d\xi,\qquad r=-1,0,1.
+$$
+
+The $X^{-1}$ norm is invariant under the Navier–Stokes spatial-amplitude scaling. Consider the auxiliary autonomous equation on real solenoidal high-supported fields,
+
+$$
+\partial_\sigma z=\nu\Delta z-H\mathbb P\nabla\cdot(z\otimes z),
+\qquad z(0)=h.
+$$
+
+Denote its solution by $\Phi_\sigma(h)$. This is the isolated projected tail, not the full physical unforced equation. The high support is invariant because $H$ removes the low outputs of the nonlinear term. No orthogonality of the smooth $H$ is needed.
+
+Put $a=\nu K_0^2/4$ and use the weighted mild-solution norm
+
+$$
+Y(z)=\sup_{\sigma\ge0}e^{a\sigma}X^{-1}(z(\sigma))
++\nu\int_0^\infty e^{a\sigma}X^1(z(\sigma))\,d\sigma.
+$$
+
+Since $\nu|\xi|^2-a\ge3\nu|\xi|^2/4$ on the high support, direct Fourier integration and Fubini give the linear heat and forced heat estimates
+
+$$
+Y(e^{\nu\sigma\Delta}f)\le C X^{-1}(f),\qquad
+Y\left(\int_0^\sigma e^{\nu(\sigma-r)\Delta}g(r)\,dr\right)
+\le C\int_0^\infty e^{ar}X^{-1}(g(r))\,dr.
+$$
+
+For the bilinear source the derivative cancels the negative frequency weight,
+
+$$
+X^{-1}(H\mathbb P\nabla\cdot(z\otimes w))
+\le C X^0(z)X^0(w).
+$$
+
+Fourier Cauchy–Schwarz yields $X^0(z)^2\le X^{-1}(z)X^1(z)$, so $\int e^{2a\sigma}X^0(z)^2\,d\sigma\le Y(z)^2/\nu$. Consequently the nonlinear Duhamel map has bilinear norm at most $C/\nu$ in $Y$. Picard contraction for $X^{-1}(h)\le\epsilon_*\nu$, with a fixed sufficiently small $\epsilon_*>0$, proves
+
+$$
+Y(\Phi(h))\le C X^{-1}(h),\qquad
+Y(\Phi(h)-\Phi(g))\le C X^{-1}(h-g).
+$$
+
+All constants are independent of the remote cutoff and observation scale. The Fourier scalar absolute-value inequality also gives
+
+$$
+X^{-1}(z(b))+\nu\int_a^b X^1(z)\,dt
+\le X^{-1}(z(a))+C\int_a^b X^{-1}(z)X^1(z)\,dt.
+$$
+
+Reducing $\epsilon_*$ if needed, the nonlinear term absorbs into half the viscosity. The initial-data ball is invariant; time translation and uniqueness give the semigroup law. If the datum is finite-energy, the heat energy estimate on Picard iterates also bounds their $L^\infty_tL^2_x$ and $L^2_t\dot H^1_x$ norms using the small $L^2_tX^0$ norm. The limit is finite-energy, without assuming a kinetic energy identity for the smooth projected auxiliary equation.
+
+### The nonlinear future observable
+
+Define
+
+$$
+\mathcal S_{\rm NL}(t,h)=\int_0^\infty
+\left\|-T(t)e^{-\nu\sigma\Delta}\mathbb P\nabla\cdot
+(\Phi_\sigma(h)\otimes\Phi_\sigma(h))\right\|_{\rm bank}\,d\sigma.
+$$
+
+The apparent inverse heat evolution acts only inside the compact output multiplier. Its differentiated symbol has magnitude at most $C\lambda e^{16\nu\lambda^2\sigma}$, and $2a\ge16\nu\lambda^2$. The preceding weighted $X^0$ estimate proves
+
+$$
+\boxed{\mathcal S_{\rm NL}(t,h)\le C\lambda X^{-1}(h)^2/\nu.}
+$$
+
+For initial observation amplitude $A_0=\nu\lambda R$, the relative stock therefore satisfies
+
+$$
+\boxed{\frac{\mathcal S_{\rm NL}(t,h)}{A_0}
+\le\frac C R\left(\frac{X^{-1}(h)}{\nu}\right)^2.}
+$$
+
+This is uniform in scale on the collective small-data ball. It counts potential interference, not just present pair visibility. The narrow-cap cubic and quartic examples of L5-59/60 belong to the small ball when their high amplitudes are sufficiently reduced, and their nonzero projected coefficients generate a nonzero auxiliary future force. The entire nonlinear future is included without an asserted convergence of a formal Taylor series. The difference estimate on the two nonlinear flows gives the local Lipschitz bound
+
+$$
+|\mathcal S_{\rm NL}(t,h)-\mathcal S_{\rm NL}(t,g)|
+\le\frac{C\lambda}{\nu}(X^{-1}(h)+X^{-1}(g))X^{-1}(h-g).
+$$
+
+Spatial translation commutes with the autonomous equation and preserves the bank supremum. Nonuniform deformation is not controlled by this argument.
+
+### Exact expenditure and the actual complementary source
+
+Write $F(t,h)=-T(t)\mathbb P\nabla\cdot(h\otimes h)$. By the semigroup law and the compensation identity $T(t+d)=T(t)e^{-\nu d\Delta}$ on its fixed output,
+
+$$
+\boxed{\mathcal S_{\rm NL}(t+d,\Phi_d(h))
++\int_0^d\|F(t+r,\Phi_r(h))\|_{\rm bank}\,dr
+=\mathcal S_{\rm NL}(t,h).}
+$$
+
+The proof is the substitution of auxiliary time $\sigma+d$ in the terminal stock integral. Pure nonlinear renewal is now included in the flow whose observable is being expended; it requires no separate cubic or quartic allowance.
+
+For an actual sufficiently smooth finite-energy solution on a compact interval $I$ in the observation window, let $h=Hu$, $v=u-h$, and retain the actual complementary source
+
+$$
+J_h=-H\mathbb P\nabla\cdot(v\otimes v+v\otimes h+h\otimes v).
+$$
+
+Assume $\sup_I X^{-1}(h)\le\epsilon\nu$ with $\epsilon\le\epsilon_*$ sufficiently small, continuous $X^{-1}$ and $X^0$ representatives, and integrable $X^{-1}(J_h)$. Uniform sufficiently high Sobolev bounds on a compact classical interval ensure these regularity conditions. Compare the actual tail on a short segment starting at $s$ with $\Phi_r(h(s))$. Their mild difference $e$ has zero initial value and the complementary source $J_h$. The unweighted Duhamel norm estimate gives
+
+$$
+Y_0(e)\le C\int_{\rm segment}X^{-1}(J_h)\,dt
++C\nu^{-1/2}(\|h\|_{L^2X^0}+\|\Phi\|_{L^2X^0})Y_0(e),
+$$
+
+where $Y_0$ is the unweighted supremum $X^{-1}$ plus $\nu$ times the integrated $X^1$. The second term absorbs for sufficiently short segments and sufficiently small collective radius. Thus $Y_0(e)\le C\int_{\rm segment}X^{-1}(J_h)\,dt$ and the difference's $L^2X^0$ norm is at most $\nu^{-1/2}Y_0(e)$. The Lipschitz estimate bounds the endpoint stock discrepancy by $C\epsilon\lambda\int_{\rm segment}X^{-1}(J_h)\,dt$. The integrated force discrepancy is bounded by
+
+$$
+C\lambda\nu^{-1/2}(\|h\|_{L^2X^0}+\|\Phi\|_{L^2X^0})
+\int_{\rm segment}X^{-1}(J_h)\,dt.
+$$
+
+The coefficient in parentheses tends uniformly to zero as the segment length tends to zero. For the actual field this follows from absolute continuity of the time integral. For the reference flow, the initial states $h(s)$ form a compact set in $X^{-1}$ and their images in $L^2X^0$ are compact by the Lipschitz solution map. A finite-net argument gives uniform absolute continuity on short intervals. Summing the exact autonomous expenditure identities, applying these errors and taking a vanishing mesh proves
+
+$$
+\boxed{\mathcal S_{\rm NL}(b,h(b))+
+\int_a^b\|F(t,h(t))\|_{\rm bank}\,dt
+\le\mathcal S_{\rm NL}(a,h(a))+
+C\epsilon\lambda\int_a^b X^{-1}(J_h(t))\,dt.}
+$$
+
+No differentiability of the norm integral is assumed. In relative units the source coefficient is $C\epsilon/(\nu R)$. The source includes complementary transport and has not been bounded by common A2/Leray densities. The argument holds on the stated smooth intervals, not arbitrary Leray intervals. It does not telescope across changing cutoffs or banks.
+
+### Individual shell bounds are not collective smallness
+
+Take a real nonzero solenoidal Schwartz profile $f$ with Fourier support in a compact annulus and well-separated dyadic scales $K_i=K_*2^{mi}$, with fixed sufficiently large $m$. Set
+
+$$
+h_N(x)=\delta\nu\sum_{i=1}^N K_i f(K_i x).
+$$
+
+Each LP shell meets at most one support. For sufficiently small fixed $\delta>0$, every shell is strictly subthreshold with a uniform margin. The Fourier supports are disjoint, so
+
+$$
+\|h_N\|_2^2=\delta^2\nu^2\|f\|_2^2\sum_{i=1}^N K_i^{-1}
+\le C\delta^2\nu^2/K_*,
+\qquad
+X^{-1}(h_N)=N\delta\nu X^{-1}(f).
+$$
+
+The first is uniformly bounded; the second grows without bound. Adding the usual activated low packet and choosing $K_*$ sufficiently remote gives actual smooth finite-energy initial data with selector comparable to the fixed observed frequency, independently of $N$. Strict margins persist locally for each finite datum. Thus per-shell strict-high smallness and bounded kinetic energy do not imply the collective small ball, even at an activated bank. No failure of a large-data auxiliary flow is proved, and no divergence along a single trajectory is asserted.
+
+The next task is a collective condition supported by actual selected dynamics, or a more local correlation-sensitive contraction that avoids adding every separated shell's critical norm. Complementary replenishment modulo transport, changing-bank stock and episode packing remain open.
+
+**Support:** conditional nonlinear future flow, normalized stock and actual forced ledger, and strict-high collective-smallness separator; [L5-61 mathematical argument](https://github.com/grandchallenge/MATHSOLVE/pull/1521). No independent certification.
+
+
+## 21. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -1988,10 +2146,10 @@ Rather than accumulate indefinitely many individual carrier examples, seek a con
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Observable heat-stock depletion; actual cubic and quartic visibility separators exclude the pair-only and pair-plus-pure-cubic stocks | Test a structural nonlinear-future closure with uniform stock/source budget, transport and shared accounting |
+| Local nonlinear interference | Conditional convergent nonlinear future stock with exact expenditure and forced balance; collective norm separator | Derive collective smallness from selected dynamics or find correlation-sensitive contraction; bound mixed sources and packing |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** investigate a convergent nonlinear-future observation functional or generating-function hierarchy under a quantified strict-high smallness condition. Test scale-uniform stock and source estimates rather than extrapolating the cubic and quartic examples to all orders. Transport, mixed renewal, selection, migration and packing remain open. No A2 or general regularity claim is made.
+**First executable step:** derive a collective contractivity condition from actual selected dynamics, or build a local correlation-sensitive norm in which strict-high shell smallness closes the nonlinear future. Bound complementary input modulo transport and account across selected banks. The disjoint-scale separator excludes direct inference of critical Fourier smallness. A2 remains open.
