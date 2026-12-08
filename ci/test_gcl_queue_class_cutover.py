@@ -30,6 +30,24 @@ def project():
     }
 
 class Contract(unittest.TestCase):
+    def test_exact_bsd_source_review_route(self):
+        repo = "grandchallenge/MATH-PROGRAMME"
+        title = "BSD-53A1-SOURCE-REVIEW-001 — independently check the finite Kato witness normalization"
+        labels = ["gcl-job", DIRECT, "gcl-role:source-audit", "gcl-collab:cooperative"]
+        self.assertEqual(classify(make_item(4151, repo, title, labels, "Mathematics")),
+                         ("Mathematics", "direct_editorial"))
+        for number, subject, route in (
+            (4152, title, labels), (4151, title + " altered", labels),
+            (4151, "Ordinary editorial assignment", labels),
+            (4151, title, labels[:-1]),
+            (4151, title, labels + ["gcl-role:verify"]),
+            (4151, title, labels + ["gcl-collab:independent"]),
+            (4151, title, [x for x in labels if x != DIRECT]),
+            (4152, "Unknown source audit", labels),
+        ):
+            with self.subTest(number=number, subject=subject, route=route), self.assertRaises(ValueError):
+                classify(make_item(number, repo, subject, route, "Mathematics"))
+
     def test_available_view_is_issue_label_not_project_status(self):
         from gcl_queue_class_cutover import AVAILABLE_FILTER
         self.assertEqual(AVAILABLE_FILTER, "is:open label:gcl-state:available")
