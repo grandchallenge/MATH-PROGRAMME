@@ -27,6 +27,9 @@ AVAILABLE_VIEW_ID = "PVTV_lADOB9Ao_c4BlwurzgL64bo"
 AVAILABLE_FILTER = "is:open label:gcl-state:available"
 DIRECT = "gcl-pickup:direct-editorial"
 SOURCE_ROLE = "gcl-role:source-audit"
+BSD_SOURCE_REVIEW_TITLE = "BSD-53A1-SOURCE-REVIEW-001 — independently check the finite Kato witness normalization"
+BSD_SOURCE_REVIEW_NUMBER = 4151
+BSD_SOURCE_REVIEW_LABELS = {"gcl-job", DIRECT, SOURCE_ROLE, "gcl-collab:cooperative"}
 ERDOS = re.compile(r"^(?:\[GCL-ERDOS\]\s+)?ERDOS-CATALOGUE-\d{4}-S\d{2}\b")
 ERDOS_PV = re.compile(r"^(?:ERDOS-PROOF-VERIFICATION-001|ERDOS-PV-[A-Z0-9]+(?:-[A-Z0-9]+)*) — \S")
 ROLLING_ROSTER = Path(__file__).resolve().parents[1] / "governance/erdos_catalogue/ROLLING_RESEARCH_024.json"
@@ -236,6 +239,14 @@ def classify(item: dict) -> tuple[str,str]:
         if (not bound or title!=bound[0] or bound[1] not in names
                 or "gcl-collab:cooperative" not in names):
             raise ValueError(f"{repo}#{number}: protected ERDOS-041 research specialist identity drift")
+        return "Mathematics",mode
+    if repo == "grandchallenge/MATH-PROGRAMME" and (
+            number == BSD_SOURCE_REVIEW_NUMBER or title.startswith("BSD-53A1-SOURCE-REVIEW-")):
+        if (number != BSD_SOURCE_REVIEW_NUMBER or title != BSD_SOURCE_REVIEW_TITLE
+                or not BSD_SOURCE_REVIEW_LABELS <= names
+                or {x for x in names if isinstance(x,str) and x.startswith("gcl-role:")} != {SOURCE_ROLE}
+                or {x for x in names if isinstance(x,str) and x.startswith("gcl-collab:")} != {"gcl-collab:cooperative"}):
+            raise ValueError(f"{repo}#{number}: invalid BSD source-review identity or route")
         return "Mathematics",mode
     source=SOURCE_ROLE in names
     tagged=bool(ERDOS.match(title))
