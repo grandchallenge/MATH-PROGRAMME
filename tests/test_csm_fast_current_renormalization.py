@@ -126,3 +126,20 @@ class FastCurrentTests(unittest.TestCase):
             else:
                 self.assertNotEqual(c,0)
                 self.assertLess(fit,bare)
+
+    def test_canonical_collective_jump_pairing(self):
+        # Full interacting count-conditioned equilibrium; independent
+        # generator and Dirichlet-chain calculations of the same cubic pairing.
+        for A in (1,2,1024):
+            v,m4,e,c,br,j4,ch,pairs,res=z.canonical_collective_oracle(A)
+            self.assertGreater(v,0)
+            self.assertGreaterEqual(m4,v*v)
+            self.assertGreater(e,0)
+            self.assertEqual(c,3*br-j4/4)
+            self.assertEqual(ch,pairs)
+            self.assertTrue(0<=ch<=1)
+            self.assertEqual(res,c-e*m4/v)
+            if A==1:
+                self.assertEqual(res,0)
+            else:
+                self.assertNotEqual(res,0)
