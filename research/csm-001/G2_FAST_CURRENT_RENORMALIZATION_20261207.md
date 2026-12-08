@@ -328,7 +328,7 @@ $$
 \boxed{\langle f,Bf\rangle\ge c_{A,\ell}n\|f\|^2.}
 $$
 
-The constants and onset may depend very badly on fixed support. The result holds even for $n$-dependent coefficients, since both estimates are homogeneous in the full coefficient vector. It excludes normalized bounded-energy additive witnesses of any fixed microscopic support, including defect and energy Fourier sums, after the conserved mode is retained. It also excludes energy-norm approximation of a normalized bounded-energy witness by this subspace with a bounded energy error and vanishing norm error. It does not imply a spectral gap of $B$ on its whole space, nor that spectral projections of local observables onto bounded rates vanish. A slow spectral projection can be collective even when the observable from which it is projected has large Rayleigh energy.
+The constants and onset may depend very badly on fixed support. The result holds even for coefficients depending on $n$, since both estimates are homogeneous in the full coefficient vector. It excludes normalized bounded-energy additive witnesses of any fixed microscopic support, including defect and energy Fourier sums, after the conserved mode is retained. It also excludes energy-norm approximation of a normalized bounded-energy witness by this subspace with a bounded energy error and vanishing norm error. It does not imply a spectral gap of $B$ on its whole space, nor that spectral projections of local observables onto bounded rates vanish. A slow spectral projection can be collective even when the observable from which it is projected has large Rayleigh energy.
 
 ### The physical local cell problem
 
