@@ -112,7 +112,7 @@ class FastCurrentTests(unittest.TestCase):
 
     def test_canonical_chirality_cell(self):
         # Exact finite physical equilibrium, including the grouped rung term.
-        for A in (1,2):
+        for A in (1,2,1024):
             bare,c,mi,mr,t,fit=z.chirality_cell_oracle(A)
             self.assertGreater(bare,0)
             self.assertGreater(mi,0)
