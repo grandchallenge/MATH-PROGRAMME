@@ -57,7 +57,7 @@ On either straight piece the slope stays constant. Every bit of its change occur
 
 ## Round the corner and measure the change
 
-Average the graph over nearby separations with a Gaussian of width $\epsilon$. This rounds the corner. Now the slope changes smoothly over a short stretch, and its second derivative is a bell-shaped curve with total area 1. Make the width smaller and the curve packs that same area nearer to zero. The smoothed weight is written $P_\epsilon$, and its second derivative is the Gaussian $\kappa_\epsilon$.
+Average the graph over nearby separations with a Gaussian of width $\epsilon$. This rounds the corner. The slope now changes smoothly over a short stretch. The graph below measures how fast that slope changes. It is a bell-shaped curve with total area 1. Make the width smaller and the curve packs that same area nearer to zero. The smoothed weight is written $P_\epsilon$, and its second derivative is the Gaussian $\kappa_\epsilon$.
 
 [![Two Gaussian profiles. As the smoothing width decreases the curve has a taller, narrower peak at zero separation.](../assets/reach/gaussian-collision.png)](../assets/reach/gaussian-collision.png)
 
@@ -100,7 +100,9 @@ The same expression also checks what happens away from contact. In normalized un
 
 ## What REACH adds
 
-For the example, saving the coefficient as the function $\epsilon\mapsto\epsilon$ makes the next contraction possible. For a general admitted input, the record also retains how the positions approach coincidence. REACH constructs a space of these records and proves that its specified notion of negligible difference is preserved by the allowed quantum operations. That is what lets a record serve as an input for another step. Liquid mathematics gives the continuously varying records a setting in which these operations and the common data on overlapping regions can be defined. [How local quantum calculations fit together](#how-do-local-quantum-calculations-fit-together)
+The string gave us a reason to care about products at one place. The quantum example gives us a criterion for deciding what can be discarded on the way there. If an allowed later step can still detect a difference, the calculation must keep it. In our pair, the crucial information was how the coefficient shrank with the smoothing width.
+
+For a general input in the model, the record also keeps track of how the positions approach one another. REACH defines which differences between records count as negligible and proves that the allowed quantum operations respect that rule. This is what lets a partial calculation serve as input to a larger one. Liquid mathematics supplies a common setting for continuously varying records and for matching the information they share on overlapping regions. [How local quantum calculations fit together](#how-do-local-quantum-calculations-fit-together)
 
 The change of slope at a corner is standard mathematics. The research result concerns the larger class for which the intermediate operations and gluing work together. The rules are proved on that class, and their usefulness as a faster method for standard calculations remains open.
 
