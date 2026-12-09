@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 8 December 2026 · through L5-61"
+!!! info "Research status · 8 December 2026 · through L5-62"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -2137,7 +2137,126 @@ The next task is a collective condition supported by actual selected dynamics, o
 **Support:** conditional nonlinear future flow, normalized stock and actual forced ledger, and strict-high collective-smallness separator; [Protected L5-61](https://github.com/grandchallenge/MATHSOLVE/blob/2e225642dbdaac279cf50e5bbfdedb345b4c8051/work_packages/NS_CI_R014_A2_L5_61_C2_NONLINEAR_FUTURE_STOCK.md). No independent certification.
 
 
-## 21. What would count as success?
+## 21. L5-62: coherent accumulation across separated shells
+
+The critical Fourier norm used for the nonlinear future in L5-61 is not simply an excessively cautious way to add unrelated shells. Separated input pairs can all contribute to the same observed output with aligned phases. The heat-future observable measures their quadratic accumulation, and the same construction tests the quadratic response of the nonlinear future.
+
+### The square-sum bound
+
+Keep the remote high-pass field $h=Hu$ with $K_0\ge C\lambda$, and write $h_p=\Delta_p h$. Set
+
+$$
+b_p=\frac{\|h_p\|_\infty}{\nu\lambda_p},\qquad b=\sup_p b_p.
+$$
+
+Let $\mathcal S_{\rm heat}$ denote the heat-only observable stock of L5-59. Only comparable ordered input pairs $p,j$ can reach the observed annulus. If their scale is $K$, the integrated heat kernel bound of L5-55 is $C\lambda/(\nu K^2)$ times the two supremum norms. Finite neighbor count and $2b_pb_j\le b_p^2+b_j^2$ yield
+
+$$
+\boxed{\mathcal S_{\rm heat}(t,h)\le C\nu\lambda\sum_p b_p^2.}
+$$
+
+The alternative integrated $L^2\times L^2$ estimate for the same pair is $C\lambda^4\|h_p\|_2\|h_j\|_2/(\nu K^2)$. Taking the smaller bound for each pair, with $E=\|h\|_2$ and $b>0$, gives
+
+$$
+\frac{\mathcal S_{\rm heat}(t,h)}{\nu\lambda}
+\le C\sum_{\lambda_p\ge cK_0}
+\min\left(b^2,\frac{\lambda^3E^2}{\nu^2\lambda_p^2}\right)
+\le Cb^2\left[1+\log_+\left(\frac{\lambda^3 E^2}{\nu^2b^2K_0^2}\right)\right].
+$$
+
+Here the final geometric split is at frequency of order $\lambda^{3/2}E/(\nu b)$; for $b=0$ the stock vanishes. The $L^2$ bound also supplies convergence of the infinite pair sum in the integrated bank norm. These bounds are for the heat future only.
+
+### Actual coherent initial data
+
+For a target frequency $\rho$, put $q=\rho e_2$, take separated dyadic scales $K_i=M^i\rho$ with fixed large power-of-two $M$, and choose carriers
+
+$$
+k_i=K_i e_1,\qquad \ell_i=-K_i e_1+q.
+$$
+
+Their transverse polarizations are $e_2$ and $e_3$. Let $\phi_\rho$ be an even nonnegative smooth Fourier bump of integral one supported in a ball of radius $\eta\rho$, for small fixed $\eta$. At the four signed carriers $\pm k_i,\pm\ell_i$ define the packet by
+
+$$
+\widehat h_i(\xi)=\gamma\nu K_i P_\xi
+\left[e_2(\phi_\rho(\xi-k_i)+\phi_\rho(\xi+k_i))
++e_3(\phi_\rho(\xi-\ell_i)+\phi_\rho(\xi+\ell_i))\right].
+$$
+
+The real field $h_N=\sum_{i=1}^N h_i$ is solenoidal, smooth and finite-energy. Each LP shell meets at most one packet. Disjoint Fourier supports and rescaled bump norms give
+
+$$
+b\le C\gamma,\qquad
+\|h_N\|_2^2\le C\gamma^2\nu^2 M^{2N}/\rho.
+$$
+
+For fixed sufficiently small $\gamma$, every shell lies below the strict-high threshold. Choosing $\rho$ of order $M^{2N}$ keeps the total energy bounded uniformly.
+
+Only the pair $k_i,\ell_i$ from the same scale, with its two tensor orderings, reaches a small cap about $q$. Distinct-scale sums are remote. The projected derivative coefficient at the central frequencies is
+
+$$
+-iP_q[(e_2\cdot q)e_3+(e_3\cdot q)e_2]=-i\rho e_3.
+$$
+
+In the narrow caps the real projected coefficient in the $e_3$ direction remains bounded below by $c\rho$. The error in input polarizations is of order $\eta\rho/K_i$; the output projector varies by order $\eta$. The nonnegative bumps and heat multipliers preserve the sign. Evaluating the imaginary component of the complex positive-cap observation at the origin therefore gives, for $w(s)=e^{\nu s\Delta}h_N$ and a smooth cap multiplier $L_q$ equal to one on the pair-sum cap,
+
+$$
+\|L_q[-\mathbb P\nabla\cdot(w(s)\otimes w(s))]\|_\infty
+\ge c\rho\sum_{i=1}^N(\gamma\nu K_i)^2e^{-C\nu K_i^2s}.
+$$
+
+The physical velocity remains real; the complex readout excludes the conjugate negative output.
+
+For the observed bank set $\rho=\lambda$, $K_0=L\lambda$, and take $M$ sufficiently large compared with fixed remote factor $L$. The bank label with direction $e_2$ and radial parameter one has uniformly positive symbol on the pair-sum cap. The compensated inverse heat also has positive symbol there. Integrating the above sign-coherent estimate over the observation window of length $1/(\nu\lambda^2)$ yields
+
+$$
+\boxed{\mathcal S_{\rm heat}(t_0,h_N)\ge c\gamma^2\nu\lambda N.}
+$$
+
+Each pair supplies a contribution of order $\gamma^2\nu\lambda$ on its own viscous time. Adding the usual separate low packet with bank amplitude $A_0=\nu R\lambda$ activates the bank, leaves the high pass unchanged, and gives actual smooth initial data with bounded total energy and selector comparable to $\lambda$, independently of $N$. The strict-high margins persist on some short classical interval for each finite datum. No uniform lifespan is asserted.
+
+Thus $\mathcal S_{\rm heat}/A_0\ge c\gamma^2N/R$, unbounded as the number of packets grows. With $\lambda$ of order $M^{2N}$ this realizes the logarithmic scale order of the preceding energy/threshold upper estimate. Unlike L5-58's invisible reservoir, the contributions here really reach the observer. This is a hypothetical heat-future stock from actual initial data, not an integrated force bound along the full nonlinear solution.
+
+### The internal high-pass Picard obstruction
+
+Use the same construction with target $\rho=4K_0$, now within the region where $H=1$. For $s_*=(\nu\rho^2)^{-1}$ the quadratic Duhamel coefficient of the auxiliary flow is
+
+$$
+Z_2(s_*)=-\int_0^{s_*}e^{\nu(s_*-s)\Delta}H\mathbb P\nabla\cdot(w(s)\otimes w(s))\,ds.
+$$
+
+The final output heat factor is bounded below on the cap by a positive constant. Hence $\|L_q Z_2(s_*)\|_\infty\ge c\gamma^2\nu\rho N$. For the critical shell norm $B(f)=\sup_p\lambda_p^{-1}\|\Delta_p f\|_\infty$, the cap kernel has uniformly bounded $L^1$ norm and meets only finitely many shells of scale $\rho$, so $\|L_q f\|_\infty\le C\rho B(f)$. In particular,
+
+$$
+B(h_N)\le C\gamma\nu,\qquad
+B(Z_2(s_*))\ge c\gamma^2\nu N.
+$$
+
+A uniform quadratic estimate of the second Picard coefficient by $CB(h)^2/\nu$ is impossible. This excludes a bilinear fixed-point estimate in a solution norm controlled only by that maximum-shell initial norm and controlling the same shell norm during evolution. It does not establish nonlinear norm inflation, since higher-order Duhamel terms have not been bounded at fixed amplitude.
+
+### The quadratic response of the nonlinear future stock
+
+For a fixed finite datum from the external-bank construction, scale its high amplitude by $\alpha>0$ and let $\alpha$ tend to zero. The L5-61 collective small ball then applies. Writing $z_\alpha=\Phi(\alpha h_N)$ and $w=e^{\nu\sigma\Delta}h_N$, the weighted mild estimate gives
+
+$$
+Y(z_\alpha)\le C\alpha X^{-1}(h_N),\qquad
+Y(z_\alpha-\alpha w)\le C\alpha^2X^{-1}(h_N)^2/\nu.
+$$
+
+The weighted $L^2X^0$ product estimate bounds the integrated difference of the compensated force profiles by $C\lambda\alpha^3 X^{-1}(h_N)^3/\nu^2$. The reverse triangle inequality proves
+
+$$
+\lim_{\alpha\downarrow0}\alpha^{-2}\mathcal S_{\rm NL}(t_0,\alpha h_N)
+=\mathcal S_{\rm heat}(t_0,h_N).
+$$
+
+The limit is taken for fixed $N$, before increasing $N$; no uniform remainder is assumed. The coherent lower bound therefore excludes a universal estimate $\mathcal S_{\rm NL}(t_0,h)\le C\lambda B(h)^2/\nu$, even within the collective small ball. This does not exclude an allowance depending on the fixed campaign threshold rather than on the actual maximum shell amplitude, nor does it prove large nonlinear future stock at fixed $\gamma$.
+
+The next task is to determine whether actual nonlinear evolution preserves or compensates the aligned quadratic contributions over their successive viscous times, with a uniform physical budget. Complementary replenishment, transport, selected-bank stock conservation and packing remain open.
+
+**Support:** square-sum and energy/threshold heat-stock estimates; coherent finite-energy activated data, internal quadratic Picard obstruction and nonlinear stock small-amplitude limit; [Protected L5-62](https://github.com/grandchallenge/MATHSOLVE/blob/2330a690bc0fcc90e49df0cfb3257ebe1f21187b/work_packages/NS_CI_R014_A2_L5_62_C2_COHERENT_SHELL_ACCUMULATION.md). No independent certification.
+
+
+## 22. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -2146,10 +2265,10 @@ The next task is a collective condition supported by actual selected dynamics, o
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Conditional convergent nonlinear future stock with exact expenditure and forced balance; collective norm separator | Derive collective smallness from selected dynamics or find correlation-sensitive contraction; bound mixed sources and packing |
+| Local nonlinear interference | Coherent square-sum heat-stock accumulation; internal Picard and nonlinear-stock quadratic maximum-shell obstructions | Test nonlinear survival or compensation over successive viscous times; bound mixed sources and packing |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** derive a collective contractivity condition from actual selected dynamics, or build a local correlation-sensitive norm in which strict-high shell smallness closes the nonlinear future. Bound complementary input modulo transport and account across selected banks. The disjoint-scale separator excludes direct inference of critical Fourier smallness. A2 remains open.
+**First executable step:** test actual nonlinear survival of coherent accumulation over successive viscous times, or prove a compensating common-budget estimate. Retain the distinction between quadratic response and fixed-amplitude nonlinear evolution. Complementary replenishment modulo transport, bank migration, and packing remain open. A2 remains open.
