@@ -10,6 +10,26 @@ A valid inline expression has paired single-dollar delimiters on the same line. 
 
 **Before opening a PR:** `python3 ci/math_markdown_gate.py --file path/to/note.md`. The repository classifier runs the equivalent diff-bound check automatically on PR and push transitions.
 
+### TeX-body and browser controls
+
+The source gate also rejects structural TeX defects inside otherwise balanced delimiters: unmatched group braces, mismatched or unclosed environments, unmatched scalable delimiters, malformed verbatim expressions, and missing arguments to common fraction and binomial commands. It preserves literal code and unchanged historical defects. It is not a general TeX macro interpreter; custom macros and renderer compatibility require the renderer itself.
+
+The audit inventory now includes a separate `tex_body_findings` list with exact source paths and line numbers, plus diagnostic counts. These are triage observations, not authorization to rewrite mathematical content or frozen evidence.
+
+The ordinary MkDocs MathJax loader no longer silently substitutes literal undefined commands. The real browser audit checks the expected source equation count, exactly one visible painted equation per wrapper, MathJax error elements, JavaScript errors and inaccessible horizontal clipping at both 1440px and 390px widths. Intentionally scrollable equations are not counted as clipped. Missing renderer/network evidence cannot pass.
+
+Replay the existing pinned Playwright browser environment and actual site loader before accepting a browser audit:
+
+```sh
+python3 ci/audit_math_typography.py --browser-self-test
+mkdocs build --strict
+python3 ci/audit_math_typography.py --root . --site-dir site \
+  --browser-route CMDG_CM4_MATHEMATICAL_NOTE/index.html \
+  --output /tmp/gcl-math-browser-audit.json
+```
+
+Supply each affected ordinary documentation route using repeated `--browser-route` arguments. This mode requires a unique corresponding Markdown source and fails for generated or independently rendered documentary routes; use their existing dedicated renderer checks. The browser command is an explicit acceptance check, not an additional unconditional CI workflow. Source validation is already enforced by the existing impact classifier. GitHub browser rendering, issue and PR comment bodies, and other repositories require their own renderer/transport verification; a successful MkDocs audit cannot attest those surfaces.
+
 For public reading editions the strict MkDocs build and rendered-Arithmatex check additionally verify that the manuscript's equations reached the HTML math renderer. Such checks do not prove actual browser-side MathJax glyph painting, which remains a separate acceptance step. This contract does not change mathematical certification boundaries.
 
 ## What is checked

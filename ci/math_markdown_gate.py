@@ -27,6 +27,150 @@ LEGACY = ((r"\\\(", "legacy-inline-delimiter"),
 ADJACENT = re.compile(r"[\w-]")
 
 
+# Structural checks on each complete TeX body. Delimiter balance alone cannot
+# detect these failures. This is deliberately not a macro allowlist or a TeX
+# engine; renderer-specific command support remains a separate check.
+TEX_TOKEN = re.compile(r"\\(?:[A-Za-z]+|[^\n])|[{}%]")
+TEX_ENV_NAME = re.compile(r"\s*\{([A-Za-z][A-Za-z0-9*@_-]*)\}")
+TEX_REQUIRED_ARGS = {"frac": 2, "dfrac": 2, "tfrac": 2, "binom": 2,
+                     "dbinom": 2, "tbinom": 2}
+
+
+def tex_body_issues(body: str) -> list[str]:
+    """Conservative structural errors; allow escaped braces and verbatim text.
+
+    Common fraction/binomial macros take two TeX tokens/groups (braces are
+    optional for a single token). Do not guess custom macro arity.
+    """
+    problems: set[str] = set()
+    groups: list[int] = []
+    environments: list[tuple[str, int]] = []
+    delimiters: list[int] = []
+    pos = 0
+
+    def skip_space(i: int) -> int:
+        while i < len(body):
+            if body[i].isspace():
+                i += 1
+            elif body[i] == "%":
+                end = body.find("\n", i)
+                i = len(body) if end < 0 else end + 1
+            else:
+                break
+        return i
+
+    def verbatim_end(i: int) -> int | None:
+        if i < len(body) and body[i] == "*":
+            i += 1
+        if i >= len(body) or body[i].isspace():
+            return None
+        end = body.find(body[i], i + 1)
+        newline = body.find("\n", i + 1)
+        return end + 1 if end >= 0 and (newline < 0 or end < newline) else None
+
+    # Arity inference is not sound in the presence of user definitions,
+    # token aliases or expansion controls. Leave those to the real renderer.
+    infer_arity = not re.search(
+        r"\\(?:def|gdef|edef|xdef|let|newcommand|renewcommand|providecommand|csname|expandafter)\b",
+        body,
+    )
+
+    def argument_end(i: int) -> int | None:
+        i = skip_space(i)
+        if i >= len(body) or body[i] == "}":
+            return None
+        if body[i] == "{":
+            depth = 1
+            i += 1
+            while i < len(body):
+                if body[i] == "\\":
+                    token = TEX_TOKEN.match(body, i)
+                    if token is None:
+                        return None
+                    i = token.end()
+                    if token.group() == r"\verb":
+                        end = verbatim_end(i)
+                        if end is None:
+                            return None
+                        i = end
+                    continue
+                if body[i] == "%":
+                    end = body.find("\n", i)
+                    i = len(body) if end < 0 else end + 1
+                    continue
+                if body[i] == "{":
+                    depth += 1
+                elif body[i] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        return i + 1
+                i += 1
+            return None
+        if body[i] == "\\":
+            token = TEX_TOKEN.match(body, i)
+            if token is None or token.group() in (r"\end", r"\right", r"\\"):
+                return None
+            return token.end()
+        return i + 1
+
+    while match := TEX_TOKEN.search(body, pos):
+        token = match.group()
+        pos = match.end()
+        if token == "%":
+            end = body.find("\n", pos)
+            pos = len(body) if end < 0 else end + 1
+        elif token == "{":
+            groups.append(match.start())
+        elif token == "}":
+            if groups:
+                groups.pop()
+            else:
+                problems.add("tex-unmatched-closing-brace")
+        elif token == r"\verb":
+            end = verbatim_end(pos)
+            if end is None:
+                problems.add("tex-unclosed-verbatim")
+                newline = body.find("\n", pos)
+                pos = len(body) if newline < 0 else newline + 1
+            else:
+                pos = end
+        elif token in (r"\begin", r"\end"):
+            name = TEX_ENV_NAME.match(body, pos)
+            if name is None:
+                problems.add("tex-malformed-environment-name")
+                continue
+            pos = name.end()
+            if token == r"\begin":
+                environments.append((name.group(1), len(groups)))
+            elif not environments or environments[-1] != (name.group(1), len(groups)):
+                problems.add("tex-mismatched-environment")
+            else:
+                environments.pop()
+        elif token == r"\left":
+            delimiters.append(len(groups))
+        elif token == r"\right":
+            if not delimiters or delimiters[-1] != len(groups):
+                problems.add("tex-unmatched-right")
+            else:
+                delimiters.pop()
+        elif infer_arity and token[1:] in TEX_REQUIRED_ARGS:
+            cursor = pos
+            for _ in range(TEX_REQUIRED_ARGS[token[1:]]):
+                end = argument_end(cursor)
+                if end is None:
+                    problems.add("tex-missing-macro-argument")
+                    break
+                cursor = end
+
+    if groups:
+        problems.add("tex-unclosed-brace")
+    if environments:
+        problems.add("tex-unclosed-environment")
+    if delimiters:
+        problems.add("tex-unclosed-left")
+    return sorted(problems)
+
+
 def issues(source: str) -> list[tuple[str, str, int]]:
     """Return (kind, stable context fingerprint, 1-based line) for source defects."""
     # splitlines() silently treats form feed and vertical tab as line breaks;
@@ -42,6 +186,13 @@ def issues(source: str) -> list[tuple[str, str, int]]:
     in_display = False
     opened = 0
     display_has_body = False
+    display_body: list[str] = []
+
+    def check_body(body: str, line: int) -> None:
+        # Use the complete expression identity, not a truncated source line,
+        # so a new error after column 220 cannot hide behind historical debt.
+        for kind in tex_body_issues(body):
+            out.append((kind, body.strip(), line))
 
     for index, raw in enumerate(lines):
         n = index + 1
@@ -72,6 +223,7 @@ def issues(source: str) -> list[tuple[str, str, int]]:
             if not in_display:
                 opened = n
                 display_has_body = False
+                display_body = []
                 if index > 0 and lines[index-1].strip():
                     add("display-opening-needs-blank-line", lines[index-1], n)
                 in_display = True
@@ -80,6 +232,7 @@ def issues(source: str) -> list[tuple[str, str, int]]:
                     add("empty-display", lines[opened-1] if opened else "$$", n)
                 if index+1 < len(lines) and lines[index+1].strip():
                     add("display-closing-needs-blank-line", lines[index+1], n)
+                check_body("\n".join(display_body), opened)
                 in_display = False
             continue
 
@@ -91,6 +244,7 @@ def issues(source: str) -> list[tuple[str, str, int]]:
 
         if in_display:
             display_has_body |= bool(stripped)
+            display_body.append(line)
             if DOUBLE.search(line):
                 add("inline-double-dollar-within-display", line, n)
             continue
@@ -102,6 +256,7 @@ def issues(source: str) -> list[tuple[str, str, int]]:
         if len(dollar_positions) % 2:
             add("unpaired-inline-dollar", line, n)
         for start, end in zip(dollar_positions[::2], dollar_positions[1::2]):
+            check_body(line[start+1:end], n)
             if start+1 == end:
                 add("empty-inline-math", line, n)
             left = line[start-1] if start else ""
