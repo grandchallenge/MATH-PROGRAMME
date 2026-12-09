@@ -6,6 +6,8 @@
 
   window.MathJax = {
     tex: {
+      // Undefined commands must produce a detectable error, not red literal TeX.
+      packages: {"[-]": ["noundefined", "noerrors"]},
       inlineMath: [["\\(", "\\)"]],
       displayMath: [["\\[", "\\]"]],
       processEscapes: true,
