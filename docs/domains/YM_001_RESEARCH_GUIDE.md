@@ -760,6 +760,79 @@ We should now require a physically resolved geometric observable, not just a con
 
 **Trust quartet:** proved uniform conditional Fourier contraction, raw joint Haar limit, Haar moments, block coverage and physical spectral exclusion; checked six lattice geometries, exact moments and coverage constants, and 180 floating Bessel order controls; open resolved geometry, a physical coercivity mechanism, phase correspondence and mass gap; independent mathematical scrutiny required before promotion.
 
+## Exact blocking can lose the mass scale: a forward Wilson response (December 8, 2026)
+
+!!! info "Result status: exact RG falsifier and finite-lattice scale-response identity"
+    **Conditional on:** fundamental SU(2) periodic Wilson action; stationary physical chart for the spectral statement; fixed coarse box for the uniform action limit. **Strongest claim:** exact thin-path blocking drives the whole coarse action toward Haar while losing overlap with the finite-energy centered sector. A massless Maxwell control exhibits the same crossover. An alternative Maxwell-normalized Wilson flow response has an exact evolution law. **Not claimed:** a weak-coupling sign, physical-scale mass generation, resolved RG closure, phase correspondence or a gap. **Evidence:** [protected derivation](https://github.com/grandchallenge/MATHSOLVE/blob/aea5775852205e9ceb5101e08a235f7a55d294ef/work_packages/YM_D003_WILSON_RG_SKELETON_FLOW_RESPONSE.md).
+
+### The whole coarse action, not merely a single loop
+
+On the fine torus of side $km$, retain the coarse vertices on the grid of spacing $k$ and represent each coarse edge by the product of its $k$ fine links. The exact maps compose for multiplicative blocking factors. Select the $k-2$ interior links of every path. No selected pair shares a plaquette, since different parallel paths are at least $k$ links apart transversely and selected perpendicular paths cannot meet a coarse vertex. Condition on the complement, and also the neighboring full slices in the stationary spatial case. The selected links have independent six-staple Haar tilts. Two applications of the Haar L2 density bound, with the intervening Fourier contractions, give
+
+$$
+\|p_e-1\|_\infty\le
+\eta=C(1+\beta)^{3/2}e^{-c(k-4)/(1+\beta)}
+$$
+
+for the conditional density of each coarse product. If there are $N$ coarse edges, the joint density lies between $(1-\eta)^N$ and $(1+\eta)^N$; these bounds survive averaging. Thus the exact effective action relative to product Haar satisfies
+
+$$
+\mathrm{osc}(S_{\mathrm{eff}})\le N\log\frac{1+\eta}{1-\eta}.
+$$
+
+It tends uniformly to a constant in a fixed coarse box at fixed physical block length and logarithmic running. The bound includes all induced interactions, not only a plaquette truncation. It is not uniform in arbitrarily large coarse volume.
+
+For the stationary spatial transfer, both the stationary coarse density and the next-slice coarse density conditional on the full current slice satisfy the same bounds. Their ratio differs from one by at most $\tau=((1+\eta)/(1-\eta))^N-1$. Cauchy-Schwarz gives $\|Kf\|_2\le\tau\|f\|_2$ for every centered coarse observable. Consequently the centered coarse conditional projection $P_L$ satisfies
+
+$$
+\|P_LE_{[0,M]}\|\le e^{aM}\tau
+$$
+
+for the physical energy spectral projection of $H_a=-a^{-1}\log K$. This tends to zero at fixed physical energy and fixed coarse box. Even mesh-dependent normalization cannot restore the lost overlap. A small exact coarse action is not sufficient; a useful blocking must preserve the physical sector.
+
+### An exact massless crossover control
+
+In quadratic noncompact Maxwell on the four-torus, remove gradients and harmonic modes, and observe compact exponentials of line integrals along the same coarse paths. Independent uniform compact torons and vertex gauges complete the observed holonomies; the nonzero-mode Gaussian theory is unchanged. Fourier coefficients indexed by integer coarse currents vanish unless the current is conserved and has zero winding. In the remaining case its fine lift $J$ has squared norm $k\|n\|^2$ and the Gaussian covariance is at least $1/(16\beta)$ on transverse nonzero modes. Thus $|\widehat p(n)|\le e^{-k\|n\|^2/(32\beta)}$. Summing the absolutely convergent Fourier series proves that the entire compact coarse density tends uniformly to Haar in fixed coarse boxes. Yet the underlying Maxwell soft modes are massless, as established above. A Haar-like crossover without spectral retention is not a mass-generation mechanism.
+
+### A directly measurable Wilson scale response
+
+Instead of thin-path randomization, let $S_W$ be the Wilson action without the coupling factor and use dimensionless gauge-equivariant gradient flow $dU_s/ds=-\nabla S_W(U_s)$. Its linearized flow is transverse heat flow, with physical smoothing radius proportional to $a\sqrt{s}$. Write
+
+$$
+D(s)=\frac92\sum_{p\ne0}e^{-2s\lambda(p)},\qquad
+R(s)=-D'(s),\qquad
+g_{\mathrm{res}}^2(s)=\frac{\mathbb E_\beta S_W(U_s)}{D(s)},
+$$
+
+where $\lambda(p)=4\sum_\mu\sin^2(p_\mu/2)$ on the four-torus. The denominator is the exact flowed quadratic energy of three free color copies at unit inverse coupling. The Gaussian control therefore has constant response $1/\beta$ at every lattice spacing. Differentiation of the actual Wilson flow gives
+
+$$
+\frac{d}{ds}g_{\mathrm{res}}^2(s)
+=\frac{g_{\mathrm{res}}^2(s)R(s)-\mathbb E_\beta\|\nabla S_W(U_s)\|^2}{D(s)}.
+$$
+
+This measures departure from free curvature-energy decay rather than the randomization of a thin contour. Gradient-flow running couplings are established numerical tools, including pure SU(2) step scaling in [Ramos (2014)](https://arxiv.org/abs/1409.1445); our explicit periodic normalization is not the twisted-boundary scheme used there.
+
+At initialization the exact group integration by parts identity is $\beta\mathbb E_\beta\|\nabla S_W\|^2=12(N_p-\mathbb E_\beta S_W)$, since the plaquette trace is linear in each of its four quaternion links and the sphere Laplacian eigenvalue is -3. With $V$ sites, $N_p=6V$, $D(0)=9(V-1)/2$, and $R(0)=72V$, the initial derivative is positive exactly when
+
+$$
+\mathbb E_\beta S_W>\frac{12N_p}{12+16\beta V/(V-1)}.
+$$
+
+At the Haar endpoint $\beta=0$ the fractional initial growth rate is $16V/(V-1)-3>0$, by the orthogonality of distinct plaquette traces and their Haar variance $1/4$. Finite-volume analyticity extends this to a neighborhood of zero at each fixed lattice. This is not a result in the running weak-bare-coupling regime.
+
+For smooth periodic continuum connections, the covariant Bianchi identity gives the exact relation
+
+$$
+\int\sum_{\rho,\mu,\nu}|D_\rho F_{\mu\nu}|^2
+=2\int\sum_\nu\left|\sum_\mu D_\mu F_{\mu\nu}\right|^2
++2\int\sum_{\rho,\mu,\nu}\langle F_{\mu\nu},[F_{\rho\mu},F_{\nu\rho}]\rangle.
+$$
+
+The cubic curvature term vanishes in Maxwell, but its ensemble sign is not proved. The smooth identity is not yet a renormalized identity for the continuum Wilson field.
+
+**Trust quartet:** exact skeleton RG limit, coarse spectral exclusion, Maxwell Fourier control, finite Wilson scale response and initialization, smooth commutator identity proved; six skeleton geometries, three current lifts, 64 conditional L2 comparisons, four Haar incidence and free trace checks and 32 curvature identities replayed on the candidate; actual weak-running scale response, physical spectral retention and resolved coercive RG crossover remain open; independent scrutiny required before promotion. The flow diagnostic is not itself an RG integration or a spectral gap theorem.
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane now requires a physically resolved non-Abelian geometric observable with retained finite-energy spectral content, source correspondence and an actual physical-energy estimate; bare thin-loop frustration is insufficient. Keep the Maxwell control mandatory and the previous information and Schur tools auxiliary. Phase correspondence and the full physical gap remain open.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane now prioritizes a nonperturbative scale-response bound on the actual running trajectory and a resolved blocking preserving finite-energy physical states, followed by entry into an independently justified coercive regime. Thin-path Haar crossover is excluded as a sufficient mechanism by the Maxwell control. Phase correspondence and the full physical gap remain open.
