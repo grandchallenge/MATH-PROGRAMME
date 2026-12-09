@@ -686,3 +686,21 @@ $$
 
 but the proved reduction only requires convergence in the inverse-energy norm after $Q$, and no such bound is yet established. In particular this work does not prove the full residual convergence or the absence of persistent finite-rate current. It does advance from fixed-test exclusions to a uniform mesoscopic equilibration theorem, without assuming a canonical global gap, uniqueness of phase, or a dynamical CLT. No independent certification or novelty claim.
 
+
+
+### Exact finite checks of the conditional comparison and interface identity
+
+The small-block oracle enumerates the eight physical bits of a 2 by 2 bilayer block with prescribed one-cell halo, conditions on an exact physical count, and constructs all internal intralayer and rung exchanges using their rational Gibbs heat-bath rates. For every ordered pair of distinct count-sector states it finds an internal swap path, and uses the independent-copy variance identity and Cauchy-Schwarz to form an exact canonical-path congestion upper bound on the inverse microscopic spectral gap. The implementation sums over each unordered state pair once. Detailed balance is checked before the path certificate. The tests cover empty, layer-ordered and alternating frozen boundaries, counts 0, 1, 4, 7 and 8, and aligned weights 1, 2 and 1024. For the half-count sector of 70 states, illustrative exact-certificate values rounded for display are:
+
+| A | Empty halo | Layer-ordered halo | Alternating halo |
+| --- | ---: | ---: | ---: |
+| 1 | 8.17143 | 8.17143 | 8.17143 |
+| 2 | 54.6699 | 54.1561 | 2499.05 |
+| 1024 | 6.04732e12 | 9.43720e6 | 9.66711e35 |
+
+These are upper bounds on inverse gap from one chosen path family, NOT measured relaxation times or lower bounds on inverse gap. They illustrate the weakness and boundary dependence of arbitrary-boundary comparison certificates at strong ordering. No inference about typical large-block equilibration is warranted from these finite values.
+
+The interface oracle retains one column's total physical count and the other column's bits in the same conditional 2 by 2 domain, and independently evaluates both the microscopic drift conditioned on these data and the antisymmetric equilibrium-weighted interface flux divergence. Exact equality and a nonlinear coarse-observable jump pairing are checked for A=1,2,1024. This verifies the local detailed-balance algebra, not closure of the coarse dynamics. The independent two-mode full-generator fixture also checks the ordinary residual norm bound in both bounded and diverging compressed-rate cases; it is not a physical bilayer spectral calculation.
+
+The source gate and all fourteen targeted tests passed at revision de5500b4bbd5c56ff861484041569e6827cc2058, along with the exact path-certificate sweep, CHAD capture e9bfb955c6664f9398482a480f6a48ec. The document-only addition of these results is subject to final exact-head replay. The remaining interface replacement is not certified.
+
