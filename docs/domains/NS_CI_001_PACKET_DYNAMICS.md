@@ -2493,7 +2493,7 @@ No physical input receives a fresh full credit at every restart. This is a neces
 
 At $K=L\lambda$ the energy demand per washed-out episode is of order $\nu^2 R L^2/\lambda$. It is not a scale-independent lower charge. The conditioned observable stock also retains the global-energy majorant and relies on the actual future advector. Thus neither estimate closes selected-bank packing or the common A2 budget. We have isolated the remaining issue: the cost of reconstructing destructive phase correlations while high-frequency energy still remains, without assigning a retrospective initial price based on the entire future velocity. Seek a causal transport comparison or local correlation metric with a scale-normalized budget; retain the discount allocation for old energy. No A2 closure or independent certification.
 
-**Support:** [L5-64 mathematical argument](https://github.com/grandchallenge/MATHSOLVE/pull/1556); exact classical trajectory-conditioned observable accounting and fixed-cut physical memory bound with Leray extension.
+**Support:** [Protected L5-64](https://github.com/grandchallenge/MATHSOLVE/blob/b5ebbeebe50468c7a5b73da14e9d186fc856b49c/work_packages/NS_CI_R014_A2_L5_64_C2_TRAJECTORY_REPLENISHMENT_LEDGER.md); exact classical trajectory-conditioned observable accounting and fixed-cut physical memory bound with Leray extension.
 
 
 ## 24. What would count as success?
