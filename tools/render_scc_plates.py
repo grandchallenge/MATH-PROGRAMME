@@ -511,3 +511,23 @@ p += [line(24,406,736,406),txt(28,443,"The joint product is the decisive identit
       txt(28,557,"After t gates, an initial weight k gives degree at most t + k.",17,MUTED)]
 write("34-paired-elimination","34","Shared derivative elimination",585,
       "Literal weighted-degree bounds for eliminating one original gate and its translated difference. Before and after bounds for 1, g, d, gd are respectively (0,0), (1,2), (0,1), (1,2). The shared product identity ensures a maximum increase of one.",p)
+
+# XXXV: literal necessary interaction counts, not circuit constructions.
+p=[txt(28,78,"A target forces hidden interactions",25,serif=True),
+   txt(28,105,"Four switched bent blocks, five pairs per block.",18,MUTED),
+   txt(28,145,"Single-shift lower bound: 25 gates",20,INK,weight="700"),
+   txt(28,175,"Each of 16 response classes has the same joint demand.",17,MUTED),
+   txt(40,217,"Hypothetical gate budget",17,MUTED),
+   txt(714,217,"Required rank-two events",17,MUTED,"end")]
+for i,(t,r) in enumerate([(25,3),(26,2),(27,1),(28,0)]):
+    y=233+55*i
+    p += [rect(24,y,712,47,PALE if i==0 else WHITE,RULE,3),
+          txt(42,y+31,t,23,INK),txt(714,y+31,r,23,TEAL,"end",weight="700")]
+    for j in range(r):
+        p += [rect(286+48*j,y+12,34,23,TEAL,TEAL,3)]
+p += [line(24,466,736,466),
+      txt(28,501,"The final output is affine along the chosen shifts.",21,serif=True),
+      txt(28,532,"A rank-two gate consumes or produces a nonaffine profile.",17,MUTED),
+      txt(28,559,"These inequalities are necessary; no listed budget is asserted attainable.",16,MUTED)]
+write("35-multishift-demand","35","Target-forced interaction demand",590,
+      "Exact required rank-two counts for the four hypothetical budgets 25, 26, 27 and 28 are 3, 2, 1 and 0 respectively in each of sixteen response classes of four five-pair switched bent blocks. Final shift profiles are affine. These necessary counts do not assert circuit existence.",p)
