@@ -59,6 +59,22 @@ def tex_body_issues(body: str) -> list[str]:
                 break
         return i
 
+    def verbatim_end(i: int) -> int | None:
+        if i < len(body) and body[i] == "*":
+            i += 1
+        if i >= len(body) or body[i].isspace():
+            return None
+        end = body.find(body[i], i + 1)
+        newline = body.find("\n", i + 1)
+        return end + 1 if end >= 0 and (newline < 0 or end < newline) else None
+
+    # Arity inference is not sound in the presence of user definitions,
+    # token aliases or expansion controls. Leave those to the real renderer.
+    infer_arity = not re.search(
+        r"\\(?:def|gdef|edef|xdef|let|newcommand|renewcommand|providecommand|csname|expandafter)\b",
+        body,
+    )
+
     def argument_end(i: int) -> int | None:
         i = skip_space(i)
         if i >= len(body) or body[i] == "}":
@@ -68,7 +84,15 @@ def tex_body_issues(body: str) -> list[str]:
             i += 1
             while i < len(body):
                 if body[i] == "\\":
-                    i += 2
+                    token = TEX_TOKEN.match(body, i)
+                    if token is None:
+                        return None
+                    i = token.end()
+                    if token.group() == r"\verb":
+                        end = verbatim_end(i)
+                        if end is None:
+                            return None
+                        i = end
                     continue
                 if body[i] == "%":
                     end = body.find("\n", i)
@@ -103,19 +127,13 @@ def tex_body_issues(body: str) -> list[str]:
             else:
                 problems.add("tex-unmatched-closing-brace")
         elif token == r"\verb":
-            # Verbatim syntax consumes the next delimiter and its literal body.
-            if pos < len(body) and body[pos] == "*":
-                pos += 1
-            if pos >= len(body) or body[pos].isspace():
+            end = verbatim_end(pos)
+            if end is None:
                 problems.add("tex-unclosed-verbatim")
-                continue
-            end = body.find(body[pos], pos + 1)
-            newline = body.find("\n", pos + 1)
-            if end < 0 or (newline >= 0 and newline < end):
-                problems.add("tex-unclosed-verbatim")
+                newline = body.find("\n", pos)
                 pos = len(body) if newline < 0 else newline + 1
             else:
-                pos = end + 1
+                pos = end
         elif token in (r"\begin", r"\end"):
             name = TEX_ENV_NAME.match(body, pos)
             if name is None:
@@ -135,7 +153,7 @@ def tex_body_issues(body: str) -> list[str]:
                 problems.add("tex-unmatched-right")
             else:
                 delimiters.pop()
-        elif token[1:] in TEX_REQUIRED_ARGS:
+        elif infer_arity and token[1:] in TEX_REQUIRED_ARGS:
             cursor = pos
             for _ in range(TEX_REQUIRED_ARGS[token[1:]]):
                 end = argument_end(cursor)
