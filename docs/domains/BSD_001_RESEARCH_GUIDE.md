@@ -5,6 +5,10 @@
     **AUTHORITY:** `DOMAIN_04_BIRCH_SWINNERTON_DYER_MASTER_PLAN.md`.  
     **EXPOSITION:** this guide explains current protected state; it does not promote a BSD theorem.
 
+
+!!! warning "Material correction — 8 December 2026"
+    The inherited finite R5-LIFT determinant-to-Stark proof incorrectly inferred vanishing of integral local second cohomology from vanishing of integral local invariants. This premise is false on 53a1. The finite proof and its dependent R5-PRIM comparison must not be used unconditionally. See [Section 26](#26-a-material-correction-to-the-finite-determinant-proof) and [the exact adverse finding](https://github.com/grandchallenge/MATHSOLVE/issues/262#issuecomment-7535953727). The independent fixed-curve ordinary height-one cohomology result remains valid within its stated hypotheses. No actual Kato source admission or BSD conclusion follows.
+
 ## 1. Status
 
 For the current arithmetic research frontier, read [Section 9: approaching 53a1 along a critical refinement](#9-current-research-approaching-53a1-along-a-critical-refinement) followed by [Section 10: specialization through finite duality](#10-specialization-through-finite-duality) and [Section 11: classical points and uniqueness of the measured class](#11-classical-points-and-uniqueness-of-the-measured-class), then [Section 12: canonical periods, the local class and the tame multiplier](#12-canonical-periods-the-local-class-and-the-tame-multiplier) and [Section 13: the ordinary center and the integral saturation test](#13-the-ordinary-center-and-the-integral-saturation-test), then [Section 14: residual localization for 53a1](#14-residual-localization-an-exact-cubic-field-proof-for-53a1) and [Section 15: direct integral Kato normalization and the primitive sign input](#15-direct-integral-kato-normalization-and-the-primitive-sign-input), then [Section 16: a finite-character residual witness](#16-a-finite-character-residual-witness-at-the-first-real-quadratic-layer) and [Section 17: auditing the actual integral comparison and Euler-system input](#17-auditing-the-actual-integral-comparison-and-euler-system-input), then [Section 18: a degree-four witness by a finite norm identity](#18-a-degree-four-witness-by-a-finite-norm-identity) and [Section 19: the degree-four witness on the original Euler-system tower](#19-the-degree-four-witness-on-the-original-euler-system-tower), then [Section 20: the actual integral period and local logarithm](#20-the-actual-integral-period-and-local-logarithm) and [Section 21: independent vanishing of the localized second cohomology](#21-independent-vanishing-of-the-localized-second-cohomology). Sections 1–8 preserve the original introductory on-ramp and selection-stage context.
@@ -1665,3 +1669,52 @@ The [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/015ceb5c3b7b
 **Evidence boundary:** the algebraic base index is proved independently of the analytic class; the signed primary-source argument obtains the precise base congruence under the named comparison and adjunction interfaces. The material source decision on those interfaces and the actual chosen Euler-system class remains with [MATHFORGE #239](https://github.com/grandchallenge/MATHFORGE/issues/239), supported by [#4151](https://github.com/grandchallenge/MATH-PROGRAMME/issues/4151). No direct computation of the original étale Siegel-unit cocycle or independent source verdict has been asserted. The rank-one leading-term formula is a further obligation, not an automatic consequence of this congruence.
 
 Sources: [Kato (2004), §4.2.4, Theorems 6.6, 9.7 and 12.5, Lemma 13.10(1)](https://www.numdam.org/item/AST_2004__295__117_0.pdf), printed pp143,163,189,221,230; [Berger, Proposition II.5](https://www.maths.tcd.ie/EMIS/journals/DMJDMV/vol-kato/berger.dm.pdf). The source formula of Burns–Kurihara–Sano, arXiv:1910.07404v2, §2.1, was consulted for comparison, not applied as an odd-prime theorem at 2. Continue through [MATHSOLVE #1396](https://github.com/grandchallenge/MATHSOLVE/issues/1396).
+
+## 26. A material correction to the finite determinant proof
+
+!!! warning "Adverse mathematical finding — 8 December 2026"
+    [R5-LIFT correction #1536](https://github.com/grandchallenge/MATHSOLVE/pull/1536) records the false premise, exact source pages and a direct fixed-curve height-one replacement. It does not refute the source authors' theorem, whose hypothesis was not satisfied in our application. The old finite determinant-to-Stark argument and dependent Kolyvagin equivalence need correction. The ordinary direct replay below remains conditional on the actual Kato source identity when asserting analytic primitivity.
+
+### Everyone: two different meanings of no torsion
+
+There is a difference between a point that can be repeatedly divided forever and a point of order two. A group may contain a point of order two without containing a sequence of points of arbitrarily high order. Our earlier argument correctly excluded the latter at a finite local field, but mistakenly concluded there were no points of finite power-of-two order. This was a consequential error in the determinant comparison.
+
+### Educated layperson: retain the missing local information
+
+The earlier finite-level argument used a published theorem with a local cohomology vanishing assumption. For 53a1, two finite places violate that assumption. Both contributions must remain in the calculation. We can nevertheless take a shorter route for this particular curve: the later independent calculation proves that these terms vanish after the specific height-one localization that the determinant question actually needs. Finite-level vanishing and localized vanishing are different assertions.
+
+### Technical: the exact failure
+
+Kataoka and Sano, *On Euler systems for motives and Heegner points*, J.A.M.R. 2(2), 154–208 (2024), [published PDF](https://jamathr.org/index.php/jamr/article/download/Vol-2Issue-2Paper-1/Vol-2Issue-2Paper-1/38199), explicitly define the vee in Hypothesis 3.12 (printed p176) to be the Pontryagin dual. Their Proposition 3.23 proof (printed p182, equation 3.4.3) uses this hypothesis to remove the degree-two local terms at the original finite places. Both printed pages were checked visually.
+
+For $T=T_2(E)$, local Tate duality and the finite coefficient inverse limit give
+
+$$
+H^2(F,T)\cong E(F)[2^\infty]^\vee.
+$$
+
+The vanishing of $H^0(F,T)$ does not imply this group is zero. Sections 21 and 24 establish actual nonzero local groups for 53a1. At residual coefficient level the local degree-two groups at 2 and 53 both have dimension one. The end of the finite Poitou–Tate sequence surjects onto all the local degree-two terms because global dual invariants vanish. For an auxiliary square-free product $a$, this gives
+
+$$
+\dim_{\mathbb F_2}H^2(\mathcal O_{\mathbb Q,S(a)},E[2])
+\geq 2+\nu(a).
+$$
+
+The claimed rank $\nu(a)$ presentation therefore cannot follow from that argument. The real-place correction does not erase the finite-place terms. The affected finite determinant-to-Stark/basicness and dependent Kolyvagin comparisons require corrective review. Historical records remain available, with warnings on the affected proof entry points.
+
+### Technical: direct replay at the height-one prime
+
+Keep the ordinary open-S real cyclotomic complex for the actual curve, with $\Lambda=\mathbb Z_2[[U]]$ and $R=\Lambda_{(2)}$. Sections 21–22 prove independently that $H^2_{\mathrm{Iw}}(T)_R=0$ and that $G=H^1_{\mathrm{Iw}}(T)$ is free of rank one over $\Lambda$. The ordinary localized complex therefore has only its free first cohomology, and its inverse determinant lattice is $G_R$. This is also the direct WP60A-A1 determinant-lattice calculation with zero second-cohomology length.
+
+If the actual source comparison establishes the nonzero residual value of the specified auxiliary class $C$, it follows directly that $C$ generates $G_R$; no finite determinant-to-Stark or Kolyvagin-system isomorphism is needed. In the signed auxiliary identity of Section 25, the smoothing multiplier is a unit at the prime $(2)$, even though it is divisible by 16 at augmentation. In the ordinary localized determinant calculation the desired equality is then
+
+$$
+\mathrm{length}_R H^2_{\mathrm{Iw}}(T)_R
+=
+\mathrm{length}_R(G_R/RC_R)
+=0.
+$$
+
+The first equality to zero is independent of the actual Kato source identity. The second is conditional on the actual source-confirmed residual witness. The ordinary open-S determinant line must not be identified by name alone with the historic primitive Kummer Selmer square presentation of WP35. Its exact comparison morphism, cone and analytic input must be matched. The real-place and strict/Kummer local corrections already computed in WP32 and WP46A respectively have zero localized determinant effect, but finite augmentation control alone is not the required global comparison.
+
+**Evidence and remaining obligations:** [adverse source audit and direct conditional replay](https://github.com/grandchallenge/MATHSOLVE/blob/a902d3cec6d3d769a62bdde4517ef478413d6526/work_packages/BSD_R5_CW_P2_CURVE/22_53A1_DIRECT_HEIGHT_ONE_REPLAY_AND_R5_LIFT_CORRECTION.md), [historical R5-LIFT notice](https://github.com/grandchallenge/MATHSOLVE/issues/262#issuecomment-7535953727), [source decision #239](https://github.com/grandchallenge/MATHFORGE/issues/239). The actual Kato material source decision is outstanding; the finite comparison requires repair if used, and the historic primitive determinant identity must be independently matched. No uniform theorem, BSD proof or certification is claimed.
