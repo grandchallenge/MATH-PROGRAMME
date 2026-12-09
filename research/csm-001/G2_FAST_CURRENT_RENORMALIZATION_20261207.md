@@ -704,3 +704,274 @@ The interface oracle retains one column's total physical count and the other col
 
 The source gate and all fourteen targeted tests passed at revision de5500b4bbd5c56ff861484041569e6827cc2058, along with the exact path-certificate sweep, CHAD capture e9bfb955c6664f9398482a480f6a48ec. The document-only addition of these results is subject to final exact-head replay. The remaining interface replacement is not certified.
 
+
+## 12. WP58 continuation: energy-controlled lifting of collective interface tests
+
+Internal analytical candidate, protected base b605a57c4ee503c943dabbf4e8d393c95b793b30. Section 11 admitted via PR #4225 at 700880d337b5fb0a5fae8b3f5c8f1c5e422a4739. Continue the collective transport problem, with no new work package. The conditional block replacement is uniform in the inverse-energy pairing, but the conditional expectation of a slow test need not itself have small physical energy. We expose the interface gradient cost explicitly and construct a physical, short-time lift of coarse tests which preserves the full energy-dual optimization asymptotically. This yields a conditional two-time correlation test for the remaining current without postulating Markovian coarse dynamics.
+
+### Why a small omitted spatial fraction is not an energy estimate
+
+Here is a concrete physical diagnostic using the same density wave and block geometry as Section 11. Use complex weights $w_{r,c}=e^{ikc}/n$, $k=2\pi/n$, and compatible periodic tilings with $n$ a multiple of $b+1$, $b\to\infty$, $b/n\to0$. This restriction is only for the diagnostic, not the lifting theorem below. Each block is a square of side $b$ separated from its neighbors by a one-cell strip. Replace $w$ by its spatial mean on each block, leaving the exact weights on the exterior strips, and denote the result by $\bar w$. The density proxy $\bar Z=T(\bar w)/\sqrt{\chi_n}$, where $T(w)=\sum_i w_i q_i$, is measurable in the coarse information of Section 11. Both weights have zero sum. WP57's uniform static variance estimate for arbitrary zero-sum unit weights, applied to real and imaginary parts, gives
+
+$$
+\|\bar Z-Z_k\|\le C_A b/n.
+$$
+
+Indeed the Euclidean norm of the weight difference is at most $C b/n$, by the Fourier derivative. The two proxies agree increasingly well in ordinary equilibrium norm.
+
+But the energy tells a different story. Let $a_b(k)=b^{-1}\sum_{j=0}^{b-1}e^{ikj}$. The difference in weights at a left horizontal block boundary has modulus $|a_b(k)-e^{-ik}|/n$; at the right boundary its modulus is the same by reflection and conjugation. The microscopic heat-bath accepted exchange activity for an intralayer horizontal bond is the same at each translated bond and in each layer. It is positive by finite energy, so it cancels in the ratio of energies. There are $2b(n/(b+1))^2$ such horizontal boundary bonds per layer, whereas the smooth wave has $n^2$ horizontal bonds per layer and no vertical or rung gradients. Consequently
+
+$$
+\frac{\langle\bar Z,L\bar Z\rangle}{\langle Z_k,LZ_k\rangle}
+\ge \frac{2b}{(b+1)^2}
+\frac{|a_b(k)-e^{-ik}|^2}{|1-e^{ik}|^2}
+=\frac b2(1+o(1)).
+$$
+
+For the last equality expand each phase to first order, with error $O(k^2(b+1)^2)$; the leading difference is $ik(b+1)/2$. No assumptions on mixing, dynamics or Gaussianity are used in this energy ratio. With at least three periods, averaging over block translations gives the same horizontal-energy calculation for the normalized real cosine. The energy of the smooth wave is bounded below as well as above for fixed $A$, by the uniform active-bond probability, its Fourier gradient and the susceptibility bounds. Thus a coarse density proxy can converge to a slow density observable in norm while its diffusive energy diverges. This does not prove that the exact conditional expectation $KZ_k$ has this divergence, and it is not a counterexample to eventual density closure. It shows why ordinary-norm agreement or counting interface bonds alone cannot justify substituting the coarse instantaneous-rate Dirichlet form for the physical energy of a lifted observable.
+
+### A physical lift with controlled energy
+
+Write $K$ for conditional expectation onto the block counts and exterior bits from Section 11, with the same $b_n,T_n,\tau_n$ there. Work on the real, layer-exchange-even, mean-zero subspace. The actual residual is in this subspace, and the optimizer of its inverse-energy pairing is also in it, since the physical generator and retained projection commute with layer exchange and preserve mean. The tiling retains both layers and total physical block count, so $K$ preserves this subspace as well. The odd collective phase, if retained, is orthogonal to it. The remaining retained projection $P$ is onto finitely many normalized density waves of bounded diffusive energy; hence $\|P L P\|\le C_P$ there uniformly in $n$ (use the sum of the finitely many diagonal energies as an upper bound). Put $Q=I-P$ on this subspace.
+
+Use $S(t)=e^{-tL}$, the **full** physical equilibrium semigroup, including rung exchanges; for $z>0$ let $\|f\|_{1,z}^2=\langle f,(L+z)f\rangle$. On $Q$ this equals the compressed energy norm. Choose a second time window
+
+$$
+\delta_n=n^{-3/2},\qquad n^2\delta_n=\sqrt n.
+$$
+
+It is short compared with $\tau_n$, and long enough to regularize the gradients introduced by conditional averaging. For a coarse function $h=Kh$, define its lift $J_n h=QS(\delta_n)h$. This is the expected coarse observable after a short **physical** evolution from the given microscopic configuration, followed by the retained projection subtraction. In particular it is not the instantaneous generator of an assumed coarse Markov process.
+
+For any $f\in Q$ with $\|f\|_{1,z}\le1$, take $h=Kf$. Section 11 gives
+
+$$
+\|h-f\|\le\gamma_n:=\sqrt{C_{b_n}}/n
+=O((1+\log n)^2n^{-15/16}),\qquad \|h\|\le z^{-1/2}.
+$$
+
+The full semigroup satisfies $\|(I-S(\delta))f\|\le\sqrt\delta\sqrt{\langle f,Lf\rangle}$ by spectral calculus and $(1-e^{-x})^2\le x$. Contraction of $S$ and $Q$ gives
+
+$$
+\|J_nKf-f\|\le\sqrt{\delta_n}+\gamma_n.
+$$
+
+For the energy estimate, $\|S(\delta)f\|_{1,z}\le1$ by commutation with $L$. Its retained part is $PS(\delta)f=P(S(\delta)-I)f$, of ordinary norm at most $\sqrt\delta$. The retained energy bound gives $\|PS(\delta)f\|_{1,z}\le\sqrt{C_P+z}\sqrt\delta$. For any ordinary-norm input $u$ the spectral inequality $\lambda e^{-2\delta\lambda}\le1/(2e\delta)$ gives
+
+$$
+\|QS(\delta)u\|_{1,z}
+\le [\sqrt{z+1/(2e\delta)}+\sqrt{C_P+z}]\|u\|.
+$$
+
+Apply this to $u=Kf-f$ and combine the estimates to obtain
+
+$$
+\|J_nKf\|_{1,z}\le1+\alpha_n,
+\quad
+\alpha_n=\sqrt{C_P+z}\sqrt{\delta_n}
++[\sqrt{z+1/(2e\delta_n)}+\sqrt{C_P+z}]\gamma_n
+=O((1+\log n)^2 n^{-3/16}).
+$$
+
+All these bounds are uniform over the full energy unit ball. We have not assumed $K$ preserves physical energy; the extra physical semigroup is what restores this estimate. We do not assert that $J_nKf-f$ tends to zero in energy norm.
+
+Section 11's ordinary residual norm bound now gives a uniform pairing error,
+
+$$
+|\langle r_n,J_nKf-f\rangle|
+\le\beta_n:=\|r_n\|(\sqrt{\delta_n}+\gamma_n)
+=O(n^{-1/4}\log n+(1+\log n)^3n^{-7/16}).
+$$
+
+This vanishes. The proof holds for each translated tiling with identical constants, and also for the localized residual with the superpolynomial ordinary-norm error established in Section 11.
+
+### A complete regularized coarse variational test
+
+Let $\mathcal H_{\mathscr C}$ be the finite-dimensional space of layer-even, mean-zero coarse observables. With $\epsilon_n=n^{-1/4}$, define the coarse quantity
+
+$$
+\mathcal V_n(z)=\sup_{0\ne h\in\mathcal H_{\mathscr C}}
+\frac{|\langle r_n,J_n h\rangle|^2}
+{\|J_n h\|_{1,z}^2+\epsilon_n\|h\|^2}.
+$$
+
+The small ordinary-norm penalty ensures a strictly positive coarse quadratic form; it is not a change to the physical microscopic generator. Every lifted test is in $Q$, so the full inverse-energy variational identity gives $\mathcal V_n(z)\le\|r_n\|_{-1,z}^2$. Conversely take a full energy-unit maximizing test $f$, which exists in the finite system unless the residual is zero (then both values are zero). Choose its sign to make the pairing nonnegative, and set $h=Kf$. If $h=0$ the pairing bound already gives $\|r_n\|_{-1,z}\le\beta_n$; otherwise use it in the coarse supremum. We obtain
+
+$$
+\frac{(\|r_n\|_{-1,z}-\beta_n)_+^2}
+{(1+\alpha_n)^2+\epsilon_n/z}
+\le \mathcal V_n(z)\le\|r_n\|_{-1,z}^2.
+$$
+
+Here $(x)_+=\max(x,0)$. Since the full inverse-energy norm is uniformly bounded by Section 8, this proves
+
+$$
+\boxed{\|r_n\|_{-1,z}^2=\mathcal V_n(z)+o(1).}
+$$
+
+Unlike a restriction to exactly coarse functions with their unmodified interface energy, this optimization captures the full inverse-energy residual asymptotically. No gap estimate for the macroscopic collective variables is needed.
+
+### Evaluate the coarse test from physical short-time correlations
+
+The following is an exact finite-volume expression for the regularized coarse quadratic, not a coarse Markov closure. Put
+
+$$
+C(t)=KS(t)K,\qquad D_j(t)=KS(t)p_j,
+$$
+
+where $p_j$ are an orthonormal basis of the retained mean-zero layer-even density waves. These kernels are equilibrium conditional expectations and two-time correlations of the original physical process; in general $C(t+s)\ne C(t)C(s)$. Derivatives below exist since the original physical chain is finite. With $u=S(\delta_n)h$ and $p=Pu$, define the finite retained coefficient vectors and matrix
+
+$$
+v_j=\langle D_j(\delta_n),h\rangle,\quad
+w_j=\langle -D'_j(\delta_n)+zD_j(\delta_n),h\rangle,\quad
+M_{ij}=\langle p_i,(L+z)p_j\rangle.
+$$
+
+The denominator is the explicit quadratic
+
+$$
+\|J_n h\|_{1,z}^2+\epsilon_n\|h\|^2
+=\langle h,[-C'(2\delta_n)+zC(2\delta_n)]h\rangle
+-2v^\mathsf{T}w+v^\mathsf{T}Mv+\epsilon_n\|h\|^2.
+$$
+
+This follows by expanding $\|u-p\|_{1,z}^2$ and using self-adjointness and commutation of the physical generator with its semigroup. Omitting the retained cross term would generally be incorrect.
+
+The source is also an actual density correlation. For the target $Z=p_1$ put $D(t)=KS(t)Z$, $c(t)=\langle Z,S(t)Z\rangle$ and $d=\langle Z,LW\rangle=-c'(\tau_n)+(1-c(\tau_n))a$. In the first-cosine sector $W=S(\tau_n)Z+(1-c(\tau_n))Z$, and $r_n=LW-dZ+z[S(\tau_n)Z-c(\tau_n)Z]$. Consequently
+
+$$
+\begin{split}
+j_n:=KS(\delta_n)r_n={}&-D'(\delta_n+\tau_n)
+-(1-c(\tau_n))D'(\delta_n)-dD(\delta_n)\\
+&+z[D(\delta_n+\tau_n)-c(\tau_n)D(\delta_n)].
+\end{split}
+$$
+
+The numerator is $|\langle j_n,h\rangle|^2$ because $r_n\in Q$. Let $G_n$ denote the strictly positive coarse Gram operator of the displayed denominator, relative to the actual coarse equilibrium probability measure. Thus the remaining norm can be obtained as
+
+$$
+\boxed{\mathcal V_n(z)=\langle j_n,G_n^{-1}j_n\rangle.}
+$$
+
+Only physical correlations at zero and positive times of order $\delta_n,\tau_n$ enter this coarse test, not an assumed coarse transition semigroup or a compressed macroscopic inverse. The coarse dimension is still enormous and the kernel derivatives still require accurate physical information. No efficient numerical reconstruction or vanishing bound on this quadratic is proved here. In particular the formula is a uniform comparison and a well-defined collective transport diagnostic, not a proof of a constitutive law. The unresolved scientific obligation is to bound this regularized coarse quadratic (or produce a nonzero lower witness), using the actual conditional interface flux and spatial correlation structure. The static Gaussian limit alone does not provide that bound.
+
+
+
+### Finite physical algebra checks and claim boundary
+
+The exact oracle uses the one-particle sector of a frozen-boundary 2 by 2 physical bilayer (eight states), with a deliberately asymmetric halo, and retains one column count and the other column's individual bits. It uses powers of a rational lazy physical transition $I-H/8$ in place of the exponential, with one step for the test lift and three for the current correction. The source and Gram identities use self-adjointness and commutation with $H$, which hold for both powers and exponentials. Independent exact rational solves evaluate the full compressed inverse-energy norm squared and the regularized coarse Gram lower bound. This is a finite physical algebra check, not a continuous-time scaling experiment. In particular the full and coarse values need not agree at these finite parameters.
+
+| A | Full inverse-energy value | Coarse lower bound | Fraction captured |
+| --- | ---: | ---: | ---: |
+| 1 | 0 | 0 | undefined |
+| 2 | 0.0169922 | 0.00347522 | 0.204519 |
+| 4 | 0.0229545 | 0.00364001 | 0.158575 |
+| 16 | 0.00267824 | 0.000398117 | 0.148649 |
+| 1024 | 6.83763e-7 | 1.01200e-7 | 0.148004 |
+
+The exact Gram and source identities agree, and the lower bound never exceeds the full norm. The vanishing current at A=1 is consistent with gradient exchange for this fixture. A separate Fourier diagnostic checks the seam energy ratio for block sides 4, 16 and 64. These checks do not establish the thermodynamic convergence of the regularized coarse value; that remains the scientific target of this work.
+
+The mathematical Markdown gate for the research and pedagogical sources, all 16 scoped tests and the exact finite sweep passed at revision 1425dbf172d77cf6f2e91c0f9e8c877b06a4c581, capture 33daee09733b472db31ee1e6b58f4efa. An initial public Markdown delimiter failure was repaired (capture bfa135b4afcc4ff9bba44bc61d7e27ca) without changing the mathematical proof. The public campaign source now explains conditional equilibration and the distinction between ordinary-norm replacement and physical energy. No independent certification is claimed.
+
+
+## 13. WP58 continuation: scalar relaxation certificate for preservation of the physical law
+
+Internal analytical candidate, protected base a4f84c2fe31f8de25a0a7eda697f13ff42629e79. Section 12 and the microscopic-equilibration pedagogy were admitted via PR #4235 at c5abb0578ee4fe3d2f340db12b03eba0a4f75db5. Keep the actual WP58 bilayer and the same time-integrated physical corrector. This section eliminates the need to construct the enormous coarse Gram inverse merely to evaluate its scalar asymptotic value. It also quantifies what passing the current-replacement test would establish about preservation of the dynamical law.
+
+### Exact scalar certificate from the physical relaxation curve
+
+Use the first real cosine sector of Sections 1 and 8. Write $S(t)=e^{-tL}$, $c(t)=\langle Z,S(t)Z\rangle$, $a=-c'(0)\le a_0$, and $\widehat c(z)=\int_0^\infty e^{-zt}c(t)\,dt$ for $z>0$. Positivity and spectral calculus give $\widehat c(z)=\langle Z,(L+z)^{-1}Z\rangle>0$. Work in the mean-zero symmetry sector so that the only retained direction coupled to $Z$ is $Z$ itself. The full retained band can remain in place; by translation, reflection and layer symmetry all other retained directions decouple in this calculation. The corrected physical density is
+
+$$
+W=Z+g=S(\tau)Z+(1-c(\tau))Z,\qquad g=QS(\tau)Z.
+$$
+
+It satisfies $\langle Z,W\rangle=1$. Put $r=R+(B+z)g$. In the affine space $Z+Q$ the minimizer of the positive quadratic $\langle U,(L+z)U\rangle$ is $W_*=(L+z)^{-1}Z/\widehat c(z)$. To see this, its retained projection is $Z$ by symmetry and normalization, and $(L+z)W_*$ is parallel to $Z$. Thus the energy cross term between $W_*$ and any difference in $Q$ vanishes. The error vector $g-(W_*-Z)$ solves the compressed equation with source $r$. Consequently,
+
+$$
+\|r\|_{-1,z}^2
+=\langle W,(L+z)W\rangle-\frac{1}{\widehat c(z)}.
+$$
+
+Expanding the physical semigroup expression for $W$ yields the exact scalar identity
+
+$$
+\begin{split}
+\|r\|_{-1,z}^2={}&-c'(2\tau)-2(1-c(\tau))c'(\tau)
++(1-c(\tau))^2a\\
+&+z[1+c(2\tau)-c(\tau)^2]-\frac1{\widehat c(z)}.
+\end{split}
+$$
+
+All quantities on the right concern the physical equilibrium two-time correlation of the target density, not an assumed coarse generator. The expression in square brackets is $\|W\|^2=1+\|g\|^2$.
+
+Since $0\le1-c(\tau)\le a_0\tau$, $0\le-c'(\tau)\le a_0$, and $\|g\|^2\le a_0\tau$ by Section 8, put
+
+$$
+D_n^{\rm slope}=-c_n'(2\tau_n),\qquad
+D_n^{\rm resp}(z)=\frac1{\widehat c_n(z)}-z.
+$$
+
+The exact identity gives
+
+$$
+0\le\|r_n\|_{-1,z}^2-
+[D_n^{\rm slope}-D_n^{\rm resp}(z)]
+\le (2a_0^2+za_0)\tau_n+a_0^3\tau_n^2.
+$$
+
+Both scalar rates are nonnegative and at most $a_0$: for the response rate, use $\widehat c(z)\le1/z$ and Jensen's inequality for the convex function $(z+\lambda)^{-1}$ against the normalized full-generator spectral probability of $Z$. In particular, for the concrete Section 11 time window $\tau_n=1/[n(\log n)^2]$, Section 12 gives
+
+$$
+\boxed{\mathcal V_n(z)=D_n^{\rm slope}-D_n^{\rm resp}(z)+o(1).}
+$$
+
+The full residual therefore vanishes exactly when these two operationally distinct scalar decay-rate measurements agree asymptotically. The slope samples the physical relaxation after a growing microscopic but vanishing diffusive time; the response rate samples the entire physical relaxation through a Laplace transform. This is not a fit of an exponential to a static Gaussian. It reduces the scalar WP58 decision to an actual transport measurement. Neither scalar rate is claimed to have a unique limit or their difference to vanish.
+
+There is a derivative-free enclosure if only time correlations are available. Complete monotonicity of $c$ implies that for $0<h<2\tau$,
+
+$$
+\frac{c(2\tau)-c(2\tau+h)}{h}
+\le -c'(2\tau)\le
+\frac{c(2\tau-h)-c(2\tau)}{h}.
+$$
+
+The missing Laplace tail beyond $T$ is bounded by $e^{-zT}/z$. Jensen supplies $\widehat c(z)\ge1/(z+a_0)$ so inversion is uniformly conditioned at fixed $z$. Numerical or statistical use still requires controlled correlation errors, in particular at the shrinking slope window; a bounded sampling error in $c$ is not automatically a bounded slope error. No new growing-system simulation or asymptotic rate determination is asserted.
+
+### From current replacement to preservation of the linear dynamical law
+
+A current-replacement proof implies more than agreement of a scalar equilibrium covariance. Let $d=\langle Z,LW\rangle=-c'(\tau)+(1-c(\tau))a\ge0$, with $d\le2a_0$, and let $u=LW-dW$. Since the retained projection of $LW$ is $dZ$, we have $u=r-(d+z)g\in Q$. Use the full positive energy norm with $L+z$ and its dual, denoting the latter by $\|\cdot\|_{-1,z,L}$. On the relevant layer-even sector the retained space has uniformly bounded energy $\|PLP\|\le C_P$ as in Section 12. For any full test $f$, its retained part satisfies $\|Pf\|_{1,z,L}\le\sqrt{(C_P+z)/z}\|f\|_{1,z,L}$. By the triangle inequality the projected test $Qf$ costs at most $C_z\|f\|_{1,z,L}$, where $C_z=1+\sqrt{(C_P+z)/z}$. Duality therefore gives
+
+$$
+\|u\|_{-1,z,L}
+\le C_z[\|r\|_{-1,z}+(d+z)\|g\|/\sqrt z].
+$$
+
+The exact Duhamel identity for the corrected observable is
+
+$$
+S(t)W-e^{-dt}W
+=-\int_0^t e^{-ds}S(t-s)u\,ds.
+$$
+
+In the spectral variable $\lambda$ of the full $L$, the multiplier in this integral is bounded by $\min(t,1/\lambda)$, with the value $t$ as an upper bound at zero. Multiplying by $\sqrt{\lambda+z}$ bounds the operator from full dual energy to ordinary norm by $\sqrt{t+zt^2}$, since $\lambda\min(t,1/\lambda)^2\le t$. Contraction of the full semigroup and $d\ge0$ then give
+
+$$
+\boxed{
+\sup_{0\le t\le T}\|S(t)Z-e^{-dt}Z\|
+\le 2\|g\|+\sqrt{T+zT^2}\,C_z
+[\|r\|_{-1,z}+(d+z)\|g\|/\sqrt z].
+}
+$$
+
+An unconditional comparison between $d$ and $D_n^{\rm slope}$ is not available from the first moment alone: the spectral multiplier $\lambda(e^{-\tau\lambda}-e^{-2\tau\lambda})$ need not vanish uniformly against the full spectral probability with bounded first moment, so this latter comparison is NOT inferred merely from the first moment. Instead, if the residual tends to zero, the exact affine variational identity and the identity $\langle W,LW\rangle=d+\langle g,LW\rangle$ give $|d-D_n^{\rm resp}(z)|\to0$: $\langle g,LW\rangle=\langle g,r\rangle-z\|g\|^2$, and $|\langle g,r\rangle|\le\|r\|_{-1,z}\|g\|_{1,z}$, with $\|g\|_{1,z}$ uniformly bounded by Section 8 and the mass bound. The slope-response criterion then gives $|d-D_n^{\rm slope}|\to0$ under the same hypothesis. No unconditional agreement of these two short-time slopes is asserted.
+
+If the residual criterion passes, the boxed evolution estimate gives a uniform-in-bounded-time approximate intertwining of the physical semigroup with scalar multiplication by $e^{-d_n t}$ on the retained linear mode. Along subsequences where $d_n\to D$, this is a strong equilibrium-norm dynamical law for that mode. It does not imply that nonlinear functions of the density evolve autonomously, or that the density process is an Ornstein-Uhlenbeck process. Those require additional algebra and path-level arguments. For this same corrector, passing at one fixed $z>0$ implies passing at any other fixed $z'>0$: the norms for $B+z$ and $B+z'$ are uniformly equivalent and the residual changes only by $(z'-z)g$, which tends to zero in norm.
+
+### The converse requires care: a correct law need not certify a particular time window
+
+A simple spectral boundary example prevents confusing a failed slope-response test with persistent finite-rate memory. Consider a normalized spectral probability with mass $1-w/\lambda_n$ at a fixed $D>0$ and mass $w/\lambda_n$ at $\lambda_n\to\infty$, where $w>0$ is fixed and $\tau_n\lambda_n\to0$. Its first moment is bounded, and its physical relaxation converges uniformly on bounded times to $e^{-Dt}$. The spectral representation also gives $\|S(t)Z-e^{-Dt}Z\|^2\le w/\lambda_n$ uniformly in $t\ge0$. Yet the slope at $2\tau_n$ tends to $D+w$, while the Laplace response rate tends to $D$. The current corrector at this particular shrinking time window misses a finite integrated effect of a diverging rate. This is a general positive spectral fixture, NOT a claim that such a spectrum is realized by the WP58 bilayer.
+
+Thus the slope-response gap has a precise meaning: it detects failure of the chosen physical corrector to complete current replacement. A nonzero gap does not alone prove finite-rate memory. To establish that alternative still requires a bounded-positive-rate witness or an equivalent nonconstant limiting response rate as a function of $z$. The original WP58 scientific objective remains to decide the behavior of the actual interacting material.
+
+The pedagogical distinction is now explicit. Microscopic equilibration controls discarded information in the energy-dual test; renormalization accounts for its accumulated effect; the evolution estimate specifies what successful replacement would preserve of the physical transformation law. The scalar diagnostic reduces the numerical burden of the next experiment, without replacing or simplifying the microscopic dynamics themselves. No independent certification, novelty claim or full nonlinear dynamical closure is made.
+

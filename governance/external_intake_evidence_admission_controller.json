@@ -75,7 +75,8 @@
     "kind": "GitHub Actions",
     "workflow": ".github/workflows/ns-ci-intake-pr-controller.yml",
     "stage": "after bounded evidence-PR reconciliation",
-    "cadence": "every 10 minutes plus manual replay; shared non-cancelling reconciliation lane"
+    "cadence": "every 10 minutes plus manual replay; shared non-cancelling reconciliation lane",
+    "in_run_protection_wait_seconds": 240
   },
   "live_acceptance_target": {
     "repository": "grandchallenge/MATHSOLVE",
@@ -113,5 +114,15 @@
       "security-sensitive protection weakening",
       "external claim promotion"
     ]
+  },
+  "readback": {
+    "required": [
+      "merged PR exact expected head and main base",
+      "exact merge commit",
+      "both raw and receipt blob hashes at merge revision and current protected main"
+    ],
+    "ambiguous_merge": "read exact remote effect before any further mutation; unobserved or conflicting effect is not success",
+    "pending": "native protection pending is explicit and bounded; unrelated candidate errors do not prevent other valid candidates from being processed",
+    "run_status": "nonzero on unresolved native protection or candidate errors; never infer admission from controller exit alone"
   }
 }

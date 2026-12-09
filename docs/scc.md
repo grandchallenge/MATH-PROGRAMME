@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 19 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 22 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -1806,6 +1806,220 @@ The [proof](https://github.com/grandchallenge/MATHSOLVE/blob/06f4358d95d216de56d
 **Next acceptance test:** the same actual nonlinear kernel must realize the target's matching coefficients of degree $m$ and rank-one affinity together. Count neither all the context labels nor the cost of materializing their minors as independent gate expenditure. The signature-only route is retired as a superlinear mechanism; the kernel realization problem remains open.
 
 
+## VII-V. A common kernel cannot freely compose its derivatives
+
+!!! info "Result status and theorem spine"
+    **Support:** exact operand normalization, a complete finite five-gate certificate, and an elementary degree and minimum-weight argument.
+
+    **Boundary:** every five-gate kernel has second-order derivative-product degree at most six. Affine and specified near-affine row signature images are excluded. Nonaffine embeddings and the unrestricted five-versus-six interval remain open.
+
+    **Spine:** normalize actual feedback → construct one common derivative bank → multiply its basis pairs → isolate a target row → obstruct simultaneous affine displacements.
+
+### The common algebra, rather than separate derivatives
+
+Return to the two independent copies of the obstructed decision table. The previous cycle test was exact for fixed maps but relaxed the common kernel to an arbitrary function. We now use the actual multiplication budget again.
+
+For a formal five-gate history on ten independent raw operand coordinates, let $U$ be the span of the constant one and all translated differences of all five gate outputs. The output mask may be arbitrary. Define the actual product space
+
+$$
+U^{(2)}=\mathrm{span}\{uv:u,v\in U\}.
+$$
+
+Products are pointwise Boolean products on the same raw cube. In particular we do not fit a separate derivative bank to each target feature. The complete budget-specific result is
+
+$$
+\boxed{U^{(2)}\subseteq\mathrm{RM}(6,10).}
+$$
+
+Here $\mathrm{RM}(d,n)$ denotes the Boolean polynomial space of degree at most $d$ on $n$ variables. Although individual members of $U$ can have degree five, products of two members have degree at most six. This is sharp: a chain of five products computing a six-variable monomial has two first differences whose product is the original monomial.
+
+### Why the finite certificate covers every history
+
+Write the two operands of one gate as $p,q$. An invertible binary two-by-two change of the operand pair gives
+
+$$
+(Ap+Bq)(Cp+Dq)=pq+ACp+BDq.
+$$
+
+This uses Boolean idempotence and $AD+BC=1$. The replacement gate differs from the old gate by an affine combination of earlier gates and the current raw coordinates. Substitute this combination in every later operand and in the output. The new raw coordinates arise from invertible changes of each pair and lower triangular shears. The span of all gate outputs modulo affine functions is preserved. Translation differences of affine functions are constants, so the common bank including one is carried to the new bank by an invertible raw-coordinate change. Degree is invariant under such changes.
+
+The two feedback masks at a gate span a zero-, one- or two-dimensional subspace of the preceding gate coefficient space. Choose one ordered pair per such subspace. At the five successive gates there are respectively 1, 2, 5, 15 and 51 choices. This reduces the complete family to 7,650 canonical histories; the choices are representatives, not necessarily distinct affine-equivalence classes.
+
+For each representative compute the five Boolean polynomials exactly. Start with their coordinate differences and one; close their span under all ten coordinate differences. These generate all translation differences, since every shift is a product of one plus the corresponding coordinate-difference operators. A basis then suffices to test the product space by bilinearity. Every pair with degree sum exceeding six is multiplied exactly and its high-degree coefficients checked. All 2,768,950 such tests pass. All remaining pairs are covered by the degree-sum bound. There is no assumption that the same degree law holds at arbitrary budgets.
+
+### Two rare relationships must coexist
+
+In the row feature set of the obstructed base there is a linear bit which is one at just one of its sixteen points. In the two-block target this gives two independently specified linear features, one per block, each supported on sixteen of the 256 row indices. Their product isolates exactly one distinguished row.
+
+These two features must both extend to functions in the same formal bank. Indeed subtract a reference column in the actual common-kernel representation. The row-local addition cancels, leaving a translated kernel difference and a constant. The opposite feature coefficients span the whole target pairing space, so every target linear row feature is a linear combination of these differences and constants. This uses arbitrary actual local signature maps and does not assume rank tightness. The analogous conclusion holds for column features.
+
+Let $X$ be the set of actual row signatures and $x_*$ the distinguished signature. The product $e$ of the two extended rare indicators has degree at most six and restricts on $X$ to the singleton indicator of $x_*$. On any affine flat $L$ of dimension $d$ through this point, the restriction is nonzero. A nonzero degree-at-most-six polynomial on $d\geq7$ bits has weight at least $2^{d-6}$ by the elementary minimum-weight induction. Only one of its support points lies in $X$. Thus
+
+$$
+\boxed{|L\setminus X|\geq 2^{d-6}-1.}
+$$
+
+<figure class="scc-plate">
+  <a href="../assets/scc/33-derivative-products.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/33-derivative-products.svg" alt="Two target indicator supports of sixteen points intersect in one distinguished row. Their common degree-six extension requires at least two support points on a seven-flat and four on an eight-flat through that row. The remaining support points must be absent from the actual signature set."></a>
+  <figcaption><strong>Plate XXXIII.</strong> Schematic rare-feature supports and exact minimum-weight requirements. One degree-six polynomial cannot isolate a single point on a full affine seven- or eight-dimensional flat.</figcaption>
+</figure>
+
+All affine eight-flat row signature images are excluded for every feedback rank. A seven-flat through the distinguished row is excluded as well. Even an eight-flat containing that row and 254 or 255 actual row signatures is impossible: at least three points of the flat must be missing. The seven-flat statement constrains a whole subgroup of 127 nonzero displacements that would simultaneously carry the distinguished signature into the row set. It does not require an individual displacement to match nearly every row.
+
+For any full flat of dimension at least seven contained in either signature set, every pairwise product of actual target features has even parity on the corresponding endpoints. More generally any binary relation annihilating all degree-at-most-six polynomials on the raw cube must annihilate the whole second-order target feature space. This is a joint moment constraint on the actual maps, rather than a constraint on the number of independently revealed features.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/eaf7bf731a92f550a3fcf185f44703453981fd2d/research/SCC-001/DERIVATIVE_PRODUCT_DEGREE.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/eaf7bf731a92f550a3fcf185f44703453981fd2d/research/SCC-001/derivative_product_degree_replay.py) include the proof of normalization, the complete census, 122,880 point identities and 48 independent common-bank span checks. The symbolic argument transfers the finite certificate to every history in the stated budget.
+
+**Reader's reconstruction:** check the two-by-two operand identity and explain why the raw coordinate change is invertible. Then use the two rare features to derive the missing-point bound. Explain why arbitrary nonaffine row signature sets remain possible on present evidence, and why a finite five-gate theorem is not a universal acquisition law.
+
+
+## VII-W. One shared gate, one weighted degree increase
+
+!!! info "Result status and theorem spine"
+    **Support:** author-derived analytic proof at arbitrary budgets, exact finite regression, and explicit nonaffine calibration.
+
+    **Boundary:** the conjecture of VII-V is proved for every gate budget. The degree-only relaxation remains insufficient for unrestricted indexed embedding exclusion.
+
+    **Spine:** paired elimination → translation rebasing → sharp product degree → exact transcript fibres → nonaffine calibration.
+
+### Eliminate the actual pair, not two independent histories
+
+Consider a triangular Boolean AND history on $n$ inputs, with $t$ charged gates and free affine operations. For a fixed translation $h$ write $d_j=g_j(x+h)+g_j(x)$, and let $A_j,B_j$ be the differences of the operands $p_j,q_j$. These differences are affine functions of earlier difference bits alone: translating an affine input contributes only a constant.
+
+The three Boolean identities are
+
+$$
+g_j=p_jq_j,\qquad
+d_j=p_jB_j+q_jA_j+A_jB_j,
+$$
+
+$$
+g_jd_j=p_jq_j(A_j+B_j+A_jB_j).
+$$
+
+The last identity uses idempotence. Temporarily treat the original gates and difference bits as independent formal Boolean variables. Give inputs and original gate values weight one, and difference bits weight zero. In a multilinear polynomial, the occurrences of the last gate pair are just $1,g_j,d_j,g_jd_j$. Their weights are $0,1,0,1$; the substitutions have weighted degrees at most $0,2,1,2$ respectively. One paired elimination increases weighted degree by at most one, regardless of reuse or complexity in difference bits.
+
+Repeat backwards. For any product of $k$ affine combinations of original inputs and gate values, multiplied by any Boolean test $\phi$ of the complete difference transcript, the final ordinary degree is at most $t+k$. Every test of the transcript alone has degree at most $t$.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/34-paired-elimination.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/34-paired-elimination.svg" alt="The original gate and its product with the difference bit have weight one before substitution and at most two afterwards. The difference bit has weight zero before substitution and at most one afterwards."></a>
+  <figcaption><strong>Plate XXXIV.</strong> Exact weighted substitution bounds. Shared gate definitions, rather than independent translated copies, are the unit of elimination.</figcaption>
+</figure>
+
+### Different translations obey the same budget
+
+Let $V_t$ be the affine span of inputs and gates. Write $\tau_b$ for translation and $\Delta_a=1+\tau_a$. For any $f,g\in V_t$, the preceding result bounds the degree of $f\Delta_a g$ by $t+1$. The rebasing identity is
+
+$$
+(\tau_b f)\Delta_a g
+=\tau_b(f\Delta_{a+b}g)+\tau_b(f\Delta_b g).
+$$
+
+Translation preserves degree. Adding $f\Delta_a g$ bounds the degree of $(\Delta_b f)(\Delta_a g)$ by $t+1$. Bilinearity therefore gives the common derivative-bank theorem
+
+$$
+\boxed{U_t^{(2)}\subseteq\mathrm{RM}(t+1,n).}
+$$
+
+For the mixed lift take $n=2t$. The bound is sharp: a chain of $t$ multiplications computes a monomial of degree $t+1$, and the product of its differences in two distinct coordinates is the monomial itself. This proves the earlier conjecture without enumeration. No analogous bound for arbitrary triple products is asserted.
+
+### Exact fibres of one difference transcript
+
+Return to independent raw operand pairs. Fix a displacement and prescribe the difference bits $d$. At gate $j$ the pair $(A_j,B_j)$ is determined by the displacement and earlier prescribed bits. If both vanish, $d_j$ must be zero. Otherwise the gate imposes one nonconstant affine equation on its fresh raw pair. Each active gate halves the number of possibilities. A possible label with $k$ active gates has exact fibre size
+
+$$
+2^{2t-k}.
+$$
+
+On an active gate the constraint makes its original output affine. For instance if $A_j=B_j=1$, then $q_j=p_j+d_j+1$, so $g_j=d_jp_j$. The other two nonzero operand-difference pairs give $d_jp_j$ or $d_jq_j$. Replace these active gates by their affine expressions. The modified history has $t-k$ ANDs, and the fibre is exactly the product of its $k$ affine constraint tests, by induction through the same gate definitions.
+
+Expanding the indicator in real signs expresses it as $2^{-k}$ times a sum of phases of the modified history. Each phase has normalized coefficients in $2^{-(t-k)}\mathbb Z$ by the common Fourier lift. Each fibre indicator therefore has normalized real Fourier coefficients in $2^{-t}\mathbb Z$. Disjointness permits summation of any selected fibres. Every Boolean test $\phi$ of the transcript has sign Walsh coefficients in
+
+$$
+2^{-(t-1)}\mathbb Z\qquad(t\geq1).
+$$
+
+This is sharp, holds after affine input projection, and gives sign support at most $4^{t-1}$ by Parseval. Exact fibre sizes require independent raw pairs. For a nonzero displacement the transcript is periodic in that direction. Both matched-row and matched-column derivative tables must use the same derivative translation kernel and spectrum.
+
+### Why degree alone is not enough
+
+For the obstructed target, choose five-bit projections of its base feature sets. In the six-bit coefficient encoding, project along vector 6 on the row side: add vector 6 whenever coordinate 2 is one, then delete that coordinate. On the column side project along vector 16, deleting coordinate 4. Both projections are injective on their sixteen points. If $i_p$ inserts a zero at coordinate $p$, their inverse extensions on five-bit coordinates $z$ are
+
+$$
+a(z)=i_2(z)+6z_1z_2,\qquad
+b(z)=i_4(z)+16z_0z_2.
+$$
+
+The integers 6 and 16 denote binary vectors. Each image has affine dimension five. Taking the two-block products gives two nonaffine signature sets in the same ten-bit raw space. All target features have simultaneous quadratic extensions; every pairwise product, including across sides, has degree at most four. These maps satisfy the stronger degree-only relaxation.
+
+Yet neither a gate kernel nor any arbitrary common kernel can realize the target with these maps. Both feature sets contain coefficients zero and one, and the proposed maps preserve them. Their two-by-two rectangle has odd target parity, whereas repeated signature sums force even parity. This separates degree capacity from indexed compatibility, not a five-gate realization.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/ecf3448b4ad69acd8f27e786f16cafe8157de08f/research/SCC-001/DERIVATIVE_TRANSCRIPT_CONSERVATION.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/ecf3448b4ad69acd8f27e786f16cafe8157de08f/research/SCC-001/derivative_transcript_replay.py) give the proofs, 120 actual histories, 1,160 nonempty fibre checks and 955,772 Fourier-entry checks. The exhaustive five-gate predecessor also passes.
+
+**Reader's reconstruction:** expand the original gate times its difference using idempotence. Explain why the difference bits do not require another degree increase per gate. Derive the rebasing identity and locate the inconsistent rectangle for the quadratic inverse maps.
+
+The next obligation is to enforce the common translation family and its transcript fibres on nonaffine maps, rather than add degree-only constraints that the explicit calibration already satisfies. The unrestricted five-versus-six interval remains open.
+
+
+## VII-X. Determinant: compatible cancellation coalitions
+
+**Research continuation, 9 December 2026.** The [collective cancellation theorem](https://github.com/grandchallenge/MATHSOLVE/blob/main/research/SCC-001/DETERMINANT_COLLECTIVE_CANCELLATION.md) bounds shared multipliers. We now allow different multipliers, while retaining the same hidden quotient and actual chronological gate dependencies.
+
+### One quotient for every control
+
+Let $\mathcal M$ be the span of all square minors, including the constant. Let $P$ be the polynomials of degree less than $k$, for $2\leq k\leq m$. For an actual available space $V$ define
+
+$$
+E=V/(V\cap P),\quad
+T=(V\cap(\mathcal M+P))/(V\cap P),\quad H=E/T.
+$$
+
+Write $D_k=\dim E$ and $h_k=\dim H$. The quotient $H$ records independent high-degree directions not explained by minor geometry. At the top cutoff $k=m$, a completed determinant circuit satisfies $D_m=h_m+1$, since the only minor of order $m$ is determinant.
+
+For a nonempty fibre $F$ let $K_F$ be the subspace of classes in $E$ whose representatives agree on $F$ with a polynomial of degree less than $k$. These are the directions that collapse at this degree threshold. If the indicator $1_F$ has degree less than $k$, then $K_F\cap T=0$.
+
+Indeed a nonzero member of that intersection would have a leading minor combination of degree $d\geq k$. By the preceding leading-symbol injectivity theorem, multiplying it by the nonzero indicator of degree $e<k$ produces degree $d+e$. Its supposed low-degree representative would instead produce degree at most $k-1+e$. The two products agree pointwise everywhere, a contradiction.
+
+Now take any family of fibres with nonempty common intersection $F$ and $\deg(1_F)<k$. Each individual collapse space maps into $K_F$. Thus
+
+$$
+\boxed{\dim\left(\sum_i K_{F_i}\right)\leq h_k.}
+$$
+
+More precisely, projection to the same $H$ is injective on the sum. Independent collapsed directions from distinct controls cannot share hidden directions unless the actual available classes already overlap. This is a collective charge, not a sum of independently fitted selector bounds.
+
+### Charge actual chronological acquisitions
+
+Call the gate $g_i=u_i v_i$ a filtered innovation if its class is new modulo $P$ and all earlier available functions. These gates number exactly $D_k$ in the completed history. Choose any collection of them with controlling operands $q_i$ in a common bank; write the other operands as $w_i$. Choose one common input $z$. The available functions
+
+$$
+c_i=g_i+q_i(z)w_i
+$$
+
+vanish on their respective control fibres. Their classes remain independent, because replacing a gate by itself plus an earlier function is triangular. If the common fibre has indicator degree less than $k$, their number is at most $h_k$.
+
+The indicator degree is at most the sum of degrees of a basis of the common controls modulo constants. Reusing a control incurs no additional weight. If $A_b$ filtered innovations have an operand of degree at most $b$, with $1\leq b<k$, then
+
+$$
+h_k\geq\min\left(A_b,\left\lfloor\frac{k-1}{b}\right\rfloor\right).
+$$
+
+For a completed determinant history, $T$ is nonzero. Thus not all filtered innovations can be covered by controls with joint fibre indicator degree less than $k$. At $k=m$, if every top-degree innovation has an affine operand, necessarily $h_m\geq m-1$ and $D_m\geq m$. The operand hypothesis is essential.
+
+### The exact boundary: determinant itself cancels the last direction
+
+Compute first-row cofactors $C_j$ by any direct monomial construction using only the other rows, so all intermediate degrees are at most $m-1$. Then introduce the $m$ products $g_j=a_{1j}C_j$. They are independent at degree $m$, with disjoint matching supports; their sum is determinant. It follows that $D_m=m$ but $h_m=m-1$. Every proper subset of the products remains independent in the hidden quotient; the full set has one relation. The full row-zero fibre has indicator degree exactly $m$. This is where the strict degree condition ceases to apply.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/35-control-coalitions.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/35-control-coalitions.svg" alt="Exact three-by-three determinant row expansion: three independent cubic product classes have hidden images p, q, p plus q. Every pair has hidden rank two; all three sum to zero in the hidden quotient, leaving determinant as the visible cubic direction. The cofactor computations are not counted in the displayed top-layer rank."></a>
+  <figcaption><strong>Plate XXXV.</strong> Exact quotient relations for order three, with a schematic drawing of the three nonzero vectors in a two-dimensional binary space. The pairwise controls have joint indicator degree two; the full row-zero control has degree three. The lower-degree cofactor acquisition remains outside this charge.</figcaption>
+</figure>
+
+The example attains the conditional top-degree bound and falsifies the unrestricted addition of separate selector charges. It does not bound the total cost of acquiring cofactors. Nor does it force every determinant history to use the row-expansion realization. The [technical proof](https://github.com/grandchallenge/MATHSOLVE/blob/main/research/SCC-001/DETERMINANT_CONTROL_COALITIONS.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/main/research/SCC-001/determinant_control_coalitions_replay.py) establish the common quotient law and test 84 histories, 840 compatible coalitions (141 with multiple controls), 1,677 collapse basis directions, 534 controlled innovations, and every nonempty row subset at orders two and three.
+
+**Next obligation:** couple the work of acquiring the lower-degree operands to the final cancellation, in the same actual history, without insisting on materialized cofactors. The new overlap law is exact but does not improve the unconditional determinant lower bound. Independent adjudication, formal certification and novelty assessment remain open.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -1836,6 +2050,9 @@ The [proof](https://github.com/grandchallenge/MATHSOLVE/blob/06f4358d95d216de56d
 | Hidden product incidence | Author proof; exact finite base certificates and regression | Sharp two-block quotient charge; rank-thirteen raw-visible sector excluded |
 | Common-displacement cycle and affine rigidity | Author proof; complete finite certificates | Exact fixed-map feasibility; near-full matching obstruction; smaller-overlap embeddings open |
 | Determinant joint continuation incidence | Author proof; exact regression | Conditional private charge; one linear bank passes all row-cut signature tests |
+| Common derivative-product degree | Author proof; complete finite five-gate census | All feedback ranks: affine row images and near-affine distinguished-row flats excluded |
+| All-budget derivative transcript conservation | Author proof; exact regression | Sharp paired elimination and dyadic fibre law; nonaffine degree relaxation insufficient |
+| Compatible control coalitions | Author proof; exact regression | Joint filtered collapse capacity; sharp top-degree cancellation; lower-degree acquisition open |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
@@ -1846,7 +2063,7 @@ These are bounded exact truth-table regressions, not formal proofs of the univer
 
 Start with Plates I and II; reconstruct the four-variable histogram in Plate III by listing the sixteen square-free monomials. Then verify the identity in Plate V and test what changes if the extra variables in Plate VII cease to be independent. A contributor can replay the exact finite fixtures with Node.js, without installing third-party packages.
 
-The canonical determinant benchmark now requires a necessary joint nonlinear-kernel realization bound, rather than counting continuation distinctions across cuts. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
+The canonical determinant benchmark now requires coupling lower-degree operand acquisition to the terminal cancellation within one actual history, rather than counting independently revealed continuations or controls. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
 
 !!! info "Research surface authority"
     **LIVE:** [SCC-001 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309).

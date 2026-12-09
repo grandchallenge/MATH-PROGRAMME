@@ -473,3 +473,61 @@ for i in range(35):
 p += [rect(528,208,204,167,WARM,GOLD,4),txt(630,257,"Zero class",21,INK,"middle",serif=True),txt(630,289,"46",36,GOLD,"middle",weight="700"),txt(630,318,"rank-deficient",16,MUTED,"middle"),txt(630,340,"matrices",16,MUTED,"middle")]
 p += [txt(30,399,"35 row spaces × 6 frames = 210",20,INK,serif=True),line(24,418,736,418),rect(28,439,704,59,PALE,TEAL,4),txt(380,464,"Eight quadratic gates: all 16 raw coordinates retained",20,INK,"middle",serif=True),txt(380,486,"Every row cut passes its signature test.",16,TEAL,"middle"),txt(28,533,"But a quadratic bank cannot output a quartic determinant.",20,INK,serif=True)]
 write("32-determinant-continuation","32","The all-cut signature ceiling",560,"Exact counts for the two-row context of a four-by-four determinant: 35 classes of six full-rank frames and one class of 46 deficient matrices. The eight-gate bank is a schematic description of the proved existence theorem, not a determinant circuit.",p)
+
+# XXXIII: schematic two rare features and exact minimum-weight obstruction.
+p=[txt(28,78,"Two acquired relationships isolate one row",25,serif=True),
+   txt(28,105,"Target support sizes are exact; the diagram is schematic.",17,MUTED),
+   circle(310,220,96,PALE,TEAL),circle(450,220,96,"#e9d8b2",GOLD),
+   txt(262,200,"Feature 1",20,INK,"middle"),txt(262,228,"16 rows",21,TEAL,"middle",weight="700"),
+   txt(498,200,"Feature 2",20,INK,"middle"),txt(498,228,"16 rows",21,INK,"middle",weight="700"),
+   circle(380,220,10,TEAL,TEAL),txt(380,343,"Intersection: 1 distinguished row",21,TEAL,"middle",weight="700"),
+   line(24,365,736,365),txt(28,400,"A common degree-six extension needs more support",21,serif=True),
+   txt(40,438,"Affine flat",17,MUTED),txt(448,438,"Minimum support",17,MUTED,"end"),txt(714,438,"Required omissions",17,MUTED,"end")]
+for i,(d,w,miss) in enumerate([(7,2,1),(8,4,3),(9,8,7),(10,16,15)]):
+    y=452+43*i
+    p += [rect(28,y,704,37,PALE if i==1 else WHITE,RULE,3),
+          txt(44,y+25,f"Dimension {d}",19,INK),txt(448,y+25,w,20,INK,"end"),
+          txt(714,y+25,miss,20,TEAL,"end",weight="700")]
+p += [txt(28,649,"Each flat contains the distinguished signature.",17,MUTED),
+      txt(28,676,"The remaining support points cannot be actual row signatures.",17,MUTED)]
+write("33-derivative-products","33","Common derivative-product capacity",704,
+      "Schematic two sixteen-point supports intersecting at a single distinguished row. For a degree-six extension on flats of dimensions seven, eight, nine and ten through that signature, exact minimum support sizes are two, four, eight and sixteen, requiring at least one, three, seven and fifteen omitted signatures respectively.",p)
+
+# XXXIV: literal weighted substitution bounds for a shared gate pair.
+p=[txt(28,78,"One shared gate, one weighted increase",25,serif=True),
+   txt(28,105,"Original gate bits have weight one; difference bits have weight zero.",17,MUTED),
+   txt(40,149,"Formal factor",17,MUTED),
+   txt(430,149,"Before",17,MUTED,"end"),txt(590,149,"After ≤",17,MUTED,"end"),
+   txt(716,149,"Increase",17,MUTED,"end")]
+for i,(name,before,after,inc) in enumerate([("1",0,0,0),("g",1,2,1),("d",0,1,1),("gd",1,2,1)]):
+    y=165+58*i
+    p += [rect(24,y,712,50,PALE if i==3 else WHITE,RULE,3),
+          txt(45,y+32,name,24,INK,serif=True),
+          txt(430,y+32,before,23,INK,"end"),txt(590,y+32,after,23,INK,"end"),
+          txt(716,y+32,inc,23,TEAL,"end",weight="700")]
+p += [line(24,406,736,406),txt(28,443,"The joint product is the decisive identity.",22,serif=True),
+      txt(380,485,"gd = pq(A + B + AB)",28,TEAL,"middle",serif=True),
+      txt(28,527,"Eliminate the pair together: idempotence removes the extra cost.",17,MUTED),
+      txt(28,557,"After t gates, an initial weight k gives degree at most t + k.",17,MUTED)]
+write("34-paired-elimination","34","Shared derivative elimination",585,
+      "Literal weighted-degree bounds for eliminating one original gate and its translated difference. Before and after bounds for 1, g, d, gd are respectively (0,0), (1,2), (0,1), (1,2). The shared product identity ensures a maximum increase of one.",p)
+
+# XXXV: actual degree-three row expansion; schematic hidden quotient.
+p=[txt(28,78,"Three acquisitions, two hidden directions",25,serif=True),
+   txt(28,105,"Order three: g₁ = a₁₁C₁, g₂ = a₁₂C₂, g₃ = a₁₃C₃.",18,MUTED)]
+for i,lab in enumerate(["g₁","g₂","g₃"]):
+    x=28+236*i
+    p += [rect(x,132,222,51,WHITE,RULE,4),txt(x+111,163,lab,25,INK,"middle",serif=True)]
+    p += [line(x+111,183,x+111,225,TEAL,1.7,True)]
+for i,lab in enumerate(["p","q","p + q"]):
+    x=28+236*i
+    p += [rect(x,225,222,55,PALE,TEAL,4),txt(x+111,259,lab,25,TEAL,"middle",serif=True)]
+p += [txt(380,313,"Hidden quotient: dimension 2",23,INK,"middle",serif=True),
+      txt(380,343,"Every proper subset remains independent.",18,MUTED,"middle"),
+      line(24,366,736,366),rect(28,385,704,84,WARM,GOLD,4),
+      txt(380,416,"g₁ + g₂ + g₃ = determinant",25,INK,"middle",serif=True),
+      txt(380,447,"p + q + (p + q) = 0",24,GOLD,"middle",serif=True),
+      txt(28,505,"Two controls: indicator degree 2 < 3; no visible collapse.",17,INK),
+      txt(28,536,"All three controls: degree 3; the determinant can collapse.",17,INK),
+      txt(28,570,"Cofactor acquisition is not included in the top-layer count.",17,MUTED)]
+write("35-control-coalitions","35","Compatible cancellation coalitions",596,"Exact order-three row-expansion quotient relations. Three independent top-degree products have images p,q,p+q. Every pair is independent, while the full sum is determinant, so the images cancel. The cofactor costs are not included.",p)

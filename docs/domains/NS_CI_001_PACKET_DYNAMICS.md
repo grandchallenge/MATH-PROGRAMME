@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 8 December 2026 · through L5-62"
+!!! info "Research status · 9 December 2026 · through L5-64"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -2256,7 +2256,247 @@ The next task is to determine whether actual nonlinear evolution preserves or co
 **Support:** square-sum and energy/threshold heat-stock estimates; coherent finite-energy activated data, internal quadratic Picard obstruction and nonlinear stock small-amplitude limit; [Protected L5-62](https://github.com/grandchallenge/MATHSOLVE/blob/2330a690bc0fcc90e49df0cfb3257ebe1f21187b/work_packages/NS_CI_R014_A2_L5_62_C2_COHERENT_SHELL_ACCUMULATION.md). No independent certification.
 
 
-## 22. What would count as success?
+## 22. L5-63: actual nonlinear coherent half-crossing
+
+The preceding quadratic obstruction does not decide whether full nonlinear evolution reorganizes the aligned pairs before their stored interference is spent. In a controlled triangular shear regime the answer is negative: the accumulated destructive contribution survives. A parameterized whole-space realization then gives genuine finite-energy smooth Navier–Stokes solutions, not periodic infinite-energy examples.
+
+### Exact nonlinear dynamics
+
+Normalize viscosity and observed frequency to one for the construction. Fix a small $\gamma>0$, separated dyadic carriers $K_i=K_1M^{i-1}$, and $T=K_1^{-2}$. Put
+
+$$
+L(t)=\frac{\gamma^2}{2}\sum_{i=1}^{N}(1-e^{-2K_i^2t}),
+\qquad R=L(T)\asymp\gamma^2N.
+$$
+
+The value $R$ is independent of $K_1$. Choose $N$ sufficiently large for activation and then keep $N,\gamma,M,R$ fixed while increasing $K_1$. For $a\in[0,1]$, use fast periodic fields $w^a=(0,U^a,W^a)$, where
+
+$$
+\begin{aligned}
+U^a(t,x_1)&=2a\gamma\sum_iK_i e^{-K_i^2t}\cos(K_ix_1),\\
+W^a(t,x_1,x_2)&=2\Re(e^{ix_2}V^a(t,x_1)),\\
+V^a(0,x_1)&=a(iR+\gamma\sum_iK_i e^{-iK_ix_1}).
+\end{aligned}
+$$
+
+This is an exact triangular Navier–Stokes family, with zero pressure gradient:
+
+$$
+\partial_t V^a=(\partial_1^2-1)V^a-iU^aV^a.
+$$
+
+Let $\|\cdot\|_A$ be the sum of absolute fast Fourier coefficients, $V_{\rm lin}^a=e^{t(\partial_1^2-1)}V^a(0)$, and $E^a=V^a-V_{\rm lin}^a$. Heat contraction and Duhamel give
+
+$$
+\int_0^T\|U^a\|_A\,dt\le C\gamma/K_1,\qquad
+\int_0^T\|U^a\|_A\|V_{\rm lin}^a\|_A\,dt
+\le C(R\gamma/K_1+\gamma^2 N).
+$$
+
+The second estimate follows by summing $K_iK_j/(K_i^2+K_j^2)\le M^{-|i-j|}$. Gronwall gives $\sup_{a,t}\|E^a\|_A\le CR$. The compensated zero horizontal coefficient of the second shear obeys the exact identity
+
+$$
+e^tV_0^a(t)=i(aR-a^2L(t))+r^a(t),
+\qquad
+r^a(t)=-i\int_0^t e^s(U^aE^a)_0\,ds,
+\qquad
+|r^a(t)|\le CR\gamma/K_1.
+$$
+
+All higher-order interactions are included in $E^a$; the bound is not a Picard truncation. Choosing $K_1$ large enough makes the error at most $R/16$. At $T$ the maximum over the whole amplitude parameter range is at most $5R/16$, since $\max_{a\in[0,1]}a(1-a)=1/4$. Only the pair of fast modes $\pm e_2$ lies in the observation bank: the other horizontal indices are nonzero multiples of $K_1$.
+
+### Whole-space realization and uniform observation
+
+Choose real Schwartz $b$ with compact Fourier support, $0\le b\le1$, $b(0)=1$, and define the two-coordinate family $w(t,x,y)=w^{b(y)}(t,x)$. Set $w_e(t,x)=w(t,x,ex)$ and $u_e^{\rm app}=\mathbb P w_e$. For each fixed carrier family, $w$ is smooth, fast-periodic and slow-Schwartz, uniformly on the compact time interval; it vanishes for amplitude parameter zero. Smooth parameter dependence follows by differentiating the prescribed-shear equation. Every fast carrier $m$ is nonzero. In the weighted Wiener norms $\|f\|_{W^j}=\int(1+|\xi|)^j|\widehat f(\xi)|\,d\xi$, lifting a fast Fourier coefficient $w_m(t,y)$ uses $\xi=m+e\eta$. Its moment sums
+
+$$
+\sum_m\int(1+|m|+|\eta|)^j|\widehat w_m(t,\eta)|\,d\eta
+$$
+
+are finite uniformly in time, including any fixed finite number of derivatives. Fast solenoidality and the projector difference bound $C\min(1,e|\eta|/|m|)$ give $\|u_e^{\rm app}-w_e\|_{W^j}\le C_j e$. The chain rule replaces fast derivatives by fast plus $e$ times slow derivatives. Since the fast family solves the exact nonlinear equation at each slow point, the projected lifted equation has residual
+
+$$
+\partial_t u_e^{\rm app}-\Delta u_e^{\rm app}
++\mathbb P\nabla\cdot(u_e^{\rm app}\otimes u_e^{\rm app})=f_e,
+\qquad
+\sup_t\|f_e\|_{W^j}\le C_je.
+$$
+
+This includes the slow divergence correction and the replacement of the lifted field by its solenoidal projection. The constants here may depend on the fixed carrier family. Simply cutting off a single periodic solution would not give this residual because its convection is quadratic in amplitude.
+
+Take exact unforced whole-space data $u_e(0)=u_e^{\rm app}(0)$, in every Sobolev space. Subtract the mild equations on short segments of length $d$. If $D$ is the supremum of the Wiener difference on a segment starting at $s$, and $M_0$ bounds the approximate velocity in Wiener norm, the projected derivative heat kernel yields
+
+$$
+D\le\|u_e(s)-u_e^{\rm app}(s)\|_{W^0}+Ced
++C\sqrt d(2M_0+D)D.
+$$
+
+Choose $d$ small with the last coefficient absorbable when $D\le1$, and iterate finitely many segments. This gives $\sup_{[0,T]}\|u_e-u_e^{\rm app}\|_{W^0}\le Ce$ for sufficiently small $e$. Classical existence through $T$ follows by the same mild argument in high Sobolev norms, using the Fourier product bound in terms of Wiener and Sobolev norms and the uniform Wiener control. No uniform Sobolev norm or energy as $e\to0$ is assumed.
+
+Each smooth compact bank symbol, including its projected derivative, differs at $m+e\eta$ and $m$ by at most $Ce|\eta|$. The lifted moment sums therefore pass the compensated response and force to the exact whole-space solution uniformly over time, space and bank labels. The cap function cannot see both conjugate modes simultaneously. If $C_B>0$ is the maximum bank multiplier at $e_2$ at time zero, the exact envelope $A_e$ satisfies
+
+$$
+|A_e(0)-C_BR|\le Ce,\qquad A_e(T)\le 5C_BR/16+Ce.
+$$
+
+Take $e$ sufficiently small for an activated initial bank and $A_e(T)<A_e(0)/2$. Continuity gives an actual first half-crossing $t_e\le T$ of the full optimized envelope. This is not cancellation of one scalar component at one observation point.
+
+### Remote strict-high forcing and small common charges
+
+The linear lifted carriers occupy disjoint LP neighborhoods with shell supremum at most $C\gamma\lambda_p$ at high indices. The nonlinear remainder has pointwise norm at most $CR$ by the full Fourier coefficient estimate, and the whole-space correction is at most $Ce$. Uniform LP kernel bounds thus give, for high shells,
+
+$$
+\|\Delta_pu_e(t)\|_\infty\le C\gamma\lambda_p+C(R+1).
+$$
+
+Choose $\gamma$ small relative to the campaign threshold and $B_0$ large relative to $(R+1)/c_0$. Every shell above $B_0$ is strictly subthreshold throughout the interval; the selector satisfies $\Lambda_e\le CB_0$, independently of $K_1$ and sufficiently small $e$. Choose a fixed remote high pass $H$ at $L\gg B_0$ and then $K_1>4L$. On the fast family it keeps every nonzero horizontal carrier and removes the zero horizontal second-shear modes. The full fast bank force equals the pure remote pair force: the low second-shear mode cannot advect, and its product with the first shear cannot reach the bank. The same lifting estimates, now applied to the smooth high pass and the tensor products, give $\sup\|F_e-F_{Hu_e}\|_{\rm bank}\le Ce$. Hence the exact radial maximum identity supplies an integrated destructive pure-high contribution of at least $A_e(0)/2-CeT$ before the crossing.
+
+For a sequence $K_1\to\infty$, first choose $e$ sufficiently small for these estimates and a vanishing relative error, then choose a dyadic physical scale $\lambda$ arbitrarily large. Restore the original viscosity by the exact Navier–Stokes scaling
+
+$$
+u_{\rm phys}(t,x)=\nu\lambda\,u_e(\nu\lambda^2t,\lambda x).
+$$
+
+The compensated bank amplitude rescales by $\nu\lambda$. The selector satisfies $\Lambda_{\rm phys}\le CB_0\lambda$, and the physical crossing time is $t_*=t_e/(\nu\lambda^2)\le 1/(\nu\lambda^2K_1^2)$. Thus
+
+$$
+\int_0^{t_*}\Lambda_{\rm phys}^2\,dt\le CB_0^2/(\nu K_1^2)\longrightarrow0.
+$$
+
+Each normalized initial energy $E_e^2=\|u_e(0)\|_2^2$ is finite. Smooth energy equality gives
+
+$$
+\|u_{\rm phys}(0)\|_2^2=\nu^2E_e^2/\lambda,\qquad
+\int_0^{t_*}\nu\|\nabla u_{\rm phys}\|_2^2\,dt\le\nu^2E_e^2/(2\lambda).
+$$
+
+Choose $\lambda$ large enough after the other parameters so both vanish along the family. Cauchy–Schwarz gives vanishing mixed selector-dissipation charge as well. Nevertheless the relative integrated destructive remote force is at least $1/2-o(1)$, with fixed activated normalized initial amplitude. No uniform lifetime across the family or full-window A2 estimate is invoked.
+
+This blocks a stock-free common-budget charge per half-crossing in the actual equation. It does not block an estimate that pays for the prepared initial coherent stock, and does not give repeated crossings within one solution or disprove A2. The next question is whether a depleted reservoir of coherent interference can be rebuilt repeatedly in actual evolution, and what physical resource replenishment consumes.
+
+**Support:** exact nonlinear triangular evolution, controlled finite-energy whole-space realization, optimized strict-high half-crossing with vanishing common charges; [Protected L5-63](https://github.com/grandchallenge/MATHSOLVE/blob/b79bc605e312c0680eb3c9971839aae66e40b8d3/work_packages/NS_CI_R014_A2_L5_63_C2_ACTUAL_COHERENT_HALF_CROSSING.md). No independent certification.
+
+
+## 23. L5-64: trajectory-conditioned replenishment and physical memory loss
+
+The previous construction spends a prepared coherent reservoir. We now work inside one actual solution and distinguish reorganization of that reservoir from additional input. No new initial-data example is needed.
+
+### Exact high-tail propagation along the actual velocity
+
+On a fixed compact classical interval $[a,B]$ of the compensated bank, use the sharp orthogonal Fourier cut $P=P_{\le K}$, $Q=1-P$, with $K$ sufficiently remote from $\lambda$. Write $\ell=Pu$, $h=Qu$. The exact tail equation is
+
+$$
+\partial_t h=\nu\Delta h-Q\mathbb P[(u\cdot\nabla)h]+J,\qquad
+J=-Q\mathbb P[(u\cdot\nabla)\ell].
+$$
+
+Here $u$ is the full actual advector. The homogeneous evolution operator $U(t,s)$ on the solenoidal high-frequency $L^2$ space is well defined on a classical interval by the linear heat mild equation. Bounded advector and the projected derivative heat estimate give local contraction, continuation on a finite partition and uniqueness; smooth data permit the energy test, then density extends the result to arbitrary $L^2$ high data. Orthogonality of the projections and divergence freedom remove the transport term from the energy identity. The spectral gap proves
+
+$$
+\|U(t,s)f\|_2\le e^{-\nu K^2(t-s)}\|f\|_2,\qquad
+h(t)=U(t,a)h(a)+\int_a^tU(t,s)J(s)\,ds.
+$$
+
+The first term retains every reorganization of the inherited high field along this actual advector; the second records subsequent low-to-high transported input. There is no collective smallness hypothesis. The cut is deliberately sharp for orthogonality. No uniform sharp-ball $L^\infty$ multiplier bound or equivalence to the previous smooth tail force is asserted.
+
+### Observable source pricing along one trajectory
+
+Define the bilinear bank observation $O_t(f,g)=-T(t)\mathbb P\nabla\cdot(f\otimes g)$ and $F_h(t)=O_t(h(t),h(t))$. Its compact differentiated output kernel gives $\|O_t(f,g)\|_{\rm bank}\le C\lambda^4\|f\|_2\|g\|_2$. Keep the actual advector and the terminal horizon $B$ fixed. Set
+
+$$
+\begin{aligned}
+\mathcal S_B(t)&=\int_t^B\|O_r(U(r,t)h(t),U(r,t)h(t))\|_{\rm bank}\,dr,\\
+\mathcal R_B(s)&=\int_s^B\|O_r(U(r,s)J(s),U(r,s)h(s))\\
+&\hspace{27mm}+O_r(U(r,s)h(s),U(r,s)J(s))\|_{\rm bank}\,dr.
+\end{aligned}
+$$
+
+Both are finite, with
+
+$$
+\mathcal S_B(t)\le\frac{C\lambda^4}{2\nu K^2}\|h(t)\|_2^2,\qquad
+\mathcal R_B(s)\le\frac{C\lambda^4}{\nu K^2}\|h(s)\|_2\|J(s)\|_2.
+$$
+
+For each fixed observation time $r$ the composition law and variation of constants give the absolutely continuous $L^2$ curve $U(r,s)h(s)=U(r,c)h(c)+\int_c^s U(r,v)J(v)\,dv$ for $c\le s\le r$. The ordinary bilinear product rule for $O_r$ expresses the change of its observed pair by the two source terms displayed in $\mathcal R_B$. Compare the actual force on $[c,d]$ with propagation from $h(c)$, and the remaining stock at $d$ with that same propagation on $[d,B]$. Reverse triangle inequality and Fubini give the two-sided account
+
+$$
+\boxed{
+\left|\mathcal S_B(d)+\int_c^d\|F_h(r)\|_{\rm bank}\,dr-\mathcal S_B(c)\right|
+\le\int_c^d\mathcal R_B(s)\,ds.
+}
+$$
+
+Thus if the conditioned stock begins below $\delta A_{\rm ref}$, recovers to $r_0A_{\rm ref}$, and spends at least $\theta A_{\rm ref}$ in observed force, the necessary source expenditure is at least $(r_0+\theta-\delta)A_{\rm ref}$ when positive. The same terminal horizon makes adjacent stocks telescope without fresh initial credit. If $J=0$, the discrepancy is zero regardless of internal reorganization.
+
+This is a retrospective conditional account, not a state-only forecast. The homogeneous propagator uses the actual future transporting velocity, so the initial stock already includes all subsequent internal reorganization along that path. One cannot infer that the currently visible pair cannot regenerate with $J=0$. Nor is the observable source cost the same thing as signed energy input. An input orthogonal to the present high field may change correlations without adding energy.
+
+### Physical memory and a necessary positive energy input
+
+The signed cross-cut flux of L5-58 is
+
+$$
+\Pi(K,t)=-\int(u\otimes u):\nabla\ell\,dx
+=-\langle h,(u\cdot\nabla)\ell\rangle=\langle h,J\rangle.
+$$
+
+For the actual classical solution, $y(t)=\|h(t)\|_2^2$ obeys $\tfrac12 y'+\nu\|\nabla h\|_2^2=\Pi(K,t)$. Write $\kappa=2\nu K^2$, $\Pi_+=\max(\Pi,0)$. The integrating factor yields
+
+$$
+\boxed{
+y(t)\le e^{-\kappa(t-a)}y(a)
++2\int_a^t e^{-\kappa(t-s)}\Pi_+(K,s)\,ds.
+}
+$$
+
+For Leray–Hopf solutions subtract the exact bounded-frequency low energy equality from the strong full energy inequality at admissible start times. Orthogonality splits both energy and dissipation, giving $y'+\kappa y\le2\Pi_+$ in distributions. The flux is integrable at fixed $K$ since $|\Pi|\le CE K^{1/2}\|\nabla u\|_2^2$ by the interpolation estimate of L5-58, with $E=\sup\|u\|_2$. The integrating-factor bound follows at Lebesgue endpoints and suffices for integrated estimates. No weak transport-propagator uniqueness is asserted.
+
+For each observation interval $I=[c,d]\subset[a,B]$ define the exact discount weight
+
+$$
+W_I(s)=\kappa\int_{I\cap[s,B]} e^{-\kappa(t-s)}\,dt.
+$$
+
+It is bounded by $e^{-\kappa(c-s)_+}$, and vanishes for $s\ge d$. In particular $W_I(a)=e^{-\kappa(c-a)}(1-e^{-\kappa(d-c)})$. For pairwise disjoint interiors $I_j$,
+
+$$
+\sum_j W_{I_j}(s)\le\kappa\int_s^B e^{-\kappa(t-s)}\,dt\le1.
+$$
+
+The quadratic force estimate and Tonelli therefore give
+
+$$
+\boxed{
+\int_I\|F_h(t)\|_{\rm bank}\,dt
+\le \frac{C\lambda^4}{\kappa}
+\left[y(a)W_I(a)+2\int_a^B W_I(s)\Pi_+(K,s)\,ds\right].
+}
+$$
+
+If an episode has relative pure sharp-tail destructive contribution at least $\theta A_{\rm ref}$, where $A_{\rm ref}=\nu\lambda R$, its norm integral must also be that large. It follows that
+
+$$
+2\int_a^B W_I(s)\Pi_+(K,s)\,ds
+\ge\frac{\theta A_{\rm ref}\kappa}{C\lambda^4}-y(a)W_I(a).
+$$
+
+After the initial discounted energy term falls below half the demand, positive energy acquisition across the fixed cut is necessary. This requires exhaustion of the inherited energy allowance, not just vanishing of the presently observed force. For $n$ disjoint episodes with the same cut, bank and minimum demand, the exact discount allocation yields
+
+$$
+n\,\frac{\theta A_{\rm ref}\kappa}{C\lambda^4}
+\le y(a)+2\int_a^B\Pi_+(K,s)\,ds.
+$$
+
+No physical input receives a fresh full credit at every restart. This is a necessary accounting law inside a single actual solution, not a construction of repeated episodes. It does not assume all full-bank half-crossings are caused by the sharp remote tail.
+
+### The remaining correlation cost
+
+At $K=L\lambda$ the energy demand per washed-out episode is of order $\nu^2 R L^2/\lambda$. It is not a scale-independent lower charge. The conditioned observable stock also retains the global-energy majorant and relies on the actual future advector. Thus neither estimate closes selected-bank packing or the common A2 budget. We have isolated the remaining issue: the cost of reconstructing destructive phase correlations while high-frequency energy still remains, without assigning a retrospective initial price based on the entire future velocity. Seek a causal transport comparison or local correlation metric with a scale-normalized budget; retain the discount allocation for old energy. No A2 closure or independent certification.
+
+**Support:** [Protected L5-64](https://github.com/grandchallenge/MATHSOLVE/blob/b5ebbeebe50468c7a5b73da14e9d186fc856b49c/work_packages/NS_CI_R014_A2_L5_64_C2_TRAJECTORY_REPLENISHMENT_LEDGER.md); exact classical trajectory-conditioned observable accounting and fixed-cut physical memory bound with Leray extension.
+
+
+## 24. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -2265,10 +2505,10 @@ The next task is to determine whether actual nonlinear evolution preserves or co
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Coherent square-sum heat-stock accumulation; internal Picard and nonlinear-stock quadratic maximum-shell obstructions | Test nonlinear survival or compensation over successive viscous times; bound mixed sources and packing |
+| Local nonlinear interference | Actual half-crossing; trajectory-conditioned observable ledger and discounted fixed-cut energy replenishment | Establish causal correlation reorganization cost independent of future conditioning; normalize across migrating banks |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** test actual nonlinear survival of coherent accumulation over successive viscous times, or prove a compensating common-budget estimate. Retain the distinction between quadratic response and fixed-amplitude nonlinear evolution. Complementary replenishment modulo transport, bank migration, and packing remain open. A2 remains open.
+**First executable step:** estimate the cost of reorganization of surviving high-frequency correlations within one actual trajectory, without conditioning initial stock on its entire future advector. Preserve the fixed-cut discounted memory and distinguish phase reconstruction from positive energy transfer; seek a scale-uniform common budget. A2 remains open.
