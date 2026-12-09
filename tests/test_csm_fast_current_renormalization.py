@@ -192,3 +192,25 @@ class FastCurrentTests(unittest.TestCase):
                 bound=sqrt(a/(2*e*tau))+a*tau*R+2*a*sqrt(a*tau/(2*e))+zeta*sqrt(a*tau)
                 self.assertLessEqual(actual,bound+1e-12)
                 self.assertLessEqual(g*g,a*tau+1e-14)
+
+    def test_energy_controlled_coarse_lift(self):
+        for A in (1,2,1024):
+            full,coarse,direct,kernel=z.coarse_lift_oracle(A)
+            self.assertEqual(direct,kernel)
+            self.assertGreaterEqual(full,coarse)
+            self.assertGreaterEqual(coarse,0)
+            if A!=1:self.assertGreater(full,0)
+
+    def test_block_seam_energy_amplification(self):
+        from cmath import exp
+        from math import pi
+        for b in (4,16,64):
+            n=100*(b+1)
+            k=2*pi/n
+            avg=sum(exp(1j*k*j) for j in range(b))/b
+            left=abs(avg-exp(-1j*k))
+            right=abs(avg-exp(1j*k*b))
+            self.assertAlmostEqual(left,right,places=12)
+            ratio=2*b/(b+1)**2*(left/abs(1-exp(1j*k)))**2
+            self.assertGreater(ratio,.499*b)
+            self.assertLess(ratio,.501*b)
