@@ -129,7 +129,7 @@ class MathematicalMarkdownGateTests(unittest.TestCase):
                 self.assertEqual([], issues("$" + expression + "$"))
 
     def test_multiline_tex_environment_and_comment(self):
-        good = "\n$\n" + r"\begin{aligned}" + "\n" + r"x&=\frac{1}{2} % } ignored" + "\n" + r"\end{aligned}" + "\n$\n"
+        good = "\n$$\n" + r"\begin{aligned}" + "\n" + r"x&=\frac{1}{2} % } ignored" + "\n" + r"\end{aligned}" + "\n$$\n"
         self.assertEqual([], issues(good))
         bad = good.replace(r"\end{aligned}", r"\end{matrix}")
         self.assertIn("tex-mismatched-environment", self.kinds(bad))
