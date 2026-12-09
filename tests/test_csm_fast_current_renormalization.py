@@ -214,3 +214,47 @@ class FastCurrentTests(unittest.TestCase):
             ratio=2*b/(b+1)**2*(left/abs(1-exp(1j*k)))**2
             self.assertGreater(ratio,.499*b)
             self.assertLess(ratio,.501*b)
+
+    def test_scalar_physical_relaxation_certificate(self):
+        # Independent 2-rate spectral calculation and direct compressed inverse.
+        from math import sqrt,exp,log
+        for n in (16,64,256,1024):
+            tau=1/(n*log(n)**2)
+            for lam in (3.,sqrt(n),float(n*n)):
+                p=.5/lam
+                # Z=(sqrt(1-p),sqrt(p)) in the eigenbasis L=diag(1,lam).
+                def c(t):return (1-p)*exp(-t)+p*exp(-t*lam)
+                def cp(t):return -(1-p)*exp(-t)-p*lam*exp(-t*lam)
+                a=-cp(0)
+                b=p+(1-p)*lam
+                R=sqrt(p*(1-p))*(lam-1)
+                g=sqrt(p*(1-p))*(exp(-tau*lam)-exp(-tau))
+                for zeta in (.5,2.,8.):
+                    r=R+(b+zeta)*g
+                    full=r*r/(b+zeta)
+                    lap=(1-p)/(1+zeta)+p/(lam+zeta)
+                    slope=-cp(2*tau)
+                    response=1/lap-zeta
+                    formula=(slope-2*(1-c(tau))*cp(tau)
+                             +(1-c(tau))**2*a+zeta*(1+c(2*tau)-c(tau)**2)
+                             -1/lap)
+                    self.assertAlmostEqual(full,formula,places=10)
+                    self.assertGreaterEqual(full-(slope-response),-1e-12)
+                    self.assertLessEqual(full-(slope-response),
+                                         (2*a*a+zeta*a)*tau+a**3*tau**2+1e-12)
+                    d=-cp(tau)+(1-c(tau))*a
+                    Cz=1+sqrt((a+zeta)/zeta)
+                    T=1.
+                    bound=2*abs(g)+sqrt(T+zeta*T*T)*Cz*(
+                          sqrt(full)+(d+zeta)*abs(g)/sqrt(zeta))
+                    for t in (0.,.01,.1,1.):
+                        err=sqrt((1-p)*(exp(-t)-exp(-d*t))**2+
+                                 p*(exp(-lam*t)-exp(-d*t))**2)
+                        self.assertLessEqual(err,bound+1e-12)
+        # An autonomous limiting linear mode need not pass a short-window
+        # slope test: intermediate diverging rates may retain energy mass.
+        n=10**8;lam=sqrt(n);p=.5/lam;tau=1/(n*log(n)**2)
+        slope=(1-p)*exp(-2*tau)+p*lam*exp(-2*tau*lam)
+        response=1/((1-p)/2+p/(lam+1))-1
+        self.assertGreater(slope-response,.49)
+        self.assertLess(sqrt(p),.01)
