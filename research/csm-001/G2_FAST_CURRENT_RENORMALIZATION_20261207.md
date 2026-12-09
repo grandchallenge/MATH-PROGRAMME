@@ -872,3 +872,106 @@ The exact Gram and source identities agree, and the lower bound never exceeds th
 
 The mathematical Markdown gate for the research and pedagogical sources, all 16 scoped tests and the exact finite sweep passed at revision 1425dbf172d77cf6f2e91c0f9e8c877b06a4c581, capture 33daee09733b472db31ee1e6b58f4efa. An initial public Markdown delimiter failure was repaired (capture bfa135b4afcc4ff9bba44bc61d7e27ca) without changing the mathematical proof. The public campaign source now explains conditional equilibration and the distinction between ordinary-norm replacement and physical energy. No independent certification is claimed.
 
+
+## 13. WP58 continuation: scalar relaxation certificate for preservation of the physical law
+
+Internal analytical candidate, protected base a4f84c2fe31f8de25a0a7eda697f13ff42629e79. Section 12 and the microscopic-equilibration pedagogy were admitted via PR #4235 at c5abb0578ee4fe3d2f340db12b03eba0a4f75db5. Keep the actual WP58 bilayer and the same time-integrated physical corrector. This section eliminates the need to construct the enormous coarse Gram inverse merely to evaluate its scalar asymptotic value. It also quantifies what passing the current-replacement test would establish about preservation of the dynamical law.
+
+### Exact scalar certificate from the physical relaxation curve
+
+Use the first real cosine sector of Sections 1 and 8. Write $S(t)=e^{-tL}$, $c(t)=\langle Z,S(t)Z\rangle$, $a=-c'(0)\le a_0$, and $\widehat c(z)=\int_0^\infty e^{-zt}c(t)\,dt$ for $z>0$. Positivity and spectral calculus give $\widehat c(z)=\langle Z,(L+z)^{-1}Z\rangle>0$. Work in the mean-zero symmetry sector so that the only retained direction coupled to $Z$ is $Z$ itself. The full retained band can remain in place; by translation, reflection and layer symmetry all other retained directions decouple in this calculation. The corrected physical density is
+
+$$
+W=Z+g=S(\tau)Z+(1-c(\tau))Z,\qquad g=QS(\tau)Z.
+$$
+
+It satisfies $\langle Z,W\rangle=1$. Put $r=R+(B+z)g$. In the affine space $Z+Q$ the minimizer of the positive quadratic $\langle U,(L+z)U\rangle$ is $W_*=(L+z)^{-1}Z/\widehat c(z)$. To see this, its retained projection is $Z$ by symmetry and normalization, and $(L+z)W_*$ is parallel to $Z$. Thus the energy cross term between $W_*$ and any difference in $Q$ vanishes. The error vector $g-(W_*-Z)$ solves the compressed equation with source $r$. Consequently,
+
+$$
+\|r\|_{-1,z}^2
+=\langle W,(L+z)W\rangle-\frac{1}{\widehat c(z)}.
+$$
+
+Expanding the physical semigroup expression for $W$ yields the exact scalar identity
+
+$$
+\begin{split}
+\|r\|_{-1,z}^2={}&-c'(2\tau)-2(1-c(\tau))c'(\tau)
++(1-c(\tau))^2a\\
+&+z[1+c(2\tau)-c(\tau)^2]-\frac1{\widehat c(z)}.
+\end{split}
+$$
+
+All quantities on the right concern the physical equilibrium two-time correlation of the target density, not an assumed coarse generator. The expression in square brackets is $\|W\|^2=1+\|g\|^2$.
+
+Since $0\le1-c(\tau)\le a_0\tau$, $0\le-c'(\tau)\le a_0$, and $\|g\|^2\le a_0\tau$ by Section 8, put
+
+$$
+D_n^{\rm slope}=-c_n'(2\tau_n),\qquad
+D_n^{\rm resp}(z)=\frac1{\widehat c_n(z)}-z.
+$$
+
+The exact identity gives
+
+$$
+0\le\|r_n\|_{-1,z}^2-
+[D_n^{\rm slope}-D_n^{\rm resp}(z)]
+\le (2a_0^2+za_0)\tau_n+a_0^3\tau_n^2.
+$$
+
+Both scalar rates are nonnegative and at most $a_0$: for the response rate, use $\widehat c(z)\le1/z$ and Jensen's inequality for the convex function $(z+\lambda)^{-1}$ against the normalized full-generator spectral probability of $Z$. In particular, for the concrete Section 11 time window $\tau_n=1/[n(\log n)^2]$, Section 12 gives
+
+$$
+\boxed{\mathcal V_n(z)=D_n^{\rm slope}-D_n^{\rm resp}(z)+o(1).}
+$$
+
+The full residual therefore vanishes exactly when these two operationally distinct scalar decay-rate measurements agree asymptotically. The slope samples the physical relaxation after a growing microscopic but vanishing diffusive time; the response rate samples the entire physical relaxation through a Laplace transform. This is not a fit of an exponential to a static Gaussian. It reduces the scalar WP58 decision to an actual transport measurement. Neither scalar rate is claimed to have a unique limit or their difference to vanish.
+
+There is a derivative-free enclosure if only time correlations are available. Complete monotonicity of $c$ implies that for $0<h<2\tau$,
+
+$$
+\frac{c(2\tau)-c(2\tau+h)}{h}
+\le -c'(2\tau)\le
+\frac{c(2\tau-h)-c(2\tau)}{h}.
+$$
+
+The missing Laplace tail beyond $T$ is bounded by $e^{-zT}/z$. Jensen supplies $\widehat c(z)\ge1/(z+a_0)$ so inversion is uniformly conditioned at fixed $z$. Numerical or statistical use still requires controlled correlation errors, in particular at the shrinking slope window; a bounded sampling error in $c$ is not automatically a bounded slope error. No new growing-system simulation or asymptotic rate determination is asserted.
+
+### From current replacement to preservation of the linear dynamical law
+
+A current-replacement proof implies more than agreement of a scalar equilibrium covariance. Let $d=\langle Z,LW\rangle=-c'(\tau)+(1-c(\tau))a\ge0$, with $d\le2a_0$, and let $u=LW-dW$. Since the retained projection of $LW$ is $dZ$, we have $u=r-(d+z)g\in Q$. Use the full positive energy norm with $L+z$ and its dual, denoting the latter by $\|\cdot\|_{-1,z,L}$. On the relevant layer-even sector the retained space has uniformly bounded energy $\|PLP\|\le C_P$ as in Section 12. For any full test $f$, its retained part satisfies $\|Pf\|_{1,z,L}\le\sqrt{(C_P+z)/z}\|f\|_{1,z,L}$. By the triangle inequality the projected test $Qf$ costs at most $C_z\|f\|_{1,z,L}$, where $C_z=1+\sqrt{(C_P+z)/z}$. Duality therefore gives
+
+$$
+\|u\|_{-1,z,L}
+\le C_z[\|r\|_{-1,z}+(d+z)\|g\|/\sqrt z].
+$$
+
+The exact Duhamel identity for the corrected observable is
+
+$$
+S(t)W-e^{-dt}W
+=-\int_0^t e^{-ds}S(t-s)u\,ds.
+$$
+
+In the spectral variable $\lambda$ of the full $L$, the multiplier in this integral is bounded by $\min(t,1/\lambda)$, with the value $t$ as an upper bound at zero. Multiplying by $\sqrt{\lambda+z}$ bounds the operator from full dual energy to ordinary norm by $\sqrt{t+zt^2}$, since $\lambda\min(t,1/\lambda)^2\le t$. Contraction of the full semigroup and $d\ge0$ then give
+
+$$
+\boxed{
+\sup_{0\le t\le T}\|S(t)Z-e^{-dt}Z\|
+\le 2\|g\|+\sqrt{T+zT^2}\,C_z
+[\|r\|_{-1,z}+(d+z)\|g\|/\sqrt z].
+}
+$$
+
+An unconditional comparison between $d$ and $D_n^{\rm slope}$ is not available from the first moment alone: the spectral multiplier $\lambda(e^{-\tau\lambda}-e^{-2\tau\lambda})$ need not vanish uniformly against the full spectral probability with bounded first moment, so this latter comparison is NOT inferred merely from the first moment. Instead, if the residual tends to zero, the exact affine variational identity and the identity $\langle W,LW\rangle=d+\langle g,LW\rangle$ give $|d-D_n^{\rm resp}(z)|\to0$: $\langle g,LW\rangle=\langle g,r\rangle-z\|g\|^2$, and $|\langle g,r\rangle|\le\|r\|_{-1,z}\|g\|_{1,z}$, with $\|g\|_{1,z}$ uniformly bounded by Section 8 and the mass bound. The slope-response criterion then gives $|d-D_n^{\rm slope}|\to0$ under the same hypothesis. No unconditional agreement of these two short-time slopes is asserted.
+
+If the residual criterion passes, the boxed evolution estimate gives a uniform-in-bounded-time approximate intertwining of the physical semigroup with scalar multiplication by $e^{-d_n t}$ on the retained linear mode. Along subsequences where $d_n\to D$, this is a strong equilibrium-norm dynamical law for that mode. It does not imply that nonlinear functions of the density evolve autonomously, or that the density process is an Ornstein-Uhlenbeck process. Those require additional algebra and path-level arguments. For this same corrector, passing at one fixed $z>0$ implies passing at any other fixed $z'>0$: the norms for $B+z$ and $B+z'$ are uniformly equivalent and the residual changes only by $(z'-z)g$, which tends to zero in norm.
+
+### The converse requires care: a correct law need not certify a particular time window
+
+A simple spectral boundary example prevents confusing a failed slope-response test with persistent finite-rate memory. Consider a normalized spectral probability with mass $1-w/\lambda_n$ at a fixed $D>0$ and mass $w/\lambda_n$ at $\lambda_n\to\infty$, where $w>0$ is fixed and $\tau_n\lambda_n\to0$. Its first moment is bounded, and its physical relaxation converges uniformly on bounded times to $e^{-Dt}$. The spectral representation also gives $\|S(t)Z-e^{-Dt}Z\|^2\le w/\lambda_n$ uniformly in $t\ge0$. Yet the slope at $2\tau_n$ tends to $D+w$, while the Laplace response rate tends to $D$. The current corrector at this particular shrinking time window misses a finite integrated effect of a diverging rate. This is a general positive spectral fixture, NOT a claim that such a spectrum is realized by the WP58 bilayer.
+
+Thus the slope-response gap has a precise meaning: it detects failure of the chosen physical corrector to complete current replacement. A nonzero gap does not alone prove finite-rate memory. To establish that alternative still requires a bounded-positive-rate witness or an equivalent nonconstant limiting response rate as a function of $z$. The original WP58 scientific objective remains to decide the behavior of the actual interacting material.
+
+The pedagogical distinction is now explicit. Microscopic equilibration controls discarded information in the energy-dual test; renormalization accounts for its accumulated effect; the evolution estimate specifies what successful replacement would preserve of the physical transformation law. The scalar diagnostic reduces the numerical burden of the next experiment, without replacing or simplifying the microscopic dynamics themselves. No independent certification, novelty claim or full nonlinear dynamical closure is made.
+
