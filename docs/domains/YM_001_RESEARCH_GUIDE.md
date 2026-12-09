@@ -833,6 +833,49 @@ The cubic curvature term vanishes in Maxwell, but its ensemble sign is not prove
 
 **Trust quartet:** exact skeleton RG limit, coarse spectral exclusion, Maxwell Fourier control, finite Wilson scale response and initialization, smooth commutator identity proved; six skeleton geometries, three current lifts, 64 conditional L2 comparisons, four Haar incidence and free trace checks and 32 curvature identities replayed on the candidate; actual weak-running scale response, physical spectral retention and resolved coercive RG crossover remain open; independent scrutiny required before promotion. The flow diagnostic is not itself an RG integration or a spectral gap theorem.
 
+## Actual Wilson scale response: a positive pilot and a finite-box discriminator (December 9, 2026)
+
+!!! info "Result status: exact homogeneous-field limit and exploratory ensemble data"
+    **Strongest claim:** an explicitly prescribed noncommuting homogeneous field has positive cutoff-stable excess over the periodic free nonzero-mode reference. Nine exploratory Wilson chains also exhibit positive measured excess. **Not claimed:** infrared equilibration, matched continuum trajectory, regulator-independent ensemble excess or a mass gap. **Evidence:** [protected derivation, source and raw observations](https://github.com/grandchallenge/MATHSOLVE/blob/c48fc8b3e3905d36031437e5376f254a5a1abe9a/work_packages/YM_D003_WILSON_SCALE_RESPONSE_PILOT.md).
+
+The accumulated excess is the logarithm of the ratio of the two ensemble-mean Maxwell-normalized flowed energies. A positive result is evidence of slower fractional curvature-energy decay than in the free control, not a direct spectral measurement. It is important to distinguish bulk scale evolution from periodic constant modes. The finite-volume gradient-flow literature treats zero modes separately; see [Fodor et al.](https://arxiv.org/abs/1208.1051). The free normalization used here deliberately removes harmonic modes, not the interacting constant sector.
+
+### A rigorous warning from a homogeneous non-Abelian configuration
+
+Take the three spatial link directions to be constant unit quaternions with equal angle $\theta$ about three orthogonal imaginary axes, and the fourth direction identity. With $V$ sites, the Wilson action is $6V\sin^4\theta$. The opposing staples cancel transverse force components, so the exact flow preserves this sector and obeys
+
+$$
+\frac{d\theta}{ds}=-8\sin^3\theta\cos\theta .
+$$
+
+Fix physical period $R=a\ell$, initial angle $\theta=aA$, and physical flow time $t=a^2s$. Rescaling $\sin^2\theta$ by $a^2$ gives a scalar ODE converging to $dw/dt=-16w^2$. Hence
+
+$$
+S_W(U_{t/a^2})\longrightarrow \frac{6R^4A^4}{(1+16A^2t)^2}.
+$$
+
+The free reference converges to the periodic heat trace $D_R(t)=\frac92\sum_{n\ne0}e^{-8\pi^2t|n|^2/R^2}$ on integer four-vectors. Its negative logarithmic derivative is at least $8\pi^2/R^2$. Thus the normalized action of this configuration has logarithmic derivative bounded below by
+
+$$
+\frac{8\pi^2}{R^2}-\frac{32A^2}{1+16A^2t},
+$$
+
+strictly positive for $0<AR<\pi/2$. This is a genuinely non-Abelian, regulator-independent response of a specified classical field, not an expectation over the quantum ensemble. The amplitude was imposed externally. Choosing $A=1/R$ keeps the excess unchanged at fixed fractional smoothing radius even as the curvature density tends to zero in growing boxes. This is why noncommutativity, positive running and cutoff stability in a periodic box are not by themselves evidence of quantum mass generation. The example does not assert that the Wilson ensemble is dominated by constant fields.
+
+### Exploratory measurements of the actual ensemble
+
+The implementation uses the Wilson six-staple single-link heatbath law and normalized midpoint gradient flow. The heatbath rejection scheme samples the tilted Haar marginal; a negligible small-tilt shortcut and numerical step errors are disclosed in the research record. At each resolution, two cold-start and one hot-start chain were evolved for 180 burn sweeps and ten sweeps between observations. Smoothing radii were 0.25 and 0.35 times the box period. There were 156 recorded main observations, with correlations within chains.
+
+| Lattice | Bare inverse coupling | Reference mean | Later mean | Log of ratio |
+| --- | --- | --- | --- | --- |
+| 8 to the fourth power | 2.6 | 1.346 | 1.782 | 0.281 |
+| 12 to the fourth power | 2.9 | 1.088 | 1.428 | 0.272 |
+| 16 to the fourth power | 3.0 | 1.204 | 1.905 | 0.459 |
+
+The table pools the recorded samples descriptively; it is not an equilibrium estimate. All nine individual chain ratios are positive. At the finest resolution the two cold estimates of the logarithmic ratio are 0.176 and 0.174, but the hot estimate is 0.755. Bare Schwinger-Dyson diagnostics near one do not resolve this discrepancy. Topological charge was not measured. In limited paired-configurations tests, halving the flow step changed the response by less than 0.25 percent; this does not establish a global integration error bound. The sampling discrepancy is much larger. Reference couplings were not matched; no continuum extrapolation or confidence interval is justified.
+
+**Trust quartet:** proved exact homogeneous flow and physical cutoff limit; checked 32 rational action/force identities, paired integration controls and actual sampled data; all 21 embedded raw data digests and source digest verified, nine chain summaries recomputed and two observations replayed bit-for-bit on the exact candidate; actual equilibrium, matched cutoff limit, volume control, spectral retention, coercive crossover and independent verification remain open.
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane now prioritizes a nonperturbative scale-response bound on the actual running trajectory and a resolved blocking preserving finite-energy physical states, followed by entry into an independently justified coercive regime. Thin-path Haar crossover is excluded as a sufficient mechanism by the Maxwell control. Phase correspondence and the full physical gap remain open.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. For the Wilson scale response, first match the reference coupling at successive cutoffs, control infrared equilibration across starts and autocorrelation/topology diagnostics, and increase box size at fixed physical smoothing radius rather than a fixed fraction of the box. A rigorous ensemble lower bound, physical spectral retention and genuinely coercive effective action are still required. The homogeneous-mode and Maxwell controls are mandatory. No continuum extrapolation from the unmatched pilot.
