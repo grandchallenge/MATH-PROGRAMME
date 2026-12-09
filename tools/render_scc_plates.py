@@ -492,3 +492,22 @@ p += [txt(28,649,"Each flat contains the distinguished signature.",17,MUTED),
       txt(28,676,"The remaining support points cannot be actual row signatures.",17,MUTED)]
 write("33-derivative-products","33","Common derivative-product capacity",704,
       "Schematic two sixteen-point supports intersecting at a single distinguished row. For a degree-six extension on flats of dimensions seven, eight, nine and ten through that signature, exact minimum support sizes are two, four, eight and sixteen, requiring at least one, three, seven and fifteen omitted signatures respectively.",p)
+
+# XXXIV: literal weighted substitution bounds for a shared gate pair.
+p=[txt(28,78,"One shared gate, one weighted increase",25,serif=True),
+   txt(28,105,"Original gate bits have weight one; difference bits have weight zero.",17,MUTED),
+   txt(40,149,"Formal factor",17,MUTED),
+   txt(430,149,"Before",17,MUTED,"end"),txt(590,149,"After ≤",17,MUTED,"end"),
+   txt(716,149,"Increase",17,MUTED,"end")]
+for i,(name,before,after,inc) in enumerate([("1",0,0,0),("g",1,2,1),("d",0,1,1),("gd",1,2,1)]):
+    y=165+58*i
+    p += [rect(24,y,712,50,PALE if i==3 else WHITE,RULE,3),
+          txt(45,y+32,name,24,INK,serif=True),
+          txt(430,y+32,before,23,INK,"end"),txt(590,y+32,after,23,INK,"end"),
+          txt(716,y+32,inc,23,TEAL,"end",weight="700")]
+p += [line(24,406,736,406),txt(28,443,"The joint product is the decisive identity.",22,serif=True),
+      txt(380,485,"gd = pq(A + B + AB)",28,TEAL,"middle",serif=True),
+      txt(28,527,"Eliminate the pair together: idempotence removes the extra cost.",17,MUTED),
+      txt(28,557,"After t gates, an initial weight k gives degree at most t + k.",17,MUTED)]
+write("34-paired-elimination","34","Shared derivative elimination",585,
+      "Literal weighted-degree bounds for eliminating one original gate and its translated difference. Before and after bounds for 1, g, d, gd are respectively (0,0), (1,2), (0,1), (1,2). The shared product identity ensures a maximum increase of one.",p)
