@@ -12,6 +12,10 @@ One Codex system may staff multiple non-reserved roles through distinct,
 role-scoped logical audit passes. Identity, session, account, or generic human
 approval multiplication is not intrinsically required.
 
+## Mathematical discovery methodology
+
+Use [Structural Proof-Seeking (SPS)](docs/research/structural_proof_seeking.md) as the canonical mathematical discovery methodology. The [research agent companion](docs/research/sps_agent_companion.md) and [human discovery guide](docs/research/sps_discovery_guide.md) teach the generative instruments, worked examples, evidence and limits. Apply them to the authorized mathematical target; they add no mandatory stage, return format, authority or certification route.
+
 ## GCL Project #2 pickup eligibility — do not confuse Status with AVAILABLE
 
 **Binding worker-selection rule:** The Project #2 **AVAILABLE saved view** is named
