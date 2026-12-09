@@ -1847,3 +1847,40 @@ $$
 Both augmentation leading ideals are the unit ideal, rather than merely having matching height-one valuations. This comparison does not assert that a particular normalized Kato class maps to $F_E$ under the actual Coleman map. Nor does it identify the intrinsic square Bockstein with the real regulator. In the coordinate $U=5^{s-1}-1$ the derivative has an extra factor $\log 5$, of valuation two, and the ordinary Euler factor above has valuation four. These cannot be discarded from a specified height or leading-term normalization.
 
 **Research evidence:** [exact local lattice and algebraic augmentation](https://github.com/grandchallenge/MATHSOLVE/blob/cc3cfa5952ffdd0c299db734aa33033a7f299075/work_packages/BSD_R5_CW_P2_CURVE/24_53A1_EXACT_LOCAL_LATTICE_AND_AUGMENTATION.md), [direct analytic measure proof](https://github.com/grandchallenge/MATHSOLVE/blob/c3c54f3e1e5c1e7bb013cba082b01f059de50504/work_packages/BSD_R5_CW_P2_CURVE/25_53A1_DIRECT_ANALYTIC_MEASURE_AND_LEADING_IDEAL.md). The actual Kato/Coleman source decision and the classical complex BSD leading-term comparison remain separate. No novelty, general BSD proof or certification is claimed.
+
+
+## 29. Exact classical leading quotient for 53a1
+
+**Plain language.** For this particular curve, we can avoid equating two different height functions. A classical theorem makes the real leading quotient the square of an integer. Rigorous bounds then show that the integer has absolute value one. This determines the real quotient exactly, rather than approximately.
+
+**Arithmetic mechanism.** Choose the auxiliary field $K=\mathbb Q(\sqrt{-7})$. Both bad/ordinary primes of interest, 53 and 2, split. The actual degree-two Fricke quotient of $X_0(53)$ is the curve $E:y^2+xy+y=x^3-x^2$. Its optimality follows from the absence of a rational 2-isogeny, and the semistable Manin theorem gives differential scalar one. The primitive imaginary period projections have step $b/2$, where $b$ is the primitive imaginary eigenperiod. The exact minus modular-symbol values at the six nonzero residues modulo seven are $(-1,-1,0,0,1,1)$ up to simultaneous sign. Their quadratic sum has absolute value four, so the primitive twist central value has absolute value $2b/\sqrt7$. The twist has one real component and minimal-model correction one, hence its whole-real period is $b/\sqrt7$.
+
+The rank-zero theorem for the nonvanishing twist, and the odd torsion descent over $K$, show that the free Mordell-Weil lattice over $K$ is the same as over $\mathbb Q$. The companion proof establishes that $P=(0,0)$ generates the rational free lattice globally. Write the conductor-one Heegner trace as $mP+T$ with $T$ torsion. In the classical Gross-Zagier formula, the height over $K$ is $2m^2\mathrm{Reg}_E$. Retaining the area identity $A_E=\Omega_E b/2$, the exact Manin scalar, the modular degree and the primitive twist factor yields
+
+$$
+\frac{L'(E,1)}{\Omega_E\mathrm{Reg}_E}=m^2.
+$$
+
+The positive derivative also fixes the sign of the twist value.
+
+**Proof certificate.** Exact duplication and Bezout identities bound the canonical height; finite enumeration excludes a proper division of $P$. A real integral gives the period lower bound, and the split Mellin integral with a rigorous exponential tail bounds the derivative. The resulting rational inequalities are
+
+$$
+\mathrm{Reg}_E>\frac{31}{384},\qquad
+\Omega_E>\frac{15}{4},\qquad
+0<L'(E,1)<\frac{6274508443}{6056250000}.
+$$
+
+Consequently the normalized quotient lies strictly between zero and four. The nonzero integer square is therefore one, proving $L'(E,1)=\Omega_E\mathrm{Reg}_E$. Combined with Section 28 and the previously established vanishing of the 2-primary Tate-Shafarevich group, trivial rational torsion and $c_{53}=1$, this supplies the fixed-curve classical 2-primary BSD equality.
+
+The exact comparison of leading ideals in the primitive coordinate $U=[5]-1$ is
+
+$$
+(F'_E(0))\mathbb Z_2
+=\left(\frac{L'(E,1)}{\Omega_E\mathrm{Reg}_E}\right)\mathbb Z_2
+=\mathbb Z_2.
+$$
+
+Changing to $U=5^{s-1}-1$ adds the derivative factor $\log 5$, of valuation two. The ordinary Euler factor $(1-\alpha^{-1})^2$ has valuation four. Removing it from the derivative in the latter coordinate gives valuation minus two, not zero. Thus this result compares the correctly normalized ideals without asserting equality of real and 2-adic heights.
+
+**Scope and evidence.** [CURVE-77–80 proof and replay](https://github.com/grandchallenge/MATHSOLVE/pull/1560) give the precise source dependencies, the exact finite certificate and the fixed-curve admission record. The arithmetic replay passed. This is a direct real bridge for 53a1, not a uniform bridge theorem, a resolution of odd-primary Tate-Shafarevich groups, an actual Kato/Coleman source verdict, or independent certification. The broader BSD campaign remains open.
