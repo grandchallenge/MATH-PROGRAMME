@@ -2374,7 +2374,7 @@ Choose $\lambda$ large enough after the other parameters so both vanish along th
 
 This blocks a stock-free common-budget charge per half-crossing in the actual equation. It does not block an estimate that pays for the prepared initial coherent stock, and does not give repeated crossings within one solution or disprove A2. The next question is whether a depleted reservoir of coherent interference can be rebuilt repeatedly in actual evolution, and what physical resource replenishment consumes.
 
-**Support:** exact nonlinear triangular evolution, controlled finite-energy whole-space realization, optimized strict-high half-crossing with vanishing common charges; [L5-63 mathematical argument](https://github.com/grandchallenge/MATHSOLVE/pull/1548). No independent certification.
+**Support:** exact nonlinear triangular evolution, controlled finite-energy whole-space realization, optimized strict-high half-crossing with vanishing common charges; [Protected L5-63](https://github.com/grandchallenge/MATHSOLVE/blob/b79bc605e312c0680eb3c9971839aae66e40b8d3/work_packages/NS_CI_R014_A2_L5_63_C2_ACTUAL_COHERENT_HALF_CROSSING.md). No independent certification.
 
 
 ## 23. What would count as success?
