@@ -120,6 +120,7 @@ class MathematicalMarkdownGateTests(unittest.TestCase):
             r"\begin{aligned} a&=b\\ c&=d\end{aligned}",
             r"\begin{matrix}a&\begin{matrix}b\end{matrix}\end{matrix}",
             r"\verb|{literal}|",
+            r"\frac{\verb|{|}{2}",
             r"\text{100\%}",
             r"\newcommand{\myop}{x}\myop",
         )
