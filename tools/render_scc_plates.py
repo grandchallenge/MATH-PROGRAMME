@@ -511,3 +511,23 @@ p += [line(24,406,736,406),txt(28,443,"The joint product is the decisive identit
       txt(28,557,"After t gates, an initial weight k gives degree at most t + k.",17,MUTED)]
 write("34-paired-elimination","34","Shared derivative elimination",585,
       "Literal weighted-degree bounds for eliminating one original gate and its translated difference. Before and after bounds for 1, g, d, gd are respectively (0,0), (1,2), (0,1), (1,2). The shared product identity ensures a maximum increase of one.",p)
+
+# XXXV: actual degree-three row expansion; schematic hidden quotient.
+p=[txt(28,78,"Three acquisitions, two hidden directions",25,serif=True),
+   txt(28,105,"Order three: g₁ = a₁₁C₁, g₂ = a₁₂C₂, g₃ = a₁₃C₃.",18,MUTED)]
+for i,lab in enumerate(["g₁","g₂","g₃"]):
+    x=28+236*i
+    p += [rect(x,132,222,51,WHITE,RULE,4),txt(x+111,163,lab,25,INK,"middle",serif=True)]
+    p += [line(x+111,183,x+111,225,TEAL,1.7,True)]
+for i,lab in enumerate(["p","q","p + q"]):
+    x=28+236*i
+    p += [rect(x,225,222,55,PALE,TEAL,4),txt(x+111,259,lab,25,TEAL,"middle",serif=True)]
+p += [txt(380,313,"Hidden quotient: dimension 2",23,INK,"middle",serif=True),
+      txt(380,343,"Every proper subset remains independent.",18,MUTED,"middle"),
+      line(24,366,736,366),rect(28,385,704,84,WARM,GOLD,4),
+      txt(380,416,"g₁ + g₂ + g₃ = determinant",25,INK,"middle",serif=True),
+      txt(380,447,"p + q + (p + q) = 0",24,GOLD,"middle",serif=True),
+      txt(28,505,"Two controls: indicator degree 2 < 3; no visible collapse.",17,INK),
+      txt(28,536,"All three controls: degree 3; the determinant can collapse.",17,INK),
+      txt(28,570,"Cofactor acquisition is not included in the top-layer count.",17,MUTED)]
+write("35-control-coalitions","35","Compatible cancellation coalitions",596,"Exact order-three row-expansion quotient relations. Three independent top-degree products have images p,q,p+q. Every pair is independent, while the full sum is determinant, so the images cancel. The cofactor costs are not included.",p)

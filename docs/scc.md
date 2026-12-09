@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 21 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 22 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -1961,6 +1961,65 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/ecf3
 The next obligation is to enforce the common translation family and its transcript fibres on nonaffine maps, rather than add degree-only constraints that the explicit calibration already satisfies. The unrestricted five-versus-six interval remains open.
 
 
+## VII-X. Determinant: compatible cancellation coalitions
+
+**Research continuation, 9 December 2026.** The [collective cancellation theorem](https://github.com/grandchallenge/MATHSOLVE/blob/main/research/SCC-001/DETERMINANT_COLLECTIVE_CANCELLATION.md) bounds shared multipliers. We now allow different multipliers, while retaining the same hidden quotient and actual chronological gate dependencies.
+
+### One quotient for every control
+
+Let $\mathcal M$ be the span of all square minors, including the constant. Let $P$ be the polynomials of degree less than $k$, for $2\leq k\leq m$. For an actual available space $V$ define
+
+$$
+E=V/(V\cap P),\quad
+T=(V\cap(\mathcal M+P))/(V\cap P),\quad H=E/T.
+$$
+
+Write $D_k=\dim E$ and $h_k=\dim H$. The quotient $H$ records independent high-degree directions not explained by minor geometry. At the top cutoff $k=m$, a completed determinant circuit satisfies $D_m=h_m+1$, since the only minor of order $m$ is determinant.
+
+For a nonempty fibre $F$ let $K_F$ be the subspace of classes in $E$ whose representatives agree on $F$ with a polynomial of degree less than $k$. These are the directions that collapse at this degree threshold. If the indicator $1_F$ has degree less than $k$, then $K_F\cap T=0$.
+
+Indeed a nonzero member of that intersection would have a leading minor combination of degree $d\geq k$. By the preceding leading-symbol injectivity theorem, multiplying it by the nonzero indicator of degree $e<k$ produces degree $d+e$. Its supposed low-degree representative would instead produce degree at most $k-1+e$. The two products agree pointwise everywhere, a contradiction.
+
+Now take any family of fibres with nonempty common intersection $F$ and $\deg(1_F)<k$. Each individual collapse space maps into $K_F$. Thus
+
+$$
+\boxed{\dim\left(\sum_i K_{F_i}\right)\leq h_k.}
+$$
+
+More precisely, projection to the same $H$ is injective on the sum. Independent collapsed directions from distinct controls cannot share hidden directions unless the actual available classes already overlap. This is a collective charge, not a sum of independently fitted selector bounds.
+
+### Charge actual chronological acquisitions
+
+Call the gate $g_i=u_i v_i$ a filtered innovation if its class is new modulo $P$ and all earlier available functions. These gates number exactly $D_k$ in the completed history. Choose any collection of them with controlling operands $q_i$ in a common bank; write the other operands as $w_i$. Choose one common input $z$. The available functions
+
+$$
+c_i=g_i+q_i(z)w_i
+$$
+
+vanish on their respective control fibres. Their classes remain independent, because replacing a gate by itself plus an earlier function is triangular. If the common fibre has indicator degree less than $k$, their number is at most $h_k$.
+
+The indicator degree is at most the sum of degrees of a basis of the common controls modulo constants. Reusing a control incurs no additional weight. If $A_b$ filtered innovations have an operand of degree at most $b$, with $1\leq b<k$, then
+
+$$
+h_k\geq\min\left(A_b,\left\lfloor\frac{k-1}{b}\right\rfloor\right).
+$$
+
+For a completed determinant history, $T$ is nonzero. Thus not all filtered innovations can be covered by controls with joint fibre indicator degree less than $k$. At $k=m$, if every top-degree innovation has an affine operand, necessarily $h_m\geq m-1$ and $D_m\geq m$. The operand hypothesis is essential.
+
+### The exact boundary: determinant itself cancels the last direction
+
+Compute first-row cofactors $C_j$ by any direct monomial construction using only the other rows, so all intermediate degrees are at most $m-1$. Then introduce the $m$ products $g_j=a_{1j}C_j$. They are independent at degree $m$, with disjoint matching supports; their sum is determinant. It follows that $D_m=m$ but $h_m=m-1$. Every proper subset of the products remains independent in the hidden quotient; the full set has one relation. The full row-zero fibre has indicator degree exactly $m$. This is where the strict degree condition ceases to apply.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/35-control-coalitions.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/35-control-coalitions.svg" alt="Exact three-by-three determinant row expansion: three independent cubic product classes have hidden images p, q, p plus q. Every pair has hidden rank two; all three sum to zero in the hidden quotient, leaving determinant as the visible cubic direction. The cofactor computations are not counted in the displayed top-layer rank."></a>
+  <figcaption><strong>Plate XXXV.</strong> Exact quotient relations for order three, with a schematic drawing of the three nonzero vectors in a two-dimensional binary space. The pairwise controls have joint indicator degree two; the full row-zero control has degree three. The lower-degree cofactor acquisition remains outside this charge.</figcaption>
+</figure>
+
+The example attains the conditional top-degree bound and falsifies the unrestricted addition of separate selector charges. It does not bound the total cost of acquiring cofactors. Nor does it force every determinant history to use the row-expansion realization. The [technical proof](https://github.com/grandchallenge/MATHSOLVE/blob/main/research/SCC-001/DETERMINANT_CONTROL_COALITIONS.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/main/research/SCC-001/determinant_control_coalitions_replay.py) establish the common quotient law and test 84 histories, 840 compatible coalitions (141 with multiple controls), 1,677 collapse basis directions, 534 controlled innovations, and every nonempty row subset at orders two and three.
+
+**Next obligation:** couple the work of acquiring the lower-degree operands to the final cancellation, in the same actual history, without insisting on materialized cofactors. The new overlap law is exact but does not improve the unconditional determinant lower bound. Independent adjudication, formal certification and novelty assessment remain open.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -1993,6 +2052,7 @@ The next obligation is to enforce the common translation family and its transcri
 | Determinant joint continuation incidence | Author proof; exact regression | Conditional private charge; one linear bank passes all row-cut signature tests |
 | Common derivative-product degree | Author proof; complete finite five-gate census | All feedback ranks: affine row images and near-affine distinguished-row flats excluded |
 | All-budget derivative transcript conservation | Author proof; exact regression | Sharp paired elimination and dyadic fibre law; nonaffine degree relaxation insufficient |
+| Compatible control coalitions | Author proof; exact regression | Joint filtered collapse capacity; sharp top-degree cancellation; lower-degree acquisition open |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
@@ -2003,7 +2063,7 @@ These are bounded exact truth-table regressions, not formal proofs of the univer
 
 Start with Plates I and II; reconstruct the four-variable histogram in Plate III by listing the sixteen square-free monomials. Then verify the identity in Plate V and test what changes if the extra variables in Plate VII cease to be independent. A contributor can replay the exact finite fixtures with Node.js, without installing third-party packages.
 
-The canonical determinant benchmark now requires a necessary joint nonlinear-kernel realization bound, rather than counting continuation distinctions across cuts. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
+The canonical determinant benchmark now requires coupling lower-degree operand acquisition to the terminal cancellation within one actual history, rather than counting independently revealed continuations or controls. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
 
 !!! info "Research surface authority"
     **LIVE:** [SCC-001 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309).
