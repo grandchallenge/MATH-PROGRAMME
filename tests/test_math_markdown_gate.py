@@ -90,5 +90,60 @@ class MathematicalMarkdownGateTests(unittest.TestCase):
         self.assertEqual([], issues("# Ordinary prose\n\nNothing special.\n"))
 
 
+
+    def test_tex_body_rejects_balanced_markdown_with_invalid_tex(self):
+        cases = {
+            r"$\frac{1}{$": "tex-unclosed-brace",
+            r"$x}$": "tex-unmatched-closing-brace",
+            r"$\frac{1}$": "tex-missing-macro-argument",
+            r"$\binom{n}$": "tex-missing-macro-argument",
+            r"$\begin{matrix}x\end{cases}$": "tex-mismatched-environment",
+            r"$\begin{matrix}x$": "tex-unclosed-environment",
+            r"$\end{matrix}$": "tex-mismatched-environment",
+            r"$\begin matrix$": "tex-malformed-environment-name",
+            r"$\left(x$": "tex-unclosed-left",
+            r"$x\right)$": "tex-unmatched-right",
+            r"$\verb|abc$": "tex-unclosed-verbatim",
+        }
+        for text, kind in cases.items():
+            with self.subTest(text=text):
+                self.assertIn(kind, self.kinds(text))
+
+    def test_tex_body_positive_controls(self):
+        expressions = (
+            r"\frac{a+b}{c}",
+            r"\frac12",
+            r"\frac{\alpha}{\beta}",
+            r"\{x\mid x\in A\}",
+            r"\left.\frac{a}{b}\right|_0^1",
+            r"\left(\left[x\right]\right)",
+            r"\begin{aligned} a&=b\\ c&=d\end{aligned}",
+            r"\begin{matrix}a&\begin{matrix}b\end{matrix}\end{matrix}",
+            r"\verb|{literal}|",
+            r"\text{100\%}",
+            r"\newcommand{\myop}{x}\myop",
+        )
+        for expression in expressions:
+            with self.subTest(expression=expression):
+                self.assertEqual([], issues("$" + expression + "$"))
+
+    def test_multiline_tex_environment_and_comment(self):
+        good = "\n$\n" + r"\begin{aligned}" + "\n" + r"x&=\frac{1}{2} % } ignored" + "\n" + r"\end{aligned}" + "\n$\n"
+        self.assertEqual([], issues(good))
+        bad = good.replace(r"\end{aligned}", r"\end{matrix}")
+        self.assertIn("tex-mismatched-environment", self.kinds(bad))
+
+    def test_tex_error_identity_not_truncated(self):
+        old = "$" + "x" * 240 + r"\frac{1}{$"
+        new = "$" + "x" * 240 + r"\frac{2}{$"
+        self.assertEqual([], newly_introduced(old, old))
+        self.assertIn("tex-unclosed-brace", {x[0] for x in newly_introduced(old, new)})
+        self.assertEqual([], newly_introduced(old, "$x$"))
+
+    def test_tex_body_literal_code_remains_excluded(self):
+        self.assertEqual([], issues("Example: " + chr(96) + r"$\frac{1}{$" + chr(96)))
+        self.assertEqual([], issues("~~~tex\n" + r"\begin{matrix}" + "\n~~~\n"))
+
+
 if __name__ == "__main__":
     unittest.main()
