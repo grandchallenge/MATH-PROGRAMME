@@ -7,7 +7,7 @@ hide:
 
 !!! info "Research surface authority"
     **LIVE:** [HC-001 tracker #65](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65).  
-    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/8664e367c413f990abaa8c388505a04f79994c32/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
+    **AUTHORITY:** [Master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_03_HODGE_CONJECTURE_MASTER_PLAN.md); [protected post-WP00 theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/2627472be5d3fa05696a5e0ac412f96bbb0e67ad/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json).  
     **EXPOSITION:** this guide explains the admitted internal research and its limitations. It is not a certification or claim of a new Hodge case.
 
 ## 1. Status and reader orientation
@@ -16,11 +16,11 @@ hide:
 | --- | --- |
 | General rational Hodge conjecture | Open |
 | Restricted research target | HC-R021-A8-CM4-C2: Hodge-generic codimension-two classes in a specified degree-four CM/Weil abelian-eightfold deformation component |
-| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test and L023 evaluates it: rank 22 for the general-position Serre family. L024 constructs a different intrinsic monad; L025 proves the incident-residue obstruction for the stated split monad family. L026/L027 identify the coupled residue criterion. L028 realizes it on a split geometric control; L029 excludes a stable ambient-restriction mechanism under stated hypotheses. L030–L032 give a relational extension calculus, an actual intrinsic single-direction control on genuine RM with nonzero conormal boundary, and the two-level line-family obstruction. L033 forces the reverse morphisms into a trace radical, and L034 realizes the exact target character at the prescribed parameter using nonsplit simple graded constituents, but excludes every nonzero contracted Hamiltonian direction in that family. L035/L036 realize actual compatible nonzero radical maps, including at the exact target character, but prove that their common two-step factorization prevents simultaneous partial operators. L037/L038 reduce arbitrary ordered normal-line towers to an exact finite operator algebra and exclude two independent Hamiltonian directions at every depth. L039/L040 test genuinely non-scalar cotangent and tangent graded bundles; invariant generators and the exterior cup relation exclude the specified extensions, including arbitrary multiplicities in the cotangent–tangent orientation. L041 establishes a constant-rank paired Hamiltonian category; L042 excludes a concrete nonambient quotient-data modification; L043 realizes an actual simple nonsplit two-operator object with zero positive-degree Chern character. L044/L045 realize an actual simple paired object with nonzero second Chern character and the exact secant character on an irrational RM product comparison, not the fixed Jacobian; ordinary line-summand obstructions remain. L046–L048 conditionally exclude all two-level split-line extensions with the positive target discriminant, and derive an exact first-jet criterion for non-horizontal divisor elementary transforms. L049 realizes actual higher-rank quotient data with the full joint cup image on genuine RM; L050 proves the independent quotient-residue trace obstruction for that ambient syzygy family. L051 derives the joint residue annihilator law and stronger ambient syzygy exclusion; L052 realizes both necessary matrix cup equations for one direction on actual rank-four quotient data; L053 proves a generic geometric generator threshold for fixed extended quotient geometry. L054 constructs nonsplit common-annihilator geometry but excludes its joint generator pairing; L055 realizes both actual projective operators and the exact polar first jets on an intrinsic rank-two determinantal pencil with zero discriminant; L056 gives the full target fiber class, necessary Hodge index bound and an exact-character auxiliary-ray pencil. The two controls are distinct. |
-| Support class | Internal Solve geometric proofs L012–L056, with exact finite arithmetic companions; not MATHCERT-certified |
+| Strongest current result | An actual indecomposable rank-two bundle on a smooth divisor in the genus-four source; its secant Chern character is correct on a squareclass-preserving auxiliary ray, and six of eight ordinary/mixed obstruction directions vanish. L020 identifies nonsimplicity, L021 provides a rational isogeny bridge, and L022 isolates an object-specific mixed test and L023 evaluates it: rank 22 for the general-position Serre family. L024 constructs a different intrinsic monad; L025 proves the incident-residue obstruction for the stated split monad family. L026/L027 identify the coupled residue criterion. L028 realizes it on a split geometric control; L029 excludes a stable ambient-restriction mechanism under stated hypotheses. L030–L032 give a relational extension calculus, an actual intrinsic single-direction control on genuine RM with nonzero conormal boundary, and the two-level line-family obstruction. L033 forces the reverse morphisms into a trace radical, and L034 realizes the exact target character at the prescribed parameter using nonsplit simple graded constituents, but excludes every nonzero contracted Hamiltonian direction in that family. L035/L036 realize actual compatible nonzero radical maps, including at the exact target character, but prove that their common two-step factorization prevents simultaneous partial operators. L037/L038 reduce arbitrary ordered normal-line towers to an exact finite operator algebra and exclude two independent Hamiltonian directions at every depth. L039/L040 test genuinely non-scalar cotangent and tangent graded bundles; invariant generators and the exterior cup relation exclude the specified extensions, including arbitrary multiplicities in the cotangent–tangent orientation. L041 establishes a constant-rank paired Hamiltonian category; L042 excludes a concrete nonambient quotient-data modification; L043 realizes an actual simple nonsplit two-operator object with zero positive-degree Chern character. L044/L045 realize an actual simple paired object with nonzero second Chern character and the exact secant character on an irrational RM product comparison, not the fixed Jacobian; ordinary line-summand obstructions remain. L046–L048 conditionally exclude all two-level split-line extensions with the positive target discriminant, and derive an exact first-jet criterion for non-horizontal divisor elementary transforms. L049 realizes actual higher-rank quotient data with the full joint cup image on genuine RM; L050 proves the independent quotient-residue trace obstruction for that ambient syzygy family. L051 derives the joint residue annihilator law and stronger ambient syzygy exclusion; L052 realizes both necessary matrix cup equations for one direction on actual rank-four quotient data; L053 proves a generic geometric generator threshold for fixed extended quotient geometry. L054 constructs nonsplit common-annihilator geometry but excludes its joint generator pairing; L055 realizes both actual projective operators and the exact polar first jets on an intrinsic rank-two determinantal pencil with zero discriminant; L056 gives the full target fiber class, necessary Hodge index bound and an exact-character auxiliary-ray pencil. The two controls are distinct. L057–L059 identify the intrinsic relative-cohomology obstruction, exact global-lifting dual obstruction and determinant-preserving final jet map on a fixed pencil. |
+| Support class | Internal Solve geometric proofs L012–L059, with exact finite arithmetic companions; not MATHCERT-certified |
 | Not claimed | Both mixed vanishing relations, rank 20, integral marked-moduli identification, all-orders transport, or a new Hodge case |
 | Foundation | Classical complex projective algebraic geometry, characteristic zero, rational cohomology; actual cycles and locally free sheaves |
-| First executable step | Construct one special intrinsic pencil with the required full fiber class and both actual polar first-jet solutions; test all eight characteristic relations. Keep earlier conditional hypotheses explicit |
+| First executable step | Construct or vary a target-class intrinsic pencil; test both displacement annihilations and both final jet cosets on the same object, then all eight characteristic relations |
 
 ## Reader entry and prerequisites
 
@@ -1256,6 +1256,105 @@ We thus have an actual intrinsic pencil with both operators and zero discriminan
 
 The [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/8664e367c413f990abaa8c388505a04f79994c32/work_packages/HC_R021_P4_INTRINSIC_PENCIL_REPLAY.py) checks the exterior annihilator, normalized Chern formulas, block coefficients and thirty-six exact bound fixtures. The continuum arguments establish existence of the stated controls separately. No new Hodge case, target pair or independent certification follows.
 
+### Intrinsic pencil obstruction spaces and determinant-preserving jets (L057–L059)
+
+A useful next step is not to make the canonical multiplication map surjective. We need its image to contain just the two Hamiltonian normal displacements of the special divisor. The intrinsic cohomology of its fiber curves specifies exactly which linear tests matter.
+
+**The pointwise residue test (L057).** Write $K=K_Z=L(B)|_Z$ and let $q=(q_1,q_2)$ generate the pencil line $Q=p^*\mathcal O_{\mathbb P^1}(1)$. The basepoint-free pencil sequence, tensored by the canonical line, is
+
+$$
+0\to KQ^{-2}\to (KQ^{-1})^{\oplus2}
+\xrightarrow{\mu_Q} K\to0.
+$$
+
+The pointwise residue identity is $qs=-\sigma$ for a column of correction sections $s$ in the middle term. Thus the displacement $\sigma$ must lie in the image of the induced map on sections. Serre duality identifies the dual cokernel with the canonical subspace
+
+$$
+\mathcal W_p=\ker\bigl[H^2(Z,\mathcal O_Z)
+\xrightarrow{(q_1,q_2)}H^2(Z,Q)^{\oplus2}\bigr].
+$$
+
+Equivalently this is the connecting image from $H^1(Z,Q^2)$ in the pencil sequence with terms $\mathcal O_Z,Q^{\oplus2},Q^2$. Both pointwise residues exist exactly when both displacements annihilate this same subspace under Serre duality.
+
+For sufficiently positive determinant presentations of a fixed normalized rank-two bundle $G$, the subspace has an explicit relative interpretation. Write $V=G\otimes A^{-1}$, with $A=mD|_Y$, and let $M:V\to\mathcal O_Y^2$ give the pencil. The graph of $p$ in $Y\times\mathbb P^1$ is the zero locus of $qM$, a section of $V^*\boxtimes\mathcal O(1)$. The local diagonal form of the matrix identifies the graph scheme-theoretically. Its Koszul resolution is
+
+$$
+0\to\mathcal O_Y(-2A)\boxtimes\mathcal O(-2)
+\to V\boxtimes\mathcal O(-1)\to\mathcal O
+\to\mathcal O_{\mathrm{graph}}\to0.
+$$
+
+Every fiber is a Cartier curve on the smooth surface, and the map is flat over the curve base. For large $A$, the negative bundle terms have vanishing cohomology below degree three by duality and Serre vanishing. The fiber Koszul sequence gives $H^0(\mathcal O_F)=\mathbb C$ even for nonreduced fibers. Consequently $p_*\mathcal O_Z=\mathcal O$ and $\mathcal E=R^1p_*\mathcal O_Z$ is locally free by base change.
+
+Apply relative hypercohomology to the graph resolution. In total degree one the ambient term $W\otimes\mathcal O$, with $W=H^1(Y,\mathcal O_Y)$ of dimension four, survives. The other term is a surviving kernel inside $H^3(Y,\mathcal O_Y(-2A))\otimes\mathcal O(-2)$. Hence there is an exact sequence with subbundle $W\otimes\mathcal O$ and quotient embedding in a sum of $\mathcal O(-2)$. The splitting theorem for vector bundles on the projective line and vanishing of the relevant extension groups give
+
+$$
+\mathcal E\simeq \mathcal O^{\oplus4}\oplus
+\bigoplus_{a\ge2}\mathcal O(-a)^{\oplus n_a}.
+$$
+
+Leray identifies $H^2(Z,\mathcal O_Z)$ with $H^1(\mathbb P^1,\mathcal E)$. The common kernel of multiplication by the two base coordinates is exactly the contribution of the summands of degree minus two: those one-dimensional first cohomology groups are killed by both coordinates, while for lower degrees the dual polynomial multiplication by the two coordinates spans every polynomial of the required degree. Thus $\dim\mathcal W_p=n_2$. The obstruction subspace is canonical even though the splitting is not.
+
+There is a growing lower bound. Write $C=c_2(G)$, $g$ for the arithmetic fiber genus and $p_g=h^2(\mathcal O_Z)$. Adjunction and Riemann–Roch give
+
+$$
+\begin{aligned}
+g&=1+\tfrac12\int_Y(S+2A)(A^2+C),\\
+p_g&=3+\int_Y(4A^3/3+SA^2+S^2A/3).
+\end{aligned}
+$$
+
+Indeed the ample restriction sequence gives $p_g=6+h^0(L(2A))-h^0(L)$, and $h^0(L)=k^4+3$. The tangent Chern classes of $Y$ are $c_1=-S,c_2=S^2$. The splitting yields $g-4=\sum n_a$ and $p_g=\sum(a-1)n_a$, so
+
+$$
+n_2\ge 2(g-4)-p_g
+=\int_Y(2A^3/3-S^2A/3+(S+2A)C)-9.
+$$
+
+This grows cubically with $m$ for fixed $G$. Even the known zero-discriminant pencil with actual operators has a large multiplication cokernel for sufficiently positive presentation. Its displacements annihilate that space; the multiplication map is not surjective. Dimension alone cannot decide the two specified displacement tests.
+
+**Global polar lifting (L058).** Let $\mathcal H=H^0(KQ^{-1})^{\oplus2}$. For $s\in\mathcal H$, define the trace-free residue candidate $\gamma(s)=sq-(qs)I_2/2$. Write $\beta(s)=\partial\gamma(s)$ for the entrywise boundary in the restriction sequence from $L(B)$ to $K_Z$. The displacement admits a globally liftable residue exactly when $-\sigma\in\mu_Q(\ker\beta)$. The Serre transpose of $\beta$, using the matrix trace pairing, sends an ambient trace-free matrix $A_0$ in $\mathfrak{sl}_2\otimes H^2(Y,\mathcal O_Y)$ to $q(A_0|_Z)$, up to the common connecting sign. The transpose of multiplication sends $x$ to $qx$. Thus the exact enlarged obstruction space is
+
+$$
+\mathcal W_p^{\mathrm{lift}}=
+\{x\in H^2(Z,\mathcal O_Z):qx=q(A_0|_Z)
+\text{ for some } A_0\in\mathfrak{sl}_2\otimes H^2(Y,\mathcal O_Y)\}.
+$$
+
+It contains $\mathcal W_p$, with at most eighteen additional dimensions, since $h^2(\mathcal O_Y)=6$. Both displacements must annihilate this same enlarged space. The test is necessary and sufficient for globally liftable residues, not yet for actual operators.
+
+Equivalently choose a pointwise solution and vary it by $\kappa w$ where $\kappa=(-q_2,q_1)^{\mathsf t}$ and $w\in H^0(KQ^{-2})$. The dual adjustment test is the kernel of the map from ambient trace-free cohomology matrices to $H^2(Q^2)$ given by $A_0\mapsto q(A_0|_Z)\kappa$. This is multiplication by quadratic base sections on the actual ambient restriction in relative cohomology. Summands of degree minus two or minus three do not contribute to $H^1(\mathcal E(2))$; lower degrees can contribute. The ambient restriction data, not just multiplicities, must be retained.
+
+**The final jet correction (L059).** After a global residue lift, the only possible remaining pole in the transformed rank-two frame is the upper-right entry. Its residue is a section of $Q^2L|_Z$, using the restricted sequence
+
+$$
+0\to Q(-B)\to V|_Z\to Q^{-1}\to0.
+$$
+
+What freedom remains to remove that pole? The answer is exactly the determinant-preserving infinitesimal variations of the inclusion matrix. Define $\mathcal T$ by
+
+$$
+0\to\mathcal T\to\mathrm{Hom}(V,\mathcal O_Y^2)\otimes L
+\xrightarrow{\det'} L(B)\to0,
+$$
+
+where $\det'(N)=\mathrm{tr}(\mathrm{adj}(M)N)$. The map is surjective as a sheaf map because $M$ has rank at least one everywhere. In the adapted local frame $M=\mathrm{diag}(z,1)$, the homogeneous residue corrections have form
+
+$$
+N M^{-1}=\begin{pmatrix}a&b\\c/z&-a\end{pmatrix}.
+$$
+
+The transformed matrix has upper-right entry $b/z$. Thus the first-jet defect of the correction is $b$ modulo $z$, intrinsically the map from $Q^{-1}$ to $QL$ induced by $qN$ on the restriction of $V$. This proves the exact sequence
+
+$$
+0\to\mathrm{End}_0(V)\otimes L\to\mathcal T
+\xrightarrow{\mathrm{jet}}j_*(Q^2L|_Z)\to0.
+$$
+
+Given any globally lifted residue, its remaining defect $\tau$ has a canonical coset modulo the image of the global sections of $\mathcal T$. That coset vanishes exactly when the projective operator exists. The two symbols are tested on the same pencil, without imposing integrability.
+
+These are three separate tests: intrinsic pointwise residue, ambient global lifting, and actual first-jet correction. The zero-discriminant control passes because its operators are already known. No new evaluation of the auxiliary-ray exact-character pencil or new simultaneous nonzero-character operator pair is claimed. The full mixed failure of the earlier tested Serre sheaf does not by itself determine these contracted obstructions. The [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/2627472be5d3fa05696a5e0ac412f96bbb0e67ad/work_packages/HC_R021_P4_PENCIL_OBSTRUCTION_REPLAY.py) verifies the polynomial multiplication, arithmetic formulas and local matrix identities; the continuum proofs are separate. Seek a new or varied exact-character pencil for which both displacements annihilate the enlarged subspace and both final jet cosets vanish, then test all eight characteristic relations on that object.
+
 ```text
 HC-R021: algebraic Weil component on the chosen deformation family
   -> Markman source and nonzero Weil projection           imported
@@ -1300,6 +1399,9 @@ HC-R021: algebraic Weil component on the chosen deformation family
   -> L054: actual intrinsic common-annihilator geometry Solve
   -> L055: actual paired intrinsic determinantal pencil Solve
   -> L056: exact fiber-class target and auxiliary pencil Solve
+  -> L057: intrinsic pencil relative obstruction space Solve
+  -> L058: dual global polar-lifting obstruction       Solve
+  -> L059: determinant-preserving final jet map         Solve
   -> simultaneous fixed-source target / Route G            OPEN
   -> all-orders transport or an adequate alternative      OPEN
   -> algebraic Weil class on the target component         OPEN
@@ -1315,7 +1417,7 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 
 | Debt | Completion test |
 | --- | --- |
-| A3-MIX | L054–L056 provide intrinsic annihilators, an actual paired zero-discriminant pencil, exact fiber-class reduction and auxiliary-ray character pencil. Join both actual polar first jets and the exact character on one object; test all eight relations |
+| A3-MIX | L057–L059 give exact relative-cohomology and global-lift annihilator tests plus determinant-preserving jet correction. Evaluate on one target-class pencil, then all eight relations |
 | A3-SIMPLE | Negative for the constructed family by L020; supply a substitute only if the applicable transport theorem requires simplicity |
 | A3-CM-MARK | Pointwise rational comparison supplied by L021; integral marking and global family coverage not claimed |
 | A2 | Establish the all-orders stability needed for algebraicity transport after positive first-order evidence |
@@ -1323,7 +1425,7 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 
 ## Trust quartet
 
-**Proved:** internally proved under the stated classical and source hypotheses: L012–L056, including the restricted constructions and the earlier six object-level lifts, nonsimplicity, rational-isogeny comparison, Serre and monad obstructions, coupled residue criterion, split-control realization, stable ambient RM exclusion, relative extension operator calculus, intrinsic one-direction control, two-level line-family exclusion, reverse trace radical, exact-character common-twist obstruction, compatible radical maps, the subquotient factorization obstruction, exact ordered tower calculus, all-depth Lie rigidity, the invariant-generator and cotangent–tangent exterior obstructions, the paired Hamiltonian category, non-horizontal modification bound and actual simple zero-Chern control, primitive RM line criterion, exact-character simple paired comparison, conditional line selection and sector trace obstruction, exact elementary-transform first-jet criterion, actual higher-rank joint cup realization and quotient-residue trace obstruction, joint annihilator law, one-direction matrix cup control generic geometric generator threshold, intrinsic common-annihilator control, actual intrinsic paired pencil and exact rank-two fiber-class reduction. Checked: exact finite arithmetic and protected review/readback. Open: a different rank-20 object or separate equivariant route, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
+**Proved:** internally proved under the stated classical and source hypotheses: L012–L059, including the restricted constructions and the earlier six object-level lifts, nonsimplicity, rational-isogeny comparison, Serre and monad obstructions, coupled residue criterion, split-control realization, stable ambient RM exclusion, relative extension operator calculus, intrinsic one-direction control, two-level line-family exclusion, reverse trace radical, exact-character common-twist obstruction, compatible radical maps, the subquotient factorization obstruction, exact ordered tower calculus, all-depth Lie rigidity, the invariant-generator and cotangent–tangent exterior obstructions, the paired Hamiltonian category, non-horizontal modification bound and actual simple zero-Chern control, primitive RM line criterion, exact-character simple paired comparison, conditional line selection and sector trace obstruction, exact elementary-transform first-jet criterion, actual higher-rank joint cup realization and quotient-residue trace obstruction, joint annihilator law, one-direction matrix cup control generic geometric generator threshold, intrinsic common-annihilator control, actual intrinsic paired pencil exact rank-two fiber-class reduction, relative pencil obstruction space, global polar-lifting dual test and determinant-preserving jet map. Checked: exact finite arithmetic and protected review/readback. Open: a different rank-20 object or separate equivariant route, global family coverage, all-orders transport and the restricted and general Hodge conjectures. External verification: imported source and classical geometry theorems; independent evidence required for MATHCERT certification or external theorem promotion. No novelty or priority claim. The November 2026 [Bhattacharjee–Bhattacharya preprint](https://www.preprints.org/manuscript/202611.0672/v1) overlaps earlier local negative results and notes the remaining divisorial-bundle route. It is not certification of our proofs.
 
 ## Challenge ladder
 
@@ -1333,14 +1435,16 @@ For $E=i_*F$ with smooth divisor support and locally free $F$, the sheaf Ext gro
 | Exploration | Compute the trace of a commutator of finite matrices | Explain the exact contradiction over dual numbers when $c\ne0$ |
 | Fixture | Expand $D^2H,DH^2$ using the two blocks; replay the 122-piece example | Both rational coefficients agree, not merely a single degree |
 | Lemma candidate | Verify the normal determinant of an intersection of complementary divisors | Adjunction gives the required subcanonical condition |
-| Open direction | One intrinsic special pencil with prescribed full fiber class | Realize both pointwise residues, global polar lifting and exact first jets on the same nonzero-character bundle; test all eight relations |
+| Open direction | One intrinsic special pencil with prescribed full fiber class | Test both displacement annihilations, both jet cosets and all eight characteristic relations on the same bundle |
 | Certification path | Package a precise claim and its dependencies for independent MATHCERT evidence when justified | No status promotion from CI or finite computations |
 
 ## First executable step
 
-L054–L056 give separate positive controls for intrinsic actual operators and auxiliary-ray exact character. Construct one special pencil of the required full curve class with both actual pointwise residues, global lifting and first jets; require the full two mixed and six ordinary relations on that object. Test the intrinsic pencil section multiplication before global lifting. The zero-discriminant control uses known operators, not a new target bundle; the auxiliary pencil retains the known full mixed failure. Earlier L046–L048 exclusions retain their NS hypothesis. Other supports and Route G remain open. A positive first-order result would still require all-orders transport and family coverage.
+L057–L059 identify the exact intrinsic obstruction subspace, global-lifting enlargement and final determinant-preserving jet correction. Construct or vary a target-class intrinsic pencil; both displacements must annihilate the enlarged space and both jet cosets must vanish. Do not seek global canonical multiplication surjectivity. The zero-discriminant control uses known operators, and no new evaluation on the auxiliary pencil is claimed. Require the full two mixed and six ordinary relations on the same object. Earlier conditional hypotheses remain explicit. Other supports and Route G remain open. A positive first-order result would still require all-orders transport and family coverage.
 
 ## Bibliography and source audit
+
+- [L057–L059: intrinsic pencil obstruction spaces and determinant-preserving jets](https://github.com/grandchallenge/MATHSOLVE/blob/2627472be5d3fa05696a5e0ac412f96bbb0e67ad/work_packages/HC_R021_P4_INTRINSIC_PENCIL_OBSTRUCTION_SPACES.md); [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/2627472be5d3fa05696a5e0ac412f96bbb0e67ad/work_packages/HC_R021_P4_PENCIL_OBSTRUCTION_REPLAY.py).
 
 - [L054–L056: intrinsic annihilators and special determinantal pencils](https://github.com/grandchallenge/MATHSOLVE/blob/8664e367c413f990abaa8c388505a04f79994c32/work_packages/HC_R021_P4_INTRINSIC_DETERMINANTAL_PENCILS.md); [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/8664e367c413f990abaa8c388505a04f79994c32/work_packages/HC_R021_P4_INTRINSIC_PENCIL_REPLAY.py).
 
@@ -1382,6 +1486,6 @@ L054–L056 give separate positive controls for intrinsic actual operators and a
 - [Arbitrary-multiplicity local obstruction L014](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_MULTIPLICITY_TRACE_OBSTRUCTION.md), [smooth-divisor defect obstruction L015](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_P4_DIVISOR_DEFECT_OBSTRUCTION.md).
 - Eyal Markman, [Secant sheaves on abelian n-folds with real multiplication and Weil classes on abelian 2n-folds with complex multiplication, v1](https://arxiv.org/abs/2509.23079v1), historical source lock; [v2](https://arxiv.org/abs/2509.23079v2), concordance for Question 11.2.2 and Example 11.2.7, Lemma 11.2.8.
 - E. Arrondo, *A home-made Hartshorne–Serre correspondence*, Rev. Mat. Complut. 20 (2007), 423–443; imported classical construction.
-- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/8664e367c413f990abaa8c388505a04f79994c32/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/8664e367c413f990abaa8c388505a04f79994c32/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7515966995).
+- [Selected theorem statement](https://github.com/grandchallenge/MATHSOLVE/blob/38b83b5eefc04acd50d5d6b892d13b0f172048f1/work_packages/HC_R021_CM4_EIGHTFOLD_CODIM2.md), [active theorem spine](https://github.com/grandchallenge/MATHSOLVE/blob/2627472be5d3fa05696a5e0ac412f96bbb0e67ad/campaign_ledgers/HC-001/post_wp00_proof_obligation_dag.json), [current research handoff](https://github.com/grandchallenge/MATHSOLVE/blob/2627472be5d3fa05696a5e0ac412f96bbb0e67ad/handoffs/HC-001/README.md), [live tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/65#issuecomment-7537302812).
 
-**Reader's next move:** use L054–L056 to construct one special intrinsic pencil with the full required fiber class and both actual polar first-jet solutions. Require all eight relations on that same object, not a combination of separate controls. Do not mistake an invariant Chern character for a deformable object.
+**Reader's next move:** use L057–L059 to test both displacement annihilations and both final jet cosets on one pencil of the full target class. Require all eight relations on that same object, not a combination of separate controls. Do not mistake an invariant Chern character for a deformable object.
