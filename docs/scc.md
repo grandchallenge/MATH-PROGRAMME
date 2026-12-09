@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 20 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 21 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -1873,6 +1873,94 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/eaf7
 **Reader's reconstruction:** check the two-by-two operand identity and explain why the raw coordinate change is invertible. Then use the two rare features to derive the missing-point bound. Explain why arbitrary nonaffine row signature sets remain possible on present evidence, and why a finite five-gate theorem is not a universal acquisition law.
 
 
+## VII-W. One shared gate, one weighted degree increase
+
+!!! info "Result status and theorem spine"
+    **Support:** author-derived analytic proof at arbitrary budgets, exact finite regression, and explicit nonaffine calibration.
+
+    **Boundary:** the conjecture of VII-V is proved for every gate budget. The degree-only relaxation remains insufficient for unrestricted indexed embedding exclusion.
+
+    **Spine:** paired elimination → translation rebasing → sharp product degree → exact transcript fibres → nonaffine calibration.
+
+### Eliminate the actual pair, not two independent histories
+
+Consider a triangular Boolean AND history on $n$ inputs, with $t$ charged gates and free affine operations. For a fixed translation $h$ write $d_j=g_j(x+h)+g_j(x)$, and let $A_j,B_j$ be the differences of the operands $p_j,q_j$. These differences are affine functions of earlier difference bits alone: translating an affine input contributes only a constant.
+
+The three Boolean identities are
+
+$$
+g_j=p_jq_j,\qquad
+d_j=p_jB_j+q_jA_j+A_jB_j,
+$$
+
+$$
+g_jd_j=p_jq_j(A_j+B_j+A_jB_j).
+$$
+
+The last identity uses idempotence. Temporarily treat the original gates and difference bits as independent formal Boolean variables. Give inputs and original gate values weight one, and difference bits weight zero. In a multilinear polynomial, the occurrences of the last gate pair are just $1,g_j,d_j,g_jd_j$. Their weights are $0,1,0,1$; the substitutions have weighted degrees at most $0,2,1,2$ respectively. One paired elimination increases weighted degree by at most one, regardless of reuse or complexity in difference bits.
+
+Repeat backwards. For any product of $k$ affine combinations of original inputs and gate values, multiplied by any Boolean test $\phi$ of the complete difference transcript, the final ordinary degree is at most $t+k$. Every test of the transcript alone has degree at most $t$.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/34-paired-elimination.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/34-paired-elimination.svg" alt="The original gate and its product with the difference bit have weight one before substitution and at most two afterwards. The difference bit has weight zero before substitution and at most one afterwards."></a>
+  <figcaption><strong>Plate XXXIV.</strong> Exact weighted substitution bounds. Shared gate definitions, rather than independent translated copies, are the unit of elimination.</figcaption>
+</figure>
+
+### Different translations obey the same budget
+
+Let $V_t$ be the affine span of inputs and gates. Write $\tau_b$ for translation and $\Delta_a=1+\tau_a$. For any $f,g\in V_t$, the preceding result bounds the degree of $f\Delta_a g$ by $t+1$. The rebasing identity is
+
+$$
+(\tau_b f)\Delta_a g
+=\tau_b(f\Delta_{a+b}g)+\tau_b(f\Delta_b g).
+$$
+
+Translation preserves degree. Adding $f\Delta_a g$ bounds the degree of $(\Delta_b f)(\Delta_a g)$ by $t+1$. Bilinearity therefore gives the common derivative-bank theorem
+
+$$
+\boxed{U_t^{(2)}\subseteq\mathrm{RM}(t+1,n).}
+$$
+
+For the mixed lift take $n=2t$. The bound is sharp: a chain of $t$ multiplications computes a monomial of degree $t+1$, and the product of its differences in two distinct coordinates is the monomial itself. This proves the earlier conjecture without enumeration. No analogous bound for arbitrary triple products is asserted.
+
+### Exact fibres of one difference transcript
+
+Return to independent raw operand pairs. Fix a displacement and prescribe the difference bits $d$. At gate $j$ the pair $(A_j,B_j)$ is determined by the displacement and earlier prescribed bits. If both vanish, $d_j$ must be zero. Otherwise the gate imposes one nonconstant affine equation on its fresh raw pair. Each active gate halves the number of possibilities. A possible label with $k$ active gates has exact fibre size
+
+$$
+2^{2t-k}.
+$$
+
+On an active gate the constraint makes its original output affine. For instance if $A_j=B_j=1$, then $q_j=p_j+d_j+1$, so $g_j=d_jp_j$. The other two nonzero operand-difference pairs give $d_jp_j$ or $d_jq_j$. Replace these active gates by their affine expressions. The modified history has $t-k$ ANDs, and the fibre is exactly the product of its $k$ affine constraint tests, by induction through the same gate definitions.
+
+Expanding the indicator in real signs expresses it as $2^{-k}$ times a sum of phases of the modified history. Each phase has normalized coefficients in $2^{-(t-k)}\mathbb Z$ by the common Fourier lift. Each fibre indicator therefore has normalized real Fourier coefficients in $2^{-t}\mathbb Z$. Disjointness permits summation of any selected fibres. Every Boolean test $\phi$ of the transcript has sign Walsh coefficients in
+
+$$
+2^{-(t-1)}\mathbb Z\qquad(t\geq1).
+$$
+
+This is sharp, holds after affine input projection, and gives sign support at most $4^{t-1}$ by Parseval. Exact fibre sizes require independent raw pairs. For a nonzero displacement the transcript is periodic in that direction. Both matched-row and matched-column derivative tables must use the same derivative translation kernel and spectrum.
+
+### Why degree alone is not enough
+
+For the obstructed target, choose five-bit projections of its base feature sets. In the six-bit coefficient encoding, project along vector 6 on the row side: add vector 6 whenever coordinate 2 is one, then delete that coordinate. On the column side project along vector 16, deleting coordinate 4. Both projections are injective on their sixteen points. If $i_p$ inserts a zero at coordinate $p$, their inverse extensions on five-bit coordinates $z$ are
+
+$$
+a(z)=i_2(z)+6z_1z_2,\qquad
+b(z)=i_4(z)+16z_0z_2.
+$$
+
+The integers 6 and 16 denote binary vectors. Each image has affine dimension five. Taking the two-block products gives two nonaffine signature sets in the same ten-bit raw space. All target features have simultaneous quadratic extensions; every pairwise product, including across sides, has degree at most four. These maps satisfy the stronger degree-only relaxation.
+
+Yet neither a gate kernel nor any arbitrary common kernel can realize the target with these maps. Both feature sets contain coefficients zero and one, and the proposed maps preserve them. Their two-by-two rectangle has odd target parity, whereas repeated signature sums force even parity. This separates degree capacity from indexed compatibility, not a five-gate realization.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/ecf3448b4ad69acd8f27e786f16cafe8157de08f/research/SCC-001/DERIVATIVE_TRANSCRIPT_CONSERVATION.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/ecf3448b4ad69acd8f27e786f16cafe8157de08f/research/SCC-001/derivative_transcript_replay.py) give the proofs, 120 actual histories, 1,160 nonempty fibre checks and 955,772 Fourier-entry checks. The exhaustive five-gate predecessor also passes.
+
+**Reader's reconstruction:** expand the original gate times its difference using idempotence. Explain why the difference bits do not require another degree increase per gate. Derive the rebasing identity and locate the inconsistent rectangle for the quadratic inverse maps.
+
+The next obligation is to enforce the common translation family and its transcript fibres on nonaffine maps, rather than add degree-only constraints that the explicit calibration already satisfies. The unrestricted five-versus-six interval remains open.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -1904,6 +1992,7 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/eaf7
 | Common-displacement cycle and affine rigidity | Author proof; complete finite certificates | Exact fixed-map feasibility; near-full matching obstruction; smaller-overlap embeddings open |
 | Determinant joint continuation incidence | Author proof; exact regression | Conditional private charge; one linear bank passes all row-cut signature tests |
 | Common derivative-product degree | Author proof; complete finite five-gate census | All feedback ranks: affine row images and near-affine distinguished-row flats excluded |
+| All-budget derivative transcript conservation | Author proof; exact regression | Sharp paired elimination and dyadic fibre law; nonaffine degree relaxation insufficient |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
