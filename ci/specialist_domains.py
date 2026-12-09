@@ -102,6 +102,7 @@ def protected_path(path: str) -> bool:
         # workflow and routing registry. Classification does not grant review.
         "ci/ns_ci_intake_pr_controller.py",
         "ci/external_intake_evidence_admission.py",
+        "ci/external_intake_wake.py",
         "ci/validate_workflow_coverage_v3.py",
         "ci/test_workflow_coverage_v2.py",
         "docs/governance/GCL_CONTROLLED_EPISTEMIC_INTERFACE.md",

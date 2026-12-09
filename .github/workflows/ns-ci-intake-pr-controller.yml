@@ -61,6 +61,7 @@ jobs:
           python ci/ns_ci_intake_pr_controller.py             --apply             --report ns-ci-intake-pr-controller-report.json
 
       - name: Admit validated evidence PRs through protected merge
+        if: ${{ !cancelled() && steps.intake-token.outcome == 'success' && steps.merge-token.outcome == 'success' }}
         env:
           MATHSOLVE_INTAKE_PR_TOKEN: ${{ steps.intake-token.outputs.token }}
           MATHSOLVE_EVIDENCE_MERGE_TOKEN: ${{ steps.merge-token.outputs.token }}
@@ -70,9 +71,11 @@ jobs:
           # The script binds the exact validated head SHA; GitHub repository rules remain authoritative and no bypass is used.
           python ci/external_intake_evidence_admission.py \
             --apply \
+            --wait-seconds 240 \
             --report external-intake-evidence-admission-report.json
 
       - name: Reconcile registered GCL-ERDOS3 lease-expiry branches to PRs
+        if: ${{ !cancelled() && steps.intake-token.outcome == 'success' }}
         env:
           MATHSOLVE_LEASE_EXPIRY_PR_TOKEN: ${{ steps.intake-token.outputs.token }}
         run: |

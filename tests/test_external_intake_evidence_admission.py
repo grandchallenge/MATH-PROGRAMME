@@ -5,6 +5,7 @@ from unittest.mock import patch
 from ci.external_intake_evidence_admission import (
     ControllerError,
     merge_protected,
+    protected_readback,
     run,
     validate_pr_binding,
 )
@@ -161,6 +162,71 @@ class ExternalIntakeEvidenceAdmissionTests(unittest.TestCase):
             [path for _, path, _ in gh.calls],
         )
 
+    def test_protected_readback_binds_both_blobs_and_exact_head(self):
+        item = dict(candidate(), raw_path="raw.md", receipt_path="receipt.json",
+                    raw_blob_sha="b"*40, receipt_blob_sha="c"*40)
+        binding = dict(pr_number=919, head_sha="d"*40)
+        gh = FakeGithub()
+        pr = {"merged":True, "head":{"sha":"d"*40}, "base":{"ref":"main"}, "merge_commit_sha":"a"*40}
+        with patch.object(gh, "request", side_effect=[pr, {"sha":"e"*40}]), patch(
+            "ci.external_intake_evidence_admission.fetch_text",
+            side_effect=[("", "b"*40),("", "b"*40),("", "c"*40),("", "c"*40)]
+        ) as fetch:
+            result = protected_readback(gh, item, binding)
+            self.assertEqual(result["state"], "PROTECTED_READBACK_PASS")
+            self.assertEqual([x.args[2] for x in fetch.call_args_list], ["a"*40,"e"*40,"a"*40,"e"*40])
+        with patch.object(gh, "request", return_value=dict(pr, head={"sha":"0"*40})):
+            with self.assertRaisesRegex(ControllerError,"identity drift"):
+                protected_readback(gh,item,binding)
+        with patch.object(gh, "request", side_effect=[pr,{"sha":"e"*40}]), patch(
+            "ci.external_intake_evidence_admission.fetch_text",return_value=("", "0"*40)
+        ):
+            with self.assertRaisesRegex(ControllerError,"blob drift"):
+                protected_readback(gh,item,binding)
+
+    def test_pending_protection_does_not_attempt_merge(self):
+        item = dict(candidate(), state="OPEN_PR_EXISTS")
+        h = "d041809826dfb92a4baf15607e62d6b7b65d9ee3"
+        gh = FakeGithub()
+        with (patch.dict("os.environ", {"MATHSOLVE_INTAKE_PR_TOKEN":"r","MATHSOLVE_EVIDENCE_MERGE_TOKEN":"m"}),
+              patch("ci.external_intake_evidence_admission.Github",return_value=gh),
+              patch("ci.external_intake_evidence_admission.list_open_intake_pr_branches",return_value=[item["branch"]]),
+              patch("ci.external_intake_evidence_admission.find_open_pr",return_value={"number":919}),
+              patch("ci.external_intake_evidence_admission.validate_candidate",return_value=item),
+              patch("ci.external_intake_evidence_admission.branch_head_sha",return_value=h),
+              patch("ci.external_intake_evidence_admission.validate_pr_binding",return_value={"pr_number":919,"head_sha":h}),
+              patch.object(gh,"request",return_value=pull_request(mergeable_state="blocked")),
+              patch("ci.external_intake_evidence_admission.merge_protected") as merge):
+            report=run(True)
+            self.assertEqual(report["pending"][0]["state"],"NATIVE_PROTECTION_PENDING")
+            self.assertEqual(report["protected_merges"],[])
+            merge.assert_not_called()
+            # If another actor closes the pending PR, do not report it cleared.
+            with patch("ci.external_intake_evidence_admission.list_open_intake_pr_branches",return_value=[]):
+                r=run(True,previous=report["pending"])
+                self.assertEqual(len(r["errors"]),1)
+                self.assertEqual(r["protected_merges"],[])
+
+    def test_ambiguous_merge_response_requires_exact_readback(self):
+        item=dict(candidate(),state="OPEN_PR_EXISTS",raw_path="raw.md",receipt_path="receipt.json",
+                  raw_blob_sha="b"*40,receipt_blob_sha="c"*40)
+        h="d041809826dfb92a4baf15607e62d6b7b65d9ee3"
+        gh=FakeGithub()
+        with (patch.dict("os.environ",{"MATHSOLVE_INTAKE_PR_TOKEN":"r","MATHSOLVE_EVIDENCE_MERGE_TOKEN":"m"}),
+              patch("ci.external_intake_evidence_admission.Github",return_value=gh),
+              patch("ci.external_intake_evidence_admission.list_open_intake_pr_branches",return_value=[item["branch"]]),
+              patch("ci.external_intake_evidence_admission.find_open_pr",return_value={"number":919}),
+              patch("ci.external_intake_evidence_admission.validate_candidate",return_value=item),
+              patch("ci.external_intake_evidence_admission.branch_head_sha",return_value=h),
+              patch("ci.external_intake_evidence_admission.validate_pr_binding",return_value={"pr_number":919,"head_sha":h}),
+              patch.object(gh,"request",side_effect=[pull_request(mergeable_state="clean"),{"merged":True}]),
+              patch("ci.external_intake_evidence_admission.merge_protected",side_effect=ControllerError("response lost")) as merge,
+              patch("ci.external_intake_evidence_admission.protected_readback",return_value={"state":"PROTECTED_READBACK_PASS"}) as readback):
+            r=run(True)
+            self.assertEqual(r["protected_merges"],[{"state":"PROTECTED_READBACK_PASS"}])
+            merge.assert_called_once()
+            readback.assert_called_once()
+
     def test_admission_script_has_only_the_exact_merge_write_surface(self):
         """Guard the bounded contents-write credential against direct API writes."""
         source = Path("ci/external_intake_evidence_admission.py").read_text(
@@ -205,6 +271,44 @@ class ExternalIntakeEvidenceAdmissionTests(unittest.TestCase):
         self.assertEqual(payload["merge_method"], "squash")
         self.assertNotIn("admin", str(payload).lower())
 
+
+class WakeAdapterTests(unittest.TestCase):
+    def test_no_backlog_never_dispatches(self):
+        from ci import external_intake_wake as w
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as d, patch.object(w,"observe",return_value={"actionable":[],"pending":[],"errors":[]}), patch.object(w,"runs",return_value=[]), patch.object(w.subprocess,"run") as submit:
+            r=w.wake(None,Path(d)/"journal.json",True)
+            self.assertEqual(r["status"],"NO_ACTIONABLE_BACKLOG")
+            submit.assert_not_called()
+    def test_exact_wake_and_no_duplicate(self):
+        from ci import external_intake_wake as w
+        from tempfile import TemporaryDirectory
+        from types import SimpleNamespace
+        item={"branch":"intake/control","head":"a"*40,"state":"PR_REQUIRED"}
+        obj={"actionable":[item],"pending":[],"errors":[]}
+        gh=FakeGithub()
+        actual={"id":321,"event":"workflow_dispatch","head_branch":"main","path":".github/workflows/"+w.WORKFLOW,"actor":{"login":"operator"},"status":"completed"}
+        with TemporaryDirectory() as d, patch.object(w,"observe",return_value=obj), patch.object(w,"runs",return_value=[]), patch.object(gh,"request",side_effect=[{"login":"operator"},actual]), patch.object(w.subprocess,"run",return_value=SimpleNamespace(returncode=0,stdout="https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/321")) as submit:
+            path=Path(d)/"journal.json"
+            self.assertEqual(w.wake(gh,path,True)["status"],"CONTROLLER_WAKE_OBSERVED")
+            self.assertEqual(w.wake(gh,path,True)["status"],"UNCHANGED_BACKLOG_AFTER_WAKE")
+            submit.assert_called_once()
+    def test_unobserved_wake_not_replayed(self):
+        from ci import external_intake_wake as w
+        from tempfile import TemporaryDirectory
+        from types import SimpleNamespace
+        gh=FakeGithub();obj={"actionable":[{"branch":"intake/control"}],"pending":[],"errors":[]}
+        with TemporaryDirectory() as d, patch.object(w,"observe",return_value=obj), patch.object(w,"runs",return_value=[]), patch.object(gh,"request",return_value={"login":"operator"}), patch.object(w.subprocess,"run",return_value=SimpleNamespace(returncode=1,stdout="")) as submit:
+            path=Path(d)/"journal.json"
+            self.assertEqual(w.wake(gh,path,True)["status"],"WAKE_EFFECT_UNRESOLVED")
+            self.assertEqual(w.wake(gh,path,True)["status"],"WAKE_EFFECT_UNRESOLVED")
+            submit.assert_called_once()
+    def test_active_controller_coalesces_wake(self):
+        from ci import external_intake_wake as w
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as d, patch.object(w,"observe",return_value={"actionable":[{"branch":"intake/control"}],"pending":[],"errors":[]}), patch.object(w,"runs",return_value=[{"id":9,"status":"in_progress"}]), patch.object(w.subprocess,"run") as submit:
+            self.assertEqual(w.wake(None,Path(d)/"journal.json",True)["status"],"CONTROLLER_ACTIVE")
+            submit.assert_not_called()
 
 if __name__ == "__main__":
     unittest.main()
