@@ -854,3 +854,21 @@ $$
 
 Only physical correlations at zero and positive times of order $\delta_n,\tau_n$ enter this coarse test, not an assumed coarse transition semigroup or a compressed macroscopic inverse. The coarse dimension is still enormous and the kernel derivatives still require accurate physical information. No efficient numerical reconstruction or vanishing bound on this quadratic is proved here. In particular the formula is a uniform comparison and a well-defined collective transport diagnostic, not a proof of a constitutive law. The unresolved scientific obligation is to bound this regularized coarse quadratic (or produce a nonzero lower witness), using the actual conditional interface flux and spatial correlation structure. The static Gaussian limit alone does not provide that bound.
 
+
+
+### Finite physical algebra checks and claim boundary
+
+The exact oracle uses the one-particle sector of a frozen-boundary 2 by 2 physical bilayer (eight states), with a deliberately asymmetric halo, and retains one column count and the other column's individual bits. It uses powers of a rational lazy physical transition $I-H/8$ in place of the exponential, with one step for the test lift and three for the current correction. The source and Gram identities use self-adjointness and commutation with $H$, which hold for both powers and exponentials. Independent exact rational solves evaluate the full compressed inverse-energy norm squared and the regularized coarse Gram lower bound. This is a finite physical algebra check, not a continuous-time scaling experiment. In particular the full and coarse values need not agree at these finite parameters.
+
+| A | Full inverse-energy value | Coarse lower bound | Fraction captured |
+| --- | ---: | ---: | ---: |
+| 1 | 0 | 0 | undefined |
+| 2 | 0.0169922 | 0.00347522 | 0.204519 |
+| 4 | 0.0229545 | 0.00364001 | 0.158575 |
+| 16 | 0.00267824 | 0.000398117 | 0.148649 |
+| 1024 | 6.83763e-7 | 1.01200e-7 | 0.148004 |
+
+The exact Gram and source identities agree, and the lower bound never exceeds the full norm. The vanishing current at A=1 is consistent with gradient exchange for this fixture. A separate Fourier diagnostic checks the seam energy ratio for block sides 4, 16 and 64. These checks do not establish the thermodynamic convergence of the regularized coarse value; that remains the scientific target of this work.
+
+The mathematical Markdown gate for the research and pedagogical sources, all 16 scoped tests and the exact finite sweep passed at revision 1425dbf172d77cf6f2e91c0f9e8c877b06a4c581, capture 33daee09733b472db31ee1e6b58f4efa. An initial public Markdown delimiter failure was repaired (capture bfa135b4afcc4ff9bba44bc61d7e27ca) without changing the mathematical proof. The public campaign source now explains conditional equilibration and the distinction between ordinary-norm replacement and physical energy. No independent certification is claimed.
+
