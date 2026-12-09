@@ -1718,3 +1718,64 @@ $$
 The first equality to zero is independent of the actual Kato source identity. The second is conditional on the actual source-confirmed residual witness. The ordinary open-S determinant line must not be identified by name alone with the historic primitive Kummer Selmer square presentation of WP35. Its exact comparison morphism, cone and analytic input must be matched. The real-place and strict/Kummer local corrections already computed in WP32 and WP46A respectively have zero localized determinant effect, but finite augmentation control alone is not the required global comparison.
 
 **Evidence and remaining obligations:** [adverse source audit and direct conditional replay](https://github.com/grandchallenge/MATHSOLVE/blob/a902d3cec6d3d769a62bdde4517ef478413d6526/work_packages/BSD_R5_CW_P2_CURVE/22_53A1_DIRECT_HEIGHT_ONE_REPLAY_AND_R5_LIFT_CORRECTION.md), [historical R5-LIFT notice](https://github.com/grandchallenge/MATHSOLVE/issues/262#issuecomment-7535953727), [source decision #239](https://github.com/grandchallenge/MATHFORGE/issues/239). The actual Kato material source decision is outstanding; the finite comparison requires repair if used, and the historic primitive determinant identity must be independently matched. No uniform theorem, BSD proof or certification is claimed.
+
+## 27. Directly connecting global cohomology to the primitive Selmer determinant
+
+!!! info "Bounded research — 8 December 2026"
+    [CURVE-68–70, MATHSOLVE #1545](https://github.com/grandchallenge/MATHSOLVE/pull/1545), is the fixed-curve theorem package for the primitive classical Kummer Selmer module. It uses the already protected finite residual and Hilbert-pairing arithmetic and the admitted classical duality and infinite ordinary Kummer comparison. Its result is independent of the Kato source normalization. The actual analytic-class and augmentation/Bockstein identifications remain distinct. Consult the linked package for its protected admission status.
+
+### Everyone: the local detector measures the correct obstruction
+
+The earlier calculation found a point whose pairing with the residual global class is nonzero. A nonzero measurement at a finite layer might nevertheless be explained by a small torsion subgroup that disappears in the height-one problem. Here the global class has an extra divisibility property that rules out precisely that explanation. The same detector therefore proves that the global class reaches the free part of the local quotient.
+
+### Educated layperson: a map instead of an assumed equality
+
+The global cohomology module is rank one. The primitive Selmer dual is a torsion module, not another name for that rank-one module. The right comparison is a global-to-local map. Its cokernel, with the remaining global cohomology accounted for, controls the primitive Selmer obstruction. At the required height-one prime the map is an isomorphism, and the primitive Selmer dual vanishes there. This is not the assertion that the Selmer group vanishes at every finite layer.
+
+### Technical: eliminate the residual local torsion explanation
+
+Use the good-ordinary filtration at 2,
+
+$$
+0\longrightarrow T^+\longrightarrow T\longrightarrow T^-\longrightarrow0.
+$$
+
+Both residual rank-one constituents are trivial over the binary field. Write $A=\mathbb F_2[[U]]$ and $N=H^1_{\mathrm{Iw}}(V^-)$ for the local residual quotient. The invariants of $A/U^d$ under inverse cyclotomic action have dimension one for every positive integer $d$, while the invariants of $A$ are zero. The coefficient exact sequence therefore gives $N[U^d]$ of dimension one for every $d$. Local duality gives residual second cohomology $A/U$, and the finite-layer local Euler characteristic then gives $\dim_{\mathbb F_2}N/U^{2^n}N=2^n+1$. Consequently
+
+$$
+N\cong A\oplus A/U.
+$$
+
+The torsion is precisely killed by $U$. This term must not be ignored. At $R=\Lambda_{(2)}$, reduction and Nakayama show the integral local quotient $L_R=H^1_{\mathrm{Iw}}(T^-)_R$ is free of rank one. The higher local cohomology of each ordinary constituent vanishes after localization, not at finite layers.
+
+Sections 22–23 identify the global residual image of an integral basis $b$ as $U$ times a unit times the residual generator $e$. The actual formal-point Kummer class belongs to the image of the connected residual cohomology. Hence the nonzero pairing of $b$ with that formal point proves its projection to the residual minus quotient is nonzero. If the projected generator $e$ were torsion, multiplication by $U$ would kill it. It follows that the projection remains nonzero after inverting $U$. Thus the integral map
+
+$$
+\rho_R:G_R\longrightarrow L_R
+$$
+
+is an isomorphism: its matrix entry between rank-one bases is a unit.
+
+### Technical: the primitive Selmer conclusion
+
+Take the finite classical Kummer Poitou–Tate sequence with its actual self-orthogonal local conditions, and pass to the inverse limit of the finite coefficient groups and cyclotomic layers. With $X_\infty$ the precise WP35 primitive classical Selmer dual, the compact sequence is
+
+$$
+G\longrightarrow L_{\mathrm{Kum}}
+\longrightarrow X_\infty
+\longrightarrow H^2_{\mathrm{Iw}}(T).
+$$
+
+At 2 the already admitted Greenberg Proposition 2.4 identifies the infinite discrete Kummer image with the connected ordinary image. Its transpose under local Tate duality is the actual quotient projection to the integral minus module. Consequently the localized classical compact quotient is $L_R$. This uses the infinite-level theorem, not an equality of finite Kummer and ordinary conditions. At 53 the finite residual local first-cohomology dimensions are bounded, so the local quotient vanishes after height-one localization. The real conjugation representation is induced, with zero positive-degree and Tate cohomology.
+
+By the isomorphism above and the independently established global second-cohomology vanishing, localization of the exact sequence gives
+
+$$
+(X_\infty)_{(2)}=0.
+$$
+
+This is the algebraic cyclotomic $\mu_2$ vanishing for the actual primitive classical Selmer dual of 53a1. It is not merely vanishing of ordinary global second cohomology. It does not depend on the disputed source value of a Kato class.
+
+The localized ordinary global determinant maps by the local regulator to the localized rank-one local determinant. Their fibre is acyclic, and the WP35 primitive square presentation is acyclic at the same prime because its cokernel is zero there. The primitive determinant ideal is therefore the unit ideal. If the actual Kato source decision establishes the normalized and specified auxiliary generators, their local regulator coordinates are units, and the direct selected-instance determinant valuation equality follows. The historic analytic insertion still needs agreement with its actual analytic normalization; localization inverts $U$, so an equality of localized unit ideals is not an equality of augmentation values or first Bockstein coefficients.
+
+[Exact proof candidate](https://github.com/grandchallenge/MATHSOLVE/blob/ddb18ebda16345411f416c2fd2a3247287c41e9f/work_packages/BSD_R5_CW_P2_CURVE/23_53A1_PRIMITIVE_LOCAL_QUOTIENT_AND_SELMER_HEIGHT_ONE.md). The prior finite residual and Hilbert-pairing replays passed at the exact protected dependencies. No new search, independent source verdict, general BSD claim or certification. The source decision remains [MATHFORGE #239](https://github.com/grandchallenge/MATHFORGE/issues/239).
