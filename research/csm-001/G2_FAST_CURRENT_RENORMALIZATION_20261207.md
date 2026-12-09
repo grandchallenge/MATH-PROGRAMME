@@ -538,3 +538,169 @@ The last column is the pairing $\langle R,Z^3\rangle$ with the standardized firs
 
 The source gate, all eleven scoped regressions and the exact finite sweep passed at candidate revision 364cd127b45466f25302cb05ae588ec3555402a4, CHAD capture 5e5bfa1ddc544e9b8683c24a9d263253. The subsequent document-only addition of these results requires its own final exact-head source and test readback.
 
+
+## 11. WP58 continuation: uniform block equilibration of the smoothed physical residual
+
+Internal analytical candidate at protected starting revision 8b5310c07e7ffae1f77cf2a06f2336a75b5524ef. Section 10 admitted via PR #4215 at d0d056abf7ef63832213e9c8e12b92c507dcd780. No new work package. The previous exclusions tested particular local or collective observables; here the estimate is uniform over the entire diffusive energy unit ball. We construct a time-integrated corrector and reduce its remaining inverse-energy residual to an exact coarse interface flux on mesoscopic block counts and a sparse retained set of boundary bits. We do not assert that the coarse flux vanishes.
+
+### Extend the physical time window and obtain an ordinary residual norm bound
+
+Keep the full physical generator, projection, normalization and scalar spectral measure of Sections 1 and 8. Put $a_0=20/v$. For $T>0$, $\tau=T/n^2$, take the actual time-integrated current corrector $g(T)=Qe^{-\tau L}Z$ and $r(T)=R+(B+z)g(T)$ with fixed $z>0$. Section 8 proves $\|g(T)\|^2\le a_0\tau$ and the exponentially filtered inverse-energy comparison. We also need a bound in ordinary equilibrium norm, not merely inverse energy.
+
+With $c(s)=\langle Z,e^{-sL}Z\rangle$, positivity of the spectral measure gives $|c'(s)|\le a\le a_0$ and $|1-c(s)|\le a_0s$. Integration by parts in the exact projected Duhamel equation of Section 8 gives
+
+$$
+r(T)=e^{-\tau B}R+(1-c(\tau))R
++\int_0^\tau e^{-(\tau-s)B}R\,c'(s)\,ds+zg(T).
+$$
+
+Because the inverse-energy measure has mass at most $a_0$, for $u>0$ we have
+
+$$
+\|e^{-uB}R\|^2
+=\int\lambda e^{-2u\lambda}\eta_n(d\lambda)
+\le\frac{a_0}{2eu}.
+$$
+
+Section 4 gives $\|R\|\le C_A n$, using the susceptibility floor. The semigroup integral is bounded by integrating the preceding square-root estimate; its singularity at zero is integrable. Consequently, with constants depending only on fixed $A,z$ and the retained normalization,
+
+$$
+\|r(T)\|
+\le \sqrt{\frac{a_0}{2e\tau}}
++a_0 C_A n\tau+2a_0\sqrt{\frac{a_0\tau}{2e}}
++z\sqrt{a_0\tau}.
+$$
+
+Choose $T_n=n/(\log n)^2$ and $\tau_n=1/[n(\log n)^2]$ for sufficiently large even $n$. Then the residual satisfies
+
+$$
+\|r(T_n)\|\le C_{A,z}\sqrt n\log n,
+\qquad \|g(T_n)\|^2\le\frac{a_0}{n(\log n)^2}.
+$$
+
+This improves the spectral cutoff of Section 8: taking $\Lambda_n=n(\log n)^3$ gives $\tau_n\Lambda_n=\log n$, so the contribution above $\Lambda_n$ to the filtered squared integral is at most $a_0/n^2$. The projected inverse-energy comparison of Section 8 still applies. The correction remains physically quasi-local: in the Poisson localization proof take radius $d_n=\lceil n/\log n\rceil$ and the new $T_n$. The lower bound on the necessary chain length may safely be reduced to $\lfloor d_n/3\rfloor-1$; its ratio to $T_n$ tends to infinity. The same factorial tail is smaller than every inverse power of $n$. The integrated-current supremum error is bounded by a constant times $T_n$ times that tail. Applying $Q$ and then $B+z$, whose norm is at most $10n^4+z$, preserves a superpolynomially small error. Thus all conclusions below are valid also for the explicit localized corrector and its residual; we write the exact forward-evolved versions for simplicity.
+
+### Conditional equilibration with arbitrary frozen boundary and block count
+
+For a square cell block of side $b$ containing both physical layers, let $V=2b^2$ be its number of bits. Freeze every exterior bit and the total physical particle count in the block. Allow all intralayer nearest-neighbor and rung exchanges whose endpoints are inside the block, with their actual rates including interactions with the frozen exterior. The resulting law is the conditional canonical Gibbs law. It includes the zero and full count sectors, which are singletons. No restriction to a pure phase or typical block count is necessary.
+
+For any nontrivial count sector compare this conditional Gibbs law $\rho$ to the uniform law $\nu$ on that sector. The ratio of maximum to minimum of $d\rho/d\nu$ is at most $A^{4V}$: at most $4V$ intralayer alignment terms touch the block, and every term is either zero or one. Each active heat-bath exchange has rate at least $1/(1+A^8)$, since the two changed bits meet at most eight interaction bonds. The block exchange graph on sites is connected, including the rungs.
+
+For completeness an elementary comparison for the uniform law requires no sharp exclusion-process gap theorem. Apply an independent uniform permutation of the $V$ bits to a uniform count-sector configuration; the resulting configuration is independent of the first and uniform on the same sector. Any permutation decomposes into at most $V$ arbitrary transpositions. Each transposition can be implemented by going forward along a simple graph path between its endpoints and backward along all but the last edge, at most $2V$ adjacent transpositions. Use a deterministic path for each permutation, independent of the initial configuration. Every intermediate permutation preserves the uniform count-sector law. Telescoping the observable difference and applying Cauchy-Schwarz therefore gives
+
+$$
+\mathrm{Var}_\nu f\le (2V^2)^2\frac12\sum_{e\ {\rm internal}}\mathbb E_\nu|\Delta_e f|^2.
+$$
+
+Indeed the independent-copy variance has a factor one half, the path has length at most $2V^2$, and each step expectation is one of the edge difference squares under $\nu$. The bound remains valid for complex observables by the squared modulus. Comparing variance using its minimum-over-constants characterization and comparing each jump expectation with the conditional Gibbs law yields
+
+$$
+\mathrm{Var}_\rho f
+\le C_b\,\frac12\sum_{e\ {\rm internal}}\mathbb E_\rho c_e|\Delta_e f|^2,
+\qquad
+C_b=4V^4(1+A^8)A^{4V}.
+$$
+
+The comparison uses the ratio of the largest and smallest density, not its square. The constants are very conservative but uniform over all frozen boundaries and block counts. This is a conditional microscopic equilibration estimate for the interacting material, not a global spectral-gap claim.
+
+### Uniform coarse replacement in inverse energy
+
+Tile the periodic torus by disjoint $b$ by $b$ cell blocks separated by one-cell-wide frozen strips. For example along each axis use $\lfloor n/(b+1)\rfloor$ intervals of length $b$ starting at multiples of $b+1$; the remaining cells, including the intervening strips and any end remainder, are exterior. The gap across the periodic seam also separates the last and first blocks. Denote the exterior cell set by $S$ and the blocks by $\mathcal B$. Let $\mathscr C$ be the sigma-field of all physical bits in $S$ and the total physical particle count in each block. Its conditional expectation operator is $K_{\mathscr C}$.
+
+Given $\mathscr C$ the interiors are independent conditional canonical Gibbs blocks: no intralayer interaction joins distinct blocks, and the global count constraint is already exhausted by the specified block counts and exterior bits. The full physical rung does not cross a cell boundary. Tensorize the preceding conditional variance inequality (by successive conditional variances or the independent-coordinate Efron-Stein inequality) and average over $\mathscr C$. The sum of internal block Dirichlet energies is a subset of the full microscopic energy. For every observable $f$,
+
+$$
+\|(I-K_{\mathscr C})f\|^2
+\le C_b\langle f,Hf\rangle
+=\frac{C_b}{n^2}\langle f,Lf\rangle.
+$$
+
+There is no smoothness, support, symmetry or spectral restriction on this observable. Choose for sufficiently large $n$
+
+$$
+b_n=\left\lfloor\sqrt{\frac{\log n}{64\log A}}\right\rfloor
+$$
+
+(or side one until this is positive). Then $b_n\to\infty$ at fixed $A$, $C_{b_n}\le C_A(1+\log n)^4 n^{1/8}$, and the retained exterior cell fraction is $O(1/b_n+b_n/n)$, tending to zero. This asymptotic side is deliberately slow; no claim that the rigorous bound yields sizable blocks at practical low-temperature sizes.
+
+Define $\|u\|_{-1,z}^2=\langle u,(B+z)^{-1}u\rangle$ on the eliminated space $Q$. For $f\in Q$, $\langle f,Bf\rangle=\langle f,Lf\rangle$. Self-adjointness of conditional expectation and Cauchy-Schwarz imply, with $r_n=r(T_n)$,
+
+$$
+|\langle r_n-QK_{\mathscr C}r_n,f\rangle|
+=|\langle r_n,(I-K_{\mathscr C})f\rangle|
+\le \|r_n\|\frac{\sqrt{C_{b_n}}}{n}\sqrt{\langle f,Bf\rangle}.
+$$
+
+Taking the exact energy-dual supremum from WP54 proves the uniform norm result
+
+$$
+\boxed{\|r_n-QK_{\mathscr C}r_n\|_{-1,z}
+\le C_{A,z}(1+\log n)^3 n^{-7/16}\longrightarrow0.}
+$$
+
+The estimate is valid uniformly for every translated tiling of the same side, and for the quasi-local time-integrated replacement. In particular no within-block fluctuation orthogonal to the conditional block equilibrium can supply the unresolved inverse-energy residual after this smoothing. For any normalized test with bounded diffusive energy, its conditional expectation on the block counts and exterior bits approximates it in norm, and replacing the test in the residual pairing incurs a uniformly vanishing error. This latter assertion concerns the pairing; the conditional expectation is not asserted to preserve the diffusive energy of the test.
+
+The triangle inequality gives an equivalence, not just a weak necessary condition,
+
+$$
+\left|\|r_n\|_{-1,z}-\|QK_{\mathscr C}r_n\|_{-1,z}\right|\longrightarrow0.
+$$
+
+Both norms are bounded by the Section 8 estimate and the new difference bound, so the squared inverse-energy residuals differ by $o(1)$ as well. One can also average the coarse projections over all translations of the tiling, since the bound is uniform and the inverse-energy norm is convex. This preserves the target translation symmetry. It does not prove that the retained exterior bits are irrelevant.
+
+### Exact physical interface flux after conditional equilibration
+
+There is an exact representation of the remaining coarse residual. Write $W=Z+g(T_n)$, let $\xi$ denote a coarse state (the values defining $\mathscr C$), and $\bar\pi(\xi)$ its equilibrium probability. For distinct coarse states $\xi,\xi'$ define the directed equilibrium-weighted current
+
+$$
+I_W(\xi,\xi')=
+\sum_{\eta:\mathscr C(\eta)=\xi}\sum_e
+\pi(\eta)c_e(\eta)\,[W(\eta^e)-W(\eta)]\,
+\mathbf1_{\{\mathscr C(\eta^e)=\xi'\}}.
+$$
+
+Detailed balance and exchange reversal give $I_W(\xi',\xi)=-I_W(\xi,\xi')$. Every exchange internal to a block preserves its coarse state, so it is absent from this sum. Contributions from transitions within any single coarse state cancel exactly by the same detailed balance. Therefore
+
+$$
+(K_{\mathscr C} L W)(\xi)
+=-\frac{n^2}{\bar\pi(\xi)}
+\sum_{\xi'\ne\xi}I_W(\xi,\xi').
+$$
+
+The remaining exchanges are those crossing a block boundary or acting on retained exterior bits. Their number is at most a constant times $|S|$ (each exterior physical bit has bounded degree, and each noninternal bond has an exterior endpoint). The equilibrium-weighted interface current is in principle determined by conditional block Gibbs sums, with the full physical swap rates. For the localized $W$, these sums involve only blocks touching the support of its local jump terms and the rate neighborhood; block interiors are conditionally independent. This is not a claim of computational efficiency for those growing supports.
+
+In the first-cosine sector, put $d=\langle Z,LW\rangle$; the retained projection is $PLW=dZ$ by symmetry. The mass term is $zg(T_n)$. The exact expression is thus
+
+$$
+K_{\mathscr C}r_n
+=K_{\mathscr C}LW-dK_{\mathscr C}Z+zK_{\mathscr C}g(T_n).
+$$
+
+The last term is negligible even in ordinary norm by conditional contraction. The first two terms give a coarse interface divergence minus the retained density drift. The new theorem reduces the original question to this explicit object in the SAME full compressed inverse-energy norm. No Markovian approximation of the coarse process is being made. In particular, although conditional jump rates of the coarse variables can be computed, the coarse process need not be Markovian and its generator cannot simply be substituted for $B$ in the inverse.
+
+It is not sufficient to count the small fraction of remaining bonds. Conditional block-constant tests can have much larger gradients at the interfaces than the original smooth observable. The unresolved estimate is a uniform constitutive replacement for the conditional interface flux (or a nonvanishing collective coupling to it). A sufficient stronger bound would be
+
+$$
+\|K_{\mathscr C}LW-dK_{\mathscr C}Z\|\longrightarrow0,
+$$
+
+but the proved reduction only requires convergence in the inverse-energy norm after $Q$, and no such bound is yet established. In particular this work does not prove the full residual convergence or the absence of persistent finite-rate current. It does advance from fixed-test exclusions to a uniform mesoscopic equilibration theorem, without assuming a canonical global gap, uniqueness of phase, or a dynamical CLT. No independent certification or novelty claim.
+
+
+
+### Exact finite checks of the conditional comparison and interface identity
+
+The small-block oracle enumerates the eight physical bits of a 2 by 2 bilayer block with prescribed one-cell halo, conditions on an exact physical count, and constructs all internal intralayer and rung exchanges using their rational Gibbs heat-bath rates. For every ordered pair of distinct count-sector states it finds an internal swap path, and uses the independent-copy variance identity and Cauchy-Schwarz to form an exact canonical-path congestion upper bound on the inverse microscopic spectral gap. The implementation sums over each unordered state pair once. Detailed balance is checked before the path certificate. The tests cover empty, layer-ordered and alternating frozen boundaries, counts 0, 1, 4, 7 and 8, and aligned weights 1, 2 and 1024. For the half-count sector of 70 states, illustrative exact-certificate values rounded for display are:
+
+| A | Empty halo | Layer-ordered halo | Alternating halo |
+| --- | ---: | ---: | ---: |
+| 1 | 8.17143 | 8.17143 | 8.17143 |
+| 2 | 54.6699 | 54.1561 | 2499.05 |
+| 1024 | 6.04732e12 | 9.43720e6 | 9.66711e35 |
+
+These are upper bounds on inverse gap from one chosen path family, NOT measured relaxation times or lower bounds on inverse gap. They illustrate the weakness and boundary dependence of arbitrary-boundary comparison certificates at strong ordering. No inference about typical large-block equilibration is warranted from these finite values.
+
+The interface oracle retains one column's total physical count and the other column's bits in the same conditional 2 by 2 domain, and independently evaluates both the microscopic drift conditioned on these data and the antisymmetric equilibrium-weighted interface flux divergence. Exact equality and a nonlinear coarse-observable jump pairing are checked for A=1,2,1024. This verifies the local detailed-balance algebra, not closure of the coarse dynamics. The independent two-mode full-generator fixture also checks the ordinary residual norm bound in both bounded and diverging compressed-rate cases; it is not a physical bilayer spectral calculation.
+
+The source gate and all fourteen targeted tests passed at revision de5500b4bbd5c56ff861484041569e6827cc2058, along with the exact path-certificate sweep, CHAD capture e9bfb955c6664f9398482a480f6a48ec. The document-only addition of these results is subject to final exact-head replay. The remaining interface replacement is not certified.
+

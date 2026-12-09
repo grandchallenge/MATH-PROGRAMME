@@ -143,3 +143,52 @@ class FastCurrentTests(unittest.TestCase):
                 self.assertEqual(res,0)
             else:
                 self.assertNotEqual(res,0)
+
+    def test_conditional_block_comparison(self):
+        boundaries=(lambda r,c,l:0,lambda r,c,l:l,
+                    lambda r,c,l:(r+c+l)%2)
+        for A in (1,2,1024):
+            for boundary in boundaries:
+                for count in (0,1,4,7,8):
+                    sites,states,pi,rates=z.finite_conditional_block(A,2,count,boundary)
+                    self.assertEqual(sum(pi.values()),1)
+                    self.assertTrue(all(c>=F(1,1+A**8) for c in rates.values()))
+                    cert=z.finite_block_path_certificate(states,pi,rates)
+                    self.assertLessEqual(cert,z.block_comparison_constant(A,2))
+                    if count in (0,8):self.assertEqual(cert,0)
+                    else:self.assertGreater(cert,0)
+
+    def test_exact_conditional_interface_flux(self):
+        for A in (1,2,1024):
+            sites,states,pi,rates=z.finite_conditional_block(A,2,4,lambda r,c,l:l)
+            left=sum(1<<i for i,(r,c,l) in enumerate(sites) if c==0)
+            right=((1<<len(sites))-1)^left
+            def coarse(x):return ((x&left).bit_count(),x&right)
+            def W(x):
+                return F((x&left).bit_count()-(x&right).bit_count())+F((x&5)==5,3)
+            mass,drift,div,flux=z.coarse_interface_oracle(states,pi,rates,coarse,W)
+            self.assertEqual(drift,div)
+            self.assertEqual(sum(mass[s]*v for s,v in drift.items()),0)
+            self.assertTrue(any(v!=0 for v in flux.values()))
+            for (s,t),v in flux.items():self.assertEqual(v,-flux[t,s])
+            # Test exact projected drift pairing against a nonlinear coarse observable.
+            def h(s):return F(s[0]**2+s[1].bit_count()**3)
+            jump=sum(pi[x]*c*(W(y)-W(x))*(h(coarse(y))-h(coarse(x)))
+                     for (x,y),c in rates.items())/2
+            self.assertEqual(jump,sum(mass[s]*drift[s]*h(s) for s in mass))
+
+    def test_smoothed_residual_ordinary_norm(self):
+        # Independent two-mode full-generator calculation for the new
+        # ordinary residual norm estimate; not a bilayer spectral simulation.
+        from math import sqrt,exp,hypot,e,log
+        a,w,zeta=1.,.5,2.
+        for n in (8,32,128,1024):
+            tau=1/(n*log(n)**2)
+            for b in (2.,float(n*n)):
+                R=sqrt(w*b);gap=hypot(a-b,2*R)
+                hi=(a+b+gap)/2;lo=(a*b-R*R)/hi
+                g=R/gap*(exp(-tau*hi)-exp(-tau*lo))
+                actual=abs(R+(b+zeta)*g)
+                bound=sqrt(a/(2*e*tau))+a*tau*R+2*a*sqrt(a*tau/(2*e))+zeta*sqrt(a*tau)
+                self.assertLessEqual(actual,bound+1e-12)
+                self.assertLessEqual(g*g,a*tau+1e-14)

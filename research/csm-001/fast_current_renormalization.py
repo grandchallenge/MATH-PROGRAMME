@@ -232,3 +232,101 @@ def canonical_collective_oracle(A):
     char_pairs=F(sum(ev*ev+od*od-2*ev*od for *_,ev,od in rows),Z)
     return (second,fourth,energy,cubic,gamma_y2,fourth_jump,
             char_sq,char_pairs,cubic-energy*fourth/second)
+
+
+# WP58 conditional block equilibration and physical interface flux.
+def block_comparison_constant(A,b):
+    """Uniform conditional microscopic Poincare constant of Section 11."""
+    if type(b) is not int or b<1 or type(A) is not int or A<1:
+        raise ValueError("integer aligned weight and positive block side")
+    V=2*b*b
+    return 4*V**4*(1+A**8)*A**(4*V)
+
+
+def finite_conditional_block(A,b,count,boundary):
+    """Exact square bilayer block with frozen one-cell halo.
+
+    boundary(r,c,l) is a bit on an exterior intralayer nearest neighbor.
+    Returns states, probabilities and reversible internal swap rates.
+    Small-block validation only; exponential enumeration.
+    """
+    from itertools import combinations
+    if type(A) is not int or A<1 or type(b) is not int or not 1<=b<=2:
+        raise ValueError("small exact block only")
+    sites=[(r,c,l) for r in range(b) for c in range(b) for l in (0,1)]
+    V=len(sites)
+    if type(count) is not int or not 0<=count<=V:
+        raise ValueError("invalid physical count")
+    index={s:i for i,s in enumerate(sites)}
+    bonds=[];halo=[]
+    for i,(r,c,l) in enumerate(sites):
+        for s in ((r+1,c,l),(r-1,c,l),(r,c+1,l),(r,c-1,l)):
+            if s in index:
+                if i<index[s]:bonds.append((i,index[s]))
+            else:
+                bit=boundary(*s)
+                if bit not in (0,1):raise ValueError("boundary must be binary")
+                halo.append((i,bit))
+    swaps=bonds+[(index[(r,c,0)],index[(r,c,1)])
+                 for r in range(b) for c in range(b)]
+    states=[sum(1<<i for i in s) for s in combinations(range(V),count)]
+    def bit(x,i):return (x>>i)&1
+    def aligned(x):
+        return sum(bit(x,i)==bit(x,j) for i,j in bonds)+sum(bit(x,i)==h for i,h in halo)
+    weights={x:A**aligned(x) for x in states};total=sum(weights.values())
+    pi={x:F(w,total) for x,w in weights.items()}
+    rates={}
+    for x in states:
+        for i,j in swaps:
+            if bit(x,i)==bit(x,j):continue
+            y=x^(1<<i)^(1<<j)
+            rates[x,y]=F(weights[y],weights[x]+weights[y])
+    return sites,states,pi,rates
+
+
+def finite_block_path_certificate(states,pi,rates):
+    """Exact canonical path congestion; upper bound on inverse spectral gap."""
+    from collections import deque
+    adj={x:[] for x in states}
+    for (x,y),c in rates.items():
+        if c>0:adj[x].append(y)
+        if pi[x]*c!=pi[y]*rates[y,x]:
+            raise ArithmeticError("detailed balance failed")
+    load={}
+    for i,x in enumerate(states):
+        pred={x:None};dist={x:0};queue=deque([x])
+        while queue:
+            u=queue.popleft()
+            for v in adj[u]:
+                if v not in pred:
+                    pred[v]=u;dist[v]=dist[u]+1;queue.append(v)
+        if len(pred)!=len(states):raise ArithmeticError("disconnected block")
+        for y in states[i+1:]:
+            w=pi[x]*pi[y]*dist[y]
+            v=y
+            while v!=x:
+                u=pred[v];edge=tuple(sorted((u,v)))
+                load[edge]=load.get(edge,F(0))+w
+                v=u
+    return max((w/(pi[x]*rates[x,y]) for (x,y),w in load.items()),default=F(0))
+
+
+def coarse_interface_oracle(states,pi,rates,coarse,W):
+    """Exact flux on an arbitrary partition of a finite reversible block.
+
+    The microscopic drift is calculated independently of the coarse flux;
+    the projected residual uses the microscopic equilibrium measure.
+    """
+    mass={};direct={};flux={}
+    for x in states:
+        s=coarse(x)
+        mass[s]=mass.get(s,F(0))+pi[x]
+    for (x,y),c in rates.items():
+        s,t=coarse(x),coarse(y)
+        v=pi[x]*c*(W(y)-W(x))
+        direct[s]=direct.get(s,F(0))-v
+        if s!=t:flux[s,t]=flux.get((s,t),F(0))+v
+    drift={s:direct.get(s,F(0))/p for s,p in mass.items()}
+    divergence={s:-sum(v for (u,_),v in flux.items() if u==s)/p
+                for s,p in mass.items()}
+    return mass,drift,divergence,flux
