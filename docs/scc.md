@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 18 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 19 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -1746,6 +1746,66 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/de8a
 **Reader's reconstruction:** derive the cycle condition by adding local vertex differences along a closed path. Then explain why matching every row and more than three quarters of the columns forces an affine automorphism of the full row feature set, even when the signature maps are not affine.
 
 
+## VII-U. Determinant: distinctions are not yet computation
+
+**Research continuation, 8 December 2026 (Vancouver).** The [canonical proof spine](https://github.com/grandchallenge/MATHSOLVE/blob/main/research/SCC-001/CANONICAL_PROOF_SPINE.md) fixes binary determinant as the benchmark. The new result tests simultaneous necessary continuation certificates on this target, rather than assuming that many exposed minors entail many acquisitions.
+
+### The target's continuation classes
+
+Split the matrix into $k$ data rows $X$ and $r$ context rows $Y$, where $m=k+r$ and $k,r\geq2$. The restriction $f_Y(X)=\det([X;Y])$ vanishes for rank-deficient $Y$. Otherwise it is a homogeneous polynomial of degree $k$, determined exactly by the row space $U$ of $Y$. Two distinct row spaces give different leading coefficients: the set of vectors that make the continuation identically zero when inserted as the first data row is precisely $U$. Translation and affine correction cannot change those leading coefficients.
+
+Thus there are $M=G+1$ continuation classes, where $G={m\brack r}_2$ counts the row spaces. The common data-direction demand is $d=km$: for any nonzero data shift choose a context row space avoiding one of its nonzero rows. The resulting quotient determinant has a nonconstant derivative along that shift.
+
+Count actual data-bearing gates by $s$, actual context-only gates by $j$, including interleaving. The common quotient signature of VII-L has dimension $l$ modulo constants and affine part of dimension $a$. Therefore
+
+$$
+\lceil\log_2 M\rceil\leq l\leq2s-km,\quad
+j\geq l-a,\quad \rho_a(P)\leq2^{l-a}.
+$$
+
+### Joint incidence and private acquisition
+
+A context class $U$ occupies the invertible-frame fraction
+
+$$
+p_r=\prod_{i=1}^r(1-2^{-i})>1/4
+$$
+
+of the space $U^r$. For any linear context map of rank $a$, let $d_U$ be its restricted rank on that space. Each image point has at most $2^{r^2-d_U}$ preimages, so the class meets at least $p_r2^{d_U}$ cells.
+
+The average of $d_U$ is at least $ra/m$. To see this, choose a random basis of the ambient row space and select $r$ basis directions. Each selected image subspace contributes at least its incremental rank in the full ordered basis. Averaging the selected increments proves the inequality. Convexity of the exponential then gives
+
+$$
+\rho_a(P)\geq p_r G\,2^{-ka/m}.
+$$
+
+Writing $b=\log_2(p_r G)$ and using the same signature parameters yields
+
+$$
+2s\geq km+\lceil\log_2 M\rceil,\qquad
+k(2s-km)+rj\geq mb.
+$$
+
+For balanced even order and $N=m^2$, histories near the minimum permitted data-bearing budget $3N/8+O(1)$ require at least $N/4-O(1)$ context-only gates. This is conditional, not an assumption about an optimal determinant circuit.
+
+### Why imposing every cut does not solve the problem
+
+For even $m\geq4$, a single actual bank of $N/2$ quadratic products can preserve every continuation distinction across every nontrivial row cut. Choose a basis of the input dual and pair its forms. A random ordered basis has probability less than $2^{-2m}$ of a fixed pair vanishing on a fixed row. The union bound over all pairs and rows is less than one. Thus some basis has every product depending on every row.
+
+The common raw operand map is invertible. For every row cut, the data and context images are complementary; the quotient signature retains all context inputs as affine functions. In every cut $s=N/2$, $j=0$, and the target classes factor through the injective signature. All class and affine-refinement tests pass, in one real gate bank.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/32-determinant-continuation.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/32-determinant-continuation.svg" alt="Order four: 256 context matrices divide into 35 row-space classes of six full-rank frames each and one deficient class of 46 matrices. Eight quadratic gates can have an invertible common raw map retaining all data and context coordinates, yet do not compute the quartic determinant."></a>
+  <figcaption><strong>Plate XXXII.</strong> Exact order-four counts and schematic signature factorization. The bank satisfies the necessary signature constraints, not the determinant's Boolean output contract.</figcaption>
+</figure>
+
+The bank cannot compute determinant by affine readout: its outputs have degree at most two. Allowing an arbitrary common kernel would let it represent determinant, but would erase the cost of realizing that kernel. This is a precise falsifier of the all-cut signature-only relaxation, even when the cuts share actual operand maps and gate classifications.
+
+The [proof](https://github.com/grandchallenge/MATHSOLVE/blob/06f4358d95d216de56d14668964c7dd7cf3df5cf/research/SCC-001/DETERMINANT_CONTINUATION_INCIDENCE.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/06f4358d95d216de56d14668964c7dd7cf3df5cf/research/SCC-001/determinant_continuation_incidence_replay.py) record 65,536 complete continuation evaluations, 255 data directions, 36,000 full-rank class-image checks, 288 affine maps and 330 simultaneous row cuts. The uniform theorems follow from the symbolic proofs, not sampled evidence. No improvement to the unrestricted determinant lower bound, novelty or independent certification is claimed.
+
+**Next acceptance test:** the same actual nonlinear kernel must realize the target's matching coefficients of degree $m$ and rank-one affinity together. Count neither all the context labels nor the cost of materializing their minors as independent gate expenditure. The signature-only route is retired as a superlinear mechanism; the kernel realization problem remains open.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -1775,6 +1835,7 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/de8a
 | Visible-bank indexed fibre and period obstruction | Author proof; complete finite base certificates | Two independent selectors need hidden row directions at five gates; arbitrary common periods excluded |
 | Hidden product incidence | Author proof; exact finite base certificates and regression | Sharp two-block quotient charge; rank-thirteen raw-visible sector excluded |
 | Common-displacement cycle and affine rigidity | Author proof; complete finite certificates | Exact fixed-map feasibility; near-full matching obstruction; smaller-overlap embeddings open |
+| Determinant joint continuation incidence | Author proof; exact regression | Conditional private charge; one linear bank passes all row-cut signature tests |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
@@ -1785,7 +1846,7 @@ These are bounded exact truth-table regressions, not formal proofs of the univer
 
 Start with Plates I and II; reconstruct the four-variable histogram in Plate III by listing the sixteen square-free monomials. Then verify the identity in Plate V and test what changes if the extra variables in Plate VII cease to be independent. A contributor can replay the exact finite fixtures with Node.js, without installing third-party packages.
 
-The next executable research step is to constrain simultaneous lower-overlap matchings through the common cycle system and actual gate-kernel values, rather than count independent displacement capacities. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
+The canonical determinant benchmark now requires a necessary joint nonlinear-kernel realization bound, rather than counting continuation distinctions across cuts. The raw minimal-generator count and constant one-gate bound on nonquadratic dimension are ruled out. A successful test must yield a proved bound covering every reachable state, or a precise counterexample to that bound. No empirical trend is a substitute.
 
 !!! info "Research surface authority"
     **LIVE:** [SCC-001 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309).
