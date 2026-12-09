@@ -70,7 +70,13 @@
   "wake": {
     "kind": "GitHub Actions",
     "cadence": "every 10 minutes",
-    "manual_replay": true
+    "manual_replay": true,
+    "fallback": {
+      "mechanism": "existing authorized GCL execution task invokes ci/external_intake_wake.py",
+      "trigger": "validated captured evidence branch needing PR, or exact open release-trust PR ready for native protection",
+      "authority": "operator's existing authenticated workflow_dispatch only; not an App token",
+      "coalescing": "same workflow concurrency lane, active-run observation, durable wake identity journal; never blindly repeat ambiguous dispatch"
+    }
   },
   "claim_boundaries": {
     "constitutional": false,
@@ -103,5 +109,6 @@
       "certification": false,
       "protected_merge": false
     }
-  }
+  },
+  "run_status": "Per-branch failures are reported and cause nonzero controller exit; independent branches remain eligible."
 }
