@@ -535,6 +535,11 @@
       ],
       [
         "python3",
+        "ci/external_intake_wake.py",
+        "--help"
+      ],
+      [
+        "python3",
         "ci/validate_policy_reachability.py"
       ],
       [
