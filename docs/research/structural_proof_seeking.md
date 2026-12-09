@@ -68,6 +68,10 @@ For an obstruction, a productive pattern is to find a common setting in which ev
 
 See [The Architecture of Impossibility](architecture_of_impossibility.md) for elementary proved examples and limits. [Structural Capacity Calculus](../scc.md) is a specific mathematical research programme investigating acquisition and reuse; SPS is the broader method. A large representation does not establish a large necessary acquisition cost. The ability to reveal relationships separately does not prove they can be acquired jointly under a single computational history. Nor does a compact certificate establish that acquiring it is cheap.
 
+## Generative discovery companions
+
+The [human discovery guide](sps_discovery_guide.md) develops concept formation, mathematical abduction, obstruction-directed representation selection, conjecture evolution, mechanism extraction, mathematical taste and comparative validation. The [research agent companion](sps_agent_companion.md) supplies operational examples, a reproducible finite fixture and a proposed matched-budget evaluation design. These companions deepen the existing repertoire; they do not prescribe a sequence, confer new authority or establish comparative superiority.
+
 ## Application
 
 Start from the live mathematical target and actual obstruction. Choose an instrument that can change the frontier, derive or test its precise consequence, and preserve the strongest justified result including a negative one. When transferring a mechanism between domains, specify what carries over, what does not, and the bridge still owed. Analogy is not proof.
