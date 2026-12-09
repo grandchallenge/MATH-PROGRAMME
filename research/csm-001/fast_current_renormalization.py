@@ -330,3 +330,88 @@ def coarse_interface_oracle(states,pi,rates,coarse,W):
     divergence={s:-sum(v for (u,_),v in flux.items() if u==s)/p
                 for s,p in mass.items()}
     return mass,drift,divergence,flux
+
+
+def coarse_lift_oracle(A):
+    """Exact finite physical Gram/source identities and variational lower bound.
+
+    A 2x2 frozen-boundary bilayer, one particle, rational lazy physical
+    transition powers in place of exponentials. The identities use only
+    self-adjointness and commutation, shared by the physical semigroup.
+    This is an algebraic check, not a simulation of the asymptotic regime.
+    """
+    sites,states,pi,rates=finite_conditional_block(
+        A,2,1,lambda r,c,l:int(r<0 and c==0 and l==0))
+    N=len(states);p=[pi[x] for x in states]
+    index={x:i for i,x in enumerate(states)}
+    zeta=F(1,2);eps=F(1,16)
+    def add(u,v):return [a+b for a,b in zip(u,v)]
+    def mul(a,u):return [a*b for b in u]
+    def inner(u,v):return sum(a*b*w for a,b,w in zip(u,v,p))
+    def H(u):
+        out=[F(0)]*N
+        for (x,y),c in rates.items():
+            i,j=index[x],index[y]
+            out[i]+=c*(u[i]-u[j])
+        return out
+    def S(u,t):
+        for _ in range(t):u=add(u,mul(F(-1,8),H(u)))
+        return u
+    one=[F(1)]*N
+    left=sum(1<<i for i,(_,c,_) in enumerate(sites) if c==0)
+    Z=[F(2*(x&left).bit_count()-1) for x in states]
+    Z=add(Z,mul(-inner(one,Z),one))
+    chi=inner(Z,Z)
+    def P(u):return add(mul(inner(one,u),one),mul(inner(Z,u)/chi,Z))
+    def Q(u):return add(u,mul(-1,P(u)))
+    def M(u):return add(H(u),mul(zeta,u))
+    # Coarse information: left column total and right column physical bits.
+    right=((1<<len(sites))-1)^left
+    labels=[((x&left).bit_count(),x&right) for x in states]
+    ids=sorted(set(labels))
+    indicators=[[F(label==s) for label in labels] for s in ids]
+    def K(u):
+        out=[F(0)]*N
+        for h in indicators:out=add(out,mul(inner(h,u)/inner(h,h),h))
+        return out
+    def J(h):return Q(S(h,1))
+    SZ=S(Z,3);c=inner(Z,SZ)/chi
+    g=Q(SZ);W=add(Z,g);d=inner(Z,H(W))/chi
+    r=add(Q(H(W)),mul(zeta,g))
+    direct_source=K(S(r,1))
+    # Exact analog of the D'(t) formula with -H S^t in place of derivative.
+    kernel_source=K(add(add(H(S(Z,4)),mul(1-c,H(S(Z,1)))),
+                        add(mul(-d,S(Z,1)),mul(zeta,add(S(Z,4),mul(-c,S(Z,1)))))))
+    def gram_direct(h,k):return inner(J(h),M(J(k)))+eps*inner(h,k)
+    def gram_kernel(h,k):
+        u,v=S(h,1),S(k,1)
+        pu,pv=P(u),P(v)
+        return (inner(h,M(S(k,2)))-inner(pu,M(v))-inner(u,M(pv))
+                +inner(pu,M(pv))+eps*inner(h,k))
+    G=[[gram_direct(h,k) for k in indicators] for h in indicators]
+    Gk=[[gram_kernel(h,k) for k in indicators] for h in indicators]
+    if G!=Gk:raise ArithmeticError("coarse Gram identity failed")
+    def solve(A,b):
+        a=[list(row)+[v] for row,v in zip(A,b)]
+        n=len(a)
+        for i in range(n):
+            pivot=next(j for j in range(i,n) if a[j][i])
+            a[i],a[pivot]=a[pivot],a[i]
+            v=a[i][i];a[i]=[u/v for u in a[i]]
+            for j in range(n):
+                if j!=i:
+                    v=a[j][i]
+                    a[j]=[x-v*y for x,y in zip(a[j],a[i])]
+        return [row[-1] for row in a]
+    s=[inner(r,J(h)) for h in indicators]
+    if s!=[inner(direct_source,h) for h in indicators]:
+        raise ArithmeticError("source pairing failed")
+    coarse=sum(a*b for a,b in zip(s,solve(G,s)))
+    # Full compressed inverse, extended positively on the retained subspace.
+    columns=[]
+    for i in range(N):
+        u=[F(j==i) for j in range(N)]
+        columns.append(add(Q(H(Q(u))),mul(zeta,u)))
+    matrix=[list(row) for row in zip(*columns)]
+    full=inner(r,solve(matrix,r))
+    return full,coarse,direct_source,kernel_source
