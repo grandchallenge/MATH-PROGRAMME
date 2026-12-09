@@ -31,6 +31,7 @@ These are supporting records, not necessarily current research instructions or c
 - [Erdős #665 — sparse flexibility, determining sets and entropy (unadjudicated handoff)](../handoffs/ERDOS-665-SPARSE-FLEXIBILITY-001.md)
 - [Erdős #665 — local arc clusters and parity-cover obstruction (unadjudicated handoff)](../handoffs/ERDOS-665-LOCAL-CLUSTERS-001.md)
 - [Erdős #677 — effective perfect-power ratio exclusion (unadjudicated handoff)](../handoffs/ERDOS-677-PERFECT-POWER-RATIOS-001.md)
+- [Erdős #677 — necessary three-destination transport and local solvability (unadjudicated handoff)](../handoffs/ERDOS-677-THREE-DESTINATION-TRANSPORT-001.md)
 - [OpenMath 2026 Participant Trial](../campaigns/OPENMATH_2026_PARTICIPANT_TRIAL.md)
 - [OpenMath 2026 Campaign Charter](../campaigns/OPENMATH_2026_CHARTER.md)
 - [OpenMath 2026 Sprint Profile](../campaigns/OPENMATH_2026_SPRINT_PROFILE.md)
