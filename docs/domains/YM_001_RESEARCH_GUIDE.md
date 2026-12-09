@@ -876,6 +876,48 @@ The table pools the recorded samples descriptively; it is not an equilibrium est
 
 **Trust quartet:** proved exact homogeneous flow and physical cutoff limit; checked 32 rational action/force identities, paired integration controls and actual sampled data; all 21 embedded raw data digests and source digest verified, nine chain summaries recomputed and two observations replayed bit-for-bit on the exact candidate; actual equilibrium, matched cutoff limit, volume control, spectral retention, coercive crossover and independent verification remain open.
 
+## Separating the free-reference box effect from interacting scale evolution (December 9, 2026)
+
+!!! info "Result status: exact reference correction and exploratory actual Wilson measurements"
+    **Strongest claim:** the periodic free-reference artifact can be calculated exactly and disappears in the ordered continuum and bulk limits. The observed positive response persists on larger boxes at one fixed regulator and at two nearby-matched cutoffs. **Not claimed:** full equilibration, a controlled continuum fit, regulator-independent interacting growth, phase correspondence or physical mass generation. **Evidence:** [protected derivation, implementation and raw observations](https://github.com/grandchallenge/MATHSOLVE/blob/43aaec2e505630d7b9164eed05c58de935d8547e/work_packages/YM_D003_WILSON_BULK_SCALE_RESPONSE.md).
+
+### Which part of the scale response comes from the reference?
+
+The four momentum directions separate in the free heat trace. Define $k_\infty(s)=e^{-4s}I_0(4s)$ and $B_\ell(s)=9\ell^4k_\infty(s)^4/2$, the infinite-lattice free reference multiplied by the box volume. The periodic free reference has ratio
+
+$$
+r_\ell(s)=\frac{D_\ell(s)}{B_\ell(s)}
+=\left(1+2\sum_{j\ge1}\frac{I_{j\ell}(4s)}{I_0(4s)}\right)^4
+-\frac{1}{\ell^4 k_\infty(s)^4}.
+$$
+
+Discrete Fourier orthogonality gives the image sum exactly. The Bessel power series bounds each quotient by $(2s)^{j\ell}/(j\ell)!$. If the original log response is $\mathcal I$ and the same sample means are normalized using $B_\ell$ instead to give $\mathcal J$, then $\mathcal I-\mathcal J=\log r_\ell(s_1)-\log r_\ell(s_2)$. This is a known reference correction, not a removal of interacting finite-volume effects. The periodic free Gaussian control has exactly zero $\mathcal I$, not exactly zero $\mathcal J$ at finite volume.
+
+With physical period $R=a\ell$ and fixed physical flow time $t=a^2s$, Poisson summation gives the limiting ratio
+
+$$
+r_R(t)=\sum_{m\in\mathbb Z^4}e^{-R^2|m|^2/(8t)}
+-\frac{64\pi^2t^2}{R^4}.
+$$
+
+It converges to one uniformly on compact positive flow-time intervals as the physical box grows. If the positive finite bulk flowed-action density $e(t)$ exists on a matched trajectory, the actual limiting response is the logarithm of the ratio of $t^2e(t)$ at the two times. No interacting sign estimate follows from the free correction alone.
+
+### Fixed-regulator and nearby-matched comparisons
+
+The revised actual Wilson sampler performs two energy-preserving overrelaxation sweeps after each heatbath sweep and measures flowed clover charge and squared mean winding-loop trace. A fixed-staple overrelaxation is an orthogonal reflection preserving the staple scalar product and Haar measure, hence preserving the conditional Wilson law. This does not guarantee rapid mixing. Three independently initialized chains were used for each row; observations within chains are correlated.
+
+| Side length | Bare inverse coupling | First lattice flow time | Observations | Periodic excess | Bulk-reference excess |
+| --- | --- | --- | --- | --- | --- |
+| 8 | 2.70 | 0.5 | 90 | 0.2106 | 0.1088 |
+| 12 | 2.70 | 0.5 | 90 | 0.1927 | 0.1725 |
+| 16 | 2.70 | 0.5 | 60 | 0.1831 | 0.1768 |
+| 12 | 2.85 | 1.125 | 72 | 0.2157 | 0.1048 |
+| 12 | 2.90 | 1.125 | 72 | 0.1979 | 0.0870 |
+
+The later smoothing radius is always 1.4 times the first. The first three rows hold the regulator, coupling and smoothing radii fixed and enlarge the box. The corrected excess is close on the two largest volumes. The first and fourth rows hold the nominal physical box and smoothing radii fixed under a lattice-spacing change of a factor of two-thirds; their periodic reference couplings are 1.1355 and 1.1247, within about one percent. Their corrected excesses are within about four percent. These are descriptive comparisons, not statistically established equilibrium means. All 15 completed chains have positive corrected excess. In the largest fixed-regulator box, the three corrected excesses are 0.1740, 0.1767 and 0.1799. At the finer matched cutoff the flowed clover charge remains close to zero; agreement of the starts is not proof of correct sector weights. The third-cutoff attempt and individual recovery exceeded execution windows and produced no complete observation records. Failed runs are excluded. No controlled continuum or joint bulk/cutoff fit is justified.
+
+**Trust quartet:** exact normalization correction and its ordered-limit behavior proved; 384 completed observations, 15 source-bound raw files, all chain signs and reference identities checked and first two observations reproduced byte-identically; actual ensemble equilibration, matched limiting energy density, strict interacting scale growth, coercive RG crossover and phase transfer open; independent verification required. Established [twisted-boundary SU(2) numerical running](https://arxiv.org/abs/1409.1445) and [periodic zero-mode treatment](https://arxiv.org/abs/1208.1051) should guide the next analytic work rather than further exploratory repetition.
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. For the Wilson scale response, first match the reference coupling at successive cutoffs, control infrared equilibration across starts and autocorrelation/topology diagnostics, and increase box size at fixed physical smoothing radius rather than a fixed fraction of the box. A rigorous ensemble lower bound, physical spectral retention and genuinely coercive effective action are still required. The homogeneous-mode and Maxwell controls are mandatory. No continuum extrapolation from the unmatched pilot.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane now prioritizes a source-based estimate on the actual bulk flowed-energy density at fixed physical radius on a matched renormalization trajectory. The exact free normalization correction removes one known finite-box artifact; no interacting limit follows. Any further simulation requires checkpointable execution and demonstrated slow-sector equilibration, matched uncertainty and volume control. Existing numerical step scaling is a reference, not a mass-gap proof. Physical spectral retention, a genuinely coercive effective action, phase correspondence and the gap remain open.
