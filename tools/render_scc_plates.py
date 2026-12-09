@@ -463,3 +463,13 @@ p += [line(380,120,380,405),
       txt(28,520,"Global cycle consistency fails, even with an arbitrary kernel.",18,TEAL)]
 write("31-common-cycles","31","Global cycle compatibility",550,
       "Literal row and column cycles in the second T1 restriction. Their label parities agree but their offset sums are respectively one and zero; the embedding cannot be realized by any common kernel.",p)
+
+# XXXII: exact order-four class counts and schematic all-cut signature ceiling.
+p=[txt(28,78,"Distinguishing every context is not computing",25,serif=True),txt(28,105,"Binary determinant of order four, with two context rows.",18,MUTED)]
+p += [rect(28,132,704,53,WHITE,RULE,4),txt(46,165,"256 context matrices",24,INK,serif=True)]
+for i in range(35):
+    x=30+(i%7)*69;y=208+(i//7)*35
+    p += [rect(x,y,60,27,PALE,TEAL,2),txt(x+30,y+19,"6",15,TEAL,"middle")]
+p += [rect(528,208,204,167,WARM,GOLD,4),txt(630,257,"Zero class",21,INK,"middle",serif=True),txt(630,289,"46",36,GOLD,"middle",weight="700"),txt(630,318,"rank-deficient",16,MUTED,"middle"),txt(630,340,"matrices",16,MUTED,"middle")]
+p += [txt(30,399,"35 row spaces × 6 frames = 210",20,INK,serif=True),line(24,418,736,418),rect(28,439,704,59,PALE,TEAL,4),txt(380,464,"Eight quadratic gates: all 16 raw coordinates retained",20,INK,"middle",serif=True),txt(380,486,"Every row cut passes its signature test.",16,TEAL,"middle"),txt(28,533,"But a quadratic bank cannot output a quartic determinant.",20,INK,serif=True)]
+write("32-determinant-continuation","32","The all-cut signature ceiling",560,"Exact counts for the two-row context of a four-by-four determinant: 35 classes of six full-rank frames and one class of 46 deficient matrices. The eight-gate bank is a schematic description of the proved existence theorem, not a determinant circuit.",p)
