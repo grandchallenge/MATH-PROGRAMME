@@ -1779,3 +1779,71 @@ This is the algebraic cyclotomic $\mu_2$ vanishing for the actual primitive clas
 The localized ordinary global determinant maps by the local regulator to the localized rank-one local determinant. Their fibre is acyclic, and the WP35 primitive square presentation is acyclic at the same prime because its cokernel is zero there. The primitive determinant ideal is therefore the unit ideal. If the actual Kato source decision establishes the normalized and specified auxiliary generators, their local regulator coordinates are units, and the direct selected-instance determinant valuation equality follows. The historic analytic insertion still needs agreement with its actual analytic normalization; localization inverts $U$, so an equality of localized unit ideals is not an equality of augmentation values or first Bockstein coefficients.
 
 [Exact proof candidate](https://github.com/grandchallenge/MATHSOLVE/blob/ddb18ebda16345411f416c2fd2a3247287c41e9f/work_packages/BSD_R5_CW_P2_CURVE/23_53A1_PRIMITIVE_LOCAL_QUOTIENT_AND_SELMER_HEIGHT_ONE.md). The prior finite residual and Hilbert-pairing replays passed at the exact protected dependencies. No new search, independent source verdict, general BSD claim or certification. The source decision remains [MATHFORGE #239](https://github.com/grandchallenge/MATHFORGE/issues/239).
+
+## 28. The exact local lattice and primitive cyclotomic leading ideal
+
+!!! info "Fixed-curve research — 9 December 2026"
+    [CURVE-71–74](https://github.com/grandchallenge/MATHSOLVE/pull/1558) is protected and establishes the full primitive classical Selmer dual of 53a1, not only its height-one localization. [CURVE-75–76](https://github.com/grandchallenge/MATHSOLVE/pull/1559) constructs the primitive ordinary analytic function directly from stabilized modular symbols and compares its ideal with that algebraic module. Consult the latter pull request for admission status. Neither result is a uniform theorem or an independently certified classical BSD leading-term identity.
+
+### Everyone: recovering the whole algebraic obstruction
+
+The previous section showed that one particular prime of the power-series ring carries no excess Selmer obstruction. We can now recover the whole module for this curve. The local quotient contains an order-two specialization defect; keeping it rather than rounding it away determines the local lattice. The global classes generate exactly one of its two ideal generators. The remaining classical Selmer module is a copy of the 2-adic integers with trivial cyclotomic action. Under the earlier rank-one and finite Tate–Shafarevich group hypotheses, the base 2-primary Tate–Shafarevich group is zero.
+
+### Educated layperson: compare the actual functions before taking derivatives
+
+The algebraic determinant vanishes to exactly first order in the cyclotomic variable. To compare the analytic leading ideal we can construct the ordinary p-adic L-function directly from the modular form. An exact finite-character evaluation and integrality force the same first-order zero. This avoids requiring a Kato-class normalization verdict for the ideal comparison itself. It does not identify the real regulator with the p-adic regulator.
+
+### Technical: the integral local lattice and augmentation
+
+Let $\Lambda=\mathbb Z_2[[U]]$ and $L=H^1_{\mathrm{Iw}}(T^-)$ for the ordinary unramified quotient at 2. The unit root $\alpha$ satisfies $\alpha^2+\alpha+2=0$, and the valuation of $\alpha-1$ is two. The discrete Tate dual retains the sign action in the real local tower, giving $H^2_{\mathrm{Iw}}(T^-)\cong\mathbb F_2$. In the augmentation sequence
+
+$$
+0\longrightarrow L/UL\longrightarrow H^1(\mathbb Q_2,T^-)
+\longrightarrow\mathbb F_2\longrightarrow0
+$$
+
+the base torsion group has order four. Its generator maps nontrivially to the final term: reduction of the connecting map is cup product with the real quadratic character of conductor 8, and the unramified quadratic character has nonzero pairing with it. The torsion in $L/UL$ therefore has order two. The reduction of the actual global Mordell–Weil generator has order four on the special fibre, and the base specialization of a global cyclotomic basis is twice that generator up to odd unit. Its image in $L/UL$ is precisely the nonzero torsion element.
+
+The local perfect cohomology complex has a minimal free model with ranks $1,3,1$, obtained by residual base change. The first differential has entry ideal $(4,U)$, determined by the actual rank-one coefficient character; the last has entry ideal $(2,U)$, determined by its cokernel. Changing the middle basis makes the last differential $(2,U,0)$. The first is then a combination of its two free kernel generators. The exact augmentation torsion just computed forces the two combination coefficients to generate $(2,U)$. Consequently
+
+$$
+L\cong(2,U),\qquad \rho(G)=U\Lambda.
+$$
+
+The latter equality retains the order-two specialization defect: division of $\rho(b)$ by $U$ is not an operation inside the integral local lattice.
+
+The exact global second-cohomology localization is an isomorphism by Section 24. Classical Kummer Poitou–Tate thus identifies the primitive Selmer dual with the cokernel of the global-to-local Kummer quotient. At 53 the discrete Kummer image is zero after the coefficient direct limit (not necessarily at finite modulus); at 2 it is dual to the actual ordinary quotient image, a finite-index submodule of $L$ containing $U\Lambda$. Hence the Selmer dual is isomorphic to a finite-index subgroup of $(2,U)/U\Lambda\cong2\mathbb Z_2$, with trivial cyclotomic action. In particular,
+
+$$
+X_\infty\cong\Lambda/(U).
+$$
+
+Its algebraic invariants are $\mu=0,\lambda=1$. The finite augmentation control kernel injects into the torsion-free coinvariant module and is zero. The base primitive dual is $\mathbb Z_2$; with the established rank and finiteness hypotheses the 2-primary Tate–Shafarevich group vanishes. The WP35 square determinant has leading ideal $\mathbb Z_2$, as does the intrinsic WP20 square-presentation Bockstein ideal.
+
+### Technical: direct analytic leading-ideal comparison
+
+Normalize the real modular-symbol integral by the actual whole-real-locus Neron period $\Omega$, writing $q(x)$ for the resulting even periodic function of rational cusps. The protected primitive period lattice places these values in $\tfrac12\mathbb Z_{(2)}$. Put
+
+$$
+m_n(a)=\alpha^{-n}\left(q(a/2^n)-\alpha^{-1}q(a/2^{n-1})\right).
+$$
+
+The weight-two Hecke identity and the unit-root equation give exact distribution under reduction of the residue classes. Push forward the full sum to the real quotient by identifying the group elements for $a$ and $-a$. Their coefficients add to $2m_n(a)$, which is integral. No sign average is taken. This yields an integral ordinary analytic function $F_E$ in $\Lambda$. At a primitive even character its interpolation is the Gauss-sum twisted central value with the ordinary unit-root factor. At the trivial character its value is the central value divided by the actual period, times $(1-\alpha^{-1})^2$, hence zero.
+
+The exact conductor-eight modular-symbol computation of Section 16 gives
+
+$$
+v_2(F_E(-2))=1
+$$
+
+in the coordinate $U=[5]-1$. The lower-conductor term in the stabilized sum cancels by character orthogonality. Writing $F_E=UH$ with integral $H$ gives $H(0)$ odd, so $H$ is a unit. In these primitive ordinary real interpolation conventions the resulting fixed-curve ideal equality is
+
+$$
+\mathrm{char}_\Lambda X_\infty
+=\mathrm{Fitt}^0_\Lambda X_\infty
+=(F_E)=(U).
+$$
+
+Both augmentation leading ideals are the unit ideal, rather than merely having matching height-one valuations. This comparison does not assert that a particular normalized Kato class maps to $F_E$ under the actual Coleman map. Nor does it identify the intrinsic square Bockstein with the real regulator. In the coordinate $U=5^{s-1}-1$ the derivative has an extra factor $\log 5$, of valuation two, and the ordinary Euler factor above has valuation four. These cannot be discarded from a specified height or leading-term normalization.
+
+**Research evidence:** [exact local lattice and algebraic augmentation](https://github.com/grandchallenge/MATHSOLVE/blob/cc3cfa5952ffdd0c299db734aa33033a7f299075/work_packages/BSD_R5_CW_P2_CURVE/24_53A1_EXACT_LOCAL_LATTICE_AND_AUGMENTATION.md), [direct analytic measure proof](https://github.com/grandchallenge/MATHSOLVE/blob/c3c54f3e1e5c1e7bb013cba082b01f059de50504/work_packages/BSD_R5_CW_P2_CURVE/25_53A1_DIRECT_ANALYTIC_MEASURE_AND_LEADING_IDEAL.md). The actual Kato/Coleman source decision and the classical complex BSD leading-term comparison remain separate. No novelty, general BSD proof or certification is claimed.
