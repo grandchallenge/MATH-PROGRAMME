@@ -170,7 +170,7 @@ def github_render_probe(root: Path):
     return records
 
 
-def browser_math_audit(site: Path, routes: list[str]):
+def browser_math_audit(site: Path, routes: list[str], expected_counts: dict[str, int] | None = None):
     """Paint actual built ordinary-Markdown pages with the site's own loader.
 
     Explicit routes only: callers choose the affected publication scope.
@@ -231,8 +231,10 @@ def browser_math_audit(site: Path, routes: list[str]):
                             math_errors:errors.map(e=>e.getAttribute('data-mjx-error')||e.textContent||'error')};
                         }""")
                         record.update(metrics)
+                        source_expected = (expected_counts or {}).get(route, expected)
+                        record["source_expected"] = source_expected
                         record["javascript_errors"] = errors
-                        record["pass"] = (metrics["wrappers"] == expected
+                        record["pass"] = (metrics["wrappers"] == expected == source_expected
                             and metrics["painted"] == expected
                             and not metrics["failed_wrapper_indices"]
                             and not metrics["clipped_wrapper_indices"]
@@ -246,6 +248,61 @@ def browser_math_audit(site: Path, routes: list[str]):
         finally:
             browser.close()
     return results
+
+
+def browser_self_test(root: Path):
+    """Replay hostile and valid fixtures with the actual repository loader."""
+    import html
+    import shutil
+    from tempfile import TemporaryDirectory
+
+    fixtures = {
+        "fraction.html": r"\frac{1}{2}",
+        "aligned.html": r"\begin{aligned}a&=b\\c&=d\end{aligned}",
+        "malformed.html": r"\frac{1}{",
+        "undefined.html": r"\gclDefinitelyUndefined",
+        "missing.html": r"x",
+    }
+    with TemporaryDirectory(prefix="gcl-math-render-") as tmp:
+        site = Path(tmp)
+        shutil.copyfile(root / "docs/javascripts/mkdocs-math.js", site / "loader.js")
+        for route, expression in fixtures.items():
+            (site / route).write_text(
+                '<!doctype html><meta name="viewport" content="width=device-width">'
+                '<span class="arithmatex">' + html.escape(r"\(" + expression + r"\)")
+                + '</span><script src="loader.js"></script>', encoding="utf-8")
+        counts = {route: 1 for route in fixtures}
+        counts["missing.html"] = 2  # one intended formula never reached HTML
+        records = browser_math_audit(site, list(fixtures), counts)
+    positive = {"fraction.html", "aligned.html"}
+    for record in records:
+        record["fixture_pass"] = (
+            "unverified" not in record
+            and record["pass"] == (record["route"] in positive)
+        )
+    return records
+
+
+def expected_browser_counts(root: Path, routes: list[str]) -> dict[str, int]:
+    """Bind ordinary built routes to source counts, never self-count as proof."""
+    counts = {}
+    for route in routes:
+        rel = Path(route)
+        if rel.is_absolute() or ".." in rel.parts or rel.name != "index.html":
+            raise ValueError(f"expected ordinary built index.html route: {route}")
+        parent = rel.parent
+        candidates = [root / "docs" / parent / "index.md"]
+        if parent != Path("."):
+            candidates.append(root / "docs" / parent.with_suffix(".md"))
+        matches = [p for p in candidates if p.is_file()]
+        if len(matches) != 1:
+            raise ValueError(f"no unique ordinary Markdown source for {route}")
+        if "documentary-mathjax.js" in matches[0].read_text(encoding="utf-8"):
+            raise ValueError(f"documentary route requires separate renderer audit: {route}")
+        counts[route] = source_math_count(matches[0])
+        if not counts[route]:
+            raise ValueError(f"no standard math in source for {route}")
+    return counts
 
 def audit(root: Path = ROOT, site: Path | None = None, github_live: bool = False):
     paths = sorted(p for p in root.rglob("*.md")
@@ -291,17 +348,25 @@ def main():
     ap.add_argument("--output", type=Path)
     ap.add_argument("--github-live", action="store_true",
                     help="Probe GitHub GFM for the selected mathematical pages")
+    ap.add_argument("--browser-self-test", action="store_true",
+                    help="Replay real renderer positive and hostile fixtures")
     ap.add_argument("--browser-route", action="append", default=[],
                     help="Audit an exact built HTML route at desktop and mobile widths")
     ap.add_argument("--gate", action="store_true",
                     help="Fail on mathematical typography defects in flagged public mathematical pages")
     args = ap.parse_args()
     root = args.root.resolve()
+    if args.browser_self_test:
+        records = browser_self_test(root)
+        print(json.dumps(records, indent=2))
+        return int(not all(r["fixture_pass"] for r in records))
     report = audit(root, args.site_dir, github_live=args.github_live)
     if args.browser_route:
         if args.site_dir is None:
             ap.error("--browser-route requires --site-dir")
-        report["browser_math_audit"] = browser_math_audit(args.site_dir, args.browser_route)
+        report["browser_math_audit"] = browser_math_audit(
+            args.site_dir, args.browser_route,
+            expected_browser_counts(root, args.browser_route))
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n",
