@@ -146,5 +146,27 @@ class MathematicalMarkdownGateTests(unittest.TestCase):
         self.assertEqual([], issues("~~~tex\n" + r"\begin{matrix}" + "\n~~~\n"))
 
 
+
+    def test_audit_inventory_and_source_bound_browser_counts(self):
+        from tempfile import TemporaryDirectory
+        from audit_math_typography import audit, expected_browser_counts
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs = root / "docs"
+            docs.mkdir()
+            (docs / "example.md").write_text(
+                r"Good $x$; broken $\frac{1}{$.", encoding="utf-8")
+            findings = audit(root)["tex_body_findings"]
+            self.assertTrue(any(f["kind"] == "tex-unclosed-brace"
+                                and f["path"] == "docs/example.md"
+                                and f["line"] == 1 for f in findings))
+            self.assertEqual({"example/index.html": 2},
+                             expected_browser_counts(root, ["example/index.html"]))
+            with self.assertRaises(ValueError):
+                expected_browser_counts(root, ["missing/index.html"])
+            with self.assertRaises(ValueError):
+                expected_browser_counts(root, ["../example/index.html"])
+
+
 if __name__ == "__main__":
     unittest.main()
