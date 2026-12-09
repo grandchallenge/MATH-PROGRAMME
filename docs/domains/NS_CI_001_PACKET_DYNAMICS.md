@@ -2253,7 +2253,7 @@ The limit is taken for fixed $N$, before increasing $N$; no uniform remainder is
 
 The next task is to determine whether actual nonlinear evolution preserves or compensates the aligned quadratic contributions over their successive viscous times, with a uniform physical budget. Complementary replenishment, transport, selected-bank stock conservation and packing remain open.
 
-**Support:** square-sum and energy/threshold heat-stock estimates; coherent finite-energy activated data, internal quadratic Picard obstruction and nonlinear stock small-amplitude limit; [L5-62 mathematical argument](https://github.com/grandchallenge/MATHSOLVE/pull/1539). No independent certification.
+**Support:** square-sum and energy/threshold heat-stock estimates; coherent finite-energy activated data, internal quadratic Picard obstruction and nonlinear stock small-amplitude limit; [Protected L5-62](https://github.com/grandchallenge/MATHSOLVE/blob/2330a690bc0fcc90e49df0cfb3257ebe1f21187b/work_packages/NS_CI_R014_A2_L5_62_C2_COHERENT_SHELL_ACCUMULATION.md). No independent certification.
 
 
 ## 22. What would count as success?
