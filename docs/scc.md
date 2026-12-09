@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 19 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 20 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -1806,6 +1806,73 @@ The [proof](https://github.com/grandchallenge/MATHSOLVE/blob/06f4358d95d216de56d
 **Next acceptance test:** the same actual nonlinear kernel must realize the target's matching coefficients of degree $m$ and rank-one affinity together. Count neither all the context labels nor the cost of materializing their minors as independent gate expenditure. The signature-only route is retired as a superlinear mechanism; the kernel realization problem remains open.
 
 
+## VII-V. A common kernel cannot freely compose its derivatives
+
+!!! info "Result status and theorem spine"
+    **Support:** exact operand normalization, a complete finite five-gate certificate, and an elementary degree and minimum-weight argument.
+
+    **Boundary:** every five-gate kernel has second-order derivative-product degree at most six. Affine and specified near-affine row signature images are excluded. Nonaffine embeddings and the unrestricted five-versus-six interval remain open.
+
+    **Spine:** normalize actual feedback → construct one common derivative bank → multiply its basis pairs → isolate a target row → obstruct simultaneous affine displacements.
+
+### The common algebra, rather than separate derivatives
+
+Return to the two independent copies of the obstructed decision table. The previous cycle test was exact for fixed maps but relaxed the common kernel to an arbitrary function. We now use the actual multiplication budget again.
+
+For a formal five-gate history on ten independent raw operand coordinates, let $U$ be the span of the constant one and all translated differences of all five gate outputs. The output mask may be arbitrary. Define the actual product space
+
+$$
+U^{(2)}=\mathrm{span}\{uv:u,v\in U\}.
+$$
+
+Products are pointwise Boolean products on the same raw cube. In particular we do not fit a separate derivative bank to each target feature. The complete budget-specific result is
+
+$$
+\boxed{U^{(2)}\subseteq\mathrm{RM}(6,10).}
+$$
+
+Here $\mathrm{RM}(d,n)$ denotes the Boolean polynomial space of degree at most $d$ on $n$ variables. Although individual members of $U$ can have degree five, products of two members have degree at most six. This is sharp: a chain of five products computing a six-variable monomial has two first differences whose product is the original monomial.
+
+### Why the finite certificate covers every history
+
+Write the two operands of one gate as $p,q$. An invertible binary two-by-two change of the operand pair gives
+
+$$
+(Ap+Bq)(Cp+Dq)=pq+ACp+BDq.
+$$
+
+This uses Boolean idempotence and $AD+BC=1$. The replacement gate differs from the old gate by an affine combination of earlier gates and the current raw coordinates. Substitute this combination in every later operand and in the output. The new raw coordinates arise from invertible changes of each pair and lower triangular shears. The span of all gate outputs modulo affine functions is preserved. Translation differences of affine functions are constants, so the common bank including one is carried to the new bank by an invertible raw-coordinate change. Degree is invariant under such changes.
+
+The two feedback masks at a gate span a zero-, one- or two-dimensional subspace of the preceding gate coefficient space. Choose one ordered pair per such subspace. At the five successive gates there are respectively 1, 2, 5, 15 and 51 choices. This reduces the complete family to 7,650 canonical histories; the choices are representatives, not necessarily distinct affine-equivalence classes.
+
+For each representative compute the five Boolean polynomials exactly. Start with their coordinate differences and one; close their span under all ten coordinate differences. These generate all translation differences, since every shift is a product of one plus the corresponding coordinate-difference operators. A basis then suffices to test the product space by bilinearity. Every pair with degree sum exceeding six is multiplied exactly and its high-degree coefficients checked. All 2,768,950 such tests pass. All remaining pairs are covered by the degree-sum bound. There is no assumption that the same degree law holds at arbitrary budgets.
+
+### Two rare relationships must coexist
+
+In the row feature set of the obstructed base there is a linear bit which is one at just one of its sixteen points. In the two-block target this gives two independently specified linear features, one per block, each supported on sixteen of the 256 row indices. Their product isolates exactly one distinguished row.
+
+These two features must both extend to functions in the same formal bank. Indeed subtract a reference column in the actual common-kernel representation. The row-local addition cancels, leaving a translated kernel difference and a constant. The opposite feature coefficients span the whole target pairing space, so every target linear row feature is a linear combination of these differences and constants. This uses arbitrary actual local signature maps and does not assume rank tightness. The analogous conclusion holds for column features.
+
+Let $X$ be the set of actual row signatures and $x_*$ the distinguished signature. The product $e$ of the two extended rare indicators has degree at most six and restricts on $X$ to the singleton indicator of $x_*$. On any affine flat $L$ of dimension $d$ through this point, the restriction is nonzero. A nonzero degree-at-most-six polynomial on $d\geq7$ bits has weight at least $2^{d-6}$ by the elementary minimum-weight induction. Only one of its support points lies in $X$. Thus
+
+$$
+\boxed{|L\setminus X|\geq 2^{d-6}-1.}
+$$
+
+<figure class="scc-plate">
+  <a href="../assets/scc/33-derivative-products.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/33-derivative-products.svg" alt="Two target indicator supports of sixteen points intersect in one distinguished row. Their common degree-six extension requires at least two support points on a seven-flat and four on an eight-flat through that row. The remaining support points must be absent from the actual signature set."></a>
+  <figcaption><strong>Plate XXXIII.</strong> Schematic rare-feature supports and exact minimum-weight requirements. One degree-six polynomial cannot isolate a single point on a full affine seven- or eight-dimensional flat.</figcaption>
+</figure>
+
+All affine eight-flat row signature images are excluded for every feedback rank. A seven-flat through the distinguished row is excluded as well. Even an eight-flat containing that row and 254 or 255 actual row signatures is impossible: at least three points of the flat must be missing. The seven-flat statement constrains a whole subgroup of 127 nonzero displacements that would simultaneously carry the distinguished signature into the row set. It does not require an individual displacement to match nearly every row.
+
+For any full flat of dimension at least seven contained in either signature set, every pairwise product of actual target features has even parity on the corresponding endpoints. More generally any binary relation annihilating all degree-at-most-six polynomials on the raw cube must annihilate the whole second-order target feature space. This is a joint moment constraint on the actual maps, rather than a constraint on the number of independently revealed features.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/eaf7bf731a92f550a3fcf185f44703453981fd2d/research/SCC-001/DERIVATIVE_PRODUCT_DEGREE.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/eaf7bf731a92f550a3fcf185f44703453981fd2d/research/SCC-001/derivative_product_degree_replay.py) include the proof of normalization, the complete census, 122,880 point identities and 48 independent common-bank span checks. The symbolic argument transfers the finite certificate to every history in the stated budget.
+
+**Reader's reconstruction:** check the two-by-two operand identity and explain why the raw coordinate change is invertible. Then use the two rare features to derive the missing-point bound. Explain why arbitrary nonaffine row signature sets remain possible on present evidence, and why a finite five-gate theorem is not a universal acquisition law.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -1836,6 +1903,7 @@ The [proof](https://github.com/grandchallenge/MATHSOLVE/blob/06f4358d95d216de56d
 | Hidden product incidence | Author proof; exact finite base certificates and regression | Sharp two-block quotient charge; rank-thirteen raw-visible sector excluded |
 | Common-displacement cycle and affine rigidity | Author proof; complete finite certificates | Exact fixed-map feasibility; near-full matching obstruction; smaller-overlap embeddings open |
 | Determinant joint continuation incidence | Author proof; exact regression | Conditional private charge; one linear bank passes all row-cut signature tests |
+| Common derivative-product degree | Author proof; complete finite five-gate census | All feedback ranks: affine row images and near-affine distinguished-row flats excluded |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
