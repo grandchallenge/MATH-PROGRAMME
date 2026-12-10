@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "erdos0006_extraction",
+  "owner": "MATH-PROGRAMME: Erdős #6 bounded extraction replay",
+  "shards": ["contracts", "repository-regression"],
+  "depends_on": [],
+  "paths": {
+    "exact": ["experiments/erdos_proof_verification/erdos0006_extraction.py", "tests/test_erdos0006_extraction.py"],
+    "prefixes": [],
+    "test_prefixes": []
+  }
+}
