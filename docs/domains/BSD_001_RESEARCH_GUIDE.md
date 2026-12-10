@@ -1918,3 +1918,57 @@ $$
 This forces an absolute Heegner index of two and a classical quotient of one. The combined valuation residual is minus one, just as for 53a1, although the two summands differ. The primitive plus character sum at conductor eight is again four in absolute value. Consequently the unaveraged real ordinary measure construction in Section 28 yields an ordinary analytic function equal to the cyclotomic variable times a unit. The primitive analytic leading ideal and classical leading ideal are both the unit ideal. The cyclotomic derivative and ordinary Euler-factor valuations are retained as in Section 29.
 
 **Scope:** [CURVE-81–82, proof and exact replay](https://github.com/grandchallenge/MATHSOLVE/pull/1573). The finite certificate passed. This establishes a second exact classical and ordinary analytic leading-ideal comparison subject to the stated classical interfaces; consult the linked package for admission status. It does not establish the 61a1 primitive Selmer module, its 2-primary Tate-Shafarevich group, a 61a1 main conjecture or BSD equality, or independent certification. The next task is to test the global residual norm direction and the ordinary projection of a genuine global generator in the first quadratic cyclotomic layer, rather than assume that the 53a1 algebraic proof transfers.
+
+
+## 31. Collective local detection: when exact kernel vanishing must fail
+
+**Everyone.** The follow-up arithmetic argument for 61a1 has now been admitted in [CURVE-83–87](https://github.com/grandchallenge/MATHSOLVE/pull/1574). Unlike 53a1, one residual class becomes invisible at 2 in the first quadratic layer, but the same class remains visible at 61. Using the two observations together gives the exact Selmer module and the classical 2-primary BSD equality for 61a1 on the stated protected dependencies.
+
+There is a further limit. Some curves retain an integral global obstruction even when all relevant local places are used. The new work identifies such an obstruction in advance. It does not contradict BSD; it tells us which additional arithmetic contribution must be measured rather than discarded.
+
+**Educated layperson.** Local observations do not have the same power for every curve. The number of independent global possibilities can exceed the number of independent local tests. Local torsion must be taken into account before counting the available tests. In the family considered here, an even multiplicative discriminant depth necessarily removes a test. The arithmetic of the cubic division field can supply additional global possibilities through its ideal class group. These two effects give a lower bound on the undetected integral kernel.
+
+**Technical.** Write $K$ for the integral global second-cohomology localization kernel in the real cyclotomic tower, and $D=E[2^\infty]$. Compact Poitou–Tate identifies its dual with the fine Selmer group with zero local conditions. The actual residual local comparison must quotient by the image of the coefficient connecting homomorphism from local torsion modulo twice that torsion. On the base residual cohomology, this defines a joint map $\Psi$. Inflation-restriction and the absence of global residual invariants give
+
+$$
+\ker\Psi\cong(K/(2,U)K)^\vee.
+$$
+
+There is an explicit stopping depth. Let $t=v_2(\alpha-1)$ for the ordinary unit root, let $a_\ell=v_2(v_\ell(\Delta_{\min}))$ for odd bad primes, and let $k_\ell$ denote the unramified tower decomposition delay. Then the finite local torsion boundaries and the residual joint test suffice at global depth
+
+$$
+n_*=\max\left(t+3,\max_{\ell}\{k_\ell+\max(1,a_\ell)+2\}\right).
+$$
+
+This does not imply a polynomial computational cost. For the particular dyadic type of 53a1 and 61a1 the test simplifies further: the ramified quadratic factor is disjoint from the real tower, the invariant 2-primary torsion has order two, and the extended Kummer ratio of that point has square class minus one. The independent classes of 2 and minus one span the kernel of the quadratic norm on square classes. Thus the integral dyadic test is exactly the square-class norm of the quadratic-to-simple ratio. In terms of the actual cubic norm and the simple rational branch value of a representative $z$, it is the condition that the following rational local quantity is a square:
+
+$$
+\frac{N_{C/\mathbb Q}(z)}{z_r^3}.
+$$
+
+No computation in the infinite tower is needed for this dyadic type. At an odd multiplicative prime of odd discriminant depth, the remaining row is the ramified valuation parity. At even depth, the actual Tate torsion boundary removes one independent valuation direction from the possible base data. Let $d$ count the even-depth bad primes and let $c$ be the dimension of the 2-torsion in the cubic S-ideal class group. Counting the global square classes and the remaining local rows gives
+
+$$
+\dim_{\mathbb F_2} K/(2,U)K\ge d+c.
+$$
+
+When the full cubic class group has odd order, the exact count is $d+1-e$, where $e$ is the rank, zero or one, of the final dyadic unit-norm row on the subspace remaining after the valuation rows. In particular, when there are no even-depth primes, the kernel vanishes precisely when the simple rational value of a positive-norm fundamental unit is nonsquare. The two positive controls satisfy this criterion.
+
+**A genuine adverse control.** The explicit semistable ordinary curve
+
+$$
+E_*:y^2+xy=x^3-2x-15
+$$
+
+has minimal discriminant $-3^2\cdot10501$, irreducible residual representation and the stated dyadic type. The companion integer replay checks these data, including the actual local Kummer square class. Its even depth at 3 forces a nonzero integral localization kernel. No rank or Sha assertion for this curve is made.
+
+**The next correction.** A nonzero kernel need not alter the characteristic ideal: it might have finite cardinality. In the rank-one finite-Sha setting, the base fine Selmer group is finite, and the infinite fine Selmer invariants differ from it by finite local inflation groups. Thus $K/UK$ is finite and the characteristic generator of $K$ has no cyclotomic zero. The exact augmentation correction is
+
+$$
+e_K=\mathrm{length}_{\mathbb Z_2}(K/UK)
+-\mathrm{length}_{\mathbb Z_2}(K[U]).
+$$
+
+It is nonnegative and is zero exactly when the kernel has finite cardinality. If the actual global-to-local compact Kummer cokernel has a simple cyclotomic zero with leading exponent $e_Y$, the primitive classical Selmer leading exponent is $e_Y+e_K$. This is an exact algebraic correction, not an identification of real and 2-adic heights.
+
+**Scope and evidence.** [CURVE-88–93, proof and exact replay](https://github.com/grandchallenge/MATHSOLVE/pull/1579). The finite certificate passed for the two positive controls and the adverse example. Consult the linked package for protected admission. The uniform finite test and the dimension formula have the explicit hypotheses above. The rank-one assumption for the augmentation correction has not been checked for the adverse curve. The next mathematical task is to determine the two lengths rather than force kernel vanishing on a family for which that statement is false. No uniform BSD theorem, Kato source verdict, novelty or independent certification is claimed.
