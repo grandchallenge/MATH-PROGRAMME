@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Finite hostile/positive controls for the conditional BFT extraction, not prime infinitude."""
 from fractions import Fraction as F
 from itertools import combinations, product
