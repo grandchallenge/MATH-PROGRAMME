@@ -88,8 +88,11 @@ def source_issues(path: Path, root: Path = ROOT):
     return issues
 
 def source_math_count(path: Path) -> int:
-    ordinary = "\n".join(line for _, line, html in source_lines(
-        path.read_text(encoding="utf-8")) if not html)
+    return markdown_math_count(path.read_text(encoding="utf-8"))
+
+
+def markdown_math_count(markdown: str) -> int:
+    ordinary = "\n".join(line for _, line, html in source_lines(markdown) if not html)
     blocks = list(DISPLAY.finditer(ordinary))
     return len(blocks) + len(INLINE.findall(DISPLAY.sub("", ordinary)))
 
