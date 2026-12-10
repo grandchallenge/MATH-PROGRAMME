@@ -54,9 +54,29 @@ $$
 \phi(z)=zW'(z)/W(z)=10/(z-5)-4/(z+4)-6/(z+3)
 $$
 
-is positive and strictly decreasing: its derivative is $-10/(z-5)^2+4/(z+4)^2+6/(z+3)^2<0$. Thus $W$ increases to 1 and $W(vz)/W(z)$ strictly decreases for any fixed $v>1$. Consequently a fixed fraction and fixed ratio yield at most one positive pair of centers with $X\geq4$ and $Y>X$.
+is positive and strictly decreasing. Its derivative is the sum of three terms:
 
-For an effective inverse, write $X^2-4=gq$, $Y^2-4=gp$ where $g$ is a positive integer. Set $\Delta=b^2q^7-a^2p^7$. Necessarily $\Delta>0$. Expanding $W$ gives $1-W(z)=42/z^2+44/z^3-465/z^4-900/z^5<46/z^2$ and $W(z)>2/3$ for $z\geq12$. Hence
+$
+\begin{aligned}
+\phi'(z)={}&-10/(z-5)^2\\
+&+4/(z+4)^2\\
+&+6/(z+3)^2<0.
+\end{aligned}
+$
+
+The two positive terms together are strictly smaller than $10/(z-5)^2$. Thus $W$ increases to 1 and $W(vz)/W(z)$ strictly decreases for any fixed $v>1$. Consequently a fixed fraction and fixed ratio yield at most one positive pair of centers with $X\geq4$ and $Y>X$.
+
+For an effective inverse, write $X^2-4=gq$, $Y^2-4=gp$ where $g$ is a positive integer. Set $\Delta=b^2q^7-a^2p^7$. Necessarily $\Delta>0$. Expanding $W$ gives
+
+$
+\begin{aligned}
+1-W(z)={}&42/z^2+44/z^3\\
+&-465/z^4-900/z^5\\
+&<46/z^2.
+\end{aligned}
+$
+
+Also, $W(z)>2/3$ for $z\geq12$. Hence
 
 $$
 0<(b/a)^2-v^7<69(b/a)^2/z^2,\qquad g^2\Delta<69b^2q^5.
