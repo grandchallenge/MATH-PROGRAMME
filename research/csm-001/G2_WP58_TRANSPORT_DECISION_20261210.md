@@ -198,7 +198,7 @@ We record the temperature dependence of a static estimate needed for the current
 $$
 \Pr_o(\text{at least }r\text{ minority sites in }I)\le C_I A^{-l_r},
 \qquad
-\sum_h|\operatorname{Cov}_o(f,f_h)|\le
+\sum_h|\mathrm{Cov}_o(f,f_h)|\le
 C_I\|f\|_\infty^2 A^{-l_r}.
 $$
 
@@ -220,7 +220,7 @@ The last inequality follows by factoring $A^{-l_r}$ and bounding the remaining s
 The one-layer marginal of the physical canonical measure is the one-layer Gibbs law $\mu_n$ reweighted by $p_N/c_n$, with $p_j=\mu_n(N=j)$ and $c_n=\sum p_j^2$. We improve WP57's crude temperature dependence of this ratio. Apply section 7.2 with $r=1$ to the minority bit. It gives variance of the oriented magnetization at most $C n^2 A^{-4}$. The absolute magnetization has no larger variance, by the independent-copy variance identity. Restoring the physical long-component event by WP57's estimate $3n^2 2^{-n}$ contributes at most $C n^6 2^{-n}$ to that variance bound. Therefore for each fixed A,
 
 $$
-\limsup_{n\to\infty}\frac{A^4}{n^2}\operatorname{Var}_{\mu_n}|M|\le C.
+\limsup_{n\to\infty}\frac{A^4}{n^2}\mathrm{Var}_{\mu_n}|M|\le C.
 $$
 
 For all sufficiently large n (onset may depend on A), Chebyshev puts at least half the count probability in two integer intervals of total cardinality at most $C(n/A^2+1)$. Cauchy-Schwarz then gives $c_n\ge[C(n/A^2+1)]^{-1}$. WP57's checkerboard atom bound is $\max p_j\le C A^2/n$ for $A\ge A_0$. Thus
