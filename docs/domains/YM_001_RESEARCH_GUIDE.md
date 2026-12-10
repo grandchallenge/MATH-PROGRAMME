@@ -971,6 +971,48 @@ The constant is positive but depends on the finite lattice. The periodic free re
 
 **Trust quartet:** analytic local score, conditional moment, support and homogeneous-tube estimates; 96 rational coefficient identities, three lattice incidence checks, tube constants and five formal perturbative comparisons replayed on the exact candidate; signed physical response, nonperturbative crossover and actual spectral energy bridge open; independent verification required.
 
+## Adaptive tangent transport and a signed equilibrium correction (December 10, 2026)
+
+!!! info "Result status: exact finite-cutoff Wilson force comparison"
+    **Proved:** adaptive tangent identity, exact microscopic Hessian budget, strict absolute initial force derivative comparison with the quadratic Maxwell reference, local gauge Ward covariance law. **Not proved:** normalized fractional decay sign, positive physical-scale excess, coercive RG crossover or mass gap. [Protected derivation and replay](https://github.com/grandchallenge/MATHSOLVE/blob/9e2c236aef43e65a61711057273d117751957292/work_packages/YM_D003_WILSON_ADAPTIVE_TANGENT_RESPONSE.md).
+
+Let $F=\nabla H$, $J_s=D\Phi_s$ and $A_s=J_s^*J_s$ for Wilson gradient flow. The autonomous force is transported by its own flow, so $F(\Phi_s U)=J_s F(U)$. Twice applying Gibbs integration by parts in the original measure gives
+
+$$
+Q(s)=\mathbb E_\beta |F(\Phi_s U)|^2
+=\beta^{-1}\mathbb E_\beta\mathrm{tr}(A_s\mathrm{Hess}H)
++\beta^{-2}\mathbb E_\beta\mathrm{div}\,\mathrm{div}\,A_s.
+$$
+
+The second term records the dependence of the evolving tangent map on the initial field. In quadratic Maxwell the Hessian is constant, the map is deterministic, and this term vanishes. In the interacting theory averaging or freezing the tangent map would lose this contribution.
+
+Let $G$ be the sum over links of the squared disagreements between all unordered pairs of their six oriented staples, and $P=\sum_p(1-u_p^2)$. Both are gauge invariant and nonnegative. The one-link diagonal Hessian block is $x_e I_3$, where $x_e$ is the link-staple scalar product. Each mixed block for links sharing a plaquette has squared Hilbert-Schmidt norm $2+u_p^2$, by the quaternion insertion identity. Summing blocks and applying the one-link conditional integration identity yields
+
+$$
+\mathbb E_\beta\|\mathrm{Hess}H\|_{\mathrm{HS}}^2
+=648V-3\mathbb E_\beta G-12\mathbb E_\beta P-3Q(0).
+$$
+
+On the product of unit three-spheres, the Ricci tensor is twice the metric, and $\Delta H=12(N_p-H)$. The Bochner identity and Gibbs integration give
+
+$$
+Q'(0)=-2\beta^{-1}\mathbb E_\beta\|\mathrm{Hess}H\|_{\mathrm{HS}}^2
++20\beta^{-1}Q(0).
+$$
+
+Hence the bare-coupling-matched free derivative comparison is strictly positive:
+
+$$
+Q'(0)-Q'_{\rm free}(0)
+=\beta^{-1}(6\mathbb E_\beta G+24\mathbb E_\beta P+26Q(0)).
+$$
+
+This is an exact signed correction on the actual equilibrium measure at microscopic resolution, not a normalized fractional rate or an exclusively non-Abelian effect. Compact Abelian staple disagreement is also possible. No sign extrapolation to a fixed positive physical radius is justified.
+
+Gauge symmetry also fixes the untransported force covariance. At a vertex, the eight outgoing oriented link forces have common squared norm expectation $\sigma^2=Q(0)/(4V)$. The color covariance block is $\sigma^2 I_3/3$ for equal directions, zero for opposite directions, and $-\sigma^2 I_3/18$ for perpendicular directions. At distinct vertices untransported covariance vanishes by independent gauge rotations. The directional covariance has eigenvalues 0, 1 and 4/3 with multiplicities 1, 4 and 3 after removal of its scalar factor. This covariance form is also forced by the quadratic Gaussian Ward and contact identities. The nonlinear information needed for physical-scale evolution must therefore involve transported correlations and the joint dependence of the force and tangent map, not just the untransported covariance.
+
+**Trust quartet:** exact analytic identities; 384 rational mixed plaquette derivative checks, 64 staple disagreement identities, three lattice incidence and Hessian trace checks, Ward spectrum and symbolic derivative replay on the exact candidate; independent scrutiny, signed normalized physical response and physical spectral coercivity remain open. No new exploratory simulation.
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane prioritizes the signed local equilibrium response at fixed physical smoothing times, with uniform control on the actual matched measure and a justified connection to the physical spectral sector. Ordinary perturbative running and finite-box late-flow excess are not mass-generation criteria. No further exploratory repetition without a controlled sampling protocol; no continuum or coercive crossover claim from the existing measurements. Phase correspondence and the full gap remain open.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane prioritizes the signed adaptive tangent response at fixed physical smoothing radius, with actual correlated Hessian and transport estimates and a justified physical spectral bridge. The microscopic strict force comparison is not a normalized or continuum sign estimate; no further exploratory simulation without a controlled protocol. Phase correspondence and the full gap remain open.
