@@ -122,3 +122,20 @@ The practical onset problem is now quantified rather than merely suspected: the 
 ## 6. Evidence and novelty
 
 This result is an application of elementary contour counting and reversible resolvent order to the actual canonical bilayer. The literature comparison in [SOURCES.md](SOURCES.md) identifies the classical status of nongradient replacement and the missing hypotheses for importing stronger transport results. No originality, independent review or G2 certification is claimed. Exact rational arithmetic verifies the finite-size bound; separate finite physical fixtures must not be interpreted as thermodynamic experiments.
+
+
+### Exact numerical enclosures at A=1024
+
+The following bounds were evaluated in rational arithmetic. Display values are rounded upward. The response probes are z1=1 and z2=5. These are upper bounds on the actual full-generator response difference, NOT measured rates, and not a growing-size simulation.
+
+| Side n | Upper bound on squared observable mass outside E | Upper bound on response difference |
+| ---: | ---: | ---: |
+| 8 | 1.903e-9 | 8.469e-7 |
+| 64 | 1.912e-9 | 8.803e-7 |
+| 256 | 2.051e-9 | 1.390e-6 |
+| 1024 | 4.712e-9 | 9.727e-6 |
+| 4096 | 1.587e-7 | 1.927e-4 |
+| 16384 | 3.125e-5 | 0.01586 |
+| 65536 | 0.008377 | 3.761 |
+
+The exact physical oracle enumerates the 64 relative one-pair positions at side 8, computes physical swap and rung rates from alignment changes, checks the Fourier eigenfunction identity as rational shift polynomials and checks the creation-exit bound. The sector probability proof is analytical rather than a finite enumeration of the full Gibbs state space. Existing 17 WP58 regressions and both new tests passed on candidate 40c748acebbf5f40c741cf26d96bfa2c14f57343 (CHAD capture fa8f5436999c4c91be27b0b5cec307c5). The initial documentation math-gate failure was repaired before this successful run. These tests verify algebra and certificate evaluation, not independent review of the asymptotic proof.
