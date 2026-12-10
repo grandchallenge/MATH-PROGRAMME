@@ -487,3 +487,20 @@ The material conclusion is that a persistent density-memory witness, if one exis
 The previous section bounded the direct collision source in inverse energy. The present result goes beyond that: it bounds the INDIRECT effect of allowing entire trajectories to visit the rare large-contour and phase-transition configurations. In particular exponentially slow switching between globally ordered phases is not an explanation of a nonzero diffusive finite-rate gap for this density observable. Nor can an isolated rare large droplet be invoked as a necessary intermediary for that gap.
 
 The remaining generator is still an interacting conservative system. Its invariant law is exactly the count-conditioned two-polymer gas restricted to G_+ (with the extra fill-area cap); the probability of the cap failing is superpolynomially small. The number of short contours is extensive at fixed A and their local motion and interactions are all present. A uniform estimate on the remaining finite-rate coupling inside this phase is still missing. In particular this path theorem does not prove arbitrary-boundary mixing, a two-block estimate for the conservative charge, an effective constitutive law, or vanishing fixed-A memory. The next analytical obligation is a single-phase nongradient replacement uniform for that extensive short-contour gas. The standard nongradient literature identified in SOURCES.md does not supply such a result under the hypotheses currently proved here. No new work package, originality or independent certification claim.
+
+
+### 8.6 Exact replay and finite-volume path certificate
+
+The finite-volume enclosure uses the explicit WP57 canonical transfer bound, rounding its square root upward in rational arithmetic. At A=1024 its upper bound is less than 2.108e11. In the exponential area tail replace exp(-n^2/(32b)) by the rational upper bound 2^(-floor(n^2/(32b))). With the cutoff b=ceil(log(n)^2), the following are rounded-up certificate values for T=1 in diffusive time:
+
+| Side n | Cutoff b | Upper bound on bad-set probability | Upper bound on physical path-hit probability |
+| ---: | ---: | ---: | ---: |
+| 1024 | 49 | 4.408e-73 | 2.424e-60 |
+| 4096 | 70 | 8.290e-110 | 1.167e-94 |
+| 16384 | 95 | 9.293e-154 | 3.349e-136 |
+
+These are rigorous probability upper bounds from the analytical candidate, not measured frequencies or evidence that ordinary collisions are absent.
+
+The finite physical oracle uses the existing frozen 2 by 2 bilayer with two particles and symmetric empty halo (28 states). For the separate algebraic fixture the good configurations place both particles in the same layer, so one actual exchange cannot cross the two good components. All rates and conditional weights are exact rational numbers. Uniformization of the full and reflected generators verifies stationary hitting probability by eight steps and the strong action bound; exact continuous-time resolvent solves verify the integrated path estimate, inverse form order and good-phase mixture identity at A=1,2,1024. The fixture is not the large-volume contour gas. Its excluded probability is not claimed small at A=1 or A=2.
+
+All 23 targeted tests, both mathematical Markdown gates and the exact finite sweep passed at candidate 925e3786284002837c5fe30fe85af4d510ad80c1, CHAD capture a64b7df55e2f4a49a16e7ea2b1d89861. No independent specialist attestation is supplied by the local replay.
