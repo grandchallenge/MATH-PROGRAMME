@@ -1884,3 +1884,37 @@ $$
 Changing to $U=5^{s-1}-1$ adds the derivative factor $\log 5$, of valuation two. The ordinary Euler factor $(1-\alpha^{-1})^2$ has valuation four. Removing it from the derivative in the latter coordinate gives valuation minus two, not zero. Thus this result compares the correctly normalized ideals without asserting equality of real and 2-adic heights.
 
 **Scope and evidence.** [CURVE-77–80 proof and replay](https://github.com/grandchallenge/MATHSOLVE/pull/1560) give the precise source dependencies, the exact finite certificate and the fixed-curve admission record. The arithmetic replay passed. This is a direct real bridge for 53a1, not a uniform bridge theorem, a resolution of odd-primary Tate-Shafarevich groups, an actual Kato/Coleman source verdict, or independent certification. The broader BSD campaign remains open.
+
+
+## 30. A second curve: the Heegner index need not be odd
+
+**Everyone.** The classical proof has now been tested on a second actual curve, 61a1. The earlier curve had a primitive auxiliary Heegner point. Here the auxiliary point is twice a primitive generator, but a different twist central value cancels precisely the additional factor in its squared height. The exact normalized classical leading quotient is still one. We have not inferred the arithmetic Selmer group of this second curve from that analytic result.
+
+**Educated layperson.** The underlying mechanism is discreteness: once the normalized leading term is known to be a specified rational number times an integer square, certified bounds can isolate the square. The method can also determine a prime-specific valuation without isolating the entire square, provided all remaining possible indices have the same valuation. For a fixed instance with the exact twist coefficient, rigorous arbitrarily refinable bounds eventually isolate the square. This is not a uniform theorem providing the required generators or twists.
+
+**Technical.** For an optimal semistable rank-one curve with irreducible residual representation and a Heegner-compatible negative fundamental discriminant $D$ having nonzero twist central value, the classical source-normalized identity of WP57A gives
+
+$$
+B=\frac{L'(E,1)}{\Omega_E\mathrm{Reg}_E}
+=\frac{2m_K^2}{c_\infty(E^D)\lambda_D}.
+$$
+
+For 61a1 the actual equation is $y^2+xy=x^3-2x+1$. The degree-two Fricke quotient, exhibited in Michaud-Jacobs, *Fermat's Last Theorem and modular curves over real quadratic fields*, [§4.4, p22](https://arxiv.org/pdf/2102.11699), is optimal because there is no rational 2-isogeny. Semistable Manin scalar one and the primitive period projections give exact integral plus and minus Manin vectors. The companion replay builds the relation systems with Hecke operators at 2, 3 and 5, certifies rank 61 modulo 101 for both signs, and computes the odd quadratic character sum for $D=-47$ with absolute value 16. Both 2 and 61 split. The twist has one real component and period $b/\sqrt{47}$ for the primitive imaginary eigenperiod $b$, hence the normalized central value is exactly 8 after fixing its sign by the classical formula. No twist BSD formula is assumed.
+
+Rational duplication and saturation bounds establish that $(1,0)$ is a primitive generator, and rigorous interval sums for the real integral and Mellin derivative prove
+
+$$
+\frac{3}{40}<\mathrm{Reg}_E<\frac{81}{1000},\qquad
+6<\Omega_E<\frac{63}{10},\qquad
+\frac25<L'(E,1)<\frac35.
+$$
+
+Thus
+
+$$
+\frac14<B=\frac{m_K^2}{4}<\frac94.
+$$
+
+This forces $|m_K|=2$ and $B=1$. The combined residual is $2v_2(m_K)-v_2(\lambda_D)=-1$, just as for 53a1, although the two summands differ. The primitive plus character sum at conductor eight is again four in absolute value; the unaveraged real ordinary measure construction in Section 28 therefore yields $F_E=U$ times a unit. The primitive analytic $U$-leading ideal and classical leading ideal are both the unit ideal. The cyclotomic derivative and ordinary Euler-factor valuations are retained as in Section 29.
+
+**Scope:** [CURVE-81–82, proof and exact replay](https://github.com/grandchallenge/MATHSOLVE/pull/1573). The finite certificate passed. This establishes a second exact classical and ordinary analytic leading-ideal comparison subject to the stated classical interfaces; consult the linked package for admission status. It does not establish the 61a1 primitive Selmer module, its 2-primary Tate-Shafarevich group, a 61a1 main conjecture or BSD equality, or independent certification. The next task is to test the global residual norm direction and the ordinary projection of a genuine global generator in the first quadratic cyclotomic layer, rather than assume that the 53a1 algebraic proof transfers.
