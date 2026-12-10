@@ -10,8 +10,10 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from audit_math_typography import browser_math_audit, markdown_math_count
 
 ROOT = Path(__file__).resolve().parents[1]
