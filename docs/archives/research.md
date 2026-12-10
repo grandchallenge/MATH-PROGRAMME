@@ -35,6 +35,7 @@ These are supporting records, not necessarily current research instructions or c
 - [Erdős #677 — reciprocity-cycle barrier and exact rational inverse (unadjudicated handoff)](../handoffs/ERDOS-677-RECIPROCITY-CYCLES-001.md)
 - [Erdős #677 — coupled continued fractions and length-nine ratio exclusion (unadjudicated handoff)](../handoffs/ERDOS-677-COUPLED-APPROXIMANTS-001.md)
 - [Erdős #677 — effective arithmetic separation of coupled approximation defects (unadjudicated handoff)](../handoffs/ERDOS-677-NORM-SEPARATION-001.md)
+- [Erdős #677 — ratio 12 uniform Padé rescaling barrier (unadjudicated handoff)](../handoffs/ERDOS-677-RATIO-TWELVE-PADE-BARRIER-001.md)
 - [OpenMath 2026 Participant Trial](../campaigns/OPENMATH_2026_PARTICIPANT_TRIAL.md)
 - [OpenMath 2026 Campaign Charter](../campaigns/OPENMATH_2026_CHARTER.md)
 - [OpenMath 2026 Sprint Profile](../campaigns/OPENMATH_2026_SPRINT_PROFILE.md)
