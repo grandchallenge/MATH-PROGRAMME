@@ -1,0 +1,805 @@
+{
+  "provider": "plby/lean-proofs",
+  "revision": "8822f7ddef30fadbd92e1c6ab4ed897af356af5e",
+  "root": "Erdos6.lean",
+  "local_reachable": [
+    "Erdos6.lean",
+    "Erdos6/BFTExtraction.lean",
+    "Erdos6/BFTParameters.lean",
+    "Erdos6/BFTResidue.lean",
+    "Erdos6/CandidateTransport.lean",
+    "Erdos6/GenericCollision.lean",
+    "Erdos6/GenericDiagonal.lean",
+    "Erdos6/GenericFiberDiagonal.lean",
+    "Erdos6/GenericFiberDiagonalLower.lean",
+    "Erdos6/GenericFiberTermLower.lean",
+    "Erdos6/GenericMoment.lean",
+    "Erdos6/GenericOuterCollision.lean",
+    "Erdos6/GenericOuterMoment.lean",
+    "Erdos6/GenericPrimeCount.lean",
+    "Erdos6/GenericRestrictedCrossBound.lean",
+    "Erdos6/GenericRestrictedCrossLimit.lean",
+    "Erdos6/GenericRestrictedYEnvelopeLimit.lean",
+    "Erdos6/GenericRestrictedYPerturbationLimit.lean",
+    "Erdos6/GenericS1.lean",
+    "Erdos6/GenericS2.lean",
+    "Erdos6/GenericS2Error.lean",
+    "Erdos6/GenericS2ErrorLimit.lean",
+    "Erdos6/GenericS2Restricted.lean",
+    "Erdos6/LargeExcess.lean",
+    "Erdos6/LargeFiberAbel.lean",
+    "Erdos6/LargeFiberDiagonalLimit.lean",
+    "Erdos6/LargeFiberFactor.lean",
+    "Erdos6/LargeFiberLower.lean",
+    "Erdos6/LargeFiberPointwise.lean",
+    "Erdos6/LargeFiberProfile.lean",
+    "Erdos6/LargeKCandidate.lean",
+    "Erdos6/LargeOffFace.lean",
+    "Erdos6/LargeOuterMoment.lean",
+    "Erdos6/LargeParameters.lean",
+    "Erdos6/LargeRestrictedGKernelLimit.lean",
+    "Erdos6/LargeRestrictedYBridge.lean",
+    "Erdos6/LargeRestrictedYLimit.lean",
+    "Erdos6/LargeS2MainLower.lean",
+    "Erdos6/MaynardParameters.lean",
+    "Erdos6/PrimeTuple.lean"
+  ],
+  "external_frontier": [
+    "BoundedGaps.BombieriVinogradov.Proof.MainTheorem",
+    "BoundedGaps.Maynard.ConcreteFiniteSimplexRiemann",
+    "BoundedGaps.Maynard.ConcreteIndependentMomentFixedMesh",
+    "BoundedGaps.Maynard.ConcreteParameters",
+    "BoundedGaps.Maynard.ConcretePrimeCountPNTRadius",
+    "BoundedGaps.Maynard.ConcreteRadiusLogAsymptotics",
+    "BoundedGaps.Maynard.ConcreteS1CrossBound",
+    "BoundedGaps.Maynard.ConcreteS1CrossLimit",
+    "BoundedGaps.Maynard.ConcreteS2OuterCollision",
+    "BoundedGaps.Maynard.ConcreteS2OuterShellLimit",
+    "BoundedGaps.Maynard.ConcreteS2OuterUnitBoundary",
+    "BoundedGaps.Maynard.ConcreteS2ReciprocalGMeanLimit",
+    "BoundedGaps.Maynard.ConcreteS2TauAsymptotics",
+    "BoundedGaps.Maynard.ConcreteSquarefreeMeanLimit",
+    "BoundedGaps.Maynard.Distribution",
+    "BoundedGaps.Maynard.FaceDecomposition",
+    "BoundedGaps.Maynard.ImprovedGPY.Mobius",
+    "BoundedGaps.Maynard.ImprovedGPY.S2ActualError",
+    "BoundedGaps.Maynard.ImprovedGPY.S2RestrictedMainReindex",
+    "BoundedGaps.Maynard.ImprovedGPY.SieveSums",
+    "BoundedGaps.Maynard.MaynardArithmeticBounds",
+    "BoundedGaps.Maynard.MaynardLambdaSharpBound",
+    "BoundedGaps.Maynard.MaynardS1CrossCorrection",
+    "BoundedGaps.Maynard.MaynardS1CrossCorrectionBound",
+    "BoundedGaps.Maynard.MaynardS2CoordinateFiberAbel",
+    "BoundedGaps.Maynard.MaynardS2CoordinateFiberOuterWeight",
+    "BoundedGaps.Maynard.MaynardS2CoordinateFiberWirsingLogarithmic",
+    "BoundedGaps.Maynard.MaynardS2GDivisorExpansion",
+    "BoundedGaps.Maynard.MaynardS2GPositivity",
+    "BoundedGaps.Maynard.MaynardS2OuterTupleFactorization",
+    "BoundedGaps.Maynard.MaynardS2ReciprocalGSquarefreeFunction",
+    "BoundedGaps.Maynard.MaynardS2RestrictedReindex",
+    "BoundedGaps.Maynard.MaynardS2RestrictedStarredCorrectionBound",
+    "BoundedGaps.Maynard.MaynardS2RestrictedYDiagonal",
+    "BoundedGaps.Maynard.MaynardS2TotientFactorization",
+    "BoundedGaps.Maynard.MaynardS2YFaceSupport",
+    "BoundedGaps.Maynard.MaynardSupportBounds",
+    "BoundedGaps.Maynard.MaynardYDiagonalExplicit",
+    "BoundedGaps.PrimeNumberTheorem.Proof.MainTheorem",
+    "Mathlib.Analysis.Complex.ExponentialBounds",
+    "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Data.Nat.ChineseRemainder",
+    "Mathlib.MeasureTheory.Integral.Bochner.Set",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+    "Mathlib.MeasureTheory.Integral.Pi",
+    "Mathlib.Tactic.FunProp",
+    "Mathlib.Tactic.Measurability"
+  ],
+  "files": {
+    "Erdos6.lean": {
+      "blob": "f6dd1fdfd7d2ab4115ddb9e4694b3251ee6418bb",
+      "sha256": "d3a81122977b657f0d2c39b4a080603d30311695365e7263b9012dbe2cd27348",
+      "lines": 163,
+      "imports": [
+        "ErdosProblems.Erdos6.LargeExcess"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/BFTExtraction.lean": {
+      "blob": "3a83bda643ceb59d396b814ed5700a2ad0c6f470",
+      "sha256": "ca1327c93e785659208d3af958f62e05e89ca4930d6a77076d6f99e74c52ff00",
+      "lines": 236,
+      "imports": [
+        "ErdosProblems.Erdos6.PrimeTuple"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/BFTParameters.lean": {
+      "blob": "3536568ef4448e4600d77d9d109671eb991869f4",
+      "sha256": "bda78b68b8a4ac94189c36ad8dd131b9013dc28cccbd37d69b23563b7435d10a",
+      "lines": 195,
+      "imports": [
+        "ErdosProblems.Erdos6.BFTResidue",
+        "BoundedGaps.Maynard.ImprovedGPY.SieveSums"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/BFTResidue.lean": {
+      "blob": "58cfdb01b6c6f150e748c5c95257d57b92dde580",
+      "sha256": "eb3532191a8292420837b7786ef5f37e7da674ccebce5f931e1e56f2161f0c1e",
+      "lines": 181,
+      "imports": [
+        "ErdosProblems.Erdos6.BFTExtraction",
+        "Mathlib.Data.Nat.ChineseRemainder"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/CandidateTransport.lean": {
+      "blob": "454d51f3fb28d9c155c322ad2f3b8ef9db5870b1",
+      "sha256": "85f2ad94115c9b84ddfff68217cd3f2ed25374416b6abcf30a2b4ce3017a0b3f",
+      "lines": 224,
+      "imports": [
+        "ErdosProblems.Erdos6.GenericCollision",
+        "ErdosProblems.Erdos6.PrimeTuple",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/GenericCollision.lean": {
+      "blob": "64dbf8af39ac87db45d9c7ce1fab99079accc855",
+      "sha256": "2182338000c3501852780000321a3ac9efcda48c5b4708715b3c09fdd387c1f4",
+      "lines": 171,
+      "imports": [
+        "ErdosProblems.Erdos6.GenericMoment",
+        "BoundedGaps.Maynard.ConcreteSquarefreeMeanLimit"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/GenericDiagonal.lean": {
+      "blob": "794b0541545a033e5a352482ebc9312709e6cd08",
+      "sha256": "af81d0d171aebf011be64e93f75f416a9caca55d70f7d6692cb2b9feb276148c",
+      "lines": 292,
+      "imports": [
+        "ErdosProblems.Erdos6.CandidateTransport",
+        "BoundedGaps.Maynard.MaynardYDiagonalExplicit",
+        "BoundedGaps.Maynard.ConcreteRadiusLogAsymptotics"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/GenericFiberDiagonal.lean": {
+      "blob": "3a277845911b60e98bf489098a8f449558ecf3c9",
+      "sha256": "cdda8e4412f180b3cf668caeef5bc10a74df7945a98c27598567797164b149b1",
+      "lines": 143,
+      "imports": [
+        "ErdosProblems.Erdos6.LargeFiberPointwise",
+        "ErdosProblems.Erdos6.GenericOuterCollision",
+        "BoundedGaps.Maynard.MaynardS2OuterTupleFactorization",
+        "BoundedGaps.Maynard.MaynardS2GPositivity"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/GenericFiberDiagonalLower.lean": {
+      "blob": "fa2f7d94193983f751d2fc8e25a2a0fbdbdb0f41",
+      "sha256": "b7addeb4812c8a8e112b13b9dc1fe03b9bc15036cdc96bb358ddc6336bb9ba27",
+      "lines": 124,
+      "imports": [
+        "ErdosProblems.Erdos6.GenericFiberTermLower"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/GenericFiberTermLower.lean": {
+      "blob": "fbc66e82bcfe56932190592a0661b0d4ecdf8838",
+      "sha256": "61467791fd968606631d125ab6b39179fe575ecf1b7028c74af60e23a04c7a67",
+      "lines": 173,
+      "imports": [
+        "ErdosProblems.Erdos6.GenericFiberDiagonal"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/GenericMoment.lean": {
+      "blob": "97fe509cec9324e0f4c7d66596fd60acaf34bd1a",
+      "sha256": "42c5f33d24b95325e2ed719a8ffa0a4ebfc200000b6e13fb9cc5c11c3a3a7b81",
+      "lines": 659,
+      "imports": [
+        "ErdosProblems.Erdos6.BFTParameters",
+        "BoundedGaps.Maynard.ConcreteFiniteSimplexRiemann",
+        "BoundedGaps.Maynard.ConcreteIndependentMomentFixedMesh"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/GenericOuterCollision.lean": {
+      "blob": "923da7fc0b11cc78b134246a20b0ec6d1dbbd4e8",
+      "sha256": "c2cfdf1b08edfcf49cc3d99f0495b346aec7312217744addcb9937fc2f338829",
+      "lines": 212,
+      "imports": [
+        "ErdosProblems.Erdos6.GenericOuterMoment"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/GenericOuterMoment.lean": {
+      "blob": "0bca699972f1de25916928fef472629cc792dd98",
+      "sha256": "6e5d43016ddf7d9b632b8d1636281cb0b083b3e54bbee390b275bea3e3a62acf",
+      "lines": 744,
+      "imports": [
+        "ErdosProblems.Erdos6.GenericMoment",
+        "BoundedGaps.Maynard.ConcreteS2OuterShellLimit",
+        "BoundedGaps.Maynard.ConcreteS2OuterUnitBoundary",
+        "BoundedGaps.Maynard.ConcreteS2OuterCollision"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/GenericPrimeCount.lean": {
+      "blob": "abd53c98d78bf2466071ab1ffbd293af239e2a07",
+      "sha256": "e0d08a99af66e5f33af9bee8d272c52117a35878291b0c6738ec58f490789359",
+      "lines": 145,
+      "imports": [
+        "ErdosProblems.Erdos6.LargeRestrictedGKernelLimit",
+        "BoundedGaps.Maynard.ConcretePrimeCountPNTRadius",
+        "BoundedGaps.PrimeNumberTheorem.Proof.MainTheorem"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/GenericRestrictedCrossBound.lean": {
+      "blob": "011d38446306c9ee65bb2c1beae13b17bf740d3e",
+      "sha256": "12f3bc58932c72398de5696a8e581d2f02229b3094afcdc5dad329f1bfe20687",
+      "lines": 137,
+      "imports": [
+        "ErdosProblems.Erdos6.GenericRestrictedYPerturbationLimit",
+        "BoundedGaps.Maynard.MaynardS2RestrictedStarredCorrectionBound"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/GenericRestrictedCrossLimit.lean": {
+      "blob": "1fa84b66fc65f45f2325437543174575d1386a2b",
+      "sha256": "2fee403d3533c8522977f5726b10f17d2b8b597f3c953db0c6ec64406ed29755",
+      "lines": 216,
+      "imports": [
+        "ErdosProblems.Erdos6.GenericRestrictedCrossBound"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/GenericRestrictedYEnvelopeLimit.lean": {
+      "blob": "cd5a3bcdcd6f36d1ee1d434857cbe3ccc784e815",
+      "sha256": "9bcedf0938f7af50a375990dc49259925c796193d4eb62d5f12dc2683e2f338c",
+      "lines": 174,
+      "imports": [
+        "ErdosProblems.Erdos6.LargeRestrictedYBridge"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/GenericRestrictedYPerturbationLimit.lean": {
+      "blob": "45932aa48409938144c6bdac69c6d762fe7cc9a0",
+      "sha256": "ccfae0274cd18ec81f574d6f7406bcb6fc40f6c61af7f47454a6e75d037ed54d",
+      "lines": 326,
+      "imports": [
+        "ErdosProblems.Erdos6.GenericRestrictedYEnvelopeLimit",
+        "BoundedGaps.Maynard.ConcreteS2ReciprocalGMeanLimit",
+        "BoundedGaps.Maynard.MaynardS2ReciprocalGSquarefreeFunction"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/GenericS1.lean": {
+      "blob": "1450f23a589c49b01c04727a4ca768341afe3914",
+      "sha256": "72e6e1cf94b3525501f7ed034dbf5fae0e06cd94379757b2bc619d75dfe3a029",
+      "lines": 687,
+      "imports": [
+        "ErdosProblems.Erdos6.GenericDiagonal",
+        "ErdosProblems.Erdos6.BFTParameters",
+        "BoundedGaps.Maynard.ImprovedGPY.Mobius",
+        "BoundedGaps.Maynard.MaynardS1CrossCorrection",
+        "BoundedGaps.Maynard.MaynardS1CrossCorrectionBound",
+        "BoundedGaps.Maynard.MaynardArithmeticBounds",
+        "BoundedGaps.Maynard.MaynardSupportBounds",
+        "BoundedGaps.Maynard.ConcreteS1CrossLimit"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/GenericS2.lean": {
+      "blob": "f66c19a37b05500fea51030323b6cfcda251fad6",
+      "sha256": "34ba77063cdd9e60bd07fcbdb802951d2f5a4e0801dfcc4ffce4379f12dab65a",
+      "lines": 77,
+      "imports": [
+        "ErdosProblems.Erdos6.GenericS1",
+        "BoundedGaps.Maynard.ImprovedGPY.S2ActualError"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/GenericS2Error.lean": {
+      "blob": "b7c065dcf63e09c802c86ca24977d0704652e51f",
+      "sha256": "77daf9d527d9f6e84a585b00f7bb38a15ca137841d77f7012f8cec6b17d7eb84",
+      "lines": 151,
+      "imports": [
+        "ErdosProblems.Erdos6.GenericS2",
+        "BoundedGaps.Maynard.ConcreteS2TauAsymptotics",
+        "BoundedGaps.Maynard.MaynardLambdaSharpBound"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/GenericS2ErrorLimit.lean": {
+      "blob": "e13850634bd05035720d12282301af5aec86d8cf",
+      "sha256": "019fe1dc9b5e13669c204a31ce757fe355b742c12b588eda4f8a937188bfb8a8",
+      "lines": 395,
+      "imports": [
+        "ErdosProblems.Erdos6.GenericS2Error"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/GenericS2Restricted.lean": {
+      "blob": "4bb96a518ea048836d2883b98cc38a988a2cc8a2",
+      "sha256": "ac8040ea6c232dca62a7a1cdac24c62733113e81d52dae6ce7ea4f1f78f87c59",
+      "lines": 147,
+      "imports": [
+        "ErdosProblems.Erdos6.GenericS2",
+        "BoundedGaps.Maynard.ImprovedGPY.S2RestrictedMainReindex",
+        "BoundedGaps.Maynard.MaynardS2TotientFactorization",
+        "BoundedGaps.Maynard.MaynardS2GDivisorExpansion",
+        "BoundedGaps.Maynard.MaynardS2RestrictedReindex",
+        "BoundedGaps.Maynard.MaynardS2RestrictedYDiagonal",
+        "BoundedGaps.Maynard.MaynardS2YFaceSupport"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/LargeExcess.lean": {
+      "blob": "daff93681815192340f70c68dd83cac0a83f0aad",
+      "sha256": "c3024890e716922b9d6187b76b83d600df257fca4f8e9f4c7904e8c1ec1490fa",
+      "lines": 122,
+      "imports": [
+        "ErdosProblems.Erdos6.LargeParameters",
+        "ErdosProblems.Erdos6.GenericS2ErrorLimit"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/LargeFiberAbel.lean": {
+      "blob": "03821aecc47ca664339f7d5aac941abc4f9ab5bf",
+      "sha256": "d63826959b0dd8cd3ba43296a16069639008201f2a2927c3e844f1c1a64efa6d",
+      "lines": 141,
+      "imports": [
+        "ErdosProblems.Erdos6.LargeFiberProfile"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/LargeFiberDiagonalLimit.lean": {
+      "blob": "45b32e1e70e0a7c113cd2292f6145ac35d87438f",
+      "sha256": "3af1da5827b3c9a61532a95e00edff7ffc2b68e71151f374e40cc81bbd0534f9",
+      "lines": 195,
+      "imports": [
+        "ErdosProblems.Erdos6.GenericFiberDiagonalLower"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/LargeFiberFactor.lean": {
+      "blob": "bf8a214f7784dd3806a8791e91a21ac579fdb9c2",
+      "sha256": "a95139a12d1370ad75890813c53fe55a326c4d2136cfdce962e7ebe5cc3e5d65",
+      "lines": 140,
+      "imports": [
+        "ErdosProblems.Erdos6.LargeOffFace"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/LargeFiberLower.lean": {
+      "blob": "3ca7f79886c0168babf730d37ed4fc31af6c25ed",
+      "sha256": "e856c48d7502eadd3e750cfeff8bcaff69b62fe265564f6b9c612f0de5711dcc",
+      "lines": 162,
+      "imports": [
+        "ErdosProblems.Erdos6.LargeFiberAbel",
+        "Mathlib.Analysis.Convex.SpecificFunctions.Basic"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/LargeFiberPointwise.lean": {
+      "blob": "80b0602a99c137171df9f243ce6adf50e007b448",
+      "sha256": "57d491f9a6fde797e40e4b31a3944b717158c9c9abdd30b20cd8d2b2ab413373",
+      "lines": 369,
+      "imports": [
+        "ErdosProblems.Erdos6.LargeFiberFactor"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/LargeFiberProfile.lean": {
+      "blob": "e97665a1fa00f0bb9d4798252f1f8c379b81fd20",
+      "sha256": "1aa2010bb28846c43872c05ac8cbce3ad75126e0313645cd3e8ea8c1b7052e56",
+      "lines": 347,
+      "imports": [
+        "ErdosProblems.Erdos6.LargeOuterMoment",
+        "BoundedGaps.Maynard.MaynardS2CoordinateFiberAbel",
+        "BoundedGaps.Maynard.MaynardS2CoordinateFiberWirsingLogarithmic",
+        "BoundedGaps.Maynard.MaynardS2CoordinateFiberOuterWeight"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/LargeKCandidate.lean": {
+      "blob": "4b67e8a63173fb99e45373006ea4ef0b41a73d57",
+      "sha256": "f2510c0e84288bf942facfcf1f5062517b1ada3393499754152548f3bbe08f4b",
+      "lines": 1531,
+      "imports": [
+        "ErdosProblems.Erdos6.MaynardParameters",
+        "BoundedGaps.Maynard.FaceDecomposition",
+        "Mathlib.MeasureTheory.Integral.Pi",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Tactic.FunProp",
+        "Mathlib.Tactic.Measurability"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/LargeOffFace.lean": {
+      "blob": "3b376293ea8046e88c0fa9c5cc60e11acce16044",
+      "sha256": "8b999ee89d5d78a1eeb9a9da7e515292170912ae4f6419d1b87b1e19f51278ba",
+      "lines": 209,
+      "imports": [
+        "ErdosProblems.Erdos6.LargeFiberLower"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/LargeOuterMoment.lean": {
+      "blob": "4a64a747322bac9e8aae35c1a360c23d0f35e29b",
+      "sha256": "c5cca0dd23fcc57c4724a1d55afb2baa1c907cb18f6f854730ca77fbf01af11d",
+      "lines": 511,
+      "imports": [
+        "ErdosProblems.Erdos6.GenericOuterCollision",
+        "ErdosProblems.Erdos6.CandidateTransport"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/LargeParameters.lean": {
+      "blob": "d735f4bb4dfe95df84e38a7541bdf0de1bbae930",
+      "sha256": "6c607449cf3643f0c93dd25b4086af2bf8a038bf0f694e3acef3f24862f2127c",
+      "lines": 191,
+      "imports": [
+        "ErdosProblems.Erdos6.LargeS2MainLower",
+        "BoundedGaps.BombieriVinogradov.Proof.MainTheorem"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/LargeRestrictedGKernelLimit.lean": {
+      "blob": "31ab3d098c63f1ab620d6392e1911d4a9014dfc7",
+      "sha256": "1a9c7aed08b3c28b0da16693275d37a9dfd2defd55a0e0cc70e265cf0c4725b1",
+      "lines": 69,
+      "imports": [
+        "ErdosProblems.Erdos6.LargeRestrictedYLimit",
+        "ErdosProblems.Erdos6.GenericRestrictedCrossLimit"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/LargeRestrictedYBridge.lean": {
+      "blob": "461aa45a15b6f35d09def2d5591be14de7503fc9",
+      "sha256": "c86cb95802d4d09a1b6dfec3b1d7c03faee2f249af74ab45a5dfc22f4cc7c2a7",
+      "lines": 177,
+      "imports": [
+        "ErdosProblems.Erdos6.LargeFiberDiagonalLimit",
+        "ErdosProblems.Erdos6.GenericS2Restricted",
+        "BoundedGaps.Maynard.ConcreteS1CrossBound"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/LargeRestrictedYLimit.lean": {
+      "blob": "ad08003a1fd90c513a079e89fe0f9219aa4af4f4",
+      "sha256": "504a8fb1c6a3cc0f33c265ee8e4b844cffc87b21d8f007389b6919b5ebf528c4",
+      "lines": 77,
+      "imports": [
+        "ErdosProblems.Erdos6.GenericRestrictedYPerturbationLimit"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/LargeS2MainLower.lean": {
+      "blob": "ddee451f9d3fd4fb36d324176646100d8d24adf5",
+      "sha256": "c97763b1b0ac05676bfaf5c4e6fa93a90909a51498331c2f488ad79547438b50",
+      "lines": 193,
+      "imports": [
+        "ErdosProblems.Erdos6.GenericPrimeCount"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/MaynardParameters.lean": {
+      "blob": "89cee8c4e1dc890f6819228ce7604251f473d92f",
+      "sha256": "bc7eaa2ecf416bb97f0242834a4c0c11a89970a0713f92cecbd7af8a51e9ee81",
+      "lines": 97,
+      "imports": [
+        "BoundedGaps.Maynard.ConcreteParameters"
+      ],
+      "lexical_flags": []
+    },
+    "Erdos6/PrimeTuple.lean": {
+      "blob": "1f8ad6e9540d23ce37e63233e88623b04afd34e7",
+      "sha256": "2f2274f064e7394b033015bff2861fa9947e367b75e41cb14cb05b4ebcb0bbe6",
+      "lines": 134,
+      "imports": [
+        "ErdosProblems.Erdos6.LargeKCandidate",
+        "BoundedGaps.Maynard.Distribution"
+      ],
+      "lexical_flags": []
+    }
+  },
+  "external_transitive_closure_audited": false,
+  "kernel_replayed": false,
+  "external_frontier_identity": {
+    "BoundedGaps.BombieriVinogradov.Proof.MainTheorem": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/BombieriVinogradov/Proof/MainTheorem.lean",
+      "blob": "ab1db9f72d34366442e8314036a23e4a0399558d"
+    },
+    "BoundedGaps.Maynard.ConcreteFiniteSimplexRiemann": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/ConcreteFiniteSimplexRiemann.lean",
+      "blob": "adc2d90eada37eeacb4fb60e3535c8ddf4700569"
+    },
+    "BoundedGaps.Maynard.ConcreteIndependentMomentFixedMesh": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/ConcreteIndependentMomentFixedMesh.lean",
+      "blob": "3d86cbde587e5b6a340b9ff2111e4ec578e636c0"
+    },
+    "BoundedGaps.Maynard.ConcreteParameters": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/ConcreteParameters.lean",
+      "blob": "ed440583d49d6002f3296d31b0b431c23d45c77a"
+    },
+    "BoundedGaps.Maynard.ConcretePrimeCountPNTRadius": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/ConcretePrimeCountPNTRadius.lean",
+      "blob": "8220548d22db5167267eec140bebaeb122d88b32"
+    },
+    "BoundedGaps.Maynard.ConcreteRadiusLogAsymptotics": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/ConcreteRadiusLogAsymptotics.lean",
+      "blob": "8a0d2508c1bdc1896a99fb3dce0cbbcca1ed49e4"
+    },
+    "BoundedGaps.Maynard.ConcreteS1CrossBound": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/ConcreteS1CrossBound.lean",
+      "blob": "59af3f07dd5cdd782d15fa91464114a51aff24e3"
+    },
+    "BoundedGaps.Maynard.ConcreteS1CrossLimit": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/ConcreteS1CrossLimit.lean",
+      "blob": "c9a9843f76026489a30f2febd6b7cadb39992c05"
+    },
+    "BoundedGaps.Maynard.ConcreteS2OuterCollision": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/ConcreteS2OuterCollision.lean",
+      "blob": "afdec7d1637851677bcfd05f089acd483b22eca9"
+    },
+    "BoundedGaps.Maynard.ConcreteS2OuterShellLimit": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/ConcreteS2OuterShellLimit.lean",
+      "blob": "da1ff596af81c8a7ed576af9dab4f749563633ca"
+    },
+    "BoundedGaps.Maynard.ConcreteS2OuterUnitBoundary": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/ConcreteS2OuterUnitBoundary.lean",
+      "blob": "1be528cda0ab00d66293a43c18d180231581bfb3"
+    },
+    "BoundedGaps.Maynard.ConcreteS2ReciprocalGMeanLimit": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/ConcreteS2ReciprocalGMeanLimit.lean",
+      "blob": "89bd5e62f107973e105ee0a2094bb27ee2a0a958"
+    },
+    "BoundedGaps.Maynard.ConcreteS2TauAsymptotics": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/ConcreteS2TauAsymptotics.lean",
+      "blob": "3629cbc497c0f9a59f7666fecde5a84728054836"
+    },
+    "BoundedGaps.Maynard.ConcreteSquarefreeMeanLimit": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/ConcreteSquarefreeMeanLimit.lean",
+      "blob": "204d4c09e8cc4ecd552330ea82ae1dd5c0d4eef3"
+    },
+    "BoundedGaps.Maynard.Distribution": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/Distribution.lean",
+      "blob": "dce8b990b62ea3ae277955d83d3a5ca6996279ea"
+    },
+    "BoundedGaps.Maynard.FaceDecomposition": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/FaceDecomposition.lean",
+      "blob": "f9e731cd436cfbd1ae203bfb8fee61227b6aec07"
+    },
+    "BoundedGaps.Maynard.ImprovedGPY.Mobius": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/ImprovedGPY/Mobius.lean",
+      "blob": "c05320b1561085b760765d2b3cff0965272d2916"
+    },
+    "BoundedGaps.Maynard.ImprovedGPY.S2ActualError": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/ImprovedGPY/S2ActualError.lean",
+      "blob": "3e3d319cc382805bf4e9d275ec356dd04143a53b"
+    },
+    "BoundedGaps.Maynard.ImprovedGPY.S2RestrictedMainReindex": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/ImprovedGPY/S2RestrictedMainReindex.lean",
+      "blob": "979a56b9073ea1a4ed92ce0d02b23a29ea4ec887"
+    },
+    "BoundedGaps.Maynard.ImprovedGPY.SieveSums": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/ImprovedGPY/SieveSums.lean",
+      "blob": "744632d555062cfc8af352c4fcfcd7ae08123997"
+    },
+    "BoundedGaps.Maynard.MaynardArithmeticBounds": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/MaynardArithmeticBounds.lean",
+      "blob": "50fd0a4975ab12fa65426bb857200b4718af7a0f"
+    },
+    "BoundedGaps.Maynard.MaynardLambdaSharpBound": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/MaynardLambdaSharpBound.lean",
+      "blob": "ab3e7512b90f2dc2ea9ca0c153c98b47f53b027b"
+    },
+    "BoundedGaps.Maynard.MaynardS1CrossCorrection": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/MaynardS1CrossCorrection.lean",
+      "blob": "129726c32b06a402b04a9ac42b5037e6b8d01e2e"
+    },
+    "BoundedGaps.Maynard.MaynardS1CrossCorrectionBound": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/MaynardS1CrossCorrectionBound.lean",
+      "blob": "88a59b019a85ee1c747a9ae1c1d1d069cc23f49f"
+    },
+    "BoundedGaps.Maynard.MaynardS2CoordinateFiberAbel": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/MaynardS2CoordinateFiberAbel.lean",
+      "blob": "38283fcdcf3a0663269295a4c360e89380d70d8c"
+    },
+    "BoundedGaps.Maynard.MaynardS2CoordinateFiberOuterWeight": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/MaynardS2CoordinateFiberOuterWeight.lean",
+      "blob": "a3957a3bf3e9a70eab1eed4403830b5a7da9e372"
+    },
+    "BoundedGaps.Maynard.MaynardS2CoordinateFiberWirsingLogarithmic": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/MaynardS2CoordinateFiberWirsingLogarithmic.lean",
+      "blob": "09b0ea3838d2e559e84d3696dd4e202cced1a262"
+    },
+    "BoundedGaps.Maynard.MaynardS2GDivisorExpansion": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/MaynardS2GDivisorExpansion.lean",
+      "blob": "5d6ef36e00a634a2dc8ff5c2724068cbe1eafd37"
+    },
+    "BoundedGaps.Maynard.MaynardS2GPositivity": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/MaynardS2GPositivity.lean",
+      "blob": "d0c14582f621e35a4b1c74a27d03ea15c151b4bb"
+    },
+    "BoundedGaps.Maynard.MaynardS2OuterTupleFactorization": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/MaynardS2OuterTupleFactorization.lean",
+      "blob": "a4deeec0872df07474b93d947a5998b93b940bb6"
+    },
+    "BoundedGaps.Maynard.MaynardS2ReciprocalGSquarefreeFunction": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/MaynardS2ReciprocalGSquarefreeFunction.lean",
+      "blob": "87ae0afcd477edb20d382d22612536fe1b83fb2b"
+    },
+    "BoundedGaps.Maynard.MaynardS2RestrictedReindex": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/MaynardS2RestrictedReindex.lean",
+      "blob": "b5ef8a80a96e5a4545fe3af8312cc13edda066ec"
+    },
+    "BoundedGaps.Maynard.MaynardS2RestrictedStarredCorrectionBound": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/MaynardS2RestrictedStarredCorrectionBound.lean",
+      "blob": "16d4cc3585ce822ccdc6d7c388eb7b474e83dfd8"
+    },
+    "BoundedGaps.Maynard.MaynardS2RestrictedYDiagonal": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/MaynardS2RestrictedYDiagonal.lean",
+      "blob": "3ace3521fab336cf5412542e60104ff4235123fd"
+    },
+    "BoundedGaps.Maynard.MaynardS2TotientFactorization": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/MaynardS2TotientFactorization.lean",
+      "blob": "ee04817ad70e975e3ea338661afb39199def3633"
+    },
+    "BoundedGaps.Maynard.MaynardS2YFaceSupport": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/MaynardS2YFaceSupport.lean",
+      "blob": "fa3253bbb09bff3e6204415fdac50e9d5e51f577"
+    },
+    "BoundedGaps.Maynard.MaynardSupportBounds": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/MaynardSupportBounds.lean",
+      "blob": "539a083b1175d97f506db35a214e105278af194b"
+    },
+    "BoundedGaps.Maynard.MaynardYDiagonalExplicit": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/Maynard/MaynardYDiagonalExplicit.lean",
+      "blob": "1497e448f6ef67bca1f53bce23bad773d1df1275"
+    },
+    "BoundedGaps.PrimeNumberTheorem.Proof.MainTheorem": {
+      "repository": "frenzymath/FormalPantheon",
+      "commit": "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1",
+      "path": "BoundedGaps/BoundedGaps/PrimeNumberTheorem/Proof/MainTheorem.lean",
+      "blob": "a06c6c7d1939e08bd0e378fe317aab304d7d9986"
+    },
+    "Mathlib.Analysis.Complex.ExponentialBounds": {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Complex/ExponentialBounds.lean",
+      "blob": "747071091440887040140f84067ad4afd2f4cc4b"
+    },
+    "Mathlib.Analysis.Convex.SpecificFunctions.Basic": {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Convex/SpecificFunctions/Basic.lean",
+      "blob": "f95cb7777e4985235506a36b0631586c6bb2461f"
+    },
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic": {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean",
+      "blob": "335df785f4a6b999c0836dc5a67c359f7766d56a"
+    },
+    "Mathlib.Data.Nat.ChineseRemainder": {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Data/Nat/ChineseRemainder.lean",
+      "blob": "437d1209fbd328d5b3e482f45313bc7c39ba59e9"
+    },
+    "Mathlib.MeasureTheory.Integral.Bochner.Set": {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Integral/Bochner/Set.lean",
+      "blob": "338ff3f267c912291cbf581e3cd3f2de78982a82"
+    },
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus": {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean",
+      "blob": "82d269a5e9269d791f5581f5f0da29cfc125541a"
+    },
+    "Mathlib.MeasureTheory.Integral.Pi": {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Integral/Pi.lean",
+      "blob": "b3c25bf06d8f65f099cd65501eee61b34e1d9a2d"
+    },
+    "Mathlib.Tactic.FunProp": {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Tactic/FunProp.lean",
+      "blob": "5520c3927b2e92d9b64d78bb9727ade421c8c857"
+    },
+    "Mathlib.Tactic.Measurability": {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Tactic/Measurability.lean",
+      "blob": "4f0404df9bad7beab73fe51828a91b7d28bf02b4"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "counts": {
+    "CRT_tuples": 4,
+    "positive_margin_cases": 12,
+    "weighted_support_cases": 46656,
+    "positive_excess_cases": 10570,
+    "actual_translate_scan": 2000,
+    "isolated_four_shift_cases": 0,
+    "nonisolated_four_shift_cases": 85,
+    "hostile_controls": 5,
+    "abstract_isolation_control": 1,
+    "k4_translate_scan": 200000,
+    "k4_actual_isolated_cases": 60,
+    "first_isolated_translate": 1995
+  },
+  "scope": "FINITE_CONDITIONAL_CONTROLS_ONLY",
+  "kernel_replayed": false,
+  "prime_infinitude_proved_by_tests": false
+}
