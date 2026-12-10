@@ -1,0 +1,136 @@
+{
+  "evaluation_actions": 249258,
+  "evaluation_episodes": 11760,
+  "hanabi_focal": {
+    "balanced": {
+      "episodes": 960,
+      "mean": 5.363541666666666,
+      "partner_means": {
+        "balanced": 9.591666666666667,
+        "bold": 0.9375,
+        "random": 0.041666666666666664,
+        "safe": 10.883333333333333
+      },
+      "seed_means": [
+        5.84375,
+        5.14375,
+        5.103125
+      ]
+    },
+    "bold": {
+      "episodes": 960,
+      "mean": 0.8291666666666667,
+      "partner_means": {
+        "balanced": 0.9375,
+        "bold": 0.0,
+        "random": 0.0,
+        "safe": 2.379166666666667
+      },
+      "seed_means": [
+        0.728125,
+        0.809375,
+        0.95
+      ]
+    },
+    "euclid": {
+      "episodes": 960,
+      "mean": 5.247916666666667,
+      "partner_means": {
+        "balanced": 9.166666666666666,
+        "bold": 1.6208333333333333,
+        "random": 0.029166666666666667,
+        "safe": 10.175
+      },
+      "seed_means": [
+        5.478125,
+        5.115625,
+        5.15
+      ]
+    },
+    "mirror": {
+      "episodes": 960,
+      "mean": 4.904166666666667,
+      "partner_means": {
+        "balanced": 8.745833333333334,
+        "bold": 1.4041666666666666,
+        "random": 0.025,
+        "safe": 9.441666666666666
+      },
+      "seed_means": [
+        5.1375,
+        4.5125,
+        5.0625
+      ]
+    },
+    "random": {
+      "episodes": 960,
+      "mean": 0.020833333333333332,
+      "partner_means": {
+        "balanced": 0.041666666666666664,
+        "bold": 0.0,
+        "random": 0.0,
+        "safe": 0.041666666666666664
+      },
+      "seed_means": [
+        0.0625,
+        0.0,
+        0.0
+      ]
+    },
+    "safe": {
+      "episodes": 960,
+      "mean": 5.898958333333334,
+      "partner_means": {
+        "balanced": 10.883333333333333,
+        "bold": 2.379166666666667,
+        "random": 0.041666666666666664,
+        "safe": 10.291666666666666
+      },
+      "seed_means": [
+        5.928125,
+        5.628125,
+        6.140625
+      ]
+    }
+  },
+  "kuhn_ordered": {
+    "kuhn_poker:cfr/cfr": {
+      "episodes": 1200,
+      "returns": [
+        -0.04,
+        0.04
+      ]
+    },
+    "kuhn_poker:cfr/kuhn_rule": {
+      "episodes": 1200,
+      "returns": [
+        -0.0475,
+        0.0475
+      ]
+    },
+    "kuhn_poker:cfr/random": {
+      "episodes": 1200,
+      "returns": [
+        0.11916666666666667,
+        -0.11916666666666667
+      ]
+    },
+    "kuhn_poker:kuhn_rule/cfr": {
+      "episodes": 1200,
+      "returns": [
+        -0.08083333333333333,
+        0.08083333333333333
+      ]
+    },
+    "kuhn_poker:random/cfr": {
+      "episodes": 1200,
+      "returns": [
+        -0.19666666666666666,
+        0.19666666666666666
+      ]
+    }
+  },
+  "protocol": "DUG-ARENA-001",
+  "report_sha256": "a78c84987984f8200784de578a48403ee2dd5b9f45a8c8ac107e25a7ab2312d8",
+  "training_episodes": 480
+}
