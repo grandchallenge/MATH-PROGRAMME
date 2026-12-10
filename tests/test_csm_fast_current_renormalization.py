@@ -258,3 +258,28 @@ class FastCurrentTests(unittest.TestCase):
         response=1/((1-p)/2+p/(lam+1))-1
         self.assertGreater(slope-response,.49)
         self.assertLess(sqrt(p),.01)
+
+
+    def test_dilute_transport_exact_bound(self):
+        from fractions import Fraction as F
+        for n,limit in ((8,F(1,10**6)),(1024,F(1,10**5)),
+                        (4096,F(2,10**4)),(16384,F(2,100))):
+            q,k,gap=z.dilute_transport_bounds(1024,n)
+            self.assertGreater(q,0)
+            self.assertGreater(k,0)
+            self.assertLess(gap,limit)
+        for n in (8,16,32):
+            self.assertLess(z.dilute_transport_bounds(1024*n,n)[2],
+                            z.dilute_transport_bounds(1024,n)[2])
+        with self.assertRaises(ValueError):
+            z.dilute_transport_bounds(1024,262144)
+
+    def test_one_pair_physical_rates(self):
+        from fractions import Fraction as F
+        for A in (1,2,1024):
+            count,maximum=z.one_pair_physical_oracle(A,8)
+            self.assertEqual(count,64)
+            m=64
+            self.assertLessEqual(maximum,m*(m*F(A)**-8+8*F(A)**-4))
+        for l in range(200):
+            self.assertLessEqual(F(l**4,64),2**l)

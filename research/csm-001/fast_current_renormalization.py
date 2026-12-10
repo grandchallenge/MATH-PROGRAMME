@@ -415,3 +415,80 @@ def coarse_lift_oracle(A):
     matrix=[list(row) for row in zip(*columns)]
     full=inner(r,solve(matrix,r))
     return full,coarse,direct_source,kernel_source
+
+
+def dilute_transport_bounds(A,n,z1=1,z2=5):
+    """Exact rational bounds from the WP58 dilute-sector theorem.
+
+    Returns observable-tail upper bound, diffusive exit bound, and
+    response-gap upper bound. No extrapolation outside the proven domain.
+    """
+    A,z1,z2=map(F,(A,z1,z2))
+    if A<1024 or type(n) is not int or n<8 or n%2 or not 0<z1<z2:
+        raise ValueError("invalid dilute transport contract")
+    m=n*n
+    def bad(t):
+        x=F(t)/A
+        s4=m*x**4
+        sp=2*m*x**6+F(4*m,3)*(3*x)**8/(1-3*x)
+        if s4+sp>=1:
+            raise ValueError("dilute contour bound not applicable")
+        return 2*(sp+s4*s4/2)/(1-s4-sp)
+    q=2*A**8*bad(1)*bad(2)/m**2
+    if q>=1:
+        raise ValueError("observable tail bound is vacuous")
+    k=m*(m*A**-8+8*A**-4)
+    gap=(k+q*(z2+20))/(1-q)+20*q*(z1+20)/z1
+    return q,k,gap
+
+
+def one_pair_physical_oracle(A,n):
+    """Direct exact heat-bath rates for every relative one-pair position.
+
+    Translation fixes one defect at the origin. Calculate actual rung
+    creation exits and isolated intralayer swap rates from alignment changes.
+    The Fourier jump identity is checked separately using shift polynomials.
+    """
+    A=F(A)
+    if A<1 or type(n) is not int or n<8 or n%2:
+        raise ValueError("invalid one-pair contract")
+    sites=[(i,j) for i in range(n) for j in range(n)]
+    origin=(0,0)
+    def nb(p):
+        i,j=p
+        return (((i+1)%n,j),((i-1)%n,j),(i,(j+1)%n),(i,(j-1)%n))
+    def rate(d):return A**d/(1+A**d)
+    def flip_delta(site,defect):
+        return sum(1-2*int((v==defect)==(site==defect)) for v in nb(site))
+    def swap_delta(site,target):
+        # Single minority at site; target majority. Exclude shared bond.
+        return (sum(1-2*int(v==site) for v in nb(site) if v!=target)
+                +sum(1-2*int(v!=site) for v in nb(target) if v!=site))
+    maximum=F(0);count=0
+    for other in sites:
+        exits=F(0)
+        for site in sites:
+            x=site==origin;y=site==other
+            if x!=y:continue # physical rung inactive
+            r=rate(flip_delta(site,origin)+flip_delta(site,other))
+            if x:
+                # Annihilation only if positions coincide; F is identically zero.
+                if origin!=other:raise ArithmeticError("invalid annihilation")
+            else:exits+=r
+        maximum=max(maximum,n*n*exits)
+        # Polynomial coefficient vector of H F in the horizontal Fourier
+        # character, with exponent modulo n. F = X^other_col - 1.
+        from collections import defaultdict
+        lhs=defaultdict(F);rhs=defaultdict(F)
+        for site,sign in ((origin,-1),(other,1)):
+            for target in nb(site):
+                r=rate(swap_delta(site,target))
+                if r!=F(1,2):raise ArithmeticError("isolated move not symmetric")
+                lhs[site[1]]+=sign*r
+                lhs[target[1]]-=sign*r
+            for shift,w in ((0,F(1)),(1,F(-1,2)),(-1,F(-1,2))):
+                rhs[(site[1]+shift)%n]+=sign*w
+        if dict((k,v) for k,v in lhs.items() if v)!=dict((k,v) for k,v in rhs.items() if v):
+            raise ArithmeticError("one-pair Fourier eigenvalue identity failed")
+        count+=1
+    return count,maximum
