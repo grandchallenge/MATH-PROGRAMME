@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 22 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 23 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -2020,6 +2020,263 @@ The example attains the conditional top-degree bound and falsifies the unrestric
 **Next obligation:** couple the work of acquiring the lower-degree operands to the final cancellation, in the same actual history, without insisting on materialized cofactors. The new overlap law is exact but does not improve the unconditional determinant lower bound. Independent adjudication, formal certification and novelty assessment remain open.
 
 
+## VII-Y. A target forces hidden interactions
+
+!!! info "Result status and theorem spine"
+    **Support:** author-derived all-budget proof, explicit switched bent targets, exact finite regression.
+
+    **Boundary:** a necessary gate-budget versus interaction tradeoff in every output-response class. The stronger gate-only bound requires affine intermediate shift profiles. No stronger unrestricted gate-only or superlinear lower bound is claimed.
+
+    **Spine:** simultaneous transcript ranks → exact fibre conservation → response-pattern Fourier demand → forced hidden interaction.
+
+### Several translations of one gate
+
+Retain the differences of the same gate under a fixed list of translations. Write its original operands as $p_j,q_j$, their vectors of differences as $A_j,B_j$, and the gate-output difference vector as $d_j$. Boolean arithmetic gives
+
+$$
+d_j=p_jB_j+q_jA_j+A_jB_j.
+$$
+
+The vector product on the right is componentwise. Prescribe the entire common transcript $D$ of all gates and translations. At each gate, the two operand-difference vectors are now determined by the earlier prescribed differences and the affine inputs. The local equations on $(p_j,q_j)$ have rank
+
+$$
+r_j=\dim\mathrm{span}\{A_j,B_j\}\in\{0,1,2\}.
+$$
+
+An inconsistent equation rejects the label. Otherwise the two operands have four, two or one possible assignments respectively. In the independent formal raw lift, each fresh pair of raw bits is in bijection with the current operands, conditional on the preceding raw prefix. Hence a consistent fibre has exactly
+
+$$
+2^{2t-\sum_jr_j}
+$$
+
+points. With general affine input maps this cardinality need not persist, but the exact equations still characterize the actual fibre.
+
+Let $a$ count the nonzero ranks and let $r_2(D)$ count the rank-two gates. On rank-one fibres the product is affine on the permitted operand line, and on rank-two fibres it is constant. Replace the corresponding gates by those expressions in the same history, retaining only $t-a$ ANDs. The fibre is the conjunction of $\sum_jr_j=a+r_2(D)$ affine tests in this modified history. This characterization is exact by induction through the gates.
+
+The real normalized Fourier coefficients of the fibre indicator belong to
+
+$$
+2^{-(t+r_2(D))}\mathbb Z.
+$$
+
+Indeed expanding the indicator of the affine tests in signs contributes a denominator of $2^{a+r_2(D)}$, and the remaining common phase circuit has at most $t-a$ products. Reverse elimination also bounds the Boolean degree of the indicator by $t+r_2(D)$.
+
+A Boolean test $\Phi$ of the complete transcript is the sum of its selected, disjoint fibre indicators. Write $\gamma$ for the least nonnegative dyadic denominator exponent of normalized sign Walsh coefficients. For $t\geq1$,
+
+$$
+\boxed{\gamma(\Phi)\leq t+R_2-1,}
+$$
+
+where $R_2$ is the maximum rank-two count on the selected nonempty fibres (or all actual fibres for an unconditional bound). The single-translation law is the case $R_2=0$. The full-transcript bound is sharp: with independent products and two shifts flipping opposite operand bits of every pair, the joint transcript identifies every raw input bit.
+
+### A necessary demand from one decision function
+
+For two vectors of $m$ bits, with $m\geq4$, define the following switched bent function:
+
+$$
+\begin{aligned}
+U(y)&=\prod_{i=2}^m(1+y_i),\\
+V(x)&=\prod_{i=2}^m(1+x_i),\\
+f_m(x,y)&=x\cdot y+(1+y_1)U(y)+y_1V(x).
+\end{aligned}
+$$
+
+A switch is a change of value on an affine flat. Summing over the first coordinate of $x$ in its sign Walsh transform fixes the first coordinate of $y$. Each remaining sum is an inner product phase plus a function of only one operand vector. Thus the absolute normalized coefficients are all $2^{-m}$, as for an ordinary inner product. The gate construction uses at most $3m-3$ ANDs.
+
+For the shift $h$ flipping the first coordinate of $y$,
+
+$$
+\Delta_h f_m=x_1+U(y)+V(x).
+$$
+
+The two singleton indicators on disjoint variables have exact sign granularity $m-2$ each. Consequently this derivative has granularity $2m-4$, and no other single shift has greater granularity (the detailed case split is in the research proof). The individual derivative bound already requires at least $2m-3$ gates.
+
+Now take $b$ independent copies and the **one** Boolean output $f=\sum_{i=1}^b f_m^{(i)}$. Fix one such shift $h_i$ per block. Their span $L$ has dimension $b$. On every coset of $L$, the final output is affine: each block contributes a function of just one shift coordinate.
+
+The target nonetheless specifies $b$ independent balanced derivative bits $d_i=\Delta_{h_i}f$. For every response pattern $c\in\mathbb F_2^b$, the test
+
+$$
+\Phi_c=\prod_{i=1}^b(1+d_i+c_i)
+$$
+
+selects that pattern. It is a mathematical test of one output's responses, not an additional required circuit output. Each indicator factor has real Fourier denominator exactly $2^{2m-3}$, attained at a nonzero frequency. Tensor multiplication on disjoint blocks therefore gives
+
+$$
+\gamma(\Phi_c)=b(2m-3)-1.
+$$
+
+The same-history conservation law now has an independently fixed demand. In **each** of the $2^b$ response classes, some actual internal transcript must have at least
+
+$$
+\boxed{r_2(D)\geq b(2m-3)-t.}
+$$
+
+This is not an arbitrary choice of a derivative factorization. Every exact realization must satisfy it. The best single-shift granularity bound is $t\geq b(2m-4)+1$; a history attaining that bound must exhibit at least $b-1$ rank-two events on a transcript in each response class.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/36-multishift-demand.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/36-multishift-demand.svg" alt="For four blocks with m equal to five, the single-shift lower bound is 25 gates. At hypothetical budgets 25, 26, 27 and 28, each of sixteen response classes needs a transcript with respectively at least three, two, one and zero rank-two gate events. These are necessary conditions, not constructions."></a>
+  <figcaption><strong>Plate XXXVI.</strong> Literal values of the necessary interaction tradeoff for four five-pair blocks. Each row is a hypothetical budget, not a verified circuit. The final output is affine on every shift coset.</figcaption>
+</figure>
+
+### What the interaction requirement does, and does not, prove
+
+On a fixed shift coset, if both operand profiles are affine and their differences across the basis shifts are independent, their product is nonaffine. If either operand profile is already nonaffine, the same gate is consuming hidden nonlinearity. Thus each rank-two event has a nonaffine operand or output profile on the same coset, despite the affine final output.
+
+In the class of histories whose intermediate gate outputs are affine on all these cosets, rank two is impossible. Every such history therefore needs at least $b(2m-3)$ gates, with no depth allowance. Unrestricted histories can reuse nonaffine profiles. The same gates can satisfy demands in different response classes, so the class counts cannot be summed into a gate count. Charging hidden creation, reuse and cancellation is the unresolved step.
+
+There is also a useful ceiling on the earlier pair-product method. For one output let $G=\max_h\gamma(\Delta_h f)$. The XOR of two derivatives is a translate of another derivative, so the integer identity for the product of two bits implies that the sign granularity of their product is at most $G+1$. A Boolean function with sign granularity $k$ has degree at most $k+1$: summing its sign over any coordinate flat of dimension at least $k+2$ gives a multiple of four, hence its parity on that flat is zero. Thus the degree of any product of two output derivatives is at most $G+2$. The resulting gate lower bound cannot beat the single-shift spectral law. This retires a scalar degree-only route without invalidating the common-history product theorem.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/6f87325cc9500d60c4c3fcaa4020a3c3a4f49277/research/SCC-001/MULTISHIFT_INTERACTION_DEMAND.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/6f87325cc9500d60c4c3fcaa4020a3c3a4f49277/research/SCC-001/multishift_interaction_replay.py) check the fibre theorem on 8,640 actual nonempty fibres, all 16,384 ordered derivative pairs of three-input truth functions, and all four response indicators on a genuine sixteen-input two-block table. The symbolic proof applies at arbitrary budgets and block counts. The remaining objective is a cancellation-sensitive conserved charge, not an inference from the number of response classes alone.
+
+**Reader's reconstruction:** write the local equations for each of the three possible ranks and derive the Fourier denominator of the fibre indicator. Then explain why each response class requires its own nonempty high-rank transcript, but those transcripts need not use disjoint gates.
+
+## VII-Z. Full translation orbits and free cancellation
+
+!!! info "Result status and theorem spine"
+    **Support:** author-derived all-budget proof, exact finite regression, optimal-circuit counterexample.
+
+    **Boundary:** stronger interaction necessity, not a universal additional gate charge. Cancellation can be free.
+
+Use the whole translation subspace $L$, not just a list of its basis shifts. The transcript $D(x)$ contains every gate difference along every shift. Moving the basepoint by $s\in L$ acts by
+
+$$
+(T_sD)_j(h)=D_j(s+h)+D_j(s).
+$$
+
+The actual fibres are permuted by this action. Its stabilizer $K$ consists of shifts along which every gate profile has a constant difference on the whole coset. Put $k=\dim L-\dim K$. There are exactly $2^k$ distinct transcript labels in the orbit. Each local interaction rank is invariant under rebasing, since the two operand profiles transform by the same invertible linear map.
+
+The fibre Fourier grid from VII-Y is $2^{-(t+r_2)}\mathbb Z$. Sum the $2^k$ translated indicators. At frequencies annihilating $L$, all coefficients agree; the other frequencies vanish by invariance. Hence the orbit indicator has the sharper grid
+
+$$
+2^{-(t+r_2-k)}\mathbb Z.
+$$
+
+Every invariant response test selects entire orbits, so its sign granularity is at most $t+\max(r_2-k)-1$ for a nonconstant test.
+
+### Which interactions acquire new constraints?
+
+At each gate retain the common linear structures of all previously acquired profiles. If the interaction rank is zero or one, the product on the coset is an affine combination of one operand, so no structure is lost. If it is two, the operands are independent modulo constants. Along any previous common structure, let their constant differences be $\alpha,\beta$. The product difference is $\alpha q+\beta p+\alpha\beta$, constant exactly when both coefficients vanish. Thus the new structure space is the old space intersected with the two slope kernels.
+
+Let $e_j$ count the dimension lost at that gate, and let $N_i$ count rank-two gates losing $i$ dimensions. Since the losses telescope,
+
+$$
+r_2-k=N_0-N_2.
+$$
+
+The first rank-two gate loses two dimensions. If the target demands positive corrected allowance, at least one such gate has occurred. In each switched-bent response class, some actual orbit must therefore satisfy
+
+$$
+t+N_0-N_2\geq b(2m-3).
+$$
+
+At the scalar threshold $t=b(2m-4)+1$ for $b\geq2$, this forces at least $b+1$ rank-two events, including at least $b$ zero-loss events, and an orbit of at least four distinct labels. They need not use separate gates in different response classes.
+
+### An optimal circuit can cancel for free
+
+For any positive even budget $t$, take independent input bits $s,r,u_j,v_j$ and the one output
+
+$$
+F_t=\sum_{j=1}^t(s+u_j)(r+v_j)
+=\sum_j u_jv_j+s\sum_jv_j+r\sum_ju_j.
+$$
+
+The input change to the operand pairs, retaining $s,r$, is invertible. The target is an ordinary inner product on $2t$ active bits, so its Fourier granularity is exactly $t$. The exhibited circuit is optimal. Its distinct gate outputs are independent modulo affine functions; none is a redundant duplicate.
+
+Yet on every coset of the two shift directions $s,r$, every gate has the same nonlinear term $sr$. These terms cancel under free XOR. Every gate is rank two, the first loses two common directions, and all later gates lose none. Hence $r_2-k=t-2$ is unbounded even at optimal budget, despite the affine final profile. A universal cancellation tax proportional to this surplus is false.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/37-orbit-cancellation.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/37-orbit-cancellation.svg" alt="Four independent necessary products each contain the same sr shift term. Free XOR cancels all four terms. The final profile is affine and the Fourier lower bound is four gates. The first product loses two linear structures, the other three lose none."></a>
+  <figcaption><strong>Plate XXXVII.</strong> Literal optimal four-gate example; no extra cancellation gates. The full orbit corrects the spectral allowance but does not charge every repeated interaction as a new multiplication.</figcaption>
+</figure>
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/a0c9aa318ed76f9504132360108d8c0160be00c1/research/SCC-001/SHIFT_ORBIT_CANCELLATION.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/a0c9aa318ed76f9504132360108d8c0160be00c1/research/SCC-001/shift_orbit_cancellation_replay.py) cover the full orbit law, 2,245 actual orbits and the optimal examples. The unresolved issue is the capacity that actually survives the output projection.
+
+**Reader's reconstruction:** prove the rank-two intersection identity, then derive the factor $2^k$ from the translated fibres. Explain why the optimal counterexample defeats a universal extra cancellation charge but not a target-specific demand.
+
+## VII-AA. Observe the capacity that survives projection
+
+!!! info "Result status and theorem spine"
+    **Support:** author-derived signed-orbit proof, exact dyadic residues and distributed demand; exact finite regression.
+
+    **Boundary:** the demand holds in every response class on every affine phase graph. No stronger unrestricted gate-only or superlinear lower bound is claimed.
+
+For an actual full transcript orbit $O$, set $q(O)=t+r_2-k$. Let $J_O$ be its indicator. When the final output is affine on shift cosets, its slope $c$ is fixed on that orbit. Remove the corresponding linear shift phase $\ell_c$ and form
+
+$$
+Z_O=J_O(-1)^{f+\ell_c}.
+$$
+
+Both $J_O$ and $Z_O$ are invariant under the shift group. They have the SAME Fourier grid, with denominator $2^{q(O)}$. Indeed a single fibre is specified by the affine tests in the modified history of VII-Y, which has the active products replaced by their valid affine or constant expressions. Adding the output phase merely changes the affine phase in each sign expansion term; it uses no additional AND. The orbit sum then gives the same factor $2^k$ as before. The grid remains valid after any affine restriction.
+
+### Separate coarse and fine contributions
+
+For response class $c$, let $\Phi_c$ be its indicator. Choose a threshold $B$. Write $\Phi_c=C_c+H_c$ as the sum of its disjoint orbit unions with $q<B$ and $q\geq B$. The coarse union has Fourier denominator at most $2^{B-1}$. Thus
+
+$$
+\widehat H_c\equiv\widehat\Phi_c\pmod{2^{-(B-1)}\mathbb Z}.
+$$
+
+The same congruence holds for the demodulated signed unions. If the unsigned target has grid $2^{-B}\mathbb Z$, so does the fine union, even if its constituent orbits have much finer denominators. If $M$ nonzero frequencies have odd target numerator at this grid and $p$ is the relative mass of the fine union, Parseval gives
+
+$$
+p\geq p^2+M2^{-2B}.
+$$
+
+This is a necessary measure of contributing orbits, not a count of distinct gates. The proof retains their signed coefficients after grouping rather than merely bounding a maximum over hidden profiles.
+
+### Every affine phase graph has a fine-residue demand
+
+For the switched-bent block sum write $s_i=y_{i,1}$, $w_i=x_{i,1}$ and $z$ for the remaining $D=2b(m-1)$ bits. With the singleton indicators of VII-Y, the target is
+
+$$
+f=a(z)+\sum_i s_i d_i,\qquad
+d_i=w_i+U_i+V_i,\qquad
+a(z)=\sum_i(x'_i\cdot y'_i+U_i).
+$$
+
+Here primes omit the first coordinates. Fix ANY affine map $w=W(z)$, retaining the whole shift coset, and evaluate invariant functions at $s=0$. The actual orbit ranks and sizes do not change. Set $B=b(2m-3)$ and $G=B-b$. Expand the response indicator into signs of all sums of selected derivative bits:
+
+$$
+\Phi_c=2^{-b}\sum_{S\subseteq[b]}(-1)^{\sum_{i\in S}(c_i+d_i)}.
+$$
+
+The sign of a singleton indicator on $m-1$ bits has an odd numerator at denominator $2^{m-2}$ at every frequency, including zero. The full-subset term has odd coefficients at denominator $2^G$ on the whole $z$ cube, and the affine phase only permutes frequencies. Every proper subset has a coarser grid. Consequently at ALL frequencies of this graph the target numerator at denominator $2^B$ is odd. The coarse orbit contributions cannot alter any of these odd residues.
+
+For $p=\zeta 2^{-B}$, the numerator $\zeta$ is odd and positive. Parseval, with $D=B+b$, gives
+
+$$
+\zeta 2^B\geq \zeta^2+2^D-1.
+$$
+
+This requires $\zeta\geq2^b+1$. In every response class on every affine graph,
+
+$$
+\boxed{|\mathrm{supp}\ H_c|\geq2^b(2^b+1).}
+$$
+
+These are distinct $z$ points, or shift cosets. At the scalar gate threshold and $b\geq2$, each counted coset requires at least $b+1$ rank-two events, including $b$ zero-loss events. The same gates may serve many cosets. The relative mass lower bound decays exponentially in the block count; it is not constant-error hardness.
+
+### Two signs, one required cancellation
+
+The signed response is $Z_c=\Phi_c(-1)^a$ on the graph. In the sign expansion, multiplication by $(-1)^a$ replaces the singleton $U_i$ by $V_i$ on the chosen blocks. Each block is an inner product plus a function of only one side, with flat sign spectrum of denominator $2^{m-1}$. Thus the signed target has grid $2^{-bm}\mathbb Z$, coarser than the unsigned grid. Its fine-orbit contribution is also on the coarser grid of denominator $2^{B-1}$.
+
+Split the actual fine union into its two output signs:
+
+$$
+H_c=H_c^++H_c^-,\qquad Z_c^{\mathrm{fine}}=H_c^+-H_c^-.
+$$
+
+Each of the two sign subsets has odd Fourier numerators at denominator $2^{B+1}$, at every frequency. Their signed difference loses that fine residue while their unsigned sum retains an odd numerator at denominator $2^B$. At zero frequency each sign subset has positive cardinality congruent to $2^{b-1}$ modulo $2^b$. The sign subsets need not themselves be transcript functions; the finer denominator does not imply a finer individual orbit.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/38-observable-residues.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/38-observable-residues.svg" alt="For four blocks of five pairs, every affine graph has sixteen response classes, each with at least 272 fine-supported cosets. Both demodulated sign subsets have odd numerators at denominator 2 to the 29, with unsigned sum odd at denominator 2 to the 28 and signed difference on a coarser grid."></a>
+  <figcaption><strong>Plate XXXVIII.</strong> Literal necessary counts and signed residue constraints at four five-pair blocks. The sign subsets belong to the same actual fine orbit union, not two separately selected computations.</figcaption>
+</figure>
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/58a6a5ac58d1374e844f7bcc9b84ece452ae225b/research/SCC-001/OBSERVABLE_ORBIT_RESIDUES.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/58a6a5ac58d1374e844f7bcc9b84ece452ae225b/research/SCC-001/observable_orbit_residues_replay.py) record the signed orbit proof, 1,413 actual affine-response orbits, 3,344 threshold comparisons and 112 target response-class checks on affine graphs. The remaining obligation is to constrain joint attainability of these observable signed Fourier patterns in one economical triangular history, not to count each witness coset as a separate acquisition.
+
+**Reader's reconstruction:** derive the fine-orbit residue by subtracting the coarse grid. Then use Parseval and oddness of the mean to derive the support bound. Explain why both sign subsets must contribute, and why this is not yet a gate count.
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -2053,6 +2310,9 @@ The example attains the conditional top-degree bound and falsifies the unrestric
 | Common derivative-product degree | Author proof; complete finite five-gate census | All feedback ranks: affine row images and near-affine distinguished-row flats excluded |
 | All-budget derivative transcript conservation | Author proof; exact regression | Sharp paired elimination and dyadic fibre law; nonaffine degree relaxation insufficient |
 | Compatible control coalitions | Author proof; exact regression | Joint filtered collapse capacity; sharp top-degree cancellation; lower-degree acquisition open |
+| Multi-shift interaction demand | Author proof; exact regression | Every response class requires a gate-budget interaction tradeoff |
+| Full shift orbit cancellation | Author proof; exact regression | New-constraint versus reuse charge; optimal free-cancellation counterexample |
+| Signed observable orbit residues | Author proof; exact regression | Distributed fine support and sign cancellation on all affine phase graphs; joint attainability open |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
