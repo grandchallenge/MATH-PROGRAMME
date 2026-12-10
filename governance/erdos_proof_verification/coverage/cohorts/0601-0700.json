@@ -6713,7 +6713,19 @@
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1948#issuecomment-6157157903",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1948#issuecomment-7106645097",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4241",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/blob/a4f84c2fe31f8de25a0a7eda697f13ff42629e79/docs/handoffs/ERDOS-677-PERFECT-POWER-RATIOS-001.md",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4248",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/blob/2b0e72487a0e95cb1fb1c1d995cd076f7cb681e9/docs/handoffs/ERDOS-677-THREE-DESTINATION-TRANSPORT-001.md",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4255",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/blob/77c9d8c877362239bac4b6c1a26fa36c4e02e8b4/docs/handoffs/ERDOS-677-RECIPROCITY-CYCLES-001.md",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4265",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/blob/1d509edd73843b5183997e0ca1b7e4a0ad0adaae/docs/handoffs/ERDOS-677-COUPLED-APPROXIMANTS-001.md",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3218#issuecomment-7586230213"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-0677-A",
