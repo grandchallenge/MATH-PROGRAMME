@@ -309,3 +309,23 @@ Unlike the ordinary source moment estimate, this controls the direct collision-c
 The two decompositions are distinct. $R_3$ is an algebraic remainder after subtracting an exact pair gradient; $U_3$ is the current from actual three-or-more-minority bond exchanges with a reversible mask. The difference includes the gradient subtractions on the masked stencils and is not known to have small inverse energy at fixed A. In particular, even though direct collision flux is small at large A uniformly in n, interactions can affect the availability, connectivity and long-time propagation of the isolated-exchange current. A small direct source does not prove a small change in a generator's inverse. The bound does not imply absence of finite-rate memory at fixed A; all constants are existence bounds, potentially very large at A=1024. The decisive next estimate must control the propagation of the remaining source with the full interacting generator, not just the probability of a local collision.
 
 No new globally dilute assumption, simulated spectrum, or independent certification. The local perimeter estimate and the exact binary gradient cancellation advance the physical many-defect problem, and identify which current source requires a genuinely collective argument.
+
+
+### 7.6 Exact regression evidence
+
+The local oracle computes the true heat-bath current from the before/after alignment counts, for all 256 stencil patterns at A=1,2,1024. It checks the closed current formula, vanishing remainder for at most two minority bits, and invariance of the direct collision mask under both exchange and complement. The remainder is nonzero on 72 patterns at A=2 and A=1024 (zero at A=1); this is an algebraic count, not an equilibrium probability. The row-polynomial identity is independently checked on every configuration with at most two occupied sites on a 6 by 6 torus: the two expressions have degree at most two, so these values determine their coefficients. Additional dense patterns are checked.
+
+The finite physical collision oracle enumerates a frozen-boundary 2 by 2 bilayer with two physical particles (28 states), computes actual reversible rates, projects away the constant and a normalized left-right density contrast, and solves the FULL compressed inverse exactly in rational arithmetic. It verifies the energy-dual comparison for thresholds two and three. Illustrative microscopic-clock values, rounded for display:
+
+| A | Collision threshold | Masked energy | Full compressed inverse energy of masked source |
+| ---: | ---: | ---: | ---: |
+| 1 | 2 | 1 | 0 |
+| 1 | 3 | 0.666667 | 0.0798611 |
+| 2 | 2 | 0.392789 | 0.149593 |
+| 2 | 3 | 0.339026 | 0.111382 |
+| 1024 | 2 | 9.53678e-7 | 4.76839e-7 |
+| 1024 | 3 | 9.53677e-7 | 4.76838e-7 |
+
+These are local algebra checks with fixed halo and count, not measurements of the growing canonical material or of its finite-rate memory. In particular a reversible mask may create a residual even in a gradient process; the separate masked-source bound must not be interpreted as an additive positive decomposition of the full spectral weight.
+
+All 21 targeted tests, both mathematical Markdown source gates and the exact finite sweep passed at candidate e652b05e09e0664f6b52e78f12e3e10b4e22769a, CHAD capture bede5825b55e4f4e855bc4c1243519b8. An initial source-gate rejection for unsupported covariance/variance typesetting was corrected before this replay (capture 7c58cb1964ef448eaec6725446699b01). The new analytical proof and the pedagogical section are candidates for protected admission and independent mathematical review.
