@@ -327,11 +327,10 @@ class FastCurrentTests(unittest.TestCase):
         from fractions import Fraction as F
         from math import ceil,log
         for A in (1024,2048):
-            # This transfer multiplier is a hypothetical input, not a
-            # claimed numerical bound for the full canonical marginal.
+            self.assertLess(z.canonical_transfer_upper(A),10**12)
             for n in (1024,4096,16384):
                 b=ceil(log(n)**2)
-                p=z.phase_excursion_bound(A,n,b,transfer=10**12)
+                p=z.phase_excursion_bound(A,n,b)
                 self.assertLess(p*(1+5*n**5),F(1,n**8))
         with self.assertRaises(ValueError):
             z.phase_excursion_bound(1024,16,4)
