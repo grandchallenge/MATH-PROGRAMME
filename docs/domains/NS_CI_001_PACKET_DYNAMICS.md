@@ -257,7 +257,7 @@ The smoothed end costs at most $1/2$ because it lasts $2\delta$ and $\xi^2\le\va
 
 | Quantity on the compressed arc during this plateau | Scale |
 | --- | --- |
-| physical length of the arc | $\varepsilon^2|I|$ |
+| physical length of the arc | $\varepsilon^2\lvert I\rvert$ |
 | phase derivative in label coordinates | $\varepsilon$ |
 | local physical scaled frequency | $\varepsilon^{-1}$ |
 | amplitude squared | bounded below independently of $\varepsilon$ |
