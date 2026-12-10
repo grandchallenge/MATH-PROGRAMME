@@ -492,3 +492,99 @@ def one_pair_physical_oracle(A,n):
             raise ArithmeticError("one-pair Fourier eigenvalue identity failed")
         count+=1
     return count,maximum
+
+
+def local_collision_current(A,bits):
+    """Exact 8-bit oriented horizontal current, quadratic part, remainder.
+
+    Ordering: left endpoint, right endpoint, three other neighbors of
+    left, three other neighbors of right. Independent before/after
+    alignment count supplies the actual heat-bath probability.
+    """
+    A=F(A)
+    if A<1 or len(bits)!=8 or any(v not in (0,1) for v in bits):
+        raise ValueError("invalid local collision contract")
+    x,y=bits[:2];a,b=sum(bits[2:5]),sum(bits[5:])
+    before=sum(v==x for v in bits[2:5])+sum(v==y for v in bits[5:])
+    after=sum(v==y for v in bits[2:5])+sum(v==x for v in bits[5:])
+    d=after-before
+    J=(x-y)*A**d/(1+A**d)
+    alpha=(A**2-1)/(2*(A**2+1))
+    P=(x+y)*(b-a)
+    psi=J-F(x-y,2)-alpha*P
+    mask=min(sum(bits),8-sum(bits))
+    return J,P,psi,mask
+
+
+def binary_row_identity(n,occupied):
+    """Independent evaluation of both quadratic row polynomials."""
+    if n<5:raise ValueError("stencil aliases on small torus")
+    def t(r,c):return int((r%n,c%n) in occupied)
+    p=[];v=[]
+    for c in range(n):
+        p.append(sum((t(r,c)+t(r,c+1))*
+                     (t(r,c+2)+t(r+1,c+1)+t(r-1,c+1)
+                      -t(r,c-1)-t(r+1,c)-t(r-1,c))
+                     for r in range(n)))
+        v.append(sum(t(r,c-1)*t(r,c+1)+t(r,c-1)*t(r,c)
+                     +t(r,c)*t(r,c+1)
+                     +t(r,c)*(t(r+1,c)+t(r-1,c))
+                     for r in range(n)))
+    return p,[v[(c+1)%n]-v[c] for c in range(n)]
+
+
+def direct_collision_energy_oracle(A,threshold):
+    """Exact finite physical mask, full compressed inverse and energy bound.
+
+    Frozen 2x2 bilayer, two particles, asymmetrical fixed halo.
+    Positive microscopic generator (no diffusive rescaling needed).
+    All inverses use the original full generator, not a masked process.
+    """
+    if threshold not in (2,3):raise ValueError("invalid collision threshold")
+    def halo(r,c,l):return int((r+c+l)%3==0)
+    sites,states,pi,rates=finite_conditional_block(A,2,2,halo)
+    N=len(states);index={s:i for i,s in enumerate(sites)}
+    def bit(x,r,c,l):
+        return (x>>index[(r,c,l)])&1 if (r,c,l) in index else halo(r,c,l)
+    def mask(x,y):
+        changed=[sites[i] for i in range(len(sites)) if (x^y)>>i&1]
+        (r,c,l),(r2,c2,l2)=changed
+        if r!=r2 or l!=l2:return False
+        a,b=sorted((c,c2))
+        stencil=[(r,a),(r,b),(r,a-1),(r+1,a),(r-1,a),
+                 (r,b+1),(r+1,b),(r-1,b)]
+        k=sum(bit(x,rr,cc,l) for rr,cc in stencil)
+        return min(k,8-k)>=threshold
+    masked={(x,y):c for (x,y),c in rates.items() if mask(x,y)}
+    if any((y,x) not in masked for x,y in masked):
+        raise ArithmeticError("mask is not reversible")
+    idx={x:i for i,x in enumerate(states)};p=[pi[x] for x in states]
+    def inner(u,v):return sum(a*b*w for a,b,w in zip(u,v,p))
+    def H(u,edges):
+        out=[F(0)]*N
+        for (x,y),c in edges.items():out[idx[x]]+=c*(u[idx[x]]-u[idx[y]])
+        return out
+    one=[F(1)]*N
+    Z=[F(sum(((x>>i)&1)*(1-2*c) for i,(_,c,_) in enumerate(sites))) for x in states]
+    mean=inner(one,Z);Z=[v-mean for v in Z];chi=inner(Z,Z)
+    def P(u):
+        a,b=inner(one,u),inner(Z,u)/chi
+        return [a+b*v for v in Z]
+    def Q(u):return [a-b for a,b in zip(u,P(u))]
+    source=Q(H(Z,masked));energy=inner(Z,H(Z,masked))
+    # Add identity on the two removed directions to make a full invertible
+    # matrix, which agrees with the compressed operator on Q.
+    cols=[]
+    for i in range(N):
+        u=[F(j==i) for j in range(N)]
+        cols.append([a+b for a,b in zip(Q(H(Q(u),rates)),P(u))])
+    mat=[list(row)+[v] for row,v in zip(zip(*cols),source)]
+    for i in range(N):
+        pivot=next(j for j in range(i,N) if mat[j][i])
+        mat[i],mat[pivot]=mat[pivot],mat[i]
+        v=mat[i][i];mat[i]=[u/v for u in mat[i]]
+        for j in range(N):
+            if j!=i:
+                v=mat[j][i];mat[j]=[a-v*b for a,b in zip(mat[j],mat[i])]
+    inverse=inner(source,[row[-1] for row in mat])
+    return len(masked),energy/chi,inverse/chi
