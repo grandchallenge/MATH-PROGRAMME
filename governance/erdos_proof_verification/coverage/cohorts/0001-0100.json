@@ -727,7 +727,7 @@
           "kind": "BOUNDED_MATHEMATICAL_VERIFICATION",
           "issue_number": 3225,
           "cohort_issue_number": 3225,
-          "work_status": "VERIFIED_BOUNDED",
+          "work_status": "PROTECTED_ADMITTED",
           "review_status": "ROLE_SCOPED_CRITICAL_PASS",
           "evidence_refs": [
             "governance/erdos_proof_verification/evidence/0007/B_BOUNDED_CAPACITY_REVIEW_001.json",
@@ -736,14 +736,15 @@
             "governance/erdos_proof_verification/evidence/0007/B_SOURCE_GRAPH_001.json",
             "governance/erdos_proof_verification/evidence/0007/B_RETURN_BINDING_001.json",
             "experiments/erdos_proof_verification/erdos0007_capacity.py",
-            "tests/test_erdos0007_capacity.py"
+            "tests/test_erdos0007_capacity.py",
+            "governance/erdos_proof_verification/evidence/0007/B_PROTECTED_CUSTODY_BINDING_001.json"
           ],
           "source_lock_receipt": "governance/erdos_proof_verification/triage/0007.json",
           "semantic_equivalence_receipt": "governance/erdos_proof_verification/evidence/0007/B_BOUNDED_CAPACITY_PROOF_001.md",
           "formal_replay_receipt": null,
           "axiom_report_receipt": null,
           "adversarial_review_receipt": "governance/erdos_proof_verification/evidence/0007/B_BOUNDED_CAPACITY_PROOF_001.md",
-          "protected_admission_ref": null,
+          "protected_admission_ref": "grandchallenge/MATH-PROGRAMME@b24000f3b7ff4edc4754ab865b5551708d4bf463",
           "blocker": "EXACT_EXTERNAL_KERNEL_AND_NATIVE_PROVIDER_BRIDGE_REPLAY_REQUIRED"
         },
         "C": {
