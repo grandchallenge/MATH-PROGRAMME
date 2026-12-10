@@ -319,6 +319,21 @@ class CoverageTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 v.validate_row(bad,self.source[559],cohort['phase_issues'])
 
+    def test_560_typography_successor_preserves_both_byte_locks(self):
+        from unittest.mock import patch
+        cohort=v.read('governance/erdos_proof_verification/coverage/cohorts/0501-0600.json')
+        row=cohort['items'][59]
+        v.validate_row(row,self.source[559],cohort['phase_issues'])
+        original_read=Path.read_bytes
+        for suffix in ('docs/erdos/proof-verification-0560.md',
+                       'governance/erdos_proof_verification/evidence/0560/D_PUBLIC_DOCUMENT_ORIGINAL_001.txt'):
+            def corrupt(path):
+                data=original_read(path)
+                return data+b'\n' if path.as_posix().endswith(suffix) else data
+            with self.subTest(path=suffix), patch.object(Path,'read_bytes',corrupt):
+                with self.assertRaisesRegex(ValueError,'typography successor bytes|documentary source byte drift'):
+                    v.validate_row(row,self.source[559],cohort['phase_issues'])
+
     def test_open_conjecture_promotion_is_rejected(self):
         row=next(x for x in self.pack['items'] if x['catalogue_status_at_lock']=='open' and x['problem_id'] not in v.PILOT)
         bad=copy.deepcopy(row);bad['scope']='FULL_ORIGINAL_CONJECTURE_SOLVED'
