@@ -1,0 +1,474 @@
+{
+  "source": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "source_blobs": 190020,
+  "packages": [
+    {
+      "package": "mathlib",
+      "revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+      "base_blobs": 9293,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "checkdecls",
+      "revision": "3d425859e73fcfbef85b9638c2a91708ef4a22d4",
+      "base_blobs": 6,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "doc-gen4",
+      "revision": "953c8992d174b4e56955e01e101d46668c68f2bb",
+      "base_blobs": 82,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "PrimeCert",
+      "revision": "0803c2f6bd289c09704c7d352bb8fcf770cbb9b2",
+      "base_blobs": 42,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "LeanArchitect",
+      "revision": "468e8f58fb4ad6e6ad672a08da6d0d0531e95a97",
+      "base_blobs": 27,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "leancert",
+      "revision": "7f91b6eb3567437f6cfac03ed279706603ee22f4",
+      "base_blobs": 657,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "PrimeNumberTheoremAnd",
+      "revision": "c39a751132c88b6e8080b74c74023fd95b3d8be0",
+      "base_blobs": 282,
+      "patch_blob": "924c5f6ec6fe88ba7788b420af4e3c3c7ac00abc",
+      "patch_sha256": "0890432340c0025973bcfe070b634355fa366cc831595f68526e4c73c8903d82",
+      "patched_paths": 55,
+      "exact": true
+    },
+    {
+      "package": "HexLLLMathlib",
+      "revision": "761108380d7bdae23181785d52703b4883388da1",
+      "base_blobs": 17,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "HexBareiss",
+      "revision": "fea7d537c14531b3a699530f5c7776f69f0ed9a9",
+      "base_blobs": 12,
+      "patch_blob": "af7fb90e83a6cdc2ce226923d6e7c3f4c74442ee",
+      "patch_sha256": "7e9c0b9822d0b5c3cfa6742ef446839c09809d0fdd469f03bda96939c096273e",
+      "patched_paths": 1,
+      "exact": true
+    },
+    {
+      "package": "lemmata",
+      "revision": "a2dd430f283febd755a6ee6932d0b0fdabfb330c",
+      "base_blobs": 718,
+      "patch_blob": "0a33d2e4e3b1805c8889417db253c53ab186504a",
+      "patch_sha256": "03c3d26c90116e66b41d7ba0141b7792c80ae24eb23109adbcde80a42263c051",
+      "patched_paths": 21,
+      "exact": true
+    },
+    {
+      "package": "cslib",
+      "revision": "254e30e6d4299c51323aaeaf5f51a4763b375d4a",
+      "base_blobs": 400,
+      "patch_blob": "0a454cce0ac55c605b1e0cf77fab912e77176f81",
+      "patch_sha256": "724336f4446abe3a625febbf839ec6768b4d86cffeb1e0c05fdb4ad57abdb689",
+      "patched_paths": 1,
+      "exact": true
+    },
+    {
+      "package": "complexitylib",
+      "revision": "242879e6913ca3b29005f7c48536896983d2ad2f",
+      "base_blobs": 6373,
+      "patch_blob": "c4d805309583bc657e26055a81478cf214fb5058",
+      "patch_sha256": "02d9667106cb1e5f249da125c80bc95c78b83c12f38119f248fd88572a2e553b",
+      "patched_paths": 3,
+      "exact": true
+    },
+    {
+      "package": "belyi",
+      "revision": "9ce4d3f793d3bc831f2fc7214b7dbad90ea012d8",
+      "base_blobs": 159,
+      "patch_blob": "82cdea551412b8ca4e1ca95b936bb9b30008c3c2",
+      "patch_sha256": "f54c2e211464c0f8194ce63a80a6562489f23f688b1c233efe3c2debfc1b9f66",
+      "patched_paths": 15,
+      "exact": true
+    },
+    {
+      "package": "formal-schemes",
+      "revision": "51aa935079537bf4dc580751a6e70727fb23ca93",
+      "base_blobs": 33,
+      "patch_blob": "9c11806b5836668ba59e4f485a30c6c5270e79eb",
+      "patch_sha256": "5376716aa94fe0c6907570d650dd6604f170687c218cea7028d09b9f95877cea",
+      "patched_paths": 5,
+      "exact": true
+    },
+    {
+      "package": "elliptic-curves",
+      "revision": "bebec3fc9f2602e81c83e5236789572a541c85fb",
+      "base_blobs": 450,
+      "patch_blob": "fab72b9b04063c5c96f792f6d0b584d229b436ea",
+      "patch_sha256": "69e6575dae5797d43242694dc737b400b3e1e8fcb854094fead2a204a1f58632",
+      "patched_paths": 22,
+      "exact": true
+    },
+    {
+      "package": "tempered-fundamental-groups",
+      "revision": "2006651f52b70ea2fe3388238c7d9db14d21748f",
+      "base_blobs": 39,
+      "patch_blob": "4491cc15d9677e4922ad993fbd84801bf166fb15",
+      "patch_sha256": "f2e51b5f38459f11515c21801c92c39de85a8feb5f2b490ebbe07a93511a8860",
+      "patched_paths": 6,
+      "exact": true
+    },
+    {
+      "package": "oka",
+      "revision": "75dcdc3faadd10b986afb9283e89902bcdddecd4",
+      "base_blobs": 777,
+      "patch_blob": "f397a61a148d22802ef59c2722aad8fdfad23f26",
+      "patch_sha256": "02995b860e7d566a10adc3488439d38abc06dcb317ae4576d504c71c921816e7",
+      "patched_paths": 87,
+      "exact": true
+    },
+    {
+      "package": "orbicurve-cores",
+      "revision": "61616dcd77fbe45c083a8ebfa7cc80728f86e841",
+      "base_blobs": 102,
+      "patch_blob": "59f729289d198a5295e17890cb4dee307f31cebc",
+      "patch_sha256": "4376110b9b7c823057cda21479a45de688c5138c81e5d4f1c050b632f168b93d",
+      "patched_paths": 26,
+      "exact": true
+    },
+    {
+      "package": "pi1",
+      "revision": "ca7def953193f861a462aa0831eec8f0a31ff69f",
+      "base_blobs": 67,
+      "patch_blob": "407aac2b2dc9d042a7204eaa41da56fecde5137c",
+      "patch_sha256": "816e0d8123d5622c5b3415675638053ae31126a829e4f21d96f7af28db292f5f",
+      "patched_paths": 19,
+      "exact": true
+    },
+    {
+      "package": "heights",
+      "revision": "721496ca4c158e511d25d8ccf6bfe8503eda73c1",
+      "base_blobs": 99,
+      "patch_blob": "0256e76da04bf980510c13b63f018088c5dd8580",
+      "patch_sha256": "bd3b58a301df273a199d9a0fe486b25d194df176afe32583289d42b64ab583a3",
+      "patched_paths": 17,
+      "exact": true
+    },
+    {
+      "package": "genl",
+      "revision": "ea2846c877d1e16d8f0b911a5fed07f5ee69eaaf",
+      "base_blobs": 34,
+      "patch_blob": "d2ef990e3dab0d9d5ce8ad62ed08a559ab6a3cf9",
+      "patch_sha256": "3a9edd7dd539e98f81145a3b6cc980c9d62a821b7d41e2591f9aa5c557a7b6fa",
+      "patched_paths": 3,
+      "exact": true
+    },
+    {
+      "package": "tate-curves-theta",
+      "revision": "ca6c2279d3cea0690cdb01328e727118d5485d68",
+      "base_blobs": 79,
+      "patch_blob": "02f7fb07df38bc9038c27c836460fd6d61d5ffb7",
+      "patch_sha256": "885a19a0dc2d004aaece1987e2b7d2ff4745aef8881cbc53971a852cc5644c3f",
+      "patched_paths": 3,
+      "exact": true
+    },
+    {
+      "package": "iut",
+      "revision": "d9465c111ec4073709f67e9fccec7e3eb374a816",
+      "base_blobs": 227,
+      "patch_blob": "e8c30d8fb73f32d3091006e0c0d54423281d6c22",
+      "patch_sha256": "610ef069f7de5a5d500ead287287b60f193269ea4ddc0011101a9c7c98356dd4",
+      "patched_paths": 29,
+      "exact": true
+    },
+    {
+      "package": "gromov",
+      "revision": "8db79f13cf211b570e3116301d91379fbc01cf3e",
+      "base_blobs": 95,
+      "patch_blob": "60e39db95ff2e9abb30092d795d767763555b8c7",
+      "patch_sha256": "26a1924bef774183a2e0865f144b782dc1f78eb0246993a31a5d63193b7781bb",
+      "patched_paths": 63,
+      "exact": true
+    },
+    {
+      "package": "TauCeti",
+      "revision": "3bed7e37f3c504a99e8c07e9f309540812a7aa90",
+      "base_blobs": 10198,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "SphereEversion",
+      "revision": "9c53f91e2a281199163ecea04dc4976cb79e2076",
+      "base_blobs": 101,
+      "patch_blob": "33c9eea01e40afede1d4ad4a16d9c6a9a48f8d26",
+      "patch_sha256": "5c7c8dba85e4636ed2fec14a5765e937f2b1c428eadb12168645b9d2c0046098",
+      "patched_paths": 2,
+      "exact": true
+    },
+    {
+      "package": "schoenflies-lean",
+      "revision": "05a43d29cde026618777db3d4e4316204ccca237",
+      "base_blobs": 149,
+      "patch_blob": "eb0f300c7f84c4f99fcc02d5835cb46b6ef296ba",
+      "patch_sha256": "4cbc255a2be785e6b617ecd61cdaf67e6d236d65a87f284380f2713670c8e350",
+      "patched_paths": 68,
+      "exact": true
+    },
+    {
+      "package": "ClassFieldTheory",
+      "revision": "2eb22d6485af45f29c5219de6c49f196a61c4f49",
+      "base_blobs": 1677,
+      "patch_blob": "dbc569846ae53c9b01701417922e218c73734a61",
+      "patch_sha256": "0275686e2febd9c14523a94cbfae105e6cf30997ed0b2a1ea28c84d0d0c12ba5",
+      "patched_paths": 80,
+      "exact": true
+    },
+    {
+      "package": "AINTLIB",
+      "revision": "160e446617a2168c34c95bbe7a76c4105b392434",
+      "base_blobs": 4336,
+      "patch_blob": "ef5fd2be6ee043fe405c150abba0b7a784822120",
+      "patch_sha256": "076bee4cee068ad938e611d266bb32f7f1798189336087e88c08c8b3ac58dff1",
+      "patched_paths": 158,
+      "exact": true
+    },
+    {
+      "package": "AbsorptionCutoff",
+      "revision": "41c45c6d72e979419e46224bb7b4be5cee31f2b5",
+      "base_blobs": 164,
+      "patch_blob": "2386161f30aa4691e22d4fc6864ee6847f59c20a",
+      "patch_sha256": "8b35104dc12f807f594f7a61f7a183d967edcd0e601c7172e0e851e4c3adb3ba",
+      "patched_paths": 4,
+      "exact": true
+    },
+    {
+      "package": "StrongPNT",
+      "revision": "2f5835c322314f55f1026ec2f139d704b7c45c69",
+      "base_blobs": 39,
+      "patch_blob": "0269959e81418ffd738958089922f4eca4fec787",
+      "patch_sha256": "2cac5cbef22987314f9293bebcf243d0a3341caaf0227925d1f8d4c31be924d7",
+      "patched_paths": 10,
+      "exact": true
+    },
+    {
+      "package": "carleson",
+      "revision": "306ae5b29300771aece1aa39f0a939183cc59486",
+      "base_blobs": 156,
+      "patch_blob": "7185ab1aedd905bbdc034200f6690267becaf279",
+      "patch_sha256": "8aa67adaeb6ef56967aa78c47a6c743f03ac72c125f503219a72dee5be23168c",
+      "patched_paths": 29,
+      "exact": true
+    },
+    {
+      "package": "rellich-kondrachov",
+      "revision": "70f85d4c1bf99c6e7d61e8be4daa6f3664d08d23",
+      "base_blobs": 54,
+      "patch_blob": "43600843a74f7736b17db51af4783dc7ba69f6a2",
+      "patch_sha256": "0c121d8517dfeadc93ef24fe2deb56beec7cb3998e2552dee8f61c780b1408c8",
+      "patched_paths": 15,
+      "exact": true
+    },
+    {
+      "package": "Zeta3Irrational",
+      "revision": "e8785315a01c8fbcddaa0fc03b3c8b29a61bc1f1",
+      "base_blobs": 25,
+      "patch_blob": "01fc1060d47bfa6886175de566cbdac633bc6858",
+      "patch_sha256": "169eb72e9d12740688467a0e6abf63923a60ec5f7ce8f49ca4b3684a22418901",
+      "patched_paths": 11,
+      "exact": true
+    },
+    {
+      "package": "fixed-point-theorems",
+      "revision": "770940ddf9878cf61952ed53d910b92bca841838",
+      "base_blobs": 15,
+      "patch_blob": "1213fb0a7a24f0be2ba1b9a8db5af1434f02c4ec",
+      "patch_sha256": "d70872e41e80b25191538d1659c4aa3a001349b5bd16f806c9e3833a502516e5",
+      "patched_paths": 7,
+      "exact": true
+    },
+    {
+      "package": "plausible",
+      "revision": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+      "base_blobs": 35,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "LeanSearchClient",
+      "revision": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+      "base_blobs": 15,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "importGraph",
+      "revision": "e928b72544873815af278d38681b31c0293588e3",
+      "base_blobs": 73,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "proofwidgets",
+      "revision": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+      "base_blobs": 111,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "aesop",
+      "revision": "355695d523e41d0554926416cba2a2b3544fbbc9",
+      "base_blobs": 258,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "Qq",
+      "revision": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+      "base_blobs": 35,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "batteries",
+      "revision": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+      "base_blobs": 290,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "leansqlite",
+      "revision": "f9cdb9eacb5c8b8ecc02ee9fd9e568d7d28c1416",
+      "base_blobs": 41,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "Cli",
+      "revision": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204",
+      "base_blobs": 12,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "UnicodeBasic",
+      "revision": "0e569d08b6443ce0908d356884c765397253e2f0",
+      "base_blobs": 43,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "BibtexQuery",
+      "revision": "4d8616fd4870d0a3453d845770833eac7951fe1c",
+      "base_blobs": 21,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "MD4Lean",
+      "revision": "31907cc18f48a95384f99cee5582c00fb39e0f67",
+      "base_blobs": 28,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "HexMatrix",
+      "revision": "3ce0f3dcaf3b51a23af13aa15f8524f387aa015f",
+      "base_blobs": 27,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "HexDeterminant",
+      "revision": "dedc6f2f05b28ebeb66bb74c6d50f8975a67fa2e",
+      "base_blobs": 23,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "HexRowReduce",
+      "revision": "e0457cf4a48eecc7c78922cef6f5f8616f0e9a42",
+      "base_blobs": 18,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "HexGramSchmidt",
+      "revision": "b429e7229f1af397373da1da5ad1b06c8f9a8287",
+      "base_blobs": 23,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "HexMatrixMathlib",
+      "revision": "60118ab8450fe128d4eb496ed27a83421081814a",
+      "base_blobs": 16,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "HexBareissMathlib",
+      "revision": "cd1d120172a3476fdb43c4baf0d4e490a57d913a",
+      "base_blobs": 11,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "HexDeterminantMathlib",
+      "revision": "001818150bfeffc8699696e5ae8733723959292b",
+      "base_blobs": 14,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "HexRowReduceMathlib",
+      "revision": "22934275fd44d164042a961a7c181391eca57310",
+      "base_blobs": 11,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "HexGramSchmidtMathlib",
+      "revision": "c5c8f0561e94b06af7a05e2938ecdc07bc02d325",
+      "base_blobs": 17,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "HexLLL",
+      "revision": "5676b60afa8401aea99c77091e94152d07e9c222",
+      "base_blobs": 28,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "HexBasic",
+      "revision": "38d0794d2a3dae4ca080b40e0694d212cc357f33",
+      "base_blobs": 20,
+      "patch": null,
+      "exact": true
+    },
+    {
+      "package": "HexArith",
+      "revision": "28ee623fae982665bc46301eaa50057c1ead224a",
+      "base_blobs": 27,
+      "patch": null,
+      "exact": true
+    }
+  ],
+  "scope": "retained tracked source bytes and published patched paths; not historical object derivation"
+}
