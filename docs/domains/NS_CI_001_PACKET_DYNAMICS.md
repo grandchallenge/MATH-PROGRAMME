@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 9 December 2026 · through L5-64"
+!!! info "Research status · 10 December 2026 · through L5-65"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -2496,7 +2496,96 @@ At $K=L\lambda$ the energy demand per washed-out episode is of order $\nu^2 R L^
 **Support:** [Protected L5-64](https://github.com/grandchallenge/MATHSOLVE/blob/b5ebbeebe50468c7a5b73da14e9d186fc856b49c/work_packages/NS_CI_R014_A2_L5_64_C2_TRAJECTORY_REPLENISHMENT_LEDGER.md); exact classical trajectory-conditioned observable accounting and fixed-cut physical memory bound with Leray extension.
 
 
-## 24. What would count as success?
+## 24. L5-65: terminal rescaling rigidity and the obstruction to parabolic reconstruction
+
+The objective now returns directly to the selected regularity criterion. Rather than price separate destructive episodes, ask what nonconstant spatial structure can be reconstructed at successive terminal magnifications of a single hypothetical singular solution.
+
+### The rescaled selector disappears
+
+Let $u$ be classical from an earlier regular time up to a first finite singular time $T$, with the original finite-energy hypotheses. Take dyadic $K_n=2^{m_n}\to\infty$, times $t_n\to T$, and arbitrary centers $x_n$. In viscosity-one coordinates put
+
+$$
+v_n(s,y)=\frac{u(t_n+s/(\nu K_n^2),x_n+y/K_n)}{\nu K_n}.
+$$
+
+For every fixed backward slab $[-B,0]$, A2 gives
+
+$$
+\int_{-B}^0
+\left(\frac{\Lambda(t_n+s/(\nu K_n^2))}{K_n}\right)^2ds
+=\nu\int_{t_n-B/(\nu K_n^2)}^{t_n}\Lambda(t)^2dt\longrightarrow0.
+$$
+
+A fixed homogeneous annular block $p$ of $v_n$ corresponds exactly to block $p+m_n$ of the original field for all sufficiently large $n$. The exceptional set where the strict-high threshold does not apply to that block has measure at most $2^{-2p}$ times the displayed integral. Consequently every locally uniformly convergent rescaled limit with a uniform whole-space supremum bound on compact slabs satisfies
+
+$$
+\|\Delta_p v(s)\|_\infty\le c_0 2^p,\qquad p\in\mathbb Z.
+$$
+
+Convolution by the fixed Schwartz kernels passes the blocks to the limit; continuity and vanishing exceptional measure extend the inequality to every slab time. The same inheritance holds for continuous profiles approached strongly in $L^1_tL^6_x$ on each slab, by the fixed-block convolution bound. This conclusion uses the actual locked selector, without any new threshold assumption.
+
+### Bounded ancient mild rigidity
+
+Suppose $v$ is a bounded ancient mild viscosity-one solution satisfying the preceding all-shell bound for all negative times. If $S_j$ denotes the homogeneous low cutoff, downward telescoping proves that $S_jv(t)$ tends uniformly as $j\to-\infty$ to a spatial constant $c(t)$. The derivative bound $\|\nabla S_jv\|_\infty\le C2^j\sup\|v\|_\infty$ proves spatial constancy. The low-projected mild equation has linear heat increment at most $C(t-s)2^{2j}\sup\|v\|_\infty$ and nonlinear increment at most $C(t-s)2^j\sup\|v\|_\infty^2$. The latter follows by summing the annular projected derivative kernel bounds. Thus $c(t)=c(s)$.
+
+Remove this constant by a Galilean translation, writing $w(t,x)=v(t,x+ct)-c$ and $M_w=\sup_{s\le0}\|w(s)\|_\infty$. The homogeneous annular mild equation for $w$ retains the same block bound. Sending the initial time to minus infinity eliminates its annular heat term and gives
+
+$$
+\|\Delta_p w(t)\|_\infty\le C_H M_w^2\,2^{-p}.
+$$
+
+Together with the small all-shell bound this is summable in both directions. Since the low cutoff of $w$ tends to zero, the block sum equals $w$. Geometric splitting where $2^p$ is of order $M_w/\sqrt{c_0}$ proves
+
+$$
+\|w(t)\|_\infty\le
+\sum_p\min(c_0 2^p,C_H M_w^2 2^{-p})
+\le C_*\sqrt{c_0}\,M_w.
+$$
+
+Hence, for a sufficient LP-dependent threshold $c_0\le\epsilon_{\rm LP}=1/(4\max(1,C_*)^2)$, $w=0$ and $v$ is constant in space and time. This is an ancient rigidity lemma modulo constants, not a small-initial-data Cauchy theorem in the critical maximum-shell norm. The sufficient threshold must be compared to the locked selector; no silent replacement of $c_0$ is permitted. The protected source normalization does not specify a numerical comparison.
+
+### Actual record-scale consequences
+
+At a first singular time the velocity supremum becomes unbounded by the bounded-velocity local mild continuation criterion. Let $t_n$ be first hitting times of the doubling levels $M_n=2^nM_{\rm base}$, and choose dyadic $K_n$ with $M_n\le\nu K_n<2M_n$. The rescaled velocities are uniformly bounded by one on their whole backward domains, which exhaust ancient time. At near-maximizing centers their terminal modulus is at least $1/2-o(1)$. Bounded mild compactness follows directly from the heat formula: spatial shifts of the Oseen kernel have $L^1$ modulus bounded by $C\min(\tau^{-1/2},|z|\tau^{-1})$, integrable in elapsed time with resulting spatial modulus of order $|z|(1+|\log|z||)$. The mild time increment supplies temporal equicontinuity. Local uniform limits pass the mild identity by integrable kernel domination.
+
+The inherited shell bound and the rigidity lemma imply that every such record tangent is constant, including those obtained at arbitrary centers. For near-maximizers that constant is nonzero. Under the same threshold condition, arbitrary-center compactness gives for every fixed $B,L>0$
+
+$$
+\sup_{\substack{-B\le s\le0,\ x\in\mathbb R^3\\ |y|\le L}}
+\frac{|u(t_n+s/(\nu K_n^2),x+y/K_n)-u(t_n,x)|}{\nu K_n}
+\longrightarrow0.
+$$
+
+In particular the velocity on the amplitude-based viscous scale becomes flat. The previous half-amplitude record could not lie at a bounded rescaled elapsed time, since its normalized supremum is half the terminal record amplitude. Thus
+
+$$
+\boxed{\frac{M_n^2}{\nu}(t_n-t_{n-1})\longrightarrow\infty.}
+$$
+
+For a velocity Type I singularity one has $\sqrt{(T-t)/\nu}\|u(t)\|_\infty\le C_I$. The record tangent would then obey $\|v(s)\|_\infty\le C_I/\sqrt{-s}$ for $s<0$, so its constant would be zero, contradiction. The conditional result excludes every velocity Type I first singularity under A2 in the stated classical-before-breakdown class. It does not prove A2 in the general case.
+
+### Calibration against the November unforced blow-up claim
+
+Alpöge and Buckmaster, [Finite-time blow-up for the Navier–Stokes equations, 20 November 2026](https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf), describe a nonzero decaying backward discretely self-similar profile, periodic up to an orthogonal isometry. Their Theorem 1.1, equation (1.6), and Proposition 2.1 assert for the whole-space constructed solution convergence to that profile in the homogeneous gradient norm in similarity variables, at rate $Ce^{-\kappa s}$ for some $\kappa>0$. This implies convergence in $L^6$ by homogeneous Sobolev embedding with the specified $L^6$ representative. This exact source topology was confirmed from the manuscript text after the L5-65 proof merge; its authors' Lean README states that the formal breakdown theorem omits convergence and rate. Neither the numerical certificate nor its checking computation is available in the authors' repository; their patched formal package was not rebuilt there. The claim of existence is not independently verified by this calibration.
+
+Conditional on the asserted profile and convergence, the viscosity-one ancient profile is bounded on negative slabs bounded away from zero and decays in supremum backwards in time. It cannot satisfy the small all-shell bound on its entire negative history: the rigidity lemma would make it a constant, and backwards decay would make that constant zero. Each phase-shifted rotated profile must therefore have a strict violating shell on an open time interval. Phase and rotation parameters are compact; the profiles are continuous in $L^6$ by smoothness and decay. A finite subcover supplies finitely many violating shell/time intervals in one slab $[-B,-1]$ and a positive minimum threshold margin and charge. Uniform similarity convergence transfers the violations to the dyadically rescaled actual solution, independently of the dyadic phase relative to the profile's period.
+
+It follows, conditional on the sufficient threshold comparison and the external theorem's analytic hypotheses, that each sufficiently late interval $[1-B/K^2,1-1/K^2]$ has a selector charge bounded below by a fixed positive number. Choose a geometrically separated dyadic subsequence with squared ratio greater than $B$ to make the intervals disjoint. Then
+
+$$
+\boxed{\int_0^1\Lambda(t)^2dt=\infty.}
+$$
+
+Thus this recurrent parabolic blow-up mechanism, if realized as claimed, violates A2 rather than refuting it. The argument uses fixed-shell threshold inheritance and an actual strict violation, not merely a similarity-exponent inference. It requires no knowledge of the numerical certificate to establish the conditional implication.
+
+### The remaining reconstruction mechanism
+
+A2 rules out nonconstant bounded amplitude-scale ancient reconstruction under the sufficient threshold condition. Any surviving hypothetical A2 singularity must instead organize its growing velocity at scales escaping that magnification and have increasingly long normalized doubling intervals. The amplitude scale is not necessarily the Galilean-invariant deformation scale. The remaining question is whether actual larger-scale, high-Reynolds-number deformation can continually reconstruct concentrated overshoot. Return to the L5-15 continuation-relevant upper-band excess; no further global stock hierarchy is needed. Neither the necessary record-time conditions nor the profile-class theorem exclude general Type II reconstruction.
+
+**Support:** [Protected L5-65](https://github.com/grandchallenge/MATHSOLVE/blob/96364da46b2c9daa960104ef9e507b903176c1cc/work_packages/NS_CI_R014_A2_L5_65_C2_TERMINAL_RESCALE_RIGIDITY.md); conditional analytic results, not independent certification.
+
+
+## 25. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -2505,10 +2594,10 @@ At $K=L\lambda$ the energy demand per washed-out episode is of order $\nu^2 R L^
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Actual half-crossing; trajectory-conditioned observable ledger and discounted fixed-cut energy replenishment | Establish causal correlation reorganization cost independent of future conditioning; normalize across migrating banks |
+| Local nonlinear interference | Actual half-crossing and discounted replenishment; terminal rescaled threshold inheritance and conditional ancient rigidity | Calibrate threshold; exclude larger-scale high-Reynolds reconstruction by a Galilean-invariant overshoot estimate |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** estimate the cost of reorganization of surviving high-frequency correlations within one actual trajectory, without conditioning initial stock on its entire future advector. Preserve the fixed-cut discounted memory and distinguish phase reconstruction from positive energy transfer; seek a scale-uniform common budget. A2 remains open.
+**First executable step:** compare the locked threshold with the sufficient ancient-rigidity constant and identify the Galilean-invariant deformation scale in the remaining high-Reynolds reconstruction problem. Return to the L5-15 upper-band overshoot criterion. A2 remains open.
