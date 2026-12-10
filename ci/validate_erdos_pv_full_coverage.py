@@ -1007,6 +1007,19 @@ def validate_0007_b(row,root=ROOT):
     for path,h in d['evidence_sha256'].items():
         f=(root/path).resolve();ensure(f.is_relative_to(root.resolve()) and f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest()==h and path in b['evidence_refs'],'7 B: evidence hash mismatch')
     ensure(p+'B_RETURN_BINDING_001.json' in b['evidence_refs'] and p+'B_BOUNDED_CAPACITY_REVIEW_001.json' in b['evidence_refs'],'7 B: missing receipt')
+    if b['work_status']=='PROTECTED_ADMITTED':
+        custody_path=p+'B_PROTECTED_CUSTODY_BINDING_001.json'
+        ensure(custody_path in b['evidence_refs'],'7 B: protected custody receipt missing')
+        c=read(custody_path,root)
+        ensure(c['assignment_id']==b['task_id']==ret['assignment_id']
+               and c['protected_evidence_merge_commit']=='b24000f3b7ff4edc4754ab865b5551708d4bf463'
+               and b['protected_admission_ref']=='grandchallenge/MATH-PROGRAMME@'+c['protected_evidence_merge_commit']
+               and c['claim_sha']==ret['claim_sha']
+               and c['source_issue_body_sha256']==row['source_issue_body_sha256']
+               and c['unique_result_sha256']==ret['return_body_sha256']
+               and c['unique_result_count']==1
+               and c['nonclaims']['mathcert_certified'] is False
+               and c['nonclaims']['global_solution'] is False,'7 B: protected custody identity drift')
 
 def validate_row(row,source,phase_issues,root=ROOT):
     n=source['problem_id'];tag=f'problem {n}'

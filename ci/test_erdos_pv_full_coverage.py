@@ -52,7 +52,10 @@ class CoverageTests(unittest.TestCase):
         for field,value in [('protected_admission_ref','main@forged'),('work_status','VERIFIED_BOUNDED'),('evidence_refs',[])]:
             bad=copy.deepcopy(row);bad['stage_work_items']['A'][field]=value
             with self.assertRaises(ValueError):v.validate_row(bad,self.source[6],cohort['phase_issues'])
-        bad=copy.deepcopy(row);bad['stage_work_items']['C']['work_status']='IN_PROGRESS'
+        # Exercise a genuinely unadmitted predecessor, regardless of live ledger progress.
+        bad=copy.deepcopy(row)
+        bad['stage_work_items']['B'].update(work_status='VERIFIED_BOUNDED',protected_admission_ref=None)
+        bad['stage_work_items']['C']['work_status']='IN_PROGRESS'
         with self.assertRaises(ValueError):v.validate_row(bad,self.source[6],cohort['phase_issues'])
 
     def test_0007_b_keeps_bounded_scope(self):
@@ -61,8 +64,18 @@ class CoverageTests(unittest.TestCase):
         for field,value in [('blocker',None),('evidence_refs',[]),('review_status','NOT_REVIEWED'),('formal_replay_receipt','fake.json')]:
             bad=copy.deepcopy(row);bad['stage_work_items']['B'][field]=value
             with self.assertRaises(ValueError):v.validate_row(bad,self.source[6],cohort['phase_issues'])
-        bad=copy.deepcopy(row);bad['stage_work_items']['C']['work_status']='IN_PROGRESS'
+        # Exercise a genuinely unadmitted predecessor, regardless of live ledger progress.
+        bad=copy.deepcopy(row)
+        bad['stage_work_items']['B'].update(work_status='VERIFIED_BOUNDED',protected_admission_ref=None)
+        bad['stage_work_items']['C']['work_status']='IN_PROGRESS'
         with self.assertRaises(ValueError):v.validate_row(bad,self.source[6],cohort['phase_issues'])
+
+    def test_0007_b_rejects_forged_protected_custody(self):
+        cohort=v.read('governance/erdos_proof_verification/coverage/cohorts/0001-0100.json');row=cohort['items'][6]
+        for ref in ('grandchallenge/MATH-PROGRAMME@'+'0'*40,None):
+            bad=copy.deepcopy(row)
+            bad['stage_work_items']['B'].update(work_status='PROTECTED_ADMITTED',protected_admission_ref=ref)
+            with self.assertRaises(ValueError):v.validate_row(bad,self.source[6],cohort['phase_issues'])
 
     def test_wrong_source_issue(self):self.reject(lambda x:x.__setitem__('source_audit_issue',3201))
     def test_wrong_source_body_sha(self):self.reject(lambda x:x.__setitem__('source_issue_body_sha256','0'*64))
