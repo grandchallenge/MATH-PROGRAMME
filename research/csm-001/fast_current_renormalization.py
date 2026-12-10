@@ -590,13 +590,28 @@ def direct_collision_energy_oracle(A,threshold):
     return len(masked),energy/chi,inverse/chi
 
 
-def phase_excursion_bound(A,n,b,transfer=1):
+def canonical_transfer_upper(A):
+    """Exact upward rational envelope for WP57's explicit transfer ratio."""
+    from math import factorial
+    A=F(A)
+    if A<1024:raise ValueError("ordered regime required")
+    q=F(19,20)
+    C2=324*(4*q*(1+q)/(1-q)**3+4*q/(1-q)**2+1/(1-q))
+    # r^6 = sum S(6,k) (r)_k, and sum (r)_k / 2^r = 2 k!
+    Cbad=6*sum(s*factorial(k) for k,s in enumerate((0,1,31,90,65,15,1)))
+    V=4*C2+Cbad
+    return 4*(4*ceil_sqrt(2*V)+6)*(1+A**4)/A**2
+
+
+def phase_excursion_bound(A,n,b,transfer=None):
     """Rational upper bound for canonical probability of a forbidden set.
 
-    transfer is a supplied valid upper bound on max_j p_j / sum_j p_j^2.
+    transfer is a supplied valid upper bound on max_j p_j / sum_j p_j^2;
+    default uses the exact upward envelope from WP57.
     Replace exp(-n^2/(32b)) by 2^(-floor(n^2/(32b))).
     """
-    A,transfer=F(A),F(transfer)
+    A=F(A)
+    transfer=canonical_transfer_upper(A) if transfer is None else F(transfer)
     if A<1024 or type(n) is not int or n%2 or type(b) is not int or not 4<=b<n/4 or transfer<1:
         raise ValueError("invalid contour-cutoff contract")
     x=16/A
