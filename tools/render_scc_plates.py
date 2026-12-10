@@ -531,3 +531,67 @@ p += [txt(380,313,"Hidden quotient: dimension 2",23,INK,"middle",serif=True),
       txt(28,536,"All three controls: degree 3; the determinant can collapse.",17,INK),
       txt(28,570,"Cofactor acquisition is not included in the top-layer count.",17,MUTED)]
 write("35-control-coalitions","35","Compatible cancellation coalitions",596,"Exact order-three row-expansion quotient relations. Three independent top-degree products have images p,q,p+q. Every pair is independent, while the full sum is determinant, so the images cancel. The cofactor costs are not included.",p)
+# XXXVI: literal necessary interaction counts, not circuit constructions.
+p=[txt(28,78,"A target forces hidden interactions",25,serif=True),
+   txt(28,105,"Four switched bent blocks, five pairs per block.",18,MUTED),
+   txt(28,145,"Single-shift lower bound: 25 gates",20,INK,weight="700"),
+   txt(28,175,"Each of 16 response classes has the same joint demand.",17,MUTED),
+   txt(40,217,"Hypothetical gate budget",17,MUTED),
+   txt(714,217,"Required rank-two events",17,MUTED,"end")]
+for i,(t,r) in enumerate([(25,3),(26,2),(27,1),(28,0)]):
+    y=233+55*i
+    p += [rect(24,y,712,47,PALE if i==0 else WHITE,RULE,3),
+          txt(42,y+31,t,23,INK),txt(714,y+31,r,23,TEAL,"end",weight="700")]
+    for j in range(r):
+        p += [rect(286+48*j,y+12,34,23,TEAL,TEAL,3)]
+p += [line(24,466,736,466),
+      txt(28,501,"The final output is affine along the chosen shifts.",21,serif=True),
+      txt(28,532,"A rank-two gate consumes or produces a nonaffine profile.",17,MUTED),
+      txt(28,559,"These inequalities are necessary; no listed budget is asserted attainable.",16,MUTED)]
+write("36-multishift-demand","36","Target-forced interaction demand",590,
+      "Exact required rank-two counts for the four hypothetical budgets 25, 26, 27 and 28 are 3, 2, 1 and 0 respectively in each of sixteen response classes of four five-pair switched bent blocks. Final shift profiles are affine. These necessary counts do not assert circuit existence.",p)
+
+# XXXVII: optimal cancellation at four charged products.
+p=[txt(28,78,"Cancellation need not cost another gate",25,serif=True),
+   txt(28,105,"Four independent products, one common shift term.",18,MUTED)]
+for j in range(4):
+    x=28+178*j
+    p += [rect(x,143,168,76,WHITE,RULE,4),
+          txt(x+84,171,f"Gate {j+1}",20,INK,"middle"),
+          txt(x+84,200,"sr + other terms",17,GOLD,"middle"),
+          line(x+84,219,380,281,TEAL,1.5,True)]
+p += [rect(116,281,528,81,PALE,TEAL,4),
+      txt(380,313,"Free XOR",22,INK,"middle",weight="700"),
+      txt(380,344,"sr + sr + sr + sr = 0",24,TEAL,"middle",serif=True),
+      line(380,362,380,397,TEAL,2,True),
+      rect(116,397,528,66,WHITE,RULE,4),
+      txt(380,424,"Affine final shift profile",23,INK,"middle",serif=True),
+      txt(380,450,"Four gates used; four necessary.",19,TEAL,"middle"),
+      line(24,490,736,490),
+      txt(28,525,"First gate: two new directions lost. Others: none.",18,MUTED),
+      txt(28,555,"A universal cancellation tax would overcharge this optimal circuit.",17,MUTED)]
+write("37-orbit-cancellation","37","Optimal free cancellation",584,
+      "Literal four-gate example. Four independent products contain the same quadratic shift term sr; XOR cancels it for free. The final profile is affine and the Fourier lower bound proves the circuit optimal.",p)
+
+# XXXVIII: observable parity at two different output projections.
+p=[txt(28,78,"Fine capacity must survive projection",25,serif=True),
+   txt(28,105,"Four switched-bent blocks of five pairs each.",18,MUTED),
+   rect(28,130,704,83,PALE,TEAL,4),
+   txt(380,163,"16 response classes on every affine graph",22,INK,"middle"),
+   txt(380,194,"At least 272 fine-supported cosets in each",21,TEAL,"middle",weight="700")]
+for x,lab in [(28,"Positive sign subset"),(398,"Negative sign subset")]:
+    p += [rect(x,245,334,67,WHITE,RULE,4),txt(x+167,272,lab,20,INK,"middle"),
+          txt(x+167,298,"Odd numerator at 2²⁹",19,TEAL,"middle")]
+for x in (195,565):
+    for y in (195,565):
+        p += [line(x,312,y,372,TEAL,1.2,True)]
+p += [rect(28,372,334,82,PALE,TEAL,4),rect(398,372,334,82,WHITE,RULE,4),
+      txt(195,399,"Unsigned sum",22,INK,"middle",serif=True),
+      txt(195,426,"Odd numerator at 2²⁸",19,TEAL,"middle"),
+      txt(565,399,"Signed difference",22,INK,"middle",serif=True),
+      txt(565,426,"Denominator at most 2²⁷",18,MUTED,"middle"),
+      line(24,480,736,480),
+      txt(28,516,"The same orbit union supplies both projections.",21,INK,serif=True),
+      txt(28,549,"Necessary response support is not a count of new gates.",17,MUTED)]
+write("38-observable-residues","38","Observable signed residues",580,
+      "Exact necessary support and residue constraints for four switched-bent blocks with five pairs each. Every affine graph has sixteen classes with at least 272 fine-supported cosets per class. Each sign subset has odd Fourier numerators at denominator 2 to the 29; unsigned and signed projections differ in granularity.",p)
