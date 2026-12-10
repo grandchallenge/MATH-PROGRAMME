@@ -918,6 +918,59 @@ The later smoothing radius is always 1.4 times the first. The first three rows h
 
 **Trust quartet:** exact normalization correction and its ordered-limit behavior proved; 384 completed observations, 15 source-bound raw files, all chain signs and reference identities checked and first two observations reproduced byte-identically; actual ensemble equilibration, matched limiting energy density, strict interacting scale growth, coercive RG crossover and phase transfer open; independent verification required. Established [twisted-boundary SU(2) numerical running](https://arxiv.org/abs/1409.1445) and [periodic zero-mode treatment](https://arxiv.org/abs/1208.1051) should guide the next analytic work rather than further exploratory repetition.
 
+## Local equilibrium scores: follow the interacting response, not merely the running coupling (December 10, 2026)
+
+!!! info "Result status: exact finite Wilson identities and an ensemble obstruction"
+    **Proved:** local score identities, a bare-coupling-uniform conditional second moment, finite-range score covariance, and arbitrarily large late-flow periodic-reference excess in each fixed finite box. **Not proved:** continuum bulk scale growth, a nonperturbative crossover, phase correspondence or a physical mass gap. **Evidence:** [protected derivation](https://github.com/grandchallenge/MATHSOLVE/blob/35968926152f44a80df43cbe3a127bf07d6a118f/work_packages/YM_D003_WILSON_LOCAL_SCALE_SCORE.md).
+
+The largest-box exploratory excess from the previous section is 0.17684. The conventional formal bulk one- and two-loop predictions with the same initial reference coupling are 0.15334 and 0.18621. Thus the data do not establish an effect beyond ordinary running. These perturbative values are benchmarks, not controlled finite-regulator predictions. In the tree-level normalization $g^2=4u$, the formal beta function in length units is
+
+$$
+\frac{du}{d\log L}=\frac{11}{3\pi^2}u^2+\frac{17}{3\pi^4}u^3+\cdots.
+$$
+
+### An exact identity on the original equilibrium measure
+
+Let $H_s=H\circ\Phi_s$, where $\Phi_s$ is Wilson gradient flow. For a link $e$, define the equilibrium score $B_e=\Delta_e H-\beta|\nabla_e H|^2$. Integration by parts in the original Gibbs measure gives
+
+$$
+\mathbb E[B_e\mid U_{\ne e}]=0,\qquad
+\mathbb E|\nabla H(U_s)|^2=-\sum_e\mathrm{Cov}(H_s,B_e).
+$$
+
+With the six-staple field $S_e$, $r=|S_e|$ and $x=U_e\cdot S_e$, the exact score is $3x-\beta(r^2-x^2)$. Conditional integration by parts gives
+
+$$
+\mathbb E_e B_e^2=r^2+5\mathbb E_e x^2\le216.
+$$
+
+Scores on links with no shared plaquette have zero covariance, even if ordinary observables have long-range dependence. There are at most 18 other links sharing plaquettes with any given link, so the variance of the sum of scores is at most $16416V$ for $V$ lattice sites. This is an extensive bound with no bare-coupling penalty, not a physical Poincare inequality. A second expression for the covariance uses a single-link conditional Gibbs replacement:
+
+$$
+\mathrm{Cov}(H_s,B_e)=\frac12\mathbb E[(H_s(U)-H_s(U^{(e)}))(B_e(U)-B_e(U^{(e)}))].
+$$
+
+It isolates the signed sensitivity of the resolved energy to local equilibrium changes. The conditional radial variable $y=\beta(r-x)$ has uniformly bounded moments and tends to a Gamma distribution of shape 3/2 and rate 1 as $\beta r$ grows. The exact decomposition is
+
+$$
+B_e=-2r(y-\mathbb E_e y)+\beta^{-1}
+[(y^2-3y)-\mathbb E_e(y^2-3y)].
+$$
+
+The remainder is uniformly of order inverse beta in conditional square mean norm. The leading term is not independent noise; its weighting and its coupling to the resolved observable retain the actual interacting environment. The signed sum and its physical scaling remain uncontrolled.
+
+### Why even a large ensemble response is not yet mass generation
+
+The homogeneous non-Abelian configuration from the previous section can be surrounded by a small open set of initial configurations in the actual Wilson measure. A Hessian lower bound near the homogeneous trajectory controls their separation under the flow. At any fixed lattice and bare coupling this yields, for terminal smoothing time $T\ge1$,
+
+$$
+\mathbb E_\beta H(U_T)\ge c_\ell T^{-(12V+2)}e^{-24\beta V/T^2}.
+$$
+
+The constant is positive but depends on the finite lattice. The periodic free reference decays exponentially, so for each fixed factor $\rho>1$ the logarithm of the normalized energy ratio at $\rho s$ and $s$ tends to positive infinity as $s$ grows. This is an actual ensemble theorem, not a prescribed amplitude comparison. Its rare-set bound is useless for a uniform infinite-volume conclusion, and it gives no analogous bulk-reference growth result. Arbitrarily large periodic-box excess is not by itself evidence of a physical mass scale.
+
+**Trust quartet:** analytic local score, conditional moment, support and homogeneous-tube estimates; 96 rational coefficient identities, three lattice incidence checks, tube constants and five formal perturbative comparisons replayed on the exact candidate; signed physical response, nonperturbative crossover and actual spectral energy bridge open; independent verification required.
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane now prioritizes a source-based estimate on the actual bulk flowed-energy density at fixed physical radius on a matched renormalization trajectory. The exact free normalization correction removes one known finite-box artifact; no interacting limit follows. Any further simulation requires checkpointable execution and demonstrated slow-sector equilibration, matched uncertainty and volume control. Existing numerical step scaling is a reference, not a mass-gap proof. Physical spectral retention, a genuinely coercive effective action, phase correspondence and the gap remain open.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane prioritizes the signed local equilibrium response at fixed physical smoothing times, with uniform control on the actual matched measure and a justified connection to the physical spectral sector. Ordinary perturbative running and finite-box late-flow excess are not mass-generation criteria. No further exploratory repetition without a controlled sampling protocol; no continuum or coercive crossover claim from the existing measurements. Phase correspondence and the full gap remain open.
