@@ -16,6 +16,11 @@ on:
         description: Existing PR number, classified only by protected bounded profiles
         required: true
         type: number
+      mathcert_registration:
+        description: Exact one-shot MATHCERT typography path registration (PR 376 only)
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -29,6 +34,7 @@ jobs:
     if: >-
       github.repository == 'grandchallenge/MATH-PROGRAMME' &&
       github.ref == 'refs/heads/main' &&
+      !inputs.mathcert_registration &&
       (github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'pull_request_target' &&
         github.event.pull_request.head.repo.full_name == github.repository &&
@@ -81,3 +87,35 @@ jobs:
           # from protected main. Only byte-proved routine profiles may approve.
           # The App cannot certify theorems or modify branch protections.
           python ci/agent_routine_review.py
+
+  mathcert-registration:
+    if: >-
+      github.repository == 'grandchallenge/MATH-PROGRAMME' &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' &&
+      inputs.mathcert_registration && inputs.pr_number == 376
+    name: Exact MATHCERT platform registration operational review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment: release-trust
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Mint narrowly scoped MATHCERT operational reviewer
+        id: app-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510
+        with:
+          app-id: ${{ secrets.GCL_RELEASE_TRUST_APP_ID }}
+          private-key: ${{ secrets.GCL_RELEASE_TRUST_PRIVATE_KEY }}
+          owner: grandchallenge
+          repositories: MATHCERT
+          permission-contents: read
+          permission-checks: read
+          permission-statuses: read
+          permission-pull-requests: write
+      - name: Verify exact registration and record operational review
+        env:
+          REVIEW_APP_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: python ci/agent_routine_review.py
