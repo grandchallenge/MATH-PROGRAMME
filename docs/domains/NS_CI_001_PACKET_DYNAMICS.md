@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 10 December 2026 · through L5-65"
+!!! info "Research status · 10 December 2026 · through L5-66"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -2594,7 +2594,105 @@ A2 rules out nonconstant bounded amplitude-scale ancient reconstruction under th
 **Support:** [Protected L5-65](https://github.com/grandchallenge/MATHSOLVE/blob/96364da46b2c9daa960104ef9e507b903176c1cc/work_packages/NS_CI_R014_A2_L5_65_C2_TERMINAL_RESCALE_RIGIDITY.md); conditional analytic results, not independent certification.
 
 
-## 25. What would count as success?
+## 25. L5-66: deformation records and necessary high-Reynolds scale escape
+
+A constant velocity can disappear under a Galilean translation, but a velocity gradient cannot. We now magnify the actual solution at successive gradient records, without assuming bounded rescaled absolute velocity.
+
+### Gradient-scale magnification and the material frame
+
+Let $M_n$ be increasing first records of $\|\nabla u\|_\infty$ at times $t_n\to T$. Choose dyadic $K_n$ with $\sqrt{M_n/\nu}\le K_n<2\sqrt{M_n/\nu}$. The normalized solution $v_n$ has gradient bounded throughout its preceding classical history by $m_n=M_n/(\nu K_n^2)\in(1/4,1]$, and terminal gradient norm $m_n$. Its preceding time domain tends to the whole negative half-line. Under A2, the rescaled selector integral on each fixed backward slab tends to zero as in L5-65.
+
+For a general smooth normalized solution $v$ with $\|\nabla v\|_\infty\le m$, take a material trajectory $X'(s)=v(s,X(s))$ and set $V(s,y)=v(s,X(s)+y)-v(s,X(s))$. Then $|V(s,y)|\le m|y|$. The exact projected annular equation in this frame is
+
+$$
+\partial_s\Delta_p V=\Delta\Delta_p V
+-\Delta_p\mathbb P\nabla\cdot(V\otimes V).
+$$
+
+The translation cancels constant advection, and the annular multiplier kills the derivative of the spatially constant subtracted velocity. First and second absolute kernel moments give
+
+$$
+\left|\frac{d}{ds}\Delta_p v(s,X(s))\right|
+\le C(m2^p+m^2 2^{-p}).
+$$
+
+Because the material flow is bijective, the same bound is a Lipschitz constant for the shell supremum in time. A second estimate uses the heat mild equation in that frame. The first term commutes the gradient through the annular heat kernel; the nonlinear gradient source has a second spatial moment bounded by $C e^{-c2^{2p}(t-s)}$. Integrating yields
+
+$$
+\begin{aligned}
+\|\nabla\Delta_p v(t)\|_\infty
+&\le C m e^{-c2^{2p}(t-a)}\\
+&\quad+C m^2 2^{-2p}.
+\end{aligned}
+$$
+
+Both estimates apply to actual nonlinear evolution without any bound on absolute velocity entering the constants.
+
+### A2 transfers the threshold to deformation records
+
+On each fixed rescaled slab $[-B,0]$, the strict-high condition for a fixed annulus holds except on a time set of vanishing measure. The material-frame Lipschitz bound makes a strict violation persist for positive time uniformly in $n$. Therefore
+
+$$
+\limsup_n\sup_{-B\le s\le0}
+2^{-p}\|\Delta_p v_n(s)\|_\infty\le c_0.
+$$
+
+This includes the terminal record itself and requires no compactness of the absolute velocities. Let $S_j$ be the homogeneous low cutoff summing $p<j$. The annular Bernstein estimate and the preceding gradient estimate combine, with a uniformly summable high-frequency tail, to give
+
+$$
+\begin{aligned}
+&\limsup_n\sup_{-B\le s\le0}
+\|\nabla(1-S_j)v_n(s)\|_\infty\\
+&\qquad\le C\sum_{p\ge j}
+\min(c_0 2^{2p},2^{-2p})
+\le C_*\sqrt{c_0}.
+\end{aligned}
+$$
+
+The constant is independent of fixed $j,B$. If the locked threshold meets the sufficient bound $C_*\sqrt{c_0}\le1/16$, the remaining low gradient must carry a positive fraction of the terminal record. The threshold comparison is still outstanding. Choosing a slowly decreasing diagonal $j_n\to-\infty$ gives physical cutoffs $k_n=2^{j_n}K_n\to\infty$, with $k_n/K_n\to0$, and
+
+$$
+\|\nabla S_{\log_2 k_n}u(t_n)\|_\infty\ge cM_n.
+$$
+
+The omitted gradient is small on every fixed normalized record slab. The low-gradient component is nearly spatially constant on bounded rescaled balls because its spatial derivative is bounded by $C2^{j_n}$. Its time variation and magnitude are not controlled by this conclusion.
+
+### The escaping frequency band
+
+The actual energy bound $E=\sup\|u\|_2$ gives $\|\nabla S_q u\|_\infty\le C E2^{5q/2}$. A lower dyadic cutoff $d_n$ of order $(M_n/E)^{2/5}$, with sufficiently small constant, has too little gradient to account for the preceding lower bound. The difference between the two low cutoffs is a finite annular band with gradient at least $c'M_n$. Writing $R_p=\|\Delta_p u(t_n)\|_\infty/(\nu2^p)$, its gradient is bounded by $C\nu k_n^2\max R_p$ over that band. Thus there is an actual shell with frequency $\lambda_{p_n}$ and ratio $R_{p_n}$ satisfying
+
+$$
+c(M_n/E)^{2/5}\le\lambda_{p_n}\le k_n,
+\qquad k_n=o(\sqrt{M_n/\nu}),
+$$
+
+$$
+R_{p_n}\ge c M_n/(\nu k_n^2)\longrightarrow\infty.
+$$
+
+The shell violates the viscous threshold and therefore lies at or below the actual selector index. No identification with the top active shell is implied. The lower scale has the same four-fifths exponent relative to $K_n$ as the energy-only strain reduction of L5-15. The upper scale escapes the gradient-based parabolic magnification.
+
+### Vorticity reconstruction and the remaining affine strain
+
+For the actual rescaled vorticity $\omega_n=\nabla\times v_n$, use the vorticity maximum inequality, splitting the gradient at the diagonal low cutoff. If the vorticity supremum grows by a factor $e^\theta$ between fixed normalized times $c,d$, then
+
+$$
+\begin{aligned}
+\int_c^d\|\nabla S_{j_n}v_n(s)\|_\infty\,ds
+\ge\theta-(C_*\sqrt{c_0}+o(1))(d-c).
+\end{aligned}
+$$
+
+The low gradient can be replaced by its symmetric part in this inequality. A substantial vorticity gain in bounded normalized time must therefore use the escaping deformation whenever the right side is positive. This does not assume that vorticity doubles at gradient records.
+
+An affine field $v(s,y)=A(s)y$ with symmetric trace-free $A$ solves the local equation with a quadratic pressure, while all homogeneous annuli vanish. This polynomial field is not a finite-energy counterexample and has zero vorticity. It illustrates why an affine strain cannot be discarded by the constant-velocity argument of L5-65. In the actual finite-energy problem the larger-scale field and its nonlocal pressure determine any such strain.
+
+The new necessary mechanism is an increasingly high-Reynolds band between the energy-limited lower scale and an upper scale much smaller than $K_n$. It has not yet been shown to consume a nonvanishing A2 charge. The next target is evolution and pressure compatibility of this band between successive records, with an occupancy or upper-band overshoot estimate. No general A2 theorem or independent certification.
+
+**Support:** [Protected L5-66](https://github.com/grandchallenge/MATHSOLVE/blob/e6689981d0bf0e51b9cb9c1a2a2d05992b5f466b/work_packages/NS_CI_R014_A2_L5_66_C2_DEFORMATION_RECORD_SCALE_ESCAPE.md).
+
+
+## 26. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -2603,10 +2701,10 @@ A2 rules out nonconstant bounded amplitude-scale ancient reconstruction under th
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Actual half-crossing and discounted replenishment; terminal rescaled threshold inheritance and conditional ancient rigidity | Calibrate threshold; exclude larger-scale high-Reynolds reconstruction by a Galilean-invariant overshoot estimate |
+| Local nonlinear interference | Terminal threshold inheritance and conditional ancient rigidity; gradient-record scale escape and necessary high-Reynolds deformation | Calibrate threshold; control evolution and nonlocal pressure of escaping band; obtain selector occupancy or overshoot estimate |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** compare the locked threshold with the sufficient ancient-rigidity constant and identify the Galilean-invariant deformation scale in the remaining high-Reynolds reconstruction problem. Return to the L5-15 upper-band overshoot criterion. A2 remains open.
+**First executable step:** calibrate the locked threshold and control the escaping high-Reynolds deformation band between successive gradient records. Seek a pressure/strain compatibility or selector-occupancy estimate that controls the L5-15 overshoot without assuming a bounded affine background. A2 remains open.
