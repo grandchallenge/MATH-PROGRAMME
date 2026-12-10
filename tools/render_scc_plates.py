@@ -616,3 +616,23 @@ p += [txt(380,294,"Same direction when both masks are nonempty",19,TEAL,"middle"
       txt(28,583,"Direction diversity is not an independent gate count.",17,MUTED)]
 write("39-common-orbit-packets","39","Common orbit packet geometry",612,
       "Schematic parallel affine masks and exact conditional incidence count. For four five-pair blocks the target plane has 2 to the 32 points, and each constrained saturated direction intersects it in 2 to the 24 points, so at least 256 distinct directions are necessary in each response class.",p)
+
+# XL: the literal three-prefix-gate example.
+p=[txt(28,78,"One multiplication can expose seven directions",25,serif=True),
+   txt(28,106,"Exact instance with three previously acquired products.",18,MUTED),
+   rect(28,135,704,79,PALE,TEAL,4),
+   txt(380,166,"Eight prefix transcript fibres; one visible direction Z",22,INK,"middle"),
+   txt(380,193,"The label c already distinguishes the latent constraints.",17,MUTED,"middle"),
+   line(380,214,380,254,TEAL,2,True),
+   rect(182,254,396,53,WHITE,RULE,4),
+   txt(380,287,"One final multiplication",23,INK,"middle",serif=True)]
+for i,c in enumerate(range(1,8)):
+    x=28+(i%4)*178;y=353+(i//4)*77
+    p += [rect(x,y,168,60,WHITE,RULE,4),
+          txt(x+84,y+24,f"c = {c:03b}",18,INK,"middle"),
+          txt(x+84,y+47,"Z plus c · x*",18,TEAL,"middle",weight="700")]
+p += [txt(28,522,"Seven distinct new directions; four gates are necessary.",21,INK,serif=True),
+      txt(28,550,"The latent antecedents were acquired before the last product.",18,MUTED),
+      txt(28,580,"In general: 2^m − 1 directions exposed by one final gate.",18,TEAL)]
+write("40-family-geometry","40","Latent geometry and optimal reuse",610,
+      "Exact three-prefix-gate example. Eight fibres share one direction Z before the final product. Each of seven nonzero three-bit labels c adds a distinct x functional. The four-gate circuit is optimal.",p)

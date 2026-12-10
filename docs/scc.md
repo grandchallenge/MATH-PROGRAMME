@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 24 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 25 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -2357,6 +2357,107 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/fc6c
 **Reader's reconstruction:** derive the line support equation by summing its two operand values, then explain why changing the output mask cannot alter its homogeneous direction equations. Derive the conditional $4^b$ bound from the projection of the graph direction and the size of the target frequency plane.
 
 
+## VII-AC. Conserve the latent geometry, not the visible direction count
+
+!!! info "Result status and theorem spine"
+    **Support:** exact shared extension theorem, simultaneous Gauss support interval, weighted orbit branching and signed integer transport, with an optimal-circuit counterexample.
+
+    **Boundary:** a local law for the family of retained constraint systems, and target-forced prefix deadlines. The unrestricted stronger gate lower bound remains open.
+
+### Two new coordinates in a common system
+
+Keep the raw homogeneous packet space $U$, its actual frequency projection $M$, and the alternating polar form $\beta$ of the packet phase. Put $K=U\cap\ker M$ and let $R$ be the radical of $\beta$ on $K$. The latent direction of the projected packet is
+
+$$
+T=M(U\cap R^\perp).
+$$
+
+The actual packet may vanish, but the homogeneous constraint system is still useful. Distinct systems can have the same $T$.
+
+Appending one gate introduces one raw frequency pair $y$. The old effective-bit equations now have the form $a=D\xi+E_{\mathrm{new}}y$; the projection has the form $M'(\xi,y)=M\xi+M_{\mathrm{new}}y$. These two columns of feedback and projection are common to every old pattern. For a fixed prefix pattern let $U_{\max}$ solve the old local equations in the enlarged space before imposing any new local equations. The old slice is exactly $U$. Every child pattern space $U'$ lies between $U$ and $U_{\max}$, with $\delta=\dim U_{\max}-\dim U\leq2$.
+
+The new polar form is the old-active-pair form, possibly plus the alternating form of the last pair. Its pairing with old vectors is unchanged. Write $K_{\max}=U_{\max}\cap\ker M'$ and $\kappa=\dim K_{\max}-\dim K\leq\delta$. Define
+
+$$
+J=K_{\max}\cap K^\perp,\qquad R_0=R\cap K_{\max}^\perp.
+$$
+
+The radical of every child kernel lies between $R_0$ and $J$. Thus all children share the lower and upper direction spaces
+
+$$
+C=M(U\cap J^\perp),\qquad
+E_+=M'(U_{\max}\cap R_0^\perp).
+$$
+
+Every child latent direction $T'$ and the prefix $T$ satisfy
+
+$$
+C\subseteq T,T'\subseteq E_+,\qquad
+\dim T-\dim C\leq\kappa,\qquad
+\dim E_+-\dim T\leq\delta.
+$$
+
+Indeed $J\cap K=R$, so the extra lower-space constraints have rank at most $\kappa$. Removing the old radical constraints outside $R_0$ adds at most $\kappa$ dimensions within $M(U)$; the extension beyond $M(U)$ adds at most $\delta-\kappa$. This proves the shared interval of width at most four, even after quadratic Gauss cancellation. Intersecting with the shift annihilator preserves these bounds. Empty projected packets have latent directions but contribute no coefficients.
+
+### Preserve the weighted orbit tree and every carry
+
+At a prefix transcript orbit let $r$ be the rank of the next operand-difference pair, and $e$ the stabilizer dimension lost at that gate. Both are fixed by the parent profiles. A representative has at most $2^r$ extended labels, and a child orbit contains $2^e$ of them. Thus there are at most $2^{r-e}$ child orbits, with equality on independent formal raw pairs.
+
+Write $q=j+r_2-k$ for the prefix capacity and $z_0$ for its number of rank-zero gates. Their increments are $\max(1,r)-e$ and $1_{r=0}$, respectively. The orbit weight $2^{-(q-z_0)}$ cannot increase in total at a split. Every antichain of actual prefix orbits satisfies
+
+$$
+\sum_O 2^{-(q(O)-z_0(O))}\leq1.
+$$
+
+Unconstrained planes consume a possible denominator bit without splitting the orbit. To retain signs, for each representative label $D$ store integer arrays $P_D^\psi=2^{j+r_2}\widehat{I_D(-1)^\psi}$ for the affine span of prior gate masks. If the new operands are $u,v$ and the permitted set is $C_j$, the exact child array is
+
+$$
+P_{D'}^{\psi+\epsilon uv}
+=\sum_{a,b\in\mathbb F_2} H_{C_j}^\epsilon(a,b)P_D^{\psi+au+bv},
+$$
+
+$$
+H_{C_j}^\epsilon(a,b)=\frac{2^{\max(1,r)}}4
+\sum_{(p,q)\in C_j}(-1)^{\epsilon pq+ap+bq}.
+$$
+
+All coefficients are integers and all children use the SAME four old arrays. Modulo two their span for a fixed parent mask has dimension at most one for rank zero or two, and at most two for rank one. For actual signed orbit spectra use the demodulated representative and restrict to the shift annihilator; its integer numerator already has the corrected orbit scale. To sum unequal scales, move to one integer scale by multiplying by powers of two before adding. This preserves the exact carries of higher-capacity orbits, unlike XOR of independently fitted top masks.
+
+### An optimal circuit exposes exponentially many directions
+
+Take independent bits $s,x_i,z_i$, for $1\leq i\leq m$. Compute $m$ prefix products and one final product:
+
+$$
+g_i=(s+x_i)z_i,\qquad
+f=s\sum_i g_i=s\sum_i(1+x_i)z_i.
+$$
+
+Use the shift flipping $s$. At the prefix the differences are exactly $z_i$. Every transcript fibre fixes $z=c$; every gate mask is affine on each fibre. Thus every nonzero unsigned or signed spectrum has the same direction $Z$, the span of the $z$ coordinate functionals.
+
+The final difference fixes $c\cdot x+\sum_i c_i$ on that fibre. When $c\ne0$, this adds the direction $\sum_i c_i x_i^*$ to $Z$. The $2^m-1$ nonzero choices give pairwise distinct new spaces. The final difference is a nondegenerate inner product up to an affine term, with sign granularity $m$. The single-shift bound requires at least $m+1$ gates, so this circuit is optimal. The exponential increase is not an inefficiency of a redundant history.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/40-family-geometry.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/40-family-geometry.svg" alt="One common prefix direction Z but seven distinct new directions for three prefix products and one final multiplication. Each nonzero three-bit label c adds the x frequency functional c. All seven come from previously acquired latent types."></a>
+  <figcaption><strong>Plate XL.</strong> Exact direction birth at three prefix gates. One further optimal multiplication exposes seven new directions. The cost of acquiring the antecedent constraints is not erased, but they are reused in the final multiplication.</figcaption>
+</figure>
+
+### A deadline imposed by the target
+
+The corrected orbit capacity can increase by at most two at a gate. With $s$ gates remaining, any final fine orbit at threshold $B$ must descend from a prefix orbit with
+
+$$
+q_j\geq B-2s.
+$$
+
+Every descendant of a prefix below this deadline contributes only a coarse residue. Consequently the necessary fine-supported cosets of VII-AA must already be in high-capacity prefix orbits on every affine phase graph and in every final response class. This is unconditional, including all signed carries and unconstrained planes.
+
+Under the two extra hypotheses of VII-AB, the target needs at least $4^b$ distinct final latent types per response class. A constrained gate has seven possible local types (six lines, one point symbol). With $s$ gates left, at least $\lceil 4^b/7^s\rceil$ distinct prefix types must occur among those witnesses. The research manuscript refines this count by the number of point gates already present. This is conditional latent ancestry demand, not a new unrestricted gate lower bound.
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/562f9cbfa3a6a14b4ee5d2a0bf9a6f2094e3790f/research/SCC-001/FAMILY_GEOMETRY_TRANSPORT.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/562f9cbfa3a6a14b4ee5d2a0bf9a6f2094e3790f/research/SCC-001/family_geometry_transport_replay.py) include 5,400 child intervals, 3,600 direct quadratic Gauss checks, 536,000 exact integer coefficient comparisons, and five optimal exponential-reuse examples. The next obligation is to force an expensive family of latent antecedents, rather than measure the number of directions exposed after those antecedents have already been acquired.
+
+**Reader's reconstruction:** derive the radical inclusions and the common interval. Explain why the four-array integer recurrence is exact even when the final denominator is smaller than that of an individual orbit. Finally, verify that the optimal example has one observable prefix direction and exponentially many child directions without violating the extension law.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -2394,6 +2495,7 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/fc6c
 | Full shift orbit cancellation | Author proof; exact regression | New-constraint versus reuse charge; optimal free-cancellation counterexample |
 | Signed observable orbit residues | Author proof; exact regression | Distributed fine support and sign cancellation on all affine phase graphs; joint attainability open |
 | Common transcript-type spectral packets | Author proof; exact regression | Shared top-mask directions, coupled signed incidence, conditional direction diversity; higher-capacity carries open |
+| Family geometry transport | Author proof; exact regression | Common two-coordinate extension, exact signed carries, prefix deadlines; optimal exponential observable reuse |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
