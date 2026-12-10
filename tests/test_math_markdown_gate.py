@@ -168,5 +168,41 @@ class MathematicalMarkdownGateTests(unittest.TestCase):
                 expected_browser_counts(root, ["../example/index.html"])
 
 
+
+    def test_changed_publication_selection_and_fail_closed_plan(self):
+        from tempfile import TemporaryDirectory
+        from types import SimpleNamespace
+        from pathlib import Path
+        from math_publication_gate import (selected_pages, plan, on_pre_build,
+                                           on_page_markdown, on_post_build)
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            paths = ["docs/ordinary.md", "governance/erdos_compendium/editorial/0560.md",
+                     "governance/oai26_documentary/editorial/001.md", "research/note.md"]
+            for name in paths:
+                file = root / name
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text("math", encoding="utf-8")
+            self.assertEqual(selected_pages(paths + ["docs/deleted.md"], root),
+                             ["erdos/problems/0560.md", "oai26/families/001.md", "ordinary.md"])
+            with self.assertRaises(ValueError):
+                selected_pages(["../escape.md"], root)
+            config = {"site_dir": root}
+            on_pre_build(config)
+            page = SimpleNamespace(file=SimpleNamespace(src_uri="ordinary.md",
+                                                       dest_uri="ordinary/index.html"))
+            on_page_markdown("Example $x$ and $y$.", page, config, None)
+            on_post_build(config)
+            html = root / "ordinary/index.html"
+            html.parent.mkdir()
+            html.write_text('<span class="arithmatex">x</span><span class="arithmatex">y</span>',
+                            encoding="utf-8")
+            self.assertEqual(plan(root, ["ordinary.md"]), ({"ordinary/index.html": 2}, []))
+            html.write_text('<span class="arithmatex">x</span>', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "source-to-wrapper mismatch"):
+                plan(root, ["ordinary.md"])
+            with self.assertRaisesRegex(ValueError, "missing from build"):
+                plan(root, ["not-generated.md"])
+
 if __name__ == "__main__":
     unittest.main()
