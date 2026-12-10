@@ -2418,7 +2418,16 @@ $$
 \mathcal R_B(s)\le\frac{C\lambda^4}{\nu K^2}\|h(s)\|_2\|J(s)\|_2.
 $$
 
-For each fixed observation time $r$ the composition law and variation of constants give the absolutely continuous $L^2$ curve $U(r,s)h(s)=U(r,c)h(c)+\int_c^s U(r,v)J(v)\,dv$ for $c\le s\le r$. The ordinary bilinear product rule for $O_r$ expresses the change of its observed pair by the two source terms displayed in $\mathcal R_B$. Compare the actual force on $[c,d]$ with propagation from $h(c)$, and the remaining stock at $d$ with that same propagation on $[d,B]$. Reverse triangle inequality and Fubini give the two-sided account
+For each fixed observation time $r$ the composition law and variation of constants give the absolutely continuous $L^2$ curve
+
+$$
+\begin{aligned}
+U(r,s)h(s)&=U(r,c)h(c)\\
+&+\int_c^s U(r,v)J(v)\,dv
+\end{aligned}
+$$
+
+for $c\le s\le r$. The ordinary bilinear product rule for $O_r$ expresses the change of its observed pair by the two source terms displayed in $\mathcal R_B$. Compare the actual force on $[c,d]$ with propagation from $h(c)$, and the remaining stock at $d$ with that same propagation on $[d,B]$. Reverse triangle inequality and Fubini give the two-sided account
 
 $$
 \boxed{
