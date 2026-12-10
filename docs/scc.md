@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 25 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 26 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -2458,6 +2458,70 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/562f
 **Reader's reconstruction:** derive the radical inclusions and the common interval. Explain why the four-array integer recurrence is exact even when the final denominator is smaller than that of an individual orbit. Finally, verify that the optimal example has one observable prefix direction and exponentially many child directions without violating the extension law.
 
 
+## VII-AD. A concrete budget fails: nine gates cannot suffice
+
+!!! info "Result status and theorem spine"
+    **Support:** author-derived unrestricted one-slack feedback-rank theorem, saturated exterior obstruction, exact replay and verified upper construction.
+
+    **Boundary:** the two-block switched-bent target requires at least ten ANDs; eighteen suffice. The result is not a superlinear lower bound or an optimality proof for the upper construction.
+
+### Why flat spectra constrain the actual feedback
+
+Let a bent function on $2m$ input bits have an AND history of length $t=m+1$. The normalized Walsh coefficients all have magnitude $2^{-m}$, so in the common integer spectral lift at scale $2^t$ every coefficient is $+2$ or $-2$.
+
+Recall the shared triangular flag matrix $D$, the raw frequency projection $M$, and the inactive flag $I=\mathbf1+c+D\xi$ from the common spectral strata. A raw point contributes a signed power $2^{|I|}$, provided all coordinates of its inactive pairs vanish. Only zero or one inactive gate can affect the target residue modulo four. The actual projected supports of those strata must cover all $2^{2t-2}$ target frequencies.
+
+Put $\kappa=\mathrm{rank}(D)$ and $U=\ker D$. Full support makes $M$ surjective. There are two possibilities.
+
+If the all-active raw stratum exists, it is a coset of $U$. Its odd contribution must vanish on projection because all other strata are even and the target is even. Therefore $k=\dim(U\cap\ker M)\geq1$. At most $\kappa$ one-inactive flags occur, because their unit vectors must belong to the image of $D$. Each projected support has size at most $2^{2t-\kappa-k}$. Full coverage requires
+
+$$
+2^{2t-2}\leq(\kappa+1)2^{2t-\kappa-1}.
+$$
+
+This excludes $\kappa\geq4$. If $\kappa=3$, equality would require all three unit flags and every projected support to attain the bound. The image of $D$ would be spanned by these three unit flags; all other rows would vanish. Strict triangularity makes both columns of the earliest candidate pair zero. The two zero-coordinate constraints at that inactive pair are independent on $U$, reducing its support below the equality requirement. Thus rank three is also impossible.
+
+If the all-active raw stratum does not exist, let $J$ be the set of candidate one-inactive flags. There are at most $\kappa+1$, by affine independence. For pair $j$, define $d_j$ as the dimension of the intersection of the row space of $D$ with its two-dimensional coordinate-row space. Imposing its zero pair coordinates costs $2-d_j$ dimensions. Full coverage requires
+
+$$
+\sum_{j\in J}2^{d_j}\geq2^\kappa.
+$$
+
+An empty set cannot cover; a single term is at most four. With at least two candidates, the largest candidate has a nonzero row supported strictly after that pair. It lies outside the direct sum of the pure-pair row intersections. Hence $\sum_{j\in J}d_j\leq\kappa-1$. Since $0\leq d_j\leq2$, the sum of powers is at most $(5\kappa-1)/2$, strictly less than $2^\kappa$ for $\kappa\geq3$. Both cases prove the all-budget one-slack theorem
+
+$$
+\boxed{\mathrm{rank}(D)\leq2.}
+$$
+
+### The common ancestors cannot supply the quartic target
+
+A basis of the feedback space gives $\kappa$ triangular quadratic feedback functions. Reverse substitution increases degree by at most one per function, so the final degree is at most $\kappa+2$. If rank is two and degree four is attained, the leading quartic in the exterior algebra must have the common quadratic divisor furnished by the first feedback function. This is the saturated seed argument of the protected research record.
+
+Now split the coordinates into two independent blocks. A homogeneous form $H=H_A+H_B$ of degree at least three with both pure-block components nonzero has no quadratic divisor. If $H=Q\wedge R$, then $Q\wedge H=0$ by the square-zero property. Decomposing $Q$ into its two pure-block and mixed parts, the bidegrees $(2,d)$ and $(d,2)$ force both pure parts to vanish. A purely mixed quadratic times any form cannot produce a nonzero pure-block component. Contradiction.
+
+For two switched-bent blocks with four variable pairs each, the target is bent on sixteen bits, with leading quartic
+
+$$
+H=\sum_{i=1}^2 s_i\wedge
+(x_{i2}\wedge x_{i3}\wedge x_{i4}+y_{i2}\wedge y_{i3}\wedge y_{i4}).
+$$
+
+A nine-gate history would have rank at most two by the spectrum and rank at least two by degree. Equality would force the impossible divisor. The exact unrestricted interval therefore improves from $9\leq C_\times(F)\leq18$ to
+
+$$
+\boxed{10\leq C_\times(F)\leq18.}
+$$
+
+<figure class="scc-plate">
+  <a href="../assets/scc/41-nine-gate-exclusion.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/41-nine-gate-exclusion.svg" alt="At nine gates the flat bent spectrum forces feedback rank at most two. The two pure quartic blocks force feedback rank greater than two. Thus no nine-gate circuit exists; ten is a lower bound and eighteen a verified upper bound."></a>
+  <figcaption><strong>Plate XLI.</strong> Incompatible necessary relationships in one actual history, not an assumption that separate spectral capacities must be added.</figcaption>
+</figure>
+
+The preliminary exact sampled-CNF search reduced 5,334 first-gate planes to 34 symmetry representatives. It reached no decisive solver result; its candidate matched the 92 initial samples but failed 32,636 of the full truth-table entries. The proof above, not the solver, excludes the budget. The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/34ba2496142b8f2b982b6fc7f1aae287e8ac4bd1/research/SCC-001/SWITCHED_BENT_NINE_GATE_EXCLUSION.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/34ba2496142b8f2b982b6fc7f1aae287e8ac4bd1/research/SCC-001/switched_bent_nine_gate_replay.py) verify the raw strata, target spectrum, quartic annihilator and actual eighteen-gate upper construction.
+
+**Reader's reconstruction:** explain why the all-active packet cannot project injectively at this scale. Then derive the bidegree obstruction for the quartic target. Neither statement concerns a restricted depth or architecture; their incompatibility excludes every nine-gate history. Ten-gate feasibility remains open.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -2496,6 +2560,7 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/562f
 | Signed observable orbit residues | Author proof; exact regression | Distributed fine support and sign cancellation on all affine phase graphs; joint attainability open |
 | Common transcript-type spectral packets | Author proof; exact regression | Shared top-mask directions, coupled signed incidence, conditional direction diversity; higher-capacity carries open |
 | Family geometry transport | Author proof; exact regression | Common two-coordinate extension, exact signed carries, prefix deadlines; optimal exponential observable reuse |
+| One-slack bent feedback rigidity | Author proof; exact regression | Unrestricted nine-gate budget excluded for two switched-bent blocks; interval 10 to 18 |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.

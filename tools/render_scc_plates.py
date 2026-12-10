@@ -636,3 +636,29 @@ p += [txt(28,522,"Seven distinct new directions; four gates are necessary.",21,I
       txt(28,580,"In general: 2^m − 1 directions exposed by one final gate.",18,TEAL)]
 write("40-family-geometry","40","Latent geometry and optimal reuse",610,
       "Exact three-prefix-gate example. Eight fibres share one direction Z before the final product. Each of seven nonzero three-bit labels c adds a distinct x functional. The four-gate circuit is optimal.",p)
+
+# XLI: the incompatible necessary conditions at nine gates.
+p=[txt(28,78,"Nine gates cannot realize this target",26,serif=True),
+   txt(28,105,"Two switched-bent blocks on sixteen independent bits.",18,MUTED),
+   rect(28,140,334,147,WHITE,RULE,4),rect(398,140,334,147,WHITE,RULE,4),
+   txt(195,173,"Flat Walsh spectrum",22,INK,"middle",serif=True),
+   txt(195,204,"Common triangular flag incidence",17,MUTED,"middle"),
+   txt(195,248,"Feedback rank ≤ 2",26,TEAL,"middle",weight="700"),
+   txt(565,173,"Pure-block quartic",22,INK,"middle",serif=True),
+   txt(565,204,"No common quadratic divisor",17,MUTED,"middle"),
+   txt(565,248,"Feedback rank ≥ 3",26,TEAL,"middle",weight="700"),
+   line(195,287,380,342,TEAL,2,True),line(565,287,380,342,TEAL,2,True),
+   rect(130,342,500,66,PALE,TEAL,4),
+   txt(380,371,"No common nine-gate history",24,INK,"middle",serif=True),
+   txt(380,396,"Unrestricted feedback and reuse allowed.",17,MUTED,"middle"),
+   line(24,439,736,439),txt(28,474,"Current exact bounds",22,INK,serif=True)]
+for i,g in enumerate(range(9,19)):
+    x=36+i*69
+    p += [rect(x,495,59,44,PALE if g>=10 else WHITE,TEAL if g>=10 else RULE,3),
+          txt(x+29.5,524,g,20,INK,"middle",weight="700" if g in (10,18) else "400")]
+p += [txt(65,567,"Excluded",15,MUTED,"middle"),
+      txt(134,567,"Lower",15,TEAL,"middle"),
+      txt(686,567,"Witness",15,TEAL,"middle"),
+      txt(28,603,"Ten to eighteen: the exact optimum is not yet known.",17,MUTED)]
+write("41-nine-gate-exclusion","41","Unrestricted nine-gate exclusion",632,
+      "The flat spectrum forces common feedback rank at most two at nine gates. The quartic pure-block symbol requires rank at least three. The incompatible obligations exclude all nine-gate circuits; ten is the lower bound and eighteen the verified upper witness.",p)
