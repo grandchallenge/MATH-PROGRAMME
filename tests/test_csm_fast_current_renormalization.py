@@ -283,3 +283,41 @@ class FastCurrentTests(unittest.TestCase):
             self.assertLessEqual(maximum,m*(m*F(A)**-8+8*F(A)**-4))
         for l in range(200):
             self.assertLessEqual(F(l**4,64),2**l)
+
+
+    def test_many_defect_local_collision_algebra(self):
+        from itertools import product,combinations
+        from fractions import Fraction as F
+        for A in (1,2,1024):
+            nonzero=0
+            for bits in product((0,1),repeat=8):
+                J,P,psi,mask=z.local_collision_current(A,bits)
+                x,y=bits[:2];d=sum(bits[5:])-sum(bits[2:5])
+                expected=F(x-y,2)
+                if x!=y:expected+=F(1,2)*(F(A)**(2*d)-1)/(F(A)**(2*d)+1)
+                self.assertEqual(J,expected)
+                if sum(bits)<=2:self.assertEqual(psi,0)
+                if psi:nonzero+=1
+                swapped=(y,x)+bits[2:]
+                self.assertEqual(mask,z.local_collision_current(A,swapped)[3])
+                self.assertEqual(mask,z.local_collision_current(A,tuple(1-v for v in bits))[3])
+            self.assertEqual(nonzero==0,A==1)
+        # Both row expressions are square-free polynomials of degree <=2;
+        # their values on configurations of size <=2 determine all coefficients.
+        sites=list(product(range(6),repeat=2))
+        for k in (0,1,2):
+            for occ in combinations(sites,k):
+                p,v=z.binary_row_identity(6,set(occ))
+                self.assertEqual(p,v)
+        for occ in (set(sites),set(sites[::3]),set(sites[1::2])):
+            p,v=z.binary_row_identity(6,occ)
+            self.assertEqual(p,v)
+
+    def test_direct_collision_full_inverse(self):
+        for A in (1,2,1024):
+            for r in (2,3):
+                count,a,inverse=z.direct_collision_energy_oracle(A,r)
+                self.assertGreater(count,0)
+                self.assertGreater(a,0)
+                self.assertGreaterEqual(inverse,0)
+                self.assertLessEqual(inverse,a)
