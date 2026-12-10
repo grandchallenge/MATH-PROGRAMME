@@ -35,8 +35,7 @@ The Verifier and Adversary entries are explicit **role-scoped logical audit
 passes in a single protected system**, never falsely claimed to be external,
 separate runtime sessions, or independent mathematical reviews.
 
-GitHub's one-approval rule, required exact-head validation statuses, current
-reviewer identity, and the native GH-OS merge queue remain mandatory.
+At the time of the initial canary, GitHub's one-approval rule, required exact-head validation statuses, current reviewer identity, and the native GH-OS merge queue were mandatory. The one-approval rule is a historical description, superseded for routine Programme work by the effective functional staffing policy and the narrow Programme ruleset migration. Required checks, merge queue, and actual material authority obligations remain binding.
 The App review is an *operational permission* for precisely this bounded
 routine classification, not a general mathematical, security, constitutional,
 promotion, or certification authority.
@@ -54,12 +53,7 @@ reviewed content transformations, without a repeated human approval.
 It does **not** authorize unbounded documentation rewrites, Lean theorem changes,
 governance-record edits, required-check modifications or release promotion.
 
-The successor under #1247 is a separately governed
-`GCL-AGENT-ADMISSION-SPECIALIST-001` control: independent material-class
-checks that enforce required specialist evidence on the precise merge candidate,
-even where someone provides a GitHub approval. Such a check must be shown to
-work on both `pull_request_target` and `merge_group` before adding it to a
-protected ruleset. Do not mutate a ruleset or the separate GH-OS routing controller
+The original proposed universal material-admission requirement under #1247 was superseded by #1251. Specialist evidence follows the actual reserved claim or authority transition. The selective capability does not impose a universal specialist check on routine or exploratory changes; a GitHub approval does not establish mathematical independence. Do not mutate a ruleset or the separate GH-OS routing controller
 under the cover of routine admission.
 
 ## Operating measurement
