@@ -105,6 +105,7 @@ hooks:
   - ci/erdos_compendium_hook.py
   - ci/oai26_compendium_hook.py
   - ci/focused_reading_hook.py
+  - ci/math_publication_gate.py
 
 # Enable the admonition syntax used for authority and status notices.
 markdown_extensions:

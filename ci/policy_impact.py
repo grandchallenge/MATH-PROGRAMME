@@ -22,6 +22,7 @@ import jsonschema
 import policy_audit
 import formal_validation as formal
 import math_markdown_gate as math_source
+from math_publication_gate import selected_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTROL_PATH = ROOT / "governance/policy_impact_gating.json"
@@ -598,6 +599,7 @@ def write_output(path: str | None, result: dict) -> None:
         "unknown_count": len(result["unknown_paths"]),
         "queue_pickup": str(result["queue_pickup"]).lower(),
         "queue_erdos": str(result["queue_erdos"]).lower(),
+        "math_publication_sources": json.dumps(result.get("math_publication_sources", []), separators=(",", ":")),
     }
     with open(path, "a", encoding="utf-8") as handle:
         for key, value in values.items():
@@ -702,6 +704,9 @@ def main() -> int:
                 print("mathematical Markdown source gate: PASS")
             validate_new_test_routing(newly_added_test_paths(base, head))
         result = classify_paths(paths, event_name=args.event_name, schedule=args.schedule)
+        result["math_publication_sources"] = selected_pages(paths)
+        if result["math_publication_sources"] and "docs" not in result["policy_shards"]:
+            result["policy_shards"] = [s for s in ALL_SHARDS if s in set(result["policy_shards"]) | {"docs"}]
         write_output(args.github_output, result)
         print(json.dumps(result, sort_keys=True))
         return 0

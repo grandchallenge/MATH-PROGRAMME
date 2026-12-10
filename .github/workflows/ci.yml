@@ -31,6 +31,7 @@ jobs:
       unknown_count: ${{ steps.classify.outputs.unknown_count }}
       queue_pickup: ${{ steps.classify.outputs.queue_pickup }}
       queue_erdos: ${{ steps.classify.outputs.queue_erdos }}
+      math_publication_sources: ${{ steps.classify.outputs.math_publication_sources }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -82,6 +83,24 @@ jobs:
       - name: Execute routed policy shard
         shell: bash
         run: python3 ci/run_policy_shard.py --shard "${{ matrix.shard }}" --log "policy-shard-${{ matrix.shard }}.log"
+      - name: Install changed-publication browser runtime
+        if: matrix.shard == 'docs' && needs.impact.outputs.math_publication_sources != '[]'
+        run: |
+          python -m pip install --requirement requirements/browser-b01.txt
+          python -m playwright install --with-deps chromium
+      - name: Verify changed mathematical publications in Chromium
+        if: matrix.shard == 'docs' && needs.impact.outputs.math_publication_sources != '[]'
+        env:
+          MATH_PUBLICATION_SOURCES: ${{ needs.impact.outputs.math_publication_sources }}
+        run: python3 ci/math_publication_gate.py --site site --selected-json "$MATH_PUBLICATION_SOURCES" --output math-publication-browser.json
+      - name: Preserve changed-publication browser report
+        if: always() && matrix.shard == 'docs' && needs.impact.outputs.math_publication_sources != '[]'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: math-publication-browser
+          path: math-publication-browser.json
+          if-no-files-found: warn
+          retention-days: 7
       - name: Package policy-validated site
         if: matrix.shard == 'docs' && github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: bash
