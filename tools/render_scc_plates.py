@@ -595,3 +595,24 @@ p += [rect(28,372,334,82,PALE,TEAL,4),rect(398,372,334,82,WHITE,RULE,4),
       txt(28,549,"Necessary response support is not a count of new gates.",17,MUTED)]
 write("38-observable-residues","38","Observable signed residues",580,
       "Exact necessary support and residue constraints for four switched-bent blocks with five pairs each. Every affine graph has sixteen classes with at least 272 fine-supported cosets per class. Each sign subset has odd Fourier numerators at denominator 2 to the 29; unsigned and signed projections differ in granularity.",p)
+
+# XXXIX: common affine directions and literal conditional incidence count.
+p=[txt(28,78,"One common geometry, many necessary directions",25,serif=True),
+   txt(28,105,"The same feedback matrix controls signed and unsigned masks.",17,MUTED),
+   rect(28,135,334,130,WHITE,RULE,4),rect(398,135,334,130,WHITE,RULE,4),
+   txt(195,162,"Unsigned top mask",20,INK,"middle",serif=True),
+   txt(565,162,"Signed top mask",20,INK,"middle",serif=True)]
+for x,dx in [(195,0),(565,20)]:
+    p += [line(x-85+dx,235,x+65+dx,182,TEAL,4),
+          line(x-70+dx,247,x+80+dx,194,TEAL,1,dash=True)]
+p += [txt(380,294,"Same direction when both masks are nonempty",19,TEAL,"middle",weight="700"),
+      line(24,320,736,320),txt(28,355,"Conditional incidence: four blocks of five pairs",21,INK,serif=True),
+      rect(28,375,704,118,PALE,TEAL,4),
+      txt(48,409,"Target frequency plane",19,INK),txt(711,409,"2³² points",23,INK,"end",weight="700"),
+      txt(48,443,"Intersection per constrained direction",19,INK),txt(711,443,"2²⁴ points",23,INK,"end"),
+      txt(48,477,"Required distinct directions per class",19,INK),txt(711,477,"256",25,TEAL,"end",weight="700"),
+      txt(28,529,"Assumes every orbit is at or below threshold,",18,MUTED),
+      txt(28,555,"and every fine orbit has no unconstrained plane gates.",18,MUTED),
+      txt(28,583,"Direction diversity is not an independent gate count.",17,MUTED)]
+write("39-common-orbit-packets","39","Common orbit packet geometry",612,
+      "Schematic parallel affine masks and exact conditional incidence count. For four five-pair blocks the target plane has 2 to the 32 points, and each constrained saturated direction intersects it in 2 to the 24 points, so at least 256 distinct directions are necessary in each response class.",p)
