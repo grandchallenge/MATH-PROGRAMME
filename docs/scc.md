@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 23 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 24 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -2277,6 +2277,86 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/58a6
 
 **Reader's reconstruction:** derive the fine-orbit residue by subtracting the coarse grid. Then use Parseval and oddness of the mean to derive the support bound. Explain why both sign subsets must contribute, and why this is not yet a gate count.
 
+## VII-AB. One common geometry for the spectral contributions
+
+!!! info "Result status and theorem spine"
+    **Support:** exact triangular Fourier recursion, common affine support equations, signed incidence and a conditional target-specific diversity bound.
+
+    **Boundary:** the diversity bound requires capacity saturation and locally constrained fine orbits. It is not an unrestricted additional gate lower bound.
+
+### Retain the permitted operand geometry
+
+Prescribe a complete difference transcript. Its constraints specify a nonempty affine set $C_j\subseteq\mathbb F_2^2$ of permitted operand pairs at each gate. This is the whole plane, one of its six affine lines, or one point. Record a structural type $\tau$ consisting of the plane, the exact line or the symbol POINT at each gate. Ignore the actual point values in this type, but retain them in the signed spectrum. There are at most $8^t$ such words. Rebasing around the shift coset preserves the type: on a rank-one line every operand displacement belongs to its direction.
+
+Use the independent formal raw operand pairs and the original feedback coefficients. For a gate-output mask $c$ and raw frequency $(\xi_j,\eta_j)$, descending through the history gives the effective bit
+
+$$
+a_j=c_j+\sum_{l>j}(\xi_l\alpha_{lj}+\eta_l\beta_{lj}).
+$$
+
+The normalized local Fourier factor of the fibre times the output phase is exactly
+
+$$
+W_j=\frac14\sum_{(p,q)\in C_j}(-1)^{a_jpq+\xi_jp+\eta_jq}.
+$$
+
+At a plane this is the earlier quadratic Walsh recursion. At a line with basepoint $v$ and direction $u$, write $\lambda=v_1v_2+(v_1+u_1)(v_2+u_2)$. Its support equation is
+
+$$
+(\xi_j,\eta_j)\cdot u=a_j\lambda.
+$$
+
+The factor is a signed half on this support and zero elsewhere. At a point the factor is a signed quarter, with no support equation. Changing the mask changes the affine right-hand sides, not the homogeneous equations. Changing point values changes signs, not support equations.
+
+Choose the set $A$ of plane gates at which $a_j=1$. Require zero frequencies at inactive plane gates, along with their specified effective bits and the line equations. These are affine support equations in the SAME raw frequency vector. If $R=\sum_j\mathrm{codim}(C_j)$, the associated packet has a signed coefficient of magnitude $2^{-R-|A|}$. Its phase is quadratic, with common polar form from the active plane gates. The exact common raw-to-input frequency projection sums these packets over its fibres, including their signs. This is an actual-history representation, not an independent fit to each spectrum.
+
+### The top masks must be parallel
+
+In a full translation orbit with $2^k$ labels, restrict frequencies to the shift annihilator and multiply the representative spectrum by $2^k$. For the signed orbit first remove the affine output slope. At the allowed denominator $2^q$, where $q=t+r_2-k$, only the all-plane-active packet can contribute an odd numerator. Every other packet has an extra factor of two.
+
+Modulo two, signs disappear and projection of an affine support either gives an affine support of the same direction dimension or cancels because every projection fibre is even. Thus the unsigned and demodulated signed odd masks are each zero or an affine indicator. Whenever both are nonempty, their directions coincide. The unsigned mask is identical for every orbit of the same type at its own allowed scale. The signed mask comes from the common projected packet by a slope-dependent frequency shift and slice. Further affine restrictions preserve this common origin; they are not separate freely chosen masks.
+
+### The target imposes coupled incidence equations
+
+For the switched-bent block target, use the shift quotient coordinates $(z,w)$ of dimension $D+b$, where $D=2b(m-1)$ and $B=b(2m-3)$. The response graph is $w=c+u(z)$, with $u_i=U_i+V_i$. Its Fourier numerator at denominator $2^B$ is odd exactly on
+
+$$
+P=\{(\omega,\nu):\nu=\mathbf1_b\}.
+$$
+
+This follows by summing over the graph: the coefficient is $2^{-b}(-1)^{\nu\cdot c}$ times the Fourier coefficient of $(-1)^{\nu\cdot u(z)}$. Only the full subset has the required denominator, and it has odd numerators everywhere in the $z$ frequencies. The demodulated signed response has the coarser grid of denominator $2^{bm}$; its mask at scale $B$ is zero.
+
+Suppose every actual orbit in a response class has $q\leq B$. Then the fine orbits have $q=B$. If $v_c(\tau)$ is the parity of the number of those orbits of type $\tau$, the same coefficients must solve
+
+$$
+\bigoplus_\tau v_c(\tau)A_\tau=1_P,\qquad
+\bigoplus_\tau v_c(\tau)S_{\tau,c}=0.
+$$
+
+Here the two dictionaries of masks arise from the same feedback matrix and projection. This is a simultaneous incidence problem; independently satisfying one equation does not suffice.
+
+### Conditional diversity of acquired directions
+
+Suppose in addition every fine orbit in this class has no unconstrained plane gates. The local constraints then turn all gate outputs on the representative fibre into affine functions of the inputs. The fibre is an affine space with direction determined by the type. Its union with all translated fibres is the affine sum with the shift subspace. In the quotient this is an affine space with direction $V$. Its demodulated output sign is affine on that space. If its codimension is less than $B$, both masks vanish at scale $B$; otherwise its unsigned top support is the linear space $V^\perp$ of dimension $B$, and the signed support is a parallel translate.
+
+Because the orbit lies in the response graph, projection of $V$ to $z$ is injective. Hence projection of $V^\perp$ to $\nu$ is surjective: any linear functional in the $w$ variables can be canceled on $V$ by a linear functional in $z$. Each contributing support therefore covers exactly $2^{B-b}$ points of $P$. But $P$ has $2^{B+b}$ points. Even allowing cancellation, the incidence equation requires at least
+
+$$
+4^b
+$$
+
+distinct unsigned direction spaces with odd aggregate multiplicity in each such response class. Repeating a type with different point values does not provide new directions. Each counted orbit has mass $2^{-B}$ in the full quotient, so the conditional fine mass is at least $2^{2b-B}$.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/39-common-orbit-packets.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/39-common-orbit-packets.svg" alt="Common signed and unsigned top masks have the same directions. At four five-pair blocks, the target plane has 2 to the 32 frequencies and each constrained saturated orbit support intersects it in 2 to the 24 points. At least 256 distinct directions are necessary in each response class."></a>
+  <figcaption><strong>Plate XXXIX.</strong> Exact conditional incidence count. Four blocks of five pairs require at least 256 distinct direction spaces per response class under the two stated hypotheses. The illustration does not assert that these hypotheses hold for every economical circuit.</figcaption>
+</figure>
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/fc6cf915119ec51300cbbdc55ba7ae7695ae644f/research/SCC-001/COMMON_ORBIT_PACKET_GEOMETRY.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/fc6cf915119ec51300cbbdc55ba7ae7695ae644f/research/SCC-001/common_orbit_packet_replay.py) give the exact recursion, 885 actual orbits, 298,560 raw and 239,504 projected coefficient comparisons, and 351 nonzero parallel top-mask pairs. The next obligation is to account for all attainable types and the exact carries of higher-capacity packets. Counting distinct types is not yet counting independent gates.
+
+**Reader's reconstruction:** derive the line support equation by summing its two operand values, then explain why changing the output mask cannot alter its homogeneous direction equations. Derive the conditional $4^b$ bound from the projection of the graph direction and the size of the target frequency plane.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -2313,6 +2393,7 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/58a6
 | Multi-shift interaction demand | Author proof; exact regression | Every response class requires a gate-budget interaction tradeoff |
 | Full shift orbit cancellation | Author proof; exact regression | New-constraint versus reuse charge; optimal free-cancellation counterexample |
 | Signed observable orbit residues | Author proof; exact regression | Distributed fine support and sign cancellation on all affine phase graphs; joint attainability open |
+| Common transcript-type spectral packets | Author proof; exact regression | Shared top-mask directions, coupled signed incidence, conditional direction diversity; higher-capacity carries open |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
