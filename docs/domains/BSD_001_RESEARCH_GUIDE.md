@@ -1972,3 +1972,61 @@ $$
 It is nonnegative and is zero exactly when the kernel has finite cardinality. If the actual global-to-local compact Kummer cokernel has a simple cyclotomic zero with leading exponent $e_Y$, the primitive classical Selmer leading exponent is $e_Y+e_K$. This is an exact algebraic correction, not an identification of real and 2-adic heights.
 
 **Scope and evidence.** [CURVE-88–93, proof and exact replay](https://github.com/grandchallenge/MATHSOLVE/pull/1579). The finite certificate passed for the two positive controls and the adverse example. Consult the linked package for protected admission. The uniform finite test and the dimension formula have the explicit hypotheses above. The rank-one assumption for the augmentation correction has not been checked for the adverse curve. The next mathematical task is to determine the two lengths rather than force kernel vanishing on a family for which that statement is false. No uniform BSD theorem, Kato source verdict, novelty or independent certification is claimed.
+
+
+## 32. The base arithmetic budget and the universal-norm index
+
+**Everyone.** We can now separate the correction from the infinite tower into familiar arithmetic quantities and one remaining global compatibility question. A rational point might represent a class at the base without being the base value of a compatible sequence of cohomology classes throughout the tower. The index of the compatible values measures that difference. Local calculations determine how much of the available arithmetic budget is already forced by the component groups and the local logarithm.
+
+**Educated layperson.** The correction can be evaluated without reconstructing the infinite fine Selmer group if we know the finite base arithmetic budget and the index of the compatible global classes. A finite computation can certify that the entire budget is consumed, in which case the nonzero kernel contributes nothing to the leading ideal. It cannot certify an arbitrary smaller norm index merely by observing that several successive computations agree.
+
+**Technical.** Under the rank-one, finite-Sha, ordinary semistable S3 hypotheses of Section 31, let $P$ generate the completed rational Mordell-Weil lattice, let $s$ denote the index exponent of the base global cyclotomic universal norms in $\mathbb Z_2\kappa(P)$, and let $j$ denote the length of the cyclic image of this lattice in the direct sum of the actual local quotients by universal norms. Define the base arithmetic budget
+
+$$
+B=\mathrm{length}_{\mathbb Z_2}\Sha(E/\mathbb Q)[2^\infty]
++\delta_2+\sum_{\ell\mid N_E}v_2(c_\ell),
+\qquad
+\delta_2=\mathrm{length}_{\mathbb Z_2}
+\left(E(\mathbb Q_2)^{\wedge}_2/\mathbb Z_2P\right).
+$$
+
+The base specialization sequence and the snake lemma on global-to-local second cohomology give the two separate finite lengths
+
+$$
+\mathrm{length}_{\mathbb Z_2}K/UK=B-j,\qquad
+\mathrm{length}_{\mathbb Z_2}K[U]=s-j.
+$$
+
+The cancellation gives the exact formula
+
+$$
+e_K=B-s,\qquad j\le s\le B.
+$$
+
+The compact local index is the valuation of the formal logarithm of the generator plus $t-1$, where $2^t=\#E(\mathbb F_2)$. It is not a canonical height. The finite local torsion coinvariants give the base dyadic torsion and the actual odd-place Tamagawa factors, including nonsplit descent. The related [Wuthrich formula, Corollary 6.3](https://www.maths.nottingham.ac.uk/plp/pmzcw/download/fine.selmer.pdf), assumes an odd prime; the proof here uses the actual induced real representation and the separate compact duality argument at 2.
+
+There is a finite stopping criterion for the budget from successive exact base second-cohomology lengths at finite coefficient moduli. There is also an explicit local depth bound for the image length $j$, using the finite dyadic invariant torsion and the signed Tate valuation quotient at odd primes. Finite global corestriction tests give monotone lower bounds on the remaining index $s$, whose supremum is the actual index. Attaining $B$ proves a zero leading correction even if the kernel is nonzero. No general effective stopping bound for a smaller index is established.
+
+**An actual rank-one obstructed test.** The new curve
+
+$$
+E':y^2+xy=x^3-2x-159
+$$
+
+has conductor 4983 and minimal discriminant $-3^8\cdot11\cdot151$. The exact finite replay establishes the special dyadic type, root number minus one, and the strict analytic inequality
+
+$$
+2<L'(E',1)<4.
+$$
+
+The rank-one theorem therefore gives rational rank one and finite Sha. The point $(7,10)$ is 2-primitive by its reduction of order four. Exact doubling gives local compact logarithm index one, and its component at the split multiplicative prime 3 has order eight. The cyclic joint image has length three. If $w$ denotes the actual length of the 2-primary Tate-Shafarevich group, the budget and both kernel lengths are now
+
+$$
+B=4+w,\qquad
+\mathrm{length}_{\mathbb Z_2}K/UK=1+w,\qquad
+\mathrm{length}_{\mathbb Z_2}K[U]=s-3.
+$$
+
+Thus this is an actual rank-one finite-Sha curve with nonzero integral kernel. Its correction is $4+w-s$, between zero and $1+w$. If descent establishes zero 2-primary Sha, the two possibilities are norm index eight or sixteen, giving correction one or zero respectively. Neither the actual Sha order nor the global norm index has yet been computed; the two positive controls 53a1 and 61a1 independently check the formula with both lengths zero.
+
+**Scope and evidence.** [CURVE-94–97 and exact replay](https://github.com/grandchallenge/MATHSOLVE/pull/1585). The finite certificate passed, including the actual rank-one nonvanishing bounds. The next substantive task is exact descent and global norm detection for conductor 4983. No main conjecture or BSD equality for this new curve, uniform theorem, actual Kato source decision or independent certification is claimed.
