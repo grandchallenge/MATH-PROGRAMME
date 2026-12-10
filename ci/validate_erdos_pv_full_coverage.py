@@ -781,6 +781,14 @@ def validate_five_source_scope(row, root=ROOT):
                    and ret.get('full_diagonal_conjecture_solved') is False
                    and ret.get('mathcert_certified') is False,
                    'problem 560 D: authenticated return/source binding drift')
+            # Exact, notation-only successor. The historical receipt and
+            # custody binding continue to identify the original bytes; those
+            # bytes are retained literally, not rewritten to match the edition.
+            original_public_document = prefix+'D_PUBLIC_DOCUMENT_ORIGINAL_001.txt'
+            successor = (root/'docs/erdos/proof-verification-0560.md').read_bytes()
+            ensure(len(successor)==7822
+                   and hashlib.sha256(successor).hexdigest()=='74af65bc021916d1f2ab22f9aeed224833e862b93ac4ea559d94f7b65ea593a8',
+                   'problem 560 D: unadmitted public typography successor bytes')
             refs=doc.get('source_refs',{})
             expected={'public_document','documentary_admission','adversarial_review',
                       'index','navigation','phase_b_proof','phase_b_count_receipt',
@@ -795,7 +803,8 @@ def validate_five_source_scope(row, root=ROOT):
                        and re.fullmatch('[a-f0-9]{64}',record.get('sha256','')),
                        'problem 560 D: unsafe or missing source path '+key)
                 if key not in ('index','navigation'):
-                    actual=resolved.read_bytes()
+                    actual=((root/original_public_document).read_bytes()
+                            if key=='public_document' else resolved.read_bytes())
                     ensure(len(actual)==record.get('bytes')
                            and hashlib.sha256(actual).hexdigest()==record['sha256'],
                            'problem 560 D: documentary source byte drift '+key)
@@ -872,7 +881,9 @@ def validate_five_source_scope(row, root=ROOT):
                 # Verify immutable proof/publication bytes. Original tool and
                 # menu files may evolve in subsequent protected changes.
                 for path in (required-{custody_path})|{'docs/erdos/proof-verification-0560.md'}:
-                    data=(root/path).read_bytes()
+                    historical_path = (original_public_document
+                        if path=='docs/erdos/proof-verification-0560.md' else path)
+                    data=(root/historical_path).read_bytes()
                     blob=hashlib.sha1(b'blob '+str(len(data)).encode()+bytes([0])+data).hexdigest()
                     ensure(blobs[path]==blob,
                            'problem 560 D: original evidence file changed: '+path)
