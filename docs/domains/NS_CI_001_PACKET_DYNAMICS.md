@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 11 December 2026 · through L5-68"
+!!! info "Research status · 11 December 2026 · through L5-69"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -2907,7 +2907,126 @@ The cost can still decay summably along geometric records. A2 alone does not giv
 **Support:** [Protected L5-68](https://github.com/grandchallenge/MATHSOLVE/blob/e026c4b9791e44c1ca09b1466572af1febcc6c77/work_packages/NS_CI_R014_A2_L5_68_C2_PRESSURE_OCCUPANCY.md).
 
 
-## 28. What would count as success?
+## 28. L5-69: escaping-field evolution and finite-strain frequency propagation
+
+The pressure localization of L5-68 identifies the velocity responsible for the deformation. We now ask how that velocity evolves and how rapidly it can produce new fine gradient structure. Amplification of existing strain and transfer of strain across frequency space are different obligations.
+
+### A buffered actual low Euler equation
+
+For a classical solenoidal solution $v$ of viscosity $\mu$, set $m=\|\nabla v\|_\infty$, $a_q=\|\nabla\Delta_qv\|_\infty$, and $G_j=\sum_{q\ge j}a_q$. Let $w=S_jv$ and $\ell=S_{j+d}v$ for a fixed buffer $d$ large enough that products of two $w$ fields lie in the unit plateau of the outer filter. Put $R=2^{j+d}$. For the bilinear covariance of the outer filter,
+
+$$
+\tau_R(f,g)=S_{j+d}(f\otimes g)
+-(S_{j+d}f)\otimes(S_{j+d}g),
+$$
+
+subtract the constant values $f(x),g(x)$ before differentiating and evaluating at $x$. Covariance is unchanged by those constants. The second kernel moment and the product rule give
+
+$$
+\|\nabla^2\tau_R(f,g)\|_\infty
+\le C\|\nabla f\|_\infty\|\nabla g\|_\infty.
+$$
+
+The low-low covariance of $w$ vanishes exactly by the buffer. Each remaining product includes an input $v-w$, whose gradient is bounded by $CG_{j-C_0}$ and by $Cm$. The L5-68 pressure difference estimate applied to $v,w$ and $\ell,w$ controls the pressure correction: the pressure Hessian of $w$ is unchanged by the outer filter. Finally the gradient of viscous diffusion is at most $C\mu R^2m$. Thus the actual low field obeys
+
+$$
+\begin{aligned}
+\ell_t+(\ell\cdot\nabla)\ell+\nabla p[\ell]&=F_E,\\
+\|\nabla F_E\|_\infty
+&\le CmG_{j-C_0}+C\mu R^2m.
+\end{aligned}
+$$
+
+This is a bound on the acceleration-gradient defect, not on absolute acceleration. No autonomous Euler solution or stability theorem is asserted.
+
+On the viscosity-one A2 record slabs of L5-68 choose the quantitative escaping cutoff $j_n$ and the fixed outer buffer. Then $R_n=2^{j_n+d}\to0$ and, for fixed prescribed tolerance $\epsilon>0$,
+
+$$
+\begin{aligned}
+\|\nabla(v_n-\ell_n)\|_\infty
+&\le C\sqrt{c_0}+\epsilon+o(1),\\
+\|\nabla F_{E,n}\|_\infty
+&\le C\sqrt{c_0}+\epsilon+o(1).
+\end{aligned}
+$$
+
+The tolerance is achieved by choosing the cutoff constant beforehand, not by changing the locked threshold. In spatial coordinates $Y=R_n y$ the velocity $R_n\ell_n(s,Y/R_n)$ has fixed bounded frequency support, the same normalized gradient, and viscosity coefficient $R_n^2$ if diffusion is retained. Thus the escaping field follows its own pressure-coupled Euler dynamics with a controlled gradient defect on each fixed record slab.
+
+Along the actual low-field flow, let $D(t,s)$ be its deformation matrix. Its determinant is one. The coarse vorticity $\omega_\ell$ satisfies the Cauchy formula with defect
+
+$$
+\begin{aligned}
+\omega_\ell(t,X(t))
+&=D(t,a)\omega_\ell(a,X(a))\\
+&\quad+\int_a^t D(t,s)\nabla\times F_E(s,X(s))\,ds.
+\end{aligned}
+$$
+
+The error is bounded by the integral of $\|\nabla F_E\|_\infty$ multiplied by $C\exp(C\int_s^t m)$. Material stretching entails transverse compression by volume conservation, but does not by itself ensure a consequential velocity or vorticity contrast across the compressed direction.
+
+### Direct moving-annulus gradient dynamics
+
+The following estimate is valid for any classical solution, without A2. For each annulus choose a low advector $W_p=S_{p-d_0}v$ with fixed $d_0$ so that its low-low product misses annulus $p$. Write $Z_p=v-W_p$, $B_p=\nabla\Delta_pv$. Move the transport by $W_p$ to the left of the projected gradient equation:
+
+$$
+(\partial_t+W_p\cdot\nabla-\mu\Delta)B_p=E_p.
+$$
+
+The low-low contribution is zero. Mixed products only involve nearby input blocks. The low transport commutator is bounded using the first absolute moment of the annular kernel, the low gradient bound, and one derivative of the nearby gradient block. The other mixed term is bounded by the same nearby sum, including its pressure correction via the polarized solenoidal gradient source identity.
+
+For the two $Z_p$ inputs retain the entire projected velocity tensor derivative, rather than estimating separate gradient products. In separated pairs the high index is near $p$ and the lower velocity sum is at most $Cm2^{-p}$ because $Z_p$ starts near $p$. Comparable high-high inputs contribute to output $p$ with the squared output/input frequency ratio from the order-two projected annular kernel. Therefore for a fixed integer $L$,
+
+$$
+\|E_p\|_\infty
+\le Cm\sum_{q\ge p-L}2^{-2(q-p)_+}a_q.
+$$
+
+Here $(q-p)_+=\max(q-p,0)$. No absolute drift bound enters the constant. The matrix-modulus maximum principle and summation of the geometric output weights give
+
+$$
+\boxed{
+G_j(t)\le G_j(s)+C\int_s^t m(r)G_{j-L}(r)\,dr .
+}
+$$
+
+This estimates actual gradient transfer, not just pressure or a hypothetical heat future. It is an upper bound, not a positive cascade law.
+
+### The accumulated strain needed to cross a frequency gap
+
+Fix an interval $[a,t]$, a base index $j_0$, and $j_k=j_0+Lk$. Define $\sigma=C\int_a^t m(s)\,ds$ and $H_0=\sup_{a\le s\le t}G_{j_0}(s)$. Iterate the preceding inequality $M$ times for $1\le M\le N$. The ordered integrals of the nonnegative strain clock have mass $\sigma^k/k!$, giving
+
+$$
+\begin{aligned}
+G_{j_N}(t)&\le
+\sum_{k=0}^{M-1}\frac{\sigma^k}{k!}G_{j_{N-k}}(a)\\
+&\quad+H_0\frac{\sigma^M}{M!}.
+\end{aligned}
+$$
+
+In particular with $M=\lceil N/2\rceil$,
+
+$$
+G_{j_N}(t)\le e^\sigma G_{j_{N-M+1}}(a)
++H_0\frac{\sigma^M}{M!}.
+$$
+
+The first term allows for initially present finer gradients; the second is the remaining bound from the iterated inequality, not an exact decomposition into two solutions. If the final fine-tail demand is at least $\theta>0$ and the inherited allowance is below $\theta/2$, then, for $H_0>0$,
+
+$$
+\boxed{\sigma\ge\frac{M}{e}
+\left(\frac{\theta}{2H_0}\right)^{1/M}.}
+$$
+
+For a fixed demand relative to $H_0$, the necessary accumulated strain grows with the number of frequency steps, hence logarithmically with the frequency ratio. If $H_0=0$ the demand is impossible.
+
+On the fixed normalized record slab the escaping cutoff tends to zero while the viscous-scale target annulus stays fixed. The number of steps tends to infinity, $H_0\le C\sqrt{c_0}+\epsilon+o(1)$, and $\sigma$ is bounded by a constant times the slab length. The factorial remainder tends to zero. The inherited allowance remains; L5-68 does not guarantee its depletion below an actual shell threshold of order $c_0$ at the viscous scale.
+
+If the previous half-gradient record lies in the fixed slab, the same buffered low field carries an order-one increase in normalized gradient up to the small errors above. If it does not, the normalized elapsed deformation time becomes large along the corresponding subsequence. Neither case implies a nonvanishing A2 expenditure. The next task is to establish a **necessity** of fine-scale production by repeated low-field amplification, for example through persistent material contrasts in compressed directions, or to bound the low-band overshoot directly. The strain clock in the transfer inequality is not the selector clock. No independent initial-data construction, autonomous Euler limit, A2 closure or certification.
+
+**Support:** [L5-69 mathematical development](https://github.com/grandchallenge/MATHSOLVE/pull/1603).
+
+
+## 29. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -2916,10 +3035,10 @@ The cost can still decay summably along geometric records. A2 alone does not giv
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Escaping low deformation and pressure inputs; quantitative selector occupancy with decreasing record charge | Calibrate threshold; relate low deformation time to viscous time or control signed upper-band overshoot |
+| Local nonlinear interference | Buffered low Euler defect and actual finite-strain frequency propagation; conditional logarithmic strain cost | Calibrate threshold; establish necessary fine production through persistent material contrasts or control low-band overshoot |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** calibrate the locked threshold and investigate the dynamics of the escaping low velocity that supplies both strain and pressure. Seek a relation between its deformation and viscous times or a signed upper-band overshoot bound. The L5-68 record charge decreases and does not close A2.
+**First executable step:** calibrate the locked threshold and establish whether repeated low-field amplification requires persistent material contrasts and fine-scale production. The L5-69 propagation bound supplies a conditional strain cost, not a necessary selector charge. Seek a lower transfer estimate or direct low-band overshoot control. A2 remains open.
