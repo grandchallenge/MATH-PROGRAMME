@@ -15,7 +15,7 @@ hide:
       <a class="home-action" href="erdos/">Erdős Compendium</a>
       <a class="home-action" href="oai26/">OpenAI Mathematics 2026</a>
     </div>
-    <p class="home-edition">Research snapshot · 28 November 2026</p>
+    <p class="home-edition"><!-- GCL_PUBLIC_FRONTIER_DATE --></p>
   </div>
 </div>
 
@@ -47,7 +47,7 @@ hide:
 <img src="assets/dispatches/cm5-spine.svg" alt="Proof architecture joining Čech descent, real and circle products, and Breen–Deligne resolution" width="840" height="456">
 </article>
 
-[All research dispatches](dispatches/index.md)
+[December research digest and all dispatches](dispatches/index.md)
 
 ## Mathematical developments
 
@@ -64,8 +64,8 @@ hide:
 <article class="home-research-card">
 <p class="home-kicker">24 November · Algebraic complexity</p>
 <h3>A geometric cost of computation</h3>
-<p class="home-research-status">Matrix exponent: GCL Comparator acceptance; other endpoints separately scoped</p>
-<p>Seven related manuscripts use tensor geometry to address matrix multiplication, Valiant's hierarchy, permanent and Hamiltonian cycle, Fourier and integer multiplication, and sunflowers. The square exponent 9/4, dual and rectangular declarations passed GCL's hardened replay.</p>
+<p class="home-research-status">Matrix exponent and arithmetic hierarchy: bounded GCL Comparator acceptance</p>
+<p>Seven related manuscripts use tensor geometry to address matrix multiplication, Valiant's hierarchy, permanent and Hamiltonian cycle, Fourier and integer multiplication, and sunflowers. The square exponent 9/4, dual and rectangular declarations passed hardened replay; a separate split comparator accepted specified arithmetic hierarchy declarations on 10 December.</p>
 <p class="home-card-links"><a href="oai26/families/379/">Read the mathematical analysis</a> · <a href="https://github.com/grandchallenge/MATHFORGE/actions/runs/45584629927">Replay evidence</a></p>
 </article>
 <article class="home-research-card">
@@ -97,56 +97,7 @@ hide:
 
 Selected GCL research milestones and the questions that remain. This is a dated editorial selection, not a live queue or a claim of certification.
 
-<div class="home-research-grid">
-<article class="home-research-card">
-<p class="home-kicker">Computational complexity</p>
-<h3>Can logical structure force computation to be expensive?</h3>
-<p class="home-research-status">PNP-ABOVE · Restricted Lean results</p>
-<p>A polynomial-time native program constructs canonical witnesses for a specified planted family.</p>
-<p class="home-research-boundary"><strong>Open:</strong> A general classical resource lower bound remains open.</p>
-<p class="home-card-links"><a href="pnp_above/">Explore research</a> · <a href="https://github.com/grandchallenge/MATHSOLVE/pull/1308">Evidence record</a></p>
-</article>
-<article class="home-research-card">
-<p class="home-kicker">Condensed mathematics</p>
-<h3>How can algebra retain continuous structure?</h3>
-<p class="home-research-status">CMDG CM5-R0 · Unconditional Lean theorem</p>
-<p>The genuine canonical comparison is bijective for every integer shift and every profinite source and target. The finite-type Breen–Deligne resolution is constructed.</p>
-<p class="home-research-boundary"><strong>Open:</strong> Independent source-semantic and mathematical reviews; the Liquid Tensor-class capstone is not yet selected.</p>
-<p class="home-card-links"><a href="dispatches/001-derived-solidity/">Research dispatch</a> · <a href="https://github.com/grandchallenge/MATH-PROGRAMME/pull/3866">Evidence record</a></p>
-</article>
-<article class="home-research-card">
-<p class="home-kicker">Statistical mechanics</p>
-<h3>When does a change of scale preserve equilibrium?</h3>
-<p class="home-research-status">CSM · Analytical and finite evidence</p>
-<p>Constrained block comparison gives continuity and uniqueness conditions. A separate full-support example has a fixed conditional phase gap of 1/32.</p>
-<p class="home-research-boundary"><strong>Open:</strong> General conservation sectors and constrained block coupling remain open.</p>
-<p class="home-card-links"><a href="campaigns/CSM_001/">Explore research</a> · <a href="https://github.com/grandchallenge/MATH-PROGRAMME/pull/3763">Evidence record</a></p>
-</article>
-<article class="home-research-card">
-<p class="home-kicker">Combinatorics</p>
-<h3>How much structure can a graph be forced to contain?</h3>
-<p class="home-research-status">Erdős #561 · Bounded checks</p>
-<p>A sharper exceptional-edge cap and frontier constraints narrow candidate counterexamples.</p>
-<p class="home-research-boundary"><strong>Open:</strong> The joint residual lower-bound hypothesis and full problem remain open.</p>
-<p class="home-card-links"><a href="erdos/">Explore research</a> · <a href="https://github.com/grandchallenge/MATH-PROGRAMME/pull/3748">Evidence record</a></p>
-</article>
-<article class="home-research-card">
-<p class="home-kicker">Structural capacity</p>
-<h3>Can computation have a conservation law for logical structure?</h3>
-<p class="home-research-status">SCC · Exploratory calculus</p>
-<p>Graded promotion and a sharp capacity ceiling hold within a specified model; a four-variable counterexample limits an affine criterion.</p>
-<p class="home-research-boundary"><strong>Open:</strong> No model-independent superpolynomial lower bound is established.</p>
-<p class="home-card-links"><a href="https://github.com/grandchallenge/MATHSOLVE/issues/1309">Explore research</a> · <a href="https://github.com/grandchallenge/MATHSOLVE/pull/1310">Evidence record</a></p>
-</article>
-<article class="home-research-card">
-<p class="home-kicker">Arithmetic and analysis</p>
-<h3>How do arithmetic constraints govern analytic estimates?</h3>
-<p class="home-research-status">RH audit · Source reconstruction</p>
-<p>Recent explanatory work examines the origin of exceptional arithmetic centres in a proposed Riemann-hypothesis argument.</p>
-<p class="home-research-boundary"><strong>Open:</strong> Uniform rank and tower-descent obligations remain unresolved.</p>
-<p class="home-card-links"><a href="domains/rh_a26_audit_explained/">Explore research</a> · <a href="https://github.com/grandchallenge/MATH-PROGRAMME/pull/3762">Evidence record</a></p>
-</article>
-</div>
+<!-- GCL_PUBLIC_FRONTIER -->
 
 [More research directions](CURRENT_WORK.md) · [Mathematical Estate](domains/index.md)
 
@@ -162,7 +113,7 @@ Selected GCL research milestones and the questions that remain. This is a dated 
 <article class="home-research-card">
 <p class="home-kicker">Sources and formal evidence</p>
 <h3><a href="oai26/">OpenAI Mathematics 2026</a></h3>
-<p>375 problem families and 730 current indexed manuscript paths in the pinned 24 November release. Explore the papers, their formalization scope and the distinction between replay and mathematical acceptance.</p>
+<p>376 problem families and 736 current indexed manuscript paths through the pinned 4 December release. Explore the papers, their formalization scope and the distinction between replay and mathematical acceptance.</p>
 <p><a href="oai26/catalogue/">Browse the families</a></p>
 </article>
 </div>

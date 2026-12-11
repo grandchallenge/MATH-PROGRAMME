@@ -20,17 +20,21 @@ class DocumentaryCatalogueTest(unittest.TestCase):
 
     def test_exact_source_coverage_and_noncontiguous_ids(self):
         f = self.catalogue["families"]
-        self.assertEqual(len(f), 375)
-        self.assertEqual(sum(len(x["manuscripts"]) for x in f), 730)
+        self.assertEqual(len(f), 376)
+        self.assertEqual(sum(len(x["manuscripts"]) for x in f), 736)
         new = [m for row in f for m in row["manuscripts"] if m.get("source_revision") == c.LATEST_PIN]
-        self.assertEqual(len(new), 11)
+        self.assertEqual(len(new), 6)
+        for m in new:
+            self.assertRegex(m["sha256"], r"^[0-9a-f]{64}$")
+            self.assertGreater(m["bytes"], 0)
+        self.assertEqual(len([m for row in f for m in row["manuscripts"] if m.get("source_revision") == c.NOVEMBER_PIN]), 11)
         history = [m for row in f for m in row.get("historical_manuscripts", [])]
         self.assertEqual(len(history), 1)
         self.assertIn("VP-and-VNP-are-different-November-23", history[0]["pdf_path"])
         ids = {x["family_id"] for x in f}
         self.assertEqual(f[0]["family_id"], "001")
-        self.assertEqual(f[-1]["family_id"], "380")
-        self.assertEqual({f"{n:03d}" for n in range(1, 381)} - ids,
+        self.assertEqual(f[-1]["family_id"], "381")
+        self.assertEqual({f"{n:03d}" for n in range(1, 382)} - ids,
                          {"045", "061", "070", "123", "163"})
 
     def test_source_lock_stale_rejected(self):
@@ -109,11 +113,15 @@ class DocumentaryCatalogueTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "oai26"
             stats = c.build(output_dir=out)
-            self.assertEqual(stats, dict(families=375, manuscript_paths=730,
+            self.assertEqual(stats, dict(families=376, manuscript_paths=736,
                                          editorial_drafts=53, editorially_admitted=40,
-                                         reference_only=282, generated_pages=376))
-            self.assertEqual(len(list((out / "families").glob("*.md"))), 375)
+                                         reference_only=283, generated_pages=377))
+            self.assertEqual(len(list((out / "families").glob("*.md"))), 376)
             self.assertTrue((out / "families/377.md").exists())
+            new_page = (out / "families/381.md").read_text()
+            self.assertIn("REFERENCE_ONLY", new_page)
+            self.assertIn("NO_CERTIFICATION", new_page)
+            self.assertIn(c.LATEST_PIN, new_page)
             admitted_page = (out / "families/001.md").read_text(encoding="utf-8")
             self.assertIn("EDITORIALLY_ADMITTED", admitted_page)
             self.assertIn("NO_CERTIFICATION", admitted_page)
@@ -149,7 +157,7 @@ class DocumentaryCatalogueTest(unittest.TestCase):
             for n in ("079", "378", "379", "380"):
                 page = (out / "families" / (n+".md")).read_text(encoding="utf-8")
                 self.assertIn("EDITORIALLY_ADMITTED", page)
-                self.assertIn(c.LATEST_PIN, page)
+                self.assertIn(c.NOVEMBER_PIN, page)
                 self.assertIn("NO_CERTIFICATION", page)
             history_page = (out / "families/379.md").read_text(encoding="utf-8")
             self.assertIn("Historical release (not a separate current indexed claim)", history_page)

@@ -9,6 +9,32 @@ DOCS=ROOT/"docs"
 
 
 class PublicExplanatoryPagesTests(unittest.TestCase):
+    def test_shared_frontier_and_staleness(self):
+        import sys
+        import tempfile
+        sys.path.insert(0, str(ROOT / "ci"))
+        import public_frontier_hook as h
+        data, stale = h.load()
+        # A newer source is a visible warning, not automatic claim promotion.
+        self.assertTrue(set(stale) <= {r["id"] for r in data["campaigns"]})
+        self.assertGreaterEqual(len(data["campaigns"]), 12)
+        for page in h.PAGES:
+            self.assertEqual((DOCS / page).read_text().count(h.MARKER), 1)
+        self.assertEqual((DOCS / "index.md").read_text().count(h.DATE), 1)
+        sample = data["campaigns"][0]["id"]
+        html = h.render(data, [sample])
+        self.assertIn("Source has changed", html)
+        self.assertIn("not certification", html)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "a.md").write_text("before")
+            old = h.digest(root, ["*.md"])
+            (root / "b.md").write_text("new successor")
+            self.assertNotEqual(old, h.digest(root, ["*.md"]))
+            (root / "b.md").unlink()
+            (root / "a.md").write_text("after")
+            self.assertNotEqual(old, h.digest(root, ["*.md"]))
+
     def test_documentary_library_complete_and_pdf_first(self):
         text=(DOCS/"documentaries/index.md").read_text(encoding="utf8")
         manifest=json.loads((DOCS/"documentaries/ARTIFACT_MANIFEST.json").read_text())

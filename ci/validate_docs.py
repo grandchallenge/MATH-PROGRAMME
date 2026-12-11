@@ -320,10 +320,15 @@ def authority_contract_errors() -> list[str]:
 
     mkdocs = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
     index = (DOCS / "index.md").read_text(encoding="utf-8")
-    editions = set(re.findall(r"Edition (20\d{2}\.\d{2})", mkdocs, flags=re.IGNORECASE))
-    editions.update(re.findall(r"edition (20\d{2}\.\d{2})", index, flags=re.IGNORECASE))
-    if editions != {"2026.09"}:
-        errors.append(f"edition markers must agree on 2026.09, found {sorted(editions)}")
+    # The editorial record is the sole date authority; the build hook
+    # derives the footer rather than freezing a second edition label.
+    from public_frontier_hook import load, DATE
+    try:
+        load()
+        if re.search(r"Edition 20\d{2}\.\d{2}", mkdocs, re.I) or index.count(DATE) != 1:
+            errors.append("frontier edition must be generated from the editorial record")
+    except (ValueError, OSError, KeyError) as exc:
+        errors.append(f"invalid public research frontier: {exc}")
 
     manifest = (ROOT / "FILE_MANIFEST.md").read_text(encoding="utf-8")
     if "Current governed inventory" not in manifest:

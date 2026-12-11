@@ -4,7 +4,7 @@ site_url: https://grandchallenge.ai/MATH-PROGRAMME/
 repo_url: https://github.com/grandchallenge/MATH-PROGRAMME
 repo_name: grandchallenge/MATH-PROGRAMME
 edit_uri: edit/main/docs/
-copyright: Grand Challenge Labs · Mathematics Programme · Edition 2026.09
+copyright: Grand Challenge Labs · Mathematics Programme
 
 docs_dir: docs
 site_dir: site
@@ -31,7 +31,7 @@ nav:
       - OpenMath 2026: campaigns/OPENMATH_2026_STATUS.md
       - OpenMath Research Agenda: campaigns/OPENMATH_2026_RESEARCH_AGENDA.md
       - Geometric Mechanisms: campaigns/VGSE_001_STATUS.md
-      - Optimization and Geometry: campaigns/OZ_001_STATUS.md
+      - Odd Zeta Values: campaigns/OZ_001_STATUS.md
       - Figurate Diophantine Tuples: campaigns/FIGURATE_PILOT_001.md
       - P versus NP from Above:
           - Programme Overview: pnp_above/index.md
@@ -102,6 +102,7 @@ theme:
         name: Use light mode
 
 hooks:
+  - ci/public_frontier_hook.py
   - ci/erdos_compendium_hook.py
   - ci/oai26_compendium_hook.py
   - ci/focused_reading_hook.py

@@ -4,14 +4,9 @@
 
 Some projects aim to prove long-standing conjectures. Others try to understand exactly why an attempted proof is incomplete, or to find out what a mathematical model can reliably predict. A careful negative result or a precisely identified gap can be useful progress even when the central problem remains unsolved.
 
-## Research snapshot · 28 November 2026
+## Selected research frontier
 
-- **Computational complexity:** A polynomial-time native program constructs canonical witnesses for a specified planted family. A general classical resource lower bound remains open. [Evidence record](https://github.com/grandchallenge/MATHSOLVE/pull/1308).
-- **Condensed mathematics:** The canonical all-integer-shifts comparison for genuine free solid objects is unconditional and protected-integrated. Independent source-semantic and mathematical reviews remain open; the Liquid Tensor-class capstone is separate. [Research dispatch](dispatches/001-derived-solidity.md) · [Evidence record](https://github.com/grandchallenge/MATH-PROGRAMME/pull/3866).
-- **Statistical mechanics:** Constrained block comparison gives continuity and uniqueness conditions. A separate full-support example has a fixed conditional phase gap of 1/32. General conservation sectors and constrained block coupling remain open. [Evidence record](https://github.com/grandchallenge/MATH-PROGRAMME/pull/3763).
-- **Combinatorics:** A sharper exceptional-edge cap and frontier constraints narrow candidate counterexamples. The joint residual lower-bound hypothesis and full problem remain open. [Evidence record](https://github.com/grandchallenge/MATH-PROGRAMME/pull/3748).
-- **Structural capacity:** Graded promotion and a sharp capacity ceiling hold within a specified model; a four-variable counterexample limits an affine criterion. No model-independent superpolynomial lower bound is established. [Evidence record](https://github.com/grandchallenge/MATHSOLVE/pull/1310).
-- **Arithmetic and analysis:** Recent explanatory work examines the origin of exceptional arithmetic centres in a proposed Riemann-hypothesis argument. Uniform rank and tower-descent obligations remain unresolved. [Evidence record](https://github.com/grandchallenge/MATH-PROGRAMME/pull/3762).
+<!-- GCL_PUBLIC_FRONTIER -->
 
 Explore the [CSM programme](campaigns/CSM_001.md), [PNP-ABOVE](pnp_above/index.md) and [OpenAI Mathematics 2026 compendium](oai26/index.md). A completed work package is not necessarily a solved mathematical problem. These selected milestones are not independent certifications. The older profiles below provide historical context, not a live task list.
 
@@ -23,7 +18,7 @@ One of the great open problems in number theory asks how much can be learned abo
 
 GCL has been examining a technically difficult case involving the prime number **2**. The challenge is to connect results that hold at individual, finite stages to the stronger statement needed when those stages are brought together. This connection requires additional assumptions; it cannot be declared valid simply because the finite calculations succeed.
 
-An earlier study of this particular transition, known internally as *WP60S*, is **closed**. The larger [BSD research programme](https://github.com/grandchallenge/MATHSOLVE/issues/215) remains open. Its continuing work concerns the parts of the argument that are not yet adequately justified, including delicate questions of nonvanishing and compatibility.
+An earlier study of this particular transition, known internally as *WP60S*, is **closed**. The larger [BSD research programme](https://github.com/grandchallenge/MATHSOLVE/issues/215) remains open. The historical inverse-limit study is distinct from the selected-curve leading-term and universal-norm investigations described in the current frontier above.
 
 **What is established:** selected finite-stage arguments and bounded investigations have been recorded and reviewed. **What remains:** a complete proof of the relevant broader conclusions without relying on assumptions that have not been established. Closing an intermediate study does not solve the BSD conjecture.
 
@@ -61,19 +56,19 @@ The model concerns tiny motions around a flat configuration. It does **not** est
 
 A new bounded line of inquiry asks whether the recursive compression techniques underlying the established theorem $\mathsf{MIP}^{*}=\mathsf{RE}$ can reveal a structural invariant of finite **classical** computation. Existing work has isolated an important obstacle: very large entanglement requirements for winning a nonlocal game do not by themselves imply that the corresponding yes/no question is difficult to decide.
 
-The first GCL work package records a magic-square calibration, a source-pinned compression ledger and a nine-level finite verifier with an exhaustive 512-vector emulator. A theorem-derived cofinite-language observation makes the resource-versus-decision distinction explicit. **What remains:** an exact encoded compression instance, an independently proved classical resource lower bound and the missing uniform SAT-to-realization transfer. No new P versus NP theorem is claimed.
+The completed historical first GCL work package records a magic-square calibration, a source-pinned compression ledger and a nine-level finite verifier with an exhaustive 512-vector emulator. A theorem-derived cofinite-language observation makes the resource-versus-decision distinction explicit. **What remains:** an exact encoded compression instance, an independently proved classical resource lower bound and the missing uniform SAT-to-realization transfer. No new P versus NP theorem is claimed.
 
-[Explore the PNP-ABOVE documentary](pnp_above/index.md) · [Read the technical record](pnp_above/technical.md) · [Follow the Solve-owned research obligation](https://github.com/grandchallenge/MATHSOLVE/issues/1136)
+[Explore the PNP-ABOVE documentary](pnp_above/index.md) · [Read the technical record](pnp_above/technical.md) · [Read the closed historical WP00 preflight](https://github.com/grandchallenge/MATHSOLVE/issues/1136)
 
 ## Structural Capacity Calculus
 
 Why can one multiplication resolve sixty-four logical pairings while eight independent pairings require eight? SCC investigates the algebra of reusable structure and the possibility of a classical conservation law.
 
-[**Read the illustrated research chapter: eight mathematical plates, worked proofs and obstructions**](scc.md) · [Follow the live SCC research tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309). The author-derived promotion and syzygy laws have bounded exact regression support; no unrestricted lower bound has been proved.
+[**Read the illustrated research chapter: worked proofs, mathematical plates and obstructions**](scc.md) · [Follow the live SCC research tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309). Earlier promotion and syzygy laws remain supporting research; the current determinant milestone is described above.
 
 ## Distributed Update Geometry
 
-How much must independently situated intelligent systems know about one another to work together? DUG investigates whether the relational consequences of proposed changes can be learned, bounded and communicated more economically than their underlying information. Its initial research centres on persistent spectral subspaces, interaction certificates and measured coordination costs. No benchmark savings or mathematical certification are claimed.
+How much must independently situated intelligent systems know about one another to work together? DUG investigates whether the relational consequences of proposed changes can be learned, bounded and communicated more economically than their underlying information. Arena 001 now provides matched episode-level tests on Hanabi and Kuhn. See the current frontier above; the initial negative geometry finding is retained.
 
 [**Read the full illustrated executive exposition**](dug/index.md) · [Follow the Grand Council research docket](https://github.com/grandchallenge/gcl-standards/issues/129).
 

@@ -1,0 +1,187 @@
+{
+  "record_type": "GCL_PUBLIC_RESEARCH_FRONTIER/1",
+  "reviewed": "2026-12-11",
+  "source_head": "e300aaf04657b4c8cd570f8126a7f498d4489cf0",
+  "campaigns": [
+    {
+      "id": "PNP-ABOVE",
+      "category": "Computational complexity",
+      "title": "Can logical structure force computation to be expensive?",
+      "status": "Restricted native Lean results",
+      "finding": "Polynomial-time canonical witnesses for a specified planted family.",
+      "boundary": "General classical lower bounds and uniform SAT transfer remain open.",
+      "page": "pnp_above/",
+      "evidence": "https://github.com/grandchallenge/MATHSOLVE/pull/1308",
+      "sha256": "2e52c4c9b6516fbde43574de722da76c54c3ed0b81c19fd1a0b094358cc22bda",
+      "sources": [
+        "docs/pnp_above/technical.md"
+      ],
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "SCC",
+      "category": "Structural capacity",
+      "title": "What must computation establish jointly?",
+      "status": "Author-derived research · edition 31",
+      "finding": "Binary determinant is the fixed lower-bound target; shared rank-three flag geometry narrows a candidate mechanism to clique configurations.",
+      "boundary": "No unrestricted superlinear AND lower bound or P versus NP result.",
+      "page": "scc/",
+      "evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4312",
+      "sha256": "1ca13b3a41f9b7f6c0259708d6358aac5be572bb23aaab78b4a94966cf7f030c",
+      "sources": [
+        "docs/scc.md"
+      ],
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "CM",
+      "category": "Condensed mathematics",
+      "title": "How does algebra retain continuous structure?",
+      "status": "Protected internal Lean reconstruction",
+      "finding": "Solid abelian closure, bounded derived equivalence, tensor localization and projective replacement comparison extend the November canonical comparison.",
+      "boundary": "Tensor comparison is restricted to nonnegative chain complexes with supplied replacements; independent CM5-R0 reviews remain open.",
+      "page": "dispatches/001-derived-solidity/",
+      "evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4302",
+      "sha256": "892635c32244c93195eb33f604ee828670998b00ad87741aa42839ff2e98bee4",
+      "sources": [
+        "research/cm/*.md"
+      ],
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "CSM",
+      "category": "Statistical mechanics",
+      "title": "When does a change of scale preserve dynamics?",
+      "status": "WP58 · protected analytical candidate",
+      "finding": "Replica and contour estimates support charge-only linear density prediction at very strong fixed ordering.",
+      "boundary": "Original ordering range, scalar transport and general Markov closure remain open; no independent certification.",
+      "page": "campaigns/CSM_001/",
+      "evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4290",
+      "sha256": "82066a682ec99a744c9e143a7d57f55d9f5b758aa566647d04af95d50856f99f",
+      "sources": [
+        "docs/campaigns/CSM_001.md"
+      ],
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "BSD",
+      "category": "Arithmetic geometry",
+      "title": "What connects arithmetic to the leading term?",
+      "status": "Selected-curve research",
+      "finding": "Base arithmetic budget and universal-norm index are separated; exact finite stopping and selected-curve comparisons clarify the leading-term route.",
+      "boundary": "Global norm index and actual Sha for conductor 4983 remain open; no uniform BSD proof.",
+      "page": "domains/BSD_001_RESEARCH_GUIDE/",
+      "evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4283",
+      "sha256": "5120bd6a67359827141ebad594d71cc2f93105ca71f1bb188d262bf3d2670e39",
+      "sources": [
+        "docs/domains/BSD_001_RESEARCH_GUIDE.md"
+      ],
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "RH-A26",
+      "category": "Arithmetic and analysis",
+      "title": "How does the externally checked RH argument work?",
+      "status": "Qualified source-semantic review closed",
+      "finding": "The qualified disposition is terminal; the original archive storage and rights qualification remains.",
+      "boundary": "No full source-lock, GCL certification or RH-001 promotion. Mathematical reconstruction obligations are distinct.",
+      "page": "domains/rh_a26_audit_explained/",
+      "evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4304",
+      "sha256": "f4e6c04f7e16d7c6387caaa98a6d4793a6e86e683a9f642fda3d107102166d2a",
+      "sources": [
+        "docs/domains/rh_a26_audit_explained.md"
+      ],
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "NS-CI",
+      "category": "Fluid dynamics",
+      "title": "What forces fine gradients to persist?",
+      "status": "Restricted unforced dynamics · L5-70",
+      "finding": "Material-line contrast survival and compressed covectors impose a directional gradient demand.",
+      "boundary": "Persistent alignment and packing remain open; no A2 counterexample or global regularity claim.",
+      "page": "domains/NS_CI_001_RESEARCH_GUIDE/",
+      "evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4306",
+      "sha256": "5ba25b4641ca5d0d1880558fb76a55527db31c2bd5b9e516dea4f798f2900b1e",
+      "sources": [
+        "docs/domains/NS_CI_001_RESEARCH_GUIDE.md"
+      ],
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "YM",
+      "category": "Mathematical physics",
+      "title": "What controls the Yang–Mills vacuum response?",
+      "status": "Restricted research",
+      "finding": "Stationary curvature moments and non-Abelian vacuum response are examined in the protected exposition.",
+      "boundary": "No four-dimensional existence and mass-gap theorem.",
+      "page": "domains/YM_001_RESEARCH_GUIDE/",
+      "evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4308",
+      "sha256": "e0afe05dac25178df215f54b32f438c6180e3fc13034eccf5ec6af8bf135c853",
+      "sources": [
+        "docs/domains/YM_001_RESEARCH_GUIDE.md"
+      ],
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "HC",
+      "category": "Algebraic geometry",
+      "title": "What can fixed-rank geometry establish?",
+      "status": "Restricted Hodge research",
+      "finding": "The guide distinguishes weighted Clifford tests, nonsplit source defects and simple fixed-rank results.",
+      "boundary": "No general rational Hodge conjecture proof.",
+      "page": "domains/HC_001_RESEARCH_GUIDE/",
+      "evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4309",
+      "sha256": "7bdf974d3692316f33e9709566e5787c0d792a74c6f36652cdd3eba29cc5d856",
+      "sources": [
+        "docs/domains/HC_001_RESEARCH_GUIDE.md"
+      ],
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "ERDOS561",
+      "category": "Combinatorics",
+      "title": "How much structure must a graph contain?",
+      "status": "Bounded checks",
+      "finding": "Exceptional-edge and frontier constraints narrow counterexamples; switching surplus obstructs a naive recurrence.",
+      "boundary": "Joint residual lower-bound hypothesis and full problem remain open.",
+      "page": "erdos/proof-verification-0561/",
+      "evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3490",
+      "sha256": "0e57ba1b71e355da445d05579b23c969d08b5f3df37a9aed0e451c0d4012ef40",
+      "sources": [
+        "docs/erdos/proof-verification-0561.md"
+      ],
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "ERDOS677",
+      "category": "Number theory",
+      "title": "Can local arithmetic determine a global collision?",
+      "status": "Archived unadjudicated candidate",
+      "finding": "Ratio-twelve radical descent explores saturation of locally forced power valuations.",
+      "boundary": "No ratio closure, height bound, mathematical adjudication or solution.",
+      "page": "erdos/",
+      "evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4300",
+      "sha256": "8e7f0172c2b8e23dbd12c4789cc03ff2e77811ffbbabd0f8c8e53384e765cfc1",
+      "sources": [
+        "docs/handoffs/ERDOS-677-*.md"
+      ],
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "DUG",
+      "category": "Distributed update geometry",
+      "title": "Can agents coordinate without reconstructing all relationships?",
+      "status": "Protected experimental record",
+      "finding": "Arena 001 compared matched learners on Hanabi and Kuhn: 480 training and 11,760 evaluation episodes. The negative first geometry result is retained.",
+      "boundary": "No decision-time replication, live deployment or independent certification.",
+      "page": "dug/",
+      "evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4167",
+      "sha256": "9b7d639b4aebbc633d6a9965a7eaa13a75a030f99fa33b3d06801f36863f48fd",
+      "sources": [
+        "docs/dug/**/*.md"
+      ],
+      "reviewed": "2026-12-11"
+    }
+  ]
+}
