@@ -1249,6 +1249,42 @@ def mc_registration_checks(checks: dict, statuses: dict) -> None:
         raise RoutineReviewError("MATHCERT conflicting required status")
 
 
+def mc_public_check_evidence() -> tuple[dict, dict]:
+    """Read only the two public GitHub evidence objects for the frozen PR head.
+
+    The reviewing App has contents/pull-request permissions, not checks or
+    statuses permissions. Public HTTPS GETs require neither extra grants nor
+    a substitute write identity. No caller-supplied URL or token is accepted.
+    """
+    prefix = f"https://api.github.com/repos/{MC_REPO}/commits/{MC_HEAD}"
+    result = []
+    for suffix in ("/check-runs?per_page=100", "/status?per_page=100"):
+        url = prefix + suffix
+        request = urllib.request.Request(url, method="GET", headers={
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "gcl-routine-review-001",
+        })
+        try:
+            with urllib.request.urlopen(request, timeout=25) as response:
+                if response.geturl() != url:
+                    raise RoutineReviewError("MATHCERT public evidence endpoint redirected")
+                data = json.load(response)
+        except urllib.error.HTTPError as exc:
+            raise RoutineReviewError(
+                f"MATHCERT public evidence GET failed: HTTP {exc.code}"
+            ) from exc
+        if not isinstance(data, dict):
+            raise RoutineReviewError("MATHCERT malformed public evidence object")
+        result.append(data)
+    checks, statuses = result
+    rows = statuses.get("statuses")
+    if (statuses.get("sha") != MC_HEAD or not isinstance(rows, list)
+            or statuses.get("total_count") != len(rows) or len(rows) >= 100):
+        raise RoutineReviewError("MATHCERT public status inventory incomplete or stale")
+    return checks, statuses
+
+
 def mc_registration_review(token: str) -> int:
     prefix = f"/repos/{MC_REPO}"
     pr_url = f"{prefix}/pulls/{MC_PR}"
@@ -1261,10 +1297,7 @@ def mc_registration_review(token: str) -> int:
     if (old_blob, new_blob) != (MC_OLD_BLOB, MC_NEW_BLOB):
         raise RoutineReviewError("MATHCERT returned blob mismatch")
     mc_registration_delta(before, after)
-    mc_registration_checks(
-        api("GET", f"{prefix}/commits/{MC_HEAD}/check-runs?per_page=100", token=token),
-        api("GET", f"{prefix}/commits/{MC_HEAD}/status", token=token),
-    )
+    mc_registration_checks(*mc_public_check_evidence())
     reviews = api("GET", pr_url + "/reviews?per_page=100", token=token)
     if len(reviews) >= 100:
         raise RoutineReviewError("MATHCERT review inventory incomplete")

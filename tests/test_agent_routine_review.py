@@ -1314,11 +1314,52 @@ class MathcertExactRegistrationTests(unittest.TestCase):
             self.ar.mc_registration_checks(self.checks, {"statuses": [
                 {"context": "certify", "state": "failure"}]})
 
+    def test_public_evidence_is_exact_get_only_and_has_no_token(self):
+        from unittest.mock import MagicMock, patch
+        a = self.ar
+        prefix = f"https://api.github.com/repos/{a.MC_REPO}/commits/{a.MC_HEAD}"
+        urls = [prefix + "/check-runs?per_page=100", prefix + "/status?per_page=100"]
+        responses = []
+        for url in urls:
+            response = MagicMock()
+            response.__enter__.return_value.geturl.return_value = url
+            responses.append(response)
+        status = {"sha": a.MC_HEAD, "total_count": 0, "statuses": []}
+        with patch.object(a.urllib.request, "urlopen", side_effect=responses) as op, \
+                patch.object(a.json, "load", side_effect=[self.checks, status]):
+            self.assertEqual(a.mc_public_check_evidence(), (self.checks, status))
+            for call, url in zip(op.call_args_list, urls, strict=True):
+                request = call.args[0]
+                self.assertEqual(request.full_url, url)
+                self.assertEqual(request.get_method(), "GET")
+                self.assertIsNone(request.get_header("Authorization"))
+
+    def test_public_evidence_rejects_redirect_stale_and_truncated_status(self):
+        from unittest.mock import MagicMock, patch
+        a = self.ar
+        prefix = f"https://api.github.com/repos/{a.MC_REPO}/commits/{a.MC_HEAD}"
+        for status, redirect in (
+                ({"sha": "f"*40, "total_count": 0, "statuses": []}, False),
+                ({"sha": a.MC_HEAD, "total_count": 1, "statuses": []}, False),
+                ({"sha": a.MC_HEAD, "total_count": 0, "statuses": []}, True)):
+            responses = []
+            for url in (prefix + "/check-runs?per_page=100", prefix + "/status?per_page=100"):
+                response = MagicMock()
+                response.__enter__.return_value.geturl.return_value = (
+                    "https://example.invalid/" if redirect else url)
+                responses.append(response)
+            with self.subTest(status=status, redirect=redirect), \
+                    patch.object(a.urllib.request, "urlopen", side_effect=responses), \
+                    patch.object(a.json, "load", side_effect=[self.checks, status]):
+                with self.assertRaises(a.RoutineReviewError):
+                    a.mc_public_check_evidence()
+
     def test_no_write_when_material_or_checks_fail(self):
         from unittest.mock import patch
         a = self.ar
-        with patch.object(a, "api", side_effect=[self.pr, self.files,
-                {"total_count": 0, "check_runs": []}, {"statuses": []}]) as api, \
+        with patch.object(a, "api", side_effect=[self.pr, self.files]) as api, \
+                patch.object(a, "mc_public_check_evidence", return_value=(
+                    {"total_count": 0, "check_runs": []}, {"statuses": []})), \
                 patch.object(a, "fetch_exact_file", side_effect=[
                     (b"old", a.MC_OLD_BLOB), (b"new", a.MC_NEW_BLOB)]), \
                 patch.object(a, "mc_registration_delta"):
@@ -1330,10 +1371,11 @@ class MathcertExactRegistrationTests(unittest.TestCase):
         from unittest.mock import patch
         a = self.ar
         with patch.object(a, "api", side_effect=[
-                self.pr, self.files, self.checks, {"statuses": []}, [],
+                self.pr, self.files, [],
                 self.pr, self.files, {"state": "APPROVED", "commit_id": a.MC_HEAD,
                                       "user": {"login": a.APP_REVIEWER}, "id": 42}
-                ]) as api, patch.object(a, "fetch_exact_file", side_effect=[
+                ]) as api, patch.object(a, "mc_public_check_evidence", return_value=(
+                    self.checks, {"statuses": []})), patch.object(a, "fetch_exact_file", side_effect=[
                     (b"old", a.MC_OLD_BLOB), (b"new", a.MC_NEW_BLOB)]), \
                 patch.object(a, "mc_registration_delta"):
             self.assertEqual(a.mc_registration_review("fixture"), 0)

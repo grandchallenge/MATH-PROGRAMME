@@ -112,8 +112,6 @@ jobs:
           owner: grandchallenge
           repositories: MATHCERT
           permission-contents: read
-          permission-checks: read
-          permission-statuses: read
           permission-pull-requests: write
       - name: Verify exact registration and record operational review
         env:
