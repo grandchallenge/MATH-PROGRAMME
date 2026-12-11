@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 26 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 27 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -2522,6 +2522,134 @@ The preliminary exact sampled-CNF search reduced 5,334 first-gate planes to 34 s
 **Reader's reconstruction:** explain why the all-active packet cannot project injectively at this scale. Then derive the bidegree obstruction for the quartic target. Neither statement concerns a restricted depth or architecture; their incompatibility excludes every nine-gate history. Ten-gate feasibility remains open.
 
 
+## VII-AE. Weighted flag incidence: two gates of slack
+
+!!! info "Result status and theorem spine"
+    **Support:** author-derived weighted incidence bound, circular residue mass theorem, exact finite quotient relaxation and improved constructive witness.
+
+    **Boundary:** feedback rank at most six at two slack; the sixteen-input switched-bent target has bounds ten to sixteen. Ten-gate feasibility remains open.
+
+### Charge the coordinate constraints against the same acquired space
+
+For a bent function on $2m$ inputs with $t=m+s$ gates, the common scaled spectrum is everywhere $\pm2^s$. Let $D$ be the triangular feedback matrix, $M$ the common raw frequency projection, $U=\ker D$, and $\kappa=\mathrm{rank}(D)$. Every inactive flag $I$ is determined by its restriction to an information set $J$ of $\kappa$ independent rows. Choose a column information set as well: restriction of the row space to those $\kappa$ raw coordinates is injective.
+
+Let $p_j$ count the chosen column coordinates in pair $j$, and let $w_j=2^{p_j-2}$. The two zero-coordinate constraints at each inactive pair in $I$ reduce the raw stratum size by a factor at least $2^{2|I|-d_I}$, where $d_I$ is the dimension of the row-space intersection with those pair coordinates. Injectivity gives $d_I\leq\sum_{j\in I}p_j$. Consequently the raw stratum has at most $2^{2t-\kappa}\prod_{j\in I}w_j$ points. All weights are at most one. Moreover $\sum_{j\in J}p_j\leq\kappa-1$ when $\kappa>0$: the last chosen row is supported strictly after its pair and requires a column outside the selected row pairs.
+
+Only flags with at most $s$ inactive gates affect the required residue modulo $2^{s+1}$. Their projected supports must cover the entire frequency space. Since restriction to $J$ is injective on the flag labels, we obtain
+
+$$
+2^{\kappa-2s}\leq
+\sum_{S\subseteq J,\,|S|\leq s}\prod_{j\in S}w_j.
+$$
+
+Using the positive generating polynomial at argument $1/2$, the right side is at most $2^s\prod_{j\in J}(1+w_j/2)$. The factors at $p_j=0,1,2$ are $9/8,5/4,3/2$, with the middle bounded by the geometric mean of the extremes. The common column budget therefore bounds the product by $(27/16)^{\kappa/2}$. Rearrangement proves
+
+$$
+\boxed{(64/27)^\kappa\leq64^s,\qquad\kappa<5s.}
+$$
+
+This is a uniform improvement in the large-slack rank bound. The stronger zero- and one-slack results still apply at those budgets.
+
+### Two slack: the arithmetic of residues constrains the whole family
+
+At $s=2$ each target coefficient has circular norm four modulo eight. Define $|a|_8=\min_{z\in\mathbb Z}|a-8z|$. It satisfies the triangle inequality. Let $k=\dim(U\cap\ker M)$; each raw stratum projects into a coset of $M(U)$. Its normalized mass bound is the smaller of its projected support bound $2^{-k}$ and its raw signed magnitude bound. Hence
+
+$$
+2^{\kappa-4}\leq\sum_{|I|\leq2}
+\min\left(2^{-k},2^{|I|-2}\prod_{j\in I}w_j\right).
+$$
+
+If the zero flag exists, its odd contribution must cancel under projection, so $k\geq1$. Its own normalized mass is at most $1/4$. Otherwise, an outside flag coordinate has the affine equation $I_{j_0}=1+\sum_{i\in J}\alpha_i I_i$. All projected two-inactive labels must cross the SAME bipartition defined by $\alpha$. This limits the pair contributions jointly.
+
+Enumerate the possible weight multisets using counts $a,b$ of pairs with two or one selected column coordinates inside $J$, where $2a+b\leq\kappa-1$. The general bound already gives $\kappa\leq9$. Exact rational maximization of the two mass envelopes gives:
+
+| Feedback rank | Zero flag present | Zero flag absent | Required mass |
+| --- | --- | --- | --- |
+| 7 | 117/16 | 113/16 | 8 |
+| 8 | 151/16 | 37/4 | 16 |
+| 9 | 95/8 | 87/8 | 32 |
+
+Every row is impossible. Thus every two-slack bent realization has $\mathrm{rank}(D)\leq6$. In particular its degree is at most eight. A bent function of degree eight with two nonzero disjoint pure-block leading forms is excluded as well by the saturated common quadratic divisor obstruction.
+
+### Retain the common frequency quotient
+
+The flag-to-frequency-coset map has kernel $D(\ker M)$ of dimension $4-k$. In the row information coordinates it determines a single subspace $L$; the target requires normalized mass at least $2^{-k}$ in EVERY coset of $L$. The global inequality alone does not enforce that placement.
+
+At rank six, exact enumeration of relaxed profiles and common quotients yields:
+
+| Zero flag | Kernel intersection dimension | Quotient tests | Pass |
+| --- | --- | ---: | ---: |
+| absent | 0 | 239568 | 15620 |
+| absent | 1 | 315270 | 1068 |
+| present | 1 | 11160 | 381 |
+| present | 2 | 3906 | 18 |
+
+Other kernel-intersection sizes at this rank are already excluded. The surviving profiles are upper envelopes, not realizable signed circuits. In the last row the relaxed test leaves only three possible weight-count triples.
+
+### A cheaper actual computation
+
+In a switched-bent block put $w=x_1$, $s_1=y_1$, $U_1=\prod_{i=2}^4(1+y_i)$ and $V_1=\prod_{i=2}^4(1+x_i)$. Then
+
+$$
+f_4=\sum_{i=2}^4 x_i y_i+U_1+s_1(w+U_1+V_1).
+$$
+
+There are three inner-product multiplications, four to construct the singleton indicators, and one switch multiplication. Absorbing the first inner-product term into the switch saves a gate in each block. Two blocks use sixteen gates, verified on every one of the 65536 inputs. The new interval is $10\leq C_\times(F)\leq16$.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/42-two-slack-rigidity.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/42-two-slack-rigidity.svg" alt="At two slack the shared circular mass test excludes ranks seven, eight and nine. Rank three through six remain possible under the necessary constraints. A new sixteen-gate construction reduces the upper bound."></a>
+  <figcaption><strong>Plate XLII.</strong> Weighted joint incidence excludes three feedback ranks that the prior scalar bound admitted. This does not exclude all ten-gate histories.</figcaption>
+</figure>
+
+The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/950825ca7bdb12e1b8c3541de8050ce9ab1967d4/research/SCC-001/TWO_SLACK_FEEDBACK_RIGIDITY.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/950825ca7bdb12e1b8c3541de8050ce9ab1967d4/research/SCC-001/two_slack_feedback_replay.py) give the full integer envelopes, shared quotient enumeration and explicit witness. The next obligation is to impose the common signed phase and actual triangular realizability on the surviving rank-three through rank-six configurations.
+
+**Reader's reconstruction:** derive the two-slack circular norm inequality from the triangle inequality. Explain why the absence of the zero flag forces one bipartition for all two-inactive labels, and why the separate coset masses constrain more than their sum.
+
+## VII-AF. The shared kernel and incompatible row demands
+
+The relaxed envelopes in the preceding section overestimate what a single triangular computation can achieve. For two gates of slack, feedback rank six now forces
+
+$$
+\dim K_0\leq 1,\qquad K_0=\ker D\cap\ker M.
+$$
+
+Here $M$ is the raw-frequency projection. The result holds for every bent output in this sector, not just the switched-bent example.
+
+### A packet cannot choose its own kernel
+
+For each raw operand pair $i$, let $A_i$ be the span in $K_0^*$ of its two coordinate restrictions. For an inactive set $I$, its projection kernel is
+
+$$
+K_I=K_0\cap\{b:b_i=0\text{ for }i\in I\}.
+$$
+
+The common quadratic phase gives every nonzero projected coefficient magnitude $2^{|I|+\dim K_I-h_I}$, where $2h_I$ is the rank of the restricted polar form. For a two-inactive packet to contribute modulo eight when $\dim K_0=2$, the two $A_i$ must together span the whole dual. If the all-active phase is symplectic, its residue modulo four is two throughout its frequency coset; one-inactive packets with full pair restriction likewise contribute parity one. These parities must cancel in the same coset.
+
+There is also one common outside-flag signature for each selected singleton. A two-selected-bit flag can have weight two only when its singleton signatures coincide. Hence the eligible edges are a union of cliques from a single partition, not independently selectable.
+
+### The same row cannot occupy two incompatible supports
+
+Let $C$ be the common column information set, $p_i$ its number of coordinates in pair $i$, and $W_I$ the coordinate row space on pairs $I$. Write $R=\mathrm{row}(D)$ and $d_I=\dim(R\cap W_I)$. An edge with injective projection has normalized mass at most $2^{p_i+p_j}/16$. If it exceeds half that bound, then $d_I=p_i+p_j$.
+
+Restriction to $C$ is an isomorphism on $R$. For a selected coordinate $c$ let $R_c$ be the unique row with restriction equal to the corresponding unit vector. Full mass on an edge requires every such row selected on the edge to be supported there. If edges $\{i,j\}$ and $\{i,\ell\}$ both exceed half their bounds with $p_i\geq1$, the shared selected row must belong to
+
+$$
+W_{\{i,j\}}\cap W_{\{i,\ell\}}=W_{\{i\}}.
+$$
+
+That nonzero local relation reduces the restriction rank of pair $i$ on $K_0$ to at most one. It contradicts $\dim A_i=2$.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/43-common-row-conflict.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/43-common-row-conflict.svg" alt="Two edges demand the same information row. Their supports intersect only in the shared operand pair, forcing a local linear relation incompatible with its full kernel rank."></a>
+  <figcaption><strong>Plate XLIII.</strong> Joint support saturation, rather than another count of individually available relations, excludes a whole sector.</figcaption>
+</figure>
+
+Exact enumeration of necessary envelopes starts from 18 mass profiles, checks 562500 common kernel and phase configurations, and leaves 1437 after parity, 540 after signature partition, and 930 after 2700 outside-kernel extensions. Every one of the 930 requires two incompatible full rows at a shared pair. None survive. These counts are not counts of circuits: the envelopes deliberately relax many conditions, so excluding all of them excludes actual realizations.
+
+The [protected research record](https://github.com/grandchallenge/MATHSOLVE/blob/1283c0ed4edd62ea8da9755ae18135f848b210f7/research/SCC-001/SIGNED_KERNEL_ROW_RIGIDITY.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/1283c0ed4edd62ea8da9755ae18135f848b210f7/research/SCC-001/signed_kernel_rigidity_replay.py) give the complete author-derived argument and finite checks. The other rank-six sectors and ranks three through five remain open; the numerical interval is still $10\leq C_\times(F)\leq16$. No independent certification is asserted.
+
+**Reader's reconstruction:** why does two-edge saturation force the support of a unique selected row into the intersection? Explain why independently optimizing each edge would miss this obstruction.
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -2560,7 +2688,9 @@ The preliminary exact sampled-CNF search reduced 5,334 first-gate planes to 34 s
 | Signed observable orbit residues | Author proof; exact regression | Distributed fine support and sign cancellation on all affine phase graphs; joint attainability open |
 | Common transcript-type spectral packets | Author proof; exact regression | Shared top-mask directions, coupled signed incidence, conditional direction diversity; higher-capacity carries open |
 | Family geometry transport | Author proof; exact regression | Common two-coordinate extension, exact signed carries, prefix deadlines; optimal exponential observable reuse |
-| One-slack bent feedback rigidity | Author proof; exact regression | Unrestricted nine-gate budget excluded for two switched-bent blocks; interval 10 to 18 |
+| One-slack bent feedback rigidity | Author proof; exact regression | Unrestricted nine-gate budget excluded for two switched-bent blocks; then interval 10 to 18 |
+| Weighted flag incidence and two-slack feedback rigidity | Author proof; exact regression and quotient census | General rank bound; two-slack rank at most six; switched-bent interval 10 to 16 |
+| Signed kernel and common-row saturation | Author proof; exact envelope exclusion | Two slack, feedback rank six forces common kernel dimension at most one |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.

@@ -1,0 +1,54 @@
+{
+  "record_type": "ERDOS_PV_B_ADMISSION_CUSTODY_BINDING/1",
+  "assignment_id": "ERDOS-PV-0006-B",
+  "problem_id": 6,
+  "phase": "B",
+  "protected_evidence_pull_request": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4273",
+  "protected_evidence_merge_commit": "eb8de82ea8da772315a843b5f6db96738445c734",
+  "protected_evidence_head": "465e0e0846e530a6bb28a6cf446c008365654ff5",
+  "source_candidate_sha": "ec43724aa74a8ca774c10d8082e22855588ef540",
+  "protected_source_and_artifact_blob_ids": {
+    "governance/erdos_proof_verification/coverage/cohorts/0001-0100.json": "455e2bd7818793b8b3afc2f875c256d3247e5b55",
+    "governance/erdos_proof_verification/evidence/0006/B_BOUNDED_EXTRACTION_REVIEW_001.json": "5d2206a369d19457ddd90ae84f7a3bc5c9374f87",
+    "governance/erdos_proof_verification/evidence/0006/B_EXTRACTION_CONTROLS_001.json": "d287b97344f9ae9fccfcbf780e0bf1e6e241c4bb",
+    "governance/erdos_proof_verification/evidence/0006/B_LOCAL_IMPORT_GRAPH_001.json": "e06be856b9e329b078fa4d9ac14cebb2b82dedbd",
+    "governance/erdos_proof_verification/evidence/0006/B_SEMANTIC_AND_DEPENDENCY_REVIEW_001.md": "952f452a89575de60e5709f870b5109d1c316e8f",
+    "governance/erdos_proof_verification/evidence/0006/B_RETURN_BINDING_001.json": "dcca2422a2892ad546fa917902254fceb26dbb4e",
+    "experiments/erdos_proof_verification/erdos0006_extraction.py": "257dbb43f0ba4ebf78287fb15197dd6a3a3bd390",
+    "tests/test_erdos0006_extraction.py": "8d8ce30d8607fca158a8d4f63745a522cb52a229"
+  },
+  "protected_supporting_change_blobs": {
+    "governance/policy_components/erdos0006_extraction.json": "4332399ad44788ab63b166512ebaed7b7f39d72f",
+    "ci/test_erdos_pv_full_coverage.py": "27685a033a5974cbdb95ed735dcced327c3c8e5b",
+    "ci/validate_erdos_pv_full_coverage.py": "f75d570618fff9ee2b5c9406636060ab63eb7bf8"
+  },
+  "protected_exact_byte_readback": "MATCHED_ALL_TEN_NONCOHORT_FILES_AND_EXACT_COHORT_ROW",
+  "protected_readback_capture": "31e26e4a5f7f403b80022be7cc1609b2",
+  "merge_group_runs": [
+    48557376475,
+    48557376501,
+    48557376747,
+    48557376657
+  ],
+  "claim_ref": "refs/heads/gcl-pv-claims/ERDOS-PV-0006-B",
+  "claim_sha": "446dad9a75bf5153850cc578ff46502745af200f",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "616512d52f89061c4cca3357ef295348f1749232a0e89dd628e5ec2726335fd5",
+  "unique_result": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3225#issuecomment-7380644079",
+  "unique_result_count": 1,
+  "unique_result_sha256": "39e7abff10582e1a6738fe0506a7a99900fecfb95ee23a2fc1c798d19b932cdd",
+  "review_disposition": "ROLE_SCOPED_CRITICAL_PASS",
+  "release_state": "PENDING_EXACT_PROTECTED_CUSTODY_MERGE_AND_AUTHENTICATED_READBACK",
+  "next_phase": "ERDOS-PV-0006-C",
+  "next_phase_lean_work_executed": false,
+  "nonclaims": {
+    "full_analytic_reconstruction": false,
+    "kernel_replayed": false,
+    "external_transitive_closure_audited": false,
+    "arbitrary_length_variants_kernel_verified": false,
+    "mathcert_certified": false,
+    "independent_human_review": false,
+    "new_original_proof": false,
+    "full_cohort_terminal": false
+  }
+}

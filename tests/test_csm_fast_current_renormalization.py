@@ -321,3 +321,26 @@ class FastCurrentTests(unittest.TestCase):
                 self.assertGreater(a,0)
                 self.assertGreaterEqual(inverse,0)
                 self.assertLessEqual(inverse,a)
+
+
+    def test_phase_excursion_rational_enclosure(self):
+        from fractions import Fraction as F
+        from math import ceil,log
+        for A in (1024,2048):
+            self.assertLess(z.canonical_transfer_upper(A),10**12)
+            for n in (1024,4096,16384):
+                b=ceil(log(n)**2)
+                p=z.phase_excursion_bound(A,n,b)
+                self.assertLess(p*(1+5*n**5),F(1,n**8))
+        with self.assertRaises(ValueError):
+            z.phase_excursion_bound(1024,16,4)
+
+    def test_phase_path_physical_reflection(self):
+        for A in (1,2,1024):
+            p,hit,action,q,full,reflected,phase=z.phase_path_oracle(A)
+            self.assertTrue(0<p<1)
+            self.assertTrue(p<=hit<=1)
+            self.assertGreaterEqual(action,0)
+            self.assertTrue(0<q<1)
+            self.assertGreaterEqual(reflected,full)
+            self.assertEqual(reflected,(1-q)*phase+q)

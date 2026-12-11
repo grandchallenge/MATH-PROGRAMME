@@ -1,0 +1,8 @@
+{
+  "source": "../../wolfram/oai26_f379_geometry.wl",
+  "support": "exact finite enumeration and matrix ranks; numerical display of symbolic minimization",
+  "profiles": {"path7":[1,1,1],"tree7":[1,2,1],"grid9":[2,3,3,4]},
+  "cut_ranks": [[1,2,2],[2,2,1],[2,3,2]],
+  "minima": [{"rank":1,"lambda":0.7071067811865475,"cost":3.414213562373095},{"rank":2,"lambda":0.2988584907226845,"cost":3.931851652578137},{"rank":4,"lambda":0,"cost":4}],
+  "boundary": "Finite illustrative results, not certification or asymptotic proof."
+}
