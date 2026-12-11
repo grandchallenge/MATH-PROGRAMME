@@ -1,0 +1,96 @@
+{
+  "continuation": {
+    "example_labels": [
+      1,
+      1,
+      0
+    ],
+    "initial_classes": 2,
+    "stable_classes": 3,
+    "transition": [
+      0,
+      2,
+      2
+    ]
+  },
+  "high_rank_constant_decision": "H=I+11^T, coordinate basis proposals, all entries positive; rank n by spectrum 1,n+1; zero input-dependent bits given public model",
+  "set_valued": {
+    "jointly_compatible": false,
+    "pairwise_compatible": true
+  },
+  "support_class": "exact_finite_fixture",
+  "threshold": [
+    {
+      "bits": 1,
+      "interval_forward_mean": "1/2",
+      "one_way_fixed_bits": 1,
+      "pairs": 4,
+      "prefix_forward_mean": "1",
+      "prefix_total_mean": "2",
+      "prefix_total_worst": 2
+    },
+    {
+      "bits": 2,
+      "interval_forward_mean": "1",
+      "one_way_fixed_bits": 2,
+      "pairs": 16,
+      "prefix_forward_mean": "3/2",
+      "prefix_total_mean": "3",
+      "prefix_total_worst": 4
+    },
+    {
+      "bits": 3,
+      "interval_forward_mean": "11/8",
+      "one_way_fixed_bits": 3,
+      "pairs": 64,
+      "prefix_forward_mean": "7/4",
+      "prefix_total_mean": "7/2",
+      "prefix_total_worst": 6
+    },
+    {
+      "bits": 4,
+      "interval_forward_mean": "13/8",
+      "one_way_fixed_bits": 4,
+      "pairs": 256,
+      "prefix_forward_mean": "15/8",
+      "prefix_total_mean": "15/4",
+      "prefix_total_worst": 8
+    },
+    {
+      "bits": 5,
+      "interval_forward_mean": "57/32",
+      "one_way_fixed_bits": 5,
+      "pairs": 1024,
+      "prefix_forward_mean": "31/16",
+      "prefix_total_mean": "31/8",
+      "prefix_total_worst": 10
+    },
+    {
+      "bits": 6,
+      "interval_forward_mean": "15/8",
+      "one_way_fixed_bits": 6,
+      "pairs": 4096,
+      "prefix_forward_mean": "63/32",
+      "prefix_total_mean": "63/16",
+      "prefix_total_worst": 12
+    },
+    {
+      "bits": 7,
+      "interval_forward_mean": "247/128",
+      "one_way_fixed_bits": 7,
+      "pairs": 16384,
+      "prefix_forward_mean": "127/64",
+      "prefix_total_mean": "127/32",
+      "prefix_total_worst": 14
+    },
+    {
+      "bits": 8,
+      "interval_forward_mean": "251/128",
+      "one_way_fixed_bits": 8,
+      "pairs": 65536,
+      "prefix_forward_mean": "255/128",
+      "prefix_total_mean": "255/64",
+      "prefix_total_worst": 16
+    }
+  ]
+}

@@ -136,7 +136,7 @@ A representation may compress beautifully yet require constant replacement. DUG 
 <figcaption><strong>Plate IV.</strong> Constructed spectra, not measurements. Both rank-three approximations have the same operator-norm truncation error, but very different stability margins.</figcaption>
 </figure>
 
-The Davis–Kahan and Wedin perturbation theories make this distinction precise: with suitable spectral separation and sufficiently small perturbations, rotation of the relevant subspaces is bounded by a quantity proportional to perturbation size divided by the gap. The earlier GCL work on spectral alignment motivates this branch; its exact artifacts and source identities remain to be recovered.
+The Davis–Kahan and Wedin perturbation theories make this distinction precise: with suitable spectral separation and sufficiently small perturbations, rotation of the relevant subspaces is bounded by a quantity proportional to perturbation size divided by the gap. The earlier GCL work on spectral alignment has now been recovered at the exact [merged CPS revision](https://github.com/fyremael/CPS/pull/20). Seven pinned core tests passed, as did all ten acceptance gates of the reduced-sweep characterization. The implementation is a useful offline research instrument, not yet an economical distributed certificate: it reads complete matrices and calculates their singular decompositions.
 
 The intended benefit is not simply a smaller representation. It is the ability to retain a shared coordinate system while changing the interaction strengths within it.
 
@@ -215,7 +215,59 @@ The implications, if substantiated, could extend to distributed AI infrastructur
 
 COEXIST poses a distinct question: can agents with differing objectives cultivate one another's agency? A common mathematical interface may allow coordination without identical internal representations or compulsory consensus over objectives. Compression and payoff optimization do not by themselves guarantee privacy, consent, meaningful freedom or moral standing.
 
-The initiating [Update-Equivalence paper by Sokota et al.](https://arxiv.org/abs/2304.13138) motivates local policy refinement; it does not establish the proposed communication economics. The external source and earlier GCL spectral instrumentation remain candidates for exact reconstruction under WP00.
+The initiating [Update-Equivalence paper by Sokota et al.](https://arxiv.org/abs/2304.13138) motivates local policy refinement; it does not establish the proposed communication economics. WP00 initially acquired and checksummed fourteen versioned research PDFs and replayed the recovered CPS implementation; the expanded investigation substantially broadens this intake. The [WP00 source and evidence docket](https://github.com/grandchallenge/MATH-PROGRAMME/issues/3969) distinguishes imported mathematics, bounded regression evidence and open research claims. Original classical paper byte identities and deeper source concordance remain outstanding.
+
+### What we inherit from earlier research
+
+The expanded WP00 investigation changes how we should understand DUG. A local action's consequences can be decomposed into individual and collective contributions using established mathematics, including [anchored decomposition](https://doi.org/10.1090/S0025-5718-09-02319-9). Black-box optimization already uses differences of function evaluations to detect coupling. Federated learning already learns and communicates compressed curvature information; [SHED](https://arxiv.org/abs/2202.05800) even shares Hessian eigenvectors incrementally. Control engineers already use [assume-guarantee contracts](https://arxiv.org/abs/2208.01701) to infer system-level guarantees from local obligations. Information theorists study how to communicate the information needed to evaluate a function rather than reproduce its inputs.
+
+These are not incidental analogies. They are mechanisms that DUG should inherit or compete against. The more precise question is whether an independently proposed action can carry an economical, decision-relevant description of its consequences that remains reliable as the surrounding system changes. In a particular environment, the correct answer might simply be an existing interface, an exact scalar query, a sequential update scheme or no coordination at all.
+
+The expanded acquisition has recorded 49 PDF identities covering 48 distinct works. The [WP00 research docket](https://github.com/grandchallenge/MATH-PROGRAMME/issues/3969) tracks comparative extraction of the closest existing results. The source inventory is not a proof audit or a determination of novelty. The next mathematical phase will follow that comparison rather than presume the problem is new.
+
+### From compressed interactions to sufficient decisions
+
+The deeper source investigation has revealed a distinction that changes the way we approach coordination. An interaction can be complex while the decision based upon it is simple. Conversely, a simple interaction can demand precise communication.
+
+Consider two extreme examples. A publicly known full-rank matrix may assign positive interaction to every admissible pair of actions. If only the sign is consequential, no private input-dependent message is needed: the shared model already settles the decision. Now consider an agent holding an eight-bit number and another agent holding a private threshold. The decision is whether the number meets that threshold. The underlying interaction may be scalar, yet a deterministic one-way fixed-length code must distinguish all 256 possible numbers if it must answer every threshold exactly.
+
+There is another option. The first agent sends the most significant bit, then the next, and so on. The receiving agent stops the exchange as soon as the answer is known. For independent uniform eight-bit inputs, this protocol takes on average 1.9921875 forward bits. With one stop/continue bit returned for every bit received, the total is 3.984375 bits on average, against eight fixed-length one-way bits. Its worst case is sixteen bits. These are exact finite results for a deliberately constructed example; they omit framing, setup and latency and are not measurements of a real agent system.
+
+The [WP00 research record](https://github.com/grandchallenge/MATH-PROGRAMME/issues/3969) preserves an exact Python fixture across 87,380 threshold input pairs and tests the elementary refinement mechanism. Classical functional coding and comparison protocols already provide foundations for these observations.
+
+**The proposed research thread: Certified Relational Interfaces.** Seek the least costly evidence sufficient to establish a decision, not the most compressed numerical description irrespective of its use. When all states consistent with the available evidence are safe and beneficial under the declared objective and constraints, act. When their consequences differ in ways that matter, refine the evidence or defer. A model that is wrong outside the admitted domain must not be treated as a certificate inside it without a justified bound.
+
+### Persistence of decisions, not just coordinates
+
+Our spectral work can bound how much a relational coordinate system changes. But the more direct question is whether that change can reverse a consequential decision.
+
+An action with certified benefit 0.20 and possible error 0.05 remains beneficial despite that error. Another action with benefit 0.01 and the same error does not. Identical approximation quality can therefore warrant different levels of communication. We can exploit a large margin without refining an already sufficient approximation. This is an important reason to compare spectral monitoring against simpler direct error bounds and task-oriented communication.
+
+Today's decision is also not the whole story. Imagine three states of a shared service: two are presently safe, the third unsafe. If a particular transformation leaves one safe state unchanged but sends the other to the unsafe state, grouping the two safe states together is adequate for the current observation but fails for the subsequent action. The representation must preserve distinctions relevant to the intended continuation.
+
+This is the connection to established automata minimization and [approximate simulation and bisimulation](https://doi.org/10.1109/TAC.2007.895849). Girard and Pappas establish compositional approximation bounds under a specified synchronous composition rule. That antecedent helps us articulate a stronger DUG objective: acquire and maintain reliable information about the distinctions that matter for a specified horizon of transformations, under explicit constraints on observation, uncertainty, communication and total cost. There is no claim that these distinctions can always be learned cheaply.
+
+The literature intake now includes 52 PDF identities representing 51 distinct works. It is an expanding, auditable source base rather than a novelty verdict. The first substantive source comparison has located exact theorem statements from federated Hessian learning, event-triggered optimization, multi-agent trust regions, graph entropy, invariant confluence and control-contract synthesis. The remaining source-concordance obligations are still open.
+
+### A first encounter with a standardized engineering model
+
+We have now examined the actual IEEE 14-bus data from the [PGLib-OPF benchmark](https://github.com/power-grid-lib/pglib-opf/blob/dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3/pglib_opf_case14_ieee.m). Two hypothetical agents hold private integer demand increments at different buses. Using a restricted, exact rational DC active-power model, a receiver must decide whether their combined values respect specified line and slack-generation bounds. This is an exploratory experiment on standardized network data with constructed inputs, not a live grid, AC power-flow or operational safety result.
+
+Every one of 16,384 input pairs was checked at each scenario horizon. Sending all seven bits of a private value solves the problem. Alternatively, the receiver can use public network inequalities to determine whether all values consistent with a partially disclosed binary prefix lead to the same decision. If so, it stops asking for more information. This interval computation does not require the exhaustive evaluation table used to check its answers.
+
+| Required decision vector | Distinct private-state classes | Mean adaptive payload, both directions |
+| --- | ---: | ---: |
+| Current condition | 112 | 4.37 bits |
+| Three upward-load scenarios | 112 | 4.82 bits |
+| Six upward-load scenarios | 112 | 5.23 bits |
+| Five signed-load scenarios | 117 | 5.08 bits |
+| Thirteen signed-load scenarios | 122 | 5.80 bits |
+
+The seven-bit fixed-length disclosure remains necessary in every case, because more than 64 distinct classes remain. The adaptive method resolves all requested labels exactly, but its worst-case payload is 15 bits. Its average advantage assumes independent uniform private inputs and excludes model setup, message framing, latency and computational cost. In fact a per-message overhead equivalent to one bit, under a separate-message cost model, would erase the payload advantage.
+
+The first upward-only scenario family did not split the current decision classes. A follow-up signed-load family did, demonstrating why the contemplated future transformations matter. These results are not a claim that a horizon of scenarios establishes a viable control policy. They are a precise example of consequential distinctions changing as decision requirements expand.
+
+Our next obligation is considerably harder: discover and certify the relevant inequalities when the interaction model is not already available, and compete against established cost-aware active learning, task-oriented communication and exact query methods. [WP00 research docket](https://github.com/grandchallenge/MATH-PROGRAMME/issues/3969).
 
 ## VIII. Research spine, evidence and decision criteria
 
@@ -234,7 +286,7 @@ The initiating [Update-Equivalence paper by Sokota et al.](https://arxiv.org/abs
 
 Composition identity → identification and persistence → error certificate → matched-risk economic comparison. Intrinsic geometry runs in parallel. The Council's proposed targets are tenfold representational compression in two benchmark families, fivefold amortized communication reduction, 99% retained normalized cooperative utility at meaningful coverage and matched risk, and three-seed replay. These are preregistration targets, not attained results; exact coverage, risk and normalization must be fixed before held-out testing.
 
-**Trust boundary.** The collision example, spectrum comparison and payload calculations are exact finite arithmetic. The conditional bound is a real-analysis argument under the stated hypotheses. No Lean proof, independent mathematical certification, benchmark replication or deployment evidence is claimed. Foundation: finite-dimensional Euclidean block spaces and smooth real-valued objectives on update rectangles; other geometries and heterogeneous objectives require separate assumptions. Non-oracle residual estimation, source locking, identifiability, higher-order interactions, staleness and privacy remain open. The [Council docket](https://github.com/grandchallenge/gcl-standards/issues/129) records the debt and research direction.
+**Trust boundary.** The collision example, spectrum comparison and payload calculations are exact finite arithmetic. The conditional bound is a real-analysis argument under the stated hypotheses. No Lean proof, independent mathematical certification, benchmark replication or deployment evidence is claimed. Foundation: finite-dimensional Euclidean block spaces and smooth real-valued objectives on update rectangles; other geometries and heterogeneous objectives require separate assumptions. Non-oracle residual estimation, remaining primary-source locking and concordance, identifiability, higher-order interactions, staleness and privacy remain open. The [Council docket](https://github.com/grandchallenge/gcl-standards/issues/129) records the debt and research direction.
 
 ## IX. An entrance to the research
 
