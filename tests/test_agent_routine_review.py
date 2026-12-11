@@ -1251,6 +1251,29 @@ class MathcertExactRegistrationTests(unittest.TestCase):
              "status": "completed", "conclusion": "success"} for name in sorted(ar.MC_CHECKS)
         ]}
 
+    def test_installation_scope_diagnostic_only_get(self):
+        from unittest.mock import patch
+        a = self.ar
+        valid = {"total_count": 1, "repositories": [{"full_name": a.MC_REPO}]}
+        with patch.object(a, "api", return_value=valid) as api:
+            self.assertEqual(a.mc_installation_scope_diagnostic(
+                "fixture", "149809343", "gcl-release-trust"), 0)
+            api.assert_called_once_with("GET", "/installation/repositories?per_page=100",
+                                        token="fixture")
+        for bad in ({"total_count": 2, "repositories": valid["repositories"]},
+                    {"total_count": 1, "repositories": [{"full_name": "other/repo"}]},
+                    {"total_count": 0, "repositories": []},
+                    {"total_count": 2, "repositories": valid["repositories"] +
+                     [{"full_name": "other/repo"}]}):
+            with patch.object(a, "api", return_value=bad) as api:
+                with self.assertRaises(a.RoutineReviewError):
+                    a.mc_installation_scope_diagnostic("fixture", "149809343", "gcl-release-trust")
+                self.assertEqual(api.call_args.args[0], "GET")
+        with patch.object(a, "api") as api:
+            with self.assertRaises(a.RoutineReviewError):
+                a.mc_installation_scope_diagnostic("fixture", "other", "gcl-release-trust")
+            api.assert_not_called()
+
     def test_only_exact_registration_envelope_eligible(self):
         self.ar.mc_registration_envelope(self.pr, self.files)
         for field, value in (("number", 377), ("draft", True), ("changed_files", 2),
