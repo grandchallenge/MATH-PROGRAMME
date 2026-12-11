@@ -1,0 +1,16 @@
+/* Page-local mathematical plates; no global typography or navigation changes. */
+.md-typeset figure.f379-plate {
+  margin: 2rem 0 2.25rem; max-width: none; width: 100%;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  padding: 1rem 0 0; text-align: left;
+}
+.md-typeset .f379-plate [data-picture] { width: 100%; }
+.md-typeset .f379-plate img, .md-typeset .f379-plate svg { display:block; width:100%; height:auto; max-width:100%; }
+.md-typeset .f379-plate figcaption {max-width:none; font-style:normal; font-size:.76rem; line-height:1.6; margin:.6rem 0; text-align:left;}
+.md-typeset .f379-plate .plate-number {font-variant:small-caps; letter-spacing:.09em; font-weight:600; color:var(--md-default-fg-color--light);}
+.md-typeset .f379-plate form:not([hidden]) {display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.4rem; margin:.8rem 0;}
+.md-typeset .f379-plate label {display:flex; flex-direction:column; gap:.25rem; font-size:.75rem; font-weight:600;}
+.md-typeset .f379-plate select {border:1px solid var(--md-default-fg-color--light); border-radius:.2rem; padding:.25rem .4rem; color:var(--md-default-fg-color); background:var(--md-default-bg-color);}
+.md-typeset .f379-plate input[type=range] {width:8rem; accent-color:#36678b;}
+.md-typeset .f379-plate output {font-size:.75rem; font-variant-numeric:tabular-nums; flex-basis:100%; }
+.md-typeset .f379-plate :focus-visible {outline:2px solid #ae6e26; outline-offset:3px;}

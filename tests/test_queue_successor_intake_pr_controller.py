@@ -155,6 +155,7 @@ class QueueControllerTests(unittest.TestCase):
             ("QTR-C90-MP-C001-B002-IA-001", 1352),
             ("QTR-C90-QUAL-SP-C002-B000-IA-001", 1497),
             ("QTR-C90-QUAL-SP-C002-B000-IA-002", 1532),
+            ("QTR-C90-QUAL-SP-C002-B000-IA-003", 1588),
         ):
             binding = dict(BIND, dispatch_id=did, campaign="QTR-C90-SWARM-001",
                 dispatch_path=f"contributions/QTR-C90-SWARM-001/dispatches/{did}.json",
