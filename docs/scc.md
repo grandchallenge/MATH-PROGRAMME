@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 27 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 28 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -2650,6 +2650,51 @@ The [protected research record](https://github.com/grandchallenge/MATHSOLVE/blob
 
 **Reader's reconstruction:** why does two-edge saturation force the support of a unique selected row into the intersection? Explain why independently optimizing each edge would miss this obstruction.
 
+## VII-AG. All rank-six ten-gate bent histories are excluded
+
+The preceding rank-six restriction has now become a full exclusion for sixteen-input bent functions with ten charged multiplications:
+
+$$
+\mathrm{rank}(D)\leq 5.
+$$
+
+The switched-bent target needs feedback rank at least three at ten gates, so only ranks three through five remain. Its numerical complexity interval is still $10\leq C_\times(F)\leq16$.
+
+### The exact flag graph and chronology
+
+Write the inactive-flag family as $\mathcal I=\{I:HI=v\}$, with $H$ the common quotient map on the ten flag positions and $h_i=He_i$. A singleton flag occurs if $h_i=v$; a two-position flag occurs if $h_i+h_j=v$. For nonzero $v$, the eligible edges form disjoint complete bipartite components, not freely chosen edges.
+
+Six independent feedback rows leave four outside flag positions. One selected operand coordinate must lie beyond the latest nonzero row, so one outside flag is constant. Keeping this exact graph and reserved coordinate gives 15,288,120 integer upper-envelope tests when the zero flag is absent. Only eleven profiles reach the required mass; all are saturated. Six demand too many independent local rows in one group. Five require the entire dual of an even-parity flag space to be realized by rows supported on its own operand pairs. The chronologically latest row in that group cannot depend on any of those pairs. Its flag coordinate would therefore be zero, contradicting the required dimension. See the [protected graph proof](https://github.com/grandchallenge/MATHSOLVE/blob/d4fbd66063604ced3d7ad3d3ebddda053d7bb9ee/research/SCC-001/RANK_SIX_AFFINE_FLAG_GRAPH.md) and [replay](https://github.com/grandchallenge/MATHSOLVE/blob/d4fbd66063604ced3d7ad3d3ebddda053d7bb9ee/research/SCC-001/rank_six_flag_graph_replay.cpp).
+
+### The remaining kernel direction forces a common phase deficit
+
+The only remaining case has zero flag present and one-dimensional common kernel $K_0=\langle z\rangle$. Let $B$ denote the polar form of the shared quadratic phase, and define
+
+$$
+\ell_i(b)=B_i(z_i,b_i),\qquad \ell=\sum_i\ell_i.
+$$
+
+On a touched singleton pair the two raw preimages differ by $z$; exactly one can have that pair zero if its two coordinates belong to the span of $z_i$. This condition is a single affine equation with linear part $\ell_i$. The all-active packet has magnitude two where its common phase agrees on the two preimages, with linear part $\ell$. Because every target coefficient is divisible by four, the indicators of magnitude-two packets must XOR to zero in every frequency coset.
+
+The shared linear parts force sums of the local polar rows to belong to the same feedback row space $R$. In each nonzero cell, sum over its touched singleton flags. Summing all cell equations also forces the polar sum on outside pairs into $R$. A nonzero required row cannot vanish on the column information set $C$. A required row supported outside a packet but selected only inside it also reduces that packet's available row dimension. These deficits apply jointly because the required row groups have disjoint supports.
+
+The integer replay checks 509,604 flag profiles, 61,380 common quotient extensions and 1,248,060 common kernel support tests. After parity, mandatory-row defects and forced row-support consistency, just nine profiles remain. Each has two unweighted touched singleton flags in the all-active cell. Their polar sum is nonzero but invisible on the common information set, so it cannot belong to $R$. All other polar contributions to $\ell$ sum to a row in $R$. Consequently $\ell$ is not in $R$.
+
+The all-active packet must now occupy only half its cell. Its maximum mass falls from four units to two. The two remaining singletons contribute at most two units each and their edge at most one:
+
+$$
+2+2+2+1=7<8.
+$$
+
+<figure class="scc-plate">
+  <a href="../assets/scc/44-rank-six-parity-deficit.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/44-rank-six-parity-deficit.svg" alt="Nine final profiles force a half-cell all-active packet. Together with two singleton contributions and one edge, the mass is at most seven units against the required eight. All rank-six ten-gate bent histories are excluded."></a>
+  <figcaption><strong>Plate XLIV.</strong> Exact common phase compatibility creates the final one-unit mass deficit. The aggregate spectral envelope alone does not see this obstruction.</figcaption>
+</figure>
+
+This closes rank six, not the entire ten-gate question. The [protected parity proof](https://github.com/grandchallenge/MATHSOLVE/blob/e67220172c792cf1b63b11425378b764216ac776/research/SCC-001/RANK_SIX_ONE_KERNEL_PARITY.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/e67220172c792cf1b63b11425378b764216ac776/research/SCC-001/rank_six_one_kernel_replay.cpp) give the complete finite exclusion and its symbolic justification. The general degree bound by feedback rank plus two now implies that every degree-eight bent function on sixteen inputs needs at least eleven ANDs. That is a distinct corollary, not an improved bound for our quartic switched-bent target.
+
+**Reader's reconstruction:** why does a nonzero row invisible on the selected information coordinates contradict membership in $R$? Why does the resulting nonconstant phase equation halve the all-active packet? No independent mathematical certification or novelty claim is made.
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -2691,6 +2736,7 @@ The [protected research record](https://github.com/grandchallenge/MATHSOLVE/blob
 | One-slack bent feedback rigidity | Author proof; exact regression | Unrestricted nine-gate budget excluded for two switched-bent blocks; then interval 10 to 18 |
 | Weighted flag incidence and two-slack feedback rigidity | Author proof; exact regression and quotient census | General rank bound; two-slack rank at most six; switched-bent interval 10 to 16 |
 | Signed kernel and common-row saturation | Author proof; exact envelope exclusion | Two slack, feedback rank six forces common kernel dimension at most one |
+| Exact flag graph and common polar parity | Author proof; exact envelope exclusion | Sixteen inputs, ten gates, bent output: feedback rank at most five |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.

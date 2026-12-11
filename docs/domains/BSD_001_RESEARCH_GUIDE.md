@@ -2063,3 +2063,25 @@ $$
 Consequently the fine-kernel mu invariant is zero even though the sufficient unit detector fails. Since the augmentation quotient has order two, the annihilator of the cyclic module contains an element of augmentation valuation one and residual order three. Weierstrass preparation gives an Eisenstein cubic, with quotient a discrete valuation ring $\mathcal O$ having uniformizer $U$. The actual kernel must be either $\mathcal O$ itself or a finite quotient by a uniformizer power of exponent at least three. The infinite alternative has lambda invariant three, leading correction one and norm-index exponent three. The finite alternative has lambda invariant zero, leading correction zero and norm-index exponent four.
 
 **Scope and evidence.** [CURVE-98–101 and exact replay](https://github.com/grandchallenge/MATHSOLVE/pull/1598). The complete arithmetic certificate passed. The remaining finite-versus-infinite alternative has not been decided; no 4983 main conjecture, classical BSD identity, uniform theorem, novelty or independent certification is claimed. The decisive next evidence is a finite global norm obstruction at modulus sixteen, or a compatible integral class specializing to eight times the primitive generator up to a unit.
+
+
+## 34. The exact fine obstruction at conductor 4983
+
+**Everyone.** The previously unresolved finite-versus-infinite alternative is decided. The fine kernel has eight elements and contributes zero to the characteristic leading term. It is nonzero but finite.
+
+**Educated layperson.** Rather than calculate in ever larger fields, the proof uses a test character whose Galois conjugates sum to zero. This cancels unknown local lift differences; global reciprocity cancels global corrections. One remaining explicit local symbol is nonzero, ruling out every possible lift of order four.
+
+**Technical.** In the real quartic layer $F=\mathbb Q(t)$, where $t^4-4t^2+2=0$, the base fundamental-unit class has an unrestricted $E[4]$ lift. This follows from finite strict residual localization injectivity and the actual local lifts. The connected ordinary 4-torsion is $\mu_4$ because the unit root is 1 modulo 4; the Kummer lift of 2 restricts to the included $\mu_2$ class of $\sqrt2=t^2-2$. At odd bad places the lifts are unramified.
+
+The full dual space for the actual fine local conditions has dimension five. In the ordered eight-character ray basis, the norm-one product of characters five and six (mask 48) annihilates all allowed local corrections. Its Galois orbit consists of masks 48, 90, 53, 95, with sum zero in characteristic two. Consequently its corestriction is zero. The additional dyadic Hilbert symbol with $\sqrt2$ is minus one. The projection formula and reciprocity prove a nonzero obstruction to any fine lift of order four.
+
+The Eisenstein dichotomy of Section 33 therefore forces length three:
+
+$$
+K\cong\mathbb F_2[[U]]/(U^3),\qquad
+\#K=8,\qquad e_K=0.
+$$
+
+Both augmentation lengths are one; the global universal-norm index is sixteen. No ordinary main-conjecture or classical BSD identity follows until the compact Kummer cokernel and the actual analytic comparison are addressed.
+
+**Evidence.** [CURVE-102–105](https://github.com/grandchallenge/MATHSOLVE/pull/1604), merged with exact proof and replay readback. The consolidated certified arithmetic verifies the dual conditions, norm-zero witness, and nonzero local pairing in the same ray basis. No novelty, uniform theorem or independent certification is claimed.

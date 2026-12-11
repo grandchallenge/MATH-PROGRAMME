@@ -1168,9 +1168,176 @@ def review_body(head: str, decision: dict) -> str:
     )
 
 
+
+# A one-shot, exact-content operational review. This is deliberately not a
+# generic MATHCERT review capability, nor evidence of certification independence.
+MC_REPO = "grandchallenge/MATHCERT"
+MC_PR = 376
+MC_HEAD = "1ad2ca4e4cbdf8d32c748d11f7c5751dafedce26"
+MC_BASE = "84f0b27d00a2d1c8d032db469c8229d2611d9a7a"
+MC_PATH = "governance/certification_platform_lane.json"
+MC_OLD_BLOB = "320fa20c79edb3fa5aa2464fa8de5a1b567727c0"
+MC_NEW_BLOB = "a6116cdc3f39977f62eb7eca0cdef648b92dd3c4"
+MC_REGISTRATION_PATHS = [
+    "ci/math_markdown_gate.py",
+    "ci/math_markdown_transition.py",
+    "tests/test_math_markdown_gate.py",
+    "governance/ci_components/math_typography.json",
+]
+MC_CHECKS = frozenset({"certify", "policy / policy",
+                       "security / action-policy", "routing-enforcement"})
+
+
+def mc_registration_envelope(pr: dict, files: list[dict]) -> None:
+    if (pr.get("number") != MC_PR or pr.get("state") != "open"
+            or pr.get("draft") is not False or pr.get("changed_files") != 1
+            or len(files) != 1 or pr.get("user", {}).get("login") != "fyremael"
+            or pr.get("head", {}).get("sha") != MC_HEAD
+            or pr.get("head", {}).get("repo", {}).get("full_name") != MC_REPO
+            or pr.get("head", {}).get("ref") !=
+                "platform/certification/math-typography-registration-20261209"
+            or pr.get("base", {}).get("sha") != MC_BASE
+            or pr.get("base", {}).get("repo", {}).get("full_name") != MC_REPO
+            or pr.get("base", {}).get("ref") != "main"):
+        raise RoutineReviewError("MATHCERT exact registration subject drift")
+    row = files[0]
+    if (row.get("filename"), row.get("status"), row.get("sha"),
+            row.get("additions"), row.get("deletions")) != (
+            MC_PATH, "modified", MC_NEW_BLOB, 4, 0) or row.get("previous_filename"):
+        raise RoutineReviewError("MATHCERT registration material drift")
+
+
+def mc_registration_delta(before: bytes, after: bytes) -> None:
+    # Pin the exact bytes as well as testing the semantic delta. No candidate
+    # Python, workflow, policy or executable is loaded or executed here.
+    def blob(raw: bytes) -> str:
+        return hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+    if blob(before) != MC_OLD_BLOB or blob(after) != MC_NEW_BLOB:
+        raise RoutineReviewError("MATHCERT registration byte identity drift")
+    old, new = json.loads(before), json.loads(after)
+    paths = old["shared_platform_paths"]
+    if any(x in paths for x in MC_REGISTRATION_PATHS):
+        raise RoutineReviewError("registration already present in predecessor")
+    expected = dict(old)
+    insertion = paths.index("ci/check_ledgers.py") + 1
+    expected["shared_platform_paths"] = (
+        paths[:insertion] + MC_REGISTRATION_PATHS + paths[insertion:]
+    )
+    if new != expected:
+        raise RoutineReviewError("MATHCERT registration changes non-registration fields")
+
+
+def mc_registration_checks(checks: dict, statuses: dict) -> None:
+    rows = checks.get("check_runs", [])
+    if checks.get("total_count") != len(rows) or len(rows) >= 100:
+        raise RoutineReviewError("MATHCERT check inventory incomplete")
+    seen = set()
+    for row in rows:
+        name = row.get("name")
+        if name not in MC_CHECKS:
+            continue
+        if (row.get("head_sha") != MC_HEAD
+                or row.get("app", {}).get("slug") != "github-actions"
+                or row.get("status") != "completed"
+                or row.get("conclusion") != "success"):
+            raise RoutineReviewError("MATHCERT exact check is not green: " + str(name))
+        seen.add(name)
+    if seen != MC_CHECKS:
+        raise RoutineReviewError("MATHCERT required check inventory incomplete")
+    if any(row.get("context") in MC_CHECKS and row.get("state") != "success"
+           for row in statuses.get("statuses", [])):
+        raise RoutineReviewError("MATHCERT conflicting required status")
+
+
+def mc_public_check_evidence() -> tuple[dict, dict]:
+    """Read only the two public GitHub evidence objects for the frozen PR head.
+
+    The reviewing App has contents/pull-request permissions, not checks or
+    statuses permissions. Public HTTPS GETs require neither extra grants nor
+    a substitute write identity. No caller-supplied URL or token is accepted.
+    """
+    prefix = f"https://api.github.com/repos/{MC_REPO}/commits/{MC_HEAD}"
+    result = []
+    for suffix in ("/check-runs?per_page=100", "/status?per_page=100"):
+        url = prefix + suffix
+        request = urllib.request.Request(url, method="GET", headers={
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "gcl-routine-review-001",
+        })
+        try:
+            with urllib.request.urlopen(request, timeout=25) as response:
+                if response.geturl() != url:
+                    raise RoutineReviewError("MATHCERT public evidence endpoint redirected")
+                data = json.load(response)
+        except urllib.error.HTTPError as exc:
+            raise RoutineReviewError(
+                f"MATHCERT public evidence GET failed: HTTP {exc.code}"
+            ) from exc
+        if not isinstance(data, dict):
+            raise RoutineReviewError("MATHCERT malformed public evidence object")
+        result.append(data)
+    checks, statuses = result
+    rows = statuses.get("statuses")
+    if (statuses.get("sha") != MC_HEAD or not isinstance(rows, list)
+            or statuses.get("total_count") != len(rows) or len(rows) >= 100):
+        raise RoutineReviewError("MATHCERT public status inventory incomplete or stale")
+    return checks, statuses
+
+
+def mc_registration_review(token: str) -> int:
+    prefix = f"/repos/{MC_REPO}"
+    pr_url = f"{prefix}/pulls/{MC_PR}"
+    files_url = pr_url + "/files?per_page=100"
+    pr = api("GET", pr_url, token=token)
+    files = api("GET", files_url, token=token)
+    mc_registration_envelope(pr, files)
+    before, old_blob = fetch_exact_file(prefix, MC_PATH, MC_BASE, token)
+    after, new_blob = fetch_exact_file(prefix, MC_PATH, MC_HEAD, token)
+    if (old_blob, new_blob) != (MC_OLD_BLOB, MC_NEW_BLOB):
+        raise RoutineReviewError("MATHCERT returned blob mismatch")
+    mc_registration_delta(before, after)
+    mc_registration_checks(*mc_public_check_evidence())
+    reviews = api("GET", pr_url + "/reviews?per_page=100", token=token)
+    if len(reviews) >= 100:
+        raise RoutineReviewError("MATHCERT review inventory incomplete")
+    prior = [r for r in reviews if r.get("user", {}).get("login") == APP_REVIEWER
+             and r.get("commit_id") == MC_HEAD and r.get("state") == "APPROVED"]
+    if prior:
+        print("Existing exact-head mechanical operational review; no duplicate")
+        return 0
+    mc_registration_envelope(api("GET", pr_url, token=token),
+                             api("GET", files_url, token=token))
+    response = api("POST", pr_url + "/reviews", token=token, payload={
+        "event": "APPROVE", "commit_id": MC_HEAD,
+        "body": (
+            "GCL bounded mechanical operational disposition: exact one-file "
+            "typography platform path registration, four additions only. "
+            "Protected predecessor and candidate blobs and all four required "
+            "exact-head checks verified. No executable change, certification, "
+            "scientific independence, claim promotion, ruleset modification "
+            "or bypass. This review is a native operational approval only."
+        ),
+    })
+    if (response.get("state") != "APPROVED" or response.get("commit_id") != MC_HEAD
+            or response.get("user", {}).get("login") != APP_REVIEWER):
+        raise RoutineReviewError("MATHCERT native review readback mismatch")
+    print(json.dumps({"record_type": "MC_ROUTINE_REGISTRATION_REVIEW/1",
+                      "pr": MC_PR, "head": MC_HEAD, "review_id": response.get("id"),
+                      "certification": False, "independence_claimed": False,
+                      "ruleset_modified": False}, sort_keys=True))
+    return 0
+
 def main() -> int:
     with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as file:
         event = json.load(file)
+    if (event.get("inputs") or {}).get("mathcert_registration") == "true":
+        if (os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"
+                or os.environ.get("GITHUB_REF") != "refs/heads/main"
+                or os.environ.get("GITHUB_REPOSITORY") != REPOSITORY
+                or str((event.get("inputs") or {}).get("pr_number")) != str(MC_PR)):
+            raise RoutineReviewError("MATHCERT registration dispatch outside exact scope")
+        return mc_registration_review(os.environ.get("REVIEW_APP_TOKEN", ""))
     resolved = candidate_number(event, os.environ.get("GITHUB_EVENT_NAME", ""))
     if resolved is None:
         print("No single eligible pull request bound to trusted workflow event; no action")

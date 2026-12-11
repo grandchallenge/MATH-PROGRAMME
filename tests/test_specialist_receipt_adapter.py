@@ -304,7 +304,24 @@ class ProtectedSpecialistReceiptTests(unittest.TestCase):
                     ".github/workflows/agent-routine-review.yml").read_text(encoding="utf-8")
         self.assertIn("SPECIALIST_READ_TOKEN", workflow)
         self.assertIn("permission-contents: read", workflow)
-        self.assertEqual(workflow.count("permission-pull-requests: write"), 1)
+        # The ordinary specialist-evidence token remains read-only. The
+        # separate exact-registration job is a different credential boundary.
+        ordinary, separator, registration = workflow.partition("\n  mathcert-registration:\n")
+        self.assertTrue(separator)
+        self.assertEqual(ordinary.count("permission-pull-requests: write"), 1)
+        specialist = ordinary.split("- name: Mint separately scoped protected-domain evidence token", 1)[1].split("- name: Evaluate exact", 1)[0]
+        self.assertIn("permission-pull-requests: read", specialist)
+        self.assertNotIn("permission-pull-requests: write", specialist)
+        self.assertEqual(registration.count("permission-pull-requests: write"), 1)
+        self.assertIn("repositories: MATHCERT\n", registration)
+        self.assertIn("github.event_name == 'workflow_dispatch'", registration)
+        self.assertIn("github.ref == 'refs/heads/main'", registration)
+        self.assertIn("inputs.mathcert_registration && inputs.pr_number == 376", registration)
+        self.assertNotIn("SPECIALIST_READ_TOKEN", registration)
+        self.assertEqual(
+            {line.strip() for line in registration.splitlines()
+             if line.strip().startswith("permission-")},
+            {"permission-contents: read", "permission-pull-requests: write"})
         self.assertIn("MATHCERT", workflow)
         self.assertIn("MATHFORGE", workflow)
         self.assertIn("INTELLECT", workflow)

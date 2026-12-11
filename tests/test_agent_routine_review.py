@@ -1232,6 +1232,160 @@ class ResearchHandoffRoutingTests(unittest.TestCase):
             self.assertIn("no automated GitHub approval", text)
 
 
+
+class MathcertExactRegistrationTests(unittest.TestCase):
+    def setUp(self):
+        import agent_routine_review as ar
+        self.ar = ar
+        self.pr = {
+            "number": ar.MC_PR, "state": "open", "draft": False,
+            "changed_files": 1, "user": {"login": "fyremael"},
+            "head": {"sha": ar.MC_HEAD, "repo": {"full_name": ar.MC_REPO},
+                     "ref": "platform/certification/math-typography-registration-20261209"},
+            "base": {"sha": ar.MC_BASE, "repo": {"full_name": ar.MC_REPO}, "ref": "main"},
+        }
+        self.files = [{"filename": ar.MC_PATH, "status": "modified", "sha": ar.MC_NEW_BLOB,
+                       "additions": 4, "deletions": 0}]
+        self.checks = {"total_count": len(ar.MC_CHECKS), "check_runs": [
+            {"name": name, "head_sha": ar.MC_HEAD, "app": {"slug": "github-actions"},
+             "status": "completed", "conclusion": "success"} for name in sorted(ar.MC_CHECKS)
+        ]}
+
+    def test_only_exact_registration_envelope_eligible(self):
+        self.ar.mc_registration_envelope(self.pr, self.files)
+        for field, value in (("number", 377), ("draft", True), ("changed_files", 2),
+                             ("state", "closed"), ("user", {"login": self.ar.APP_REVIEWER})):
+            p = copy.deepcopy(self.pr)
+            p[field] = value
+            with self.subTest(field=field), self.assertRaises(self.ar.RoutineReviewError):
+                self.ar.mc_registration_envelope(p, self.files)
+        for side in ("base", "head"):
+            p = copy.deepcopy(self.pr)
+            p[side]["sha"] = "f" * 40
+            with self.subTest(side=side), self.assertRaises(self.ar.RoutineReviewError):
+                self.ar.mc_registration_envelope(p, self.files)
+        for field, value in (("filename", "certificates/new.json"), ("sha", "e" * 40),
+                             ("deletions", 1), ("previous_filename", "other.json")):
+            files = copy.deepcopy(self.files)
+            files[0][field] = value
+            with self.subTest(field=field), self.assertRaises(self.ar.RoutineReviewError):
+                self.ar.mc_registration_envelope(self.pr, files)
+        with self.assertRaises(self.ar.RoutineReviewError):
+            self.ar.mc_registration_envelope(self.pr, self.files + self.files)
+
+    def test_byte_and_semantic_delta_are_both_required(self):
+        import hashlib
+        import json
+        from unittest.mock import patch
+        def raw(obj):
+            return json.dumps(obj, sort_keys=True).encode()
+        def sha(payload):
+            return hashlib.sha1(f"blob {len(payload)}\0".encode() + payload).hexdigest()
+        old = {"shared_platform_paths": ["ci/check_ledgers.py", "other"],
+               "rules": {"reserved": True}}
+        new = copy.deepcopy(old)
+        new["shared_platform_paths"][1:1] = self.ar.MC_REGISTRATION_PATHS
+        before, after = raw(old), raw(new)
+        with patch.object(self.ar, "MC_OLD_BLOB", sha(before)), patch.object(
+                self.ar, "MC_NEW_BLOB", sha(after)):
+            self.ar.mc_registration_delta(before, after)
+            with self.assertRaisesRegex(self.ar.RoutineReviewError, "byte identity"):
+                self.ar.mc_registration_delta(before, after + b" ")
+        new["rules"]["reserved"] = False
+        hostile = raw(new)
+        with patch.object(self.ar, "MC_OLD_BLOB", sha(before)), patch.object(
+                self.ar, "MC_NEW_BLOB", sha(hostile)):
+            with self.assertRaisesRegex(self.ar.RoutineReviewError, "non-registration"):
+                self.ar.mc_registration_delta(before, hostile)
+
+    def test_required_exact_head_checks_fail_closed(self):
+        self.ar.mc_registration_checks(self.checks, {"statuses": []})
+        for field, value in (("head_sha", "f" * 40), ("app", {"slug": "other"}),
+                             ("conclusion", "failure"), ("status", "in_progress")):
+            checks = copy.deepcopy(self.checks)
+            checks["check_runs"][0][field] = value
+            with self.subTest(field=field), self.assertRaises(self.ar.RoutineReviewError):
+                self.ar.mc_registration_checks(checks, {"statuses": []})
+        checks = copy.deepcopy(self.checks)
+        checks["check_runs"].pop()
+        with self.assertRaises(self.ar.RoutineReviewError):
+            self.ar.mc_registration_checks(checks, {"statuses": []})
+        with self.assertRaises(self.ar.RoutineReviewError):
+            self.ar.mc_registration_checks(self.checks, {"statuses": [
+                {"context": "certify", "state": "failure"}]})
+
+    def test_public_evidence_is_exact_get_only_and_has_no_token(self):
+        from unittest.mock import MagicMock, patch
+        a = self.ar
+        prefix = f"https://api.github.com/repos/{a.MC_REPO}/commits/{a.MC_HEAD}"
+        urls = [prefix + "/check-runs?per_page=100", prefix + "/status?per_page=100"]
+        responses = []
+        for url in urls:
+            response = MagicMock()
+            response.__enter__.return_value.geturl.return_value = url
+            responses.append(response)
+        status = {"sha": a.MC_HEAD, "total_count": 0, "statuses": []}
+        with patch.object(a.urllib.request, "urlopen", side_effect=responses) as op, \
+                patch.object(a.json, "load", side_effect=[self.checks, status]):
+            self.assertEqual(a.mc_public_check_evidence(), (self.checks, status))
+            for call, url in zip(op.call_args_list, urls, strict=True):
+                request = call.args[0]
+                self.assertEqual(request.full_url, url)
+                self.assertEqual(request.get_method(), "GET")
+                self.assertIsNone(request.get_header("Authorization"))
+
+    def test_public_evidence_rejects_redirect_stale_and_truncated_status(self):
+        from unittest.mock import MagicMock, patch
+        a = self.ar
+        prefix = f"https://api.github.com/repos/{a.MC_REPO}/commits/{a.MC_HEAD}"
+        for status, redirect in (
+                ({"sha": "f"*40, "total_count": 0, "statuses": []}, False),
+                ({"sha": a.MC_HEAD, "total_count": 1, "statuses": []}, False),
+                ({"sha": a.MC_HEAD, "total_count": 0, "statuses": []}, True)):
+            responses = []
+            for url in (prefix + "/check-runs?per_page=100", prefix + "/status?per_page=100"):
+                response = MagicMock()
+                response.__enter__.return_value.geturl.return_value = (
+                    "https://example.invalid/" if redirect else url)
+                responses.append(response)
+            with self.subTest(status=status, redirect=redirect), \
+                    patch.object(a.urllib.request, "urlopen", side_effect=responses), \
+                    patch.object(a.json, "load", side_effect=[self.checks, status]):
+                with self.assertRaises(a.RoutineReviewError):
+                    a.mc_public_check_evidence()
+
+    def test_no_write_when_material_or_checks_fail(self):
+        from unittest.mock import patch
+        a = self.ar
+        with patch.object(a, "api", side_effect=[self.pr, self.files]) as api, \
+                patch.object(a, "mc_public_check_evidence", return_value=(
+                    {"total_count": 0, "check_runs": []}, {"statuses": []})), \
+                patch.object(a, "fetch_exact_file", side_effect=[
+                    (b"old", a.MC_OLD_BLOB), (b"new", a.MC_NEW_BLOB)]), \
+                patch.object(a, "mc_registration_delta"):
+            with self.assertRaises(a.RoutineReviewError):
+                a.mc_registration_review("fixture")
+            self.assertTrue(all(c.args[0] == "GET" for c in api.call_args_list))
+
+    def test_exact_post_and_readback_no_claim_of_independence(self):
+        from unittest.mock import patch
+        a = self.ar
+        with patch.object(a, "api", side_effect=[
+                self.pr, self.files, [],
+                self.pr, self.files, {"state": "APPROVED", "commit_id": a.MC_HEAD,
+                                      "user": {"login": a.APP_REVIEWER}, "id": 42}
+                ]) as api, patch.object(a, "mc_public_check_evidence", return_value=(
+                    self.checks, {"statuses": []})), patch.object(a, "fetch_exact_file", side_effect=[
+                    (b"old", a.MC_OLD_BLOB), (b"new", a.MC_NEW_BLOB)]), \
+                patch.object(a, "mc_registration_delta"):
+            self.assertEqual(a.mc_registration_review("fixture"), 0)
+            posts = [c for c in api.call_args_list if c.args[0] == "POST"]
+            self.assertEqual(len(posts), 1)
+            self.assertEqual(posts[0].args[1], "/repos/grandchallenge/MATHCERT/pulls/376/reviews")
+            self.assertEqual(posts[0].kwargs["payload"]["commit_id"], a.MC_HEAD)
+            self.assertIn("native operational approval only", posts[0].kwargs["payload"]["body"])
+
+
 if __name__ == "__main__":
     unittest.main()
 

@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schemas/bounded_operation_checkpoint.schema.json",
+  "schema_version": "1.0.0",
+  "checkpoint_id": "RH-A26-CLOSEOUT-001.CP001",
+  "governed_work_id": "RH-A26-CLOSEOUT-001",
+  "repository": "grandchallenge/MATHFORGE",
+  "admission": {
+    "topology": "MULTI_SESSION_RESUMABLE",
+    "admission_ref": "https://github.com/grandchallenge/MATHFORGE/issues/577#issuecomment-7615906629; Steward continuation 2026-12-11",
+    "routine_work_excluded": true
+  },
+  "authority": {
+    "ghos_standard": "GCL-GHOS-00",
+    "ghos_version": "0.2.0",
+    "programme_adoption_ref": "grandchallenge/gcl-standards:programme-adoption/MATH-PROGRAMME.yaml",
+    "governing_issue": "grandchallenge/MATHFORGE#577"
+  },
+  "phase": "Evidence consolidation; source hashes and scoped replay rechecked; external checks refreshed; candidate dossier branch bound",
+  "state": "IN_PROGRESS",
+  "identities": {
+    "protected_base_sha": "66a13f3a199c368af13243c7a3feaba1399412ed",
+    "candidate_head_sha": "66a13f3a199c368af13243c7a3feaba1399412ed",
+    "issue_number": 577,
+    "pr_number": null,
+    "branch": "research/rh-a26-final-dossier",
+    "workflow_runs": []
+  },
+  "terminal_condition": "Protected Forge source/semantic disposition and dossier, applicable reviews and evidence obligations satisfied or properly disposed, protected Programme publication with exact live math rendering readback, ledger and custody reconciliation, issue #577 closure. No RH-001 promotion or MATHCERT certification implied.",
+  "permitted_next_actions": [
+    {
+      "id": "consolidate-dossier",
+      "description": "Assemble the exact evidence matrix, five theorem cards, trust audit and explicit limitations; prepare one bounded Forge dossier candidate and perform role-separated review. Rebind current protected dependencies before writes."
+    }
+  ],
+  "next_action": {
+    "id": "consolidate-dossier",
+    "description": "Verify the frozen source identities and six reconstruction notes, inspect original source and protected semantic audit PR #587, record external comparator evidence and local scoped replay, classify residuals, and prepare dossier on the bound ordinary branch. No full replay until governed capacity/cost preflight.",
+    "evidence_targets": [
+      "https://github.com/grandchallenge/MATHFORGE/issues/577#issuecomment-7615906629",
+      "https://github.com/grandchallenge/MATHFORGE/issues/577#issuecomment-7615055488",
+      "https://github.com/grandchallenge/MATHFORGE/pull/587",
+      "https://math.mit.edu/~drew/grh/",
+      "https://math.mit.edu/~drew/shortgrh/",
+      "lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207",
+      "CHAD receipt 9e98610d6243494bbe55599c21f6ac9f"
+    ]
+  },
+  "external_evidence": {
+    "waiting": false,
+    "objects": [
+      {
+        "kind": "external_source",
+        "identity": "MIT original verification dossier updated 2026-11-27 17:27 UTC; archive sha256 9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc",
+        "status": "EXTERNAL_FULL_COMPARATOR_PASS"
+      },
+      {
+        "kind": "external_source",
+        "identity": "MIT shortened proof dossier; 72fead10; 2026-11-27 17:27 UTC",
+        "status": "EXTERNAL_READABLE_AND_COMPACT_COMPARATOR_PASS"
+      },
+      {
+        "kind": "artifact",
+        "identity": "CHAD 9e98610d6243494bbe55599c21f6ac9f",
+        "status": "LOCAL_OS_ONLY_SOURCE_HASHES_AND_SCOPED_LEMMAK_REPLAY_READBACK_NO_FULL_GCL_REPLAY"
+      }
+    ]
+  },
+  "blocking_boundary": null,
+  "last_transition": {
+    "action": "Reconciled retained original and short source archives and local Lemma K replay; refreshed MIT external verification; created exact-bound ordinary dossier branch.",
+    "result": "Source and evidence consolidation in progress; no certification or new claim.",
+    "evidence_refs": [
+      "https://github.com/grandchallenge/MATHFORGE/issues/577#issuecomment-7615906629",
+      "https://github.com/grandchallenge/MATHFORGE/issues/577#issuecomment-7615055488",
+      "CHAD receipt 55cc124e889c4e2d8a4c90526927dbec",
+      "CHAD receipt 9e98610d6243494bbe55599c21f6ac9f"
+    ]
+  },
+  "freshness": {
+    "required_before_transition": true,
+    "verification_command": "python ci/validate_bounded_operation_continuity.py --verify-live governance/bounded_operation_checkpoints/RH-A26-CLOSEOUT-001.json",
+    "on_mismatch": "REBIND_BEFORE_MUTATION",
+    "observed_at": "2026-12-11T10:02:00Z"
+  },
+  "resume": {
+    "fresh_session_safe": true,
+    "requires_chat_history": false,
+    "authoritative_sources": [
+      "https://github.com/grandchallenge/MATHFORGE/issues/577#issuecomment-7615906629",
+      "grandchallenge/MATHFORGE#577",
+      "grandchallenge/MATHFORGE/AGENTS.md",
+      "grandchallenge/MATH-PROGRAMME/AGENTS.md",
+      "grandchallenge/MATH-PROGRAMME#163",
+      "https://github.com/grandchallenge/MATHFORGE/issues/577#issuecomment-7615055488",
+      "governance/bounded_operation_checkpoints/RH-A26-CLOSEOUT-001.json"
+    ],
+    "instructions": "Use exact issue #577 and plan, not conversation. Original sources retained on CHAD under ~/.local/share/gcl/source-intake/RH-A26-2026-11-20; shortened source and six notes under short-direct-72fead10/SHA256SUMS; original scoped Lemma K workspace /mnt/gcl-lean-work/workspaces/rh-a26-lemma-k-original-20261129. Confirm source receipts and current protected policy, and proceed one material transition at a time. Original reconstruction gaps are not discharged by readable rewrite. Keep external verification, local replay, reconstruction and certification separate. Update checkpoint when material candidate or next action changes; no unnecessary replays. Do not close before acceptance requirements are met or properly disposed."
+  },
+  "terminal_evidence": [],
+  "claim_boundaries": {
+    "mathematical_claim_authorized": false,
+    "certification_claim_authorized": false,
+    "merge_authorized": false,
+    "publication_authorized": false,
+    "protected_bypass_authorized": false
+  }
+}
