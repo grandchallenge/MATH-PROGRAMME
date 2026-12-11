@@ -504,3 +504,112 @@ These are rigorous probability upper bounds from the analytical candidate, not m
 The finite physical oracle uses the existing frozen 2 by 2 bilayer with two particles and symmetric empty halo (28 states). For the separate algebraic fixture the good configurations place both particles in the same layer, so one actual exchange cannot cross the two good components. All rates and conditional weights are exact rational numbers. Uniformization of the full and reflected generators verifies stationary hitting probability by eight steps and the strong action bound; exact continuous-time resolvent solves verify the integrated path estimate, inverse form order and good-phase mixture identity at A=1,2,1024. The fixture is not the large-volume contour gas. Its excluded probability is not claimed small at A=1 or A=2.
 
 All 23 targeted tests, both mathematical Markdown gates and the exact finite sweep passed at candidate 925e3786284002837c5fe30fe85af4d510ad80c1, CHAD capture a64b7df55e2f4a49a16e7ea2b1d89861. No independent specialist attestation is supplied by the local replay.
+
+
+## 9. Neutral-state descent through replica disagreement components
+
+Internal analytical candidate; protected base 168ccb38bfcd50d0c0867aabe7740124583f838c. Section 8 has merged via PR #4279 (619ab90e2ccf674116955f2ec4f2d9952172af51). The SPS instrument is structural decomposition followed by enrichment, transformation and descent: enrich the conditional neutral Ising law by a second replica; identify its exact component-swap symmetry; descend the resulting variance bound to the physical rung energy. The new result controls every dependence on small replica disagreement components without a factor proportional to their number. It also exposes the precise missing large-component control. No new work package or certification.
+
+### 9.1 Conditional neutral model and block elimination
+
+For physical bits x,y define q=x+y-1 and h=x-y on each cell. Exactly one of q,h is nonzero, with magnitude one. The sum of aligned bonds in the two layers for adjacent cells i,j is $1+q_iq_j+h_ih_j$. Thus conditional on the entire charge field q, the neutral graph has vertex set $\{i:q_i=0\}$, the induced nearest-neighbor edges, and Ising weight proportional to $A^{\sum h_i h_j}$. The charge constraint is already satisfied; no further constraint on h is present. Rung exchanges flip a neutral sign, at actual heat-bath rates at least $1/(1+A^8)$. Global layer exchange negates h, leaving q and the target density Z unchanged. In particular the full physical resolvent of Z is even in h.
+
+For any square of side b, fix q and all neutral signs outside the square. For the conditional neutral law inside it, the inverse gap of the actual rung-flip generator is at most
+
+$$
+C_b=b^2(1+A^8)A^{4(b+1)}.
+$$
+
+Proof: connect each ordered pair of internal sign configurations by lexicographically flipping their differing sites, with at most b^2 steps. At a directed path edge, encode the ordered endpoint pair by the complementary hybrid of the processed and unprocessed signs. This encoding is injective for a fixed directed edge, since that edge identifies the cut position. Relative to the product of the two hybrid weights, the endpoint product differs only on internal edges crossing the lexicographic cut. Each costs at most a factor $A^4$, and there are at most b+1 crossing edges (holes only remove edges). Exterior field terms cancel in the product ratio. Summing the complementary hybrid probability, applying telescoping Cauchy-Schwarz along the path, and dividing by the rung rate lower bound gives the stated Poincare constant, in the convention with one half times the sum over directed jumps. This argument does not assume a uniform phase-restricted Gibbs gap.
+
+Tile disjoint b by b interiors separated by one-cell frozen strips, allowing an end remainder. Let K retain all q and the exterior h. Conditional Gibbs laws on interiors factorize. Tensorization and the block bound give, for every f,
+
+$$
+\|(1-K)f\|^2\le (C_b/n^2)\langle f,L f\rangle .
+$$
+
+Write $\gamma=n^2/C_b$. Define a quadratic effective energy on the range of K by $\mathcal E_K(u)=\min_{Kg=0}\langle u+g,L(u+g)\rangle$. The minimizing g exists uniquely because L is bounded below by gamma on the discarded space. In fact the preceding inequality applied to u+g gives $\gamma\|g\|^2\le\mathcal E_K(u)$. Use the variational characterization of the reciprocal normalized Laplace response as the minimum of $\mathcal E(w)+z\|w\|^2$ over $\langle Z,w\rangle=1$. The charge observable belongs to the range of K. The exact comparison, obtained by first dropping the discarded mass term for a lower bound and then lifting an effective minimizing u by its energy-minimizing g for an upper bound, is
+
+$$
+0\le D_n(z)-D_{K,n}(z)\le (z/\gamma)D_{K,n}(z)\le (z/\gamma)a_0 .
+$$
+
+Here the effective response uses the z-independent quadratic energy and the ordinary retained Hilbert norm, not the generator obtained by averaging instantaneous rates. Positivity and the trial u=Z bound its response by the bare rate a0. Choosing $b=\lfloor\log(n)/(16\log A)\rfloor$ for sufficiently large n proves vanishing error at fixed A, while the retained exterior occupies a vanishing fraction. This records and strengthens the previous unrecorded neutral-block argument. It does NOT permit discarding those exterior variables merely because their fraction vanishes.
+
+### 9.2 Exact enrichment: two conditional replicas
+
+For each q draw two independent neutral configurations h,h' with its conditional law. Keep the agreement sites and the connected components of the disagreement set in the neutral graph. On each disagreement component the two configurations are opposite pointwise. Exchanging their labels on a whole component preserves the product Gibbs weight: internal edge terms are exchanged, and on every edge from that component to an agreement site the pair contribution is zero both before and after. There are no edges between distinct disagreement components. The orbit under these exchanges consists of independent fair component labels, conditional on the orbit. This remains true for an induced graph with arbitrary holes and arbitrary q.
+
+Use global layer symmetry to align the second replica's total neutral magnetization sign with the first's (leave ties unchanged). The law of the aligned pair has density at most two relative to the original pair law. For any layer-even f, both f values and their difference are unchanged by this alignment. Define E to be the orbit-invariant event that more than half of the neutral sites are common agreement sites with one common sign. On E, every label configuration in the orbit has that same nonzero magnetization sign in both replicas. The aligned law restricted to E is exactly twice the unaligned pair law restricted to E: the two preimages differ by global negation of the second replica. Thus component labels are fair and independent even after this restriction. A pair with no neutral sites is treated separately; its conditional variance is zero.
+
+Here and below expectations include drawing q from the actual equilibrium. Let $p_*$ be the one-bilayer bad probability from section 8 with the stronger per-layer fill-area cap m/16, rather than m/4. The same exponential-moment proof applies: its bound on the coefficient of t is less than m/32 already at A=1024, so the conditional tail is at most $\exp[-m/(128b_{\rm contour})]$. Use contour cutoff $\lceil(\log n)^2\rceil$, yielding superpolynomially small $p_*$. On two such good bilayers, after alignment at most m/16 neutral signs in either replica oppose the common orientation, and at least 7m/8 cells are neutral (the charge sites are in the union of the two transformed minority sets). The agreement majority is then strictly larger than half the neutral count. Hence $\Pr_{\rm aligned}(E^c)\le2p_*$. This argument does not condition the entire pair on a non-orbit-invariant contour event.
+
+### 9.3 Compositional reconstruction: small-component control without volume loss
+
+Fix a block side b with $8\le b<n/4$. Call a disagreement component small if its torus graph diameter is at most $\lfloor b/4\rfloor$. Such a component fits inside a periodic coordinate rectangle of side lengths at most $2\lfloor b/4\rfloor+1$, by anchoring at any of its sites. For a uniformly translated tiling by disjoint b by b interiors with one-cell strips and end remainder, the probability that this rectangle fits wholly in one interior is at least 1/16 for all sufficiently large n with b=o(n). Indeed in each coordinate there are $\lfloor n/(b+1)\rfloor$ intervals and at least $b-2\lfloor b/4\rfloor$ allowed shifts per interval, giving probability at least 1/4 in each coordinate. All translations are modulo n. No independence of different components' containment is required.
+
+On each orbit expand the real function of fair component labels in the orthonormal Walsh characters, writing coefficients $\widehat f_S$ indexed by subsets S of component labels. Complementing all labels produces h'. The conditional half mean square difference between f(h) and f(h') is exactly $2\sum_{|S|\ {\rm odd}}\widehat f_S^2$. Partition these terms according to whether S touches at least one small component. For a tile B, let $V_B$ be the mean conditional variance over all labels of components wholly contained in B, keeping other labels fixed. By orthogonality this is the sum of squared Walsh coefficients whose subsets touch at least one such component. Averaging over translated tilings and summing over their interiors covers each coefficient involving a small component with weight at least 1/16 (select any one small member of S). Thus the sum of these coefficients is at most $16\mathbb E_{\rm shift}\sum_B V_B$ on every orbit. There is no multiplier equal to the total number of components or sites.
+
+For the original unaligned Gibbs pair, resampling the contained labels in B uniformly preserves both replica marginals and leaves the first replica unchanged outside B. Consequently
+
+$$
+\mathbb E V_B=\tfrac12\mathbb E(f(h)-f(\widetilde h))^2
+\le 2\mathbb E\,\mathrm{Var}(f\mid q,h_{B^c}).
+$$
+
+The inequality follows by subtracting the common conditional mean from both values and using the equal marginals; no independence of h and its updated value is required. On E the aligned pair law is twice the original, so the integrated small-coefficient sum is bounded by $64 C_b\langle f,Lf\rangle/n^2$, after the block Poincare inequalities and summation over disjoint rung sets. Define the explicit nonnegative residual
+
+$$
+\mathcal W_b(f)=
+2\mathbb E_{\rm aligned}\left[
+\mathbf1_E\sum_{\substack{|S|\ {\rm odd}\\S\ {\rm contains\ only\ large\ components}}}
+\widehat f_S^2\right].
+$$
+
+The conditional variance identity for independent replicas, alignment invariance of f, and Cauchy-Schwarz on the bad E event now prove
+
+$$
+\boxed{
+0\le \mathbb E\,\mathrm{Var}(f\mid q)-\mathcal W_b(f)
+\le 128 C_b\,\langle f,L f\rangle/n^2
++2\|f\|_4^2\sqrt{2p_*}.
+}
+$$
+
+The fourth-moment factor uses $(a-b)^4\le8(a^4+b^4)$ and the unchanged marginal f values after alignment. This comparison is for the actual physical equilibrium, not for a product of charge fields or a model with its interactions suppressed.
+
+For the full normalized density resolvent $f=(L+z)^{-1}Z$, its energy is at most $1/z$, and $\|f\|_4\le\|Z\|_4/z$ by Markov semigroup contraction and the Laplace representation. It is layer-even. With the preceding logarithmic b, the right side tends to zero. Thus all nonvanishing hidden-neutral conditional variance of the actual transport resolvent is carried by odd Walsh dependencies involving only large replica disagreement components. This is a necessary witness localization, not a bound for the remaining W or a proof that a witness exists.
+
+### 9.4 Physical disagreement geometry and a quantitative obstruction to the crude proof
+
+The probability of a large disagreement component can also be bounded without assuming independence between replicas after integrating out q. Work on two good bilayers of section 9.2 after alignment. At every neutral disagreement site exactly one replica has a minority neutral sign; in that replica the site belongs to a minority fill of its first transformed layer (both transformed bits are minority there). A path in a disagreement component is therefore covered by a chain of short fills in the two replicas, successive fills intersecting or having nearest-neighbor sites. Choose a simple chain of distinct colored polymer occurrences connecting its endpoints.
+
+For a prescribed collection of polymers of total length L_1 in replica one and L_2 in replica two, the probability of the joint event with the short-contour condition is at most $C_A A^{-(L_1+L_2)/2}$ in the original pair law, using the minimum of the two marginal bounds, then their geometric mean. Each marginal bound is the WP57 canonical transfer constant times the hard-core deletion bound for a compatible family. In the aligned law multiply by at most two. This is not a product independence claim for the conditional replicas.
+
+Here are explicit chain counts that avoid the much looser path constant of WP57. For a planar short polymer of length l its fill area is at most $a_l=l^2/16$ and diameter at most l/2-2: each nonempty row or column of the planar fill contributes at least two boundary edges in its direction. At length 4 there is one polymer covering a specified site, with area one; at length 6 there are four, with area two. For l>=8 there are at most $N_l=a_l\,4\,3^{l-1}$ polymers whose fill covers a specified site. Indeed encode each translation class by its Euler tour starting at a canonical extremal vertex in the planar lift (at most four first and three subsequent choices); translate a filled site of that representative to the specified site. The fill and the edge set determine each other, and the count can overcount. Each next chain member can be anchored at one of at most five times the preceding fill area sites and chosen in either replica. Define $N_4=1,N_6=4,a_4=1,a_6=2$ and
+
+$$
+W=10\sum_{l\ge4}N_l a_l\,8^{-l}<1/4
+$$
+
+with zero terms for l=5,7 (and overcounting odd l>=8 is harmless). For l>=8 the summand before the factor ten is $l^4(3/8)^l/192$; the successive ratio is at most $(9/8)^4(3/8)< 0.601$. Bounding this tail by its first term divided by one minus that ratio, and adding lengths 4,6, gives the claimed inequality. The sum of the tilted chain weights $8^{-L}$ over all simple colored chains rooted at a specified site is at most $(W/5)/(1-W)$: each subsequent member costs at most W after retaining an area factor for the preceding member, and the first costs at most W/5. No probability estimate is applied to repeated occurrences.
+
+If endpoint distance is at least d, the total chain length L is at least 2d: the sum of fill diameters plus at most one nearest-neighbor step between successive fills is at most L/2. In the actual inclusion bound replace $A^{-L/2}$ by $8^{-L}(8/\sqrt A)^L$. Union bound over at most n^2 possible root sites and the chain sum, and add the probability of a bad bilayer. Thus for each fixed A>=1024,
+
+$$
+\Pr_{\rm aligned}(\exists\text{ disagreement component of diameter }\ge d)
+\le \min\{1,2p_*+C_A n^2(64/A)^d\}.
+$$
+
+This controls conditional-replica geometry under the true joint physical distribution. In particular diameters are logarithmic with high probability (at a sufficiently large proportionality constant). It does not imply a uniform conditional-in-q estimate; q is sampled from its actual equilibrium.
+
+On the event that there is no large component, W is zero. On other orbits it is at most twice the orbit mean of f^2, by orthogonality. Therefore, with $d=\lfloor b/4\rfloor+1$,
+
+$$
+\mathcal W_b(f)\le2\|f\|_4^2
+\min\{1,2p_*+C_A n^2(64/A)^d\}^{1/2}.
+$$
+
+The combination exposes a real scale incompatibility in the elementary proof. To make the first energy error vanish using the lexicographic block estimate requires roughly $4b\log A<2\log n$. To make this union-bound tail vanish requires roughly $(b/4)\log(A/64)>2\log n$. No choice of b satisfies both sufficient inequalities, even for very large fixed A. This is a failure of this crude comparison route, NOT a counterexample to charge-only reduction. One cannot compose block equilibrations merely from the local gap and the small fraction of retained boundary sites. The precise next target is to bound the large-component Walsh residual in section 9.3 using physical rung paths or weighted component conductances, without paying a worst-block energy barrier AND a global union bound. Alternatively exhibit a bounded-energy physical resolvent witness with nonvanishing residual. Even a successful neutral elimination would still leave collective charge transport to analyze.
+
+The SPS contribution is the exact compatibility relation revealed by replica enrichment, the uniform small-component descent, and the quantitatively localized failure of the present large-component estimate. No claim of complete neutral-state elimination, fixed-A diffusion, Markov charge closure or independent certification.
