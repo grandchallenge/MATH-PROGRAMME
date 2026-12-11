@@ -1,0 +1,544 @@
+{
+  "beneficial": 25084,
+  "by_mismatch": {
+    "0.0": {
+      "methods": {
+        "compact_monitor": {
+          "admit": 4525,
+          "payload": 13386416,
+          "reject": 14068,
+          "resolved": 18593
+        },
+        "directional_monitor": {
+          "admit": 4536,
+          "payload": 11692480,
+          "reject": 15108,
+          "resolved": 19644
+        },
+        "full_reconstruct": {
+          "admit": 5497,
+          "payload": 13570912,
+          "reject": 18275,
+          "resolved": 23772
+        },
+        "gated": {
+          "admit": 6147,
+          "payload": 11813120,
+          "reject": 18225,
+          "resolved": 24372
+        },
+        "innovation_patch": {
+          "admit": 6150,
+          "payload": 6678144,
+          "reject": 18284,
+          "resolved": 24434
+        },
+        "local_cs": {
+          "admit": 6176,
+          "payload": 31198784,
+          "reject": 0,
+          "resolved": 6176
+        },
+        "local_then_monitor": {
+          "admit": 6204,
+          "payload": 8528304,
+          "reject": 15108,
+          "resolved": 21312
+        },
+        "local_then_patch": {
+          "admit": 6256,
+          "payload": 4672960,
+          "reject": 18284,
+          "resolved": 24540
+        }
+      },
+      "pairs": 24576,
+      "sample_ranks": {
+        "0": 6,
+        "2": 6,
+        "6": 6,
+        "8": 6
+      }
+    },
+    "0.005": {
+      "methods": {
+        "compact_monitor": {
+          "admit": 4525,
+          "payload": 13386416,
+          "reject": 14068,
+          "resolved": 18593
+        },
+        "directional_monitor": {
+          "admit": 4536,
+          "payload": 11692480,
+          "reject": 15108,
+          "resolved": 19644
+        },
+        "full_reconstruct": {
+          "admit": 5497,
+          "payload": 13570912,
+          "reject": 18275,
+          "resolved": 23772
+        },
+        "gated": {
+          "admit": 4745,
+          "payload": 13791696,
+          "reject": 17719,
+          "resolved": 22464
+        },
+        "innovation_patch": {
+          "admit": 4745,
+          "payload": 8655312,
+          "reject": 17719,
+          "resolved": 22464
+        },
+        "local_cs": {
+          "admit": 6176,
+          "payload": 31198784,
+          "reject": 0,
+          "resolved": 6176
+        },
+        "local_then_monitor": {
+          "admit": 6204,
+          "payload": 8528304,
+          "reject": 15108,
+          "resolved": 21312
+        },
+        "local_then_patch": {
+          "admit": 6229,
+          "payload": 5167664,
+          "reject": 17836,
+          "resolved": 24065
+        }
+      },
+      "pairs": 24576,
+      "sample_ranks": {
+        "0": 10,
+        "1": 9,
+        "2": 2,
+        "3": 2,
+        "4": 1
+      }
+    },
+    "0.025": {
+      "methods": {
+        "compact_monitor": {
+          "admit": 4525,
+          "payload": 13386416,
+          "reject": 14068,
+          "resolved": 18593
+        },
+        "directional_monitor": {
+          "admit": 4536,
+          "payload": 11692480,
+          "reject": 15108,
+          "resolved": 19644
+        },
+        "full_reconstruct": {
+          "admit": 5497,
+          "payload": 13570912,
+          "reject": 18275,
+          "resolved": 23772
+        },
+        "gated": {
+          "admit": 4650,
+          "payload": 17509600,
+          "reject": 15113,
+          "resolved": 19763
+        },
+        "innovation_patch": {
+          "admit": 4601,
+          "payload": 13945072,
+          "reject": 14447,
+          "resolved": 19048
+        },
+        "local_cs": {
+          "admit": 6176,
+          "payload": 31198784,
+          "reject": 0,
+          "resolved": 6176
+        },
+        "local_then_monitor": {
+          "admit": 6204,
+          "payload": 8528304,
+          "reject": 15108,
+          "resolved": 21312
+        },
+        "local_then_patch": {
+          "admit": 6204,
+          "payload": 7591808,
+          "reject": 16141,
+          "resolved": 22345
+        }
+      },
+      "pairs": 24576,
+      "sample_ranks": {
+        "0": 19,
+        "1": 5
+      }
+    },
+    "0.1": {
+      "methods": {
+        "compact_monitor": {
+          "admit": 4525,
+          "payload": 13386416,
+          "reject": 14068,
+          "resolved": 18593
+        },
+        "directional_monitor": {
+          "admit": 4536,
+          "payload": 11692480,
+          "reject": 15108,
+          "resolved": 19644
+        },
+        "full_reconstruct": {
+          "admit": 5497,
+          "payload": 13570912,
+          "reject": 18275,
+          "resolved": 23772
+        },
+        "gated": {
+          "admit": 4429,
+          "payload": 18439536,
+          "reject": 14096,
+          "resolved": 18525
+        },
+        "innovation_patch": {
+          "admit": 4441,
+          "payload": 15184832,
+          "reject": 13197,
+          "resolved": 17638
+        },
+        "local_cs": {
+          "admit": 6176,
+          "payload": 31198784,
+          "reject": 0,
+          "resolved": 6176
+        },
+        "local_then_monitor": {
+          "admit": 6204,
+          "payload": 8528304,
+          "reject": 15108,
+          "resolved": 21312
+        },
+        "local_then_patch": {
+          "admit": 6204,
+          "payload": 8449008,
+          "reject": 15192,
+          "resolved": 21396
+        }
+      },
+      "pairs": 24576,
+      "sample_ranks": {
+        "0": 24
+      }
+    }
+  },
+  "by_mode": {
+    "diffuse_reactance": {
+      "innovation_ranks": [
+        54,
+        117
+      ],
+      "methods": {
+        "compact_monitor": {
+          "admit": 4592,
+          "payload": 13752960,
+          "reject": 13696,
+          "resolved": 18288
+        },
+        "directional_monitor": {
+          "admit": 4624,
+          "payload": 12350720,
+          "reject": 14588,
+          "resolved": 19212
+        },
+        "full_reconstruct": {
+          "admit": 6132,
+          "payload": 12897504,
+          "reject": 17940,
+          "resolved": 24072
+        },
+        "gated": {
+          "admit": 5227,
+          "payload": 16177376,
+          "reject": 15947,
+          "resolved": 21174
+        },
+        "innovation_patch": {
+          "admit": 5182,
+          "payload": 12049280,
+          "reject": 15592,
+          "resolved": 20774
+        },
+        "local_cs": {
+          "admit": 6244,
+          "payload": 31012288,
+          "reject": 0,
+          "resolved": 6244
+        },
+        "local_then_monitor": {
+          "admit": 6356,
+          "payload": 9312896,
+          "reject": 14588,
+          "resolved": 20944
+        },
+        "local_then_patch": {
+          "admit": 6433,
+          "payload": 7136944,
+          "reject": 16461,
+          "resolved": 22894
+        }
+      },
+      "pairs": 24576
+    },
+    "null": {
+      "innovation_ranks": [
+        0
+      ],
+      "methods": {
+        "compact_monitor": {
+          "admit": 4864,
+          "payload": 10424704,
+          "reject": 15796,
+          "resolved": 20660
+        },
+        "directional_monitor": {
+          "admit": 4876,
+          "payload": 7566464,
+          "reject": 17800,
+          "resolved": 22676
+        },
+        "full_reconstruct": {
+          "admit": 5288,
+          "payload": 14110816,
+          "reject": 18128,
+          "resolved": 23416
+        },
+        "gated": {
+          "admit": 5252,
+          "payload": 13499776,
+          "reject": 16842,
+          "resolved": 22094
+        },
+        "innovation_patch": {
+          "admit": 5244,
+          "payload": 9497520,
+          "reject": 16355,
+          "resolved": 21599
+        },
+        "local_cs": {
+          "admit": 6416,
+          "payload": 30768384,
+          "reject": 0,
+          "resolved": 6416
+        },
+        "local_then_monitor": {
+          "admit": 6416,
+          "payload": 4510400,
+          "reject": 17800,
+          "resolved": 24216
+        },
+        "local_then_patch": {
+          "admit": 6416,
+          "payload": 4359376,
+          "reject": 17906,
+          "resolved": 24322
+        }
+      },
+      "pairs": 24576
+    },
+    "single_outage": {
+      "innovation_ranks": [
+        2
+      ],
+      "methods": {
+        "compact_monitor": {
+          "admit": 4324,
+          "payload": 13222400,
+          "reject": 14816,
+          "resolved": 19140
+        },
+        "directional_monitor": {
+          "admit": 4324,
+          "payload": 11138496,
+          "reject": 15876,
+          "resolved": 20200
+        },
+        "full_reconstruct": {
+          "admit": 5040,
+          "payload": 13942816,
+          "reject": 18628,
+          "resolved": 23668
+        },
+        "gated": {
+          "admit": 4731,
+          "payload": 15192016,
+          "reject": 16695,
+          "resolved": 21426
+        },
+        "innovation_patch": {
+          "admit": 4694,
+          "payload": 10669184,
+          "reject": 16335,
+          "resolved": 21029
+        },
+        "local_cs": {
+          "admit": 5908,
+          "payload": 31713856,
+          "reject": 0,
+          "resolved": 5908
+        },
+        "local_then_monitor": {
+          "admit": 5908,
+          "payload": 7962624,
+          "reject": 15876,
+          "resolved": 21784
+        },
+        "local_then_patch": {
+          "admit": 5908,
+          "payload": 6222848,
+          "reject": 17255,
+          "resolved": 23163
+        }
+      },
+      "pairs": 24576
+    },
+    "triple_outage": {
+      "innovation_ranks": [
+        6
+      ],
+      "methods": {
+        "compact_monitor": {
+          "admit": 4320,
+          "payload": 16145600,
+          "reject": 11964,
+          "resolved": 16284
+        },
+        "directional_monitor": {
+          "admit": 4320,
+          "payload": 15714240,
+          "reject": 12168,
+          "resolved": 16488
+        },
+        "full_reconstruct": {
+          "admit": 5528,
+          "payload": 13332512,
+          "reject": 18404,
+          "resolved": 23932
+        },
+        "gated": {
+          "admit": 4761,
+          "payload": 16684784,
+          "reject": 15669,
+          "resolved": 20430
+        },
+        "innovation_patch": {
+          "admit": 4817,
+          "payload": 12247376,
+          "reject": 15365,
+          "resolved": 20182
+        },
+        "local_cs": {
+          "admit": 6136,
+          "payload": 31300608,
+          "reject": 0,
+          "resolved": 6136
+        },
+        "local_then_monitor": {
+          "admit": 6136,
+          "payload": 12327296,
+          "reject": 12168,
+          "resolved": 18304
+        },
+        "local_then_patch": {
+          "admit": 6136,
+          "payload": 8162272,
+          "reject": 15831,
+          "resolved": 21967
+        }
+      },
+      "pairs": 24576
+    }
+  },
+  "calibration_coverage_budget": 0.05,
+  "calibration_pairs": 12288,
+  "cells": 96,
+  "gate_choices": {
+    "compact_monitor": 42,
+    "direct": 1,
+    "innovation_patch": 53
+  },
+  "harmful": 73220,
+  "norm_events": 480,
+  "norm_failure_budget": 0.01,
+  "raw_bytes": 164364288,
+  "scope": "Pinned PGLib topology-derived changes, constructed independent locally beneficial proposals, exact-real conditional bounds evaluated in float64, not operational",
+  "summary": {
+    "compact_monitor": {
+      "admit": 18100,
+      "payload": 53545664,
+      "reject": 56272,
+      "resolved": 74372,
+      "violations": 0,
+      "wrong": 0
+    },
+    "directional_monitor": {
+      "admit": 18144,
+      "payload": 46769920,
+      "reject": 60432,
+      "resolved": 78576,
+      "violations": 0,
+      "wrong": 0
+    },
+    "full_reconstruct": {
+      "admit": 21988,
+      "payload": 54283648,
+      "reject": 73100,
+      "resolved": 95088,
+      "violations": 0,
+      "wrong": 0
+    },
+    "gated": {
+      "admit": 19971,
+      "payload": 61553952,
+      "reject": 65153,
+      "resolved": 85124,
+      "violations": 0,
+      "wrong": 0
+    },
+    "innovation_patch": {
+      "admit": 19937,
+      "payload": 44463360,
+      "reject": 63647,
+      "resolved": 83584,
+      "violations": 0,
+      "wrong": 0
+    },
+    "local_cs": {
+      "admit": 24704,
+      "payload": 124795136,
+      "reject": 0,
+      "resolved": 24704,
+      "violations": 0,
+      "wrong": 0
+    },
+    "local_then_monitor": {
+      "admit": 24816,
+      "payload": 34113216,
+      "reject": 60432,
+      "resolved": 85248,
+      "violations": 0,
+      "wrong": 0
+    },
+    "local_then_patch": {
+      "admit": 24893,
+      "payload": 25881440,
+      "reject": 67453,
+      "resolved": 92346,
+      "violations": 0,
+      "wrong": 0
+    }
+  },
+  "test_pairs": 98304
+}

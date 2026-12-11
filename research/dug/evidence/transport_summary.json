@@ -1,0 +1,79 @@
+{
+  "cost_boundary": "Illustrative FP64 payload; reference and line dictionary supplied; replicated transport avoids central basis payload only if all parties compute agreed bases; core constructed locally, no fresh matvecs except dense comparator; no framing, latency, offset, output, setup or compute costs",
+  "raw_vector_bytes": 95846400,
+  "scope": "Known complete sparse line-weight events on pinned DC quadratic sensitivities; constructed proposals, float64 diagnostic; not unknown coupling or operational validation",
+  "summary": {
+    "exact_augmented": {
+      "admitted": 35918,
+      "bound_violations": 0,
+      "central_basis_bytes": 0,
+      "event_bytes": 4104,
+      "false_admissions": 0,
+      "final_survivors": 1433,
+      "initial_admits": 1440,
+      "signature_bytes": 14450688
+    },
+    "fixed_dense": {
+      "admitted": 35847,
+      "bound_violations": 0,
+      "central_basis_bytes": 0,
+      "event_bytes": 4104,
+      "false_admissions": 0,
+      "final_survivors": 1424,
+      "initial_admits": 1440,
+      "signature_bytes": 8294400
+    },
+    "fixed_events": {
+      "admitted": 34815,
+      "bound_violations": 0,
+      "central_basis_bytes": 0,
+      "event_bytes": 4104,
+      "false_admissions": 0,
+      "final_survivors": 1322,
+      "initial_admits": 1440,
+      "signature_bytes": 8294400
+    },
+    "fixed_signed": {
+      "admitted": 35825,
+      "bound_violations": 0,
+      "central_basis_bytes": 0,
+      "event_bytes": 4104,
+      "false_admissions": 0,
+      "final_survivors": 1420,
+      "initial_admits": 1440,
+      "signature_bytes": 8294400
+    },
+    "transport12": {
+      "admitted": 35917,
+      "bound_violations": 0,
+      "central_basis_bytes": 8226240,
+      "event_bytes": 4104,
+      "false_admissions": 0,
+      "final_survivors": 1433,
+      "initial_admits": 1440,
+      "signature_bytes": 12214272
+    },
+    "transport16": {
+      "admitted": 35918,
+      "bound_violations": 0,
+      "central_basis_bytes": 9440112,
+      "event_bytes": 4104,
+      "false_admissions": 0,
+      "final_survivors": 1433,
+      "initial_admits": 1440,
+      "signature_bytes": 13701120
+    },
+    "transport8": {
+      "admitted": 35917,
+      "bound_violations": 0,
+      "central_basis_bytes": 5778432,
+      "event_bytes": 4104,
+      "false_admissions": 0,
+      "final_survivors": 1433,
+      "initial_admits": 1440,
+      "signature_bytes": 9216000
+    }
+  },
+  "total_proposals": 57600,
+  "true_beneficial": 43125
+}
