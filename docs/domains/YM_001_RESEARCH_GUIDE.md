@@ -1170,6 +1170,76 @@ Every interval of positive energies approaching zero has spectral weight. The co
 
 **Trust quartet:** analytic source differentiation, contact and spectral factorization, compact Haar Laplace limit and free scalar continuum kernel; 96 exact finite source/susceptibility checks, three incidence controls, exact rational compact field checks, 64 Fourier projection and 36 temporal resolvent checks replayed on the candidate; actual SU(2) low-energy vacuum susceptibility, phase transfer and dense physical contraction open; independent verification required. No new ensemble sampling.
 
+## Non-Abelian vacuum susceptibility and uniform stationary curvature moments (December 11, 2026)
+
+!!! info "Result status: uniform stationary moment estimates and actual vacuum source response"
+    **Proved:** removal of the logarithmic loss in stationary bare curvature moments; nonzero normalized commutator expectation; integrated ground-state susceptibility under a curvature source; pointwise extensive susceptibility lower bound at the original Wilson vacuum for sparse probes. **Not proved:** physical renormalization, finite-energy retention, nonperturbative enhancement over a multicolor Gaussian field, phase correspondence or mass gap. [Protected derivation](https://github.com/grandchallenge/MATHSOLVE/blob/d29a6457dcb52f9ad9b47a124dff90a91bf4de42/work_packages/YM_D003_WILSON_VACUUM_ORIENTATION_SOURCE.md).
+
+### Sharper stationary measure control
+
+At spatial site count $N$ use the exact unnormalized stationary Wilson transfer, with largest eigenvalue $\lambda_\beta$. Its electric norm bounds it above, and a normalized product-ball trial vector bounds it below. Both estimates have the same bare logarithmic pressure term:
+
+$$
+-\tfrac92\log\beta-26\le N^{-1}\log\lambda_\beta
+\le-\tfrac92\log\beta+5.
+$$
+
+On a rectangular dyadic periodic torus, disseminate a large plaquette deficit by the site-reflection chessboard inequality. Splitting the Wilson weight into two equal halves retains a partition ratio at $\beta/2$ and $\beta$. In the stationary time limit its volume-normalized logarithm is bounded by 35 from the pressure estimate. Hence for $\beta\ge2$ on dyadic spatial tori,
+
+$$
+\Pr_\beta(d_p\ge\delta)\le e^{35}e^{-\beta\delta/8},
+\qquad
+\mathbb E_\beta d_p^k\le e^{35}k!(8/\beta)^k.
+$$
+
+These nonsharp constants are uniform over spatial volume. The logarithmic losses in the earlier bare-moment bounds are removed in the stationary chart. This is not physical smoothness or clustering.
+
+### A source sensitive to noncommuting curvature
+
+For two based plaquette quaternions $P,Q$ with imaginary parts $\mathbf p,\mathbf q$, define $J=1-\mathrm{Re}(PQP^{-1}Q^{-1})=2|\mathbf p\times\mathbf q|^2$. It is identically zero for Abelian gauge groups. Let $V_\beta=\beta^2\sum_x J(P_{12}(x),P_{13}(x))$. Conditional on all spacetime links except two selected links belonging to distinct plaquettes, their actual tilted Haar laws factorize. Their raw second moments dominate $I/(224\beta)$. The cross-product identity gives
+
+$$
+c_J=\frac3{12544}\le N^{-1}\mathbb E_\beta V_\beta\le C_J=1024e^{35}.
+$$
+
+Deform the exact physical transfer by positive multipliers $e^{-\eta V_\beta/2}$ on both spatial boundaries. Only zero source strength is the original Wilson law. With ground state $\psi_\eta$, define centered source $f_\eta=V_\beta-\mathbb E_\eta V_\beta$, vacuum derivative $v_\eta=\partial_\eta\log\psi_\eta$, and normalized pressure $p=N^{-1}\log\lambda_\eta$. Then
+
+$$
+(I-K_\eta)v_\eta=-\tfrac12(I+K_\eta)f_\eta,
+\qquad
+Np''(\eta)=\langle f_\eta,(I+K_\eta)(I-K_\eta)^{-1}f_\eta\rangle .
+$$
+
+The corresponding fidelity susceptibility is $\chi=\|v_\eta\|^2=\|\partial_\eta\psi_\eta\|_{\rm Haar}^2$, the usual ground-state response metric. A product-ball estimate with radius decreased by $(1+\eta)^{-1/4}$ bounds the pressure loss by $31+(9/4)\log(1+\eta)$. Convexity then bounds the normalized mean source at $\eta=10^6$ by less than $c_J/2$. Since $4\chi\ge Np''$,
+
+$$
+N^{-1}\int_0^{10^6}\chi(\eta)\,d\eta\ge c_J/8.
+$$
+
+This is a quantitative integrated response of the actual deformed ground states. It is not an endpoint fidelity distance or a physical transition scale.
+
+For a pointwise result at zero source, restrict the sum to sites with coordinates divisible by four. Each of the $N/64$ probes has two independent hidden links, and the selected pairs for different probes share no plaquettes. Conditional on the second quaternion, the commutator deficit is a rank-two quadratic form of the first. Its compression to the three-dimensional tangent space has eigenvalues including zero and $2|\mathbf q|^2$. Uniform sphere fourth moments bound the conditional variance from below. Thus the fidelity susceptibility of this sparse source at the original Wilson vacuum satisfies
+
+$$
+\frac{\chi_{\rm sparse}(0)}N\ge\frac1{960}(3/224)^4>0.
+$$
+
+The Abelian commutator source has zero response. The result does not establish a nonperturbative distinction from a Gaussian field with several color components.
+
+### The physical energy test
+
+For any bounded gauge-invariant spatial source, the exact vacuum response multiplier in physical energy $E$ is
+
+$$
+d\mu_v(E)=\tfrac14\coth^2(aE/2)d\mu_f(E),
+\qquad
+Np''=4\int\tanh(aE/2)d\mu_v(E).
+$$
+
+For the dense bare source the integrated low-energy source weight per lattice site over the auxiliary interval is bounded above by $C_J\tanh(aM/2)$ for energies at most $M$. This tends to zero at fixed physical $M$ but is only an interval-averaged statement in the specified bare normalization, not a pointwise result or an estimate in physical-volume normalization. The full fidelity lower bound can reside entirely at cutoff energies. The next test must use a spatially resolved source with justified physical normalization and examine its vacuum susceptibility after a fixed positive physical-time filter. Trace-anomaly identification also requires the actual running coefficient and renormalized separated operators; it does not follow from the bare commutator source.
+
+**Trust quartet:** analytic uniform stationary moment and conditional variance bounds, exact vacuum source and pressure formulas; 96 rational susceptibility identities, 288 energy-band comparisons, 16 finite numerical eigenpair checks, three sparse incidence checks, 48 rational tangent variance bounds and 32 positive-matrix orientation checks replayed on the candidate; physical-energy response, continuum normalization, phase transfer and dense-domain coercivity open; independent verification required. No new ensemble simulation.
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane now targets actual low-energy vacuum coupling susceptibility and physical contraction for spatially resolved gauge-invariant observables, with a specifically non-Abelian quantitative estimate. Positive microscopic force orientation is insufficient, as demonstrated by the compact Abelian massless trajectory. Normalization, phase correspondence and full dense-domain gap remain open.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane has sharper stationary local curvature control and a bare non-Abelian vacuum source sensitivity theorem. Now construct a physically resolved source and control its actual finite-energy vacuum susceptibility with justified continuum normalization. Neither bare fidelity nor commutator fluctuations alone identify a nonperturbative mass mechanism. Full dense-domain coercivity and phase correspondence remain open.
