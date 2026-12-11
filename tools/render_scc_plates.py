@@ -796,3 +796,26 @@ p += [txt(380,431,"11 < 14",30,INK,"middle",weight="700"),
       txt(28,545,"Ten-gate feasibility remains open.",17,MUTED)]
 write("48-feedback-support-dimension","48","Essential dimension obstruction",575,
       "Four gate positions give at most eight source slopes and three readout slopes. The resulting eleven-dimensional common space cannot contain the target's fourteen-dimensional leading symbol.",p)
+
+# XLIX: support and saturation force a common polar conflict.
+p=[txt(28,78,"Extensive support limits spectral coverage",25,serif=True),
+   txt(28,107,"At least six varying positions; at most five low flags.",17,MUTED)]
+for i in range(8):
+    p.append(rect(32+87*i,132,77,32,TEAL if i<5 else PALE,TEAL if i<5 else MUTED,3))
+p += [txt(28,191,"Eight cells at kernel dimension four: insufficient packets.",18,INK),
+      line(24,210,736,210),txt(28,242,"Kernel dimension three: four saturated packets",21,INK,serif=True)]
+for i,(name,desc) in enumerate([("Singleton i","Phase agrees"),("Singleton j","Phase agrees"),
+                                ("Required edge","Must vanish"),("Other edge","Required")]):
+    x=28+178*i
+    p += [rect(x,263,166,75,WARM if i==2 else PALE,GOLD if i==2 else TEAL,5),
+          txt(x+83,290,name,17,INK,"middle",weight="700"),
+          txt(x+83,315,desc,16,MUTED,"middle")]
+p += [line(111,339,111,369,TEAL,2),line(289,339,289,369,TEAL,2),line(111,369,289,369,TEAL,2),
+      rect(58,385,285,58,PALE,TEAL,4),txt(200,409,"One common polar direction",18,INK,"middle"),
+      txt(200,430,"Annihilates singleton difference",15,MUTED,"middle"),
+      line(344,414,467,414,TEAL,2),line(467,414,467,340,TEAL,2,True),
+      line(24,465,736,465),txt(28,502,"1,056 saturated extensions; zero survive.",23,INK,serif=True),
+      txt(28,530,"Rank three now requires kernel dimension one or two.",17,MUTED),
+      txt(28,558,"Numerical gate interval remains [10, 16].",17,MUTED)]
+write("49-affine-support-polar-conflict","49","Support and shared polar conflict",588,
+      "Six varying positions allow at most five low flags. At kernel dimension three, saturated singleton phase agreement on one common direction annihilates a required edge; all remaining envelopes are excluded by this or the primal unit condition.",p)

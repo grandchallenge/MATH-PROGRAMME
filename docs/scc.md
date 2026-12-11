@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 32 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 33 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -2841,6 +2841,41 @@ The [protected proof](https://github.com/grandchallenge/MATHSOLVE/blob/078eea758
 
 **Reader's reconstruction:** why can repeated use of the same feedback feature not add a separate affine coefficient to the final readout? Why does the quadratic remainder not affect the quartic essential dimension?
 
+## VII-AL. Extensive support limits low-weight spectral flags
+
+At rank three, the switched-bent target requires at least six feedback-support positions. Its eight affine flag labels are distinct, and each varying coordinate is one on exactly four labels. If six labels had weight at most two, the sum of their weights would be at most twelve. Each varying coordinate contributes at least two ones to those six, so the sum is at least twelve. Equality would force both omitted labels to be one on every varying position, making them identical. This is impossible.
+
+Thus at most five flags contribute modulo eight. The common frequency quotient has $2^{k-1}$ cells when the feedback rank is three and the common kernel dimension is $k$. At $k=4$, five packets cannot cover eight cells.
+
+### The three-dimensional common kernel
+
+At $k=3$ each of four cells needs two units of residue mass. The exact census first keeps affine flag families with at least six varying positions, using three independent row coordinates and a common column information set. The latest nonzero feedback row forces at least one selected column coordinate to lie outside the feedback support. These constraints leave 7,916 cell-mass extensions, reducing to 85 retained incidence patterns.
+
+For each pattern enumerate a common column span at every low-flag endpoint and an aggregate span outside those endpoints. The actual endpoint dependency graph must be acyclic. A rank-one pair cannot lose feedback rank when deleted, by the hereditary quartic obstruction. Each flag must be attainable from the column span outside its inactive pairs; this condition uses one common affine offset.
+
+For a singleton the deletion loss may be zero or one. A two-dimensional fibre can have a nondegenerate polar phase and contribute modulo eight, so it must not be omitted. For a contributing edge, the common kernel must project injectively onto its four raw coordinates. Its deletion loss is at most one.
+
+Of 135,894 common span tuples, 1,056 extensions survive. All require two singleton and two edge packets, one saturated packet per cell.
+
+### Two incompatible demands on the same history
+
+In 864 extensions the four flags are two singletons and the edges joining their respective positions to a common third position. Their difference gives a unit flag at that third position. The predecessor primal theorem requires rank two there and deletion loss zero. Every extension violates at least one of those requirements.
+
+In the remaining 192 extensions, the two singleton positions have zero feedback-column spans and their packets must fill their cells. Each singleton then has a one-dimensional projection fibre, and phase agreement implies that its kernel generator is symplectically dual to a row of the same feedback matrix. Both generators vanish on both singleton positions; they must coincide. Subtracting the two agreement equations shows that the common row annihilates the difference of the singleton flags.
+
+But one required edge has both operand-column spans contained in that very line. The shared kernel generator vanishes on both of its pairs, so the edge sums an even number of signs per fibre and disappears modulo eight. Its cell cannot receive its required mass.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/49-affine-support-polar-conflict.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/49-affine-support-polar-conflict.svg" alt="At least six varying coordinates permit at most five low flags. Four kernel dimensions need eight cells, so fail. At three kernel dimensions, two saturated singleton packets force a common polar direction which makes a required edge vanish."></a>
+  <figcaption><strong>Plate XLIX.</strong> Saturation of two spectral cells destroys the required contribution in another.</figcaption>
+</figure>
+
+Together with the preceding zero-present exclusion, rank three at ten gates now requires zero absent, six to nine feedback-support positions, and common kernel dimension one or two. Ranks four and five remain open. The numerical interval remains $10\leq C_\times(F)\leq16$.
+
+The [protected proof](https://github.com/grandchallenge/MATHSOLVE/blob/9b36fac2103276f4df64503efe53492e69b556f7/research/SCC-001/RANK_THREE_AFFINE_SUPPORT.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/9b36fac2103276f4df64503efe53492e69b556f7/research/SCC-001/rank_three_affine_support_replay.cpp) record the full census and its symbolic exclusions. These are necessary envelopes, not circuit counts, and the result is author-derived rather than independently certified.
+
+**Reader's reconstruction:** why does the six-label equality case identify the two omitted labels? Why do the two singleton phase equations refer to one common kernel direction rather than two freely chosen directions?
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -2887,6 +2922,7 @@ The [protected proof](https://github.com/grandchallenge/MATHSOLVE/blob/078eea758
 | Spectral pair loss and primal normal form | Author proof; exact regression | Rank-three zero-present unit sector excluded by hereditary quartic factor |
 | Rank-three shared flag cliques | Author proof; exact envelope census | Zero present requires a four-vertex even-parity space and kernel dimension two or three |
 | Shared feedback support dimension | Author proof; exact regression | Rank-three zero-present sector excluded; leading essential dimension at most twice support plus rank |
+| Affine support and common singleton polar conflict | Author proof; exact envelope census | Rank three at ten gates requires zero absent, support at least six, kernel dimension one or two |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
