@@ -692,3 +692,210 @@ def phase_path_oracle(A,steps=8,zeta=1):
     if not abs(full_lap-ref_lap)<=2*M2*p*(1/zeta+rate/zeta**2):
         raise ArithmeticError("integrated path bound failed")
     return p,hit,action,q,full_lap,ref_lap,plus_lap
+
+
+def replica_chain_weight_upper():
+    """Rational envelope for the rooted tilted fill-chain branching sum."""
+    from fractions import Fraction
+    x=Fraction(1,8)
+    first=Fraction(8**4,192)*(3*x)**8
+    ratio=Fraction(9,8)**4*3*x
+    return 10*(x**4+8*x**6+first/(1-ratio))
+
+
+def neutral_replica_oracle(A,holes=()):
+    """Exact conditional neutral Ising replica identity on a 2x3 rectangle.
+
+    Holes are charged cells; the graph is induced on neutral sites. The
+    chosen even test is not an actual large-volume transport resolvent.
+    Singletons are designated small for this finite algebra fixture.
+    """
+    from fractions import Fraction
+    from itertools import product
+    A=Fraction(A)
+    sites=[(r,c) for r in range(2) for c in range(3) if (r,c) not in holes]
+    N=len(sites)
+    if N<2 or A<1:raise ValueError("invalid fixture")
+    edges=[(i,j) for i in range(N) for j in range(i+1,N)
+           if sum(abs(a-b) for a,b in zip(sites[i],sites[j]))==1]
+    states=list(product((-1,1),repeat=N))
+    weights={h:A**sum(h[i]*h[j] for i,j in edges) for h in states}
+    total=sum(weights.values());mu={h:w/total for h,w in weights.items()}
+    def f(h):
+        return sum((i+j+1)*h[i]*h[j] for i in range(N) for j in range(i+1,N))
+    values={h:Fraction(f(h)) for h in states}
+    mean=sum(mu[h]*values[h] for h in states)
+    variance=sum(mu[h]*(values[h]-mean)**2 for h in states)
+    # Orbit key: agreement signs, and relative signs in each component.
+    def components(h,k):
+        rem={i for i in range(N) if h[i]!=k[i]};cs=[]
+        while rem:
+            C={min(rem)};rem-=C
+            while True:
+                grow={j for i in C for j in rem if (min(i,j),max(i,j)) in edges}
+                if not grow:break
+                C|=grow;rem-=grow
+            cs.append(tuple(sorted(C)))
+        return cs
+    groups={}
+    for h in states:
+        for k in states:
+            cs=components(h,k)
+            agreement=tuple((i,h[i]) for i in range(N) if h[i]==k[i])
+            key=(agreement,tuple((C,tuple(h[i]*h[C[0]] for i in C)) for C in cs))
+            labels=tuple(h[C[0]] for C in cs)
+            groups.setdefault(key,{})[labels]=(mu[h]*mu[k],values[h],values[k])
+    small=Fraction(0);large=Fraction(0);bad=Fraction(0)
+    orbit_variance=Fraction(0);aligned_mass=Fraction(0)
+    singleton_variance=Fraction(0)
+    for (agreement,shapes),rows in groups.items():
+        r=len(shapes);p=next(iter(rows.values()))[0]
+        if len(rows)!=2**r or any(v[0]!=p for v in rows.values()):
+            raise ArithmeticError("replica orbit not uniform")
+        prob=p*len(rows)
+        odd=Fraction(0);local=Fraction(0);nonlocal_=Fraction(0)
+        for mask in range(1,2**r):
+            coeff=sum(val[1]*__import__('math').prod(s for j,s in enumerate(label)
+                      if mask>>j&1) for label,val in rows.items())/len(rows)
+            if mask.bit_count()%2:
+                odd+=coeff**2
+                if any(mask>>j&1 and len(shape[0])==1 for j,shape in enumerate(shapes)):
+                    local+=coeff**2
+                else:nonlocal_+=coeff**2
+            singleton_variance+=prob*coeff**2*sum(
+                bool(mask>>j&1) and len(shape[0])==1 for j,shape in enumerate(shapes))
+        direct=sum((v[1]-v[2])**2 for v in rows.values())/(2*len(rows))
+        if direct!=2*odd:raise ArithmeticError("Walsh complement identity failed")
+        orbit_variance+=prob*direct
+        E=any(2*sum(s==sign for _,s in agreement)>N for sign in (-1,1))
+        if E:
+            aligned_mass+=2*prob
+            small+=4*prob*local;large+=4*prob*nonlocal_
+    if orbit_variance!=variance:raise ArithmeticError("replica variance identity failed")
+    # Independently enumerate aligned pairs, including ties.
+    for h in states:
+        for k in states:
+            kk=tuple(-v for v in k) if sum(h)*sum(k)<0 else k
+            if values[k]!=values[kk]:raise ArithmeticError("test not layer-even")
+            E=any(2*sum(a==b==sign for a,b in zip(h,kk))>N for sign in (-1,1))
+            if not E:bad+=mu[h]*mu[k]*(values[h]-values[kk])**2/2
+    if small+large+bad!=variance:raise ArithmeticError("aligned split failed")
+    physical_variance=Fraction(0);energy=Fraction(0)
+    for h in states:
+        for i in range(N):
+            k=h[:i]+(-h[i],)+h[i+1:]
+            rate=weights[k]/(weights[h]+weights[k])
+            # For a two-point heat bath the conditional variance equals
+            # the physical Dirichlet form of this actual rung update.
+            energy+=mu[h]*rate*(values[h]-values[k])**2/2
+        for i in range(N):
+            k=h[:i]+(-h[i],)+h[i+1:]
+            if h[i]==1:
+                mass=mu[h]+mu[k]
+                physical_variance+=mu[h]*mu[k]/mass*(values[h]-values[k])**2
+    if physical_variance!=energy or singleton_variance>2*physical_variance:
+        raise ArithmeticError("component resampling descent failed")
+    return variance,small,large,bad,aligned_mass,singleton_variance,energy
+
+
+def exact_grid_cutwidth(sites):
+    """Exact subset-DP cutwidth and realizing ordering on a small grid."""
+    sites=tuple(sorted(sites));m=len(sites)
+    if m>14:raise ValueError("finite exact fixture only")
+    edges=[(i,j) for i in range(m) for j in range(i+1,m)
+           if sum(abs(a-b) for a,b in zip(sites[i],sites[j]))==1]
+    dp=[0]*(1<<m);last=[-1]*(1<<m)
+    for mask in range(1,1<<m):
+        cross=sum(bool(mask>>i&1)!=bool(mask>>j&1) for i,j in edges)
+        dp[mask],last[mask]=min((max(dp[mask^(1<<i)],cross),i)
+                                for i in range(m) if mask>>i&1)
+    mask=(1<<m)-1;order=[]
+    while mask:
+        i=last[mask];order.append(sites[i]);mask^=1<<i
+    return dp[-1],tuple(reversed(order))
+
+
+def union_cutwidth_oracle():
+    """Exhaustive overlap comparison on all pairs of subsets of 2x3."""
+    from fractions import Fraction as F
+    sites=[(r,c) for r in range(2) for c in range(3)]
+    sets=[{sites[i] for i in range(6) if mask>>i&1} for mask in range(64)]
+    def nb(x):r,c=x;return ((r-1,c),(r+1,c),(r,c-1),(r,c+1))
+    def perimeter(S):return sum(y not in S for x in S for y in nb(x))
+    cw=[exact_grid_cutwidth(S)[0] for S in sets]
+    per=[perimeter(S) for S in sets]
+    count=0
+    for i,X in enumerate(sets):
+        for j,Y in enumerate(sets):
+            U=X|Y
+            e1=sum(y in Y-X for x in X for y in nb(x))
+            e2=sum(y in X-Y for x in Y for y in nb(x))
+            extra=sum(y not in U for x in X&Y for y in nb(x))
+            assert per[i]+per[j]-per[i|j]==e1+e2+extra
+            P=max(per[i],per[j]);e=min(e1,e2)
+            assert cw[i|j]<=min(F(P,4)+1+e,F(P,2)+1-F(e,2))
+            assert cw[i|j]<=F(5*P,12)+1
+            count+=1
+    return count
+
+
+def neutral_component_path_oracle(A,holes=(),width=2,size=6):
+    """Exact Gibbs-weight path comparison in conditional neutral replicas.
+
+    Enumerates physical rung rates, every replica disagreement component,
+    deterministic geometry-only cutwidth order and prefix injectivity.
+    All signs are finite Gibbs bits on the actual induced graph.
+    """
+    from itertools import product
+    from fractions import Fraction as F
+    A=F(A)
+    sites=tuple((r,c) for r in range(2) for c in range(3) if (r,c) not in holes)
+    N=len(sites);idx={x:i for i,x in enumerate(sites)}
+    edges=[(i,j) for i in range(N) for j in range(i+1,N)
+           if sum(abs(a-b) for a,b in zip(sites[i],sites[j]))==1]
+    states=list(product((-1,1),repeat=N))
+    weights={h:A**sum(h[i]*h[j] for i,j in edges) for h in states}
+    total=sum(weights.values());mu={h:p/total for h,p in weights.items()}
+    def f(h):return sum((i+j+1)*h[i]*h[j] for i in range(N) for j in range(i+1,N))
+    def flip(h,I):return tuple(-x if i in I else x for i,x in enumerate(h))
+    def components(D):
+        rem=set(D);result=[]
+        while rem:
+            C={min(rem)};rem-=C
+            while True:
+                g={j for i in C for j in rem if (min(i,j),max(i,j)) in edges}
+                if not g:break
+                C|=g;rem-=g
+            result.append(tuple(sorted(C)))
+        return result
+    order_cache={};seen=set();lhs=F(0);path_energy=F(0);steps=0
+    for h in states:
+        for k in states:
+            D=tuple(i for i in range(N) if h[i]!=k[i])
+            for C in components(D):
+                if C not in order_cache:
+                    cw,order=exact_grid_cutwidth([sites[i] for i in C])
+                    order_cache[C]=cw,tuple(idx[x] for x in order)
+                cw,order=order_cache[C]
+                if cw>width or len(C)>size:continue
+                lhs+=mu[h]*mu[k]*(f(h)-f(flip(h,C)))**2
+                prefix=set()
+                for i in order:
+                    u,v=flip(h,prefix),flip(k,prefix)
+                    assert tuple(j for j in range(N) if u[j]!=v[j])==D
+                    assert mu[h]*mu[k]<=A**(4*cw)*mu[u]*mu[v]
+                    key=(i,u,v)
+                    assert key not in seen
+                    seen.add(key);steps+=1
+                    path_energy+=mu[u]*mu[v]*(f(u)-f(flip(u,{i})))**2
+                    prefix.add(i)
+    raw=F(0);physical=F(0)
+    for h in states:
+        for i in range(N):
+            k=flip(h,{i});d=(f(h)-f(k))**2
+            raw+=mu[h]*d
+            physical+=mu[h]*weights[k]/(weights[h]+weights[k])*d/2
+    assert path_energy<=raw
+    assert lhs<=size*A**(4*width)*path_energy
+    assert raw<=2*(1+A**8)*physical
+    return steps,lhs,path_energy,physical

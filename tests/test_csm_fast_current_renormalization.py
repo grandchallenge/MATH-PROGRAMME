@@ -344,3 +344,33 @@ class FastCurrentTests(unittest.TestCase):
             self.assertTrue(0<q<1)
             self.assertGreaterEqual(reflected,full)
             self.assertEqual(reflected,(1-q)*phase+q)
+
+
+    def test_neutral_replica_component_descent(self):
+        from fractions import Fraction
+        self.assertLess(z.replica_chain_weight_upper(),Fraction(1,4))
+        for A in (1,2,1024):
+            for holes in ((),((0,1),(1,1))):
+                v,s,l,b,p,sv,e=z.neutral_replica_oracle(A,holes)
+                self.assertGreater(v,0)
+                self.assertEqual(v,s+l+b)
+                self.assertTrue(0<=p<=1)
+                self.assertLessEqual(s,4*sv)
+                self.assertLessEqual(sv,2*e)
+
+
+    def test_geometry_sensitive_neutral_descent(self):
+        from fractions import Fraction as F
+        self.assertEqual(z.union_cutwidth_oracle(),4096)
+        self.assertEqual(z.exact_grid_cutwidth([(0,i) for i in range(12)])[0],1)
+        for A in (1,2,1024):
+            for holes in ((),((0,1),(1,1))):
+                steps,lhs,path_energy,physical=z.neutral_component_path_oracle(A,holes)
+                self.assertGreater(steps,0)
+                self.assertGreater(lhs,0)
+                self.assertLessEqual(path_energy,2*(1+A**8)*physical)
+        # Exact exponent and entropy arithmetic in the asymptotic proof.
+        self.assertEqual(F(7,8)*F(24,5),F(21,5))
+        self.assertEqual(F(21,5)*F(49,100)-2,F(29,500))
+        self.assertEqual(2-4*F(49,100),F(1,25))
+        self.assertEqual(512**32*2**32,2**320)
