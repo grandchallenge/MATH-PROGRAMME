@@ -1240,6 +1240,65 @@ For the dense bare source the integrated low-energy source weight per lattice si
 
 **Trust quartet:** analytic uniform stationary moment and conditional variance bounds, exact vacuum source and pressure formulas; 96 rational susceptibility identities, 288 energy-band comparisons, 16 finite numerical eigenpair checks, three sparse incidence checks, 48 rational tangent variance bounds and 32 positive-matrix orientation checks replayed on the candidate; physical-energy response, continuum normalization, phase transfer and dense-domain coercivity open; independent verification required. No new ensemble simulation.
 
+## Resolved orientation and the physical vacuum response window (December 11, 2026)
+
+!!! info "Result status: exact physical response identity, raw transport obstruction and massless control"
+    **Proved:** one-slice gauge-invariant source construction; finite physical-time window for its vacuum derivative without uniform inverse-energy control; actual Wilson suppression of straight raw orientation transport at physical distance; exact fourth-chaos multicolor Maxwell response. **Not proved:** actual SU(2) resolved continuum normalization, finite-energy retention, nonperturbative enhancement, phase correspondence or gap. [Protected derivation](https://github.com/grandchallenge/MATHSOLVE/blob/84add9458a14a8768432cfd10dcd28c15f2c40c3/work_packages/YM_D003_WILSON_RESOLVED_ORIENTATION_RESPONSE.md).
+
+For an imaginary quaternion vector $p$ let $A(p)=pp^\top-|p|^2I/3$. The commutator deficit after subtracting its uniform relative-rotation average is
+
+$$
+Z(p,q)=-2\mathrm{tr}(A(p)A(q)).
+$$
+
+This is a magnitude-weighted orientation contrast in the dimension-five spin-two representation. Apply spatial Wilson gradient flow to a single slice at lattice smoothing time $L^2/a^2$, with $L$ fixed physically, and form the contrast of two based spatial plaquettes of the evolved field. The source $O_{a,L}=a^{-8}Z(p_L,q_L)$ has classical geometric normalization and is bounded and nonconstant at every finite cutoff. Quantum renormalization, possible operator mixing and physical spatial locality on rough fields still require justification. Spatial-only gradient flow is an established [glueball smearing technique](https://arxiv.org/abs/2211.15176) and preserves the Euclidean time support.
+
+### Exact finite response window
+
+For centered source $f$ use the perturbation $M_\eta=e^{-a\eta O/2}M e^{-a\eta O/2}$ of the actual stationary transfer. The factor $a$ couples at Hamiltonian scale. The vacuum derivative is $v=-a(I+K)(I-K)^{-1}f/2$. A finite response window is
+
+$$
+v_{n,m}=(I-K^m)K^n v
+=-\frac a2(I+K)\sum_{j=n}^{n+m-1}K^j f.
+$$
+
+It obeys $\|v_{n,m}\|\le am\|K^n f\|$. If the source spectral measures converge weakly as finite measures, $na\to T>0$ and $ma\to D>0$, the window multiplier tends uniformly on nonnegative energies to $-e^{-TE}(1-e^{-DE})/E$, with its removable zero-energy value. Hence the limiting squared norm is
+
+$$
+\|v_{T,D}\|^2=\int_0^D\int_0^D C_f(2T+u+w)\,du\,dw .
+$$
+
+No gap assumption is used. The full filtered susceptibility is the monotone limit as $D$ grows; its interchange with cutoff removal requires additional infrared uniform integrability.
+
+### Actual raw transport obstruction
+
+Use two endpoint plaquettes in the 23 plane, separated by $k$ straight direction-1 links. No path link occurs in the endpoint plaquettes and no two path links share a plaquette. Condition on the other midpoint links and both neighboring full slices. The actual tilted Haar laws factorize, and the spin-two Fourier coefficient is $I_5(t)/I_1(t)$, with tilt at most $6\beta$. The previously proved uniform one-link contraction bounds the conditional expectation of $Z(p,\mathrm{Ad}_W q)$ in absolute value by $(4/3)\exp[-ck/(1+\beta)]$. For weighted sums of such contrasts, with absolute weight sum $B_a$, the centered source satisfies
+
+$$
+\|Kf\|_\infty\le(8/3)B_a e^{-ck/(1+\beta)}.
+$$
+
+At fixed positive physical separation and logarithmic bare running, any polynomially bounded weight sum gives decay faster than every power of the mesh. The bounded physical-energy bands of the raw source and every fixed positive physical-time finite response window vanish. This is not a mass-gap estimate; arbitrarily small energies could amplify a small overlap in the unwindowed response. Nor does the argument cover smeared transport or exponential perimeter renormalization.
+
+### An exact multicolor massless comparison
+
+Take three independent Maxwell copies with global color rotations, not a locally SU(2)-invariant interacting theory. At a point the two distinct magnetic components are independent three-color Gaussian processes after spatial heat smoothing. Their component covariance is
+
+$$
+c_L(T)=\frac1{6\pi^2}\int_0^\infty p^3 e^{-2L^2p^2-Tp}\,dp .
+$$
+
+The centered traceless quadratic tensors have covariance twice $c_L(T)^2$ times the rank-five symmetric traceless projector. Wick contraction gives the pure fourth-chaos orientation correlation $C_Z(T)=80c_L(T)^4$. Its spectral density is positive at every positive energy and behaves as $80 E^{15}/(\pi^8 15!)$ near zero. The continuum linear-response vector has multiplier $-1/E$ and its filtered squared norm satisfies
+
+$$
+\chi_L^{\rm free}(T)=\int_0^\infty u C_Z(2T+u)\,du
+\sim\frac8{21\pi^8}(2T)^{-14}.
+$$
+
+This is a nonzero, finite response at physical resolution, with arbitrarily low energies. No stable nonlinear free Hamiltonian deformation by the indefinite quartic is claimed. Noncommuting colors, orientation subtraction and positive resolved susceptibility are insufficient criteria for mass generation. The next substantive estimate is an actual renormalized separated-time orientation correlation in the Wilson family, with an exponential physical contraction rather than merely a deviation from the Gaussian comparison.
+
+**Trust quartet:** exact analytic window, spin-two transport and Gaussian formulas; 64 rational contrast identities, four path geometries, six Bessel comparisons, 64 exact window identities and free spectral/asymptotic checks replayed on the candidate; actual SU(2) continuum spectral retention, physical contraction and phase bridge open; independent verification required. No new interacting ensemble simulation.
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane has sharper stationary local curvature control and a bare non-Abelian vacuum source sensitivity theorem. Now construct a physically resolved source and control its actual finite-energy vacuum susceptibility with justified continuum normalization. Neither bare fidelity nor commutator fluctuations alone identify a nonperturbative mass mechanism. Full dense-domain coercivity and phase correspondence remain open.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane now has a one-slice resolved orientation source and a gap-independent finite physical-time response window, with exact raw transport and multicolor massless controls. Establish actual normalization and separated physical-time correlations of the spatially flowed Wilson source before claiming spectral retention. Full dense-domain coercivity and phase correspondence remain open.
