@@ -1115,6 +1115,61 @@ Their reflected vectors and separated two-point functions agree up to the insert
 **Trust quartet:** exact analytic signed comparison and contact identities; 384 rational transported mixed contractions, 384 adjoint derivative cancellations, 128 double Laplace traces, two dyadic incidence checks, 48 conditional diagonal coefficient checks and symbolic constants replayed on the candidate; physical-scale sign, scalar spectral retention, coercivity, phase correspondence and independent review remain open. No new simulations.
 
 
+## Physical vacuum response and a massless signed-bias control (December 11, 2026)
+
+!!! info "Result status: exact finite physical source identity and a massless Wilson control"
+    **Proved:** finite stationary SU(2) force-square physical spectral factorization and an actual compact U(1) Wilson trajectory with positive microscopic bias and massless resolved scalar correlations. **Not proved:** actual SU(2) continuum susceptibility, its gap, phase correspondence or independent certification. [Research record](https://github.com/grandchallenge/MATHSOLVE/blob/0a1a7a1a1a3cb958cf0ce70becba9725a2674f6b/work_packages/YM_D003_WILSON_VACUUM_SOURCE_RESPONSE.md).
+
+### Coupling response of the actual physical vacuum
+
+Separate the spatial and temporal couplings $\beta_s,\beta_t$ in the finite stationary transfer. Let $\psi$ be its normalized positive leading eigenfunction, $K$ its ground-state-transformed physical transfer, and $v_s=\partial_{\beta_s}\log\psi$, $v_t=\partial_{\beta_t}\log\psi$ the centered vacuum responses. If $f$ is the centered spatial plaquette deficit sum and $g$ the centered conditional expectation of the next temporal plaquette deficit sum given the present spatial slice, differentiation of the exact eigenpair gives
+
+$$
+(I-K)v_s=-\tfrac12(I+K)f,\qquad (I-K)v_t=-g.
+$$
+
+The previous contact identity represents the centered force-square insertion at time $n$ by the negative centered sum of four spatial plaquette energies, three forward temporal plaquette energies and one preceding temporal plaquette energy. At $n\ge2$ in the positive half, its physical vector is therefore
+
+$$
+w_n=-K^{n-1}[4Kf+(3K+I)g]=(I-K)K^{n-1}r,
+\qquad r=8K(I+K)^{-1}v_s+(3K+I)v_t.
+$$
+
+For physical Hamiltonian $H_a=-a^{-1}\log K$, its spectral measure is exactly
+
+$$
+d\mu_{w_n}(E)=(1-e^{-aE})^2e^{-2(n-1)aE}\,d\mu_r(E).
+$$
+
+The norm in the energy band from zero to $M$ is at most $4aM(\|v_s\|+\|v_t\|)$. The force-square insertion is a discrete physical-time difference of the vacuum source response, not an independent excitation channel. Along the isotropic coupling direction $v=v_s+v_t=\partial_\beta\log\psi$, one has $r=4v-(I-K)[4(I+K)^{-1}v_s+3v_t]$. Thus on bounded physical energies, the leading rescaled insertion is $4H_aK^{n-1}v$, with error bounded by $aM^2(2\|v\|+4\|v_s\|+3\|v_t\|)$. The source norms may themselves diverge; no uniform susceptibility or continuum normalization is claimed. This is an actual physical transfer identity, not an extrapolation of gradient-flow time.
+
+### Positive microscopic bias does not force mass
+
+For compact U(1) Wilson theory the same local curvature calculation uses the flat circle metric, trivial adjoint transport and a single scalar force component per link. Writing $Q(s)$ for its expected squared force under action gradient flow gives
+
+$$
+Q'(0)+18Q(0)
+=\beta^{-1}\left(72\mathbb EH-2\mathbb E\sum_eD_e^2-24\mathbb E\sum_pd_p^2+8Q(0)\right).
+$$
+
+At each fixed finite torus the compact plaquette map is a homomorphism onto a connected subtorus. Haar pushes forward to its Haar measure; the Wilson energy has its unique minimum there at the identity. Ordinary finite-dimensional Laplace scaling of principal plaquette angles by $\sqrt\beta$ gives the standard Gaussian on the real exact-form subspace, with all fixed polynomial moments. Thus the second plaquette deficit moment is of smaller order than its first and, for sufficiently large beta at that lattice, $Q'(0)/Q(0)+18>8/\beta$. This is an actual compact Wilson expectation.
+
+Choose a diagonal sequence of growing physical tori and decreasing spacings, then choose the bare inverse coupling at each finite lattice sufficiently large to ensure the signed bias and convergence of spatially smeared magnetic moments to their Gaussian counterparts. The couplings may grow arbitrarily fast; this is not a prescribed logarithmic trajectory or a fixed-beta Coulomb-phase theorem. Heat smoothing of the gauge-invariant U(1) magnetic field on a single spatial slice at fixed physical length $L$ retains a finite nonzero centered energy norm. Fourier projection onto exact forms, the periodic temporal resolvent and the subsequent infinite-volume vacuum limit give its physical-time two-point function
+
+$$
+C_L(T)=\frac1{6\pi^4}\left(\int_0^\infty p^3 e^{-2L^2p^2-Tp}\,dp\right)^2 .
+$$
+
+Its positive Laplace spectral density is
+
+$$
+\frac{d\mu_L}{dE}=\frac1{6\pi^4}\int_0^E p^3(E-p)^3e^{-2L^2[p^2+(E-p)^2]}\,dp .
+$$
+
+Every interval of positive energies approaching zero has spectral weight. The correlation is asymptotic to $6/(\pi^4 T^8)$ at long physical times. Hence a positive microscopic signed orientation bias at every cutoff is compatible with a nonzero gapless resolved physical scalar channel. The bias alone cannot explain mass generation. A specifically non-Abelian quantitative physical response is still needed.
+
+**Trust quartet:** analytic source differentiation, contact and spectral factorization, compact Haar Laplace limit and free scalar continuum kernel; 96 exact finite source/susceptibility checks, three incidence controls, exact rational compact field checks, 64 Fourier projection and 36 temporal resolvent checks replayed on the candidate; actual SU(2) low-energy vacuum susceptibility, phase transfer and dense physical contraction open; independent verification required. No new ensemble sampling.
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane has a strict signed normalized microscopic force comparison on sufficiently weak-coupling dyadic tori and physical scalar representatives modulo contact. Now seek a nonlocal spectral estimate for a physically supported resolved scalar observable, or an actual signed response at fixed physical radius with a justified spectral bridge. Do not iterate bare contact identities or assume Gibbs after smoothing. Phase correspondence and the full gap remain open.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane now targets actual low-energy vacuum coupling susceptibility and physical contraction for spatially resolved gauge-invariant observables, with a specifically non-Abelian quantitative estimate. Positive microscopic force orientation is insufficient, as demonstrated by the compact Abelian massless trajectory. Normalization, phase correspondence and full dense-domain gap remain open.
