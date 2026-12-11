@@ -1285,6 +1285,31 @@ def mc_public_check_evidence() -> tuple[dict, dict]:
     return checks, statuses
 
 
+
+def mc_installation_scope_diagnostic(token: str, installation: str, slug: str) -> int:
+    """Diagnose effective token scope without touching PR #376 or writing."""
+    if installation != "149809343" or slug != "gcl-release-trust":
+        raise RoutineReviewError("unexpected Release Trust installation identity")
+    # GitHub's installation-only endpoint reports the token's actual accessible
+    # repositories. Do not log the credential or raw API response.
+    result = api("GET", "/installation/repositories?per_page=100", token=token)
+    if not isinstance(result, dict):
+        raise RoutineReviewError("malformed installation inventory")
+    rows = result.get("repositories")
+    if (not isinstance(rows, list) or result.get("total_count") != len(rows)
+            or len(rows) >= 100 or any(not isinstance(row, dict) for row in rows)):
+        raise RoutineReviewError("incomplete installation repository inventory")
+    names = [row.get("full_name") for row in rows]
+    print(json.dumps({"record_type": "MC_RELEASE_TRUST_TOKEN_SCOPE/1",
+                      "installation_id": installation, "app_slug": slug,
+                      "repository_count": len(names), "mathcert_accessible": MC_REPO in names,
+                      "exact_repository_scope": names == [MC_REPO],
+                      "pr_access_tested": False, "review_posted": False}, sort_keys=True))
+    if names != [MC_REPO]:
+        raise RoutineReviewError("MATHCERT token repository scope mismatch")
+    return 0
+
+
 def mc_registration_review(token: str) -> int:
     prefix = f"/repos/{MC_REPO}"
     pr_url = f"{prefix}/pulls/{MC_PR}"
@@ -1337,6 +1362,12 @@ def main() -> int:
                 or os.environ.get("GITHUB_REPOSITORY") != REPOSITORY
                 or str((event.get("inputs") or {}).get("pr_number")) != str(MC_PR)):
             raise RoutineReviewError("MATHCERT registration dispatch outside exact scope")
+        if (event.get("inputs") or {}).get("mathcert_diagnose") == "true":
+            return mc_installation_scope_diagnostic(
+                os.environ.get("REVIEW_APP_TOKEN", ""),
+                os.environ.get("MC_INSTALLATION_ID", ""),
+                os.environ.get("MC_APP_SLUG", ""),
+            )
         return mc_registration_review(os.environ.get("REVIEW_APP_TOKEN", ""))
     resolved = candidate_number(event, os.environ.get("GITHUB_EVENT_NAME", ""))
     if resolved is None:
