@@ -3250,7 +3250,7 @@ A coherent transverse section with flux density at least $c\beta$ has area radiu
 
 The remaining obligation is to bound both initial material flux recruitment and positive viscous flux production by a common A2 resource. Neither has been controlled here. No universal lower cascade theorem, independent certification or A2 closure.
 
-**Support:** [L5-71 mathematical development](https://github.com/grandchallenge/MATHSOLVE/pull/1621).
+**Support:** [Protected L5-71](https://github.com/grandchallenge/MATHSOLVE/blob/5399ececc1b18aa81546f977253bd4435a7d5f6b/work_packages/NS_CI_R014_A2_L5_71_C2_CIRCULATION_RECONSTRUCTION.md).
 
 
 ## 31. What would count as success?
