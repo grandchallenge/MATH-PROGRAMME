@@ -622,7 +622,7 @@ The oracle independently enumerates conditional neutral Ising configurations on 
 
 ## 10. Geometry-sensitive descent: charge suffices for density prediction at sufficiently strong fixed ordering
 
-Continuation of the exact Section 9 candidate a623fa1282b2232ca23a53964da73cb7ab50c43a. We replace the diameter-based block bound by the cutwidth of the actual disagreement graph. Using both physical layers, a local canonical contour inclusion estimate, and a union-of-rectangles cutwidth inequality, we close the neutral-state elimination for the explicit stronger fixed threshold $A\ge2^{640}$. This very conservative threshold is not a result at the original endpoint A=1024. Temperature is held fixed throughout the limit, so the result does not use global dilution. The remaining charge-field transport decision is open.
+Continuation of the exact Section 9 candidate a623fa1282b2232ca23a53964da73cb7ab50c43a. We replace the diameter-based block bound by the cutwidth of the actual disagreement graph. Using both physical layers, a local canonical contour inclusion estimate, and a union-of-rectangles cutwidth inequality, we close the neutral-state elimination for the explicit stronger fixed threshold $A\ge2^{320}$. This very conservative threshold is not a result at the original endpoint A=1024. Temperature is held fixed throughout the limit, so the result does not use global dilution. The remaining charge-field transport decision is open.
 
 ### 10.1 A direct component path comparison without square blocks
 
@@ -672,23 +672,23 @@ For prescribed colored component families in both conditional replicas, with uni
 
 For a finite planar set S of square-lattice vertices let p(S) be its edge perimeter (all lattice edges with one endpoint in S). For connected S a column sweep, ordering vertices within each column by rows, cuts at most the number of rows in the bounding box plus one edges at each prefix. Each row contributes at most one horizontal crossing, and the partially processed column at most one vertical crossing. The row sweep gives the corresponding column bound. Each nonempty row and column contributes at least two perimeter edges; connectedness ensures the bounding-box spans have no missing row or column. Therefore the induced graph has cutwidth at most $p(S)/4+1$. The same bound holds for disconnected S by concatenating the orderings of connected components, and cutwidth cannot increase by deleting vertices or edges from a graph.
 
-Suppose S1,S2 are two finite vertex sets with connected union U, and let $P=\max\{p(S_1),p(S_2)\}$. Write e for the number of edges between S1 and $S_2\setminus S_1$. The order that first processes S1 and then the remaining vertices of S2 gives cutwidth at most $P/4+1+e$, using monotonicity under vertex deletion. Independently, $p(U)\le p(S_1)+p(S_2)-e$: decompose the sites into S1 only, S2 only, their intersection and the exterior; each edge counted in e is counted at least once more in the sum of individual perimeters than in the union perimeter. The direct perimeter bound on U therefore gives cutwidth at most $P/2+1-e/4$. Taking the smaller of these two bounds for all e>=0 yields
+Suppose S1,S2 are two finite vertex sets with connected union U, and let $P=\max\{p(S_1),p(S_2)\}$. Let e1 count the edges between S1 and $S_2\setminus S_1$, and e2 the edges between S2 and $S_1\setminus S_2$. Write e=min(e1,e2). Process the cheaper set first and then the remaining vertices of the other set. This gives cutwidth at most $P/4+1+e$, using monotonicity under vertex deletion. Independently, $p(U)\le p(S_1)+p(S_2)-e_1-e_2\le2P-2e$: decomposing the sites into S1 only, S2 only, their intersection and the exterior, the difference of the sum of individual perimeters and the union perimeter equals e1+e2 plus the number of edges from the intersection to the exterior. The direct perimeter bound on U therefore gives cutwidth at most $P/2+1-e/2$. Taking the smaller of these two bounds for all e>=0 yields
 
 $$
-\boxed{w(U)\le 9P/20+1.}
+\boxed{w(U)\le 5P/12+1.}
 $$
 
-Indeed the two affine expressions intersect at e=P/5. The argument includes overlap of the two sets; disjoint ownership is not assumed.
+Indeed the two affine expressions intersect at e=P/6. The argument includes overlap of the two sets; disjoint ownership is not assumed.
 
 Each short dual component of length l has a planar fill enclosed by a lattice cell rectangle with perimeter at most l. In a lifted closed Euler tour the number of steps in each coordinate direction is at least twice the span in that coordinate; the rectangle of primal cells bounded by the dual coordinate extrema has side lengths equal to these spans. This also bounds its area by $l^2/16$. Use such rectangles to cover C: on the event of two good aligned bilayers in Section 9.2, each neutral disagreement site is a minority site in BOTH transformed layers of exactly one of the two replicas. For each of those two layers select a short component whose fill covers the site. Collect the distinct occurrences, tagged by replica and transformed layer. For each mixed choice of one transformed layer in replica one and one in replica two, the chosen rectangles cover all of C. Discard any rectangle contained in another (keep one representative of equal rectangles). The remaining rectangles still cover C, all meet C, and their union is connected. On the event of component diameter at most d and original contour cutoff b with $d+b=o(n)$, they all lift together to a planar box around a chosen site of C, without any wraparound edge identification.
 
 For a mixed cover let $P_i$ be the total contour length of its retained rectangles tagged by replica i. The perimeter of the union of rectangles of replica i is at most $P_i$. By the union cutwidth inequality and monotonicity for the covered component C,
 
 $$
-w(C)\le (9/20)\max(P_1,P_2)+1.
+w(C)\le (5/12)\max(P_1,P_2)+1.
 $$
 
-Suppose $w(C)>w$. Every mixed cover must have some replica total length greater than $20(w-1)/9$. Call a replica-layer choice high if it attains such a length in at least one mixed cover using that layer. If each replica had a non-high layer, the mixed cover choosing those two layers would contradict the displayed inequality. Thus some one replica has BOTH its layers high. There exist two mixed covers whose union contains a specified family of contour occurrences in that replica of total length greater than $40(w-1)/9$, summing the distinct layer tags. This is the reason to use both physical layers rather than a one-layer defect bound.
+Suppose $w(C)>w$. Every mixed cover must have some replica total length greater than $12(w-1)/5$. Call a replica-layer choice high if it attains such a length in at least one mixed cover using that layer. If each replica had a non-high layer, the mixed cover choosing those two layers would contradict the displayed inequality. Thus some one replica has BOTH its layers high. There exist two mixed covers whose union contains a specified family of contour occurrences in that replica of total length greater than $24(w-1)/5$, summing the distinct layer tags. This is the reason to use both physical layers rather than a one-layer defect bound.
 
 ### 10.4 Count the necessary rectangle certificates
 
@@ -696,31 +696,31 @@ We supply an explicit, deliberately conservative entropy bound. A family of dist
 
 For a short component of length l, the number of planar translation classes is at most $4\,3^{l-1}$ by a deterministic Euler tour starting at a canonical extremal vertex. Given the class, root placements containing the specified site are at most $l^2$, and child placements with the specified boundary site are at most l. Thus either type of placement has at most $8^l$ choices, since l>=4 and $l^2\le2^l$. On the torus all these counts remain upper bounds by projecting the lifted rectangle. There are at most $4^r$ ordered rooted tree shapes, at most $2^L$ length compositions summed over r, at most $4^r$ tag assignments, and at most $5^r$ offsets. Multiplying gives an upper bound $32^L160^r\le128^L$ since $r\le L/4$; the stated $256^L$ leaves room for harmless encoding choices. The code determines every component and its placement, even if different codes represent the same family. No factor exponential in a rectangle's area is used. Removing contained rectangles is essential to boundary rather than area anchoring.
 
-For two such mixed cover families rooted at the same site, of summed lengths S (counting occurrences in both covers), there are at most $512^S$ codes by summing over the two length allocations. Their distinct tagged union has total length at least S/2. Hence the larger of the two replica union lengths is at least S/4. If the two covers witness cutwidth greater than w as above, that larger length M also exceeds $40(w-1)/9$. In the joint inclusion bound of section 10.2 use
+For two such mixed cover families rooted at the same site, of summed lengths S (counting occurrences in both covers), there are at most $512^S$ codes by summing over the two length allocations. Their distinct tagged union has total length at least S/2. Hence the larger of the two replica union lengths is at least S/4. If the two covers witness cutwidth greater than w as above, that larger length M also exceeds $24(w-1)/5$. In the joint inclusion bound of section 10.2 use
 
 $$
-A^{-M}\le A^{-(25/6)(w-1)}A^{-S/64},
+A^{-M}\le A^{-(21/5)(w-1)}A^{-S/32},
 $$
 
-splitting off 1/16 of the exponent for counting and using $(15/16)(40/9)=25/6$. For $A\ge2^{640}$, $512 A^{-1/64}\le1/2$. Sum the geometric code bound over S<=n using the local canonical transfer, and over S>n using the weaker transfer factor n; the latter contributes an extra factor at most $n2^{-n}$. Union over the n^2 possible roots proves
+splitting off 1/8 of the exponent for counting and using $(7/8)(24/5)=21/5$. For $A\ge2^{320}$, $512 A^{-1/32}\le1/2$. Sum the geometric code bound over S<=n using the local canonical transfer, and over S>n using the weaker transfer factor n; the latter contributes an extra factor at most $n2^{-n}$. Union over the n^2 possible roots proves
 
 $$
 \Pr_{\rm aligned}(\exists C:w(C)>w,\ 
 \text{both bilayers good},\ \max_C\mathrm{diam}(C)\le d)
-\le C_A n^2 A^{-(25/6)(w-1)}(1+n2^{-n}).
+\le C_A n^2 A^{-(21/5)(w-1)}(1+n2^{-n}).
 $$
 
 This bound does not assume independence of replica contours. All families counted in the bound are necessary finite occurrence certificates, not hypothetical configurations drawn from an independent gas. The stronger ordering threshold is used solely to dominate our very coarse combinatorial code count.
 
 ### 10.5 Close the neutral-state descent at fixed stronger ordering
 
-Take $d_n=\lceil(\log n)^2\rceil$, $s_n=(2d_n+1)^2$, and $w_n=\lfloor(49/100)\log n/\log A\rfloor$, for all sufficiently large n at each fixed $A\ge2^{640}$. The diameter tail in Section 9.4 at d_n and the exceptional good-bilayer estimate give superpolynomially small probabilities; on the diameter event every component has size at most s_n. The stronger cutwidth bound gives $P_{\rm bad}=O_A(n^{-1/24})$, because $(25/6)(49/100)=49/24$. The energy prefactor in Section 10.1 is at most $C_A(1+\log n)^4 n^{-1/25}$. Consequently for any sequence of layer-even real observables with bounded diffusive Dirichlet energy and bounded fourth moment,
+Take $d_n=\lceil(\log n)^2\rceil$, $s_n=(2d_n+1)^2$, and $w_n=\lfloor(49/100)\log n/\log A\rfloor$, for all sufficiently large n at each fixed $A\ge2^{320}$. The diameter tail in Section 9.4 at d_n and the exceptional good-bilayer estimate give superpolynomially small probabilities; on the diameter event every component has size at most s_n. The stronger cutwidth bound gives $P_{\rm bad}=O_A(n^{-29/500})$, because $(21/5)(49/100)=1029/500$. The energy prefactor in Section 10.1 is at most $C_A(1+\log n)^4 n^{-1/25}$. Consequently for any sequence of layer-even real observables with bounded diffusive Dirichlet energy and bounded fourth moment,
 
 $$
 \boxed{
 \mathbb E\,\mathrm{Var}(f_n\mid q)
 \le C_A(1+\log n)^4 n^{-1/25}\langle f_n,L_nf_n\rangle
-+C_A n^{-1/48}\|f_n\|_4^2 \longrightarrow0 .
++C_A n^{-29/1000}\|f_n\|_4^2 \longrightarrow0 .
 }
 $$
 
