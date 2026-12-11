@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 9 December 2026 · through L5-64"
+!!! info "Research status · 11 December 2026 · through L5-67"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -257,7 +257,7 @@ The smoothed end costs at most $1/2$ because it lasts $2\delta$ and $\xi^2\le\va
 
 | Quantity on the compressed arc during this plateau | Scale |
 | --- | --- |
-| physical length of the arc | $\varepsilon^2|I|$ |
+| physical length of the arc | $\varepsilon^2\lvert I\rvert$ |
 | phase derivative in label coordinates | $\varepsilon$ |
 | local physical scaled frequency | $\varepsilon^{-1}$ |
 | amplitude squared | bounded below independently of $\varepsilon$ |
@@ -2418,7 +2418,16 @@ $$
 \mathcal R_B(s)\le\frac{C\lambda^4}{\nu K^2}\|h(s)\|_2\|J(s)\|_2.
 $$
 
-For each fixed observation time $r$ the composition law and variation of constants give the absolutely continuous $L^2$ curve $U(r,s)h(s)=U(r,c)h(c)+\int_c^s U(r,v)J(v)\,dv$ for $c\le s\le r$. The ordinary bilinear product rule for $O_r$ expresses the change of its observed pair by the two source terms displayed in $\mathcal R_B$. Compare the actual force on $[c,d]$ with propagation from $h(c)$, and the remaining stock at $d$ with that same propagation on $[d,B]$. Reverse triangle inequality and Fubini give the two-sided account
+For each fixed observation time $r$ the composition law and variation of constants give the absolutely continuous $L^2$ curve
+
+$$
+\begin{aligned}
+U(r,s)h(s)&=U(r,c)h(c)\\
+&+\int_c^s U(r,v)J(v)\,dv
+\end{aligned}
+$$
+
+for $c\le s\le r$. The ordinary bilinear product rule for $O_r$ expresses the change of its observed pair by the two source terms displayed in $\mathcal R_B$. Compare the actual force on $[c,d]$ with propagation from $h(c)$, and the remaining stock at $d$ with that same propagation on $[d,B]$. Reverse triangle inequality and Fubini give the two-sided account
 
 $$
 \boxed{
@@ -2496,7 +2505,299 @@ At $K=L\lambda$ the energy demand per washed-out episode is of order $\nu^2 R L^
 **Support:** [Protected L5-64](https://github.com/grandchallenge/MATHSOLVE/blob/b5ebbeebe50468c7a5b73da14e9d186fc856b49c/work_packages/NS_CI_R014_A2_L5_64_C2_TRAJECTORY_REPLENISHMENT_LEDGER.md); exact classical trajectory-conditioned observable accounting and fixed-cut physical memory bound with Leray extension.
 
 
-## 24. What would count as success?
+## 24. L5-65: terminal rescaling rigidity and the obstruction to parabolic reconstruction
+
+The objective now returns directly to the selected regularity criterion. Rather than price separate destructive episodes, ask what nonconstant spatial structure can be reconstructed at successive terminal magnifications of a single hypothetical singular solution.
+
+### The rescaled selector disappears
+
+Let $u$ be classical from an earlier regular time up to a first finite singular time $T$, with the original finite-energy hypotheses. Take dyadic $K_n=2^{m_n}\to\infty$, times $t_n\to T$, and arbitrary centers $x_n$. In viscosity-one coordinates put
+
+$$
+v_n(s,y)=\frac{u(t_n+s/(\nu K_n^2),x_n+y/K_n)}{\nu K_n}.
+$$
+
+For every fixed backward slab $[-B,0]$, A2 gives
+
+$$
+\int_{-B}^0
+\left(\frac{\Lambda(t_n+s/(\nu K_n^2))}{K_n}\right)^2ds
+=\nu\int_{t_n-B/(\nu K_n^2)}^{t_n}\Lambda(t)^2dt\longrightarrow0.
+$$
+
+A fixed homogeneous annular block $p$ of $v_n$ corresponds exactly to block $p+m_n$ of the original field for all sufficiently large $n$. The exceptional set where the strict-high threshold does not apply to that block has measure at most $2^{-2p}$ times the displayed integral. Consequently every locally uniformly convergent rescaled limit with a uniform whole-space supremum bound on compact slabs satisfies
+
+$$
+\|\Delta_p v(s)\|_\infty\le c_0 2^p,\qquad p\in\mathbb Z.
+$$
+
+Convolution by the fixed Schwartz kernels passes the blocks to the limit; continuity and vanishing exceptional measure extend the inequality to every slab time. The same inheritance holds for continuous profiles approached strongly in $L^1_tL^6_x$ on each slab, by the fixed-block convolution bound. This conclusion uses the actual locked selector, without any new threshold assumption.
+
+### Bounded ancient mild rigidity
+
+Suppose $v$ is a bounded ancient mild viscosity-one solution satisfying the preceding all-shell bound for all negative times. If $S_j$ denotes the homogeneous low cutoff, downward telescoping proves that $S_jv(t)$ tends uniformly as $j\to-\infty$ to a spatial constant $c(t)$. The derivative bound $\|\nabla S_jv\|_\infty\le C2^j\sup\|v\|_\infty$ proves spatial constancy. The low-projected mild equation has linear heat increment at most $C(t-s)2^{2j}\sup\|v\|_\infty$ and nonlinear increment at most $C(t-s)2^j\sup\|v\|_\infty^2$. The latter follows by summing the annular projected derivative kernel bounds. Thus $c(t)=c(s)$.
+
+Remove this constant by a Galilean translation, writing $w(t,x)=v(t,x+ct)-c$ and $M_w=\sup_{s\le0}\|w(s)\|_\infty$. The homogeneous annular mild equation for $w$ retains the same block bound. Sending the initial time to minus infinity eliminates its annular heat term and gives
+
+$$
+\|\Delta_p w(t)\|_\infty\le C_H M_w^2\,2^{-p}.
+$$
+
+Together with the small all-shell bound this is summable in both directions. Since the low cutoff of $w$ tends to zero, the block sum equals $w$. Geometric splitting where $2^p$ is of order $M_w/\sqrt{c_0}$ proves
+
+$$
+\|w(t)\|_\infty\le
+\sum_p\min(c_0 2^p,C_H M_w^2 2^{-p})
+\le C_*\sqrt{c_0}\,M_w.
+$$
+
+Hence, for a sufficient LP-dependent threshold $c_0\le\epsilon_{\rm LP}=1/(4\max(1,C_*)^2)$, $w=0$ and $v$ is constant in space and time. This is an ancient rigidity lemma modulo constants, not a small-initial-data Cauchy theorem in the critical maximum-shell norm. The sufficient threshold must be compared to the locked selector; no silent replacement of $c_0$ is permitted. The protected source normalization does not specify a numerical comparison.
+
+### Actual record-scale consequences
+
+At a first singular time the velocity supremum becomes unbounded by the bounded-velocity local mild continuation criterion. Let $t_n$ be first hitting times of the doubling levels $M_n=2^nM_{\rm base}$, and choose dyadic $K_n$ with $M_n\le\nu K_n<2M_n$. The rescaled velocities are uniformly bounded by one on their whole backward domains, which exhaust ancient time. At near-maximizing centers their terminal modulus is at least $1/2-o(1)$. Bounded mild compactness follows directly from the heat formula: spatial shifts of the Oseen kernel have $L^1$ modulus bounded by $C\min(\tau^{-1/2},|z|\tau^{-1})$, integrable in elapsed time with resulting spatial modulus of order $|z|(1+|\log|z||)$. The mild time increment supplies temporal equicontinuity. Local uniform limits pass the mild identity by integrable kernel domination.
+
+The inherited shell bound and the rigidity lemma imply that every such record tangent is constant, including those obtained at arbitrary centers. For near-maximizers that constant is nonzero. Under the same threshold condition, arbitrary-center compactness gives for every fixed $B,L>0$
+
+$$
+\sup_{\substack{-B\le s\le0,\ x\in\mathbb R^3\\ |y|\le L}}
+\frac{|u(t_n+s/(\nu K_n^2),x+y/K_n)-u(t_n,x)|}{\nu K_n}
+\longrightarrow0.
+$$
+
+In particular the velocity on the amplitude-based viscous scale becomes flat. The previous half-amplitude record could not lie at a bounded rescaled elapsed time, since its normalized supremum is half the terminal record amplitude. Thus
+
+$$
+\boxed{\frac{M_n^2}{\nu}(t_n-t_{n-1})\longrightarrow\infty.}
+$$
+
+For a velocity Type I singularity one has $\sqrt{(T-t)/\nu}\|u(t)\|_\infty\le C_I$. The record tangent would then obey $\|v(s)\|_\infty\le C_I/\sqrt{-s}$ for $s<0$, so its constant would be zero, contradiction. The conditional result excludes every velocity Type I first singularity under A2 in the stated classical-before-breakdown class. It does not prove A2 in the general case.
+
+### Calibration against the November unforced blow-up claim
+
+Alpöge and Buckmaster, [Finite-time blow-up for the Navier–Stokes equations, 20 November 2026](https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf), describe a nonzero decaying backward discretely self-similar profile, periodic up to an orthogonal isometry. Their Theorem 1.1, equation (1.6), and Proposition 2.1 assert for the whole-space constructed solution convergence to that profile in the homogeneous gradient norm in similarity variables, at rate $Ce^{-\kappa s}$ for some $\kappa>0$. This implies convergence in $L^6$ by homogeneous Sobolev embedding with the specified $L^6$ representative. This exact source topology was confirmed from the manuscript text after the L5-65 proof merge; its authors' Lean README states that the formal breakdown theorem omits convergence and rate. Neither the numerical certificate nor its checking computation is available in the authors' repository; their patched formal package was not rebuilt there. The claim of existence is not independently verified by this calibration.
+
+Conditional on the asserted profile and convergence, the viscosity-one ancient profile is bounded on negative slabs bounded away from zero and decays in supremum backwards in time. It cannot satisfy the small all-shell bound on its entire negative history: the rigidity lemma would make it a constant, and backwards decay would make that constant zero. Each phase-shifted rotated profile must therefore have a strict violating shell on an open time interval. Phase and rotation parameters are compact; the profiles are continuous in $L^6$ by smoothness and decay. A finite subcover supplies finitely many violating shell/time intervals in one slab $[-B,-1]$ and a positive minimum threshold margin and charge. Uniform similarity convergence transfers the violations to the dyadically rescaled actual solution, independently of the dyadic phase relative to the profile's period.
+
+It follows, conditional on the sufficient threshold comparison and the external theorem's analytic hypotheses, that each sufficiently late interval $[1-B/K^2,1-1/K^2]$ has a selector charge bounded below by a fixed positive number. Choose a geometrically separated dyadic subsequence with squared ratio greater than $B$ to make the intervals disjoint. Then
+
+$$
+\boxed{\int_0^1\Lambda(t)^2dt=\infty.}
+$$
+
+Thus this recurrent parabolic blow-up mechanism, if realized as claimed, violates A2 rather than refuting it. The argument uses fixed-shell threshold inheritance and an actual strict violation, not merely a similarity-exponent inference. It requires no knowledge of the numerical certificate to establish the conditional implication.
+
+### The remaining reconstruction mechanism
+
+A2 rules out nonconstant bounded amplitude-scale ancient reconstruction under the sufficient threshold condition. Any surviving hypothetical A2 singularity must instead organize its growing velocity at scales escaping that magnification and have increasingly long normalized doubling intervals. The amplitude scale is not necessarily the Galilean-invariant deformation scale. The remaining question is whether actual larger-scale, high-Reynolds-number deformation can continually reconstruct concentrated overshoot. Return to the L5-15 continuation-relevant upper-band excess; no further global stock hierarchy is needed. Neither the necessary record-time conditions nor the profile-class theorem exclude general Type II reconstruction.
+
+**Support:** [Protected L5-65](https://github.com/grandchallenge/MATHSOLVE/blob/96364da46b2c9daa960104ef9e507b903176c1cc/work_packages/NS_CI_R014_A2_L5_65_C2_TERMINAL_RESCALE_RIGIDITY.md); conditional analytic results, not independent certification.
+
+
+## 25. L5-66: deformation records and necessary high-Reynolds scale escape
+
+A constant velocity can disappear under a Galilean translation, but a velocity gradient cannot. We now magnify the actual solution at successive gradient records, without assuming bounded rescaled absolute velocity.
+
+### Gradient-scale magnification and the material frame
+
+Let $M_n$ be increasing first records of $\|\nabla u\|_\infty$ at times $t_n\to T$. Choose dyadic $K_n$ with $\sqrt{M_n/\nu}\le K_n<2\sqrt{M_n/\nu}$. The normalized solution $v_n$ has gradient bounded throughout its preceding classical history by $m_n=M_n/(\nu K_n^2)\in(1/4,1]$, and terminal gradient norm $m_n$. Its preceding time domain tends to the whole negative half-line. Under A2, the rescaled selector integral on each fixed backward slab tends to zero as in L5-65.
+
+For a general smooth normalized solution $v$ with $\|\nabla v\|_\infty\le m$, take a material trajectory $X'(s)=v(s,X(s))$ and set $V(s,y)=v(s,X(s)+y)-v(s,X(s))$. Then $|V(s,y)|\le m|y|$. The exact projected annular equation in this frame is
+
+$$
+\partial_s\Delta_p V=\Delta\Delta_p V
+-\Delta_p\mathbb P\nabla\cdot(V\otimes V).
+$$
+
+The translation cancels constant advection, and the annular multiplier kills the derivative of the spatially constant subtracted velocity. First and second absolute kernel moments give
+
+$$
+\left|\frac{d}{ds}\Delta_p v(s,X(s))\right|
+\le C(m2^p+m^2 2^{-p}).
+$$
+
+Because the material flow is bijective, the same bound is a Lipschitz constant for the shell supremum in time. A second estimate uses the heat mild equation in that frame. The first term commutes the gradient through the annular heat kernel; the nonlinear gradient source has a second spatial moment bounded by $C e^{-c2^{2p}(t-s)}$. Integrating yields
+
+$$
+\begin{aligned}
+\|\nabla\Delta_p v(t)\|_\infty
+&\le C m e^{-c2^{2p}(t-a)}\\
+&\quad+C m^2 2^{-2p}.
+\end{aligned}
+$$
+
+Both estimates apply to actual nonlinear evolution without any bound on absolute velocity entering the constants.
+
+### A2 transfers the threshold to deformation records
+
+On each fixed rescaled slab $[-B,0]$, the strict-high condition for a fixed annulus holds except on a time set of vanishing measure. The material-frame Lipschitz bound makes a strict violation persist for positive time uniformly in $n$. Therefore
+
+$$
+\limsup_n\sup_{-B\le s\le0}
+2^{-p}\|\Delta_p v_n(s)\|_\infty\le c_0.
+$$
+
+This includes the terminal record itself and requires no compactness of the absolute velocities. Let $S_j$ be the homogeneous low cutoff summing $p<j$. The annular Bernstein estimate and the preceding gradient estimate combine, with a uniformly summable high-frequency tail, to give
+
+$$
+\begin{aligned}
+&\limsup_n\sup_{-B\le s\le0}
+\|\nabla(1-S_j)v_n(s)\|_\infty\\
+&\qquad\le C\sum_{p\ge j}
+\min(c_0 2^{2p},2^{-2p})
+\le C_*\sqrt{c_0}.
+\end{aligned}
+$$
+
+The constant is independent of fixed $j,B$. If the locked threshold meets the sufficient bound $C_*\sqrt{c_0}\le1/16$, the remaining low gradient must carry a positive fraction of the terminal record. The threshold comparison is still outstanding. Choosing a slowly decreasing diagonal $j_n\to-\infty$ gives physical cutoffs $k_n=2^{j_n}K_n\to\infty$, with $k_n/K_n\to0$, and
+
+$$
+\|\nabla S_{\log_2 k_n}u(t_n)\|_\infty\ge cM_n.
+$$
+
+The omitted gradient is small on every fixed normalized record slab. The low-gradient component is nearly spatially constant on bounded rescaled balls because its spatial derivative is bounded by $C2^{j_n}$. Its time variation and magnitude are not controlled by this conclusion.
+
+### The escaping frequency band
+
+The actual energy bound $E=\sup\|u\|_2$ gives $\|\nabla S_q u\|_\infty\le C E2^{5q/2}$. A lower dyadic cutoff $d_n$ of order $(M_n/E)^{2/5}$, with sufficiently small constant, has too little gradient to account for the preceding lower bound. The difference between the two low cutoffs is a finite annular band with gradient at least $c'M_n$. Writing $R_p=\|\Delta_p u(t_n)\|_\infty/(\nu2^p)$, its gradient is bounded by $C\nu k_n^2\max R_p$ over that band. Thus there is an actual shell with frequency $\lambda_{p_n}$ and ratio $R_{p_n}$ satisfying
+
+$$
+c(M_n/E)^{2/5}\le\lambda_{p_n}\le k_n,
+\qquad k_n=o(\sqrt{M_n/\nu}),
+$$
+
+$$
+R_{p_n}\ge c M_n/(\nu k_n^2)\longrightarrow\infty.
+$$
+
+The shell violates the viscous threshold and therefore lies at or below the actual selector index. No identification with the top active shell is implied. The lower scale has the same four-fifths exponent relative to $K_n$ as the energy-only strain reduction of L5-15. The upper scale escapes the gradient-based parabolic magnification.
+
+### Vorticity reconstruction and the remaining affine strain
+
+For the actual rescaled vorticity $\omega_n=\nabla\times v_n$, use the vorticity maximum inequality, splitting the gradient at the diagonal low cutoff. If the vorticity supremum grows by a factor $e^\theta$ between fixed normalized times $c,d$, then
+
+$$
+\begin{aligned}
+\int_c^d\|\nabla S_{j_n}v_n(s)\|_\infty\,ds
+\ge\theta-(C_*\sqrt{c_0}+o(1))(d-c).
+\end{aligned}
+$$
+
+The low gradient can be replaced by its symmetric part in this inequality. A substantial vorticity gain in bounded normalized time must therefore use the escaping deformation whenever the right side is positive. This does not assume that vorticity doubles at gradient records.
+
+An affine field $v(s,y)=A(s)y$ with symmetric trace-free $A$ solves the local equation with a quadratic pressure, while all homogeneous annuli vanish. This polynomial field is not a finite-energy counterexample and has zero vorticity. It illustrates why an affine strain cannot be discarded by the constant-velocity argument of L5-65. In the actual finite-energy problem the larger-scale field and its nonlocal pressure determine any such strain.
+
+The new necessary mechanism is an increasingly high-Reynolds band between the energy-limited lower scale and an upper scale much smaller than $K_n$. It has not yet been shown to consume a nonvanishing A2 charge. The next target is evolution and pressure compatibility of this band between successive records, with an occupancy or upper-band overshoot estimate. No general A2 theorem or independent certification.
+
+**Support:** [Protected L5-66](https://github.com/grandchallenge/MATHSOLVE/blob/e6689981d0bf0e51b9cb9c1a2a2d05992b5f466b/work_packages/NS_CI_R014_A2_L5_66_C2_DEFORMATION_RECORD_SCALE_ESCAPE.md).
+
+
+## 26. L5-67: pressure localization and the directional stretching alternative
+
+At the gradient records of L5-66 write $A_n=\nabla v_n$, $H_n=\nabla^2p_n$ in viscosity-one coordinates. The canonical pressure satisfies $-\Delta p_n=\mathrm{tr}(A_n^2)$ and $H_{n,ij}=R_iR_j\mathrm{tr}(A_n^2)$, where $R_i$ denotes a Riesz transform. Its trace-free part is $H_n^\circ=H_n+\mathrm{tr}(A_n^2)I/3$. No unlocalized Riesz-transform supremum bound is assumed.
+
+### Spatial variation and pressure output localization
+
+On a fixed normalized backward slab set $a_{n,q}=\sup_s\|\Delta_q A_n(s)\|_\infty$. The L5-66 estimates give the fixed-annulus limit bound $C\min(c_0 2^{2q},2^{-2q})$, with uniform majorants $C$ for negative $q$ and $C2^{-2q}$ for nonnegative $q$. Bernstein and dominated summation give
+
+$$
+\begin{aligned}
+\limsup_n\|\nabla A_n\|_\infty
+&\le C\sum_q\min(c_0 2^{3q},2^{-q})\\
+&\le Cc_0^{1/4}.
+\end{aligned}
+$$
+
+All norms here are uniform on the slab. For the pressure estimate split $A_n=L+Z$ with $L=S_{p-d}A_n$, choosing a fixed integer $d$ so that the product of two such low fields misses annulus $p$. The annular pressure kernel has uniformly bounded $L^1$ norm. The difference $\mathrm{tr}(A_n^2)-\mathrm{tr}(L^2)$ is bounded by $C\|Z\|_\infty$, since the gradient record is bounded by one. Therefore
+
+$$
+\|\Delta_p H_n\|_\infty
+\le C\min\left(1,\sum_{q\ge p-d}a_{n,q}\right).
+$$
+
+Summing with derivative weights and exchanging positive sums gives a bound by $C\sum_q2^qa_{n,q}$. The differentiated annular series reconstructs the canonical finite-energy pressure, and thus
+
+$$
+\boxed{\limsup_n\|\nabla H_n\|_\infty\le Cc_0^{1/4}.}
+$$
+
+The trace-free Hessian obeys the same bound. This controls spatial variation, not the magnitude or time dependence of an approximately constant Hessian.
+
+For the unweighted high output sum, the corresponding multiplicity is $q-j+d+1$ for $q\ge j-d$. At any fixed integer $j\le0$,
+
+$$
+\begin{aligned}
+\limsup_n\|(1-S_j)H_n^\circ\|_\infty
+&\le C\sqrt{c_0}\\
+&\quad\times(1+|j|+\log(1/c_0)).
+\end{aligned}
+$$
+
+We take $0<c_0\le1$; the zero-threshold limiting bound is zero. At the physical low end, the pressure Hessian is an order-two multiplier on the $L^1$ velocity tensor. Its annular kernel supremum is bounded by $C2^{5q}$, giving $\|S_q\nabla^2p\|_\infty\le CE^2 2^{5q}$, where $E=\sup\|u\|_2$. The trace-free estimate is identical. Choose a dyadic physical cutoff $d_n$ of order $\eta(M_n/E)^{2/5}$, with fixed small $\eta>0$, and put $r_n=\log_2(d_n/K_n)$. Then the intermediate normalized pressure
+
+$$
+P_n=(S_0-S_{r_n})H_n^\circ
+$$
+
+approximates $H_n^\circ$ with limiting supremum error at most
+
+$$
+C\{\eta^5+\sqrt{c_0}(1+\log(1/c_0))\}.
+$$
+
+The pressure-output band has physical endpoints of order $\eta(M_n/E)^{2/5}$ and $K_n$. The generating velocity-input frequencies need not lie in that band. The upper bound for the intermediate pressure amplitude still contains the growing logarithm of $K_n/d_n$; A2 has not bounded that amplitude uniformly.
+
+### The actual material strain equation
+
+Let $B_n(s)=S_0 A_n(s,X(s))$, where $X'=v_n(s,X)$ is an actual material trajectory. Set $\delta_n=\|\nabla A_n\|_\infty+\|\nabla H_n\|_\infty$. The fixed filter has an integral-one Schwartz kernel. Its approximation error is bounded by the first moment times $\delta_n$. The filtered convection commutator uses the velocity increment times the gradient of $A_n$, bounded by the same quantity; the diffusion term moves one derivative onto the filter. The product error for $A_n^2$ also has this bound. Taking the trace-free part of the filtered actual gradient equation gives
+
+$$
+\begin{aligned}
+B_n'&=-B_n^2+\tfrac13\mathrm{tr}(B_n^2)I\\
+&\quad-H_n^\circ(s,X(s))+e_n,\\
+|e_n|&\le C\delta_n .
+\end{aligned}
+$$
+
+The limiting error is at most $Cc_0^{1/4}$; no smallness of the actual unfiltered Laplacian or absolute pressure is required.
+
+Write $B=S+W$ for symmetric strain and skew rotation. Let $Wx=(\omega\times x)/2$. On an interval where the coarse vorticity satisfies $|\omega|\ge\beta>0$, define its direction $\xi=\omega/|\omega|$, directional stretching $a=\xi^TS\xi$, and misalignment $b=(I-\xi\xi^T)S\xi$. With $J=I-\xi\xi^T$, let $D=JSJ+(a/2)J$ be the trace-free transverse strain. The coarse vorticity equation gives $\xi'=S\xi-a\xi+O(\delta_n/\beta)$. Since $W\xi=0$, differentiating $a$ gives
+
+$$
+\begin{aligned}
+a'&=|S\xi|^2-2a^2+\tfrac13\mathrm{tr}(B^2)\\
+&\quad-\xi^TH_n^\circ\xi+O(\delta_n(1+\beta^{-1})).
+\end{aligned}
+$$
+
+The identities $|S\xi|^2=a^2+|b|^2$ and $\|S\|_F^2=3a^2/2+2|b|^2+\|D\|_F^2$, together with $\mathrm{tr}(B^2)=\|S\|_F^2-|\omega|^2/2$, yield the directional alternative
+
+$$
+\begin{aligned}
+a'&=-\tfrac12 a^2-\tfrac16|\omega|^2\\
+&\quad+\tfrac53|b|^2+\tfrac13\|D\|_F^2\\
+&\quad-\xi^TH_n^\circ\xi+O(\delta_n(1+\beta^{-1})).
+\end{aligned}
+$$
+
+In particular, for sustained $a\ge\alpha>0$, $|\omega|\ge\beta$ and nondecreasing endpoint stretching $a(d)\ge a(c)$, suppose the sum of the two positive anisotropy terms is at most $\sigma$ on $[c,d]$. Substitution of the intermediate pressure and integration give the necessary signed pressure cost
+
+$$
+\begin{aligned}
+\int_c^d-\xi^TP_n\xi\,ds
+&\ge(\alpha^2/2+\beta^2/6\\
+&\qquad-\sigma-\epsilon_n)(d-c).
+\end{aligned}
+$$
+
+Here the limiting error is bounded by a constant times the sum of $(1+\beta^{-1})c_0^{1/4}$, $\eta^5$, and $\sqrt{c_0}(1+\log(1/c_0))$. Thus persistent, nearly aligned axisymmetric stretching requires favourable anisotropic pressure if the coefficient is positive. Without that pressure, misalignment or transverse anisotropy must contribute. No universal geometry is attributed to singular solutions.
+
+The result is a necessary dimensionless pressure/strain balance on the actual evolving solution, not yet an A2 selector charge. Neither the signed pressure integral nor the positive anisotropy terms have been bounded by the rescaled selector expenditure. The next target is a lower selector occupancy bound for this actual-flow alternative or a direct control of L5-15 overshoot. The locked threshold comparison and A2 remain open.
+
+**Support:** [Protected L5-67](https://github.com/grandchallenge/MATHSOLVE/blob/7693786fe6d92c499c7ec81de84eb4fc85a38472/work_packages/NS_CI_R014_A2_L5_67_C2_PRESSURE_STRAIN_RECONSTRUCTION.md). No independent certification.
+
+
+## 27. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -2505,10 +2806,10 @@ At $K=L\lambda$ the energy demand per washed-out episode is of order $\nu^2 R L^
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Actual half-crossing; trajectory-conditioned observable ledger and discounted fixed-cut energy replenishment | Establish causal correlation reorganization cost independent of future conditioning; normalize across migrating banks |
+| Local nonlinear interference | Deformation scale escape; pressure output localization and directional pressure/anisotropy balance | Calibrate threshold; convert sustained pressure/strain reconstruction into a selector occupancy or overshoot estimate |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** estimate the cost of reorganization of surviving high-frequency correlations within one actual trajectory, without conditioning initial stock on its entire future advector. Preserve the fixed-cut discounted memory and distinguish phase reconstruction from positive energy transfer; seek a scale-uniform common budget. A2 remains open.
+**First executable step:** calibrate the locked threshold and establish a selector occupancy or upper-band overshoot bound for the directional pressure/strain alternative of L5-67. Do not assume persistent vortex alignment or bound absolute pressure by its spatial variation. A2 remains open.
