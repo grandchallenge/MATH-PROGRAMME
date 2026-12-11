@@ -7,8 +7,8 @@
   "source_catalogue_path": "sources/OPENAI-MATH-2026/MANUSCRIPT_INDEX.json",
   "source_catalogue_git_blob": "7a0b00eb9bfdeb59b157a98ee6522fc685580152",
   "scope": "BIBLIOGRAPHIC_INDEX_ONLY_NO_THEOREM_VALIDATION",
-  "expected_families": 375,
-  "expected_manuscript_paths": 730,
+  "expected_families": 376,
+  "expected_manuscript_paths": 736,
   "families": [
     {
       "family_id": "001",
@@ -5209,9 +5209,63 @@
           "git_blob": "c5d6c73a124e26b37863cabb9544671b5cc88349"
         }
       ]
+    },
+    {
+      "family_id": "381",
+      "headline": "Exotic four-spheres and the smooth Poincaré conjecture.",
+      "manuscripts": [
+        {
+          "title": "Exotic four-spheres detected by Khovanov homology",
+          "pdf_path": "preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+          "source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+          "git_blob": "a034a58af9c6fb7cf5ef050df60a3037b49ac85c",
+          "sha256": "fc2b9ce0c5a479ce7c5f6106cace0d3c5aa79b10eb64e9ee08b169982358961a",
+          "bytes": 1365676
+        },
+        {
+          "title": "Gluing, sweep operators and skein width in dimension four",
+          "pdf_path": "preprints/Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026/paper.pdf",
+          "source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+          "git_blob": "2dab3133877991780e3b116c027013fd14532d73",
+          "sha256": "8a0118b503dfd1490c1103d7bca1566686357d0958749cd2297e4d5024e5bcd7",
+          "bytes": 871950
+        },
+        {
+          "title": "A smoothly knotted two-sphere with infinite cyclic knot group",
+          "pdf_path": "preprints/A-smoothly-knotted-two-sphere-with-infinite-cyclic-knot-group-December-4-2026/paper.pdf",
+          "source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+          "git_blob": "3b50280f9d06eef5df9fe17d6bf63264b928801c",
+          "sha256": "1e5cf1290c73babb77b5d00e92198ead15c60aae8443f20260fffe1059da57f9",
+          "bytes": 673739
+        },
+        {
+          "title": "Polynomial monopole degrees and infinitely many exotic four-spheres",
+          "pdf_path": "preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026/paper.pdf",
+          "source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+          "git_blob": "2ba106feb83db4301abb8e757a0935e48233c289",
+          "sha256": "849f57b6c0224f7ef8532260edb41f5473f7e36f34e6e74edcfe1d9b01cadebc",
+          "bytes": 633037
+        },
+        {
+          "title": "The exact Yamabe invariant of an exotic four-sphere",
+          "pdf_path": "preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/paper.pdf",
+          "source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+          "git_blob": "5e4d23db4d59c68317effa485bc8d35bb680552a",
+          "sha256": "bf9023c8ef251774d71dd938545a05baf6e1807330e59e8bdca7cd46ce58d3b4",
+          "bytes": 713958
+        },
+        {
+          "title": "The connected-sum monoid of smooth homotopy four-spheres",
+          "pdf_path": "preprints/The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026/paper.pdf",
+          "source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+          "git_blob": "18e01d24b76ced608610a2ac45f42363bab4c78b",
+          "sha256": "4d678f600db20f4923c3ebb0958100068c4159d9c495f9cc93565a7c7938cb93",
+          "bytes": 585317
+        }
+      ]
     }
   ],
-  "latest_source_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
-  "latest_contents_git_blob": "7d4a8770643439016a70f23a4524d0ebacc78900",
+  "latest_source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "latest_contents_git_blob": "4437c312534cbac5a213f2025c677db21a009a77",
   "expected_historical_additions": 1
 }

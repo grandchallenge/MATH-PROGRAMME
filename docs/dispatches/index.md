@@ -14,4 +14,8 @@ Research dispatches distinguish discovery from reconstruction, formal verificati
 </article>
 </div>
 
+## December research digest
+
+<!-- GCL_PUBLIC_FRONTIER -->
+
 [How GCL qualifies mathematical claims](../CLAIM_BOUNDARY_DOCTRINE.md)

@@ -1,12 +1,12 @@
 # OpenAI Mathematics 2026 — documentary compendium
 
-<p class="page-deck">A source-linked guide to 375 mathematical problem families in OpenAI's 2026 collection. Read the questions, examine the original manuscripts, and distinguish what formal tools have replayed from what the mathematics actually establishes.</p>
+<p class="page-deck">A source-linked guide to 376 mathematical problem families in OpenAI's 2026 collection. Read the questions, examine the original manuscripts, and distinguish what formal tools have replayed from what the mathematics actually establishes.</p>
 
-[**Browse all 375 families**](https://grandchallenge.github.io/MATH-PROGRAMME/oai26/catalogue/)
+[**Browse all 376 families**](https://grandchallenge.github.io/MATH-PROGRAMME/oai26/catalogue/)
 
 ## What this collection contains
 
-The pinned [OpenAI mathematics source collection](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a) originally listed **372 numbered families** and **719 distinct manuscript PDF paths**. The [November 24 source revision](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6) now lists **375 families and 730 current indexed manuscript paths**. A further superseded November 23 VP versus VNP manuscript is preserved in Family 379. All twelve new PDF blobs were matched against the complete preprint tree and hashed. The original 200-declaration verification corpus and its receipts remain bound to the earlier snapshot.
+The pinned [OpenAI mathematics source collection](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a) originally listed **372 numbered families** and **719 distinct manuscript PDF paths**. The [November 24 source revision](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6) listed **375 families and 730 current indexed manuscript paths**. A further superseded November 23 VP versus VNP manuscript is preserved in Family 379. All twelve new PDF blobs were matched against the complete preprint tree and hashed. The [December 4 release](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68) adds Family 381 and six exact-byte-matched manuscripts, bringing the current total to **376 families and 736 indexed manuscript paths**. The original 200-declaration verification corpus and its receipts remain bound to the earlier snapshot.
 
 Every numbered family has a bibliographic reference page with links to its exact original manuscript paths. Some families also have longer six-section explanatory drafts; those remain visibly marked until editorially accepted. A catalogue entry is **not** an independently verified theorem.
 
@@ -21,8 +21,9 @@ Four distinctions matter:
 - **Proposition or semantic concordance:** the statement, assumptions, definitions and source edition must actually correspond, rather than merely sharing a title.
 - **Mathematical assessment and certification:** independent mathematical criticism and any subsequent MATHCERT process are separate gates.
 
-## Latest OpenAI releases: October 26 to November 24, 2026
+## Latest OpenAI releases: October 26 to December 4, 2026
 
+- [Family 381 — Exotic four-spheres and smooth Poincaré](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/381/): six publisher manuscripts and accompanying formal scope; indexed only, not independently replayed or certified by GCL. The smooth four-dimensional question is distinct from the solved Millennium problem in dimension three.
 - [Family 079 — Euclidean wave local smoothing](https://grandchallenge.github.io/MATH-PROGRAMME/oai26/families/079/): all dimensions, Kakeya and related Fourier estimates.
 - [Family 378 — ETH is false](https://grandchallenge.github.io/MATH-PROGRAMME/oai26/families/378/): deterministic subexponential exact counting, with a weaker formal time bound.
 - [Family 379 — Euclidean tensor geometry and complexity](https://grandchallenge.github.io/MATH-PROGRAMME/oai26/families/379/): matrix multiplication exponent 9/4, VP versus VNP, Hamiltonian cycle and permanent, Fourier and integer multiplication, and sunflowers. Includes the November 23 historical manuscript.

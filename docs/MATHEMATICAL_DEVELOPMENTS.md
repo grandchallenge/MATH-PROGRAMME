@@ -1,8 +1,12 @@
-# Mathematical developments · November 2026
+# Mathematical developments · November–December 2026
 
 <p class="page-deck">An account of consequential mathematical results, the ideas connecting them, and the distinction between a released proof, a checked formal theorem and an independently understood argument.</p>
 
-**Observation date:** 26 November 2026. This is a source-linked editorial synthesis, not independent certification of the releases.
+**Original observation date:** 26 November 2026; December supplement: 11 December 2026. This is a source-linked editorial synthesis, not independent certification of the releases.
+
+## December 4: exotic four-spheres
+
+The [upstream release](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68) reports exotic smooth structures on the topological four-sphere, via Khovanov homology and non-Abelian monopoles, with related results on knotting, Yamabe invariants and connected sums. The six manuscripts are indexed in [Family 381](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/381/); the publisher supplies a Lean comparison challenge. This is source intake, not GCL proof replay or mathematical acceptance. The question is not the three-dimensional Poincaré conjecture already solved by Perelman.
 
 ## Riemann: from prime distribution to arithmetic constraints
 
@@ -30,7 +34,7 @@ The manuscript proposes spectral invariants compatible with tensor composition a
 | Integer multiplication | Claimed nearly linear time with square-root logarithmic factor on a fixed multitape machine | Matching lower exponent conditional on variable-count Weak ETH; division and square-root extensions separate |
 | Sunflowers | Exponential threshold for fixed petal count | Fixed-base uniform-set version formalized, not quantitative base dependence |
 
-**Evidence:** [GCL matrix Comparator run](https://github.com/grandchallenge/MATHFORGE/actions/runs/45584629927) accepted three named statements from the original pinned challenge. The other six manuscripts do not inherit that replay. No independent paper-wide certification is claimed.
+**Evidence:** [GCL matrix Comparator run](https://github.com/grandchallenge/MATHFORGE/actions/runs/45584629927) accepted three named statements from the original pinned challenge. The other six manuscripts do not inherit that replay. A separate [10 December protected admission](https://github.com/grandchallenge/MATH-PROGRAMME/pull/4256) records the accepted modified split comparator for specified arithmetic hierarchy declarations. This does not certify the manuscripts. No independent paper-wide certification is claimed.
 
 ### Why this matters for P versus NP
 
