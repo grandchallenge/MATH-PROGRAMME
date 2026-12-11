@@ -682,3 +682,21 @@ p += [rect(32,468,20,14,TEAL,TEAL,2),txt(62,480,"Zero flag present",16,MUTED),
       txt(28,601,"Ranks three through six are not excluded; ten-gate feasibility is open.",17,MUTED)]
 write("42-two-slack-rigidity","42","Two-slack weighted flag rigidity",630,
       "Literal proportional mass-envelope bars for ranks seven, eight and nine. Their maxima are below the required mass in both flag cases. Two-slack feedback rank is at most six. A verified sixteen-gate witness improves the switched-bent upper bound; ten-gate feasibility remains open.",p)
+
+# XLIII: same information row, incompatible saturation constraints.
+p=[txt(28,79,"One row, two incompatible demands",26,serif=True),
+   txt(28,108,"Both edges require more than half their mass bounds.",17,MUTED)]
+for x,label in [(150,"Pair j"),(380,"Pair i"),(610,"Pair l")]:
+    p += [rect(x-70,190,140,76,WHITE,TEAL,6),txt(x,232,label,22,INK,"middle")]
+p += [line(150,171,380,171,TEAL,3),line(380,285,610,285,GOLD,3),
+      txt(265,153,"Support of first edge",17,TEAL,"middle"),
+      txt(495,312,"Support of second edge",17,GOLD,"middle"),
+      line(380,323,380,362,TEAL,2,True),
+      rect(158,372,444,84,PALE,TEAL,5),
+      txt(380,402,"Same selected row supported only on pair i",18,INK,"middle",weight="700"),
+      txt(380,432,"A nonzero relation forces kernel rank at most one.",17,MUTED,"middle"),
+      line(24,478,736,478),txt(28,515,"930 surviving envelopes; zero compatible",24,INK,serif=True),
+      txt(28,544,"Rank six at two slack cannot have kernel dimension two.",17,MUTED),
+      txt(28,573,"Ten-gate feasibility is still open.",17,MUTED)]
+write("43-common-row-conflict","43","Common-row support conflict",604,
+      "Two full-mass edge obligations share one selected pair. Their common information row must be supported on that pair, contradicting full kernel restriction rank. All 930 remaining envelopes have this conflict.",p)

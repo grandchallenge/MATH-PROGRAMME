@@ -2605,6 +2605,45 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/9508
 
 **Reader's reconstruction:** derive the two-slack circular norm inequality from the triangle inequality. Explain why the absence of the zero flag forces one bipartition for all two-inactive labels, and why the separate coset masses constrain more than their sum.
 
+## VII-AF. The shared kernel and incompatible row demands
+
+The relaxed envelopes in the preceding section overestimate what a single triangular computation can achieve. For two gates of slack, feedback rank six now forces
+$$
+\dim K_0\leq 1,\qquad K_0=\ker D\cap\ker M.
+$$
+Here $M$ is the raw-frequency projection. The result holds for every bent output in this sector, not just the switched-bent example.
+
+### A packet cannot choose its own kernel
+
+For each raw operand pair $i$, let $A_i$ be the span in $K_0^*$ of its two coordinate restrictions. For an inactive set $I$, its projection kernel is
+$$
+K_I=K_0\cap\{b:b_i=0\text{ for }i\in I\}.
+$$
+The common quadratic phase gives every nonzero projected coefficient magnitude $2^{|I|+\dim K_I-h_I}$, where $2h_I$ is the rank of the restricted polar form. For a two-inactive packet to contribute modulo eight when $\dim K_0=2$, the two $A_i$ must together span the whole dual. If the all-active phase is symplectic, its residue modulo four is two throughout its frequency coset; one-inactive packets with full pair restriction likewise contribute parity one. These parities must cancel in the same coset.
+
+There is also one common outside-flag signature for each selected singleton. A two-selected-bit flag can have weight two only when its singleton signatures coincide. Hence the eligible edges are a union of cliques from a single partition, not independently selectable.
+
+### The same row cannot occupy two incompatible supports
+
+Let $C$ be the common column information set, $p_i$ its number of coordinates in pair $i$, and $W_I$ the coordinate row space on pairs $I$. Write $R=\operatorname{row}(D)$ and $d_I=\dim(R\cap W_I)$. An edge with injective projection has normalized mass at most $2^{p_i+p_j}/16$. If it exceeds half that bound, then $d_I=p_i+p_j$.
+
+Restriction to $C$ is an isomorphism on $R$. For a selected coordinate $c$ let $R_c$ be the unique row with restriction equal to the corresponding unit vector. Full mass on an edge requires every such row selected on the edge to be supported there. If edges $\{i,j\}$ and $\{i,\ell\}$ both exceed half their bounds with $p_i\geq1$, the shared selected row must belong to
+$$
+W_{\{i,j\}}\cap W_{\{i,\ell\}}=W_{\{i\}}.
+$$
+That nonzero local relation reduces the restriction rank of pair $i$ on $K_0$ to at most one. It contradicts $\dim A_i=2$.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/43-common-row-conflict.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/43-common-row-conflict.svg" alt="Two edges demand the same information row. Their supports intersect only in the shared operand pair, forcing a local linear relation incompatible with its full kernel rank."></a>
+  <figcaption><strong>Plate XLIII.</strong> Joint support saturation, rather than another count of individually available relations, excludes a whole sector.</figcaption>
+</figure>
+
+Exact enumeration of necessary envelopes starts from 18 mass profiles, checks 562500 common kernel and phase configurations, and leaves 1437 after parity, 540 after signature partition, and 930 after 2700 outside-kernel extensions. Every one of the 930 requires two incompatible full rows at a shared pair. None survive. These counts are not counts of circuits: the envelopes deliberately relax many conditions, so excluding all of them excludes actual realizations.
+
+The [protected research record](https://github.com/grandchallenge/MATHSOLVE/blob/1283c0ed4edd62ea8da9755ae18135f848b210f7/research/SCC-001/SIGNED_KERNEL_ROW_RIGIDITY.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/1283c0ed4edd62ea8da9755ae18135f848b210f7/research/SCC-001/signed_kernel_rigidity_replay.py) give the complete author-derived argument and finite checks. The other rank-six sectors and ranks three through five remain open; the numerical interval is still $10\leq C_\times(F)\leq16$. No independent certification is asserted.
+
+**Reader's reconstruction:** why does two-edge saturation force the support of a unique selected row into the intersection? Explain why independently optimizing each edge would miss this obstruction.
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -2645,6 +2684,7 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/9508
 | Family geometry transport | Author proof; exact regression | Common two-coordinate extension, exact signed carries, prefix deadlines; optimal exponential observable reuse |
 | One-slack bent feedback rigidity | Author proof; exact regression | Unrestricted nine-gate budget excluded for two switched-bent blocks; then interval 10 to 18 |
 | Weighted flag incidence and two-slack feedback rigidity | Author proof; exact regression and quotient census | General rank bound; two-slack rank at most six; switched-bent interval 10 to 16 |
+| Signed kernel and common-row saturation | Author proof; exact envelope exclusion | Two slack, feedback rank six forces common kernel dimension at most one |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
