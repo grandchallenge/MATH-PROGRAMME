@@ -11,14 +11,12 @@ hide:
 
 **11 December 2026 · SEMANTICALLY_REVIEWED (qualified archival custody).** The [protected final dossier](https://github.com/grandchallenge/MATHFORGE/tree/b1505b9d6105001268e09a732c7f907bd4647296/docs/handoffs/RH_A26_FINAL_CLOSEOUT_2026_12_11) and [adjudication #735](https://github.com/grandchallenge/MATHFORGE/pull/735) consolidate source hashes, five exact theorem cards, external checker evidence, scoped local replay, six reconstruction notes and the limitations of the work. Final adversarial and referee passes examined the exact reviewed candidate. No consequential mathematical contradiction was identified in the principal interfaces. These are distinct logical passes of the authoring system, not an independent external certification.
 
-| Evidence | Conclusion |
-| --- | --- |
-| Original source | Original PDF, 14 archive parts and recombined archive rehashed; identities match the external record. |
-| Semantic concordance | Five declaration names and types match across the original and both rewrites. `Statements.lean` is byte-identical. Classical RH matches the protected Solve interface at source level; the Dirichlet statements include imprimitive characters. |
-| External formal checks | [Original](https://math.mit.edu/~drew/grh/) and [rewrites](https://math.mit.edu/~drew/shortgrh/) pass the reported full comparators and use only the three standard axioms in the five headline theorems. |
-| GCL scoped replay | Original Lemma K and joined target checked; local target kernel replay passed. The warning-associated artifact differences are classified, not explained by that classification; one known external LocModel discrepancy remains. |
-| Reconstruction | Principal upper bound, determinant lower bound, filling, and analytic exclusion mechanisms reconstructed at theorem-input level using the pinned readable edition. |
-| Limitations | Detailed geometry, theta and Hecke arithmetic, Selmer estimates and integral estimates remain supplied checked results. No full GCL headline replay. Original redistribution rights and write-once archive storage are unestablished; private custody and protected digest identity are distinct. |
+- **Original source.** Original PDF, 14 archive parts and recombined archive rehashed; identities match the external record.
+- **Semantic concordance.** Five declaration names and types match across the original and both rewrites. `Statements.lean` is byte-identical. Classical RH matches the protected Solve interface at source level; the Dirichlet statements include imprimitive characters.
+- **External formal checks.** [Original](https://math.mit.edu/~drew/grh/) and [rewrites](https://math.mit.edu/~drew/shortgrh/) pass the reported full comparators and use only the three standard axioms in the five headline theorems.
+- **GCL scoped replay.** Original Lemma K and joined target checked; local target kernel replay passed. The warning-associated artifact differences are classified, not explained by that classification; one known external LocModel discrepancy remains.
+- **Reconstruction.** Principal upper bound, determinant lower bound, filling, and analytic exclusion mechanisms reconstructed at theorem-input level using the pinned readable edition.
+- **Limitations.** Detailed geometry, theta and Hecke arithmetic, Selmer estimates and integral estimates remain supplied checked results. No full GCL headline replay. Original redistribution rights and write-once archive storage are unestablished; private custody and protected digest identity are distinct.
 
 The shorter mathematical route compares the very same family of independent forms on both sides of a covolume estimate. The dimension requirement is $n\ge(1-4/b^2)D$ before applying the lower bound. Its central inequality is $mR\le fa(\log b)^5$. The source makes $p=2$ split; the earlier explanation of strictly negative coupling valuation is valid only for inert $p>2$. The source-level prime and asymptotic estimates do not assume GRH. See [the consolidated mathematical explanation](rh_a26_why_the_proof_works.md).
 
