@@ -44,6 +44,8 @@ A successful law would identify an independently measurable structural obligatio
 
 A complementary methodological case study appears in [Beyond the critical line](domains/rh_beyond_zero_location.md#4-a-common-language-geometry-coverage-and-capacity): the submitted RH-A26 proof compares independently justified arithmetic capacity with the necessary derivative growth of a hypothetical off-line zero. Its frame-rank estimate illustrates both the power and the limits of dimension-based obstruction. This is a proposed source of proof mechanisms, not a computational lower bound or a transfer theorem.
 
+[The geometry of information](oai26/geometry_of_information.md) develops a complementary spectral-price perspective and proves a precise obstruction to using unrestricted two-party response-tensor monotones as Boolean acquisition costs.
+
 ## II. Why this is relevant to P versus NP
 
 For a verifier $R(x,y)$, the decision function asks whether at least one candidate witness $y$ succeeds:
