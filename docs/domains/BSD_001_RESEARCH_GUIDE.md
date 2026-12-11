@@ -2085,3 +2085,54 @@ $$
 Both augmentation lengths are one; the global universal-norm index is sixteen. No ordinary main-conjecture or classical BSD identity follows until the compact Kummer cokernel and the actual analytic comparison are addressed.
 
 **Evidence.** [CURVE-102–105](https://github.com/grandchallenge/MATHSOLVE/pull/1604), merged with exact proof and replay readback. The consolidated certified arithmetic verifies the dual conditions, norm-zero witness, and nonzero local pairing in the same ray basis. No novelty, uniform theorem or independent certification is claimed.
+
+
+## 35. Exact leading ideals for conductor 4983
+
+**Everyone.** The finite fine obstruction of Section 34 is not the end of the argument. The ordinary local quotient and the real leading term must still be determined. The classical quotient for this curve is exactly eight, rather than one as in our first two examples. The separate analytic and algebraic cyclotomic leading ideals also have valuation three. The latest proof determines the missing algebraic slope without needing to evaluate a complete 2-adic height function.
+
+**Educated layperson.** The real proof again uses a discrete constraint. A nonvanishing quadratic twist has exact normalized central value sixteen, so the classical leading quotient is an integer square divided by eight. Rigorous bounds force that integer to have absolute value eight. The classical quotient is therefore eight, matching the independently established arithmetic contribution from the component group of order eight at the bad prime three. The cyclotomic proof takes a different route: an exact local residue determines the valuation of the height, even though computing the entire height would require more information.
+
+**Technical.** [CURVE-106–109](https://github.com/grandchallenge/MATHSOLVE/pull/1607), merged and protected, uses the Heegner discriminant minus 263, normalized twist central value sixteen, the exact primitive rational generator $(7,10)$ and rational analytic bounds to obtain
+
+$$
+\frac{L'(E,1)}{\Omega_E\mathrm{Reg}_E}=8.
+$$
+
+The previously established trivial 2-primary Tate-Shafarevich group and the Tamagawa product eight give classical BSD equality at 2 for this selected instance. The exact primitive modular-symbol measure independently gives analytic mu zero, lambda four, and its first coefficient congruent to eight modulo sixteen. The [CURVE-110–113](https://github.com/grandchallenge/MATHSOLVE/pull/1614) proof establishes the algebraic degree conservation law on the subfamily with fine-kernel mu zero. The explicit octic residual norm detector proves algebraic mu zero and lambda four for 4983. Equality of these degrees does not determine the leading coefficient.
+
+[CURVE-114–117](https://github.com/grandchallenge/MATHSOLVE/pull/1618) addresses this remaining coefficient. Use the literal Coleman-Gross divisor height with the standard idele logarithm and the ordinary unit-root complement. It is not the half-height or the height with logarithm divided by two. Write $H_{\log}$ for this pairing, $t$ for the valuation of the order of the ordinary reduction group, and $\delta_{\mathrm{loc}}$ for the compact local index. The rational Selmer-cone Bockstein derivative, the cyclotomic coordinate factor and the actual integral local free Tate pairing give
+
+$$
+v_2(B_{\mathrm{ord}})=v_2(H_{\log}(P,P))+t-\delta_{\mathrm{loc}}-1.
+$$
+
+The source comparison uses the crystalline norm-adapted height of Nekovar and the Coleman-Gross comparison of Besser, with the rational derivative reproduced directly in the proof. The unit-root complement in the integral de Rham basis has integral slope. For the parameter $z=-x/y$ of a point $Q$ with valuation three, the logarithmic sigma expansion is
+
+$$
+\log_2(\sigma(Q)/d)\equiv\log_2(z/d)+a_1z/2\pmod {16},
+$$
+
+where $d^2$ is the reduced denominator of the rational x coordinate. The formal-series coefficient bound makes the omitted terms divisible by sixteen. The exact rational replay on $Q=8P$ for each of 53a1, 61a1 and 4983 gives the two residues eleven and twelve for $z/d$ and $z/2$. In all three cases the log sigma residue is eight, and the literal divisor height of $8P$ is sixteen modulo thirty-two. Thus
+
+$$
+v_2(H_{\log}(P,P))=-2.
+$$
+
+This proves the required valuation without computing the unit-root coefficient itself. The actual compact ordinary image for 4983 is the ideal $(8,U)$ in the reflexive hull of the local quotient. The global ordinary projection has coordinate $Uh$ with $h(0)$ of valuation three and residual order three. Consequently
+
+$$
+Y=(8,U)/(Uh),\qquad
+0\longrightarrow\Lambda/(h)\longrightarrow Y\longrightarrow 8\mathbb Z_2\longrightarrow0.
+$$
+
+The compact Kummer cokernel is free of rank four over the 2-adic integers. Its augmentation quotient is the direct sum of a free rank-one lattice and a cyclic group of order eight. Since the fine kernel has finite cardinality, the characteristic ideal of the primitive Selmer dual is generated by $Uh$. The three leading ideals in the primitive cyclotomic coordinate therefore agree:
+
+$$
+(f_X'(0))=(F_E'(0))=
+\left(\frac{L'(E,1)}{\Omega_E\mathrm{Reg}_E}\right)=(8).
+$$
+
+The coordinate change to the usual logarithmic cyclotomic variable adds valuation two; removing the ordinary Euler factor subtracts valuation four. The resulting height-normalized valuation is one. Neither factor is absorbed into an unspecified unit.
+
+**Scope and evidence.** The classical and degree packages are protected. The new height and slope package has an exact standard-library arithmetic replay which passed; consult the linked pull request for protected admission. Equality of leading ideals and degrees does not identify the full distinguished cubic polynomial, so the full ordinary main conjecture for 4983 is not claimed. No uniform BSD theorem, actual Kato source adjudication, literature novelty or independent certification is asserted.
