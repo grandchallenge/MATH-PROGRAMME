@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 29 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 30 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -2735,6 +2735,50 @@ The [protected research proof](https://github.com/grandchallenge/MATHSOLVE/blob/
 
 **Reader's reconstruction:** why does zeroing a product preserve the gate-mask coordinates? Why do the two independent earlier feedback directions prevent earlier-edge row amplification?
 
+## VII-AI. A spectral pair loss forces a forbidden primal factor
+
+The preceding section left one possible rank-three sector with the zero flag and one coordinate unit flag. Its spectral conditions required deletion loss one at a distinguished pair. We now exclude that case by transporting the deletion loss back to the actual computation.
+
+### The normal form of the same history
+
+Let $V=V_0\oplus\langle e_j\rangle$ be the common feedback image, where $V_0$ is the plane of operand feedback masks at gate $j$ and is supported strictly before it. Let $W$ be the span of all operand feedback masks outside pair $j$. Deletion loss one means $\dim W=2$. Its intersection with $V_0$ is a line; call its corresponding gate combination $q$. Choose the other combination $h$ in $W$ with gate-$j$ coefficient one.
+
+All gates before $j$ use at most $q$ as feedback, and $q$ itself is quadratic because gates through its latest supported index cannot yet use it. The two independent masks of pair $j$ can be expressed in a basis consisting of this line and one complementary earlier direction. Using Boolean idempotence to account for the actual operand basis change, the distinguished feature and output have the exact forms
+
+$$
+\begin{aligned}
+h&=(q+a)(r+b+Lq)+R+Cq,\\
+F&=P+Aq+(B+\epsilon q)h.
+\end{aligned}
+$$
+
+Here $q,r,R,P$ have degree at most two; $a,b,L,C,A,B$ are affine and $\epsilon$ is a bit. The formula is derived from the shared feedback masks of the actual history, with arbitrary reuse. It is not a candidate representation selected independently of its spectrum.
+
+### An affine control makes the quartic factor
+
+If $\epsilon=0$, specialize $B$ to a constant (or keep the original space if it is already constant). The output is then a polynomial of degree at most three plus $q$ times a polynomial of degree at most two. For $\epsilon=1$, specialize the affine form $B+a$ to a bit $c$. Boolean idempotence gives
+
+$$
+(B+q)(q+a)=(1+c)(q+a).
+$$
+
+The same degree decomposition follows. On the chosen affine hyperplane, or globally if the form was constant, the degree-four symbol is thus zero or a product of two exterior quadratics. The hereditary quartic theorem from the preceding section prohibits either possibility.
+
+Deletion loss two is also impossible: all gates before the pair would be affine-input, and the single later feedback combination would be a product of two quadratic polynomials plus a quadratic. Fixing its affine output coefficient, or retaining a constant coefficient, again forces a vanishing or factorizable quartic.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/46-spectral-primal-factor.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/46-spectral-primal-factor.svg" alt="Spectral mass forces deletion loss one at the distinguished unit flag. The remaining masks span a plane with a shared earlier line. Its chronological Boolean normal form forces a quadratic divisor of the quartic on an affine hyperplane, which the target forbids."></a>
+  <figcaption><strong>Plate XLVI.</strong> The spectral requirement and the primal target impose incompatible conditions on the same operand masks.</figcaption>
+</figure>
+
+Thus a rank-three unit flag requires deletion loss zero by primal rigidity, but the zero-present spectral sector requires deletion loss one. This excludes the entire zero-present unit sector, including the previously surviving aligned-phase case. No separate assumption on the alignment of signs is needed for the new contradiction.
+
+The [protected normal-form proof](https://github.com/grandchallenge/MATHSOLVE/blob/d9bcb7b0dc1041396f4e2c0742532849b58d893c/research/SCC-001/SPECTRAL_PRIMAL_NORMAL_FORM.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/d9bcb7b0dc1041396f4e2c0742532849b58d893c/research/SCC-001/spectral_primal_normal_form_replay.py) verify the chronological algebra with 360 actual triangular histories, 1,440 outputs and 2,348 restriction/global comparisons, including 1,135 nonzero quartic cases. The universal implication is symbolic, not inferred from sample failures. This is author-derived research, not independent mathematical certification.
+
+Rank three with zero absent or with zero present but no unit flag remains open, as do ranks four and five. The numerical gate interval remains $10\leq C_\times(F)\leq16$.
+
+**Reader's reconstruction:** why do the two remaining feedback masks restrict the entire post-pair history, despite arbitrary reuse? Why is specializing an affine coefficient different from conditioning on the nonlinear feature $q$?
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -2778,6 +2822,7 @@ The [protected research proof](https://github.com/grandchallenge/MATHSOLVE/blob/
 | Signed kernel and common-row saturation | Author proof; exact envelope exclusion | Two slack, feedback rank six forces common kernel dimension at most one |
 | Exact flag graph and common polar parity | Author proof; exact envelope exclusion | Sixteen inputs, ten gates, bent output: feedback rank at most five |
 | Hereditary quartic and spectral feedback rigidity | Author proof; exact exterior certificates | All hyperplanes preserve quartic nondivisibility; rank-three one-unit case forces aligned touched kernel |
+| Spectral pair loss and primal normal form | Author proof; exact regression | Rank-three zero-present unit sector excluded by hereditary quartic factor |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
