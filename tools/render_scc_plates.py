@@ -754,3 +754,23 @@ p += [line(197,222,197,252,TEAL,2),line(563,222,563,252,TEAL,2),
       txt(28,497,"The numerical interval is still [10, 16].",17,MUTED)]
 write("46-spectral-primal-factor","46","Spectral and primal deletion-loss conflict",530,
       "The same gate must have deletion loss one for spectral compatibility and loss zero to preserve hereditary quartic nondivisibility. The exact chronological normal form proves the incompatibility.",p)
+
+# XLVII: graph components of the common weight-two flag space.
+import math
+p=[txt(28,78,"One clique geometry survives",26,serif=True),
+   txt(28,106,"All six nonempty rank-three edge patterns.",17,MUTED)]
+for row,(sizes,name,n) in enumerate([([2],"K2",0),([3],"K3",0),([2,2],"K2 + K2",0),
+                                    ([4],"K4",168),([3,2],"K3 + K2",0),([2,2,2],"K2 + K2 + K2",0)]):
+    y=155+57*row
+    p += [txt(28,y+5,name,19,INK,weight="700")]
+    for j,size in enumerate(sizes):
+        cx=290+65*j
+        pts=[(cx+17*math.cos(2*math.pi*i/size-math.pi/2),y+17*math.sin(2*math.pi*i/size-math.pi/2)) for i in range(size)]
+        for i,(x1,y1) in enumerate(pts):
+            for x2,y2 in pts[i+1:]:p.append(line(x1,y1,x2,y2,GOLD if n else MUTED,1.5))
+        for x,y0 in pts:p.append(circle(x,y0,3.5,GOLD if n else TEAL,GOLD if n else TEAL))
+    p.append(txt(725,y+5,"168 envelopes" if n else "Excluded",18,GOLD if n else TEAL,"end"))
+p += [line(24,486,736,486),txt(28,521,"Common kernel dimension two or three.",21,INK,serif=True),
+      txt(28,550,"The ten-gate question is still open.",17,MUTED)]
+write("47-rank-three-cliques","47","Rank-three flag clique reduction",580,
+      "Six possible nonempty weight-two flag clique patterns. All except the four-vertex clique are excluded; 168 necessary envelopes remain, not circuits.",p)
