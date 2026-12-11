@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/bounded_operation_checkpoint.schema.json",
   "schema_version": "1.0.0",
-  "checkpoint_id": "RH-A26-CLOSEOUT-001.CP002",
+  "checkpoint_id": "RH-A26-CLOSEOUT-001.CP003",
   "governed_work_id": "RH-A26-CLOSEOUT-001",
   "repository": "grandchallenge/MATHFORGE",
   "admission": {
@@ -15,8 +15,8 @@
     "programme_adoption_ref": "grandchallenge/gcl-standards:programme-adoption/MATH-PROGRAMME.yaml",
     "governing_issue": "grandchallenge/MATHFORGE#577"
   },
-  "phase": "Forge consolidated dossier and role-separated adjudication protected; final publication candidate and archive disposition remain",
-  "state": "IN_PROGRESS",
+  "phase": "Qualified source-semantic investigation completed; protected dossier, deployment and issue/portfolio readback verified",
+  "state": "TERMINAL",
   "identities": {
     "protected_base_sha": "b1505b9d6105001268e09a732c7f907bd4647296",
     "candidate_head_sha": "b1505b9d6105001268e09a732c7f907bd4647296",
@@ -26,23 +26,8 @@
     "workflow_runs": []
   },
   "terminal_condition": "Protected Forge source/semantic disposition and dossier, applicable reviews and evidence obligations satisfied or properly disposed, protected Programme publication with exact live math rendering readback, ledger and custody reconciliation, issue #577 closure. No RH-001 promotion or MATHCERT certification implied.",
-  "permitted_next_actions": [
-    {
-      "id": "verify-publication-closeout",
-      "description": "Read back exact protected publication and deployment, verify mobile and desktop mathematical rendering, reconcile archive disposition and issue/queue/custody, and close only within admitted documentary scope."
-    }
-  ],
-  "next_action": {
-    "id": "verify-publication-closeout",
-    "description": "Locate final publication PR by issue #577 continuity record; check exact candidate and merge-group requirements, protected document bytes, actual deployment revision and live browser readback. Resolve or explicitly dispose archival custody requirement under #577; retain no full GCL replay or certification claim. Reconcile custody/queue and close only when permitted.",
-    "evidence_targets": [
-      "https://github.com/grandchallenge/MATHFORGE/pull/735",
-      "https://github.com/grandchallenge/MATHFORGE/issues/577",
-      "https://grandchallenge.ai/MATH-PROGRAMME/domains/rh_a26_why_the_proof_works/",
-      "https://grandchallenge.ai/MATH-PROGRAMME/domains/rh_a26_audit_explained/",
-      "CHAD receipt 4e5d411e82fa49779bfa8bdaef535b24"
-    ]
-  },
+  "permitted_next_actions": [],
+  "next_action": null,
   "external_evidence": {
     "waiting": false,
     "objects": [
@@ -65,24 +50,39 @@
         "kind": "artifact",
         "identity": "grandchallenge/MATHFORGE#735@b1505b9d6105001268e09a732c7f907bd4647296",
         "status": "PROTECTED_DOCUMENTARY_DOSSIER_SEMANTICALLY_REVIEWED_QUALIFIED_ARCHIVE_CUSTODY_18_EXACT_FILES"
+      },
+      {
+        "kind": "workflow_run",
+        "identity": "grandchallenge/MATH-PROGRAMME@12f5c1910438aacce91184b2b8b978d0fe5f11c9 run 48772013617 deployment 8469701576",
+        "status": "SUCCESS_EXACT_DEPLOYMENT"
+      },
+      {
+        "kind": "artifact",
+        "identity": "CHAD b0c5d6ab64c74b888785824055855c4d; live-SHA256SUMS c77425fdac2363c8b58fc616f1575106f83f70526a174e1bc0e7e30b51244952",
+        "status": "LIVE_MATH_RENDERING_PASS_406_AND_1617_AT_390_AND_1200"
+      },
+      {
+        "kind": "artifact",
+        "identity": "grandchallenge/MATHFORGE#577 comment 7618841269; CHAD 817f607fbc6940f1bb153818a5870008",
+        "status": "QUALIFIED_SEMANTIC_DISPOSITION_ISSUE_CLOSED_PORTFOLIO_DONE_NO_ACTIVE_CUSTODY"
       }
     ]
   },
   "blocking_boundary": null,
   "last_transition": {
-    "action": "Consolidated and protected admitted Forge dossier with distinct read-only Adversary and Referee passes, reverified all 18 files; rebound ordinary cursor to protected merge.",
-    "result": "SEMANTICALLY_REVIEWED at source/semantic scope; archive storage and redistribution limitations explicit; publication and terminal closure not yet verified.",
+    "action": "Verified protected publication merge and deployment, browser rendering and qualified source-semantic disposition; closed governing issue and read back portfolio status.",
+    "result": "SEMANTICALLY_REVIEWED; original immutable byte storage and redistribution entitlement unestablished and explicitly retained as residual archival limitation, not full SOURCE_LOCKED. No full GCL headline replay, RH-001 status change or certification.",
     "evidence_refs": [
-      "https://github.com/grandchallenge/MATHFORGE/pull/735",
-      "CHAD receipt 4e5d411e82fa49779bfa8bdaef535b24",
-      "CHAD receipt a4f483e2313042bba973622e366bfe55"
+      "https://github.com/grandchallenge/MATHFORGE/issues/577#issuecomment-7618841269",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4301",
+      "CHAD 817f607fbc6940f1bb153818a5870008"
     ]
   },
   "freshness": {
     "required_before_transition": true,
     "verification_command": "python ci/validate_bounded_operation_continuity.py --verify-live governance/bounded_operation_checkpoints/RH-A26-CLOSEOUT-001.json",
     "on_mismatch": "REBIND_BEFORE_MUTATION",
-    "observed_at": "2026-12-11T11:01:46.268211+00:00"
+    "observed_at": "2026-12-11T11:25:00.561384+00:00"
   },
   "resume": {
     "fresh_session_safe": true,
@@ -97,9 +97,16 @@
       "governance/bounded_operation_checkpoints/RH-A26-CLOSEOUT-001.json",
       "grandchallenge/MATHFORGE#735"
     ],
-    "instructions": "Exact Forge dossier admitted at b1505b9d6105001268e09a732c7f907bd4647296. Cursor branch binds that revision, not write authority. Verify registered CP002 freshness, read governing issue #577 and its publication PR checkpoint, then proceed to actual deployed readback and qualified archival disposition. No repeat acquisition, mathematical reconstruction or full replay unless material evidence changes. Preserve source-backed versus reconstructed distinctions. No RH-001 or MATHCERT promotion. Original retained privately, no redistribution entitlement or write-once archive claim. Close only after acceptance requirements met or properly disposed."
+    "instructions": "Terminal qualified semantic-review disposition. Do not resume investigation, rerun full headline proof or infer certification. Original archival storage and redistribution qualification remains recorded in issue #577 final disposition; any full source-lock or proof promotion requires separately governed action."
   },
-  "terminal_evidence": [],
+  "terminal_evidence": [
+    "https://github.com/grandchallenge/MATHFORGE/pull/735",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4301",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/48772013617",
+    "https://github.com/grandchallenge/MATHFORGE/issues/577#issuecomment-7618841269",
+    "CHAD b0c5d6ab64c74b888785824055855c4d",
+    "CHAD 817f607fbc6940f1bb153818a5870008"
+  ],
   "claim_boundaries": {
     "mathematical_claim_authorized": false,
     "certification_claim_authorized": false,
