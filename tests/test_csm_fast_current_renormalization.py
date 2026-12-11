@@ -374,3 +374,22 @@ class FastCurrentTests(unittest.TestCase):
         self.assertEqual(F(21,5)*F(49,100)-2,F(29,500))
         self.assertEqual(2-4*F(49,100),F(1,25))
         self.assertEqual(512**32*2**32,2**320)
+
+
+    def test_collective_charge_polarization_and_balance(self):
+        for A in (1,2,1024):
+            for cutoff in (2,4):
+                states,steps,var,J,physical,valid,forbidden,locked = (
+                    z.collective_charge_oracle(A,cutoff))
+                self.assertEqual(states,70)
+                self.assertGreater(steps,0)
+                self.assertGreater(var,0)
+                self.assertGreater(J,0)
+                self.assertGreater(physical,0)
+                self.assertGreater(valid,0)
+                self.assertGreater(forbidden,0)
+                self.assertGreater(locked,0)
+                self.assertLessEqual(J,4*A**6*(1+A**6)*physical)
+                self.assertLessEqual(var,2*cutoff**4*A**(4*cutoff)*J)
+        with self.assertRaises(ValueError):
+            z.collective_charge_oracle(1024,0)

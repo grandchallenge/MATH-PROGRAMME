@@ -899,3 +899,133 @@ def neutral_component_path_oracle(A,holes=(),width=2,size=6):
     assert lhs<=size*A**(4*width)*path_energy
     assert raw<=2*(1+A**8)*physical
     return steps,lhs,path_energy,physical
+
+
+def collective_charge_oracle(A, cutoff):
+    """Exact 2x2 physical block: support/sign factorization and path descent.
+
+    The frozen exterior is neutral, with h=1. This is a finite fixture
+    for the identities and comparisons, not a thermodynamic experiment.
+    """
+    from collections import defaultdict
+    from itertools import combinations
+
+    if type(cutoff) is not int or cutoff < 1:
+        raise ValueError("positive component cutoff required")
+    sites, states, pi, rates = finite_conditional_block(
+        A, 2, 4, lambda r,c,l: int(l == 0))
+    edges = [(i,j) for i,j in combinations(range(4),2)
+             if sum(abs(a-b) for a,b in zip(divmod(i,2),divmod(j,2))) == 1]
+
+    def components(S):
+        rem = set(S)
+        result = []
+        while rem:
+            C = {min(rem)}
+            rem -= C
+            while True:
+                grow = {j for i in C for j in rem
+                        if (min(i,j),max(i,j)) in edges}
+                if not grow:
+                    break
+                C |= grow
+                rem -= grow
+            result.append(tuple(sorted(C)))
+        return tuple(result)
+
+    def fields(x):
+        u = [(x >> (2*i)) & 1 for i in range(4)]
+        v = [(x >> (2*i+1)) & 1 for i in range(4)]
+        return tuple(a+b-1 for a,b in zip(u,v)), tuple(a-b for a,b in zip(u,v))
+
+    q, h, S, Cs, B, H = {}, {}, {}, {}, {}, {}
+    pS, pq, ph = defaultdict(F), defaultdict(F), defaultdict(F)
+    qsets = defaultdict(set)
+    for x in states:
+        q[x],h[x] = fields(x)
+        assert sum(q[x]) == 0
+        S[x] = tuple(i for i in range(4) if q[x][i])
+        Cs[x] = components(S[x])
+        B[x] = (S[x],tuple(sum(q[x][i] for i in C) for C in Cs[x]),
+                tuple(tuple(q[x][i] for i in C) for C in Cs[x]
+                      if len(C) > cutoff))
+        H[x] = (B[x], h[x])
+        pS[S[x]] += pi[x]
+        pq[(S[x],q[x])] += pi[x]
+        ph[(S[x],h[x])] += pi[x]
+        qsets[S[x]].add(q[x])
+    for x in states:
+        assert pi[x]*pS[S[x]] == pq[(S[x],q[x])]*ph[(S[x],h[x])]
+
+    # All f values and conditional means are exact rationals.
+    f = {x:F(sum((i+1)*q[x][i] for i in range(4))
+             +sum((i+j+1)*(q[x][i]*q[x][j]+q[x][i]*h[x][j])
+                  for i,j in combinations(range(4),2))) for x in states}
+    def project(values, keys):
+        mass, weighted = defaultdict(F), defaultdict(F)
+        for x in states:
+            mass[keys[x]] += pi[x]
+            weighted[keys[x]] += pi[x]*values[x]
+        return {x:weighted[keys[x]]/mass[keys[x]] for x in states}
+    fH, fB, fq = project(f,H), project(f,B), project(f,q)
+    assert project(fH,q) == fB == project(fq,H)
+    var = sum(pi[x]*(f[x]-fH[x])**2 for x in states)
+    joint = sum(pi[x]*(f[x]-fB[x])**2 for x in states)
+    neutral = sum(pi[x]*(f[x]-fq[x])**2 for x in states)
+    assert joint <= neutral+var
+
+    J = F(0)
+    seen = set()
+    for x in states:
+        for i,j in edges:
+            if q[x][i]*q[x][j] != -1:
+                continue
+            C = next(C for C in Cs[x] if i in C)
+            assert j in C
+            if len(C) > cutoff:
+                continue
+            mid = x ^ (1 << (2*i)) ^ (1 << (2*j))
+            end = mid ^ (1 << (2*i+1)) ^ (1 << (2*j+1))
+            assert (x,mid) in rates and (mid,end) in rates
+            assert rates[x,mid] >= F(1,1+A**6)
+            assert rates[mid,end] >= F(1,1+A**6)
+            assert pi[x] <= A**6*pi[mid]
+            assert q[mid][i] == q[mid][j] == 0
+            assert q[end][i] == q[x][j] and q[end][j] == q[x][i]
+            assert H[end] == H[x]
+            assert (i,j,mid) not in seen
+            seen.add((i,j,mid))
+            J += pi[x]*(f[x]-f[end])**2
+    physical = sum(pi[x]*c*(f[x]-f[y])**2
+                   for (x,y),c in rates.items())/2
+    assert J <= 4*A**6*(1+A**6)*physical
+    assert var <= 2*cutoff**4*A**(4*cutoff)*J
+
+    # Each canonical pair orbit is the feasible weighted balance slice,
+    # not the full cube of component labels. Check all subsets.
+    valid, forbidden, locked = 0, 0, 0
+    for support, signs in qsets.items():
+        for u in signs:
+            for v in signs:
+                D = tuple(i for i in support if u[i] != v[i])
+                ds = components(D)
+                imbalances = tuple(sum(u[i] for i in C) for C in ds)
+                assert sum(imbalances) == 0
+                for mask in range(1 << len(ds)):
+                    flips = {i for j,C in enumerate(ds) if mask >> j & 1 for i in C}
+                    a = tuple(v[i] if i in flips else u[i] for i in range(4))
+                    b = tuple(u[i] if i in flips else v[i] for i in range(4))
+                    balance = sum((-1 if mask >> j & 1 else 1)*p
+                                  for j,p in enumerate(imbalances))
+                    assert sum(a) == balance and sum(b) == -balance
+                    if balance == 0:
+                        assert a in signs and b in signs
+                        assert pq[(support,u)]*pq[(support,v)] == pq[(support,a)]*pq[(support,b)]
+                        valid += 1
+                    else:
+                        assert a not in signs and b not in signs
+                        forbidden += 1
+                if len(ds) == 2 and all(len(C) == 1 for C in ds):
+                    assert abs(imbalances[0]) == abs(imbalances[1]) == 1
+                    locked += 1
+    return len(states),len(seen),var,J,physical,valid,forbidden,locked
