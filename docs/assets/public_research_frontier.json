@@ -22,12 +22,12 @@
       "id": "SCC",
       "category": "Structural capacity",
       "title": "What must computation establish jointly?",
-      "status": "Author-derived research · edition 31",
-      "finding": "Binary determinant is the fixed lower-bound target; shared rank-three flag geometry narrows a candidate mechanism to clique configurations.",
-      "boundary": "No unrestricted superlinear AND lower bound or P versus NP result.",
+      "status": "Author-derived research · edition 32",
+      "finding": "Shared feedback support bounds the leading-symbol input dimension and excludes the zero-present rank-three switched-bent sector. Binary determinant remains a separate lower-bound target.",
+      "boundary": "Switched-bent ten-gate feasibility remains open at ranks three (zero absent), four and five; no unrestricted superlinear AND lower bound or P versus NP result.",
       "page": "scc/",
-      "evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4312",
-      "sha256": "1ca13b3a41f9b7f6c0259708d6358aac5be572bb23aaab78b4a94966cf7f030c",
+      "evidence": "https://github.com/grandchallenge/MATHSOLVE/pull/1617",
+      "sha256": "8f2a0dc158fe9cf23e1920ade06f5a0c86a9b87ef3f6df19383652f0ff00e68a",
       "sources": [
         "docs/scc.md"
       ],
