@@ -3150,7 +3150,7 @@ Finite energy does not bound the dimensionless line allowance $R_n^5 E_a^2/\beta
 
 The next challenge is to show that recurrent actual vortex amplification cannot indefinitely avoid capturing weak material labels or sampling the vortex direction with compressed material normals. The evolution of the covectors and the width and curvature of the actual vortex tube provide a precise target; neither generic alignment nor a uniform long-time forcing bound may be assumed. The lower gradient demand has not yet been converted to a nonvanishing selector charge. A2 and locked-threshold calibration remain open; no independent certification.
 
-**Support:** [L5-70 mathematical development](https://github.com/grandchallenge/MATHSOLVE/pull/1609).
+**Support:** [Protected L5-70](https://github.com/grandchallenge/MATHSOLVE/blob/784ad1b2e993922081070e1682fbb24f30425481/work_packages/NS_CI_R014_A2_L5_70_C2_MATERIAL_CONTRAST_OBSTRUCTION.md).
 
 
 ## 30. What would count as success?
