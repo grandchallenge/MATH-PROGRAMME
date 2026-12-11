@@ -344,3 +344,16 @@ class FastCurrentTests(unittest.TestCase):
             self.assertTrue(0<q<1)
             self.assertGreaterEqual(reflected,full)
             self.assertEqual(reflected,(1-q)*phase+q)
+
+
+    def test_neutral_replica_component_descent(self):
+        from fractions import Fraction
+        self.assertLess(z.replica_chain_weight_upper(),Fraction(1,4))
+        for A in (1,2,1024):
+            for holes in ((),((0,1),(1,1))):
+                v,s,l,b,p,sv,e=z.neutral_replica_oracle(A,holes)
+                self.assertGreater(v,0)
+                self.assertEqual(v,s+l+b)
+                self.assertTrue(0<=p<=1)
+                self.assertLessEqual(s,4*sv)
+                self.assertLessEqual(sv,2*e)
