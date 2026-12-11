@@ -692,3 +692,107 @@ def phase_path_oracle(A,steps=8,zeta=1):
     if not abs(full_lap-ref_lap)<=2*M2*p*(1/zeta+rate/zeta**2):
         raise ArithmeticError("integrated path bound failed")
     return p,hit,action,q,full_lap,ref_lap,plus_lap
+
+
+def replica_chain_weight_upper():
+    """Rational envelope for the rooted tilted fill-chain branching sum."""
+    from fractions import Fraction
+    x=Fraction(1,8)
+    first=Fraction(8**4,192)*(3*x)**8
+    ratio=Fraction(9,8)**4*3*x
+    return 10*(x**4+8*x**6+first/(1-ratio))
+
+
+def neutral_replica_oracle(A,holes=()):
+    """Exact conditional neutral Ising replica identity on a 2x3 rectangle.
+
+    Holes are charged cells; the graph is induced on neutral sites. The
+    chosen even test is not an actual large-volume transport resolvent.
+    Singletons are designated small for this finite algebra fixture.
+    """
+    from fractions import Fraction
+    from itertools import product
+    A=Fraction(A)
+    sites=[(r,c) for r in range(2) for c in range(3) if (r,c) not in holes]
+    N=len(sites)
+    if N<2 or A<1:raise ValueError("invalid fixture")
+    edges=[(i,j) for i in range(N) for j in range(i+1,N)
+           if sum(abs(a-b) for a,b in zip(sites[i],sites[j]))==1]
+    states=list(product((-1,1),repeat=N))
+    weights={h:A**sum(h[i]*h[j] for i,j in edges) for h in states}
+    total=sum(weights.values());mu={h:w/total for h,w in weights.items()}
+    def f(h):
+        return sum((i+j+1)*h[i]*h[j] for i in range(N) for j in range(i+1,N))
+    values={h:Fraction(f(h)) for h in states}
+    mean=sum(mu[h]*values[h] for h in states)
+    variance=sum(mu[h]*(values[h]-mean)**2 for h in states)
+    # Orbit key: agreement signs, and relative signs in each component.
+    def components(h,k):
+        rem={i for i in range(N) if h[i]!=k[i]};cs=[]
+        while rem:
+            C={min(rem)};rem-=C
+            while True:
+                grow={j for i in C for j in rem if (min(i,j),max(i,j)) in edges}
+                if not grow:break
+                C|=grow;rem-=grow
+            cs.append(tuple(sorted(C)))
+        return cs
+    groups={}
+    for h in states:
+        for k in states:
+            cs=components(h,k)
+            agreement=tuple((i,h[i]) for i in range(N) if h[i]==k[i])
+            key=(agreement,tuple((C,tuple(h[i]*h[C[0]] for i in C)) for C in cs))
+            labels=tuple(h[C[0]] for C in cs)
+            groups.setdefault(key,{})[labels]=(mu[h]*mu[k],values[h],values[k])
+    small=Fraction(0);large=Fraction(0);bad=Fraction(0)
+    orbit_variance=Fraction(0);aligned_mass=Fraction(0)
+    singleton_variance=Fraction(0)
+    for (agreement,shapes),rows in groups.items():
+        r=len(shapes);p=next(iter(rows.values()))[0]
+        if len(rows)!=2**r or any(v[0]!=p for v in rows.values()):
+            raise ArithmeticError("replica orbit not uniform")
+        prob=p*len(rows)
+        odd=Fraction(0);local=Fraction(0);nonlocal_=Fraction(0)
+        for mask in range(1,2**r):
+            coeff=sum(val[1]*__import__('math').prod(s for j,s in enumerate(label)
+                      if mask>>j&1) for label,val in rows.items())/len(rows)
+            if mask.bit_count()%2:
+                odd+=coeff**2
+                if any(mask>>j&1 and len(shape[0])==1 for j,shape in enumerate(shapes)):
+                    local+=coeff**2
+                else:nonlocal_+=coeff**2
+            singleton_variance+=prob*coeff**2*sum(
+                bool(mask>>j&1) and len(shape[0])==1 for j,shape in enumerate(shapes))
+        direct=sum((v[1]-v[2])**2 for v in rows.values())/(2*len(rows))
+        if direct!=2*odd:raise ArithmeticError("Walsh complement identity failed")
+        orbit_variance+=prob*direct
+        E=any(2*sum(s==sign for _,s in agreement)>N for sign in (-1,1))
+        if E:
+            aligned_mass+=2*prob
+            small+=4*prob*local;large+=4*prob*nonlocal_
+    if orbit_variance!=variance:raise ArithmeticError("replica variance identity failed")
+    # Independently enumerate aligned pairs, including ties.
+    for h in states:
+        for k in states:
+            kk=tuple(-v for v in k) if sum(h)*sum(k)<0 else k
+            if values[k]!=values[kk]:raise ArithmeticError("test not layer-even")
+            E=any(2*sum(a==b==sign for a,b in zip(h,kk))>N for sign in (-1,1))
+            if not E:bad+=mu[h]*mu[k]*(values[h]-values[kk])**2/2
+    if small+large+bad!=variance:raise ArithmeticError("aligned split failed")
+    physical_variance=Fraction(0);energy=Fraction(0)
+    for h in states:
+        for i in range(N):
+            k=h[:i]+(-h[i],)+h[i+1:]
+            rate=weights[k]/(weights[h]+weights[k])
+            # For a two-point heat bath the conditional variance equals
+            # the physical Dirichlet form of this actual rung update.
+            energy+=mu[h]*rate*(values[h]-values[k])**2/2
+        for i in range(N):
+            k=h[:i]+(-h[i],)+h[i+1:]
+            if h[i]==1:
+                mass=mu[h]+mu[k]
+                physical_variance+=mu[h]*mu[k]/mass*(values[h]-values[k])**2
+    if physical_variance!=energy or singleton_variance>2*physical_variance:
+        raise ArithmeticError("component resampling descent failed")
+    return variance,small,large,bad,aligned_mass,singleton_variance,energy
