@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 11 December 2026 · through L5-70"
+!!! info "Research status · 11 December 2026 · through L5-71"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -3153,7 +3153,107 @@ The next challenge is to show that recurrent actual vortex amplification cannot 
 **Support:** [Protected L5-70](https://github.com/grandchallenge/MATHSOLVE/blob/784ad1b2e993922081070e1682fbb24f30425481/work_packages/NS_CI_R014_A2_L5_70_C2_MATERIAL_CONTRAST_OBSTRUCTION.md).
 
 
-## 30. What would count as success?
+## 30. L5-71: necessary circulation divergence and material flux reconstruction
+
+A more geometric necessary condition does not require the compressed-normal diversity of L5-70. Circulation detects escaping deformation even at a gradient record not known to be dominated by vorticity.
+
+### Circulation detects a Fourier annulus
+
+For a solenoidal velocity $f$, let $C_f(\rho)$ be the supremum of the absolute circulation over all round circles of radius $\rho$, with arbitrary center and normal. By Stokes, this is the flux of $\omega_f=\nabla\times f$ through the corresponding planar disks.
+
+For a fixed coordinate normal, the disk-average multiplier on the normal component of vorticity is the Fourier transform of the uniform unit disk in the transverse frequency variables scaled by $\rho$. It equals one at zero and is smooth and nonzero near zero. Choose a fixed sufficiently small $\alpha>0$ and $\rho=\alpha/2^q$. On an enlarged annular support the disk-average multiplier then has a smooth inverse with a uniformly bounded rescaled annular kernel. Applying this inverse and the annular inverse-curl gradient multiplier gives
+
+$$
+\|\nabla\Delta_q f\|_\infty
+\le C2^{2q}C_f(\alpha/2^q).
+$$
+
+Only the three coordinate normals are needed. No global Riesz-transform supremum bound is used. Circulation is invariant under addition of a constant velocity. For a smooth low filtered velocity, its circle circulation is the convolution in circle center of the actual velocity circulation. The filtered supremum is therefore bounded by a fixed multiple of the actual one at the same radius.
+
+### Necessary unbounded flux on shrinking circles
+
+At the L5-68 gradient records use $M_n=\|\nabla u(t_n)\|_\infty$ and $K_n\asymp\sqrt{M_n/\nu}$. The quantitative escaping frequency $k_n=K_nr_n$ satisfies
+
+$$
+r_n^2\asymp C_2\delta_n+D_n^{-1/2},
+$$
+
+where $\delta_n$ is the normalized local selector expenditure and $D_n$ the preceding normalized classical history. Under A2, $r_n\to0$ and $k_n\to\infty$. At sufficient locked-threshold smallness the inner low field $w_n=S_{\log_2 k_n}u$ carries a fixed fraction of $M_n$. The buffered low field $\ell_n=S_{\log_2 k_n+d}u$ contains it.
+
+Finite energy excludes the frequencies below a sufficiently small multiple of $(M_n/E)^{2/5}$ from carrying all that deformation. Apply the circle estimate to the remaining finite band of $\ell_n$, with the inner low filter. The squared frequencies sum geometrically:
+
+$$
+cM_n\le Ck_n^2\max_q C_{\ell_n}(\alpha/2^q).
+$$
+
+Hence there are actual round circles for the low and full velocities, not necessarily at the same center, with radii $\rho_n$ and circulation magnitudes satisfying
+
+$$
+\begin{aligned}
+c/k_n&\le\rho_n\le C(E/M_n)^{2/5},\\
+|\Gamma_n|&\ge cM_n/k_n^2\\
+&\ge\frac{c\nu}{C_2\delta_n+D_n^{-1/2}}.
+\end{aligned}
+$$
+
+Both radii tend to zero and both circulations diverge in units of viscosity. This conclusion does not require persistent vortex alignment or a uniform lower bound on normalized vorticity at the gradient records. In particular, a uniform bound on circulation over all sufficiently small round circles, together with A2 and the sufficient threshold comparison, would exclude a first singularity.
+
+### Actual Kelvin transport
+
+Orient a selected full-velocity circle positively and follow its spanning disk backward by the actual full material flow to a fixed earlier regular time $a$. Write $S_n(t)$ for the transported disk and $\Gamma_n(t)$ for its boundary circulation. The exact unforced Navier–Stokes Kelvin equation is
+
+$$
+\Gamma_n'(t)=\nu\int_{S_n(t)}\Delta\omega\cdot n\,dA.
+$$
+
+The pressure and kinetic-energy gradients integrate to zero. The viscous term is signed; no nonpositive sign is assumed. Define its accumulated positive part by
+
+$$
+P_n=\nu\int_a^{t_n}
+\left(\int_{S_n(t)}\Delta\omega\cdot n\,dA\right)_+dt.
+$$
+
+The necessary circulation demand therefore gives
+
+$$
+\boxed{
+\frac{c\nu}{C_2\delta_n+D_n^{-1/2}}
+\le |\Gamma_n(a)|+P_n.
+}
+$$
+
+The initial flux is bounded by initial vorticity supremum times transported disk area, or initial velocity supremum times boundary length. Initial energy does not bound circulation over arbitrary deformed loops. If the positive viscous input does not account for the demand, the initial material surface must have increasingly large area or boundary length. Volume preservation bounds the area expansion of backward material transport by $\exp(\int_t^{t_n}\|\nabla u\|_\infty ds)$: the cofactor of the inverse deformation equals the transpose of the forward deformation. Thus the geometric alternative has a quantitative inverse-strain requirement, but the strain clock is not the A2 selector clock.
+
+### Coherent low-vortex flux is approximately inherited
+
+Use a fixed buffered low field on one record slab, with the exact forced Euler equation of L5-69. Follow a terminal round disk of radius $\rho$ backward by its own low-field flow, not the full velocity flow. The Kelvin defect is bounded by
+
+$$
+|\Gamma_\ell(b)-\Gamma_\ell(a)|\le\pi\rho^2 Q,
+$$
+
+where $Q$ is the area-weighted curl-force integral of L5-70. It is small on fixed normalized record slabs for sufficiently small threshold and tolerance.
+
+If a terminal center has vorticity magnitude $\beta>0$, orient the disk along that vorticity and choose $\rho=\alpha_1\beta/(Rm_\ell(b))$ with small fixed $\alpha_1$, where $R$ bounds the low support and $m_\ell=\|\nabla\ell\|_\infty$. The band-limited vorticity derivative estimate ensures flux density at least $3\beta/4$ throughout this disk. Hence
+
+$$
+\begin{aligned}
+\Gamma_\ell(b)&\ge3\pi\rho^2\beta/4,\\
+\frac{|\Gamma_\ell(b)-\Gamma_\ell(a)|}{\Gamma_\ell(b)}
+&\le4Q/(3\beta).
+\end{aligned}
+$$
+
+For normalized $\beta$ bounded below and $R\to0$, the physical circulation diverges at least as $c\nu R^{-2}$. If $Q\le\beta/4$, at least two thirds of this terminal circulation was already present on the transported initial loop. The initial loop need not be round. The relative defect estimate need not apply to every circle in the strain-based detection theorem, because its average vorticity may be small.
+
+A coherent transverse section with flux density at least $c\beta$ has area radius divided by the vorticity-based viscous length bounded by $C\sqrt{|\Gamma|/\nu}$. Stretching a fixed bounded-flux coherent tube therefore cannot by itself produce the diverging relative width of the strong escaping vortex. New material circulation must be recruited or produced. This does not assume nested record-dependent loops, a single tube spanning all records, or small cumulative force error over changing filters.
+
+The remaining obligation is to bound both initial material flux recruitment and positive viscous flux production by a common A2 resource. Neither has been controlled here. No universal lower cascade theorem, independent certification or A2 closure.
+
+**Support:** [L5-71 mathematical development](https://github.com/grandchallenge/MATHSOLVE/pull/1621).
+
+
+## 31. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -3162,10 +3262,10 @@ The next challenge is to show that recurrent actual vortex amplification cannot 
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Actual material-line contrast and compressed-normal directional lower demand | Calibrate threshold; establish contrast proximity or exclude persistent tangential alignment during recurrent amplification |
+| Local nonlinear interference | Necessary divergent circulation on shrinking circles; exact material flux reconstruction alternative | Calibrate threshold; bound material circulation recruitment and positive viscous flux production by a common A2 resource |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** calibrate the locked threshold and investigate the evolution of compressed material normals and the width and curvature of actual vortex tubes. Establish contrast proximity or directional sampling during repeated amplification, with control of the finite-energy line allowance and forcing. L5-70 supplies a conditional lower gradient demand; A2 remains open.
+**First executable step:** calibrate the locked threshold and bound initial material circulation recruitment together with positive viscous flux production on the actual transported loops. L5-71 gives a necessary diverging circulation demand, not a contradiction to A2. A2 remains open.
