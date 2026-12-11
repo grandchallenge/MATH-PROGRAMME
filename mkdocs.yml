@@ -117,6 +117,7 @@ extra_css:
   - stylesheets/extra.css
   - stylesheets/deep.css
   - stylesheets/editorial.css
+  - stylesheets/f379-plates.css
   - stylesheets/progress.css
   - stylesheets/euclid-book-vii.css
   - stylesheets/gcl-brand.css
@@ -125,6 +126,7 @@ extra_css:
 extra_javascript:
   - javascripts/semantic-catalog.js
   - javascripts/mkdocs-math.js
+  - assets/oai26/f379/plates.js
 
 # Temporary presentation-only suppression; keep the navigation tree intact.
 extra:
