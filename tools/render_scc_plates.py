@@ -774,3 +774,25 @@ p += [line(24,486,736,486),txt(28,521,"Common kernel dimension two or three.",21
       txt(28,550,"The ten-gate question is still open.",17,MUTED)]
 write("47-rank-three-cliques","47","Rank-three flag clique reduction",580,
       "Six possible nonempty weight-two flag clique patterns. All except the four-vertex clique are excluded; 168 necessary envelopes remain, not circuits.",p)
+
+# XLVIII: a common input space, not independent packet directions.
+p=[txt(28,78,"The shared input space is too small",26,serif=True),
+   txt(28,106,"Four feedback positions, rank three.",17,MUTED)]
+for i in range(4):
+    x=35+173*i
+    p += [rect(x,143,158,66,PALE,TEAL,5),txt(x+79,169,"Gate "+str(i+1),19,INK,"middle"),
+          txt(x+79,193,"2 affine controls",16,MUTED,"middle")]
+p += [txt(380,244,"At most 8 independent source directions",20,INK,"middle",weight="700"),
+      txt(380,275,"+ at most 3 readout slopes",19,INK,"middle"),
+      line(24,298,736,298),txt(28,332,"Available",18,INK)]
+for i in range(14):
+    p.append(rect(166+38*i,311,32,29,TEAL if i<11 else PALE,TEAL if i<11 else MUTED,3))
+p += [txt(28,385,"Required",18,INK)]
+for i in range(14):
+    p.append(rect(166+38*i,364,32,29,GOLD,GOLD,3))
+p += [txt(380,431,"11 < 14",30,INK,"middle",weight="700"),
+      txt(380,461,"All 168 remaining envelopes excluded.",19,INK,"middle"),
+      line(24,482,736,482),txt(28,518,"Rank-three zero-present sector closed.",21,INK,serif=True),
+      txt(28,545,"Ten-gate feasibility remains open.",17,MUTED)]
+write("48-feedback-support-dimension","48","Essential dimension obstruction",575,
+      "Four gate positions give at most eight source slopes and three readout slopes. The resulting eleven-dimensional common space cannot contain the target's fourteen-dimensional leading symbol.",p)
