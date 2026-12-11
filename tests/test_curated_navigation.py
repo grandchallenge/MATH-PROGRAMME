@@ -40,6 +40,20 @@ class CuratedNavigationTests(unittest.TestCase):
         self.assertIn("PROGRAMME_ATLAS.md", pages["About GCL"])
         self.assertIn("REFERENCE_LIBRARY.md", pages["Reference"])
 
+    def test_openmath_public_retirement_is_narrow(self):
+        self.assertFalse(vd.retirement_errors())
+        self.assertEqual(len(vd.RETIRED_PUBLIC_DOCS), 5)
+        nav = vd.nav_documents()
+        public = vd.docs_documents()
+        for rel in vd.RETIRED_PUBLIC_DOCS:
+            self.assertTrue((ROOT / "docs" / rel).is_file())
+            self.assertNotIn(rel, public)
+            self.assertNotIn(rel, nav)
+            for index in vd.REFERENCE_INDEXES:
+                self.assertNotIn("../" + rel, (ROOT / "docs" / index).read_text())
+        self.assertIn("oai26/index.md", nav)
+        self.assertIn("campaigns/GCL_ERDOS3.md", nav)
+
     def test_header_tab_configuration_preserves_navigation_tree(self):
         cfg = yaml.safe_load((ROOT / "mkdocs.yml").read_text())
         hidden = cfg.get("extra", {}).get("hidden_header_tabs", [])

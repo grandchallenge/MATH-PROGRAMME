@@ -9,6 +9,14 @@ copyright: Grand Challenge Labs · Mathematics Programme
 docs_dir: docs
 site_dir: site
 
+# Retired public exposition only; source files and campaign authority remain intact.
+exclude_docs: |
+  /campaigns/OPENMATH_2026_CHARTER.md
+  /campaigns/OPENMATH_2026_PARTICIPANT_TRIAL.md
+  /campaigns/OPENMATH_2026_RESEARCH_AGENDA.md
+  /campaigns/OPENMATH_2026_SPRINT_PROFILE.md
+  /campaigns/OPENMATH_2026_STATUS.md
+
 
 nav:
   - Home: index.md
@@ -28,8 +36,6 @@ nav:
   - Current Research:
       - Research Overview: CURRENT_WORK.md
       - Erdős Problem 3: campaigns/GCL_ERDOS3.md
-      - OpenMath 2026: campaigns/OPENMATH_2026_STATUS.md
-      - OpenMath Research Agenda: campaigns/OPENMATH_2026_RESEARCH_AGENDA.md
       - Geometric Mechanisms: campaigns/VGSE_001_STATUS.md
       - Odd Zeta Values: campaigns/OZ_001_STATUS.md
       - Figurate Diophantine Tuples: campaigns/FIGURATE_PILOT_001.md
