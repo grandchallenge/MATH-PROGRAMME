@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 10 December 2026 · through L5-66"
+!!! info "Research status · 11 December 2026 · through L5-67"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -2692,7 +2692,112 @@ The new necessary mechanism is an increasingly high-Reynolds band between the en
 **Support:** [Protected L5-66](https://github.com/grandchallenge/MATHSOLVE/blob/e6689981d0bf0e51b9cb9c1a2a2d05992b5f466b/work_packages/NS_CI_R014_A2_L5_66_C2_DEFORMATION_RECORD_SCALE_ESCAPE.md).
 
 
-## 26. What would count as success?
+## 26. L5-67: pressure localization and the directional stretching alternative
+
+At the gradient records of L5-66 write $A_n=\nabla v_n$, $H_n=\nabla^2p_n$ in viscosity-one coordinates. The canonical pressure satisfies $-\Delta p_n=\mathrm{tr}(A_n^2)$ and $H_{n,ij}=R_iR_j\mathrm{tr}(A_n^2)$, where $R_i$ denotes a Riesz transform. Its trace-free part is $H_n^\circ=H_n+\mathrm{tr}(A_n^2)I/3$. No unlocalized Riesz-transform supremum bound is assumed.
+
+### Spatial variation and pressure output localization
+
+On a fixed normalized backward slab set $a_{n,q}=\sup_s\|\Delta_q A_n(s)\|_\infty$. The L5-66 estimates give the fixed-annulus limit bound $C\min(c_0 2^{2q},2^{-2q})$, with uniform majorants $C$ for negative $q$ and $C2^{-2q}$ for nonnegative $q$. Bernstein and dominated summation give
+
+$$
+\begin{aligned}
+\limsup_n\|\nabla A_n\|_\infty
+&\le C\sum_q\min(c_0 2^{3q},2^{-q})\\
+&\le Cc_0^{1/4}.
+\end{aligned}
+$$
+
+All norms here are uniform on the slab. For the pressure estimate split $A_n=L+Z$ with $L=S_{p-d}A_n$, choosing a fixed integer $d$ so that the product of two such low fields misses annulus $p$. The annular pressure kernel has uniformly bounded $L^1$ norm. The difference $\mathrm{tr}(A_n^2)-\mathrm{tr}(L^2)$ is bounded by $C\|Z\|_\infty$, since the gradient record is bounded by one. Therefore
+
+$$
+\|\Delta_p H_n\|_\infty
+\le C\min\left(1,\sum_{q\ge p-d}a_{n,q}\right).
+$$
+
+Summing with derivative weights and exchanging positive sums gives a bound by $C\sum_q2^qa_{n,q}$. The differentiated annular series reconstructs the canonical finite-energy pressure, and thus
+
+$$
+\boxed{\limsup_n\|\nabla H_n\|_\infty\le Cc_0^{1/4}.}
+$$
+
+The trace-free Hessian obeys the same bound. This controls spatial variation, not the magnitude or time dependence of an approximately constant Hessian.
+
+For the unweighted high output sum, the corresponding multiplicity is $q-j+d+1$ for $q\ge j-d$. At any fixed integer $j\le0$,
+
+$$
+\begin{aligned}
+\limsup_n\|(1-S_j)H_n^\circ\|_\infty
+&\le C\sqrt{c_0}\\
+&\quad\times(1+|j|+\log(1/c_0)).
+\end{aligned}
+$$
+
+We take $0<c_0\le1$; the zero-threshold limiting bound is zero. At the physical low end, the pressure Hessian is an order-two multiplier on the $L^1$ velocity tensor. Its annular kernel supremum is bounded by $C2^{5q}$, giving $\|S_q\nabla^2p\|_\infty\le CE^2 2^{5q}$, where $E=\sup\|u\|_2$. The trace-free estimate is identical. Choose a dyadic physical cutoff $d_n$ of order $\eta(M_n/E)^{2/5}$, with fixed small $\eta>0$, and put $r_n=\log_2(d_n/K_n)$. Then the intermediate normalized pressure
+
+$$
+P_n=(S_0-S_{r_n})H_n^\circ
+$$
+
+approximates $H_n^\circ$ with limiting supremum error at most
+
+$$
+C\{\eta^5+\sqrt{c_0}(1+\log(1/c_0))\}.
+$$
+
+The pressure-output band has physical endpoints of order $\eta(M_n/E)^{2/5}$ and $K_n$. The generating velocity-input frequencies need not lie in that band. The upper bound for the intermediate pressure amplitude still contains the growing logarithm of $K_n/d_n$; A2 has not bounded that amplitude uniformly.
+
+### The actual material strain equation
+
+Let $B_n(s)=S_0 A_n(s,X(s))$, where $X'=v_n(s,X)$ is an actual material trajectory. Set $\delta_n=\|\nabla A_n\|_\infty+\|\nabla H_n\|_\infty$. The fixed filter has an integral-one Schwartz kernel. Its approximation error is bounded by the first moment times $\delta_n$. The filtered convection commutator uses the velocity increment times the gradient of $A_n$, bounded by the same quantity; the diffusion term moves one derivative onto the filter. The product error for $A_n^2$ also has this bound. Taking the trace-free part of the filtered actual gradient equation gives
+
+$$
+\begin{aligned}
+B_n'&=-B_n^2+\tfrac13\mathrm{tr}(B_n^2)I\\
+&\quad-H_n^\circ(s,X(s))+e_n,\\
+|e_n|&\le C\delta_n .
+\end{aligned}
+$$
+
+The limiting error is at most $Cc_0^{1/4}$; no smallness of the actual unfiltered Laplacian or absolute pressure is required.
+
+Write $B=S+W$ for symmetric strain and skew rotation. Let $Wx=(\omega\times x)/2$. On an interval where the coarse vorticity satisfies $|\omega|\ge\beta>0$, define its direction $\xi=\omega/|\omega|$, directional stretching $a=\xi^TS\xi$, and misalignment $b=(I-\xi\xi^T)S\xi$. With $J=I-\xi\xi^T$, let $D=JSJ+(a/2)J$ be the trace-free transverse strain. The coarse vorticity equation gives $\xi'=S\xi-a\xi+O(\delta_n/\beta)$. Since $W\xi=0$, differentiating $a$ gives
+
+$$
+\begin{aligned}
+a'&=|S\xi|^2-2a^2+\tfrac13\mathrm{tr}(B^2)\\
+&\quad-\xi^TH_n^\circ\xi+O(\delta_n(1+\beta^{-1})).
+\end{aligned}
+$$
+
+The identities $|S\xi|^2=a^2+|b|^2$ and $\|S\|_F^2=3a^2/2+2|b|^2+\|D\|_F^2$, together with $\mathrm{tr}(B^2)=\|S\|_F^2-|\omega|^2/2$, yield the directional alternative
+
+$$
+\begin{aligned}
+a'&=-\tfrac12 a^2-\tfrac16|\omega|^2\\
+&\quad+\tfrac53|b|^2+\tfrac13\|D\|_F^2\\
+&\quad-\xi^TH_n^\circ\xi+O(\delta_n(1+\beta^{-1})).
+\end{aligned}
+$$
+
+In particular, for sustained $a\ge\alpha>0$, $|\omega|\ge\beta$ and nondecreasing endpoint stretching $a(d)\ge a(c)$, suppose the sum of the two positive anisotropy terms is at most $\sigma$ on $[c,d]$. Substitution of the intermediate pressure and integration give the necessary signed pressure cost
+
+$$
+\begin{aligned}
+\int_c^d-\xi^TP_n\xi\,ds
+&\ge(\alpha^2/2+\beta^2/6\\
+&\qquad-\sigma-\epsilon_n)(d-c).
+\end{aligned}
+$$
+
+Here the limiting error is bounded by a constant times the sum of $(1+\beta^{-1})c_0^{1/4}$, $\eta^5$, and $\sqrt{c_0}(1+\log(1/c_0))$. Thus persistent, nearly aligned axisymmetric stretching requires favourable anisotropic pressure if the coefficient is positive. Without that pressure, misalignment or transverse anisotropy must contribute. No universal geometry is attributed to singular solutions.
+
+The result is a necessary dimensionless pressure/strain balance on the actual evolving solution, not yet an A2 selector charge. Neither the signed pressure integral nor the positive anisotropy terms have been bounded by the rescaled selector expenditure. The next target is a lower selector occupancy bound for this actual-flow alternative or a direct control of L5-15 overshoot. The locked threshold comparison and A2 remain open.
+
+**Support:** [Protected L5-67](https://github.com/grandchallenge/MATHSOLVE/blob/7693786fe6d92c499c7ec81de84eb4fc85a38472/work_packages/NS_CI_R014_A2_L5_67_C2_PRESSURE_STRAIN_RECONSTRUCTION.md). No independent certification.
+
+
+## 27. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -2701,10 +2806,10 @@ The new necessary mechanism is an increasingly high-Reynolds band between the en
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Terminal threshold inheritance and conditional ancient rigidity; gradient-record scale escape and necessary high-Reynolds deformation | Calibrate threshold; control evolution and nonlocal pressure of escaping band; obtain selector occupancy or overshoot estimate |
+| Local nonlinear interference | Deformation scale escape; pressure output localization and directional pressure/anisotropy balance | Calibrate threshold; convert sustained pressure/strain reconstruction into a selector occupancy or overshoot estimate |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** calibrate the locked threshold and control the escaping high-Reynolds deformation band between successive gradient records. Seek a pressure/strain compatibility or selector-occupancy estimate that controls the L5-15 overshoot without assuming a bounded affine background. A2 remains open.
+**First executable step:** calibrate the locked threshold and establish a selector occupancy or upper-band overshoot bound for the directional pressure/strain alternative of L5-67. Do not assume persistent vortex alignment or bound absolute pressure by its spatial variation. A2 remains open.
