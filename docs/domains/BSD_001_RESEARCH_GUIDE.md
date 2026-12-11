@@ -1983,7 +1983,7 @@ It is nonnegative and is zero exactly when the kernel has finite cardinality. If
 **Technical.** Under the rank-one, finite-Sha, ordinary semistable S3 hypotheses of Section 31, let $P$ generate the completed rational Mordell-Weil lattice, let $s$ denote the index exponent of the base global cyclotomic universal norms in $\mathbb Z_2\kappa(P)$, and let $j$ denote the length of the cyclic image of this lattice in the direct sum of the actual local quotients by universal norms. Define the base arithmetic budget
 
 $$
-B=\mathrm{length}_{\mathbb Z_2}\Sha(E/\mathbb Q)[2^\infty]
+B=\mathrm{length}_{\mathbb Z_2}\mathrm{Ш}(E/\mathbb Q)[2^\infty]
 +\delta_2+\sum_{\ell\mid N_E}v_2(c_\ell),
 \qquad
 \delta_2=\mathrm{length}_{\mathbb Z_2}
@@ -2030,3 +2030,36 @@ $$
 Thus this is an actual rank-one finite-Sha curve with nonzero integral kernel. Its correction is $4+w-s$, between zero and $1+w$. If descent establishes zero 2-primary Sha, the two possibilities are norm index eight or sixteen, giving correction one or zero respectively. Neither the actual Sha order nor the global norm index has yet been computed; the two positive controls 53a1 and 61a1 independently check the formula with both lengths zero.
 
 **Scope and evidence.** [CURVE-94–97 and exact replay](https://github.com/grandchallenge/MATHSOLVE/pull/1585). The finite certificate passed, including the actual rank-one nonvanishing bounds. The next substantive task is exact descent and global norm detection for conductor 4983. No main conjecture or BSD equality for this new curve, uniform theorem, actual Kato source decision or independent certification is claimed.
+
+
+## 33. Certified descent and the exact residual obstruction for conductor 4983
+
+**Everyone.** The base descent now establishes that the 2-primary Tate-Shafarevich group is zero for the curve of conductor 4983. The nonzero fine Selmer obstruction is real, but it is not caused by a hidden base-field group of that order. The arithmetic budget is exactly four, and the remaining global universal-norm index is either eight or sixteen.
+
+**Educated layperson.** Rather than inspect the sizes of groups in progressively larger fields and guess their limiting behavior, we compute exactly which quadratic characters become locally trivial throughout the tower. At the first three layers this yields enough invariant information to determine the entire residual fine module. Retaining the local torsion boundaries changes its length from two to three. The remaining integral ambiguity is now unusually rigid: either the obstruction is finite, or it has exactly three independent 2-adic directions.
+
+**Technical.** The actual cubic division field has discriminant minus 6644 and class number one. The companion PARI/GP replay uses full unconditional class-group and unit certification, followed by exact S-prime generators and local tests. At the two odd-depth bad primes the local Kummer condition forces zero ramified valuation parity. At the split prime 3 the simple branch must have square norm-one value, giving two further rows. At 2 the actual local Kummer generators give a necessary even ramified valuation row. These five rows are independent in the six-dimensional unrestricted residual domain. The nondivisible rational point supplies a one-dimensional Selmer subgroup, so the 2-Selmer rank is one and
+
+$$
+\mathrm{Ш}(E/\mathbb Q)[2^\infty]=0.
+$$
+
+The previous exact budget becomes
+
+$$
+B=4,\qquad j=3,\qquad K/UK\cong\mathbb Z/2,\qquad s\in\{3,4\}.
+$$
+
+The fundamental unit has square simple value at 2; its ratio in the ramified quadratic factor has square class 2. Thus the prior sufficient unit detector fails. To establish the actual residual module, we use the cubic permutation splitting and count ray-class quadratic characters over the cubic field composed with the first three real layers. Modulus (8) suffices for the strict residual group, while modulus (24) includes the possible Tate torsion boundary at 3. Both counts use split real places, exact dyadic square tests against the next real quadratic extension, and subtraction of the scalar cyclotomic component. At 2 the integral correction permits the actual square class minus one in the quadratic branch. At 3 it permits the valuation vector with even simple coordinate and equal parities on the other two branches. No further odd-prime ramification is allowed.
+
+The certified strict cubic counts are 4, 8, 8; the integral boundary counts are 4, 8, 16; the scalar counts are 2, 2, 2. These yield invariant dimensions of the infinite fine groups, not mere finite class-group growth. Cyclicity and the invariant dimension at the degree-four layer determine
+
+$$
+R_{V,\infty}^{\vee}\cong\mathbb F_2[[U]]/(U^2),
+\qquad
+K/2K\cong\mathbb F_2[[U]]/(U^3).
+$$
+
+Consequently the fine-kernel mu invariant is zero even though the sufficient unit detector fails. Since the augmentation quotient has order two, the annihilator of the cyclic module contains an element of augmentation valuation one and residual order three. Weierstrass preparation gives an Eisenstein cubic, with quotient a discrete valuation ring $\mathcal O$ having uniformizer $U$. The actual kernel must be either $\mathcal O$ itself or a finite quotient by a uniformizer power of exponent at least three. The infinite alternative has lambda invariant three, leading correction one and norm-index exponent three. The finite alternative has lambda invariant zero, leading correction zero and norm-index exponent four.
+
+**Scope and evidence.** [CURVE-98–101 and exact replay](https://github.com/grandchallenge/MATHSOLVE/pull/1598). The complete arithmetic certificate passed. The remaining finite-versus-infinite alternative has not been decided; no 4983 main conjecture, classical BSD identity, uniform theorem, novelty or independent certification is claimed. The decisive next evidence is a finite global norm obstruction at modulus sixteen, or a compatible integral class specializing to eight times the primitive generator up to a unit.

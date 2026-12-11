@@ -588,3 +588,107 @@ def direct_collision_energy_oracle(A,threshold):
                 v=mat[j][i];mat[j]=[a-v*b for a,b in zip(mat[j],mat[i])]
     inverse=inner(source,[row[-1] for row in mat])
     return len(masked),energy/chi,inverse/chi
+
+
+def canonical_transfer_upper(A):
+    """Exact upward rational envelope for WP57's explicit transfer ratio."""
+    from math import factorial
+    A=F(A)
+    if A<1024:raise ValueError("ordered regime required")
+    q=F(19,20)
+    C2=324*(4*q*(1+q)/(1-q)**3+4*q/(1-q)**2+1/(1-q))
+    # r^6 = sum S(6,k) (r)_k, and sum (r)_k / 2^r = 2 k!
+    Cbad=6*sum(s*factorial(k) for k,s in enumerate((0,1,31,90,65,15,1)))
+    V=4*C2+Cbad
+    return 4*(4*ceil_sqrt(2*V)+6)*(1+A**4)/A**2
+
+
+def phase_excursion_bound(A,n,b,transfer=None):
+    """Rational upper bound for canonical probability of a forbidden set.
+
+    transfer is a supplied valid upper bound on max_j p_j / sum_j p_j^2;
+    default uses the exact upward envelope from WP57.
+    Replace exp(-n^2/(32b)) by 2^(-floor(n^2/(32b))).
+    """
+    A=F(A)
+    transfer=canonical_transfer_upper(A) if transfer is None else F(transfer)
+    if A<1024 or type(n) is not int or n%2 or type(b) is not int or not 4<=b<n/4 or transfer<1:
+        raise ValueError("invalid contour-cutoff contract")
+    x=16/A
+    u=2*n*n*x**(b+1)/(1-x)+F(1,2**(n*n//(32*b)))
+    return min(F(1),2*transfer*u)
+
+
+def phase_path_oracle(A,steps=8,zeta=1):
+    """Exact path and resolvent comparisons in a frozen physical bilayer.
+
+    Two particles in a 2x2 block, symmetric empty halo. Good configurations
+    have both particles in the same physical layer; a single physical
+    exchange cannot cross the two good components. This is an algebra
+    fixture for reflection and phase decomposition, not a contour gas.
+    """
+    zeta=F(zeta)
+    if type(steps) is not int or steps<0 or zeta<=0:
+        raise ValueError("invalid path oracle contract")
+    sites,states,pi,rates=finite_conditional_block(A,2,2,lambda r,c,l:0)
+    N=len(states);idx={x:i for i,x in enumerate(states)}
+    upper=sum(1<<i for i,(_,_,l) in enumerate(sites) if l==0)
+    count=lambda x:(x&upper).bit_count()
+    good={x for x in states if count(x) in (0,2)}
+    plus={x for x in states if count(x)==2}
+    bad=set(states)-good
+    masked={(x,y):c for (x,y),c in rates.items() if x in good and y in good}
+    if any((x in plus)!=(y in plus) for x,y in masked):
+        raise ArithmeticError("direct good phase crossing")
+    if any(pi[x]*c!=pi[y]*masked[y,x] for (x,y),c in masked.items()):
+        raise ArithmeticError("reflected detailed balance failed")
+    p=sum(pi[x] for x in bad)
+    Z=[F(sum(((x>>i)&1)*(1-2*c) for i,(_,c,_) in enumerate(sites))) for x in states]
+    def inner(u,v):return sum(pi[x]*u[i]*v[i] for i,x in enumerate(states))
+    one=[F(1)]*N
+    mean=inner(one,Z);Z=[v-mean for v in Z];chi=inner(Z,Z)
+    M2=max(v*v for v in Z)/chi
+    q=sum(pi[x]*Z[idx[x]]**2 for x in bad)/chi
+    def H(u,edges):
+        out=[F(0)]*N
+        for (x,y),c in edges.items():
+            out[idx[x]]+=c*(u[idx[x]]-u[idx[y]])
+        return out
+    rate=max(sum(c for (u,v),c in rates.items() if u==x) for x in states)
+    if rate<=0:raise ArithmeticError("zero uniformization rate")
+    def P(u,edges):return [a-b/rate for a,b in zip(u,H(u,edges))]
+    survival=[F(x in good) for x in states]
+    full,reflected=list(Z),list(Z)
+    for _ in range(steps):
+        survival=[v if x in good else F(0) for x,v in zip(states,P(survival,rates))]
+        full=P(full,rates);reflected=P(reflected,masked)
+    hit=1-inner(one,survival)
+    delta=[u-v for u,v in zip(full,reflected)]
+    action=inner(delta,delta)/chi
+    if not 0<=hit<=min(1,(steps+1)*p):
+        raise ArithmeticError("stationary entry bound failed")
+    if action>4*M2*hit:
+        raise ArithmeticError("coupled action bound failed")
+    def solve(edges):
+        cols=[]
+        for i in range(N):
+            u=[F(j==i) for j in range(N)]
+            cols.append([a+zeta*b for a,b in zip(H(u,edges),u)])
+        mat=[list(row)+[v] for row,v in zip(zip(*cols),Z)]
+        for i in range(N):
+            pivot=next(j for j in range(i,N) if mat[j][i])
+            mat[i],mat[pivot]=mat[pivot],mat[i]
+            d=mat[i][i];mat[i]=[u/d for u in mat[i]]
+            for j in range(N):
+                if j!=i:
+                    d=mat[j][i];mat[j]=[u-d*v for u,v in zip(mat[j],mat[i])]
+        return [row[-1] for row in mat]
+    u,v=solve(rates),solve(masked)
+    full_lap,ref_lap=inner(Z,u)/chi,inner(Z,v)/chi
+    plus_chi=sum(pi[x]*Z[idx[x]]**2 for x in plus)
+    plus_lap=sum(pi[x]*Z[idx[x]]*v[idx[x]] for x in plus)/plus_chi
+    if ref_lap!=(1-q)*plus_lap+q/zeta:
+        raise ArithmeticError("exact phase-mixture resolvent failed")
+    if not abs(full_lap-ref_lap)<=2*M2*p*(1/zeta+rate/zeta**2):
+        raise ArithmeticError("integrated path bound failed")
+    return p,hit,action,q,full_lap,ref_lap,plus_lap
