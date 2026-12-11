@@ -735,3 +735,22 @@ p += [line(24,420,736,420),txt(28,456,"Two earlier directions + one unit flag",2
       txt(28,577,"Ten-gate feasibility remains open.",17,MUTED)]
 write("45-hereditary-quartic","45","Primal restriction and spectral capacity",606,
       "Every hyperplane retains the nondivisible quartic. Deleting an affine-controlled gate cannot reduce rank three. A coordinate flag requires two earlier feedback directions, leaving earlier edges without row amplification.",p)
+
+# XLVI: the same feedback space cannot support both demands.
+p=[txt(28,78,"The two requirements contradict each other",26,serif=True),
+   txt(28,106,"Rank three, zero flag present, one unit flag.",17,MUTED)]
+for x,a,b in [(28,"Spectral necessity","Deletion loss = 1"),
+              (394,"Primal necessity","Deletion loss = 0")]:
+    p += [rect(x,137,338,84,PALE,TEAL,5),
+          txt(x+169,169,a,22,INK,"middle",weight="700"),
+          txt(x+169,197,b,20,TEAL,"middle")]
+p += [line(197,222,197,252,TEAL,2),line(563,222,563,252,TEAL,2),
+      line(197,252,563,252,TEAL,2),line(380,252,380,280,TEAL,2,True),
+      rect(65,282,630,90,WARM,GOLD,5),
+      txt(380,314,"A shared chronological Boolean normal form",21,INK,"middle",weight="700"),
+      txt(380,343,"Affine specialization forces a forbidden quartic factor.",18,INK,"middle"),
+      line(24,398,736,398),txt(28,437,"No compatible history in this sector",26,INK,serif=True),
+      txt(28,468,"Zero-absent and no-unit rank-three cases remain open.",17,MUTED),
+      txt(28,497,"The numerical interval is still [10, 16].",17,MUTED)]
+write("46-spectral-primal-factor","46","Spectral and primal deletion-loss conflict",530,
+      "The same gate must have deletion loss one for spectral compatibility and loss zero to preserve hereditary quartic nondivisibility. The exact chronological normal form proves the incompatibility.",p)
