@@ -618,3 +618,129 @@ The SPS contribution is the exact compatibility relation revealed by replica enr
 ### 9.5 Exact replay
 
 The oracle independently enumerates conditional neutral Ising configurations on a 2 by 3 rectangle, with and without a pair of charge holes splitting the neutral graph. It checks uniform orbit weights, the Walsh complement identity, the aligned-pair variance split and the local resampling descent against the actual heat-bath rung energy, at A=1,2,1024. It also evaluates the rational tilted-chain envelope (less than 0.212). The disconnected fixture is an important adverse test: strong neutral ordering does not itself preclude independent orientation information on disconnected pieces. The finite fixture tests the algebra, not the equilibrium frequency of such pieces or their coupling to macroscopic charge. All 24 scoped tests and both math Markdown gates passed at candidate befd843ccd87476a981e75a1601f67c67cffa873, capture d884bcd052d649b4866cd5af7bffcb5c. No independent certification.
+
+
+## 10. Geometry-sensitive descent: charge suffices for density prediction at sufficiently strong fixed ordering
+
+Continuation of the exact Section 9 candidate a623fa1282b2232ca23a53964da73cb7ab50c43a. We replace the diameter-based block bound by the cutwidth of the actual disagreement graph. Using both physical layers, a local canonical contour inclusion estimate, and a union-of-rectangles cutwidth inequality, we close the neutral-state elimination for the explicit stronger fixed threshold $A\ge2^{640}$. This very conservative threshold is not a result at the original endpoint A=1024. Temperature is held fixed throughout the limit, so the result does not use global dilution. The remaining charge-field transport decision is open.
+
+### 10.1 A direct component path comparison without square blocks
+
+For a connected disagreement component C in the conditional pair of Section 9, let w(C) be the minimum, over vertex orderings, of the maximum number of internal graph edges joining a prefix to its complement (edge cutwidth). Choose a minimizing ordering deterministically from the geometry, independent of the replica signs. For given positive integers s,w call C admissible when its size is at most s and its cutwidth at most w. Write $P_{\rm bad}$ for the aligned-pair probability of at least one inadmissible component.
+
+On the component-swap orbit, flipping its label changes the first replica's f value from f(h) to f(h^C). The sum over admissible components of the mean half squared differences dominates the odd Walsh coefficient sum involving any admissible component, since each character involving a given component contributes twice its squared coefficient to that component's half squared difference. In particular on E with all components admissible it controls the entire half squared difference of f(h),f(h'). The alignment argument of Section 9.2 and Cauchy-Schwarz on the exceptional event give
+
+$$
+\mathbb E\,\mathrm{Var}(f\mid q)
+\le \mathbb E_{\rm pair}\sum_{C\ {\rm admissible}}
+(f(h)-f(h^C))^2
++2\|f\|_4^2\sqrt{2p_*+P_{\rm bad}}.
+$$
+
+Here pair denotes the original, unaligned joint law; the factor two in the aligned law on E cancels the factor one half. The geometry condition is orbit invariant. Alignment leaves both f values unchanged for layer-even f, so their marginal fourth moments are those of the actual material.
+
+For each admissible C, exchange the two replica labels one site at a time in its chosen ordering. The intermediate pair after a prefix P has both signs flipped at each site of P. The disagreement set D remains exactly unchanged. On an edge from C to an agreement site, the joint interaction energy cancels before and after every prefix. Only the internal cut edges can affect the ratio of pair weights; the product Gibbs exponent across any cut edge changes by at most four. Thus the original pair weight divided by the intermediate pair weight is at most $A^{4w}$.
+
+For a fixed site i of C, mapping the original pair to the intermediate pair just before processing i is injective: D is unchanged, i identifies its unique component, and the deterministic prefix is recoverable from that geometry. Inverting the paired flips recovers the original pair. Telescoping Cauchy-Schwarz costs at most s; summing over all admissible components and steps then costs no multiplicity factor, because each site belongs to at most one component. The change in f at the step is precisely the change from a physical rung flip in the first replica, regardless of the second replica flip. The actual microscopic rung heat-bath rate at a neutral site is at least $1/(1+A^8)$. Consequently
+
+$$
+\boxed{
+\mathbb E\,\mathrm{Var}(f\mid q)
+\le \frac{2s(1+A^8)A^{4w}}{n^2}\langle f,Lf\rangle
++2\|f\|_4^2\sqrt{2p_*+P_{\rm bad}}.
+}
+$$
+
+This is a descent from a pair path to the full actual physical Dirichlet form, not a proposal to replace physical rung dynamics by simultaneous two-replica updates. The pair path is only a comparison device. In particular arbitrarily long thin paths have cutwidth one. The bound no longer pays for unused sites of an enclosing square.
+
+### 10.2 Local canonical inclusion in both transformed layers
+
+We need a stronger probability bound than the one-layer marginal bound in Section 9.4. Specify exact short connected dual wall components in each transformed layer of one physical replica, with total length T across the two layers. Components have length below n/4, hence individually trivial torus homology. In an unconditioned periodic layer, deleting a prescribed compatible family of such exact components is injective into admissible physical wall families, since deletion preserves homology and the deleted components are fixed. The Gibbs weight ratio is exactly the product of their activities. Thus the unconditioned product probability of the specified two-layer occurrence is at most $A^{-T}$; an incompatible prescription has probability zero.
+
+The event specifying a connected wall component is local: require its edges present and every other dual edge incident to its vertices absent. These predicates involve at most 16 times its length primal spin sites, since a connected graph of length l has at most 2l vertices, at most four incident edges at each, and two primal endpoints per edge. The specified families therefore impose conditions on at most 16T sites in either layer. For T<=n and sufficiently large n, condition in the unconditioned product on all spins of the second layer, one checkerboard class of the first, and the first-layer local support. The specified occurrence event is now measurable, and at least n^2/4 first-layer bits remain conditionally independent Bernoulli bits with probabilities in $[c,1-c]$, $c=(1+A^4)^{-1}$. The probability that their sum equals any specified integer is at most $C_A/n$, by the checkerboard Fourier atom bound of WP57 with this number of bits. This bounds the conditional probability of the count collision, on the specified occurrence event. Dividing by the unconditional collision probability, bounded below by $c_A/n$ in WP57, cancels the factor n. We obtain
+
+$$
+\pi_n(\text{specified components in both layers})
+\le C_A A^{-T}\quad(T\le n).
+$$
+
+For all T the direct collision division gives the weaker upper bound $C_A n A^{-T}$. The constants here can depend on fixed A but not on n or the specified family. This is a local conditioning argument, not independence of the two layers after canonical conditioning.
+
+For prescribed colored component families in both conditional replicas, with union lengths $T_1,T_2$ in the two bilayers, respectively, their joint probability under the original pair is bounded by the minimum of the two single-replica marginal bounds, hence by $C_A A^{-\max(T_1,T_2)}$ if $T_1+T_2\le n$ and by $C_A n A^{-\max(T_1,T_2)}$ always. Alignment changes the pair probability by at most a factor two. This uses the actual shared charge constraint, not independent canonical bilayers.
+
+### 10.3 A planar union cutwidth inequality
+
+For a finite planar set S of square-lattice vertices let p(S) be its edge perimeter (all lattice edges with one endpoint in S). For connected S a column sweep, ordering vertices within each column by rows, cuts at most the number of rows in the bounding box plus one edges at each prefix. Each row contributes at most one horizontal crossing, and the partially processed column at most one vertical crossing. The row sweep gives the corresponding column bound. Each nonempty row and column contributes at least two perimeter edges; connectedness ensures the bounding-box spans have no missing row or column. Therefore the induced graph has cutwidth at most $p(S)/4+1$. The same bound holds for disconnected S by concatenating the orderings of connected components, and cutwidth cannot increase by deleting vertices or edges from a graph.
+
+Suppose S1,S2 are two finite vertex sets with connected union U, and let $P=\max\{p(S_1),p(S_2)\}$. Write e for the number of edges between S1 and $S_2\setminus S_1$. The order that first processes S1 and then the remaining vertices of S2 gives cutwidth at most $P/4+1+e$, using monotonicity under vertex deletion. Independently, $p(U)\le p(S_1)+p(S_2)-e$: decompose the sites into S1 only, S2 only, their intersection and the exterior; each edge counted in e is counted at least once more in the sum of individual perimeters than in the union perimeter. The direct perimeter bound on U therefore gives cutwidth at most $P/2+1-e/4$. Taking the smaller of these two bounds for all e>=0 yields
+
+$$
+\boxed{w(U)\le 9P/20+1.}
+$$
+
+Indeed the two affine expressions intersect at e=P/5. The argument includes overlap of the two sets; disjoint ownership is not assumed.
+
+Each short dual component of length l has a planar fill enclosed by a lattice cell rectangle with perimeter at most l. In a lifted closed Euler tour the number of steps in each coordinate direction is at least twice the span in that coordinate; the rectangle of primal cells bounded by the dual coordinate extrema has side lengths equal to these spans. This also bounds its area by $l^2/16$. Use such rectangles to cover C: on the event of two good aligned bilayers in Section 9.2, each neutral disagreement site is a minority site in BOTH transformed layers of exactly one of the two replicas. For each of those two layers select a short component whose fill covers the site. Collect the distinct occurrences, tagged by replica and transformed layer. For each mixed choice of one transformed layer in replica one and one in replica two, the chosen rectangles cover all of C. Discard any rectangle contained in another (keep one representative of equal rectangles). The remaining rectangles still cover C, all meet C, and their union is connected. On the event of component diameter at most d and original contour cutoff b with $d+b=o(n)$, they all lift together to a planar box around a chosen site of C, without any wraparound edge identification.
+
+For a mixed cover let $P_i$ be the total contour length of its retained rectangles tagged by replica i. The perimeter of the union of rectangles of replica i is at most $P_i$. By the union cutwidth inequality and monotonicity for the covered component C,
+
+$$
+w(C)\le (9/20)\max(P_1,P_2)+1.
+$$
+
+Suppose $w(C)>w$. Every mixed cover must have some replica total length greater than $20(w-1)/9$. Call a replica-layer choice high if it attains such a length in at least one mixed cover using that layer. If each replica had a non-high layer, the mixed cover choosing those two layers would contradict the displayed inequality. Thus some one replica has BOTH its layers high. There exist two mixed covers whose union contains a specified family of contour occurrences in that replica of total length greater than $40(w-1)/9$, summing the distinct layer tags. This is the reason to use both physical layers rather than a one-layer defect bound.
+
+### 10.4 Count the necessary rectangle certificates
+
+We supply an explicit, deliberately conservative entropy bound. A family of distinct tagged short wall components, whose cell rectangles form a connected nearest-neighbor union and no rectangle is contained in another, is rooted at a specified primal site lying in some rectangle. Write L for the sum of their lengths, r for the number of members. We count at most $256^L$ such families, including all four possible replica-layer tags. Here is a coding proof. Choose a spanning tree of the rectangle adjacency graph, rooted at a rectangle covering the specified site. Adjacent incomparable rectangles have boundary sites either coincident or nearest neighbors: for intersecting axis-aligned integer rectangles neither containing the other, their boundary lines intersect on lattice sites; for disjoint nearest-neighbor rectangles use facing boundary sites. Degenerate one-cell widths are covered by declaring all their sites boundary. This gives attachment sites on the parent boundary and an offset with at most five possibilities to the child boundary. Each parent of length l has at most l boundary sites. Order children by these attachment indices, breaking ties deterministically. The number of nondecreasing sequences of k indices is at most $2^{l+k}$. The product over parents is at most $2^{L+r}$.
+
+For a short component of length l, the number of planar translation classes is at most $4\,3^{l-1}$ by a deterministic Euler tour starting at a canonical extremal vertex. Given the class, root placements containing the specified site are at most $l^2$, and child placements with the specified boundary site are at most l. Thus either type of placement has at most $8^l$ choices, since l>=4 and $l^2\le2^l$. On the torus all these counts remain upper bounds by projecting the lifted rectangle. There are at most $4^r$ ordered rooted tree shapes, at most $2^L$ length compositions summed over r, at most $4^r$ tag assignments, and at most $5^r$ offsets. Multiplying gives an upper bound $32^L160^r\le128^L$ since $r\le L/4$; the stated $256^L$ leaves room for harmless encoding choices. The code determines every component and its placement, even if different codes represent the same family. No factor exponential in a rectangle's area is used. Removing contained rectangles is essential to boundary rather than area anchoring.
+
+For two such mixed cover families rooted at the same site, of summed lengths S (counting occurrences in both covers), there are at most $512^S$ codes by summing over the two length allocations. Their distinct tagged union has total length at least S/2. Hence the larger of the two replica union lengths is at least S/4. If the two covers witness cutwidth greater than w as above, that larger length M also exceeds $40(w-1)/9$. In the joint inclusion bound of section 10.2 use
+
+$$
+A^{-M}\le A^{-(25/6)(w-1)}A^{-S/64},
+$$
+
+splitting off 1/16 of the exponent for counting and using $(15/16)(40/9)=25/6$. For $A\ge2^{640}$, $512 A^{-1/64}\le1/2$. Sum the geometric code bound over S<=n using the local canonical transfer, and over S>n using the weaker transfer factor n; the latter contributes an extra factor at most $n2^{-n}$. Union over the n^2 possible roots proves
+
+$$
+\Pr_{\rm aligned}(\exists C:w(C)>w,\ 
+\text{both bilayers good},\ \max_C\mathrm{diam}(C)\le d)
+\le C_A n^2 A^{-(25/6)(w-1)}(1+n2^{-n}).
+$$
+
+This bound does not assume independence of replica contours. All families counted in the bound are necessary finite occurrence certificates, not hypothetical configurations drawn from an independent gas. The stronger ordering threshold is used solely to dominate our very coarse combinatorial code count.
+
+### 10.5 Close the neutral-state descent at fixed stronger ordering
+
+Take $d_n=\lceil(\log n)^2\rceil$, $s_n=(2d_n+1)^2$, and $w_n=\lfloor(49/100)\log n/\log A\rfloor$, for all sufficiently large n at each fixed $A\ge2^{640}$. The diameter tail in Section 9.4 at d_n and the exceptional good-bilayer estimate give superpolynomially small probabilities; on the diameter event every component has size at most s_n. The stronger cutwidth bound gives $P_{\rm bad}=O_A(n^{-1/24})$, because $(25/6)(49/100)=49/24$. The energy prefactor in Section 10.1 is at most $C_A(1+\log n)^4 n^{-1/25}$. Consequently for any sequence of layer-even real observables with bounded diffusive Dirichlet energy and bounded fourth moment,
+
+$$
+\boxed{
+\mathbb E\,\mathrm{Var}(f_n\mid q)
+\le C_A(1+\log n)^4 n^{-1/25}\langle f_n,L_nf_n\rangle
++C_A n^{-1/48}\|f_n\|_4^2 \longrightarrow0 .
+}
+$$
+
+This closes the large-component obstruction in the stronger explicit fixed-temperature regime. The bound applies to the full physical generator, with arbitrary numbers of interacting defects and all rungs. It is not a uniform Poincare bound for arbitrary normalized rare-event observables; the fourth moment condition is material. The exponent margin comes from using the union geometry and both physical layers, and removing the collision conditioning penalty for small contour certificates. Merely increasing the earlier block size would not have produced it.
+
+For the actual normalized density wave Z, let $K_q$ denote conditional expectation given the entire conserved charge field (no neutral boundary variables). For each fixed z>0 the full physical resolvent $f_n=(L_n+z)^{-1}Z_n$ is layer-even, has energy at most $1/z$, and has fourth norm at most $\|Z_n\|_4/z$ by Markov contraction. WP57 bounds the latter uniformly at fixed A. The new result thus proves $\|(1-K_q)f_n\|\to0$. More directly the density prediction at any bounded diffusive time satisfies
+
+$$
+\boxed{
+\sup_{0\le t\le T}\|(1-K_q)e^{-tL_n}Z_n\|\longrightarrow0 .
+}
+$$
+
+For t>0 the function $e^{-t\lambda}$ on the nonnegative spectral half-line vanishes at infinity and can be uniformly approximated by finite linear combinations of $(z+\lambda)^{-1}$ with z>0. To see this, these functions separate points of the one-point compactification together with constants, and their products lie in the uniform closed linear span by the resolvent difference identity and the coincident-parameter limit. Stone-Weierstrass and the vanishing at infinity give the assertion. The norm of Z is one and the projection is a contraction, so this proves convergence at each t>0. At t=0 the observable is already charge measurable. The spectral bound $\|(e^{-tL_n}-e^{-sL_n})Z_n\|^2\le a_0|t-s|$ from the uniform bare energy gives equicontinuity and hence uniform convergence on bounded time intervals. Alternatively, for each fixed time the bounded-energy and fourth-moment hypotheses apply directly to $e^{-tL_n}Z_n$, by energy and Markov contraction; their uniform bounds actually give the same polynomial conditional variance estimate for all t>=0. This direct argument is sufficient and does not require the resolvent approximation.
+
+In particular the charge-compressed physical propagators compose on this density orbit up to an error tending to zero:
+
+$$
+\|K_q e^{-(t+s)L_n}Z_n-K_q e^{-tL_n}K_q e^{-sL_n}Z_n\|
+\le \|(1-K_q)e^{-sL_n}Z_n\|\to0 .
+$$
+
+This is a concrete observable-specific dynamical descent: the entire initial neutral configuration, including its boundary signs, can be forgotten when predicting the linear density observable. It does not establish a charge-only Markov generator on arbitrary charge functions, a zero-probe effective Schur complement, a scalar autonomous density mode, or a Gaussian dynamical limit. In particular a nonzero fixed-positive-probe response gap can still arise from the collective charge field itself. The original A>=1024 range below the stronger threshold remains open for full neutral elimination. The threshold is enormous and is an existence bound of this elementary counting proof, not a proposed physically realistic operating temperature. The result is an internal analytical candidate, not independently certified.
