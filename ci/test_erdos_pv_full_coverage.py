@@ -43,8 +43,12 @@ class CoverageTests(unittest.TestCase):
             with self.assertRaises(ValueError):v.validate_row(bad,self.source[5],cohort['phase_issues'])
         bad=copy.deepcopy(row);bad['triage_reason']='nonexistent.json'
         with self.assertRaises(ValueError):v.validate_row(bad,self.source[5],cohort['phase_issues'])
-        bad=copy.deepcopy(row);bad['stage_work_items']['C'].update(work_status='IN_PROGRESS')
-        with self.assertRaises(ValueError):v.validate_row(bad,self.source[5],cohort['phase_issues'])
+        # Exercise an unadmitted predecessor independently of live ledger progress.
+        bad=copy.deepcopy(row)
+        bad['stage_work_items']['B'].update(work_status='VERIFIED_BOUNDED',protected_admission_ref=None)
+        bad['stage_work_items']['C'].update(work_status='IN_PROGRESS')
+        with self.assertRaisesRegex(ValueError,'6: stage advanced without protected predecessor'):
+            v.validate_row(bad,self.source[5],cohort['phase_issues'])
 
     def test_0007_selection_requires_exact_release_and_predecessor(self):
         cohort=v.read('governance/erdos_proof_verification/coverage/cohorts/0001-0100.json');row=cohort['items'][6]
