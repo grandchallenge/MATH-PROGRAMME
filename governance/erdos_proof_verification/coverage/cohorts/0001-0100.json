@@ -628,16 +628,24 @@
           "kind": "BOUNDED_MATHEMATICAL_VERIFICATION",
           "issue_number": 3225,
           "cohort_issue_number": 3225,
-          "work_status": "UNEXECUTED",
-          "review_status": "NOT_REVIEWED",
-          "evidence_refs": [],
-          "source_lock_receipt": null,
-          "semantic_equivalence_receipt": null,
+          "work_status": "VERIFIED_BOUNDED",
+          "review_status": "ROLE_SCOPED_CRITICAL_PASS",
+          "evidence_refs": [
+            "governance/erdos_proof_verification/evidence/0006/B_BOUNDED_EXTRACTION_REVIEW_001.json",
+            "governance/erdos_proof_verification/evidence/0006/B_EXTRACTION_CONTROLS_001.json",
+            "governance/erdos_proof_verification/evidence/0006/B_LOCAL_IMPORT_GRAPH_001.json",
+            "governance/erdos_proof_verification/evidence/0006/B_SEMANTIC_AND_DEPENDENCY_REVIEW_001.md",
+            "governance/erdos_proof_verification/evidence/0006/B_RETURN_BINDING_001.json",
+            "experiments/erdos_proof_verification/erdos0006_extraction.py",
+            "tests/test_erdos0006_extraction.py"
+          ],
+          "source_lock_receipt": "governance/erdos_proof_verification/triage/0006.json",
+          "semantic_equivalence_receipt": "governance/erdos_proof_verification/evidence/0006/B_SEMANTIC_AND_DEPENDENCY_REVIEW_001.md",
           "formal_replay_receipt": null,
           "axiom_report_receipt": null,
-          "adversarial_review_receipt": null,
+          "adversarial_review_receipt": "governance/erdos_proof_verification/evidence/0006/B_SEMANTIC_AND_DEPENDENCY_REVIEW_001.md",
           "protected_admission_ref": null,
-          "blocker": null
+          "blocker": "FULL_ANALYTIC_DEPENDENCY_TRUST_AND_EXACT_KERNEL_REPLAY_REQUIRED"
         },
         "C": {
           "task_id": "ERDOS-PV-0006-C",
