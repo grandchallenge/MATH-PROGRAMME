@@ -6,7 +6,7 @@
 
 ## What has been established?
 
-The submitted theorem excludes zeros of the continued Dirichlet $L$-functions in $\Re s>1/2$, apart from the principal-character pole convention at $s=1$. The functional equation reflects zeros in the critical strip across the middle, so every zero there must lie on $\Re s=1/2$. This concerns every height and every Dirichlet character, not just primitive characters or a finite sample. It makes no assertion about arbitrary automorphic $L$-functions.
+The submitted theorem excludes zeros of the continued Dirichlet L-functions in $\Re s>1/2$, apart from the principal-character pole convention at $s=1$. The functional equation reflects zeros in the critical strip across the middle, so every zero there must lie on $\Re s=1/2$. This concerns every height and every Dirichlet character, not just primitive characters or a finite sample. It makes no assertion about arbitrary automorphic L-functions.
 
 ## The strategy: amplify a discrepancy
 
@@ -62,7 +62,7 @@ $$
 
 The remote cutoff $x_1$ is so large that classical fixed-modulus prime estimates suffice there. For every sufficiently small positive $t$, admissible data for every sufficiently large integer $x$ have $m\ge\sqrt{x}$, $\log b\le2x^t$, and $\log x_1\ge x^{t/12}$. The errors at $x_1$ are at most $x^{-2}$ by unconditional estimates with sufficiently high inverse-log powers. Absorbing constants and the floor correction gives $R_q(x)\le x^{-1/2+\epsilon}$ eventually for every $\epsilon>0$ and each fixed eligible $d,q$.
 
-The Laplace transform of $R_q(e^v)$ has poles determined by zeros of the $L$-functions. A quadratic twist is chosen, for a proposed off-line zero, so that twisted zeros cannot cancel the relevant pole. A one-sided Landau argument excludes the pole using nonnegative real-axis residues and the upper remainder bound. For an arbitrary original modulus, enlarge it to a multiple of $18480$; nonvanishing of the induced function, which is the original function times finitely many Euler factors, implies nonvanishing of the original. The functional equation then excludes the reflected zero. The proof needs no assumption of GRH in its remote prime estimates or twist selection.
+The Laplace transform of $R_q(e^v)$ has poles determined by zeros of the L-functions. A quadratic twist is chosen, for a proposed off-line zero, so that twisted zeros cannot cancel the relevant pole. A one-sided Landau argument excludes the pole using nonnegative real-axis residues and the upper remainder bound. For an arbitrary original modulus, enlarge it to a multiple of $18480$; nonvanishing of the induced function, which is the original function times finitely many Euler factors, implies nonvanishing of the original. The functional equation then excludes the reflected zero. The proof needs no assumption of GRH in its remote prime estimates or twist selection.
 
 ## What the verification establishes
 

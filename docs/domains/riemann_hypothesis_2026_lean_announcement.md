@@ -2,7 +2,7 @@
 
 **A guide to the Alpöge–Claude Lean submission**
 
-**Final GCL source-semantic assessment (11 December 2026):** [The Riemann Hypothesis through arithmetic amplification](rh_a26_why_the_proof_works.md) · [Qualified audit and evidence](rh_a26_audit_explained.md#final-assessment). The external original and shortened-proof comparators have passed; GCL has reconstructed the principal mechanisms at theorem-input level and identified no consequential contradiction in the reviewed interfaces. This is not GCL mathematical certification or a change to protected RH-001 status. The November announcement and earlier replay status below are historical.
+**Latest GCL audit (22 November 2026):** [What the independent cohomology audit establishes, and what remains open](rh_a26_audit_explained.md). The earlier announcement and external replay status below remain historical source reports, not current GCL certification.
 
 !!! warning "Status at 2026-11-20 22:05 UTC"
     **Result status:** external proof claim with substantial independently reported formal-check evidence; **not** a GCL-certified RH or GRH theorem.
