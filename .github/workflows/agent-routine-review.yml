@@ -16,6 +16,11 @@ on:
         description: Existing PR number, classified only by protected bounded profiles
         required: true
         type: number
+      mathcert_diagnose:
+        description: Diagnose exact token scope only; no PR access or review write
+        required: false
+        type: boolean
+        default: false
       mathcert_registration:
         description: Exact one-shot MATHCERT typography path registration (PR 376 only)
         required: false
@@ -115,5 +120,7 @@ jobs:
           permission-pull-requests: write
       - name: Verify exact registration and record operational review
         env:
+          MC_INSTALLATION_ID: ${{ steps.app-token.outputs.installation-id }}
+          MC_APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
           REVIEW_APP_TOKEN: ${{ steps.app-token.outputs.token }}
         run: python ci/agent_routine_review.py
