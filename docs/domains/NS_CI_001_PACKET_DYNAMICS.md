@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 11 December 2026 · through L5-69"
+!!! info "Research status · 11 December 2026 · through L5-70"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -3026,7 +3026,134 @@ If the previous half-gradient record lies in the fixed slab, the same buffered l
 **Support:** [Protected L5-69](https://github.com/grandchallenge/MATHSOLVE/blob/a856a64ee12e701409d83b54c2d6c456ecbd20ea/work_packages/NS_CI_R014_A2_L5_69_C2_ESCAPING_FIELD_DYNAMICS.md).
 
 
-## 29. What would count as success?
+## 29. L5-70: material contrasts and compressed covector constraints
+
+Stretching entails transverse compression but does not ensure that consequential differences occur in the compressed directions. We now obtain a conditional lower gradient demand from the actual material flow, rather than another upper propagation estimate.
+
+### Finite energy provides contrasts along every direction
+
+Use the fixed buffered low field $\ell$ of L5-69 with Fourier support in a ball of radius $R$, absorbing fixed cutoff factors into $R$. Write $\omega_\ell=\nabla\times\ell$ and $E_a=\|\ell(a)\|_2$. For any point $x$ and unit vector $e$ the one-dimensional Fourier transform of $\omega_\ell(x+re)$ is an integral of the three-dimensional Fourier transform over the two perpendicular frequency coordinates. Each cross-section has area at most $\pi R^2$. Cauchy-Schwarz and Plancherel therefore give
+
+$$
+\int_{\mathbb R}|\omega_\ell(t,x+re)|^2\,dr
+\le CR^4\|\ell(t)\|_2^2.
+$$
+
+The trace is defined everywhere by compact Fourier support and finite energy; the estimate is rotation independent. Each half-line contains a point with magnitude at most $\beta_0>0$ within distance $CR^4\|\ell(t)\|_2^2/\beta_0^2$. This guarantees contrast in any direction from a strong vortex, but not within a uniformly bounded number of low-field wavelengths.
+
+### Actual material contrast survival
+
+Let $\Phi_s(y)$ be the flow from time $a$ and $D_s(y)=\nabla_y\Phi_s(y)$. The actual coarse Cauchy formula is
+
+$$
+\omega_\ell(b,\Phi_b(y))=D_b(y)\omega_\ell(a,y)+e_b(y).
+$$
+
+With $m_\ell=\|\nabla\ell\|_\infty$, write $\Sigma=\int_a^b m_\ell\,ds$ and
+
+$$
+Q=\int_a^b e^{\int_s^b m_\ell(t)\,dt}
+\|\nabla\times F_E(s)\|_\infty\,ds.
+$$
+
+Then $\|D_b\|_{\rm op}\le e^\Sigma$, $\|e_b\|_\infty\le Q$. On fixed A2 record slabs the bound from L5-69 gives $Q\le C_B(\sqrt{c_0}+\epsilon+o(1))$, not necessarily small on diverging time intervals.
+
+Take $\beta=|\omega_\ell(b,\Phi_b(x))|>0$ with $Q<\beta/4$, and $y_r=x+re$ for $0\le r\le L$. Define $J=\{r\in[0,L]:|\omega_\ell(b,\Phi_b(y_r))|\ge\beta/2\}$. On this set the initial magnitude must be at least $(\beta/2-Q)/\|D_b(y_r)\|_{\rm op}$. The initial trace estimate implies
+
+$$
+\boxed{
+\int_J\|D_b(y_r)\|_{\rm op}^{-2}\,dr
+\le \frac{CR^4E_a^2}{(\beta/2-Q)^2}.
+}
+$$
+
+If the entire line exceeds that weighted length allowance, some terminal vorticity differs from the central one by at least $\beta/2$. Put $d_*=\sup_{0\le r\le L}|\Phi_b(y_r)-\Phi_b(x)|$. Band limitation implies $CRm_\ell(b)d_*\ge\beta/2$. More generally splitting the coarse vorticity at dyadic frequency $k=2^q$ gives
+
+$$
+\boxed{G_{q-C_0}(b)\ge c\beta-C k m(b)d_*.}
+$$
+
+Here $G_j$ is the actual block-gradient tail of L5-69. The low part of the contrast is bounded by its spatial derivative times $d_*$, and the high part is bounded by the commuting low filter of the actual gradient tail. This is a conditional lower fine-gradient demand. If $k$ exceeds the support of $\ell$ the geometry of the band-limited field itself precludes the compressed contrast.
+
+Infinitesimal contraction at one point does not control the material image of a finite line. If $s_*=|D_b(x)e|$, its image arclength is at most $s_* L+\int_0^L|(D_b(y_r)-D_b(x))e|\,dr$. A surviving contrast therefore requires
+
+$$
+\int_0^L|(D_b(y_r)-D_b(x))e|\,dr
+\ge \frac{\beta}{CRm_\ell(b)}-s_*L.
+$$
+
+The difference of the two variational equations yields
+
+$$
+\begin{aligned}
+D_b(y)-D_b(x)
+&=\int_a^b D(b,s;y)\big[A_\ell(s,\Phi_s(y))\\
+&\qquad-A_\ell(s,\Phi_s(x))\big]D_s(x)\,ds,
+\end{aligned}
+$$
+
+where $A_\ell=\nabla\ell$ and $D(b,s;y)=D_b(y)D_s(y)^{-1}$. Its norm is at most $e^\Sigma$ times the time integral of actual strain-matrix variation between the particles. The missing finite compression can thus be traced to actual spatially varying deformation, but this need not yet be fine-scale deformation.
+
+### The directional compressed-normal constraint
+
+Retain the orientation discarded by the operator-norm weight. Define the transported material normal and the stretching of the initial line direction by
+
+$$
+n_r=\frac{D_b(y_r)^{-T}e}{|D_b(y_r)^{-T}e|},
+\qquad h_r=|D_b(y_r)e|.
+$$
+
+The normal need not equal the tangent of the transported line. The identity $(D_b e)\cdot(D_b^{-T}e)=1$ implies $|D_b^{-T}e|\ge1/h_r$. Pulling the material covector through the actual Cauchy formula gives
+
+$$
+(\omega_\ell(b,\Phi_b(y_r))-e_b(y_r))
+\cdot D_b(y_r)^{-T}e=\omega_\ell(a,y_r)\cdot e.
+$$
+
+Consequently
+
+$$
+\boxed{
+\int_0^L
+\frac{(|\omega_\ell(b,\Phi_b(y_r))\cdot n_r|-Q)_+^2}
+{h_r^2}\,dr\le CR^4E_a^2.
+}
+$$
+
+For $h_r\le\chi$ on the segment, the root-mean-square terminal normal component is at most $C\chi R^2E_a/\sqrt L+Q$. Large terminal vorticity can avoid this demand by lying tangent to the transported planes.
+
+Let $\xi=\omega_\ell(b,\Phi_b(x))/\beta$ and define
+
+$$
+\gamma_\xi=\frac1L\int_0^L|\xi\cdot n_r|^2\,dr.
+$$
+
+This measures how strongly the compressed normals sample the central vortex direction. It need not be positive. Comparing the central vector with the actual terminal vectors and applying the preceding root-mean-square bound yields
+
+$$
+\boxed{
+\begin{aligned}
+\beta\sqrt{\gamma_\xi}
+&\le C\chi R^2E_a/\sqrt L+Q\\
+&\quad+C k m(b)d_*+C G_{q-C_0}(b).
+\end{aligned}
+}
+$$
+
+If the first three terms on the right are less than half the left, a consequential fine-gradient tail is necessary. This is a directional lower demand, not a universal cascade theorem. The same estimate with the last two terms replaced by $CRm_\ell(b)d_*$ holds for the band-limited low field itself.
+
+### What is still needed
+
+On fixed normalized A2 record slabs $R_n\to0$, $m\le1$ and the high block-gradient sum above any fixed normalized cutoff is small for a sufficiently small locked threshold. The displayed inequalities exclude compressed segments with sufficient surviving contrast or directional sampling, provided their forcing and line allowances are small. We do not assume nonzero coarse vorticity at every gradient record.
+
+Finite energy does not bound the dimensionless line allowance $R_n^5 E_a^2/\beta^2$ uniformly: in normalized coordinates $E_a^2$ can be as large as order $K_n E_{\rm phys}^2/\nu^2$. Nor does volume preservation force normal diversity. With singular values $s_1\ge s_2\ge s_3>0$ and product one, $s_3\ge s_1^{-2}$, so the inverse-square operator weight in the magnitude estimate is at most the image arclength density. Strong stretching can make this weight small as compression increases. A family of compressed normals can also remain perpendicular to the vortex direction, making $\gamma_\xi=0$. These are limitations of the inequalities, not constructed singular Navier-Stokes solutions.
+
+The next challenge is to show that recurrent actual vortex amplification cannot indefinitely avoid capturing weak material labels or sampling the vortex direction with compressed material normals. The evolution of the covectors and the width and curvature of the actual vortex tube provide a precise target; neither generic alignment nor a uniform long-time forcing bound may be assumed. The lower gradient demand has not yet been converted to a nonvanishing selector charge. A2 and locked-threshold calibration remain open; no independent certification.
+
+**Support:** [L5-70 mathematical development](https://github.com/grandchallenge/MATHSOLVE/pull/1609).
+
+
+## 30. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -3035,10 +3162,10 @@ If the previous half-gradient record lies in the fixed slab, the same buffered l
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Buffered low Euler defect and actual finite-strain frequency propagation; conditional logarithmic strain cost | Calibrate threshold; establish necessary fine production through persistent material contrasts or control low-band overshoot |
+| Local nonlinear interference | Actual material-line contrast and compressed-normal directional lower demand | Calibrate threshold; establish contrast proximity or exclude persistent tangential alignment during recurrent amplification |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** calibrate the locked threshold and establish whether repeated low-field amplification requires persistent material contrasts and fine-scale production. The L5-69 propagation bound supplies a conditional strain cost, not a necessary selector charge. Seek a lower transfer estimate or direct low-band overshoot control. A2 remains open.
+**First executable step:** calibrate the locked threshold and investigate the evolution of compressed material normals and the width and curvature of actual vortex tubes. Establish contrast proximity or directional sampling during repeated amplification, with control of the finite-energy line allowance and forcing. L5-70 supplies a conditional lower gradient demand; A2 remains open.
