@@ -321,8 +321,7 @@ class ProtectedSpecialistReceiptTests(unittest.TestCase):
         self.assertEqual(
             {line.strip() for line in registration.splitlines()
              if line.strip().startswith("permission-")},
-            {"permission-contents: read", "permission-checks: read",
-             "permission-statuses: read", "permission-pull-requests: write"})
+            {"permission-contents: read", "permission-pull-requests: write"})
         self.assertIn("MATHCERT", workflow)
         self.assertIn("MATHFORGE", workflow)
         self.assertIn("INTELLECT", workflow)
