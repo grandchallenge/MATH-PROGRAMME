@@ -2741,7 +2741,7 @@ The preceding section left one possible rank-three sector with the zero flag and
 
 ### The normal form of the same history
 
-Let $V=V_0\oplus\langle e_j\rangle$ be the common feedback image, where $V_0$ is the plane of operand feedback masks at gate $j$ and is supported strictly before it. Let $W$ be the span of all operand feedback masks outside pair $j$. Deletion loss one means $\dim W=2$. Its intersection with $V_0$ is a line; call its corresponding gate combination $q$. Choose the other combination $h$ in $W$ with gate-$j$ coefficient one.
+Let $V=V_0\oplus\langle e_j\rangle$ be the common feedback image, where $V_0$ is the plane of operand feedback masks at gate $j$ and is supported strictly before it. Let $W$ be the span of all operand feedback masks outside pair $j$. Deletion loss one means $\dim W=2$. Its intersection with $V_0$ is a line; call its corresponding gate combination $q$. Choose the other combination $h$ in $W$ with coefficient one at gate $j$.
 
 All gates before $j$ use at most $q$ as feedback, and $q$ itself is quadratic because gates through its latest supported index cannot yet use it. The two independent masks of pair $j$ can be expressed in a basis consisting of this line and one complementary earlier direction. Using Boolean idempotence to account for the actual operand basis change, the distinguished feature and output have the exact forms
 
