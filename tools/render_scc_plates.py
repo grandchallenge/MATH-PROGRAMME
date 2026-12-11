@@ -700,3 +700,20 @@ p += [line(150,171,380,171,TEAL,3),line(380,285,610,285,GOLD,3),
       txt(28,573,"Ten-gate feasibility is still open.",17,MUTED)]
 write("43-common-row-conflict","43","Common-row support conflict",604,
       "Two full-mass edge obligations share one selected pair. Their common information row must be supported on that pair, contradicting full kernel restriction rank. All 930 remaining envelopes have this conflict.",p)
+
+# XLIV: literal mass bars for the final common phase deficit.
+p=[txt(28,78,"One common phase leaves a one-unit deficit",25,serif=True),
+   txt(28,106,"The final nine profiles all have this same obstruction.",17,MUTED)]
+for i,(name,v) in enumerate([("All-active packet",2),("First singleton",2),("Second singleton",2),("Their edge",1)]):
+    y=142+60*i
+    p += [txt(28,y+24,name,18,INK),rect(310,y,46*v,30,TEAL,TEAL,2),
+          txt(310+46*v+16,y+23,str(v),19,TEAL,weight="700")]
+p += [line(24,389,736,389),txt(28,430,"Total available",20,INK,weight="700"),
+      rect(310,406,322,32,TEAL,TEAL,2),rect(632,406,46,32,WARM,GOLD,2),
+      txt(655,397,"Missing 1",15,GOLD,"middle"),
+      txt(310,465,"7 units available; 8 required",19,INK),
+      line(24,486,736,486),txt(28,525,"Ten-gate bent feedback rank ≤ 5",26,INK,serif=True),
+      txt(28,554,"Switched-bent ranks 3, 4 and 5 still open.",18,MUTED),
+      txt(28,583,"Numerical gate interval remains [10, 16].",18,MUTED)]
+write("44-rank-six-parity-deficit","44","Common phase mass deficit",614,
+      "Literal bars for the four upper masses two, two, two and one. Their sum is seven; the required total is eight. The shared polar row obstruction forces the first packet to half its cell, excluding the final rank-six sector.",p)
