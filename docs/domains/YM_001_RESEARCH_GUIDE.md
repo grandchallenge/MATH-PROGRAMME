@@ -1051,6 +1051,70 @@ The actual force $F=\nabla H$ is horizontal and follows its own tangent transpor
 
 **Trust quartet:** exact analytic geometry and conditional form bound; 128 rational plaquette checks, nine floating full-lattice checks and exact symbolic horizontal signs replayed on the candidate; actual physical ensemble response and physical spectral bridge open; independent review required. No new ensemble simulation.
 
+## Signed equilibrium orientation and the physical scalar channel (December 11, 2026)
+
+!!! info "Result status: strict normalized microscopic sign and exact physical contact identities"
+    **Proved:** actual equilibrium transported-force covariance, strict normalized initial slowing uniformly over sufficiently weak bare coupling on dyadic tori, and local scalar representatives of force and Hessian contractions in separated physical correlations. **Not proved:** excess at fixed positive physical radius, nonzero continuum spectral norm, coercive RG crossover or mass gap. [Protected derivation](https://github.com/grandchallenge/MATHSOLVE/blob/3edd8720feb0f591e1f56a32c8d10415cb291965/work_packages/YM_D003_WILSON_SIGNED_ORIENTATION_CONTACT.md).
+
+Let $h_j(x)$ be the force on a positive link and $T_i$ the covariant forward transport. Equilibrium integration by parts gives zero transported covariance between consecutive collinear forces. For perpendicular transport, the two parallel force links share one plaquette and the transported mixed Hessian trace equals minus three times its normalized real trace. Summing gives the exact equilibrium identity
+
+$$
+\mathbb E_\beta K(F)=9Q(0).
+$$
+
+Define $R_0=\mathbb E_\beta[\mathrm{Hess}H(F,F)-K(F)]$. By the preceding Bochner calculation, with $d_p=1-u_p$ and $D_e=\sum_{p\ni e}d_p$,
+
+$$
+-2R_0=Q'(0)+18Q(0)
+=\beta^{-1}(120\mathbb E H-6\mathbb E\sum_e D_e^2-24\mathbb E\sum_p d_p^2+20Q(0)).
+$$
+
+The sum of squared staple deficits is at most 24 times the sum of squared plaquette deficits. On dyadic periodic lattices the classical site-reflection chessboard estimate applied to unit cubes, and a product Haar small-ball partition lower bound, give
+
+$$
+\Pr_\beta(d_p\ge\delta)\le e^{60}\beta^6 e^{-\beta\delta/4}.
+$$
+
+The one-link tilted Haar integration identity also gives $\mathbb E d_p\ge1/(4\beta+1)$. Choosing $\delta=4(60+10\log\beta)/\beta$ bounds the second moment divided by the first moment by less than one-quarter for $\beta\ge4096$. Consequently
+
+$$
+\frac{Q'(0)}{Q(0)}+18>\frac{20}{\beta}.
+$$
+
+The free Gaussian normalized initial derivative is minus eighteen. The actual initial force therefore has slower fractional dissipation than the free reference, uniformly over these dyadic volumes. This is a signed ensemble effect, not a claim about every configuration or an effect exclusive to non-Abelian versus compact Abelian theories. The correction is at most of order $\log\beta/\beta$, so it tends to zero at weak bare coupling. It cannot be extrapolated to fixed physical smoothing time.
+
+### The physical contact boundary
+
+An insertion centered conditionally on the complement of a local link has zero correlation with any probe independent of that link. When its support is strictly inside the positive Euclidean-time half, it is null in the reflection-positive physical norm. The local equilibrium score is such an insertion. More generally, equality tested against all probes independent of the differentiated links gives an exact local physical-state equivalence, denoted below by $\equiv$, for positive-time supported insertions. This is not equality of Euclidean random variables.
+
+With $x_e=6-D_e$, the local force-square representative is $|h_e|^2\equiv3x_e/\beta$. The covariant difference insertion reduces to
+
+$$
+|T_i h_j-h_j|^2\equiv
+\frac3\beta(x_{j,x}+x_{j,x+i}+2{\bf1}_{i\ne j}u_{ij}(x)).
+$$
+
+For an invariant-frame Hessian block $A_{ef}$, two applications of Gibbs integration by parts give
+
+$$
+h_e^T A_{ee}h_e\equiv\frac{3x_e^2}{\beta}-\frac{3x_e}{\beta^2},
+\qquad
+h_e^T A_{ef}h_f\equiv\frac{2+u_p^2}{\beta}-\frac{9u_p}{\beta^2}.
+$$
+
+The second formula applies to distinct links sharing the unique plaquette $p$. Its residual vanishes against probes independent of both differentiated links, not necessarily against probes independent of just one. These formulas convert the local signed correction to scalar staple and plaquette polynomials in separated physical correlations.
+
+For an explicit physical channel, let $S_n$ sum spatial plaquette deficits at time $n$, $T_n$ sum temporal plaquette deficits beginning at $n$, and $W_n$ be $\beta/3$ times the sum of force squares on the four positive link directions beginning at $n$. Strictly inside the positive half, the centered $W_n$ represents the negative of the centered scalar
+
+$$
+4S_n+3T_n+T_{n-1}.
+$$
+
+Their reflected vectors and separated two-point functions agree up to the insertion sign. This is exact at finite cutoff, not a nonzero continuum spectral overlap estimate. The bare force response is not an independent infrared channel. The conditional identities cannot be reused after smoothing as if the evolved law were still Gibbs. Four-dimensional smoothing also mixes Euclidean-time supports, so a physically resolved observable needs a justified positive-time construction.
+
+**Trust quartet:** exact analytic signed comparison and contact identities; 384 rational transported mixed contractions, 384 adjoint derivative cancellations, 128 double Laplace traces, two dyadic incidence checks, 48 conditional diagonal coefficient checks and symbolic constants replayed on the candidate; physical-scale sign, scalar spectral retention, coercivity, phase correspondence and independent review remain open. No new simulations.
+
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane now requires actual force-weighted curvature control and a signed orientation or transport estimate at physical smoothing times; the covariant Hodge form is controlled on a conditional small-curvature sector, but smooth horizontal modes have opposite correction signs. Do not infer ensemble typicality, bulk running or physical coercivity from these deterministic comparisons. Phase correspondence and the full mass gap remain open.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane has a strict signed normalized microscopic force comparison on sufficiently weak-coupling dyadic tori and physical scalar representatives modulo contact. Now seek a nonlocal spectral estimate for a physically supported resolved scalar observable, or an actual signed response at fixed physical radius with a justified spectral bridge. Do not iterate bare contact identities or assume Gibbs after smoothing. Phase correspondence and the full gap remain open.
