@@ -796,3 +796,106 @@ def neutral_replica_oracle(A,holes=()):
     if physical_variance!=energy or singleton_variance>2*physical_variance:
         raise ArithmeticError("component resampling descent failed")
     return variance,small,large,bad,aligned_mass,singleton_variance,energy
+
+
+def exact_grid_cutwidth(sites):
+    """Exact subset-DP cutwidth and realizing ordering on a small grid."""
+    sites=tuple(sorted(sites));m=len(sites)
+    if m>14:raise ValueError("finite exact fixture only")
+    edges=[(i,j) for i in range(m) for j in range(i+1,m)
+           if sum(abs(a-b) for a,b in zip(sites[i],sites[j]))==1]
+    dp=[0]*(1<<m);last=[-1]*(1<<m)
+    for mask in range(1,1<<m):
+        cross=sum(bool(mask>>i&1)!=bool(mask>>j&1) for i,j in edges)
+        dp[mask],last[mask]=min((max(dp[mask^(1<<i)],cross),i)
+                                for i in range(m) if mask>>i&1)
+    mask=(1<<m)-1;order=[]
+    while mask:
+        i=last[mask];order.append(sites[i]);mask^=1<<i
+    return dp[-1],tuple(reversed(order))
+
+
+def union_cutwidth_oracle():
+    """Exhaustive overlap comparison on all pairs of subsets of 2x3."""
+    from fractions import Fraction as F
+    sites=[(r,c) for r in range(2) for c in range(3)]
+    sets=[{sites[i] for i in range(6) if mask>>i&1} for mask in range(64)]
+    def nb(x):r,c=x;return ((r-1,c),(r+1,c),(r,c-1),(r,c+1))
+    def perimeter(S):return sum(y not in S for x in S for y in nb(x))
+    cw=[exact_grid_cutwidth(S)[0] for S in sets]
+    per=[perimeter(S) for S in sets]
+    count=0
+    for i,X in enumerate(sets):
+        for j,Y in enumerate(sets):
+            U=X|Y
+            e1=sum(y in Y-X for x in X for y in nb(x))
+            e2=sum(y in X-Y for x in Y for y in nb(x))
+            extra=sum(y not in U for x in X&Y for y in nb(x))
+            assert per[i]+per[j]-per[i|j]==e1+e2+extra
+            P=max(per[i],per[j]);e=min(e1,e2)
+            assert cw[i|j]<=min(F(P,4)+1+e,F(P,2)+1-F(e,2))
+            assert cw[i|j]<=F(5*P,12)+1
+            count+=1
+    return count
+
+
+def neutral_component_path_oracle(A,holes=(),width=2,size=6):
+    """Exact Gibbs-weight path comparison in conditional neutral replicas.
+
+    Enumerates physical rung rates, every replica disagreement component,
+    deterministic geometry-only cutwidth order and prefix injectivity.
+    All signs are finite Gibbs bits on the actual induced graph.
+    """
+    from itertools import product
+    from fractions import Fraction as F
+    A=F(A)
+    sites=tuple((r,c) for r in range(2) for c in range(3) if (r,c) not in holes)
+    N=len(sites);idx={x:i for i,x in enumerate(sites)}
+    edges=[(i,j) for i in range(N) for j in range(i+1,N)
+           if sum(abs(a-b) for a,b in zip(sites[i],sites[j]))==1]
+    states=list(product((-1,1),repeat=N))
+    weights={h:A**sum(h[i]*h[j] for i,j in edges) for h in states}
+    total=sum(weights.values());mu={h:p/total for h,p in weights.items()}
+    def f(h):return sum((i+j+1)*h[i]*h[j] for i in range(N) for j in range(i+1,N))
+    def flip(h,I):return tuple(-x if i in I else x for i,x in enumerate(h))
+    def components(D):
+        rem=set(D);result=[]
+        while rem:
+            C={min(rem)};rem-=C
+            while True:
+                g={j for i in C for j in rem if (min(i,j),max(i,j)) in edges}
+                if not g:break
+                C|=g;rem-=g
+            result.append(tuple(sorted(C)))
+        return result
+    order_cache={};seen=set();lhs=F(0);path_energy=F(0);steps=0
+    for h in states:
+        for k in states:
+            D=tuple(i for i in range(N) if h[i]!=k[i])
+            for C in components(D):
+                if C not in order_cache:
+                    cw,order=exact_grid_cutwidth([sites[i] for i in C])
+                    order_cache[C]=cw,tuple(idx[x] for x in order)
+                cw,order=order_cache[C]
+                if cw>width or len(C)>size:continue
+                lhs+=mu[h]*mu[k]*(f(h)-f(flip(h,C)))**2
+                prefix=set()
+                for i in order:
+                    u,v=flip(h,prefix),flip(k,prefix)
+                    assert tuple(j for j in range(N) if u[j]!=v[j])==D
+                    assert mu[h]*mu[k]<=A**(4*cw)*mu[u]*mu[v]
+                    key=(i,u,v)
+                    assert key not in seen
+                    seen.add(key);steps+=1
+                    path_energy+=mu[u]*mu[v]*(f(u)-f(flip(u,{i})))**2
+                    prefix.add(i)
+    raw=F(0);physical=F(0)
+    for h in states:
+        for i in range(N):
+            k=flip(h,{i});d=(f(h)-f(k))**2
+            raw+=mu[h]*d
+            physical+=mu[h]*weights[k]/(weights[h]+weights[k])*d/2
+    assert path_energy<=raw
+    assert lhs<=size*A**(4*width)*path_energy
+    assert raw<=2*(1+A**8)*physical
+    return steps,lhs,path_energy,physical
