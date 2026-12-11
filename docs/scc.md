@@ -2608,29 +2608,35 @@ The [technical manuscript](https://github.com/grandchallenge/MATHSOLVE/blob/9508
 ## VII-AF. The shared kernel and incompatible row demands
 
 The relaxed envelopes in the preceding section overestimate what a single triangular computation can achieve. For two gates of slack, feedback rank six now forces
+
 $$
 \dim K_0\leq 1,\qquad K_0=\ker D\cap\ker M.
 $$
+
 Here $M$ is the raw-frequency projection. The result holds for every bent output in this sector, not just the switched-bent example.
 
 ### A packet cannot choose its own kernel
 
 For each raw operand pair $i$, let $A_i$ be the span in $K_0^*$ of its two coordinate restrictions. For an inactive set $I$, its projection kernel is
+
 $$
 K_I=K_0\cap\{b:b_i=0\text{ for }i\in I\}.
 $$
+
 The common quadratic phase gives every nonzero projected coefficient magnitude $2^{|I|+\dim K_I-h_I}$, where $2h_I$ is the rank of the restricted polar form. For a two-inactive packet to contribute modulo eight when $\dim K_0=2$, the two $A_i$ must together span the whole dual. If the all-active phase is symplectic, its residue modulo four is two throughout its frequency coset; one-inactive packets with full pair restriction likewise contribute parity one. These parities must cancel in the same coset.
 
 There is also one common outside-flag signature for each selected singleton. A two-selected-bit flag can have weight two only when its singleton signatures coincide. Hence the eligible edges are a union of cliques from a single partition, not independently selectable.
 
 ### The same row cannot occupy two incompatible supports
 
-Let $C$ be the common column information set, $p_i$ its number of coordinates in pair $i$, and $W_I$ the coordinate row space on pairs $I$. Write $R=\operatorname{row}(D)$ and $d_I=\dim(R\cap W_I)$. An edge with injective projection has normalized mass at most $2^{p_i+p_j}/16$. If it exceeds half that bound, then $d_I=p_i+p_j$.
+Let $C$ be the common column information set, $p_i$ its number of coordinates in pair $i$, and $W_I$ the coordinate row space on pairs $I$. Write $R=\mathrm{row}(D)$ and $d_I=\dim(R\cap W_I)$. An edge with injective projection has normalized mass at most $2^{p_i+p_j}/16$. If it exceeds half that bound, then $d_I=p_i+p_j$.
 
 Restriction to $C$ is an isomorphism on $R$. For a selected coordinate $c$ let $R_c$ be the unique row with restriction equal to the corresponding unit vector. Full mass on an edge requires every such row selected on the edge to be supported there. If edges $\{i,j\}$ and $\{i,\ell\}$ both exceed half their bounds with $p_i\geq1$, the shared selected row must belong to
+
 $$
 W_{\{i,j\}}\cap W_{\{i,\ell\}}=W_{\{i\}}.
 $$
+
 That nonzero local relation reduces the restriction rank of pair $i$ on $K_0$ to at most one. It contradicts $\dim A_i=2$.
 
 <figure class="scc-plate">
