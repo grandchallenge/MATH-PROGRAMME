@@ -3023,7 +3023,7 @@ On the fixed normalized record slab the escaping cutoff tends to zero while the 
 
 If the previous half-gradient record lies in the fixed slab, the same buffered low field carries an order-one increase in normalized gradient up to the small errors above. If it does not, the normalized elapsed deformation time becomes large along the corresponding subsequence. Neither case implies a nonvanishing A2 expenditure. The next task is to establish a **necessity** of fine-scale production by repeated low-field amplification, for example through persistent material contrasts in compressed directions, or to bound the low-band overshoot directly. The strain clock in the transfer inequality is not the selector clock. No independent initial-data construction, autonomous Euler limit, A2 closure or certification.
 
-**Support:** [L5-69 mathematical development](https://github.com/grandchallenge/MATHSOLVE/pull/1603).
+**Support:** [Protected L5-69](https://github.com/grandchallenge/MATHSOLVE/blob/a856a64ee12e701409d83b54c2d6c456ecbd20ea/work_packages/NS_CI_R014_A2_L5_69_C2_ESCAPING_FIELD_DYNAMICS.md).
 
 
 ## 29. What would count as success?
