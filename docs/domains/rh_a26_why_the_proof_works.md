@@ -1,12 +1,80 @@
-# Why the proof works
+# The Riemann Hypothesis through arithmetic amplification
 
-<p class="page-deck">Four overview plates and seven chapters explaining the mathematical strategy of the November 2026 Alpöge–Claude Riemann Hypothesis and Dirichlet GRH submission. Grand Challenge Labs · Mathematics Programme.</p>
+<p class="page-deck">A mathematical reading of the Alpöge–Claude proof, with the final GCL source and semantic assessment. Grand Challenge Labs · Mathematics Programme.</p>
 
-The submitted proof does not look for zeros one at a time. Instead, it establishes a chain of restrictions on the arithmetic behind the functions, intended to make a zero on the wrong side of the critical line impossible, at any height.
+**Assessment, 11 December 2026.** The original submission and both shortened editions have positive external formal verification records for classical RH and Dirichlet GRH. GCL has matched the headline statements to their intended mathematical meanings, reconstructed the principal mechanisms from stated theorem inputs, and found no consequential contradiction in the reviewed interfaces. This is a qualified source-semantic review, not a new proof or MATHCERT certificate. [Evidence and limitations](rh_a26_audit_explained.md#final-assessment) · [Protected dossier](https://github.com/grandchallenge/MATHFORGE/pull/735).
 
-This explains the submitted argument and the conventional reconstructions admitted so far; GCL has not independently certified RH or Dirichlet GRH. [Read the full GCL reconstruction and evidence dossier](rh_a26_audit_explained.md).
+## What has been established?
 
-Read the four plates for the overall argument, then follow Chapters 1–7 for the mathematical mechanisms. The examples are explanatory models, not substitute proofs. The [editorial standard and current evidence boundary](rh_a26_audit_explained.md#editorial-standard-and-current-boundary) distinguish reconstruction from certification.
+The submitted theorem excludes zeros of the continued Dirichlet L-functions in $\Re s>1/2$, apart from the principal-character pole convention at $s=1$. The functional equation reflects zeros in the critical strip across the middle, so every zero there must lie on $\Re s=1/2$. This concerns every height and every Dirichlet character, not just primitive characters or a finite sample. It makes no assertion about arbitrary automorphic L-functions.
+
+## The strategy: amplify a discrepancy
+
+For the weighted remainder construction, fix a positive modulus $q$ divisible by $18480$ and a prime $d\equiv q/2-1\pmod q$. Write $\lambda(n)=\Lambda(n)(1-(n/d))$ when $n\equiv1\pmod q$, and zero otherwise; $(n/d)$ is the Legendre symbol and $\Lambda$ is the von Mangoldt function. The signed, smoothed remainder is
+
+$$
+R_q(x)=\sum_{n\le x}\lambda(n)(1/n-1/x)-\frac{\log x}{\varphi(q)}-c_q.
+$$
+
+Here $c_q$ is the fixed limiting constant for the given $d,q$. The proof seeks an upper bound on this remainder, not a direct computation of a zero. A chain of $m$ theta lifts makes the remainder enter a volume estimate with a multiplier $m$. The construction permits a comparison of the same family of forms at ordinary and prime-adic places. This is the sense in which we describe the mechanism as arithmetic amplification; it is an explanatory term, not a new GCL theorem.
+
+## Divisibility becomes smallness
+
+An integral object divisible by a large integer can be divided by it while remaining integral. For instance, $840/120=7$ is still an integer. In the proof the analogue is an arithmetic lattice of forms, with local valuation gains $g_p$ and controlled losses $e_p$. The scalar
+
+$$
+c_B=\prod_p p^{-\lfloor g_p-e_p\rfloor}
+$$
+
+cancels the usable divisibility gain in the ordinary size estimate. This does not mean every form remains integral at no cost: the index estimate accounts for the required sublattices. The factorial and period terms of the theta derivatives are matched by the choice of auxiliary level. At nonsplit primes, selected derivative couplings exploit the formal group; the actual construction makes $p=2$ split, so the negative-valuation inert argument is only used for $p>2$.
+
+## Denominators constrain volume
+
+A determinant measures the volume of independent directions. Over a discrete valuation ring, the valuation of the determinant of a full-rank integral square relation matrix equals the length of its cokernel, by Smith normal form. Selmer-group estimates bound the relevant arithmetic relations; the proof converts those bounds to denominator control for a projection. Twists are selected so that simultaneous estimates hold without multiplying the costs of every individual eigenvector. The product formula then gives a lower bound on volume after index correction. The actual Selmer, theta and Hecke constructions are substantive supplied formal inputs; the elementary determinant identity alone does not establish them.
+
+## Enough directions survive
+
+A collection of small vectors is useless if they all lie in the same direction. The proof controls mean-square overlap of translated spaces using discriminant-weighted orbital sums. Arithmetic complexity of common lattices suppresses large collections of competing terms. A trace estimate and greedy selection of translates convert that control into coverage: in a target of dimension $D$, at least $(1-4/b^2)D$ independent directions survive, for the source scale $b$. Crucially these are the very directions to which the short-form and index bounds apply.
+
+## The decisive cancellation
+
+Write $A$ for the shared main amount and $R$ for the aggregated remainder. Set $E=fa(\log b)^4$ and $I=10fa(\log b)^3\log(1+2b^2)$, where $f,a$ are positive source parameters. For the selected $n$ independent directions the comparison is
+
+$$
+D(A-3E)\le n(A-mR+E)+2DI.
+$$
+
+The full determinant lower bound requires the stronger coverage condition above. Since $A+E\ge0$, $n\le D$ and $n\ge D/2>0$, subtract the common main term and divide by $n$:
+
+$$
+mR\le8E+4I\le fa(\log b)^5.
+$$
+
+The last inequality holds on the admitted parameter range. There is no assumption that $R$ is nonnegative. This algebra exposes why all three mechanisms are necessary: short forms, enough independent directions, and the determinant lower bound.
+
+## From the remainder to exclusion of zeros
+
+The exact prime-sum identity gives
+
+$$
+R_q(x)\le \frac{\varphi(q)(\log b)^6}{m}+|R_q(x_1)|+\log b\,|R_1(x_1)|.
+$$
+
+The remote cutoff $x_1$ is so large that classical fixed-modulus prime estimates suffice there. For every sufficiently small positive $t$, admissible data for every sufficiently large integer $x$ have $m\ge\sqrt{x}$, $\log b\le2x^t$, and $\log x_1\ge x^{t/12}$. The errors at $x_1$ are at most $x^{-2}$ by unconditional estimates with sufficiently high inverse-log powers. Absorbing constants and the floor correction gives $R_q(x)\le x^{-1/2+\epsilon}$ eventually for every $\epsilon>0$ and each fixed eligible $d,q$.
+
+The Laplace transform of $R_q(e^v)$ has poles determined by zeros of the L-functions. A quadratic twist is chosen, for a proposed off-line zero, so that twisted zeros cannot cancel the relevant pole. A one-sided Landau argument excludes the pole using nonnegative real-axis residues and the upper remainder bound. For an arbitrary original modulus, enlarge it to a multiple of $18480$; nonvanishing of the induced function, which is the original function times finitely many Euler factors, implies nonvanishing of the original. The functional equation then excludes the reflected zero. The proof needs no assumption of GRH in its remote prime estimates or twist selection.
+
+## What the verification establishes
+
+[MIT's original verification](https://math.mit.edu/~drew/grh/) and [shortened-edition verification](https://math.mit.edu/~drew/shortgrh/) (27 November 2026) report full comparator acceptance, including statement and axiom checks. All five headlines in each edition use only propositional extensionality, classical choice and quotient soundness. The shorter source preserves the same statement definitions. GCL independently measured archive hashes, reviewed semantic correspondence, performed a scoped original Lemma K replay, and reconstructed the principal mechanisms. Not every underlying geometric and arithmetic lemma was independently re-derived. We have not run a complete GCL headline replay or changed protected RH-001 status. See the [final audit](rh_a26_audit_explained.md#final-assessment).
+
+## The transferable mathematical lesson
+
+When an analytic error resists direct control, embed it in a structure whose transformations amplify the error and whose costs can be bounded independently. Preserve a common family, control interference between its directions, and force an inequality by comparing upper and lower arithmetic constraints. This suggests a research method, not a universal procedure for solving conjectures. The force comes from the exact constructions and estimates, not from amplification as a metaphor.
+
+## Earlier original-source reading
+
+The following plates and chapters preserve our original-route reconstruction. Their historical conditional obligations concern that route; they are not defects discovered in the externally checked shortened proof. They remain useful for understanding the geometry, arithmetic rank and original analytic window argument. The consolidated assessment above is the current GCL conclusion.
 
 ## Plate I. BOdd: distinguish the independent information
 
@@ -971,8 +1039,4 @@ For any hypothetical zero with real part $\beta>1/2$, choose $1/2<\theta<\beta$ 
 
 ## Where the argument stands
 
-Within the specified setting, we have reconstructed the local-to-global construction, exact identity contribution and absolute orbital expansion. The nonrelevant orbital cancellation is now reconstructed. The outstanding task in the current part of the proof is to control the surviving relevant interactions uniformly across the chosen arithmetic family. This is needed before the collective coverage estimate can be applied to the genuine families.
-
-The arithmetic mass, remaining orbital and moment estimates, global family existence and the production of the complete simultaneous window are separate obligations. The final analytic exclusion mechanism is conditional on the stated window hypotheses. An open GCL reconstruction obligation is not evidence of a defect in the submission.
-
-[Read the mathematical audit and its current evidence boundary](rh_a26_audit_explained.md#editorial-standard-and-current-boundary). The figures here are schematic illustrations, not measured datasets or independent certification. [Follow the live audit](https://github.com/grandchallenge/MATHFORGE/issues/577).
+The original-route reading above retains its conditional statements and unresolved original-family reconstruction obligations. The current qualified source-semantic assessment and shorter mathematical route are given at the top of this page and in the [final audit](rh_a26_audit_explained.md#final-assessment). No independent certification or full GCL headline replay is claimed. The figures are explanatory illustrations, not evidence of a universal zero theorem.
