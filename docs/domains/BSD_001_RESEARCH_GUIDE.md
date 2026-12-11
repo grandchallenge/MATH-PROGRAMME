@@ -1972,3 +1972,116 @@ $$
 It is nonnegative and is zero exactly when the kernel has finite cardinality. If the actual global-to-local compact Kummer cokernel has a simple cyclotomic zero with leading exponent $e_Y$, the primitive classical Selmer leading exponent is $e_Y+e_K$. This is an exact algebraic correction, not an identification of real and 2-adic heights.
 
 **Scope and evidence.** [CURVE-88–93, proof and exact replay](https://github.com/grandchallenge/MATHSOLVE/pull/1579). The finite certificate passed for the two positive controls and the adverse example. Consult the linked package for protected admission. The uniform finite test and the dimension formula have the explicit hypotheses above. The rank-one assumption for the augmentation correction has not been checked for the adverse curve. The next mathematical task is to determine the two lengths rather than force kernel vanishing on a family for which that statement is false. No uniform BSD theorem, Kato source verdict, novelty or independent certification is claimed.
+
+
+## 32. The base arithmetic budget and the universal-norm index
+
+**Everyone.** We can now separate the correction from the infinite tower into familiar arithmetic quantities and one remaining global compatibility question. A rational point might represent a class at the base without being the base value of a compatible sequence of cohomology classes throughout the tower. The index of the compatible values measures that difference. Local calculations determine how much of the available arithmetic budget is already forced by the component groups and the local logarithm.
+
+**Educated layperson.** The correction can be evaluated without reconstructing the infinite fine Selmer group if we know the finite base arithmetic budget and the index of the compatible global classes. A finite computation can certify that the entire budget is consumed, in which case the nonzero kernel contributes nothing to the leading ideal. It cannot certify an arbitrary smaller norm index merely by observing that several successive computations agree.
+
+**Technical.** Under the rank-one, finite-Sha, ordinary semistable S3 hypotheses of Section 31, let $P$ generate the completed rational Mordell-Weil lattice, let $s$ denote the index exponent of the base global cyclotomic universal norms in $\mathbb Z_2\kappa(P)$, and let $j$ denote the length of the cyclic image of this lattice in the direct sum of the actual local quotients by universal norms. Define the base arithmetic budget
+
+$$
+B=\mathrm{length}_{\mathbb Z_2}\mathrm{Ш}(E/\mathbb Q)[2^\infty]
++\delta_2+\sum_{\ell\mid N_E}v_2(c_\ell),
+\qquad
+\delta_2=\mathrm{length}_{\mathbb Z_2}
+\left(E(\mathbb Q_2)^{\wedge}_2/\mathbb Z_2P\right).
+$$
+
+The base specialization sequence and the snake lemma on global-to-local second cohomology give the two separate finite lengths
+
+$$
+\mathrm{length}_{\mathbb Z_2}K/UK=B-j,\qquad
+\mathrm{length}_{\mathbb Z_2}K[U]=s-j.
+$$
+
+The cancellation gives the exact formula
+
+$$
+e_K=B-s,\qquad j\le s\le B.
+$$
+
+The compact local index is the valuation of the formal logarithm of the generator plus $t-1$, where $2^t=\#E(\mathbb F_2)$. It is not a canonical height. The finite local torsion coinvariants give the base dyadic torsion and the actual odd-place Tamagawa factors, including nonsplit descent. The related [Wuthrich formula, Corollary 6.3](https://www.maths.nottingham.ac.uk/plp/pmzcw/download/fine.selmer.pdf), assumes an odd prime; the proof here uses the actual induced real representation and the separate compact duality argument at 2.
+
+There is a finite stopping criterion for the budget from successive exact base second-cohomology lengths at finite coefficient moduli. There is also an explicit local depth bound for the image length $j$, using the finite dyadic invariant torsion and the signed Tate valuation quotient at odd primes. Finite global corestriction tests give monotone lower bounds on the remaining index $s$, whose supremum is the actual index. Attaining $B$ proves a zero leading correction even if the kernel is nonzero. No general effective stopping bound for a smaller index is established.
+
+**An actual rank-one obstructed test.** The new curve
+
+$$
+E':y^2+xy=x^3-2x-159
+$$
+
+has conductor 4983 and minimal discriminant $-3^8\cdot11\cdot151$. The exact finite replay establishes the special dyadic type, root number minus one, and the strict analytic inequality
+
+$$
+2<L'(E',1)<4.
+$$
+
+The rank-one theorem therefore gives rational rank one and finite Sha. The point $(7,10)$ is 2-primitive by its reduction of order four. Exact doubling gives local compact logarithm index one, and its component at the split multiplicative prime 3 has order eight. The cyclic joint image has length three. If $w$ denotes the actual length of the 2-primary Tate-Shafarevich group, the budget and both kernel lengths are now
+
+$$
+B=4+w,\qquad
+\mathrm{length}_{\mathbb Z_2}K/UK=1+w,\qquad
+\mathrm{length}_{\mathbb Z_2}K[U]=s-3.
+$$
+
+Thus this is an actual rank-one finite-Sha curve with nonzero integral kernel. Its correction is $4+w-s$, between zero and $1+w$. If descent establishes zero 2-primary Sha, the two possibilities are norm index eight or sixteen, giving correction one or zero respectively. Neither the actual Sha order nor the global norm index has yet been computed; the two positive controls 53a1 and 61a1 independently check the formula with both lengths zero.
+
+**Scope and evidence.** [CURVE-94–97 and exact replay](https://github.com/grandchallenge/MATHSOLVE/pull/1585). The finite certificate passed, including the actual rank-one nonvanishing bounds. The next substantive task is exact descent and global norm detection for conductor 4983. No main conjecture or BSD equality for this new curve, uniform theorem, actual Kato source decision or independent certification is claimed.
+
+
+## 33. Certified descent and the exact residual obstruction for conductor 4983
+
+**Everyone.** The base descent now establishes that the 2-primary Tate-Shafarevich group is zero for the curve of conductor 4983. The nonzero fine Selmer obstruction is real, but it is not caused by a hidden base-field group of that order. The arithmetic budget is exactly four, and the remaining global universal-norm index is either eight or sixteen.
+
+**Educated layperson.** Rather than inspect the sizes of groups in progressively larger fields and guess their limiting behavior, we compute exactly which quadratic characters become locally trivial throughout the tower. At the first three layers this yields enough invariant information to determine the entire residual fine module. Retaining the local torsion boundaries changes its length from two to three. The remaining integral ambiguity is now unusually rigid: either the obstruction is finite, or it has exactly three independent 2-adic directions.
+
+**Technical.** The actual cubic division field has discriminant minus 6644 and class number one. The companion PARI/GP replay uses full unconditional class-group and unit certification, followed by exact S-prime generators and local tests. At the two odd-depth bad primes the local Kummer condition forces zero ramified valuation parity. At the split prime 3 the simple branch must have square norm-one value, giving two further rows. At 2 the actual local Kummer generators give a necessary even ramified valuation row. These five rows are independent in the six-dimensional unrestricted residual domain. The nondivisible rational point supplies a one-dimensional Selmer subgroup, so the 2-Selmer rank is one and
+
+$$
+\mathrm{Ш}(E/\mathbb Q)[2^\infty]=0.
+$$
+
+The previous exact budget becomes
+
+$$
+B=4,\qquad j=3,\qquad K/UK\cong\mathbb Z/2,\qquad s\in\{3,4\}.
+$$
+
+The fundamental unit has square simple value at 2; its ratio in the ramified quadratic factor has square class 2. Thus the prior sufficient unit detector fails. To establish the actual residual module, we use the cubic permutation splitting and count ray-class quadratic characters over the cubic field composed with the first three real layers. Modulus (8) suffices for the strict residual group, while modulus (24) includes the possible Tate torsion boundary at 3. Both counts use split real places, exact dyadic square tests against the next real quadratic extension, and subtraction of the scalar cyclotomic component. At 2 the integral correction permits the actual square class minus one in the quadratic branch. At 3 it permits the valuation vector with even simple coordinate and equal parities on the other two branches. No further odd-prime ramification is allowed.
+
+The certified strict cubic counts are 4, 8, 8; the integral boundary counts are 4, 8, 16; the scalar counts are 2, 2, 2. These yield invariant dimensions of the infinite fine groups, not mere finite class-group growth. Cyclicity and the invariant dimension at the degree-four layer determine
+
+$$
+R_{V,\infty}^{\vee}\cong\mathbb F_2[[U]]/(U^2),
+\qquad
+K/2K\cong\mathbb F_2[[U]]/(U^3).
+$$
+
+Consequently the fine-kernel mu invariant is zero even though the sufficient unit detector fails. Since the augmentation quotient has order two, the annihilator of the cyclic module contains an element of augmentation valuation one and residual order three. Weierstrass preparation gives an Eisenstein cubic, with quotient a discrete valuation ring $\mathcal O$ having uniformizer $U$. The actual kernel must be either $\mathcal O$ itself or a finite quotient by a uniformizer power of exponent at least three. The infinite alternative has lambda invariant three, leading correction one and norm-index exponent three. The finite alternative has lambda invariant zero, leading correction zero and norm-index exponent four.
+
+**Scope and evidence.** [CURVE-98–101 and exact replay](https://github.com/grandchallenge/MATHSOLVE/pull/1598). The complete arithmetic certificate passed. The remaining finite-versus-infinite alternative has not been decided; no 4983 main conjecture, classical BSD identity, uniform theorem, novelty or independent certification is claimed. The decisive next evidence is a finite global norm obstruction at modulus sixteen, or a compatible integral class specializing to eight times the primitive generator up to a unit.
+
+
+## 34. The exact fine obstruction at conductor 4983
+
+**Everyone.** The previously unresolved finite-versus-infinite alternative is decided. The fine kernel has eight elements and contributes zero to the characteristic leading term. It is nonzero but finite.
+
+**Educated layperson.** Rather than calculate in ever larger fields, the proof uses a test character whose Galois conjugates sum to zero. This cancels unknown local lift differences; global reciprocity cancels global corrections. One remaining explicit local symbol is nonzero, ruling out every possible lift of order four.
+
+**Technical.** In the real quartic layer $F=\mathbb Q(t)$, where $t^4-4t^2+2=0$, the base fundamental-unit class has an unrestricted $E[4]$ lift. This follows from finite strict residual localization injectivity and the actual local lifts. The connected ordinary 4-torsion is $\mu_4$ because the unit root is 1 modulo 4; the Kummer lift of 2 restricts to the included $\mu_2$ class of $\sqrt2=t^2-2$. At odd bad places the lifts are unramified.
+
+The full dual space for the actual fine local conditions has dimension five. In the ordered eight-character ray basis, the norm-one product of characters five and six (mask 48) annihilates all allowed local corrections. Its Galois orbit consists of masks 48, 90, 53, 95, with sum zero in characteristic two. Consequently its corestriction is zero. The additional dyadic Hilbert symbol with $\sqrt2$ is minus one. The projection formula and reciprocity prove a nonzero obstruction to any fine lift of order four.
+
+The Eisenstein dichotomy of Section 33 therefore forces length three:
+
+$$
+K\cong\mathbb F_2[[U]]/(U^3),\qquad
+\#K=8,\qquad e_K=0.
+$$
+
+Both augmentation lengths are one; the global universal-norm index is sixteen. No ordinary main-conjecture or classical BSD identity follows until the compact Kummer cokernel and the actual analytic comparison are addressed.
+
+**Evidence.** [CURVE-102–105](https://github.com/grandchallenge/MATHSOLVE/pull/1604), merged with exact proof and replay readback. The consolidated certified arithmetic verifies the dual conditions, norm-zero witness, and nonzero local pairing in the same ray basis. No novelty, uniform theorem or independent certification is claimed.
