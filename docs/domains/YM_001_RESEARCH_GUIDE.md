@@ -1013,6 +1013,44 @@ Gauge symmetry also fixes the untransported force covariance. At a vertex, the e
 
 **Trust quartet:** exact analytic identities; 384 rational mixed plaquette derivative checks, 64 staple disagreement identities, three lattice incidence and Hessian trace checks, Ward spectrum and symbolic derivative replay on the exact candidate; independent scrutiny, signed normalized physical response and physical spectral coercivity remain open. No new exploratory simulation.
 
+## Covariant diffusion and curvature-dependent tangent transport (December 10, 2026)
+
+!!! info "Result status: exact geometric comparison and conditional physical-scale control"
+    **Proved:** all-field local Hessian comparison, critical four-dimensional block energy form bound, gauge-damped physical derivative equivalence, and opposite-sign horizontal mode corrections surviving physical refinement. **Not proved:** typical small curvature blocks on the actual flowed ensemble, a signed bulk response, physical spectral coercivity or a gap. [Protected derivation and replay](https://github.com/grandchallenge/MATHSOLVE/blob/39dfa5fb3adae542c4bb722e16fdd4bcca314c52/work_packages/YM_D003_WILSON_COVARIANT_HODGE_RESPONSE.md).
+
+Let $v_i(x)$ be the left logarithmic tangent to a link, $T_i$ the covariant forward transport on site colors and $\nabla_i=T_i-I$. The covariant curl is $C_{ij}v=\nabla_i v_j-\nabla_j v_i$. The infinitesimal gauge action is $D\phi=-\nabla\phi$. With $K(v)=\sum_{i,j}\|\nabla_i v_j\|^2$, the exact Hodge expansion is
+
+$$
+\sum_{i<j}\|C_{ij}v\|^2+\|D^*v\|^2
+=K(v)+2\sum_{i<j}\langle v_i,[T_i,T_j^*]v_j\rangle .
+$$
+
+The mixed transport commutator is bounded locally by the plaquette deficit $\delta_p=|U_p-1|$. Differentiating the exact plaquette quaternion product along link geodesics compares the actual Wilson Hessian to this curl form. The resulting bound is
+
+$$
+|\langle v,(\mathrm{Hess}H+DD^*)v\rangle-K(v)|
+\le22\sum_p\delta_p\sum_{e\in p}|v_e|^2.
+$$
+
+For blocks of side $k$ sites let $H_B$ sum the deficits of plaquettes incident to edges assigned to the block, $N_B$ be its squared tangent norm and $K_B$ the covariant gradient energy on internal site differences. The scalar norm of the vector tangent field obeys a reverse triangle inequality. Reflecting each block into a periodic box and applying four-dimensional Sobolev embedding gives the all-field critical energy estimate
+
+$$
+|\langle v,(\mathrm{Hess}H+DD^*)v\rangle-K(v)|
+\le C_*\sum_B\sqrt{H_B}(K_B+k^{-2}N_B).
+$$
+
+The constant is independent of volume and mesh. If every block has energy at most $h$ and $\theta=C_*\sqrt h<1$, the damped Hessian is bounded below by the form $(1-\theta)K-\theta k^{-2}I$. Its damped tangent evolution differs from the ordinary tangent evolution only by an infinitesimal gauge action, by equivariance of the flow. It therefore gives identical derivatives of invariant observables. At physical block length $L=ka$ the tangent norm amplification from physical flow time $t_1$ to $t_2$ is at most $\exp(\theta(t_2-t_1)/L^2)$, conditional on the block threshold throughout that interval. This is physical-scale stability, not a mass term.
+
+### Curvature does not have a universal sign
+
+Take two homogeneous link directions about perpendicular quaternion axes, with equal angle $\vartheta=aA$, and the other two directions identity. The exact two-angle action is $2V\sin^2\vartheta_1\sin^2\vartheta_2$. On symmetric and antisymmetric angle variations, both horizontal, the Hessian Rayleigh quotients are $12z-16z^2$ and $-4z$, with $z=\sin^2\vartheta$. The covariant diffusion quotients are both $4z$. In physical units these converge to $12A^2$, $-4A^2$, and $4A^2$, respectively. Thus the correction can strengthen dissipation or destabilize a direction even in smooth weak-curvature geometry. The actual force on this homogeneous path points along the symmetric direction and dissipates faster than its covariant diffusion for $0<z<1/2$. This is not a comparison with the free ensemble. A universal curvature-induced slowing inequality is false.
+
+### The remaining ensemble charge
+
+The actual force $F=\nabla H$ is horizontal and follows its own tangent transport. Hence its squared norm evolution differs from minus twice the covariant gradient energy by at most twice the local form error. After averaging the original Wilson law and integrating flow time, the charge to control is the expectation of the sum of $\sqrt{H_B}(K_B(F)+k^{-2}N_B(F))$ on the actual flowed field. Small probability of large block energy does not control a force-weighted charge. Nor does an unsigned charge determine the correction's sign. The next substantive problem is a signed force-curvature orientation estimate with actual joint ensemble bounds at positive physical radius, rather than another assumption of typicality.
+
+**Trust quartet:** exact analytic geometry and conditional form bound; 128 rational plaquette checks, nine floating full-lattice checks and exact symbolic horizontal signs replayed on the candidate; actual physical ensemble response and physical spectral bridge open; independent review required. No new ensemble simulation.
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane prioritizes the signed adaptive tangent response at fixed physical smoothing radius, with actual correlated Hessian and transport estimates and a justified physical spectral bridge. The microscopic strict force comparison is not a normalized or continuum sign estimate; no further exploratory simulation without a controlled protocol. Phase correspondence and the full gap remain open.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane now requires actual force-weighted curvature control and a signed orientation or transport estimate at physical smoothing times; the covariant Hodge form is controlled on a conditional small-curvature sector, but smooth horizontal modes have opposite correction signs. Do not infer ensemble typicality, bulk running or physical coercivity from these deterministic comparisons. Phase correspondence and the full mass gap remain open.
