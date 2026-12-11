@@ -169,8 +169,32 @@ def curated_navigation_errors(nav: set[str], docs: set[str]) -> list[str]:
     return errors
 
 
+# Narrow, explicit public-exposition retirement. Do not exempt arbitrary
+# documents from the discoverability contract or remove historical sources.
+RETIRED_PUBLIC_DOCS = frozenset({
+    "campaigns/OPENMATH_2026_CHARTER.md",
+    "campaigns/OPENMATH_2026_PARTICIPANT_TRIAL.md",
+    "campaigns/OPENMATH_2026_RESEARCH_AGENDA.md",
+    "campaigns/OPENMATH_2026_SPRINT_PROFILE.md",
+    "campaigns/OPENMATH_2026_STATUS.md",
+})
+
+
+def retirement_errors() -> list[str]:
+    config = yaml.safe_load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"))
+    expected = {"/" + p for p in RETIRED_PUBLIC_DOCS}
+    actual = set(config.get("exclude_docs", "").splitlines())
+    errors = []
+    if actual != expected:
+        errors.append("mkdocs.yml: retired public exclusions must match the exact approved paths")
+    for name in sorted(RETIRED_PUBLIC_DOCS):
+        if not (DOCS / name).is_file():
+            errors.append(f"retired public source must remain in repository: {name}")
+    return errors
+
+
 def docs_documents() -> set[str]:
-    return {path.relative_to(DOCS).as_posix() for path in DOCS.rglob("*.md")}
+    return {path.relative_to(DOCS).as_posix() for path in DOCS.rglob("*.md")} - RETIRED_PUBLIC_DOCS
 
 
 def rendered_h1_count(path: Path) -> int:
@@ -345,6 +369,7 @@ def validate_documents() -> list[str]:
     errors: list[str] = []
     nav = nav_documents()
     docs = docs_documents()
+    errors.extend(retirement_errors())
     errors.extend(curated_navigation_errors(nav, docs))
     for document in sorted(nav - docs):
         errors.append(f"mkdocs.yml: nav target missing from docs: {document}")

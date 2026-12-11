@@ -21,6 +21,12 @@ class ResearchSurfaceTests(unittest.TestCase):
     def test_current_registry_valid(self):
         self.assertEqual(MOD.validate(copy.deepcopy(self.data)), [])
 
+    def test_retirement_does_not_exempt_other_campaigns(self):
+        bad = copy.deepcopy(self.data)
+        row = next(r for r in bad["surfaces"] if r["campaign_id"] == "OPENMATH-2026")
+        row["campaign_id"] = "UNAUTHORIZED-RETIREMENT"
+        self.assertTrue(any("exposition page missing from mkdocs nav" in e for e in MOD.validate(bad)))
+
     def test_duplicate_campaign_rejected(self):
         bad = copy.deepcopy(self.data)
         bad["surfaces"].append(copy.deepcopy(bad["surfaces"][0]))
