@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 28 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 29 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
@@ -2695,6 +2695,46 @@ This closes rank six, not the entire ten-gate question. The [protected parity pr
 
 **Reader's reconstruction:** why does a nonzero row invisible on the selected information coordinates contradict membership in $R$? Why does the resulting nonconstant phase equation halve the all-active packet? No independent mathematical certification or novelty claim is made.
 
+## VII-AH. The quartic target constrains its own spectral feedback
+
+The preceding rank ceiling used bentness alone. We now retain the actual target's quartic exterior symbol after eliminating a multiplication by affine specialization.
+
+### A hereditary quartic obstruction
+
+Write $H=s_1(X_1+Y_1)+s_2(X_2+Y_2)$, with cubic rest-coordinate volumes $X_i,Y_i$. Every nonzero linear slope gives an exterior quotient; the quartic symbol is the same on both parallel affine hyperplanes.
+
+In the fifteen-variable exterior algebra let $H_\lambda$ denote the quotient and $A_\lambda$ its quadratic annihilator. If $H_\lambda=QR$, both quadratic factors belong to $A_\lambda$, since their exterior squares vanish. Thus the quartic must lie in the span of products of annihilator basis pairs. Exact binary elimination tests this necessary condition.
+
+Independent invertible changes of rest triples, their interchange, block interchange, and shears by the switch coordinate preserve $H$. The two unused leading-symbol coordinates can also be changed freely, including adding the other coordinates to them. These symmetries reduce all 65,535 nonzero slopes to ten cases. In every case the quartic is nonzero and lies outside the annihilator product span.
+
+### A primal restriction forces a spectral loss constraint
+
+At feedback rank three, fixing an affine control to make a gate zero cannot lower the rank: a rank-two circuit would have a quadratic divisor of the restricted quartic. If the two feedback masks coincide, their affine sum can be fixed to one, making the product zero by Boolean idempotence. This permits literal gate deletion.
+
+Let $V=\mathrm{im}D$ and $V_i$ be the two-column span of pair $i$. If deleting the pair columns reduces rank, or if the unit flag $e_i$ belongs to $V$, then $\dim V_i=2$ is necessary. At rank three there is at most one unit flag: the earliest needs two independent earlier directions. If it occurs at pair $j$, then $V$ is the direct sum of those two earlier directions $V_0$ and the line spanned by $e_j$.
+
+When zero is eligible, all two-inactive flags belong to $V_0$ and lie strictly before $j$. There are at most three. Deleting both pairs in any such flag loses no rank, because the columns of pair $j$ already span $V_0$. Thus each such packet has at most one unit of circular residue mass. This bound comes from the target's primal quartic rigidity.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/45-hereditary-quartic.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/45-hereditary-quartic.svg" alt="All hyperplanes retain a nondivisible quartic. Affine-controlled multiplication can be removed but cannot lower rank three. A unit flag requires both earlier feedback directions, leaving no additional rank loss at earlier edges."></a>
+  <figcaption><strong>Plate XLV.</strong> A necessary primal restriction constrains the same feedback directions that supply spectral residue mass.</figcaption>
+</figure>
+
+### The rank-three one-unit sector
+
+Write $k=\dim K_0$, where $K_0=\ker D\cap\ker M$. If the zero flag is present and there is one unit flag, the common quotient has $2^{k-1}$ cells. Total required mass is eight units.
+
+- At $k=4$, eight cells require more than the five possible low flags.
+- At $k=3$, the all-active and singleton packets supply at most two units each, plus three earlier-edge units. Seven cannot supply eight.
+- At $k=2$, the singleton must occupy the other cell. A common polar phase reversal prevents the required mass in both cells.
+- At $k=1$, a kernel direction vanishing at pair $j$ requires a two-dimensional pair loss. The resulting single post-pair feedback feature would force a quadratic restriction or a quadratic divisor. The remaining case has a touched pair and deletion loss one. Parity forces both packet supports to fill their common cell. Their relative phase is affine, and without pointwise sign alignment the mass is insufficient.
+
+Only the touched, loss-one, pointwise aligned one-kernel case remains in this sector. Zero-absent and zero-present no-unit rank-three histories are open, as are ranks four and five. The interval remains $10\leq C_\times(F)\leq16$.
+
+The [protected research proof](https://github.com/grandchallenge/MATHSOLVE/blob/30aa2357a9fd9d7a27f4d20522a57adecacface9/research/SCC-001/PRIMAL_HYPERPLANE_FEEDBACK.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/30aa2357a9fd9d7a27f4d20522a57adecacface9/research/SCC-001/primal_hyperplane_feedback_replay.py) record the ten exterior certificates and regression of 1,032 projected signed spectra from 43 triangular matrices. The regression is not exhaustive circuit enumeration. Author-derived, without independent certification or novelty assessment.
+
+**Reader's reconstruction:** why does zeroing a product preserve the gate-mask coordinates? Why do the two independent earlier feedback directions prevent earlier-edge row amplification?
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -2737,6 +2777,7 @@ This closes rank six, not the entire ten-gate question. The [protected parity pr
 | Weighted flag incidence and two-slack feedback rigidity | Author proof; exact regression and quotient census | General rank bound; two-slack rank at most six; switched-bent interval 10 to 16 |
 | Signed kernel and common-row saturation | Author proof; exact envelope exclusion | Two slack, feedback rank six forces common kernel dimension at most one |
 | Exact flag graph and common polar parity | Author proof; exact envelope exclusion | Sixteen inputs, ten gates, bent output: feedback rank at most five |
+| Hereditary quartic and spectral feedback rigidity | Author proof; exact exterior certificates | All hyperplanes preserve quartic nondivisibility; rank-three one-unit case forces aligned touched kernel |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.

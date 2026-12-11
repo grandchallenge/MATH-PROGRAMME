@@ -717,3 +717,21 @@ p += [line(24,389,736,389),txt(28,430,"Total available",20,INK,weight="700"),
       txt(28,583,"Numerical gate interval remains [10, 16].",18,MUTED)]
 write("44-rank-six-parity-deficit","44","Common phase mass deficit",614,
       "Literal bars for the four upper masses two, two, two and one. Their sum is seven; the required total is eight. The shared polar row obstruction forces the first packet to half its cell, excluding the final rank-six sector.",p)
+
+# XLV: shared primal and spectral feedback directions.
+p=[txt(28,78,"The target demands the same feedback directions",25,serif=True),
+   txt(28,106,"A primal restriction limits available spectral mass.",17,MUTED)]
+for y,a,b in [(133,"All 65,535 hyperplane slopes","Nonzero quartic; no quadratic divisor"),
+              (228,"Eliminate an affine-controlled gate","Feedback rank three cannot fall"),
+              (323,"One unit flag requires two earlier directions","Earlier edges lose no feedback rank")]:
+    p += [rect(42,y,676,72,PALE,TEAL,5),txt(380,y+27,a,21,INK,"middle",weight="700"),
+          txt(380,y+52,b,17,MUTED,"middle")]
+    if y<323:p.append(line(380,y+73,380,y+93,TEAL,2,True))
+p += [line(24,420,736,420),txt(28,456,"Two earlier directions + one unit flag",22,INK,serif=True),
+      rect(28,475,438,35,TEAL,TEAL,3),rect(470,475,219,35,WARM,GOLD,3),
+      txt(247,498,"Earlier feedback space",17,WHITE,"middle"),
+      txt(579,498,"Unit flag",17,INK,"middle"),
+      txt(28,550,"Only one-kernel, touched, aligned case survives.",18,INK),
+      txt(28,577,"Ten-gate feasibility remains open.",17,MUTED)]
+write("45-hereditary-quartic","45","Primal restriction and spectral capacity",606,
+      "Every hyperplane retains the nondivisible quartic. Deleting an affine-controlled gate cannot reduce rank three. A coordinate flag requires two earlier feedback directions, leaving earlier edges without row amplification.",p)
