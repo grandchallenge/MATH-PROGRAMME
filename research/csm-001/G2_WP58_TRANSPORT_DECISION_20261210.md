@@ -744,3 +744,140 @@ $$
 $$
 
 This is a concrete observable-specific dynamical descent: the entire initial neutral configuration, including its boundary signs, can be forgotten when predicting the linear density observable. It does not establish a charge-only Markov generator on arbitrary charge functions, a zero-probe effective Schur complement, a scalar autonomous density mode, or a Gaussian dynamical limit. In particular a nonzero fixed-positive-probe response gap can still arise from the collective charge field itself. The original A>=1024 range below the stronger threshold remains open for full neutral elimination. The threshold is enormous and is an existence bound of this elementary counting proof, not a proposed physically realistic operating temperature. The result is an internal analytical candidate, not independently certified.
+
+
+## 11. Collective charge descent: cluster polarization and the conservation bridge
+
+Internal analytical candidate. Protected base 5ca327f09a8a3256287fd37619339fb4f074380a; Section 10 admitted by PR #4290, merge abc04e683f245a1f36cc52acac452a211a80674c. The SPS instrument is the exact support/sign factorization and the conservation constraint on replica exchanges. We isolate a class of charge correlations that cannot generate finite-rate memory independently of the reduced charge variables, and identify the balance relation which prevents the neutral component-flip argument from closing collective transport. All bounds in Sections 11.1–11.4 hold for each fixed A>=1024, with no assumption of global dilution. Joint elimination of neutral signs uses the stronger Section 10 threshold.
+
+### 11.1 Exact conditional charge graph
+
+Write the physical bits as x,y and set q=x+y-1, h=x-y. The map is a bijection between the four cell states and the four possibilities (q,h)=(1,0),(-1,0),(0,1),(0,-1). The aligned-bond exponent is exactly $1+q_iq_j+h_ih_j$ on each cell edge. The physical count constraint is $\sum_i q_i=0$. If S is the support of q, the equilibrium law conditional on S is a product of the charge Ising law on the induced graph S with total sign sum zero, and the unrestricted neutral Ising law on the complementary induced graph. Indeed the interactions across the cut between S and its complement vanish, and the count constraint depends only on q. This is an exact conditional factorization, not independence of S and the signs.
+
+Let C range over the connected components of S, and define the component charge $Q_C=\sum_{i\in C}q_i$. Conditional on S and all Q_C, the charge sign laws on the different components are independent; each has weight proportional to $A^{\sum_{\{i,j\}\subset C}q_iq_j}$ in the sector with its prescribed sign sum. The remaining condition on their totals is $\sum_C Q_C=0$; feasible individual totals have the parity of |C| and magnitude at most |C|.
+
+For an integer b>=1, let $\mathcal B_b$ retain S, all component charges, and the exact charge signs of components with more than b sites. Let $\mathcal H_b$ also retain the entire neutral field h. Write $K_b,K_b^h,K_q$ for conditional expectations onto these respective information spaces (the last onto the full q). Then the exact conditional factorization gives
+
+$$
+K_qK_b^h=K_b^hK_q=K_b.
+$$
+
+For fixed S and retained component data, averaging h and the remaining charge sign arrangements are integrations in two independent variables. In particular, for every f,
+
+$$
+\|(1-K_b)f\|^2\le \|(1-K_q)f\|^2+\|(1-K_b^h)f\|^2.
+$$
+
+This commutation supplies the compatibility needed for joint descent. Neither the fraction of the discarded sites nor separate approximation estimates alone would imply it for arbitrary information spaces.
+
+### 11.2 Physical elimination of small-cluster charge polarization
+
+On a connected charge component with k sites, the variance in its fixed-sign-count uniform measure is bounded by $2k^4$ times the sum of the expected squared differences under adjacent sign exchanges. For proof, apply an independent uniform random permutation to the configuration. The initial and permuted configurations are independent uniform sign arrangements. Resolve each permutation deterministically into at most k transpositions, and each transposition into at most $2k-3$ adjacent transpositions on a fixed tree path (the trivial k=1 sector has zero variance). The total path length is at most $2k^2$. For a fixed permutation each intermediate arrangement is uniform. Telescoping Cauchy-Schwarz in the half mean-square difference of the independent endpoints gives the stated bound. The ratio of the maximal and minimal Gibbs densities relative to this uniform measure is at most $A^{2|E(C)|}\le A^{4k}$, since the induced square-lattice graph has degree at most four. Comparing both the variance (minimize over constants) and the exchange energy yields a conditional Gibbs variance bound with coefficient $2k^4 A^{4k}$. Singleton sign sectors and sectors with all signs equal contribute zero.
+
+A sign exchange across an edge with two opposite charges is implemented by exactly two actual physical exchanges on that cell edge: first swap the upper bits, then the lower bits. The intermediate cells are neutral with opposite h signs; the endpoint has the two charge signs interchanged and the original support and neutral field restored. Each physical step preserves total particle count and changes at most six alignment bonds; its active heat-bath rate is at least $1/(1+A^6)$, and the initial-to-intermediate Gibbs probability ratio is at most $A^6$. For a specified edge the intermediate map (upper swap) is an involution, so it is injective on the selected initial configurations.
+
+Let $J_b(f)$ be the sum over unoriented cell edges of the equilibrium squared endpoint differences of these two-exchange paths, restricted to opposite-charge edges of components of size at most b. Cauchy-Schwarz on the two steps, the rate lower bound, and the injective first-step map imply
+
+$$
+J_b(f)\le
+\frac{4A^6(1+A^6)}{n^2}\langle f,Lf\rangle .
+$$
+
+Indeed the first steps use only upper bonds, the second only lower bonds. After the probability comparison, both sums are bounded by the full physical Dirichlet form with its factor one half over configurations and unoriented physical bonds. Dropping the other restrictions can only increase the bound. No condition on h is imposed on the intermediate configuration. The two-exchange path is a comparison device, not an extra physical clock.
+
+Tensorize the conditional variance on the independent small charge components, holding $\mathcal H_b$ fixed, then integrate. The preceding bounds give the uniform estimate
+
+$$
+\boxed{
+\|(1-K_b^h)f\|^2\le
+\epsilon_{n,b}\langle f,Lf\rangle,\qquad
+\epsilon_{n,b}=\frac{8b^4 A^{4b+6}(1+A^6)}{n^2}.
+}
+$$
+
+This applies to every real observable, without a fourth-moment restriction, any number of components, and all charge/neutral configurations. Set $b_n=\max(1,\lfloor\log n/(4\log A)\rfloor)$ for fixed A>=1024. Then b_n tends to infinity and $\epsilon_{n,b_n}=O_A((1+\log n)^4/n)$. In particular the actual density prediction $e^{-tL}Z$ has bounded energy at all t>=0, so its dependence on small-component internal charge arrangements, given the retained support, charges and h, tends to zero uniformly in time. The estimate does not eliminate exact signs on the larger components, and does not suppress collisions, pair creation or annihilation in the actual dynamics.
+
+### 11.3 Rooted charge-component moments and the initial density
+
+The preceding theorem retains exact signs on large components without demanding a high-probability absence of every large component in the material. Here we control their expected occupied fraction and the initial density's sensitivity to internal polarization, using the actual canonical contour probabilities.
+
+For a charged site i let $R_i=\max_{j\in C_i}\mathrm{dist}(i,j)$, where dist is ambient periodic lattice distance and C_i its charge component; set R_i=0 for neutral sites. On the good-bilayer event of Section 9.2 (complement probability p_*), the transformed layers have the same exterior orientation. Each charged site is a minority site in exactly one transformed layer. A nearest-neighbor path in S from i to a site at distance at least d can therefore be covered by a chain of short contour fills tagged by the two transformed layers. Take a simple chain of distinct tagged occurrences from a fill covering i to a fill covering the endpoint, consecutive fills intersecting or being adjacent. Its total length T is at least 2d, by the fill diameter bound of Section 9.4. The rooted tilted count in that section, with the two tags now the two physical transformed layers rather than replicas, bounds the sum of $8^{-T}$ over all such chains by the same finite constant. No union over all root sites is necessary.
+
+The local canonical inclusion bound in Section 10.2 gives probability at most $C_A A^{-T}$ for each specified tagged family with T<=n, and $C_A n A^{-T}$ for larger T. These estimates apply without independence of the two transformed layers after conditioning. Thus for integers d>=1,
+
+$$
+\Pr(R_i\ge d)\le
+p_*+C_A(8/A)^{2d}+C_A n(8/A)^n.
+$$
+
+The last term uses the same tilted count and T>n. The ambient radius is at most n, and p_* decays faster than every inverse power of n. Summing tails proves $\sup_{n,i}\mathbb E(1+R_i)^k<\infty$ for every fixed finite k (absorb the finite initial sizes into the constant). Since $|C_i|\le(2R_i+1)^2$, the expected fraction of all cells lying in components with size greater than b_n tends to zero; explicitly it is bounded by $C_A e^{-c_A\sqrt{b_n}}+p_*+C_A n(8/A)^n$ with adjusted constants. At fixed A, this does not assert that no such components occur anywhere.
+
+Let $\mathcal B_\infty$ retain just S and all Q_C, without any exact individual sign data, and denote its conditional expectation by $K_\infty$. The initial density Z itself admits a stronger static bound
+
+$$
+\|(1-K_\infty)Z\|^2\le C_A/n^2.
+$$
+
+To prove it, use conditional independence of the component sign laws. On C subtract the constant Fourier weight at any deterministic site of C times Q_C from its weighted charge sum. The remaining absolute value is bounded by $C|C|d_C/n^2$, where d_C is the ambient diameter, because the Fourier weights in Section 1 have nearest-neighbor difference bounded by $C/n^2$. The conditional variance is at most its squared bound. Sum over C and average, using $d_C\le 2R_i$ and $|C|\le(2R_i+1)^2$ for every i in C. The sum of $|C|^2d_C^2$ is bounded by $C\sum_i(1+R_i)^4$, with expectation $O_A(n^2)$. Divide by the WP57 positive susceptibility floor. This proves the static claim even for the large clusters; it does not prove the analogous bound after applying the physical semigroup. In particular the vanishing fraction of sites in large clusters cannot simply be discarded from a dynamical sufficiency argument.
+
+### 11.4 A probe-independent energy for polarization elimination
+
+There is also a direct variational descent for the physical Laplace response, without a general Markov closure. Let K=$K_b^h$, $\epsilon=\epsilon_{n,b}$, and define the effective nonnegative quadratic form on its retained range by
+
+$$
+\mathcal E_K(u)=\min_{Kg=0}\langle u+g,L(u+g)\rangle.
+$$
+
+The minimum exists uniquely since Section 11.2 bounds L below by $1/\epsilon$ on the discarded range. Its minimizing lift satisfies $\|g\|^2\le\epsilon\mathcal E_K(u)$. Let $T_K$ be the self-adjoint operator of this quadratic form in the retained Hilbert space. Write $Z_K=KZ$. For z>0 define $c_K(z)=\langle Z_K,(T_K+z)^{-1}Z_K\rangle$ and $c_L^K(z)=\langle Z_K,(L+z)^{-1}Z_K\rangle$. The variational formula for the inverse quadratic form, orthogonality of the retained and discarded vectors, and the bound on the minimizing lift show
+
+$$
+\frac{c_K(z)}{1+z\epsilon}\le c_L^K(z)\le c_K(z).
+$$
+
+The upper bound drops the discarded mass term; for the lower bound restrict to the minimizing lift of u and bound its energy-plus-mass by $(1+z\epsilon)(\mathcal E_K(u)+z\|u\|^2)$, then optimize over u. In particular $0\le c_K-c_L^K\le\epsilon\|Z_K\|^2$. The source difference satisfies $|\widehat c-c_L^K|\le 2\|(1-K)Z\|/z\le 2\sqrt{\epsilon a_0}/z$, where $a_0$ bounds the bare density energy. With b=b_n, the effective response after normalizing its projected source (when nonzero) thus agrees with D_n(z) up to $O_{A,z}(\sqrt{\epsilon_{n,b_n}}+\epsilon_{n,b_n})$. This follows by the lower bound $\widehat c\ge1/(a_0+z)$, $\|Z_K\|^2\to1$, and inversion on a fixed compact positive probe interval. The effective quadratic form does not depend on z. Thus small-cluster internal polarization can be eliminated at this level with vanishing frequency-dependent error at every fixed A>=1024. The remaining effective response can still depend on z, and $T_K$ is not asserted to generate a charge-cluster Markov process.
+
+### 11.5 Collective memory is carried by the remaining charge variables
+
+For fixed $A\ge2^{320}$ combine Sections 10.5 and 11.2 using the commuting projection relation of Section 11.1. For any sequence of layer-even observables of bounded diffusive energy and bounded fourth moment,
+
+$$
+\|(1-K_{b_n})f_n\|^2\le
+C_A\big[(1+\log n)^4(n^{-1/25}+n^{-1})\langle f_n,Lf_n\rangle
++n^{-29/1000}\|f_n\|_4^2\big].
+$$
+
+For the actual density orbit this tends to zero uniformly over t>=0 by energy and Markov contraction. All neutral signs and the internal sign arrangements of the small charged components may be omitted jointly for this prediction; support, component net charges, and the exact signs of large components remain.
+
+There is an exact observable-specific memory identity that makes this reduction actionable. Define the normalized variational optimizer $v_n(z)=(L+z)^{-1}Z/\widehat c(z)$ and $g_n(z)=v_n(z)-Z$. Differentiating the full physical Laplace response and using $\langle v_n,Z\rangle=1$ gives
+
+$$
+D_n'(z)=\|v_n(z)\|^2-1=\|g_n(z)\|^2.
+$$
+
+No limit or derivative interchange is needed. The energy and fourth norm of g_n are bounded uniformly on any compact positive probe interval: the optimizer has $(L+z)$ energy $1/\widehat c(z)\le a_0+z$, and its fourth norm is at most $(a_0+z)\|Z\|_4/z$ by Markov contraction and the susceptibility and moment bounds. It is layer-even, as are Z and the full physical generator. Therefore
+
+$$
+\boxed{
+D_n(z_2)-D_n(z_1)=
+\int_{z_1}^{z_2}\|K_{b_n}g_n(z)\|^2\,dz+o(1)
+\qquad (0<z_1<z_2,\ A\ge2^{320}).
+}
+$$
+
+The error is bounded by the integrated squared norm of the discarded correction, hence tends to zero by the preceding quantitative estimate. At every fixed A>=1024 the same identity with vanishing error holds with $K_{b_n}^h$ instead, by Section 11.2 alone. Thus a surviving finite-rate memory witness in the stronger ordered regime must be realized by a function of the retained charge-cluster variables, not by independent microscopic neutral or small-cluster polarization information. Equivalently the remaining integral must vanish to close that memory criterion. This is a reduction of the *actual full response*, not a claim that the remaining integral vanishes.
+
+### 11.6 The collective obstruction: replica component labels are constrained by charge balance
+
+Fix a support S of positive equilibrium probability and draw two independent charge configurations q,q' from the conditional canonical charge law on S. Let D be their disagreement set, decomposed into connected components on S. On each such component the two signs are opposite. The same product-Gibbs edge cancellation as in Section 9.2 shows that exchanging whole disagreement components preserves the unconstrained pair weight. However the pair has to remain in the canonical sector. Because both initial totals are zero, the sum of signs on agreement sites is zero and the sum of q signs over D is zero.
+
+Choose one reference sign assignment on each disagreement component and let $a_C$ be its sum on C. In the component-swap orbit the possible first-replica disagreement signs have labels $\ell_C$ in {-1,1}. The canonical pair law, conditional on the orbit, is exactly uniform on the feasible labels
+
+$$
+\boxed{\sum_C a_C\ell_C=0.}
+$$
+
+The second replica automatically satisfies the same charge constraint. If the component totals Q_C of the original support are also fixed identically in both replicas, the condition holds separately inside every original support component. The edge cancellation is unchanged. A disagreement component of zero imbalance can be flipped independently; a nonzero imbalance in general cannot. For an explicit adverse case, take two nonadjacent charged sites with q=(1,-1), q'=(-1,1). The two singleton disagreement components have reference imbalances 1,1; exactly the two opposite label assignments are feasible. Their label covariance is -1, not zero, irrespective of A. This configuration illustrates the conservation constraint, not a macroscopic finite-rate witness.
+
+This is the precise structural difference from the neutral-state descent: geometric disconnectedness does not imply independent component transformations. The allowed exchanges form a weighted balance slice of the component-label cube, rather than the full product cube. A physical implementation of a simultaneous compensating flip between distant components must transport conserved charge, and its conductance is not controlled by the local two-exchange polarization paths. The remaining collective target is to bound those compensating transfers, including support changes, splitting and merging of clusters, in the full physical generator. The net charge is the necessary jointly conserved information; neither a local-gap argument nor a product-orbit variance argument can simply discard it. The example does not establish slow propagation; it identifies exactly where a new transport estimate is required.
+
+No scalar autonomous density law, arbitrary charge-cluster Markov closure, fixed-A memory decision or independent certification is claimed. The stronger ordering threshold for joint neutral elimination has not been improved. The present advance proves a uniform physical polarization replacement on the entire original ordered range, a probe-independent energy comparison, and a charge-cluster localization of the remaining memory witness in the stronger regime.
