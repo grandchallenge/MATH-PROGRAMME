@@ -117,6 +117,7 @@ Begin with the next section if you want to see what two position variables mean 
 If you have the result of an earlier calculation and want to use it in another one, [how can you tell whether it contains enough information?](#which-earlier-calculations-can-we-reuse) For a case where discarding an entry would lose a contribution, try [following a moving signal](#can-a-signal-disappear-at-every-setting-and-still-matter). Then see [how two regions can share one answer](#when-can-two-regions-share-one-answer).
 
 The [three ripple patterns](#can-we-rebuild-every-intermediate-entry) show why a shortcut that works for the final answer can miss a step you still need.
+The [two adjustable dials](#was-the-smoothing-width-to-blame) let us find out which change defeats the shortcut.
 
 ## What happens when two slots meet?
 
@@ -794,6 +795,45 @@ Which row makes the hardest entry to rebuild? It is tempting to pick the middle 
 Why does the last row defeat the construction? The completed building blocks have a fixed limit on how many spatial derivatives of a test they need, however many times we differentiate in the smoothing width. Changing scalar coefficients can change the size of the answer, but leaves that spatial limit in place. Here each change in the width brings out a higher power of the ripple frequency. A sufficiently high recurring power defeats any proposed limit. Because it **recurs**, a test tuned to that power can expose the failure at arbitrarily small widths.
 
 The larger family model already accepts this entry. And after we use the field equation, the entry counts as a boundary. This is why the gluing result in the preceding example remains true, and why it is worth asking what can be built before that final step. [The obstruction and the three cases](https://github.com/grandchallenge/MATH-PROGRAMME/blob/b2f2e0779cefa9c208ab3b593cdbc852607f1b36/research/condensed-qft/EXT-015/JOINT_COCHAIN_SCALAR_IMAGE_OBSTRUCTION_UC313.md)
+
+### Was the smoothing width to blame?
+
+In the last experiment we made the ripples finer and also made them switch off sooner as the window narrowed. We changed two things together. Which one caused the problem?
+
+Imagine a display with two dials. One sets the source that produces the ripple. The other sets the width of the averaging window. To see a ripple you must tune **both** into a small range. We can now choose separately how precise each adjustment has to be.
+
+Keep the returning sequence of powers. The same rules for choosing finer and finer ripples keep coming back. At each step let the smoothing width be a small number $r$. On each dial we can require ordinary precision, on the scale of $r$, or much finer precision, on the scale of $r^h$ for a ripple with power $h$. For the width dial this is a *fraction* of its current width. For the source dial it is a distance from zero in our chosen units.
+
+For example, take a width of one tenth and a power of three. The two scales are one tenth and one thousandth. Switching a dial to fine precision makes the range a hundred times narrower. The table gives the result when we follow each rule through the whole returning sequence.
+
+<table class="reach-two-rates" style="width:100%;table-layout:fixed;text-align:center;font-size:0.9em;border-spacing:0.2em">
+  <thead>
+    <tr><th scope="col">Source dial</th><th scope="col">Width dial</th><th scope="col">Can we rebuild it?</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Ordinary</td><td>Ordinary</td><td style="background:#126359;color:white"><strong>Yes</strong></td></tr>
+    <tr><td>Ordinary</td><td>Fine</td><td style="background:#f9e8d7;color:#723414"><strong>No</strong></td></tr>
+    <tr><td>Fine</td><td>Ordinary</td><td style="background:#f9e8d7;color:#723414"><strong>No</strong></td></tr>
+  </tbody>
+</table>
+
+Imagine handing the calculation over to a colleague who has the completed building blocks and the new scalar coefficients. Can they reproduce the entry? **Look at the last row.** The entry passes the preceding test for the spatial detail needed when we change the smoothing width. Yet the entry still cannot be rebuilt that way.
+
+How can we pick out a pulse? Try three readings at equally spaced widths. Subtract each reading from the next, then repeat the subtraction.
+
+<table class="reach-pulse-differences" style="width:100%;table-layout:fixed;text-align:center;font-size:0.85em;border-spacing:0.2em">
+  <thead>
+    <tr><th scope="col">Example</th><th scope="col">Readings</th><th scope="col">Changes</th><th scope="col">Change again</th></tr>
+  </thead>
+  <tbody>
+    <tr style="background:#f0f5f9;color:#162f42"><td>Steady rise</td><td>9, 10, 11</td><td>1, 1</td><td><strong>0</strong></td></tr>
+    <tr style="background:#ecf5f3;color:#123f37"><td>Pulse at start</td><td>10, 10, 11</td><td>0, 1</td><td><strong>1</strong></td></tr>
+  </tbody>
+</table>
+
+The steady rise disappears. The extra unit in the first reading survives. The proof uses more readings to suppress a curved background, too. It uses the scalar coefficients and their successive rates of change at source setting zero to bound what those coefficients can add. With sufficiently fine source tuning, the surviving pulse is too large for that bound.
+
+In this family, making either dial demand the full precision of the ripple scale can defeat reconstruction. The larger joint model keeps all three cases and still combines them across regions. [The two-rate criterion and its limits](https://github.com/grandchallenge/MATH-PROGRAMME/blob/f36cd63dfbfbdd0974a74a435a6ad2f0a3e04ead/research/condensed-qft/EXT-015/TWO_RATE_COCHAIN_SCALAR_CRITERION_UC316.md)
 
 ### How can every column agree while the whole comparison fails?
 

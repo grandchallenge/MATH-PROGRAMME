@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC313, 12 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC316, 12 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### Why this small problem matters
 
@@ -333,6 +333,8 @@ The declared renormalized model, its quantum identities and its correctly typed 
 **Joining two regions.** In their overlap put a unit weight on each side of the midpoint at equal distances. Compare this with a double weight at the midpoint. The difference is the second derivative of a tent that fits in the overlap. The two linear entries therefore agree as quantum classes, even when multiplied by the moving signal. The general theorem identifies the enlarged quantum classes with the earlier completed classes after extending the scalar coefficients. It proves gluing over ordinary covers and explains how to keep the older collision information through a separate comparison that also glues. [The proof and its limits](EXT-015/JOINT_SCALAR_BASE_CHANGE_AND_GLUING_UC310.md)
 
 **Before using the field equation.** Changing scalar coefficients suffices for the comparison up to quantum boundaries. One earlier family of ripples lies outside that construction as an intermediate entry, even with the full liquid tensor product. In this example the answer turns on which powers of the inverse smoothing width recur infinitely often. None means a negligible entry. Finitely many recurring powers allow reconstruction. Infinitely many defeat it, even though the entry becomes a boundary. [The proof and the three cases](EXT-015/JOINT_COCHAIN_SCALAR_IMAGE_OBSTRUCTION_UC313.md)
+
+**Which detail matters?** We can keep the returning sequence of ripples and vary two things separately. How precisely must we set the source to see a ripple? How precisely must we set the smoothing width? If both require only ordinary precision, we can reconstruct the entry even though every power returns. In this experiment fine tuning of either dial to the ripple scale defeats reconstruction. The source alone can do this even when the earlier test for changes in smoothing width passes. [The two-rate criterion](EXT-015/TWO_RATE_COCHAIN_SCALAR_CRITERION_UC316.md)
 
 The strengthened negative result covers the case $\mathfrak d=\aleph_1$, including models without CH. Every single-coordinate degree-two group and the bounded-stage source colimit vanish. The global group has real dimension $2^{\aleph_1}$. The proof constructs its large subspace from compatible arrays modulo finite corrections and proves exactly which such arrays represent zero. [Sharp conditional support result](EXT-015/R3_DOMINATING_NUMBER_PHANTOM_SIZE_UC273.md)
 
