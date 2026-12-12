@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC301, 6 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC304, 12 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### Why this small problem matters
 
@@ -325,6 +325,8 @@ The declared renormalized model, its quantum identities and its correctly typed 
 **The two completed source descriptions agree.** An exact convergent series of ordinary one-slot coefficients carries the joint affine history, including simultaneous collisions. It uses a completion that was already part of the factorized model. The same scalar quantities suffice in both descriptions, and the gluing result now applies to the earlier factorized model itself. [Reviewed equivalence and scope](EXT-015/COMPLETED_AFFINE_HISTORY_ACCEPTANCE_UC300.md)
 
 **A limit on earlier parameter families.** The completed model can represent shared collisions, including the old high-spatial-frequency example. It still imposes one growth exponent for regulator derivatives of every order on a fixed stage. An earlier permitted family has regulator pulses so narrow that each extra derivative can require another inverse power. No uniformly negligible correction can put that family in the completed model. [Reviewed obstruction and scope](EXT-015/REGULATOR_FAMILY_OBSTRUCTION_ACCEPTANCE_UC303.md)
+
+**Which results can we reuse?** We can now answer that question from the full dependence on the smoothing width, even if we have lost the steps of the calculation. Keep spatial frequencies up to the inverse width, then its square, its cube and so on. At each fixed depth of ordinary parameter differentiation, one weak measure of size and one growth power must control all rates of change with respect to the logarithm of the width across every such range. If they do, the proof constructs a valid input for the next operation. What it leaves out counts as one negligible error under the original rule. Any finite list of ranges can miss a failure. [The test and reconstruction](EXT-015/POLYNOMIAL_BAND_HISTORY_CRITERION_UC304.md)
 
 The strengthened negative result covers the case $\mathfrak d=\aleph_1$, including models without CH. Every single-coordinate degree-two group and the bounded-stage source colimit vanish. The global group has real dimension $2^{\aleph_1}$. The proof constructs its large subspace from compatible arrays modulo finite corrections and proves exactly which such arrays represent zero. [Sharp conditional support result](EXT-015/R3_DOMINATING_NUMBER_PHANTOM_SIZE_UC273.md)
 
