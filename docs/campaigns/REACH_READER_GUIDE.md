@@ -114,6 +114,8 @@ The change of slope at a corner is standard mathematics. The research result con
 
 Begin with the next section if you want to see what two position variables mean in a local calculation. Then follow [a second contraction that recovers a vanished signal](#can-a-second-contraction-recover-a-vanished-signal) or [the theorem for overlapping regions](#can-calculations-on-overlapping-regions-be-combined). The longer guide contains the exact source links and the [limits of the completed model](#does-the-completed-model-cover-every-earlier-parameter-family).
 
+If you have the result of an earlier calculation and want to use it in another one, [how can you tell whether it contains enough information?](#which-earlier-calculations-can-we-reuse)
+
 ## What happens when two slots meet?
 
 A **slot** is one position variable in the calculation. The bars below give the possible positions for two slots on the same ruler. The top pair of bars keeps the slots apart. The bottom pair allows two choices at 0, so the separation can be 0.
@@ -705,6 +707,28 @@ A single source stage puts a uniform limit on how fast a calculation can change 
 
 The earlier rules allow a family with pulses of width on the order of the regulator squared. At ever smaller regulator values its higher derivatives exceed the limit from any fixed source stage. The proof rules out recovery even if we change the representation and discard uniformly negligible errors. The result leaves the quantum composition rule in force on the completed source families. [Proof of the parameter-family obstruction](https://github.com/grandchallenge/MATH-PROGRAMME/blob/cde9557bb2ec640229a2e9dbda3f45b3f7e28a43/research/condensed-qft/EXT-015/REGULATOR_DERIVATIVE_FAMILY_OBSTRUCTION_UC301.md)
 
+
+### Which earlier calculations can we reuse?
+
+Suppose a calculation has been saved, but the steps that produced it have been lost. Can we tell from the saved result whether the next quantum operation can use it? A single final number gave us too little information at the start of this guide. Here we have more. We can see how the whole result changes as the smoothing width shrinks.
+
+There are two things to vary. The smoothing width belongs to the calculation. The finest spatial detail we inspect is a separate choice. Think of a wave with 4,096 ripples per unit length. At a smoothing width of one eighth, a first inspection keeps waves with up to 8 ripples per unit length. A second goes up to 64, a third to 512. All three miss our wave. Halve the width. Which inspection now catches it?
+
+| Width | Frequency limits |
+| --- | --- |
+| 1/4 | 4, then 16, then 64 |
+| 1/8 | 8, then 64, then 512 |
+| 1/16 | 16, then 256, then **4,096** |
+
+The third inspection now catches it. In each row the three limits are the inverse width, its square and its cube. Continuing the pattern gives a test for every positive integer power.
+
+At each resolution, ask how quickly the result changes when we vary the smoothing width by a fraction of itself. Then ask how quickly that rate changes, and continue. For a fixed number of derivatives in the outside parameters, we must be able to use one way of measuring the size of the result and **one power of the inverse width** to bound all those rates at all resolutions. The multiplying constants may differ. The narrow pulses above eventually break every proposed bound.
+
+Take a coefficient that oscillates like the sine of the logarithm of the width. Halve the width and you advance a fixed distance along the wave. Its successive rates of change with respect to the logarithm cycle through sines and cosines with either sign. All stay between −1 and 1. **It passes, even though it never settles to a final number.**
+
+The surprise is that passing this test is enough. The proof builds a new input for the quantum rules. As the width shrinks it retains more and more spatial detail, so that everything left out together counts as a single negligible error under the original rule. The next allowed operation gives the same answer whichever valid reconstruction we use.
+
+This is a mathematical criterion for the completed model. Any finite list of resolutions can miss a failure. The next question is how to compose the families it excludes. [The construction and its limits](https://github.com/grandchallenge/MATH-PROGRAMME/blob/aae539b8ac615c936f62b2867e3aaf620e129166/research/condensed-qft/EXT-015/POLYNOMIAL_BAND_HISTORY_CRITERION_UC304.md)
 
 ### How can every column agree while the whole comparison fails?
 
