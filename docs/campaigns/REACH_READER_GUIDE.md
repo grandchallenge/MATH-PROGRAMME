@@ -736,11 +736,16 @@ A colleague sends you a calculation with an entry crossed out. She has a good re
 
 But you need to change the setting as you narrow the window. Does her argument still work? In our example the field contribution has fine ripples near the origin. At each of a sequence of settings the ripples switch on for a very short range of widths. A Gaussian average gives most weight to the middle of the window. When its width matches the scale of the ripple, the positive part at the centre wins. The average is close to **0.607**.
 
-| Width | Setting A | B | C |
-| --- | ---: | ---: | ---: |
-| First | **0.607** | 0 | 0 |
-| Finer | 0 | **0.607** | 0 |
-| Finer still | 0 | 0 | **0.607** |
+<table class="reach-probe" style="width:100%;table-layout:fixed;text-align:center;font-size:0.88em;font-variant-numeric:tabular-nums;border-spacing:0.15em">
+  <thead>
+    <tr><th scope="col">Width</th><th scope="col">Setting A</th><th scope="col">Setting B</th><th scope="col">Setting C</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">First</th><td style="background:#126359;color:white"><strong>0.607</strong></td><td>0</td><td>0</td></tr>
+    <tr><th scope="row">Finer</th><td>0</td><td style="background:#126359;color:white"><strong>0.607</strong></td><td>0</td></tr>
+    <tr><th scope="row">Finer still</th><td>0</td><td>0</td><td style="background:#126359;color:white"><strong>0.607</strong></td></tr>
+  </tbody>
+</table>
 
 Read **down one column**. Once the window is narrow enough, the signal stays off. Now **follow the diagonal**. The pattern continues to arbitrarily fine widths, with a new setting each time. The highlighted readings approach the same nonzero value. The table shows three late steps rounded to three decimals. The proof constructs the entire sequence.
 
