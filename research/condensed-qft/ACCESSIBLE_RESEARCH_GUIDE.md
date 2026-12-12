@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC310, 12 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC313, 12 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### Why this small problem matters
 
@@ -331,6 +331,8 @@ The declared renormalized model, its quantum identities and its correctly typed 
 **Zero at every setting?** Narrow the averaging window at any fixed source setting and a particular contribution eventually vanishes. Change the setting as the window narrows and the same contribution approaches 0.607. A point probe forces this difference into the scalar part of a quantum calculation. We can keep the completed model at each individual setting by requiring every parameter derivative there to belong to it. We must still keep the whole family and judge errors uniformly. This larger model admits the earlier ordinary families. In the example the scalar by itself survives the comparison by quantum boundaries, while the complete Wick product is a boundary. [The probe, the cancellation and the extension](EXT-015/JOINT_SCALAR_EXTENSION_UC307.md)
 
 **Joining two regions.** In their overlap put a unit weight on each side of the midpoint at equal distances. Compare this with a double weight at the midpoint. The difference is the second derivative of a tent that fits in the overlap. The two linear entries therefore agree as quantum classes, even when multiplied by the moving signal. The general theorem identifies the enlarged quantum classes with the earlier completed classes after extending the scalar coefficients. It proves gluing over ordinary covers and explains how to keep the older collision information through a separate comparison that also glues. [The proof and its limits](EXT-015/JOINT_SCALAR_BASE_CHANGE_AND_GLUING_UC310.md)
+
+**Before using the field equation.** Changing scalar coefficients suffices for the comparison up to quantum boundaries. One earlier family of ripples lies outside that construction as an intermediate entry, even with the full liquid tensor product. In this example the answer turns on which powers of the inverse smoothing width recur infinitely often. None means a negligible entry. Finitely many recurring powers allow reconstruction. Infinitely many defeat it, even though the entry becomes a boundary. [The proof and the three cases](EXT-015/JOINT_COCHAIN_SCALAR_IMAGE_OBSTRUCTION_UC313.md)
 
 The strengthened negative result covers the case $\mathfrak d=\aleph_1$, including models without CH. Every single-coordinate degree-two group and the bounded-stage source colimit vanish. The global group has real dimension $2^{\aleph_1}$. The proof constructs its large subspace from compatible arrays modulo finite corrections and proves exactly which such arrays represent zero. [Sharp conditional support result](EXT-015/R3_DOMINATING_NUMBER_PHANTOM_SIZE_UC273.md)
 
