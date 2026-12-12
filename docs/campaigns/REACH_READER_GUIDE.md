@@ -821,10 +821,15 @@ Imagine handing the calculation over to a colleague who has the completed buildi
 
 How can we pick out a pulse? Try three readings at equally spaced widths. Subtract each reading from the next, then repeat the subtraction.
 
-| Example | Readings | Changes | Change again |
-| --- | --- | --- | --- |
-| Steady rise | 9, 10, 11 | 1, 1 | 0 |
-| Add a pulse at the start | 10, 10, 11 | 0, 1 | 1 |
+<table class="reach-pulse-differences" style="width:100%;table-layout:fixed;text-align:center;font-size:0.85em;border-spacing:0.2em">
+  <thead>
+    <tr><th scope="col">Example</th><th scope="col">Readings</th><th scope="col">Changes</th><th scope="col">Change again</th></tr>
+  </thead>
+  <tbody>
+    <tr style="background:#f0f5f9;color:#162f42"><td>Steady rise</td><td>9, 10, 11</td><td>1, 1</td><td><strong>0</strong></td></tr>
+    <tr style="background:#ecf5f3;color:#123f37"><td>Pulse at start</td><td>10, 10, 11</td><td>0, 1</td><td><strong>1</strong></td></tr>
+  </tbody>
+</table>
 
 The steady rise disappears. The extra unit in the first reading survives. The proof uses more readings to suppress a curved background, too. It uses the scalar coefficients and their successive rates of change at source setting zero to bound what those coefficients can add. With sufficiently fine source tuning, the surviving pulse is too large for that bound.
 
