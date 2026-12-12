@@ -114,7 +114,7 @@ The change of slope at a corner is standard mathematics. The research result con
 
 Begin with the next section if you want to see what two position variables mean in a local calculation. Then follow [a second contraction that recovers a vanished signal](#can-a-second-contraction-recover-a-vanished-signal) or [the theorem for overlapping regions](#can-calculations-on-overlapping-regions-be-combined). The longer guide contains the exact source links and the [limits of the completed model](#does-the-completed-model-cover-every-earlier-parameter-family).
 
-If you have the result of an earlier calculation and want to use it in another one, [how can you tell whether it contains enough information?](#which-earlier-calculations-can-we-reuse)
+If you have the result of an earlier calculation and want to use it in another one, [how can you tell whether it contains enough information?](#which-earlier-calculations-can-we-reuse) For a case where discarding an entry would lose a contribution, try [following a moving signal](#can-a-signal-disappear-at-every-setting-and-still-matter).
 
 ## What happens when two slots meet?
 
@@ -728,7 +728,27 @@ Take a coefficient that oscillates like the sine of the logarithm of the width. 
 
 The surprise is that passing this test is enough. The proof builds a new input for the quantum rules. As the width shrinks it retains more and more spatial detail, so that everything left out together counts as a single negligible error under the original rule. The next allowed operation gives the same answer whichever valid reconstruction we use.
 
-This is a mathematical criterion for the completed model. Any finite list of resolutions can miss a failure. The next question is how to compose the families it excludes. [The construction and its limits](https://github.com/grandchallenge/MATH-PROGRAMME/blob/aae539b8ac615c936f62b2867e3aaf620e129166/research/condensed-qft/EXT-015/POLYNOMIAL_BAND_HISTORY_CRITERION_UC304.md)
+This is a mathematical criterion for the completed model. Any finite list of resolutions can miss a failure. What if the test fails and we still need to use the result? [The construction and its limits](https://github.com/grandchallenge/MATH-PROGRAMME/blob/aae539b8ac615c936f62b2867e3aaf620e129166/research/condensed-qft/EXT-015/POLYNOMIAL_BAND_HISTORY_CRITERION_UC304.md)
+
+### Can a signal disappear at every setting and still matter?
+
+A colleague sends you a calculation with an entry crossed out. She has a good reason. She held the source setting fixed and averaged the field over a smaller and smaller window around the origin. Eventually the entry gave exactly zero. She tried a different setting. Zero again. She even proved it for **every** fixed setting.
+
+But you need to change the setting as you narrow the window. Does her argument still work? In our example the field contribution has fine ripples near the origin. At each of a sequence of settings the ripples switch on for a very short range of widths. A Gaussian average gives most weight to the middle of the window. When its width matches the scale of the ripple, the positive part at the centre wins. The average is close to **0.607**.
+
+| Width | Setting A | B | C |
+| --- | ---: | ---: | ---: |
+| First | **0.607** | 0 | 0 |
+| Finer | 0 | **0.607** | 0 |
+| Finer still | 0 | 0 | **0.607** |
+
+Read **down one column**. Once the window is narrow enough, the signal stays off. Now **follow the diagonal**. The pattern continues to arbitrarily fine widths, with a new setting each time. The highlighted readings approach the same nonzero value. The table shows three late steps rounded to three decimals. The proof constructs the entire sequence.
+
+The number comes from the field calculation. A cosine with value 1 at the origin, averaged against a Gaussian whose standard deviation equals the inverse angular frequency, gives $e^{-1/2}$. Cutting off the ripple far from the origin changes less and less as the window narrows. This is the same Gaussian that appeared when we rounded the corner at the start of the guide. It supplies the weight of an actual quantum contraction. The same number appears in the Wick calculation if the other input takes the second derivative at the origin.
+
+This settles a practical choice about what to save. We can keep the existing rules at each fixed setting. To compose the earlier families we must enlarge the collection of **scalar answers that vary with the setting and the width together**. The construction checks that each setting and its rates of change are individually allowed. It keeps the whole family for the next operation, discarding an error only if it is negligible across nearby settings together.
+
+The number is a contribution to a calculation in the model. In the full Wick product a second term cancels its effect when we pass to cohomology, where answers that differ by a quantum boundary count as equivalent. Taking the scalar term alone would miss that cancellation. [The point probe and the larger family model](https://github.com/grandchallenge/MATH-PROGRAMME/blob/8573965be0d5f9d7e253defbc26748871be7c108/research/condensed-qft/EXT-015/JOINT_SCALAR_EXTENSION_UC307.md)
 
 ### How can every column agree while the whole comparison fails?
 
