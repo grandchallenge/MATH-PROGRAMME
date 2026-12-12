@@ -714,13 +714,13 @@ Suppose a calculation has been saved, but the steps that produced it have been l
 
 There are two things to vary. The smoothing width belongs to the calculation. The finest spatial detail we inspect is a separate choice. Think of a wave with 4,096 ripples per unit length. At a smoothing width of one eighth, a first inspection keeps waves with up to 8 ripples per unit length. A second goes up to 64, a third to 512. All three miss our wave. Halve the width. Which inspection now catches it?
 
-| Width | Inverse width | Square | Cube |
-| --- | --- | --- | --- |
-| 1/4 | 4 | 16 | 64 |
-| 1/8 | 8 | 64 | 512 |
-| 1/16 | 16 | 256 | 4,096 |
+| Width | Frequency limits |
+| --- | --- |
+| 1/4 | 4, then 16, then 64 |
+| 1/8 | 8, then 64, then 512 |
+| 1/16 | 16, then 256, then **4,096** |
 
-*Each column after the first gives the highest spatial frequency kept. Continuing the pattern gives a test for every positive integer power.*
+The third inspection now catches it. In each row the three limits are the inverse width, its square and its cube. Continuing the pattern gives a test for every positive integer power.
 
 At each resolution, ask how quickly the result changes when we vary the smoothing width by a fraction of itself. Then ask how quickly that rate changes, and continue. For a fixed number of derivatives in the outside parameters, we must be able to use one way of measuring the size of the result and **one power of the inverse width** to bound all those rates at all resolutions. The multiplying constants may differ. The narrow pulses above eventually break every proposed bound.
 
