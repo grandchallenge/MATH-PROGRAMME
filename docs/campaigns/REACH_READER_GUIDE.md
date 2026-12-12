@@ -118,6 +118,7 @@ If you have the result of an earlier calculation and want to use it in another o
 
 The [three ripple patterns](#can-we-rebuild-every-intermediate-entry) show why a shortcut that works for the final answer can miss a step you still need.
 The [two adjustable dials](#was-the-smoothing-width-to-blame) let us find out which change defeats the shortcut.
+The [moving probe](#can-we-keep-the-probe-still) asks how much of a calculation we can reuse when we change where we measure.
 
 ## What happens when two slots meet?
 
@@ -834,6 +835,28 @@ How can we pick out a pulse? Try three readings at equally spaced widths. Subtra
 The steady rise disappears. The extra unit in the first reading survives. The proof uses more readings to suppress a curved background, too. It uses the scalar coefficients and their successive rates of change at source setting zero to bound what those coefficients can add. With sufficiently fine source tuning, the surviving pulse is too large for that bound.
 
 In this family, making either dial demand the full precision of the ripple scale can defeat reconstruction. The larger joint model keeps all three cases and still combines them across regions. [The two-rate criterion and its limits](https://github.com/grandchallenge/MATH-PROGRAMME/blob/f36cd63dfbfbdd0974a74a435a6ad2f0a3e04ead/research/condensed-qft/EXT-015/TWO_RATE_COCHAIN_SCALAR_CRITERION_UC316.md)
+
+### Can we keep the probe still?
+
+Suppose you and a colleague divide up a calculation. You work out what happens when two probes meet. Your colleague wants to reuse your work for a thousand different settings. Could you agree on a library of fixed probes and let your colleague change only the numbers multiplying them?
+
+Think back to the ringing string. Before trying a complicated vibration, test a probe on two simple waves. The orange dots mark the same position. Read the height at each dot, then imagine sliding the probe a tiny distance to the right.
+
+[![Two waves over the same distance. Both have height one at the centre. The tangent to the four-cycle wave there is four times as steep as the tangent to the one-cycle wave.](../assets/reach/fourier-moving-probe.png)](../assets/reach/fourier-moving-probe.png)
+
+*The orange lines show how quickly the reading changes with position. Both panels use the same scales.*
+
+Turn up the gain on the stationary probe by one percent. Both readings go from 1 to 1.01. Now leave the gain alone and slide the probe instead. At the starting point, the second reading changes **four times as fast**. Measure how fast that rate changes and the factor grows to sixteen. At the next step it is sixty-four.
+
+For these waves, each extra question about motion brings in another factor of the frequency. We chose the waves $\cos(nx)+\sin(nx)$, with $n=1$ and $n=4$, so you can check the numbers at $x=0$. In the proof these are smooth tests of a point source. We can put a cutoff around the measurement without changing any of the readings near the centre.
+
+**Why does this matter for a library of probes?** One could list a separate probe for every position. Our question is harder. Can we give a single mathematical recipe for the whole family, including how it changes as we adjust the settings, and still use it inside the next calculation?
+
+We proved an exact test for this in our free field. Break the spatial dependence into waves, as in Fourier analysis. Allow the smoothing window to shrink and test increasingly fine waves. One fixed allowance for growth with frequency must cover **all** the rates of change we might ask for. The allowance for growth as the window shrinks can vary with the question. The proof specifies the ranges of frequencies to test and shows that every permitted negligible error leaves the verdict unchanged.
+
+When the test passes, a single controlled sum rebuilds the entry from stationary spatial patterns and varying coefficients. You can combine such entries, including through the model’s collision rules, and the result passes again. The construction keeps everything needed for the final quantum classes in this model.
+
+The moving point fails this test. Each further derivative eventually demands a higher power than any fixed allowance. The larger model handles that motion by letting the spatial input itself move. We still need a general test for what can be rebuilt with that freedom. [The Fourier reconstruction theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/015a8ac9031c52c45a244d50af5c9d4802139acd/research/condensed-qft/EXT-015/FOURIER_RECONSTRUCTION_JOINT_COCHAINS_UC319.md)
 
 ### How can every column agree while the whole comparison fails?
 
