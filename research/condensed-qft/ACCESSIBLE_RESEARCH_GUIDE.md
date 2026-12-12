@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC316, 12 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC319, 12 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### Why this small problem matters
 
@@ -335,6 +335,8 @@ The declared renormalized model, its quantum identities and its correctly typed 
 **Before using the field equation.** Changing scalar coefficients suffices for the comparison up to quantum boundaries. One earlier family of ripples lies outside that construction as an intermediate entry, even with the full liquid tensor product. In this example the answer turns on which powers of the inverse smoothing width recur infinitely often. None means a negligible entry. Finitely many recurring powers allow reconstruction. Infinitely many defeat it, even though the entry becomes a boundary. [The proof and the three cases](EXT-015/JOINT_COCHAIN_SCALAR_IMAGE_OBSTRUCTION_UC313.md)
 
 **Which detail matters?** We can keep the returning sequence of ripples and vary two things separately. How precisely must we set the source to see a ripple? How precisely must we set the smoothing width? If both require only ordinary precision, we can reconstruct the entry even though every power returns. In this experiment fine tuning of either dial to the ripple scale defeats reconstruction. The source alone can do this even when the earlier test for changes in smoothing width passes. [The two-rate criterion](EXT-015/TWO_RATE_COCHAIN_SCALAR_CRITERION_UC316.md)
+
+**Which calculations can we rebuild from fixed probes?** Put a point probe at the centre of each of two waves with the same height there. Changing the gain gives equal readings. Sliding the probe exposes the difference between their slopes. The [Fourier theorem](EXT-015/FOURIER_RECONSTRUCTION_JOINT_COCHAINS_UC319.md) gives an exact test for using fixed spatial inputs with joint scalar coefficients in the free field. One spatial order must work across all mixed derivatives on the prescribed bands. A moving point exceeds any such bound. The fixed-input construction is closed under the quantum operations and retains the final quantum classes. The full scalar extension also admits moving completed inputs and its general image is open.
 
 The strengthened negative result covers the case $\mathfrak d=\aleph_1$, including models without CH. Every single-coordinate degree-two group and the bounded-stage source colimit vanish. The global group has real dimension $2^{\aleph_1}$. The proof constructs its large subspace from compatible arrays modulo finite corrections and proves exactly which such arrays represent zero. [Sharp conditional support result](EXT-015/R3_DOMINATING_NUMBER_PHANTOM_SIZE_UC273.md)
 
