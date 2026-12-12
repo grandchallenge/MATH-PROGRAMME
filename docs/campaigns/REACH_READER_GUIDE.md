@@ -116,6 +116,8 @@ Begin with the next section if you want to see what two position variables mean 
 
 If you have the result of an earlier calculation and want to use it in another one, [how can you tell whether it contains enough information?](#which-earlier-calculations-can-we-reuse) For a case where discarding an entry would lose a contribution, try [following a moving signal](#can-a-signal-disappear-at-every-setting-and-still-matter). Then see [how two regions can share one answer](#when-can-two-regions-share-one-answer).
 
+The [three ripple patterns](#can-we-rebuild-every-intermediate-entry) show why a shortcut that works for the final answer can miss a step you still need.
+
 ## What happens when two slots meet?
 
 A **slot** is one position variable in the calculation. The bars below give the possible positions for two slots on the same ruler. The top pair of bars keeps the slots apart. The bottom pair allows two choices at 0, so the separation can be 0.
@@ -772,6 +774,26 @@ Now multiply each entry by the moving signal from the previous example. The same
 The proof extends this calculation to every allowed number of slots. Each connected interval supplies two basic quantities, total weight and the position-weighted sum. Their products and sums describe the quantum classes, with coefficients that can vary jointly with the setting and the smoothing width. The local calculations combine over their shared regions, even if the line is split into infinitely many intervals.
 
 There is a cost to using only that answer. It can forget whether several entries originally met at the same point. To recover the older collision information we keep the comparison with the earlier model. The proof shows that those comparisons also fit together across regions. [The gluing proof and the collision comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/85e46d40c597e70e8c802bff67b28896a87cb943/research/condensed-qft/EXT-015/JOINT_SCALAR_BASE_CHANGE_AND_GLUING_UC310.md)
+
+### Can we rebuild every intermediate entry?
+
+The tent gave us an answer after we used the field equation. But suppose a colleague needs your entry **before** that step. Can you make it from the completed model just by supplying the new scalar coefficients? That would let us reuse the same building blocks throughout a calculation.
+
+Try following the ripples in the point-probe example as the window narrows. At each step a ripple switches on briefly. We can choose both its spacing and how briefly it lasts. In this experiment we tie them together. A finer ripple gets a shorter turn. The number in each box tells us how to set its angular frequency. If the width at a step is one tenth, a 1 means 10, a 2 means 100, and a 3 means 1,000. The width changes at the next step.
+
+[![Three lists of powers as the width shrinks. The first alternates one and two. The second increases by one each step. The third begins one, two, one, three, one, two, one, four.](../assets/reach/recurring-spatial-powers.png)](../assets/reach/recurring-spatial-powers.png)
+
+*Read each row from left to right. A repeated number means that the same rule for choosing the frequency has returned. The actual frequency has changed.*
+
+Which row makes the hardest entry to rebuild? It is tempting to pick the middle one. But the answer turns on **which numbers keep coming back**.
+
+- **Alternating.** Only 1 and 2 recur. The signal survives. The completed model with the new coefficients can rebuild it by combining an infinite collection of ripples using the liquid tensor product.
+- **Climbing.** No number recurs. The waves become so fine that their positive and negative parts cancel to every required accuracy under the original uniform error rule. In this example the whole entry counts as a negligible error.
+- **Returning.** Every number recurs. The 1s occupy the odd steps. Put 2s on every other remaining step, then 3s on every other step still empty, and continue. This entry survives, but even the full liquid tensor product with the new coefficients cannot rebuild it.
+
+Why does the last row defeat the construction? The completed building blocks have a fixed limit on how many spatial derivatives of a test they need, however many times we differentiate in the smoothing width. Changing scalar coefficients can change the size of the answer, but leaves that spatial limit in place. Here each change in the width brings out a higher power of the ripple frequency. A sufficiently high recurring power defeats any proposed limit. Because it **recurs**, a test tuned to that power can expose the failure at arbitrarily small widths.
+
+The larger family model already accepts this entry. And after we use the field equation, the entry counts as a boundary. This is why the gluing result in the preceding example remains true, and why it is worth asking what can be built before that final step. [The obstruction and the three cases](https://github.com/grandchallenge/MATH-PROGRAMME/blob/b2f2e0779cefa9c208ab3b593cdbc852607f1b36/research/condensed-qft/EXT-015/JOINT_COCHAIN_SCALAR_IMAGE_OBSTRUCTION_UC313.md)
 
 ### How can every column agree while the whole comparison fails?
 
