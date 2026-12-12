@@ -1,6 +1,6 @@
 # EXT-015 follow-on / UC319 — Fourier reconstruction from stationary quantum inputs
 
-**Candidate theorem (ZFC).** In the joint free scalar model [UC307](JOINT_SCALAR_EXTENSION_UC307.md), allow all joint scalar coefficients and all compact stationary distributions in the physical slots. Their ordinary liquid tensor embeds faithfully before taking quantum boundaries. Its exact image is given by one spatial order on every polynomial frequency band, simultaneously for all ordinary and regulator derivatives. It is closed under the quantum operations and computes the same quantum cohomology as the joint model. The statement includes the negligible point jets proposed in [UC318](FOURIER_RECONSTRUCTION_ACCEPTANCE_UC318.md) and allows nonzero point jets as well.
+**Candidate theorem (ZFC).** In the joint free scalar model [UC307](JOINT_SCALAR_EXTENSION_UC307.md), allow all joint scalar coefficients and all compact stationary distributions in the physical slots. Their ordinary liquid tensor embeds faithfully before taking quantum boundaries. Its exact image is given by one spatial order on every polynomial frequency band, simultaneously for all ordinary and regulator derivatives. It is closed under the quantum operations and computes the same quantum cohomology as the joint model. The statement includes the negligible point jets proposed in [UC318](TWO_RATE_COCHAIN_ACCEPTANCE_UC318.md) and allows nonzero point jets as well.
 
 ## 1. The map and the test
 
@@ -167,7 +167,7 @@ The inclusion $S(U)\to E(U)$ is a quasi-isomorphism at each weight. In the free 
 
 **Controls.**
 
-* In UC316.2 with $g=l=1$ the mixed losses can depend on both orders and no spatial order increase is needed, since the cut-off cosine is bounded in $L^2$. Thus a nonzero joint entry invisible at every fixed setting lies in $S$. More generally both vanishing ratios in UC316 give (UC319.3) in order one on the recurrent subsum by UC313.5 and UC316 §5. The two exclusions there remain exclusions by (UC319.1).
+* In UC316.2 take $h_m=1+\nu_2(m)$ as in UC316 §4, so every height recurs. With $g=l=1$ the mixed losses can depend on both orders and no spatial order increase is needed, since the cut-off cosine is bounded in $L^2$. Thus a nonzero joint entry invisible at every fixed setting lies in $S$. More generally both vanishing ratios in UC316 give (UC319.3) in order one on the recurrent subsum by UC313.5 and UC316 §5. The two exclusions there remain exclusions by (UC319.1).
 * The moving point $a\mapsto\delta_a$ on an interior parameter interval is completed by UC304. At depth $r$ its first $r$ derivatives have a common finite order and its positive logarithmic derivatives vanish. But it fails (UC319.2) for any proposed $s$. At derivative $i>s$ the Fourier modulus is proportional to $|\xi|^i$. On the outer half of a band of radius $\epsilon^{-L}$ the norm grows at least as a constant times $\epsilon^{-L(i-s+1/2)}$. Choose $L$ after the proposed loss. Thus the stationary image is strictly smaller than the full scalar image already in the even one-slot case. UC313 separates that full image from $E$.
 * Equalities of outputs are taken before forgetting any intermediate entry by a quantum boundary. In particular the retraction above cannot justify replacing a moving point by a stationary tensor during a cochain calculation.
 
@@ -202,3 +202,4 @@ Protected parent 745550a9651520b37b0a3c5d4148b62322f253ba. These Git blobs bind 
 | UC310 | b7439adce0151c99fe808dd8930afd52e420e9be |
 | UC313 | cf380ec648fc86a668f20d864fe40c0aa7c4e184 |
 | UC316 | 2abaa3a9c3c60d4d380412626d5748f3f9a358f7 |
+| UC318 | 3eda2e64798db0d388b649185e3b026f9d6db978 |
