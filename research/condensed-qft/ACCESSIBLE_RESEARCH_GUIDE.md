@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC307, 12 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC310, 12 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### Why this small problem matters
 
@@ -329,6 +329,8 @@ The declared renormalized model, its quantum identities and its correctly typed 
 **Which results can we reuse?** We can now answer that question from the full dependence on the smoothing width, even if we have lost the steps of the calculation. Keep spatial frequencies up to the inverse width, then its square, its cube and so on. At each fixed depth of ordinary parameter differentiation, one weak measure of size and one growth power must control all rates of change with respect to the logarithm of the width across every such range. If they do, the proof constructs a valid input for the next operation. What it leaves out counts as one negligible error under the original rule. Any finite list of ranges can miss a failure. [The test and reconstruction](EXT-015/POLYNOMIAL_BAND_HISTORY_CRITERION_UC304.md)
 
 **Zero at every setting?** Narrow the averaging window at any fixed source setting and a particular contribution eventually vanishes. Change the setting as the window narrows and the same contribution approaches 0.607. A point probe forces this difference into the scalar part of a quantum calculation. We can keep the completed model at each individual setting by requiring every parameter derivative there to belong to it. We must still keep the whole family and judge errors uniformly. This larger model admits the earlier ordinary families. In the example the scalar by itself survives the comparison by quantum boundaries, while the complete Wick product is a boundary. [The probe, the cancellation and the extension](EXT-015/JOINT_SCALAR_EXTENSION_UC307.md)
+
+**Joining two regions.** In their overlap put a unit weight on each side of the midpoint at equal distances. Compare this with a double weight at the midpoint. The difference is the second derivative of a tent that fits in the overlap. The two linear entries therefore agree as quantum classes, even when multiplied by the moving signal. The general theorem identifies the enlarged quantum classes with the earlier completed classes after extending the scalar coefficients. It proves gluing over ordinary covers and explains how to keep the older collision information through a separate comparison that also glues. [The proof and its limits](EXT-015/JOINT_SCALAR_BASE_CHANGE_AND_GLUING_UC310.md)
 
 The strengthened negative result covers the case $\mathfrak d=\aleph_1$, including models without CH. Every single-coordinate degree-two group and the bounded-stage source colimit vanish. The global group has real dimension $2^{\aleph_1}$. The proof constructs its large subspace from compatible arrays modulo finite corrections and proves exactly which such arrays represent zero. [Sharp conditional support result](EXT-015/R3_DOMINATING_NUMBER_PHANTOM_SIZE_UC273.md)
 

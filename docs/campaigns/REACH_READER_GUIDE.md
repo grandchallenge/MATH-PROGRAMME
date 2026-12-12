@@ -114,7 +114,7 @@ The change of slope at a corner is standard mathematics. The research result con
 
 Begin with the next section if you want to see what two position variables mean in a local calculation. Then follow [a second contraction that recovers a vanished signal](#can-a-second-contraction-recover-a-vanished-signal) or [the theorem for overlapping regions](#can-calculations-on-overlapping-regions-be-combined). The longer guide contains the exact source links and the [limits of the completed model](#does-the-completed-model-cover-every-earlier-parameter-family).
 
-If you have the result of an earlier calculation and want to use it in another one, [how can you tell whether it contains enough information?](#which-earlier-calculations-can-we-reuse) For a case where discarding an entry would lose a contribution, try [following a moving signal](#can-a-signal-disappear-at-every-setting-and-still-matter).
+If you have the result of an earlier calculation and want to use it in another one, [how can you tell whether it contains enough information?](#which-earlier-calculations-can-we-reuse) For a case where discarding an entry would lose a contribution, try [following a moving signal](#can-a-signal-disappear-at-every-setting-and-still-matter). Then see [how two regions can share one answer](#when-can-two-regions-share-one-answer).
 
 ## What happens when two slots meet?
 
@@ -754,6 +754,24 @@ The number comes from the field calculation. A cosine with value 1 at the origin
 This settles a practical choice about what to save. We can keep the existing rules at each fixed setting. To compose the earlier families we must enlarge the collection of **scalar answers that vary with the setting and the width together**. The construction checks that each setting and its rates of change are individually allowed. It keeps the whole family for the next operation, discarding an error only if it is negligible across nearby settings together.
 
 The number is a contribution to a calculation in the model. In the full Wick product a second term cancels its effect when we pass to cohomology, where answers that differ by a quantum boundary count as equivalent. Taking the scalar term alone would miss that cancellation. [The point probe and the larger family model](https://github.com/grandchallenge/MATH-PROGRAMME/blob/8573965be0d5f9d7e253defbc26748871be7c108/research/condensed-qft/EXT-015/JOINT_SCALAR_EXTENSION_UC307.md)
+
+### When can two regions share one answer?
+
+You and a colleague are calculating the same contribution in the strip where your regions overlap. The contribution is linear in the field. You put one unit of weight at each of two positions, half a unit to either side of the origin. Your colleague puts both units at the origin. Should the combined calculation treat these as two different entries?
+
+A curved test profile can tell the weights apart. The profile $x^2$, for example, gives $1/4 + 1/4 = 1/2$ for your weights and zero for your colleague’s. Yet both entries have total weight 2 and the same balance about the origin. Multiply each weight by its position and add. Both sums are zero.
+
+[![Two intervals share the shaded strip. Inside it a tent rises from minus one half to a peak at zero and falls to plus one half. The slope changes are plus one, minus two and plus one.](../assets/reach/joint-overlap-primitive.png)](../assets/reach/joint-overlap-primitive.png)
+
+*The two bars mark the regions. The tent lies in their overlap. Read its slope from left to right and compare the changes with the difference between the two entries.*
+
+The slope starts at zero, rises to 1, drops to −1 and returns to zero. The changes are **+1, −2, +1**. Those are exactly your two units with your colleague’s double unit subtracted. The second derivative of the tent records those changes at the three corners. In this one-slot calculation the field equation counts such a second derivative as a boundary. So the entries give the **same quantum class**. The entire reason for identifying them fits inside the overlap.
+
+Now multiply each entry by the moving signal from the previous example. The same tent, multiplied by the same signal, still explains their difference. But the total weight has become twice that signal. If you had replaced it by zero at every fixed setting, you would have lost a contribution before joining the regions.
+
+The proof extends this calculation to every allowed number of slots. Each connected interval supplies two basic quantities, total weight and the position-weighted sum. Their products and sums describe the quantum classes, with coefficients that can vary jointly with the setting and the smoothing width. The local calculations combine over their shared regions, even if the line is split into infinitely many intervals.
+
+There is a cost to using only that answer. It can forget whether several entries originally met at the same point. To recover the older collision information we keep the comparison with the earlier model. The proof shows that those comparisons also fit together across regions. [The gluing proof and the collision comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/85e46d40c597e70e8c802bff67b28896a87cb943/research/condensed-qft/EXT-015/JOINT_SCALAR_BASE_CHANGE_AND_GLUING_UC310.md)
 
 ### How can every column agree while the whole comparison fails?
 
