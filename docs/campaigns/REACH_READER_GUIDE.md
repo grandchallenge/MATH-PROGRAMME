@@ -124,6 +124,7 @@ For [later scalar readings](#what-if-we-only-need-the-later-readings) we can sen
 The [two approaching probes](#can-we-keep-just-one-number) show when a final number can lose the answer.
 See [what the probes record together](#where-did-the-pair-land), then [what happens when two fading inputs meet](#two-fading-signals-meet).
 The [two triangles](#can-we-close-the-loop) show when three colleagues can combine their final answers.
+See [what the three should send](#what-should-the-three-send) when their final numbers lose the answer.
 
 ## What happens when two slots meet?
 
@@ -996,6 +997,28 @@ On the right, every piece needs a response from another piece before you can sta
 If your colleagues had all sent identically zero inputs, the final record for each individual piece would look exactly the same. Joining the pieces would now give zero. No reordering can tell those cases apart from the final records alone.
 
 We proved a rule for any finite diagram of the specified pairings in our free scalar model. **The final answers always suffice exactly when every connection has a marked end and the forced arrows never lead back to their starting point.** This includes diagrams with loops like the triangle on the left. A particular calculation can still work when the guarantee fails, for example if terms cancel. In that case keep the width records until you have checked the calculation. [The composition theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/9288e28032bf3f59d0343daeeb6a4efbc6f33c9e/research/condensed-qft/EXT-015/MARKED_TERMINAL_COMPOSITION_AND_CYCLES_UC334.md)
+
+### What should the three send?
+
+Return to the three colleagues with the loop. Each sent you a zero. Before they throw away their working notes, ask each of them for a curve.
+
+Start at one position on the line. The first piece may pass the signal a little to the right, the next a little to the left. To get back to your starting point, the three shifts must add up to zero. A shift of two units to the right, then three to the left, then one to the right would do it. So would countless other combinations.
+
+**How do we see such small shifts?** Use the shrinking blur width as the unit on the ruler. A move that spans one width still measures one on that ruler, however narrow the blur gets. Record how much each signal fades and the shape that remains after allowing for the fading. Keep track of where on the line the signal started, too.
+
+Give each colleague a bell-shaped response with a standard deviation of one blur width. Then repeat the calculation with all three bells about 41 per cent wider. Use the same total weight in each example. The three individual final answers are still zero in both cases.
+
+[![Combined bell curves for two loops. At zero net shift the narrower curve has height 0.230 and the wider curve 0.163. The two curves have equal total area.](../assets/reach/loop-displacements.png)](../assets/reach/loop-displacements.png)
+
+*For each total shift, add the contributions of all the ways of making it. This operation is called convolution. To close the loop, follow the dashed line at zero shift.*
+
+**The same three zeros can give 0.230 or 0.163.** The wider curve spreads the same weight over a larger range of shifts. Less weight is concentrated near the starting point. The curves distinguish the two answers.
+
+For readers who want to check the numbers, the squared standard deviations of these bells add. The first set gives three times one, the second gives three times two. A bell with total area one and variance three has height about 0.230 at its centre. With variance six the height falls to about 0.163.
+
+We proved that the colleagues can combine two pieces first, pass the resulting curve to the third colleague and then close the loop. Changing the starting point around the loop gives the same answer. Within this class, any difference in the recorded shape can be detected by a suitably chosen partner.
+
+**How far does this work?** Here the fading just balances the concentration at contact. The rule also handles branching diagrams in our free scalar model when the pieces have controlled shapes on a common shrinking scale. When concentration wins, we may also need to record how the shape changes as the width shrinks. We found an example where a small change of position supplies the entire finite answer. The general case of several different collision scales remains open. [The loop reading theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/2bf514d83be220eb3a3de2ed59e879583e213b37/research/condensed-qft/EXT-015/NORMAL_PROFILE_COMPOSITION_AND_LOOP_READINGS_UC337.md)
 
 ### How can every column agree while the whole comparison fails?
 
