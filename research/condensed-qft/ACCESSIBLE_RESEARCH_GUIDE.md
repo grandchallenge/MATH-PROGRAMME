@@ -1,6 +1,6 @@
 # QFT-COND-001 — Condensed Functional Analysis and Quantum Observables
 
-**Status:** the teaching audit covers reconstruction with varying physical covers through UC143. The research overview now includes the separately reviewed Fourier, scalar observation and joint probe results through UC331.
+**Status:** the teaching audit covers reconstruction with varying physical covers through UC143. The research overview now includes the separately reviewed joint probe and composition results through UC334.
 
 **Audience:** the REACH overview is for a mathematically curious reader. The worked background sections are for graduate readers and researchers.
 
@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC331, 13 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC334, 13 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### Why this small problem matters
 
@@ -345,6 +345,8 @@ The declared renormalized model, its quantum identities and its correctly typed 
 **Can we keep just one number?** A normalized Gaussian pairing of two point probes is one at contact and negligible at each fixed positive gap. Keep the gap equal to the width and the reading stays near 0.61. No continuous final reading respecting zero and one can work across these families. The [terminal rule](EXT-015/SCALAR_READOUT_AND_UNIFORM_LIMITS_UC328.md) works when the readings and every parameter derivative converge uniformly on compact settings and coefficient plots. For a smooth density averaged against a unit-area Gaussian, halving the width cuts the second-derivative error bound to a quarter.
 
 **When can we use the result in another collision?** [Joint probe averages](EXT-015/AVERAGED_PROBES_AND_TERMINAL_DISTRIBUTIONS_UC331.md) determine a distribution when every product of fixed smooth profiles gives a terminal reading with the required family control. Both point inputs in a collision can have zero distributional limit while the contact term stays nonzero. For reuse on one side of any cross pairing with such a convergent partner, we need exactly smooth convergence of the whole moving Gaussian response, including every ordinary and centre derivative. On that stronger domain the quantum operations and separated products pass to smooth endpoints.
+
+**Which pieces can be joined?** The [composition theorem](EXT-015/MARKED_TERMINAL_COMPOSITION_AND_CYCLES_UC334.md) lets some positions keep singularities. Mark the positions that jointly pass the smooth response test while the others are tested as distributions. Every connection needs at least one marked end. Draw an arrow from the marked end to the other when only one is marked. Component endpoints always determine the answer to a finite labelled diagram exactly when every connection meets that requirement and the forced arrows have no directed cycle. Closing a forced cycle can produce a finite nonzero result even when every entry along it has zero endpoint.
 
 The strengthened negative result covers the case $\mathfrak d=\aleph_1$, including models without CH. Every single-coordinate degree-two group and the bounded-stage source colimit vanish. The global group has real dimension $2^{\aleph_1}$. The proof constructs its large subspace from compatible arrays modulo finite corrections and proves exactly which such arrays represent zero. [Sharp conditional support result](EXT-015/R3_DOMINATING_NUMBER_PHANTOM_SIZE_UC273.md)
 

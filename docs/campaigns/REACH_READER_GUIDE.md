@@ -123,6 +123,7 @@ The [growing list of waves](#can-a-finite-list-follow-a-moving-probe) shows how 
 For [later scalar readings](#what-if-we-only-need-the-later-readings) we can send a much shorter list.
 The [two approaching probes](#can-we-keep-just-one-number) show when a final number can lose the answer.
 See [what the probes record together](#where-did-the-pair-land), then [what happens when two fading inputs meet](#two-fading-signals-meet).
+The [two triangles](#can-we-close-the-loop) show when three colleagues can combine their final answers.
 
 ## What happens when two slots meet?
 
@@ -971,6 +972,30 @@ Move a point probe across each position in your input. As the blur shrinks, foll
 If so, your colleague can use the smooth final response when pairing the two inputs. If the test fails, the moving probes themselves supply a partner that exposes the failure. A particular pair may still work.
 
 When every input passes the stronger test, the quantum rules themselves work on the smooth final answers. We checked that doing the calculation first and taking the final answers last then gives the same result as carrying out those rules directly on the final answers. This includes combining calculations from separated regions of the line. [The test for safe reuse](https://github.com/grandchallenge/MATH-PROGRAMME/blob/2b44819f4898b136cc4b5d4bb34495dee6b6ce40/research/condensed-qft/EXT-015/AVERAGED_PROBES_AND_TERMINAL_DISTRIBUTIONS_UC331.md)
+
+### Can we close the loop?
+
+Three colleagues each send you the final answer to one piece of a field calculation. All three pieces have to be joined. Can you finish the calculation without asking for their original records?
+
+The last test required smooth behaviour in every position of one input. Here we can be more selective. One position might be safe to use while the others still carry sharp concentrations. Think of a point that follows a moving probe. Its position changes smoothly even though the signal is concentrated at a single spot.
+
+**Mark the positions that pass the moving probe test.** Test them together, keeping the other positions available for smooth averages. A mark means that the response and its rates of change settle uniformly as the marked probes move. We still keep the joint readings in all the other positions.
+
+Each connection in the calculation needs at least one marked end for a general guarantee. When only one end has a mark, draw an arrow from that end towards the other. It tells you which piece supplies the smooth response. If both ends have marks, either direction is available.
+
+[![Two triangles joining A, B and C. The first has arrows from A to B, B to C and A to C. In the second, the last arrow is reversed so that A leads to B, B to C and C back to A.](../assets/reach/chain-or-loop.png)](../assets/reach/chain-or-loop.png)
+
+*Each circle represents one piece. Each connection here has exactly one marked end. On the right the connection between A and C has its mark at C instead of A.*
+
+On the left, begin with A. Add B. The combined result keeps the information needed to meet C at two places. Attach C to both at once. The final answers your colleagues sent are sufficient.
+
+On the right, every piece needs a response from another piece before you can start. Could a cleverer ordering solve the problem?
+
+**There is information missing.** In one example each piece passes along a signal concentrated where its two positions agree. As the blur narrows, the three signals fade. Their product falls in proportion to the width. When the third connection brings the signal back to its starting point, the concentration at contact contributes a factor that grows as the inverse width. The joined answer stays nonzero.
+
+If your colleagues had all sent identically zero inputs, the final record for each individual piece would look exactly the same. Joining the pieces would now give zero. No reordering can tell those cases apart from the final records alone.
+
+We proved a rule for any finite diagram of the specified pairings in our free scalar model. **The final answers always suffice exactly when every connection has a marked end and the forced arrows never lead back to their starting point.** This includes diagrams with loops like the triangle on the left. A particular calculation can still work when the guarantee fails, for example if terms cancel. In that case keep the width records until you have checked the calculation. [The composition theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/9288e28032bf3f59d0343daeeb6a4efbc6f33c9e/research/condensed-qft/EXT-015/MARKED_TERMINAL_COMPOSITION_AND_CYCLES_UC334.md)
 
 ### How can every column agree while the whole comparison fails?
 
