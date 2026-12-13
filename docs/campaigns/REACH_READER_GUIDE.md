@@ -120,6 +120,7 @@ The [three ripple patterns](#can-we-rebuild-every-intermediate-entry) show why a
 The [two adjustable dials](#was-the-smoothing-width-to-blame) let us find out which change defeats the shortcut.
 The [moving probe](#can-we-keep-the-probe-still) asks how much of a calculation we can reuse when we change where we measure.
 The [growing list of waves](#can-a-finite-list-follow-a-moving-probe) shows how we can pass the entire calculation on, and what that costs.
+For [later scalar readings](#what-if-we-only-need-the-later-readings) we can send a much shorter list.
 
 ## What happens when two slots meet?
 
@@ -880,6 +881,30 @@ There is a trap. Pick one wave number and wait. A signal moving to finer scales 
 This also explains why an ordinary short list can be risky. Recall the ringing string. Even a wave with zero average has a square with a positive average. Discard that wave before multiplying, and you can lose a contribution to the simplest reading of all. The proof controls the discarded part before each of the operations allowed in the model.
 
 This works for the whole joint free-field model, including the moving point and the returning ripples that defeated the earlier shortcut. It is an information guarantee. The list can grow very large, and the rule requires knowing how the readings vary with the width. One snapshot cannot supply that history. [The finite-list theorem and its limits](https://github.com/grandchallenge/MATH-PROGRAMME/blob/b5ec62a585608c929fd202f55cc9df366ead5319/research/condensed-qft/EXT-015/MOVING_FINITE_FOURIER_PRESENTATION_UC322.md)
+
+### What if we only need the later readings?
+
+Imagine opening your colleague’s file and finding thirty-three million wave indices for just one coordinate. Before asking for a bigger computer, you might ask what you plan to do with the file.
+
+Suppose you want to carry on with the same field calculation. You might add another probe, calculate a collision, then move the probe and repeat. At the end you want a *scalar*, a number that may still depend on the settings and the averaging width. Is there any way a wave you leave out today could affect such a number tomorrow?
+
+**There is a way to find out.** Bring a movable point probe up to each remaining field slot. Use the model’s Gaussian pairing and keep the readings as all the probes move. If two entries differ in these readings, you already have a calculation that tells them apart. If they agree, the rules we proved for combining entries guarantee that they will agree after any finite sequence of the allowed operations. Agreement uses the same rule for negligible errors as before.
+
+Think of the two waves we used to test the sliding probe. One reading at the centre gave us the same height twice. Following the probe revealed a difference. Here we follow every probe together and keep track of the averaging width too.
+
+That observation lets us shorten the list. Here are two possible ways to choose its last index, starting with step one at width one half.
+
+[![At width one eighth the last indices are 512 and 24. At one sixteenth they are 65,536 and 64. At one thirty-second they are 33,554,432 and 160.](../assets/reach/future-scalar-readings.png)](../assets/reach/future-scalar-readings.png)
+
+*The middle column uses the preceding rule for recovering the entire entry. The right column preserves all later scalar readings with the original Gaussian and Wick rules. Both columns show examples of growth rules over a whole history. Individual rows give no error guarantee at that one width.*
+
+After five halvings the inverse width is 32. The middle column raises 32 to the fifth power. The right column multiplies 32 by five. The numbers are indices for one coordinate. They say nothing by themselves about the time needed for a calculation.
+
+Why can the right column be so much shorter? Picture the averaging window covering many crests and troughs. Their contributions nearly cancel. A Gaussian suppresses fine waves so strongly that we can prove a precise cutoff rule. Take the inverse width and multiply it by the square root of the number of halvings. **The last index must eventually outgrow every fixed multiple of that quantity.** Multiplying by the number of halvings itself does the job.
+
+A fixed multiple can fail. We constructed a signal that leaves only negligible traces on such a list, yet one Gaussian pairing at the centre still sees it. The surviving reading gets smaller as the window narrows. It fades slowly enough that the original error rule requires us to keep it.
+
+The shorter list is appropriate only if the later calculations use the original averaging rule. Give your colleague a finer probe than the rules allow and an omitted difference may show up. If they need the intermediate field itself, send the fuller record. [The scalar observation theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6abdb535f3ee7558a62dad552b17efe0bee8e62c/research/condensed-qft/EXT-015/SHARP_GAUSSIAN_SCALAR_OBSERVATION_UC325.md)
 
 ### How can every column agree while the whole comparison fails?
 
