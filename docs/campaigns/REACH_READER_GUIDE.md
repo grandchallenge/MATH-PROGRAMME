@@ -119,6 +119,7 @@ If you have the result of an earlier calculation and want to use it in another o
 The [three ripple patterns](#can-we-rebuild-every-intermediate-entry) show why a shortcut that works for the final answer can miss a step you still need.
 The [two adjustable dials](#was-the-smoothing-width-to-blame) let us find out which change defeats the shortcut.
 The [moving probe](#can-we-keep-the-probe-still) asks how much of a calculation we can reuse when we change where we measure.
+The [growing list of waves](#can-a-finite-list-follow-a-moving-probe) shows how we can pass the entire calculation on, and what that costs.
 
 ## What happens when two slots meet?
 
@@ -857,6 +858,28 @@ We proved an exact test for this in our free field. Break the spatial dependence
 When the test passes, a single controlled sum rebuilds the entry from stationary spatial patterns and varying coefficients. You can combine such entries, including through the model’s collision rules, and the result passes again. The construction keeps everything needed for the final quantum classes in this model.
 
 The moving point fails this test. Each further derivative eventually demands a higher power than any fixed allowance. The larger model handles that motion by letting the spatial input itself move. We still need a general test for what can be rebuilt with that freedom. [The Fourier reconstruction theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/015a8ac9031c52c45a244d50af5c9d4802139acd/research/condensed-qft/EXT-015/FOURIER_RECONSTRUCTION_JOINT_COCHAINS_UC319.md)
+
+### Can a finite list follow a moving probe?
+
+Imagine that you have to send the calculation to a colleague. A moving probe has defeated our plan to keep one common bound on the spatial detail needed at every rate of change. What if the two of you agree on a different rule? At each smoothing width you send a finite list of wave readings. As you narrow the window, you make room for more waves.
+
+How fast must that list grow? Start with one spatial coordinate. Number the waves in a Fourier series by their number of cycles across the box, adding one so that the constant wave gets index 1. Keep the sine and cosine readings. For the illustration, put the centre of a signal at an index equal to the **cube** of the inverse width.
+
+[![The ordinary list stops at the square of the inverse width. A signal near the cube stays above it. A growing power catches the signal at step three and leaves room beyond it at step four.](../assets/reach/growing-wave-list.png)](../assets/reach/growing-wave-list.png)
+
+*Read across each row. The figures are indices. They give the last wave allowed on each list and the location of the example signal. Green means that the list reaches at least the centre of the signal.*
+
+At a width of one sixteenth, the square rule stops at 256. Our signal is near 4,096. If the rule always squares, it will keep falling further behind. Choosing the fourth power would catch this signal. Someone could then give you one near the fifth power.
+
+**Let the power grow.** Start at a width of one half. Every time the width halves, increase the power by one. At step four this rule reaches 65,536. Eventually it overtakes every fixed power. We proved that this growth property is exactly what our way of recording the waves requires for all the inputs in the joint model. Slower schedules than the one in the picture can also have this property.
+
+Here is the part that matters for a collision. You can rebuild the input from the list, carry out one of our Gaussian or Wick operations and make a fresh list of the result. Your colleague can repeat the process. Through any finite calculation the result agrees with keeping the whole input, up to the same errors we were already allowed to discard.
+
+There is a trap. Pick one wave number and wait. A signal moving to finer scales can leave that wave behind forever. Repeat the argument separately for every number and you might erase the signal completely. The test for discarding an error must cover **all the readings together** as the list changes.
+
+This also explains why an ordinary short list can be risky. Recall the ringing string. Even a wave with zero average has a square with a positive average. Discard that wave before multiplying, and you can lose a contribution to the simplest reading of all. The proof controls the discarded part before each of the operations allowed in the model.
+
+This works for the whole joint free-field model, including the moving point and the returning ripples that defeated the earlier shortcut. It is an information guarantee. The list can grow very large, and the rule requires knowing how the readings vary with the width. One snapshot cannot supply that history. [The finite-list theorem and its limits](https://github.com/grandchallenge/MATH-PROGRAMME/blob/b5ec62a585608c929fd202f55cc9df366ead5319/research/condensed-qft/EXT-015/MOVING_FINITE_FOURIER_PRESENTATION_UC322.md)
 
 ### How can every column agree while the whole comparison fails?
 
