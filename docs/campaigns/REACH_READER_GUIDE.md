@@ -121,6 +121,7 @@ The [two adjustable dials](#was-the-smoothing-width-to-blame) let us find out wh
 The [moving probe](#can-we-keep-the-probe-still) asks how much of a calculation we can reuse when we change where we measure.
 The [growing list of waves](#can-a-finite-list-follow-a-moving-probe) shows how we can pass the entire calculation on, and what that costs.
 For [later scalar readings](#what-if-we-only-need-the-later-readings) we can send a much shorter list.
+The [two approaching probes](#can-we-keep-just-one-number) show when a final number can lose the answer.
 
 ## What happens when two slots meet?
 
@@ -905,6 +906,28 @@ Why can the right column be so much shorter? Picture the averaging window coveri
 A fixed multiple can fail. We constructed a signal that leaves only negligible traces on such a list, yet one Gaussian pairing at the centre still sees it. The surviving reading gets smaller as the window narrows. It fades slowly enough that the original error rule requires us to keep it.
 
 The shorter list is appropriate only if the later calculations use the original averaging rule. Give your colleague a finer probe than the rules allow and an omitted difference may show up. If they need the intermediate field itself, send the fuller record. [The scalar observation theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6abdb535f3ee7558a62dad552b17efe0bee8e62c/research/condensed-qft/EXT-015/SHARP_GAUSSIAN_SCALAR_OBSERVATION_UC325.md)
+
+### Can we keep just one number?
+
+Your colleague has sent the shorter list. You can reproduce every reading. She asks how close two probes must be for the signal to reach about 60 per cent of its peak.
+
+In the field calculation, a bell-shaped curve tells us how strongly two point probes register together. Set its peak to one. Slide one probe away from the other and the signal fades. Narrow the bell and try again.
+
+[![Three curves start at one when the probes touch. At a gap of half a unit, widths of one, a half and a quarter give readings of 0.88, 0.61 and 0.14.](../assets/reach/shrinking-window.png)](../assets/reach/shrinking-window.png)
+
+*Follow the dashed line down. The probes stay half a unit apart while the bell narrows. Now follow each curve to the left, where the probes touch.*
+
+Try to save space by keeping only the final reading at each gap. Hold any positive gap fixed and narrow the bell indefinitely. The signal tends to zero. Let the tips touch and the signal stays at one. Every setting gives you a perfectly good final number. Where in your table will you find 60 per cent?
+
+**Move both controls together.** Start with the middle dot. Halve the gap and the width together. The reading stays near 0.61, however many times you repeat this. Your colleague has her answer. Bring the probes to within one width of each other. The table lost exactly the distance she needed.
+
+Could some cleverer rule give us a continuous final answer? At each fixed positive gap the signal fades so fast that our rule for negligible errors treats it as zero. At contact it is exactly one. Any rule that respects those two values and works the same way before and after fixing the gap must jump. We proved that this problem occurs even if you try just a sequence of settings approaching contact.
+
+**When is it safe to stop?** One sufficient test is that the readings and all their rates of change with the settings settle uniformly. For any accuracy you request and any particular rate of change, one small enough width must work across the whole range you are studying and at every finer width.
+
+Here is a case where it works. Spread one probe smoothly over a small region. This time use the bell to take an average, so its total area is one. The reading approaches the density of that spread at the other probe. A bound on how sharply the density bends gives an error bound. Halving the width cuts that bound to a quarter.
+
+Take that last step when the calculation is finished. A later collision can still amplify a small term you discarded. [The scalar readout theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/0aa1880e102e9c36fb4870af41ae2ebbe1191ba2/research/condensed-qft/EXT-015/SCALAR_READOUT_AND_UNIFORM_LIMITS_UC328.md)
 
 ### How can every column agree while the whole comparison fails?
 

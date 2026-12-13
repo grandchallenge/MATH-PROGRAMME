@@ -1,0 +1,58 @@
+{
+  "$schema": "../schemas/gcl_id_observational_review.schema.json",
+  "schema_version": "1.0.0",
+  "record_type": "GCL_ID_OBSERVATIONAL_REVIEW",
+  "standard": "GCL-ID-00",
+  "standard_version": "0.1.0",
+  "programme_adoption": "governance/GCL-ID-00-ADOPTION.json",
+  "completed_package_count": 12,
+  "review_window": {
+    "minimum": 8,
+    "target": 10,
+    "maximum": 12
+  },
+  "metrics": {
+    "target_changed": 2,
+    "hidden_prior_or_training_information_exposed": 0,
+    "futile_solver_work_stopped": 0,
+    "conditioning_distinguished_from_structural_non_identifiability": 2,
+    "paperwork_only": 0
+  },
+  "disposition": "KEEP_AS_IS",
+  "evidence_refs": [
+    "governance/GCL-ID-00-OBSERVATIONAL-REVIEW.md",
+    "grandchallenge/MATH-PROGRAMME@717b91964f2e0d74f8aacc26808390c562713912",
+    "governance/GCL-ID-00-ADOPTION.json",
+    "governance/identifiability_preflights/EXT-015-REACH-UC055-ID-001.json",
+    "research/condensed-qft/EXT-015/TWO_SLOT_UNIFORM_SOURCE_BOUNDS_ACCEPTANCE_UC057.md",
+    "governance/identifiability_preflights/EXT-015-REACH-UC301-ID-001.json",
+    "research/condensed-qft/EXT-015/REGULATOR_FAMILY_OBSTRUCTION_ACCEPTANCE_UC303.md",
+    "governance/identifiability_preflights/EXT-015-REACH-UC304-ID-001.json",
+    "research/condensed-qft/EXT-015/POLYNOMIAL_BAND_HISTORY_ACCEPTANCE_UC306.md",
+    "governance/identifiability_preflights/EXT-015-REACH-UC307-ID-001.json",
+    "research/condensed-qft/EXT-015/JOINT_SCALAR_EXTENSION_ACCEPTANCE_UC309.md",
+    "governance/identifiability_preflights/EXT-015-REACH-UC310-ID-001.json",
+    "research/condensed-qft/EXT-015/JOINT_GLUING_ACCEPTANCE_UC312.md",
+    "governance/identifiability_preflights/EXT-015-REACH-UC313-ID-001.json",
+    "research/condensed-qft/EXT-015/JOINT_COCHAIN_SCALAR_IMAGE_ACCEPTANCE_UC315.md",
+    "governance/identifiability_preflights/EXT-015-REACH-UC316-ID-001.json",
+    "research/condensed-qft/EXT-015/TWO_RATE_COCHAIN_ACCEPTANCE_UC318.md",
+    "governance/identifiability_preflights/EXT-015-REACH-UC319-ID-001.json",
+    "research/condensed-qft/EXT-015/FOURIER_RECONSTRUCTION_ACCEPTANCE_UC321.md",
+    "governance/identifiability_preflights/EXT-015-REACH-UC322-ID-001.json",
+    "research/condensed-qft/EXT-015/MOVING_FINITE_FOURIER_ACCEPTANCE_UC324.md",
+    "governance/identifiability_preflights/EXT-015-REACH-UC325-ID-001.json",
+    "research/condensed-qft/EXT-015/SHARP_OBSERVATION_ACCEPTANCE_UC327.md",
+    "governance/identifiability_preflights/EXT-015-REACH-UC328-ID-001.json",
+    "research/condensed-qft/EXT-015/SCALAR_READOUT_ACCEPTANCE_UC330.md",
+    "governance/identifiability_preflights/VGSE-MS-M2-ID-001.json",
+    "research/vgse-ms-m2/TARGET_CONTRACT.json"
+  ],
+  "claim_boundaries": {
+    "mathematical_certification": false,
+    "scientific_claim_promotion": false,
+    "publication": false,
+    "production_activation": false,
+    "commercial_claim": false
+  }
+}
