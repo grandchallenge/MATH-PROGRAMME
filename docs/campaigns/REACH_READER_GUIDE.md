@@ -122,6 +122,7 @@ The [moving probe](#can-we-keep-the-probe-still) asks how much of a calculation 
 The [growing list of waves](#can-a-finite-list-follow-a-moving-probe) shows how we can pass the entire calculation on, and what that costs.
 For [later scalar readings](#what-if-we-only-need-the-later-readings) we can send a much shorter list.
 The [two approaching probes](#can-we-keep-just-one-number) show when a final number can lose the answer.
+See [what the probes record together](#where-did-the-pair-land), then [what happens when two fading inputs meet](#two-fading-signals-meet).
 
 ## What happens when two slots meet?
 
@@ -928,6 +929,48 @@ Could some cleverer rule give us a continuous final answer? At each fixed positi
 Here is a case where it works. Spread one probe smoothly over a small region. This time use the bell to take an average, so its total area is one. The reading approaches the density of that spread at the other probe. A bound on how sharply the density bends gives an error bound. Halving the width cuts that bound to a quarter.
 
 Take that last step when the calculation is finished. A later collision can still amplify a small term you discarded. [The scalar readout theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/0aa1880e102e9c36fb4870af41ae2ebbe1191ba2/research/condensed-qft/EXT-015/SCALAR_READOUT_AND_UNIFORM_LIMITS_UC328.md)
+
+### Where did the pair land?
+
+Two probes scan a line. For each probe, half the signal comes from the left and half from the right. How often do the two probes register on the same side?
+
+You might guess half the time. Here are two records that agree with everything you have been told.
+
+[![Two grids of joint readings. In the first the left-left and right-right squares have half the weight each. In the second all the weight is in the left-right and right-left squares.](../assets/reach/averaging-probe-pairs.png)](../assets/reach/averaging-probe-pairs.png)
+
+*Read the upper left square of each grid. It tells you how much of the signal has both probes on the left. Add either row or column and you get one half in both records.*
+
+In the first record the probes always agree. In the second they never do. A colleague who saved only the totals for each probe has lost the answer.
+
+**What should we save instead?** In our field calculation each probe has a sensitivity profile. You can make a probe sensitive on the left and taper its sensitivity smoothly to zero on the right. Give both probes such a profile. Record the answer for the pair. Then vary the two profiles independently.
+
+Imagine being able to do that with every choice of profiles. Could you work out the answer for a detector that responds strongly whenever the two positions are close together, wherever they happen to be?
+
+**Yes.** If every such joint reading settles as the blur shrinks, so does the reading for any smooth detector of the pair with a finite range. As before, we require uniform control of the readings and their rates of change as the settings vary. This works for any fixed number of probes.
+
+The collection of answers is what mathematicians call a *distribution*. It can describe a signal concentrated at a single point or along the line where two positions coincide. The proof gives a way to check for that distribution using every combination of profiles. A finite collection of readings alone cannot do the job.
+
+So we know what the averages will say. Can we use that answer in the next collision? [The joint averaging theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/2b44819f4898b136cc4b5d4bb34495dee6b6ce40/research/condensed-qft/EXT-015/AVERAGED_PROBES_AND_TERMINAL_DISTRIBUTIONS_UC331.md)
+
+### Two fading signals meet
+
+Place two point inputs at the same spot. Each time you narrow the blur to a quarter of its width, halve the strength of each input. Every fixed smooth average of either input fades to zero.
+
+Now let the two inputs meet. The averaging bell keeps the same area as it narrows. Make it four times narrower and the peak rises fourfold. At contact the calculation uses exactly that peak.
+
+[![At widths one quarter, one sixteenth and one sixty-fourth the two strengths are respectively one half, one quarter and one eighth each. Multiplying the two strengths by the contact factor of four, sixteen or sixty-four always gives one.](../assets/reach/two-fading-inputs.png)](../assets/reach/two-fading-inputs.png)
+
+*We measure the contact factor and the result in units of the peak at width one. In the first row, two halves give a quarter. The contact factor of four brings us back to one.*
+
+Every row gives one. If we had replaced each input by its final zero before bringing them together, we would have predicted zero. That is a real change in the answer to the field calculation.
+
+**A test for safe reuse.** Suppose you need to pass your result to a colleague who can pair it with any input that passed the averaging test above. You have no advance knowledge of where her input might be concentrated.
+
+Move a point probe across each position in your input. As the blur shrinks, follow the whole response, its slopes, its curvature and all higher rates of change. Do they settle uniformly across each closed range inside the allowed settings?
+
+If so, your colleague can use the smooth final response when pairing the two inputs. If the test fails, the moving probes themselves supply a partner that exposes the failure. A particular pair may still work.
+
+When every input passes the stronger test, the quantum rules themselves work on the smooth final answers. We checked that doing the calculation first and taking the final answers last then gives the same result as carrying out those rules directly on the final answers. This includes combining calculations from separated regions of the line. [The test for safe reuse](https://github.com/grandchallenge/MATH-PROGRAMME/blob/2b44819f4898b136cc4b5d4bb34495dee6b6ce40/research/condensed-qft/EXT-015/AVERAGED_PROBES_AND_TERMINAL_DISTRIBUTIONS_UC331.md)
 
 ### How can every column agree while the whole comparison fails?
 
