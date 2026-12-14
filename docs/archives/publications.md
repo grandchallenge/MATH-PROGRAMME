@@ -24,6 +24,10 @@ The following machine-readable records remain public even though they are not si
 - [Union-Closed Sets](../documentaries/github_math/union_closed.md)
 - [Yang–Mills](../documentaries/github_math/yang_mills.md)
 
+## Illustrated mathematical essays
+
+- [The Geometry of Information](../oai26/geometry_of_information.md) — source-audited exposition, exact Wolfram plates and a restricted Boolean transfer obstruction.
+
 ## Source records and edition metadata
 
 - [Source Record Policy](../documentaries/sources/README.md)

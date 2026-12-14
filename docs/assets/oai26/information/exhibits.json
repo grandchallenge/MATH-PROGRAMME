@@ -1,0 +1,52 @@
+{
+  "response_maps": {
+    "inputs": 2,
+    "outputs": 2,
+    "rank": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "affine": [
+      4,
+      36,
+      0,
+      24
+    ],
+    "nonaffine": [
+      0,
+      48,
+      144,
+      0
+    ]
+  },
+  "triangle": {
+    "sides": [
+      3,
+      4,
+      5
+    ],
+    "shared_bit_price": 6,
+    "independent_wire_price": 12
+  },
+  "direct_sum": {
+    "rank_of_direct_sum": [
+      3,
+      3
+    ],
+    "required_additive_value": "2 sqrt(2)",
+    "actual_value": 3,
+    "wire_rank_pairs": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "boundary": "Exact finite examples; conditional spectral prices are not physical energy or unrestricted Boolean gate costs."
+}
