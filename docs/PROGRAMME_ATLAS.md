@@ -62,3 +62,7 @@ This approach also prevents a completed administrative task from being mistaken 
 If you want to see **what is being investigated**, read [Current Work](CURRENT_WORK.md). For **published explanations and checked results**, begin with [Research and Results](SHOWCASE.md). To explore the enduring mathematical questions behind the research, visit the [Mathematical Estate](domains/index.md).
 
 Readers interested in reviewing a particular argument can use the [Reader Guide](GRAND_CHALLENGE_READER_GUIDE.md), which explains how to examine sources, assumptions, proofs and remaining uncertainties in more detail.
+
+## Supporting records
+
+[Reference Library](REFERENCE_LIBRARY.md) · [Governance and historical records](archives/governance.md) · [External agent work queue](EXTERNAL_AGENT_WORK_QUEUE.md).

@@ -13,7 +13,7 @@ class CuratedNavigationTests(unittest.TestCase):
         cfg = yaml.safe_load((ROOT / "mkdocs.yml").read_text())
         sections = cfg["nav"]
         entries = vd.nav_leaves(sections)
-        self.assertEqual(len(sections), 7)
+        self.assertEqual([next(iter(s)) for s in sections], ["Home", "Developments", "Research", "Mathematical Library", "About", "Reference"])
         self.assertLessEqual(len(entries), 55)
         self.assertEqual(len(entries), len(set(entries)))
         for section in sections:
@@ -32,12 +32,16 @@ class CuratedNavigationTests(unittest.TestCase):
     def test_high_value_sections_in_sensible_locations(self):
         cfg = yaml.safe_load((ROOT / "mkdocs.yml").read_text())
         pages = {next(iter(section)): vd.nav_leaves(section) for section in cfg["nav"]}
-        self.assertIn("MILLENNIUM_PRIZE_STATUS.md", pages["Explore Mathematics"])
-        self.assertIn("erdos/index.md", pages["Explore Mathematics"])
-        self.assertIn("CURRENT_WORK.md", pages["Current Research"])
-        self.assertIn("SHOWCASE.md", pages["Results"])
-        self.assertIn("documentaries/index.md", pages["Books"])
-        self.assertIn("PROGRAMME_ATLAS.md", pages["About GCL"])
+        self.assertIn("MILLENNIUM_PRIZE_STATUS.md", pages["Mathematical Library"])
+        self.assertIn("erdos/index.md", pages["Mathematical Library"])
+        self.assertIn("CURRENT_WORK.md", pages["Research"])
+        for path in ("scc.md", "campaigns/CSM_001.md", "dug/index.md"):
+            self.assertIn(path, pages["Research"])
+        self.assertIn("SHOWCASE.md", pages["Developments"])
+        self.assertEqual(pages["Developments"][0], "MATHEMATICAL_DEVELOPMENTS.md")
+        self.assertIn("LOG_GCD_PUBLICATION.md", pages["Developments"])
+        self.assertIn("documentaries/index.md", pages["Mathematical Library"])
+        self.assertIn("PROGRAMME_ATLAS.md", pages["About"])
         self.assertIn("REFERENCE_LIBRARY.md", pages["Reference"])
 
     def test_openmath_public_retirement_is_narrow(self):
@@ -52,13 +56,14 @@ class CuratedNavigationTests(unittest.TestCase):
             for index in vd.REFERENCE_INDEXES:
                 self.assertNotIn("../" + rel, (ROOT / "docs" / index).read_text())
         self.assertIn("oai26/index.md", nav)
-        self.assertIn("campaigns/GCL_ERDOS3.md", nav)
+        self.assertIn("../campaigns/GCL_ERDOS3.md", (ROOT / "docs/archives/research.md").read_text())
 
     def test_header_tab_configuration_preserves_navigation_tree(self):
         cfg = yaml.safe_load((ROOT / "mkdocs.yml").read_text())
         hidden = cfg.get("extra", {}).get("hidden_header_tabs", [])
         titles = [next(iter(section)) for section in cfg["nav"]]
         self.assertEqual(len(hidden), len(set(hidden)))
+        self.assertEqual(hidden, ["Reference"])
         self.assertTrue(set(hidden).issubset(titles))
         self.assertIn("SHOWCASE.md", vd.nav_leaves(cfg["nav"]))
         self.assertIn("documentaries/index.md", vd.nav_leaves(cfg["nav"]))

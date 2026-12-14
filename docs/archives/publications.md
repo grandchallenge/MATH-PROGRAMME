@@ -2,7 +2,6 @@
 
 Alternate mathematical reading editions, source manifests, edition records and manuscript-production specifications.
 
-[Return to Reference Library](../REFERENCE_LIBRARY.md).
 
 These are supporting records, not necessarily current research instructions or certified claims. Their original URLs and source qualifications are preserved.
 

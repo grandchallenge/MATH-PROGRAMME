@@ -21,6 +21,17 @@ class PublicExplanatoryPagesTests(unittest.TestCase):
         for page in h.PAGES:
             self.assertEqual((DOCS / page).read_text().count(h.MARKER), 1)
         self.assertEqual((DOCS / "index.md").read_text().count(h.DATE), 1)
+        from types import SimpleNamespace
+        rendered = {}
+        for page in ("index.md", "CURRENT_WORK.md", "SHOWCASE.md", "dispatches/index.md"):
+            text = (DOCS / page).read_text()
+            rendered[page] = h.on_page_markdown(text, SimpleNamespace(file=SimpleNamespace(src_uri=page)), None, None)
+        self.assertEqual(rendered["index.md"].count('class="home-research-boundary"'), len(h.FEATURED_IDS))
+        self.assertEqual(rendered["CURRENT_WORK.md"].count('class="home-research-boundary"'), len(data["campaigns"]))
+        self.assertEqual(rendered["SHOWCASE.md"].count('class="home-research-boundary"'), 0)
+        self.assertEqual(rendered["dispatches/index.md"].count('class="home-research-boundary"'), 0)
+        self.assertLess(rendered["index.md"].index("## Mathematical developments"), rendered["index.md"].index("## Current frontier"))
+        self.assertNotIn('class="home-pipeline"', rendered["index.md"])
         sample = data["campaigns"][0]["id"]
         html = h.render(data, [sample])
         self.assertIn("Source has changed", html)

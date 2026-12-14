@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RECORD = ROOT / "docs/assets/public_research_frontier.json"
 MARKER = "<!-- GCL_PUBLIC_FRONTIER -->"
 DATE = "<!-- GCL_PUBLIC_FRONTIER_DATE -->"
-PAGES = {"index.md", "CURRENT_WORK.md", "SHOWCASE.md", "dispatches/index.md"}
+PAGES = {"index.md", "CURRENT_WORK.md"}
+FEATURED_IDS = ("SCC", "CM", "CSM")
 BASE = "https://grandchallenge.ai/MATH-PROGRAMME/"
 
 def digest(root, patterns):
@@ -91,4 +92,7 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
         if markdown.count(DATE) != 1:
             raise ValueError("frontier date marker missing or repeated")
         markdown = markdown.replace(DATE, "Editorial review · " + data["reviewed"])
+        # Only three editorially selected GCL developments on the homepage.
+        rows = {row["id"]: row for row in data["campaigns"]}
+        data = {**data, "campaigns": [rows[cid] for cid in FEATURED_IDS]}
     return markdown.replace(MARKER, render(data, stale))

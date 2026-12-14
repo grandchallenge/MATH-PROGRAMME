@@ -8,7 +8,7 @@ Some projects aim to prove long-standing conjectures. Others try to understand e
 
 <!-- GCL_PUBLIC_FRONTIER -->
 
-Explore the [CSM programme](campaigns/CSM_001.md), [PNP-ABOVE](pnp_above/index.md) and [OpenAI Mathematics 2026 compendium](oai26/index.md). A completed work package is not necessarily a solved mathematical problem. These selected milestones are not independent certifications. The older profiles below provide historical context, not a live task list.
+Explore research by discipline in the [Mathematical Estate](domains/index.md). Other investigations include [Erdős Problem 3](campaigns/GCL_ERDOS3.md), [odd zeta values](campaigns/OZ_001_STATUS.md), [geometric mechanisms](campaigns/VGSE_001_STATUS.md) and [figurate Diophantine tuples](campaigns/FIGURATE_PILOT_001.md). A completed work package is not necessarily a solved mathematical problem. These selected milestones are not independent certifications. The older profiles below provide historical context, not a live task list.
 
 <a id="bsd-001--literal-p2-inverse-limit-replay"></a>
 
