@@ -7,7 +7,7 @@ hide:
  
 *The mathematical development of NS-CI-001, from the moving packet to the escaping frequency.*
 
-!!! info "Research status · 11 December 2026 · through L5-71"
+!!! info "Research status · 14 December 2026 · through L5-72"
     **Supported:** exact identities, conditional reconstruction estimates and smooth countermodels in a one-dimensional scalar normal form; exact periodic shear calibration; and a sufficient initial-data nonlinear persistence theorem and a moving-probe stress-charge dichotomy for actual finite-energy whole-space Navier–Stokes; an optimized annular envelope and summable relative far-low strain under A2 and Leray. **Open:** extraction and control of these packets in selected unforced whole-space three-dimensional Navier–Stokes, and the restricted A2 theorem. The MATHCERT qualification is interface-only, not independent certification of the analytic results below. Read the [accessible research guide](NS_CI_001_RESEARCH_GUIDE.md) for the starting question and exercises; follow [MATHSOLVE #59](https://github.com/grandchallenge/MATHSOLVE/issues/59) for the live frontier.
 
 ## 1. A small structure carrying a large frequency
@@ -3253,7 +3253,139 @@ The remaining obligation is to bound both initial material flux recruitment and 
 **Support:** [Protected L5-71](https://github.com/grandchallenge/MATHSOLVE/blob/5399ececc1b18aa81546f977253bd4435a7d5f6b/work_packages/NS_CI_R014_A2_L5_71_C2_CIRCULATION_RECONSTRUCTION.md).
 
 
-## 31. What would count as success?
+## 31. L5-72: perimeter-normalized circulation inheritance and material occupancy
+
+The material flux alternative of L5-71 can be sharpened by selecting circulation relative to perimeter. This permits control of the actual total viscous circulation variation, including its positive part, over a growing terminal window.
+
+### The growing record interval
+
+Use the gradient-record normalization of L5-66 and L5-68, with $M_n=\|\nabla u(t_n)\|_\infty$, dyadic $K_n\asymp\sqrt{M_n/\nu}$, normalized velocity $v_n$, and elapsed normalized history $D_n$. Its gradient is bounded by one throughout the preceding history and its terminal gradient exceeds one quarter. Write $L_n(s)=\Lambda(t_n+s/(\nu K_n^2))/K_n$. Choose the growing window $B_n^*=\sqrt{D_n}$ and define
+
+$$
+\delta_n^*=\int_{-B_n^*-1}^0 L_n(s)^2\,ds.
+$$
+
+Its physical length tends to zero and the interval approaches the hypothetical singular time, so A2 implies $\delta_n^*\to0$. The L5-68 proof uses only a preceding unit margin for the good-time argument and the elapsed heat time $D_n-B_n^*$. Its constants do not grow with the slab length. Choose the escaping dyadic cutoff $r_n$ with
+
+$$
+r_n^2\asymp C_2\delta_n^*+D_n^{-1/2}.
+$$
+
+Then $r_n\to0$ and the physical frequency $k_n=K_nr_n\to\infty$. Under the same sufficient locked-threshold comparison and fixed small tolerance, the inner low field carries a positive fraction of the terminal gradient.
+
+Independently of threshold smallness, the record gradient bound and the L5-66 moving-frame heat estimate give a uniform second-derivative bound on this entire growing window. Indeed the negative annular indices contribute at most $C\sum_{q<0}2^q$, while the positive indices contribute the summable initial heat terms and $C\sum_{q\ge0}2^{-q}$. Bernstein and differentiated reconstruction give
+
+$$
+\sup_{-B_n^*\le s\le0}\|\Delta v_n(s)\|_\infty\le C.
+$$
+
+### A stronger circulation detector
+
+Write $C_u(\rho)$ for the maximum absolute circulation over round circles of radius $\rho$ at the record. The L5-71 disk-average inverse and the same finite-energy lower cutoff give, in the intermediate physical band,
+
+$$
+\begin{aligned}
+c M_n&\le C\sum_q\lambda_q^2 C_u(\alpha/\lambda_q)\\
+&\le Ck_n\max_q\{\lambda_q C_u(\alpha/\lambda_q)\}.
+\end{aligned}
+$$
+
+This time the geometric sum is of $\lambda_q$, not of its square. A near-maximizing actual circle can therefore be oriented positively so that, with physical radius $\rho_n$ and circulation $\Gamma_n(t_n)$,
+
+$$
+\begin{aligned}
+c/k_n&\le\rho_n\le C(E/M_n)^{2/5},\\
+\Gamma_n(t_n)/(2\pi\rho_n)&\ge cM_n/k_n,\\
+\Gamma_n(t_n)&\ge cM_n/k_n^2.
+\end{aligned}
+$$
+
+In normalized coordinates let $g_n=\Gamma_n/\nu$ and let $l_n$ denote material perimeter, equal to $K_n$ times physical perimeter. Then $g_n(0)/l_n(0)\ge c/r_n$ and $g_n(0)\ge c/r_n^2$. No lower bound on the normalized average vorticity of the disk or alignment hypothesis is needed.
+
+### Negligible total viscous variation
+
+Transport this same circle backward by the full actual velocity. Exact Kelvin differentiation is a boundary integral,
+
+$$
+g_n'(s)=\oint_{C_n(s)}\Delta v_n(s)\cdot dy.
+$$
+
+The tangent variational equation and the gradient record bound give $l_n(-\tau)\le l_n(0)e^\tau$. Thus the actual total absolute variation is bounded by
+
+$$
+\int_{-\tau}^0|g_n'(s)|\,ds
+\le C l_n(0)(e^\tau-1).
+$$
+
+This uses two velocity derivatives and the perimeter, rather than three velocity derivatives and the spanning area. Choose
+
+$$
+B_n=\tfrac12\log(1/r_n).
+$$
+
+It tends to infinity, lies in the larger window, and its physical duration tends to zero. The perimeter-normalized detector gives
+
+$$
+\boxed{
+\frac{\int_{-B_n}^0|g_n'(s)|\,ds}{g_n(0)}
+\le C\sqrt{r_n}\longrightarrow0.
+}
+$$
+
+Consequently all but a vanishing fraction of the selected circulation is inherited throughout this growing window, not merely on a fixed normalized slab. This controls positive viscous production as well as net change. Uniformly for $0\le\tau\le B_n$,
+
+$$
+g_n(-\tau)/l_n(-\tau)\ge c r_n^{-1}e^{-\tau}.
+$$
+
+All these predecessor material loops also have shrinking physical perimeter. Indeed $r_n\ge cD_n^{-1/4}$ and $D_n$ is comparable to $M_n$, so
+
+$$
+\begin{aligned}
+\mathrm{length}_{\rm phys}(C_n(-\tau))
+&\le C(E/M_n)^{2/5}r_n^{-1/2}\\
+&\le C' M_n^{-11/40}.
+\end{aligned}
+$$
+
+The disk areas shrink as well, since the inverse-flow area distortion is bounded by $e^\tau$ by volume preservation. This does not bound loop size backward to a common regular time; the beginning of the growing window still tends to the terminal time.
+
+### Selector occupancy weighted by material perimeter
+
+Set $E_n=\sqrt{K_n}E/\nu$. The actual selector-low velocity has supremum bounded by $CE_n L_n(s)^{3/2}$. Each strict-high annular velocity has both the threshold bound $c_0 2^q$ and the inverse-gradient bound $C2^{-q}$. Their minimum sums geometrically, including the rescaling of the original inhomogeneous bottom. Hence
+
+$$
+\|v_n(s)\|_\infty
+\le C E_n L_n(s)^{3/2}+C\sqrt{c_0}.
+$$
+
+The normalized circulation per perimeter is no larger than this velocity supremum. It follows on the selected growing window, using the inherited positive circulation and its diverging perimeter ratio, that
+
+$$
+\boxed{
+\begin{aligned}
+\int_{-B_n}^0 L_n(s)^2\,ds
+&\ge c E_n^{-4/3}g_n(0)^{4/3}\\
+&\quad\times\int_{-B_n}^0 l_n(s)^{-4/3}\,ds.
+\end{aligned}
+}
+$$
+
+This is a direct lower bound on the actual A2 resource involving the SAME material loop throughout. There is no multiple counting of different loops. The pointwise envelope from worst-case perimeter expansion is
+
+$$
+L_n(-\tau)^2\ge
+c E_n^{-4/3}r_n^{-4/3}e^{-4\tau/3}.
+$$
+
+Its time integral is bounded below but does not grow proportionally to the window length. Together with the cutoff relation and negligible history floor it recovers the $M_n^{-1/5}$ record charge of L5-68, not a stronger regularity exponent. The integral with the actual perimeter retains the benefit of improved geometry if it can be proved.
+
+The remaining obligation is long-history material recruitment: bound circulation on the shrinking predecessor loops, or prove enough inverse-perimeter occupation to force nonsummable selector expenditure. Viscous production before the selected window is not excluded. The natural record deformation clock is not the integrated actual strain clock; neither is automatically the selector clock. No nested family of record loops or uniform material geometry bound is assumed. Locked threshold calibration and A2 remain open; no independent certification.
+
+**Support:** [Protected L5-72](https://github.com/grandchallenge/MATHSOLVE/blob/fc3cbc5215d3078d4f8e7f386efa521af6cf757f/work_packages/NS_CI_R014_A2_L5_72_C2_PERIMETER_CIRCULATION_INHERITANCE.md).
+
+
+## 32. What would count as success?
 
 | Dependency | State | What would discharge the remaining debt? |
 | --- | --- | --- |
@@ -3262,10 +3394,10 @@ The remaining obligation is to bound both initial material flux recruitment and 
 | Fixed-band reconstruction | Conditional | Obtain uniform upper mass, positive lower $D_4$ and sixth-moment/tightness control; uniform finite $h$ transfer and measurable-time LP reconstruction |
 | Absolute occupation budget | Sufficient, not necessary | A selected-dynamics estimate, or use the signed envelope instead |
 | Escape at varying scales | Uniform scalar reconstruction; actual whole-space persistence under a separate initial global coherence contract | Derive selected local coherence and interference control, or a charge for its failure; control scale/time and packing |
-| Local nonlinear interference | Necessary divergent circulation on shrinking circles; exact material flux reconstruction alternative | Calibrate threshold; bound material circulation recruitment and positive viscous flux production by a common A2 resource |
+| Local nonlinear interference | Actual perimeter-normalized circulation inheritance over growing record windows; perimeter-weighted selector occupancy | Calibrate threshold; control long-history material recruitment and inverse-perimeter occupation |
 | Summing episodes | Open | A selection/packing argument avoiding double counting and ensuring a non-summable charge for the obstructing activity |
 | A2 and the universal critical estimate | Open | Complete the above PDE bridge without assuming a stronger regularity criterion; supply the applicable continuation/correspondence theorem |
 
 The foundation profile here is classical real and complex analysis, smooth periodic scalar functions and ODE flows, positive measures, Fourier analysis, and classical parabolic mild and Sobolev stability estimates. Whole-space finite-energy Leray–Hopf solutions constitute a different carrier and solution class; the map from them to this scalar construction is not established. The mathematical support is analytic derivation and exact countermodels within their stated classes, internally reviewed and admitted to MATHSOLVE, not a formal proof or independent MATHCERT certification. The protected proof packages govern the exact statements; see the [domain master plan](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/DOMAIN_02_NAVIER_STOKES_CRITICAL_INTEGRABILITY_MASTER_PLAN.md), [canonical tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/55) and [active L5 tracker](https://github.com/grandchallenge/MATHSOLVE/issues/59).
 
-**First executable step:** calibrate the locked threshold and bound initial material circulation recruitment together with positive viscous flux production on the actual transported loops. L5-71 gives a necessary diverging circulation demand, not a contradiction to A2. A2 remains open.
+**First executable step:** calibrate the locked threshold and investigate long-history material recruitment of the inherited circulation on shrinking predecessor loops. Seek an inverse-perimeter occupation estimate strong enough to contradict A2; the worst-case exponential perimeter bound still recovers only the classical exponent. A2 remains open.
