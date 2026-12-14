@@ -31,6 +31,14 @@ Four distinctions matter:
 
 These explanations distinguish source claims, selected formalization scope and new independent replay. The [release delta evidence](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/NOVEMBER_24_SOURCE_DELTA.json) records 13 added or changed formal scope documents and 22 added or changed Comparator configurations (43 theorem-name entries). This includes new CM Hodge (032) and integer multiplication (109) scope documents and other revised configurations. None of those changes inherit a new-revision PASS from October's receipts.
 
+## Illustrated mathematical library
+
+Read these essays as a connected route into the mathematics, rather than a catalogue of claims.
+
+- [The geometry of the impossible](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/379/) — paths, trees, grids and the arithmetic hierarchy; five plates and two interactive experiments, backed by the exact hierarchy replay.
+- [The geometry of information](geometry_of_information.md) — why a common bit costs a mean width, why rank averages fail, and why naive two-party prices cannot measure charged Boolean acquisition. Source-audited theorem, local deductions, exact Wolfram exhibits and a restricted obstruction.
+- [Structural Capacity Calculus](../scc.md) — the research frontier: target-relative structural acquisition in unrestricted Boolean histories.
+
 ## Recent verification-backed explanations
 
 - [Family 003: Quasi-Riemann hypothesis and exceptional real zeros](https://grandchallenge.github.io/MATH-PROGRAMME/oai26/families/003/) — four original Lean and hardened comparator passes; explanation of both proof strategies, with full Hecke correspondence limitations.
