@@ -1,6 +1,6 @@
 # QFT-COND-001 — Condensed Functional Analysis and Quantum Observables
 
-**Status:** the teaching audit covers reconstruction with varying physical covers through UC143. The research overview now includes the separately reviewed joint probe and composition results through UC334.
+**Status:** the teaching audit covers reconstruction with varying physical covers through UC143. The research overview now includes the separately reviewed joint probe, composition and loop results through UC337.
 
 **Audience:** the REACH overview is for a mathematically curious reader. The worked background sections are for graduate readers and researchers.
 
@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC334, 13 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC337, 13 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### Why this small problem matters
 
@@ -347,6 +347,8 @@ The declared renormalized model, its quantum identities and its correctly typed 
 **When can we use the result in another collision?** [Joint probe averages](EXT-015/AVERAGED_PROBES_AND_TERMINAL_DISTRIBUTIONS_UC331.md) determine a distribution when every product of fixed smooth profiles gives a terminal reading with the required family control. Both point inputs in a collision can have zero distributional limit while the contact term stays nonzero. For reuse on one side of any cross pairing with such a convergent partner, we need exactly smooth convergence of the whole moving Gaussian response, including every ordinary and centre derivative. On that stronger domain the quantum operations and separated products pass to smooth endpoints.
 
 **Which pieces can be joined?** The [composition theorem](EXT-015/MARKED_TERMINAL_COMPOSITION_AND_CYCLES_UC334.md) lets some positions keep singularities. Mark the positions that jointly pass the smooth response test while the others are tested as distributions. Every connection needs at least one marked end. Draw an arrow from the marked end to the other when only one is marked. Component endpoints always determine the answer to a finite labelled diagram exactly when every connection meets that requirement and the forced arrows have no directed cycle. Closing a forced cycle can produce a finite nonzero result even when every entry along it has zero endpoint.
+
+**What can we send when a loop loses the answer?** Keep the whole response shape measured on a ruler that shrinks with the blur, along with the power describing its strength. The [loop reading theorem](EXT-015/NORMAL_PROFILE_COMPOSITION_AND_LOOP_READINGS_UC337.md) gives a composition rule for controlled profiles on one common scale. When fading just balances concentration, the leading shape suffices. In a divergent calculation, higher terms and the change of base position can affect the finite coefficient. The answer is independent of where the loop is cut.
 
 The strengthened negative result covers the case $\mathfrak d=\aleph_1$, including models without CH. Every single-coordinate degree-two group and the bounded-stage source colimit vanish. The global group has real dimension $2^{\aleph_1}$. The proof constructs its large subspace from compatible arrays modulo finite corrections and proves exactly which such arrays represent zero. [Sharp conditional support result](EXT-015/R3_DOMINATING_NUMBER_PHANTOM_SIZE_UC273.md)
 
