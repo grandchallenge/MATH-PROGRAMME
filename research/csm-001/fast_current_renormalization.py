@@ -1144,3 +1144,151 @@ def binary_slice_oracle(max_sites=8):
                 assert var<=energy/(m*len(states))
                 count+=1
     return count
+
+
+def weighted_slice_coupling_oracle(weights):
+    """Exact adjacent-state coupling and gap certificate for all slices."""
+    from itertools import combinations
+    from collections import defaultdict
+    weights=tuple(F(w) for w in weights)
+    N=len(weights)
+    if N<2 or min(weights)<=0:raise ValueError("positive weights required")
+    pairs=list(combinations(range(N),2))
+    r=min(weights)/(min(weights)+max(weights))
+    checks=0;gap=None
+    def exchange(x,i,j):
+        return x^((1<<i)|(1<<j)) if ((x>>i)^(x>>j))&1 else x
+    def prob(x,i,j):
+        if x>>i&1 and not x>>j&1:return weights[j]/(weights[i]+weights[j])
+        if x>>j&1 and not x>>i&1:return weights[i]/(weights[i]+weights[j])
+        return F(0)
+    for k in range(1,N):
+        states=[sum(1<<i for i in c) for c in combinations(range(N),k)]
+        for x in states:
+            for a,b in pairs:
+                y=exchange(x,a,b)
+                if x==y:continue
+                def perm(i):return b if i==a else a if i==b else i
+                mx,my=defaultdict(F),defaultdict(F)
+                coalesce=F(0)
+                for i,j in pairs:
+                    u,v=exchange(x,i,j),exchange(y,perm(i),perm(j))
+                    p,q=prob(x,i,j),prob(y,perm(i),perm(j))
+                    if (i,j)==(a,b):
+                        outcomes=[(x,x,1-p),(y,y,p)]
+                    else:
+                        both=min(p,q)
+                        outcomes=[(u,v,both),(u,y,p-both),
+                                  (x,v,q-both),(x,y,1-max(p,q))]
+                    for s,t,mass in outcomes:
+                        if not mass:continue
+                        assert mass>0 and (s^t).bit_count()<=2
+                        mx[s]+=mass;my[t]+=mass
+                        if s==t:coalesce+=mass
+                for start,marg in ((x,mx),(y,my)):
+                    expected=defaultdict(F)
+                    for i,j in pairs:
+                        p=prob(start,i,j)
+                        expected[exchange(start,i,j)]+=p
+                        expected[start]+=1-p
+                    assert marg==expected
+                assert coalesce>=1+(N-2)*r>=N*r
+                gap=coalesce if gap is None else min(gap,coalesce)
+                checks+=1
+    return checks,gap
+
+
+def checkerboard_reservoir_oracle(A):
+    """Exact frozen 2x2 bilayer, all free-bit transpositions and split flux."""
+    from collections import defaultdict
+    from itertools import combinations
+    sites,states,pi,rates=finite_conditional_block(A,2,4,lambda r,c,l:(r+c+l)%2)
+    free=(0,1,6,7)  # both physical bits on opposite corners
+    frozen_mask=sum(1<<i for i in (2,3,4,5))
+    groups=defaultdict(list)
+    def f(x):return F(sum((i+1)*((x>>i)&1) for i in range(8))**2)
+    def swap(x,i,j):
+        return x^((1<<i)|(1<<j)) if ((x>>i)^(x>>j))&1 else x
+    for x in states:groups[x&frozen_mask].append(x)
+    steps=0;maxbits=0;support_changes=0;seen=set()
+    def support(x):
+        return tuple(((x>>(2*i))&1)+((x>>(2*i+1))&1)!=1 for i in range(4))
+    for i,j in combinations(free,2):
+        for initial in states:
+            end=swap(initial,i,j)
+            if initial==end:continue
+            a,layer=divmod(i,2);b,other=divmod(j,2)
+            x=initial
+            def physical_swap(u,v,tag):
+                nonlocal x,steps,maxbits
+                y=swap(x,u,v)
+                if x==y:return
+                assert (x,y) in rates and rates[x,y]>=F(1,1+A**8)
+                assert pi[initial]<=A**24*pi[x]
+                key=(i,j,tag,x)
+                assert key not in seen
+                seen.add(key)
+                maxbits=max(maxbits,(initial^x).bit_count(),(initial^y).bit_count())
+                x=y;steps+=1
+            if a==b:
+                physical_swap(i,j,"rung")
+            else:
+                if layer!=other:physical_swap(2*b,2*b+1,"prefix")
+                path=(a,1,b)
+                if not (x>>(2*a+layer))&1:path=path[::-1]
+                word=tuple((x>>(2*v+layer))&1 for v in path)
+                base=x
+                for p,r,t,before,after in binary_relay(word):
+                    assert tuple((x>>(2*v+layer))&1 for v in path)==before
+                    diff=({0,p} if p else set())^({r,t+1} if r!=t+1 else set())
+                    restored=x
+                    for d in diff:restored^=1<<(2*path[d]+layer)
+                    assert restored==base
+                    assert (swap(restored,2*b,2*b+1) if layer!=other else restored)==initial
+                    physical_swap(2*path[t]+layer,2*path[t+1]+layer,(path,p,r,t))
+                if layer!=other:physical_swap(2*b,2*b+1,"suffix")
+            assert x==end
+            support_changes+=support(initial)!=support(end)
+    split_edges=0;nonconstant=0
+    for frozen,group in groups.items():
+        w=[]
+        for i in free:
+            rr,cc,l=sites[i];n1=0
+            for r,c in ((rr-1,cc),(rr+1,cc),(rr,cc-1),(rr,cc+1)):
+                if 0<=r<2 and 0<=c<2:
+                    n1+=(frozen>>(2*(2*r+c)+l))&1
+                else:n1+=(r+c+l)%2
+            w.append(F(A)**(2*n1-4))
+        mass=sum(pi[x] for x in group);mu={x:pi[x]/mass for x in group}
+        def wt(x):
+            out=F(1)
+            for i,v in zip(free,w):
+                if x>>i&1:out*=v
+            return out
+        norm=sum(wt(x) for x in group)
+        assert all(mu[x]==wt(x)/norm for x in group)
+        k=(group[0]&sum(1<<i for i in free)).bit_count()
+        mean=sum(mu[x]*f(x) for x in group)
+        var=sum(mu[x]*(f(x)-mean)**2 for x in group)
+        raw=F(0);flux=defaultdict(F);split=defaultdict(F);coeff=defaultdict(F)
+        for x in group:
+            j=(x&3).bit_count()
+            split[j]+=mu[x];coeff[j]+=wt(x)
+            for p,q in combinations(range(4),2):
+                y=swap(x,free[p],free[q])
+                if y==x:continue
+                raw+=mu[x]*(f(x)-f(y))**2
+                prob=w[q]/(w[p]+w[q]) if x>>free[p]&1 else w[p]/(w[p]+w[q])
+                jp=(y&3).bit_count()
+                if j!=jp:flux[j,jp]+=mu[x]*prob
+        assert var<=raw*F(1+A**8,8)
+        if var:nonconstant+=1
+        for j in sorted(split):
+            if j+1 not in split:continue
+            assert flux[j,j+1]==flux[j+1,j]>0
+            u=flux[j,j+1]/split[j];d=flux[j+1,j]/split[j+1]
+            assert u/d==coeff[j+1]/coeff[j]
+            assert u>=F((k-j)*(2-j),1+A**8)
+            assert d>=F((j+1)*(2-(k-j-1)),1+A**8)
+            split_edges+=1
+    return len(groups),nonconstant,steps,maxbits,support_changes,split_edges
