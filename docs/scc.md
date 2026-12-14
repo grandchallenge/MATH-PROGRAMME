@@ -9,7 +9,7 @@
   <figcaption><strong>Plate I.</strong> Exact coefficient matrices over the two-element field. Dark squares denote coefficients equal to one, not simultaneous truth values of the switches.</figcaption>
 </figure>
 
-**Current constructive research:** [The geometry of acquisition](#the-geometry-of-acquisition-what-the-outside-must-know) — exact joint boundary responses replace high-width quadratic regions without reconstructing their complete interiors. The earlier lower-bound research remains below as supporting work.
+**Current constructive research:** [The geometry of acquisition](#the-geometry-of-acquisition-what-the-outside-must-know) — exact joint responses and local live-state elimination retain only relationships still needed by the future. The earlier lower-bound research remains below as supporting work.
 
 ## I. The weight of a relationship
 
@@ -2948,7 +2948,58 @@ For a constant-degree expander bank, the original factor tree necessarily has a 
 
 [Wolfram companion](assets/wolfram/scc_joint_boundary.wl) checks the two sixteen-input joint histograms and their signed shadows and inverse transforms. Expected results are $(10,2,2,2)$ and $(9,3,3,1)$, and PASS: exact joint response exhibits. The [plate renderer](assets/oai26/acquisition/render.py) recomputes the finite counts independently. The [full Python replay](https://github.com/grandchallenge/MATHSOLVE/blob/c4e0f75802bdfef9920f2d5eb4fa3b0b7e5358d8/research/SCC-001/quadratic_region_sat_replay.py) checks 280 quadratic fixtures, 1,639 boundary witnesses, 280 whole circuits against raw enumeration and the predecessor, and eight scaled cases.
 
-The next bounded question is whether a region with internal gate dependencies can nevertheless have boundary characters of low degree after a small, efficiently discoverable conditioning. Input: actual circuit equations and a proposed region; output: exact joint table and one conditional witness with every branch and arithmetic cost included. Success requires a proved saving on a class, or a precise scalable counterexample. Neither a large width nor a small width alone is a lower bound on computation.
+### When may a computation forget?
+
+**Further constructive result, 14 December 2026.** The [conditional layer method](https://github.com/grandchallenge/MATHSOLVE/blob/c20fc1e4c1ccd8a5c577e636b55d1ee85fc9392d/research/SCC-001/CONDITIONAL_LAYER_SAT.md) permits quadratic banks to depend on earlier nonlinear summaries. The [local live-boundary theorem](https://github.com/grandchallenge/MATHSOLVE/blob/955a07972f36435a7a497ee63aa3b474ce3fb346/research/SCC-001/LOCAL_LIVE_BOUNDARY_SAT.md) removes global shared-direction enumeration and permits dependencies that skip layers. Both are protected author-derived research, not independent certification or a general SAT speedup.
+
+Imagine a chain of computational regions. Each passes a little information onwards, perhaps retaining an older result too. We need not enumerate every bit that might ever be shared. We can retain the relationships that cross the current boundary, and acquire fresh independent directions when they become relevant.
+
+<figure class="f379-plate">
+<div class="plate-number">Acquisition plate III · Exact forgetting</div>
+<img src="../assets/oai26/acquisition/03-local-live-boundary.svg" alt="Six consecutive regions retain one shared raw bit and two earlier gate summaries at a cut. In the 32-layer adjacent-only example, global shared rank is 31 but local combined rank is two." />
+<figcaption>The upper diagram is schematic; the lower comparison uses exact ranks of the adjacent-only control. Global conditions and maximum simultaneous local state keys are different work units. Character compilation, transitions and witness reconstruction are charged separately.</figcaption>
+</figure>
+
+Two past assignments with identical joint live states give identical remaining computations for each assignment to the as-yet unacquired independent directions. Add their multiplicities. Keep one positive predecessor pointer if a witness must later be reconstructed.
+
+#### Why forgetting is exact
+
+Partition an actual AND/XOR history into depth layers, including the affine output as a final stage. Let $P_i$ be the span of the raw linear forms at stage $i$. Define
+
+$$
+A_i=\sum_{k\leq i}P_k,\qquad C_i=\sum_{k>i}P_k,
+\qquad B_i=A_i\cap C_i.
+$$
+
+The shared raw directions are exactly $B_i$. Pairwise disjointness alone cannot establish joint independence. Select new independent forms $H_i$ from $P_i$ to complement $B_{i-1}$ in $B_{i-1}+P_i$. The identity
+
+$$
+P_i\cap A_{i-1}=P_i\cap B_{i-1}
+$$
+
+proves that these fresh directions are independent of all prior raw acquisitions. Also $B_i$ is contained in $B_{i-1}+P_i$: write a shared vector $z=a+p$; then $a=z+p$ is shared at the previous cut.
+
+For nonlinear gates, project each future operand's gate mask onto the set of already computed gates. Let $U_i$ be the span of those projections. Its basis retains the syntactically required combinations, including older gate references. The past part of every next summary lies in the preceding $U_{i-1}$.
+
+Conditioned on the previous joint state, the new products are quadratic in the fresh bits. The signed-character method gives the exact next-state histogram; multiply counts only over these independent fresh assignments. No independence of gate outputs is assumed. Positive pointers and conditional witness reconstruction give an original satisfying assignment.
+
+With combined boundary ranks $w_i$, including the one-bit final output, set $w=\max_i w_i$ and $j=\max_i(w_{i-1}+w_i)$. Time is $O^*(2^j)$ and space $O^*(2^w)$, including polynomial preprocessing, exact arithmetic and witness recovery. This is a bound on the actual depth decomposition, not a universal small-width guarantee.
+
+#### Executed consequences
+
+| Actual circuit | Inputs | ANDs | Local width | Counting characters | Transitions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Adjacent-only chain, 32 layers | 321 | 416 | 2 | 128 | 496 |
+| Skip-reference chain, 32 layers | 323 | 416 | 3 | 248 | 1912 |
+| Skip-reference chain, 24 larger banks | 411 | 600 | 3 | 184 | 1400 |
+
+Dense invertible raw-basis changes conceal the construction coordinates. All counts agree with an independent recurrence in the original basis and witnesses satisfy the original circuits. The largest case also needed 3098 witness-character compilations. No large predecessor runtime comparison was performed.
+
+The adjacent-only example has global shared rank 31 but only one raw direction and one gate summary live at a time. The prior global method enumerates every shared assignment. An expander-bank construction also proves a separation from unchanged explicit dependent factor contraction. These families have other efficient semantic solutions; no claim against all SAT algorithms follows.
+
+The [Wolfram rank exhibit](assets/wolfram/scc_local_boundary.wl) checks all 31 raw cuts and the global shared rank in the abstract path model; the [diagram source](assets/oai26/acquisition/render_local_boundary.py) renders the quantities. The [protected Python replay](https://github.com/grandchallenge/MATHSOLVE/blob/955a07972f36435a7a497ee63aa3b474ce3fb346/research/SCC-001/local_live_boundary_sat_replay.py) checks 168 small histories, 146 witnesses, 30 hybrid comparisons and eight scaled chains. The first broader random test exceeded its time cap; the bounded suite and exact-head replay passed.
+
+The next decisive question is whether we can discover a costed decomposition beyond depth scheduling that preserves actual live obligations while avoiding unnecessarily wide cuts. Discovery, conditioning and reconstruction costs must all be included. Require a class-wide saving or a precise scalable falsifier, not merely another representation.
 
 This is the constructive side of our necessity question: when we can prove that an external continuation needs only a particular relation, the information that we do not acquire may be as consequential as the information that we do.
 
@@ -3001,6 +3052,7 @@ This is the constructive side of our necessity question: when we can prove that 
 | Shared feedback support dimension | Author proof; exact regression | Rank-three zero-present sector excluded; leading essential dimension at most twice support plus rank |
 | Affine support and common singleton polar conflict | Author proof; exact envelope census | Rank three at ten gates requires zero absent, support at least six, kernel dimension one or two |
 | Exact joint quadratic boundary response | Author proof; protected executable replay | Class-wide hybrid saving for specified quadratic banks; general linear-AND SAT remains open |
+| Local live-boundary elimination | Author proof; protected executable replay | Exact count and witness under local depth cuts; general SAT remains open |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
