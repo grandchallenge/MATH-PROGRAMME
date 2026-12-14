@@ -20,6 +20,13 @@ exclude_docs: |
 
 nav:
   - Home: index.md
+  - Developments:
+      - Mathematical Developments: MATHEMATICAL_DEVELOPMENTS.md
+      - Research and Results: SHOWCASE.md
+      - Research Dispatches: dispatches/index.md
+      - CM4 Mathematical Result: CMDG_CM4.md
+      - RH Independent Audit: domains/rh_a26_audit_explained.md
+      - Logarithmic GCD Result: LOG_GCD_PUBLICATION.md
   - Research:
       - Research Overview: CURRENT_WORK.md
       - Structural Capacity Calculus: scc.md
@@ -43,12 +50,6 @@ nav:
       - Condensed Mathematics: CONDENSED_MATHEMATICS_FOR_THE_PERPLEXED.md
       - The Architecture of Impossibility: research/architecture_of_impossibility.md
       - Structural Proof-Seeking: research/structural_proof_seeking.md
-  - Developments:
-      - Research and Results: SHOWCASE.md
-      - Research Dispatches: dispatches/index.md
-      - Mathematical Developments: MATHEMATICAL_DEVELOPMENTS.md
-      - CM4 Mathematical Result: CMDG_CM4.md
-      - RH Independent Audit: domains/rh_a26_audit_explained.md
   - About:
       - How GCL Works: PROGRAMME_ATLAS.md
       - Reader Guide: GRAND_CHALLENGE_READER_GUIDE.md

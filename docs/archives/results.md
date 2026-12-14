@@ -45,6 +45,5 @@ These are supporting records, not necessarily current research instructions or c
 - [Verified Lean Proofs](../OPENAI_TEN_PROOFS_VERIFICATION.md)
 - [RH 2026 Claim · Verification Guide](../domains/riemann_hypothesis_2026_lean_announcement.md)
 - [Erdős 560 · Verification Status](../erdos/proof-verification-0560.md)
-- [Logarithmic GCD Result](../LOG_GCD_PUBLICATION.md)
 - [Poincaré Reconstruction](../POINCARE_RECONSTRUCTION_ARCHIVE.md)
 - [Proof-Checking Examples](../FIXTURE_LEDGER.md)

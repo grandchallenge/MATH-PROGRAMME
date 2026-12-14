@@ -30,7 +30,7 @@ class PublicExplanatoryPagesTests(unittest.TestCase):
         self.assertEqual(rendered["CURRENT_WORK.md"].count('class="home-research-boundary"'), len(data["campaigns"]))
         self.assertEqual(rendered["SHOWCASE.md"].count('class="home-research-boundary"'), 0)
         self.assertEqual(rendered["dispatches/index.md"].count('class="home-research-boundary"'), 0)
-        self.assertLess(rendered["index.md"].index("## Current frontier"), rendered["index.md"].index("## Mathematical developments"))
+        self.assertLess(rendered["index.md"].index("## Mathematical developments"), rendered["index.md"].index("## Current frontier"))
         self.assertNotIn('class="home-pipeline"', rendered["index.md"])
         sample = data["campaigns"][0]["id"]
         html = h.render(data, [sample])

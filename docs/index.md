@@ -11,13 +11,64 @@ hide:
 
     <p class="home-hero__summary">Investigating difficult mathematical questions through proof, computation and formal verification. Explore the questions we pursue, the results we can support, and the obstacles that stand between a promising idea and a theorem.</p>
     <div class="home-hero__actions">
-      <a class="home-action home-action--primary" href="CURRENT_WORK/">Explore current research</a>
-      <a class="home-action" href="SHOWCASE/">Research and results</a>
+      <a class="home-action home-action--primary" href="#mathematical-developments">Mathematical developments</a>
+      <a class="home-action" href="CURRENT_WORK/">Explore current research</a>
       <a class="home-action" href="domains/">Mathematical library</a>
     </div>
     <p class="home-edition"><!-- GCL_PUBLIC_FRONTIER_DATE --></p>
   </div>
 </div>
+
+## Mathematical developments
+
+<p class="page-deck">The mathematical landscape is changing rapidly. We trace the new results to their common mathematical ideas, the exact statements that have been checked, and the consequences for existing research.</p>
+
+<div class="home-research-grid">
+<article class="home-research-card">
+<p class="home-kicker">4 December · Four-dimensional topology</p>
+<h3>Exotic four-spheres</h3>
+<p class="home-research-status">Publisher source claim · GCL source intake only</p>
+<p>The release reports exotic smooth structures on the topological four-sphere, with related results on knots, Yamabe invariants and connected sums. The supplied Lean comparison challenge has not been replayed or mathematically accepted by GCL.</p>
+<p class="home-card-links"><a href="oai26/families/381/">Explore Family 381</a> · <a href="MATHEMATICAL_DEVELOPMENTS/#december-4-exotic-four-spheres">Read the analysis</a></p>
+</article>
+<article class="home-research-card">
+<p class="home-kicker">20–21 November · Number theory</p>
+<h3>The Riemann Hypothesis</h3>
+<p class="home-research-status">External formal proof independently validated</p>
+<p>Alpöge's proof of the classical critical-line statement has passed independent statement comparisons and several proof checkers. Clay now lists RH as Active, not Solved. GCL is reconstructing the arithmetic mechanism for human understanding.</p>
+<p class="home-card-links"><a href="MILLENNIUM_PRIZE_STATUS/">Prize status</a> · <a href="domains/rh_a26_audit_explained/">GCL reconstruction</a> · <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">External verification</a></p>
+</article>
+<article class="home-research-card">
+<p class="home-kicker">24 November · Algebraic complexity</p>
+<h3>A geometric cost of computation</h3>
+<p class="home-research-status">Matrix exponent and arithmetic hierarchy: bounded GCL Comparator acceptance</p>
+<p>Seven related manuscripts use tensor geometry to address matrix multiplication, Valiant's hierarchy, permanent and Hamiltonian cycle, Fourier and integer multiplication, and sunflowers. The square exponent 9/4, dual and rectangular declarations passed hardened replay; a separate split comparator accepted specified arithmetic hierarchy declarations on 10 December.</p>
+<p class="home-card-links"><a href="oai26/families/379/">Read the mathematical analysis</a> · <a href="https://github.com/grandchallenge/MATHFORGE/actions/runs/45584629927">Replay evidence</a></p>
+</article>
+<article class="home-research-card">
+<p class="home-kicker">25 November · Arithmetic and computation</p>
+<h3>Cogentic: factoring and the limits of communication</h3>
+<p class="home-research-status">Six papers source-locked; no Lean files in pinned release</p>
+<p>Reported advances in integer factoring, fixed-characteristic discrete logarithms, approximate Nash equilibria, log-rank communication complexity and dense graph reconstruction. The log-rank method exposes a crucial distinction between a relaxed matrix model and exact Boolean structure.</p>
+<p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#cogentic-arithmetic-communication-and-reconstruction">Read the analysis</a> · <a href="https://github.com/grandchallenge/MATHFORGE/pull/618">GCL method extraction</a></p>
+</article>
+<article class="home-research-card">
+<p class="home-kicker">24 November · Optimization</p>
+<h3>Optimization without walking the edges</h3>
+<p class="home-research-status">Source claims; selected publisher formalizations</p>
+<p>A strongly polynomial LP algorithm and a superpolynomial polytope-diameter construction are compatible: finding an optimum need not require traversing the edges of a feasible region.</p>
+<p class="home-card-links"><a href="oai26/families/380/">Explore both claims</a></p>
+</article>
+<article class="home-research-card">
+<p class="home-kicker">26 October · Complexity and analysis</p>
+<h3>Beyond exponential search and the geometry of waves</h3>
+<p class="home-research-status">Source claims; selected publisher formalizations</p>
+<p>Subexponential exact SAT counting challenges ETH, not P versus NP. Euclidean local smoothing claims extend to Kakeya and Fourier restriction in specified ranges.</p>
+<p class="home-card-links"><a href="oai26/families/378/">ETH</a> · <a href="oai26/families/079/">Local smoothing and Kakeya</a></p>
+</article>
+</div>
+
+[Read the development dossier: the mathematical connections, verification scope and research consequences](MATHEMATICAL_DEVELOPMENTS.md).
 
 ## Current frontier
 
@@ -56,10 +107,6 @@ Three selected GCL investigations. Each identifies an established or bounded fin
 ## Research dispatches
 
 [From ordinary to derived solidity](dispatches/001-derived-solidity.md) explains the November reconstruction of a canonical mapping comparison in every homological degree. Independent review remains pending. [Read all research dispatches](dispatches/index.md).
-
-## Mathematical developments
-
-[Explore significant external advances and GCL's bounded verification work](MATHEMATICAL_DEVELOPMENTS.md). The dossier distinguishes source claims, exact replay and mathematical acceptance.
 
 ## Mathematical compendia
 

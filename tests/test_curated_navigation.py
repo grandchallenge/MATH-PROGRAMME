@@ -13,7 +13,7 @@ class CuratedNavigationTests(unittest.TestCase):
         cfg = yaml.safe_load((ROOT / "mkdocs.yml").read_text())
         sections = cfg["nav"]
         entries = vd.nav_leaves(sections)
-        self.assertEqual(len(sections), 6)
+        self.assertEqual([next(iter(s)) for s in sections], ["Home", "Developments", "Research", "Mathematical Library", "About", "Reference"])
         self.assertLessEqual(len(entries), 55)
         self.assertEqual(len(entries), len(set(entries)))
         for section in sections:
@@ -38,6 +38,8 @@ class CuratedNavigationTests(unittest.TestCase):
         for path in ("scc.md", "campaigns/CSM_001.md", "dug/index.md"):
             self.assertIn(path, pages["Research"])
         self.assertIn("SHOWCASE.md", pages["Developments"])
+        self.assertEqual(pages["Developments"][0], "MATHEMATICAL_DEVELOPMENTS.md")
+        self.assertIn("LOG_GCD_PUBLICATION.md", pages["Developments"])
         self.assertIn("documentaries/index.md", pages["Mathematical Library"])
         self.assertIn("PROGRAMME_ATLAS.md", pages["About"])
         self.assertIn("REFERENCE_LIBRARY.md", pages["Reference"])

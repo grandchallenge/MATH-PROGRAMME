@@ -1,7 +1,7 @@
 {
   "record_type": "GCL_PUBLIC_RESEARCH_FRONTIER/1",
   "reviewed": "2026-12-14",
-  "source_head": "e8c8d99e85b17cfaa9514fe6cc4e1f12696bb6da",
+  "source_head": "8f7b31a5daa184f43f8f05b2675d3a70f05d1793",
   "campaigns": [
     {
       "id": "PNP-ABOVE",
@@ -38,11 +38,11 @@
       "category": "Condensed mathematics",
       "title": "How does algebra retain continuous structure?",
       "status": "Bounded internal Lean reconstruction",
-      "finding": "Nonnegative projective replacements now exist, admit common refinements, and give natural tensor comparisons.",
-      "boundary": "Descent to the localized derived category and monoidal coherence remain open; no independent certification.",
+      "finding": "Universal descent to the nonnegative derived category, representative-independent tensor maps and chain-level tensor associativity are established by internal Lean reconstruction.",
+      "boundary": "Coherence through intermediate replacement, unit and symmetry diagrams remain open; no bundled strong symmetric monoidal derived functor or independent certification.",
       "page": "dispatches/001-derived-solidity/",
-      "evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/e8c8d99e85b17cfaa9514fe6cc4e1f12696bb6da/research/cm/CM_DERIVED_TENSOR_REFINEMENT_014.md",
-      "sha256": "fce5912067e30d227b5da84eaa26ac0e9ffe6afd02e0a3dbc3f0dc52a0cc4516",
+      "evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/blob/8f7b31a5daa184f43f8f05b2675d3a70f05d1793/research/cm/CM_DERIVED_TENSOR_DESCENT_015.md",
+      "sha256": "7ad61dda50ee5ad5cf5380ac70bab982632fac1179bfda14744c38b7bd3cfdbe",
       "sources": [
         "research/cm/*.md"
       ],
