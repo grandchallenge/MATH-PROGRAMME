@@ -14,6 +14,71 @@ from agent_routine_review import (  # noqa: E402
 )
 
 
+class GitHubHTTPFailureTests(unittest.TestCase):
+    def test_provider_failure_evidence_is_classified_without_retry_or_raw_data(self):
+        import io
+        import json
+        from email.message import Message
+        from urllib.error import HTTPError
+        from unittest.mock import patch
+        import agent_routine_review as a
+
+        cases = (
+            (403, "API rate limit exceeded", {"X-RateLimit-Remaining": "0",
+                "X-RateLimit-Reset": "1797289200"}, "primary_rate_limit"),
+            (403, "You have exceeded a secondary rate limit", {"Retry-After": "60"},
+                "secondary_rate_limit"),
+            (403, "Resource not accessible by integration",
+                {"X-Accepted-GitHub-Permissions": "pull_requests=read"},
+                "insufficient_permissions"),
+            (403, "Resource not accessible by integration",
+                {"X-RateLimit-Remaining": "0"}, "conflicting_provider_evidence"),
+            (403, "API rate limit exceeded", {}, "rate_limit_unspecified"),
+            (403, "Forbidden secret-body", {}, "forbidden_unclassified"),
+            (403, "Forbidden", {"Retry-After": "secret-header"},
+                "forbidden_unclassified"),
+            (429, "Slow down", {"Retry-After": "10"}, "throttling_unspecified"),
+            (401, "Bad credentials", {}, "authentication_failed"),
+            (500, "secret-body", {}, "http_error"),
+        )
+        for status, message, values, expected in cases:
+            with self.subTest(status=status, expected=expected):
+                headers = Message()
+                headers["X-GitHub-Request-Id"] = "ABCD:1234:EF"
+                for key, value in values.items():
+                    headers[key] = value
+                error = HTTPError("https://api.github.com/x", status, "error",
+                                  headers, io.BytesIO(json.dumps(
+                                      {"message": message}).encode()))
+                with patch.object(a.urllib.request, "urlopen", side_effect=error) as op:
+                    with self.assertRaises(a.RoutineReviewError) as raised:
+                        a.api("GET", "/x?secret-query", token="secret-token")
+                    op.assert_called_once()
+                raw = str(raised.exception)
+                self.assertIn(f"GET /x returned HTTP {status}", raw)
+                self.assertNotIn("secret-", raw)
+                evidence = json.loads(raw.split("; ", 1)[1])
+                self.assertEqual(evidence["category"], expected)
+                self.assertEqual(evidence["x-github-request-id"], "ABCD:1234:EF")
+                for key, value in values.items():
+                    if "secret" not in value:
+                        self.assertEqual(evidence[key.lower()], value)
+
+    def test_invalid_response_still_fails_closed(self):
+        import io
+        import json
+        from email.message import Message
+        from urllib.error import HTTPError
+        import agent_routine_review as a
+        headers = Message()
+        headers["X-GitHub-Request-Id"] = "secret-id"
+        headers["X-Accepted-GitHub-Permissions"] = "secret-permission"
+        error = HTTPError("https://api.github.com/x", 403, "error",
+                          headers, io.BytesIO(b"not JSON secret"))
+        self.assertEqual(json.loads(a.github_http_failure(error)),
+                         {"category": "forbidden_unclassified"})
+
+
 class RoutineAgentReviewTests(unittest.TestCase):
     def setUp(self) -> None:
         self.head = "a" * 40

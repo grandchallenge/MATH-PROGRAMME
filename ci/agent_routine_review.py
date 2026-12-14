@@ -49,6 +49,60 @@ class RoutineReviewError(RuntimeError):
     pass
 
 
+def github_http_failure(exc: urllib.error.HTTPError) -> str:
+    """Classify provider evidence without logging raw response data or retrying."""
+    headers = exc.headers or {}
+    fields = {}
+    for key in ("X-RateLimit-Remaining", "X-RateLimit-Reset", "Retry-After"):
+        value = headers.get(key, "")
+        if re.fullmatch(r"[0-9]{1,16}", value):
+            fields[key.lower()] = value
+    request_id = headers.get("X-GitHub-Request-Id", "")
+    if re.fullmatch(r"[0-9A-Fa-f:]{1,100}", request_id):
+        fields["x-github-request-id"] = request_id
+    permissions = headers.get("X-Accepted-GitHub-Permissions", "")
+    if len(permissions) <= 256 and re.fullmatch(
+        r"[a-z_]+=(?:read|write|admin)(?:[,;] *[a-z_]+=(?:read|write|admin))*",
+        permissions,
+    ):
+        fields["x-accepted-github-permissions"] = permissions
+
+    message = ""
+    if exc.code in (403, 429):
+        try:
+            body = json.loads(exc.read(8192))
+            if isinstance(body, dict) and isinstance(body.get("message"), str):
+                message = body["message"].lower()
+        except (OSError, ValueError, TypeError):
+            pass
+    if exc.code == 401:
+        category = "authentication_failed"
+    elif exc.code in (403, 429):
+        denied = ("resource not accessible by integration" in message
+                  or "resource not accessible by personal access token" in message)
+        limited = ("secondary rate limit" in message
+                   or "api rate limit exceeded" in message
+                   or fields.get("x-ratelimit-remaining") == "0"
+                   or "retry-after" in fields or exc.code == 429)
+        if denied and limited:
+            category = "conflicting_provider_evidence"
+        elif "secondary rate limit" in message:
+            category = "secondary_rate_limit"
+        elif fields.get("x-ratelimit-remaining") == "0":
+            category = "primary_rate_limit"
+        elif denied:
+            category = "insufficient_permissions"
+        elif "api rate limit exceeded" in message:
+            category = "rate_limit_unspecified"
+        elif exc.code == 429 or "retry-after" in fields:
+            category = "throttling_unspecified"
+        else:
+            category = "forbidden_unclassified"
+    else:
+        category = "http_error"
+    return json.dumps({"category": category, **fields}, sort_keys=True)
+
+
 def api(method: str, path: str, *, token: str, payload: dict | None = None) -> Any:
     if not token:
         raise RoutineReviewError("missing authorized token")
@@ -70,7 +124,8 @@ def api(method: str, path: str, *, token: str, payload: dict | None = None) -> A
             return json.load(response)
     except urllib.error.HTTPError as exc:
         raise RoutineReviewError(
-            f"GitHub {method} {path.split('?')[0]} returned HTTP {exc.code}"
+            f"GitHub {method} {path.split('?')[0]} returned HTTP {exc.code}; "
+            f"{github_http_failure(exc)}"
         ) from exc
 
 
