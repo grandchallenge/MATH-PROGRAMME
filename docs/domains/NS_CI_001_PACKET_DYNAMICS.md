@@ -3342,7 +3342,7 @@ All these predecessor material loops also have shrinking physical perimeter. Ind
 
 $$
 \begin{aligned}
-\operatorname{length}_{\rm phys}(C_n(-\tau))
+\mathrm{length}_{\rm phys}(C_n(-\tau))
 &\le C(E/M_n)^{2/5}r_n^{-1/2}\\
 &\le C' M_n^{-11/40}.
 \end{aligned}
