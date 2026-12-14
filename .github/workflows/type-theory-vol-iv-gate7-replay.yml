@@ -3,7 +3,7 @@ name: Type Theory Volume IV Gate 7 replay
 on:
   push:
     branches:
-      - ci/type-theory-vol-iv-gate7-replay-ea7b4f4d
+      - ci/type-theory-vol-iv-reviewer-recovery-20261214
   workflow_dispatch:
 
 permissions:
@@ -13,6 +13,11 @@ jobs:
   exact-head-replay:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    env:
+      SOURCE_DATE_EPOCH: '1788710400'
+      FORCE_SOURCE_DATE: '1'
+      TZ: UTC
+      LC_ALL: C.UTF-8
     steps:
       - name: Checkout exact candidate
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
