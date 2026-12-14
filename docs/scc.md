@@ -2902,29 +2902,29 @@ Let a region contain actual AND gates none of which directly uses another gate i
 
 The outside interacts with the region through a common linear boundary of dimension $b$: the intersection of the spans of the actual inside and outside constraint forms. Substitute the internal products into its basis forms. We obtain a vector $Q(x)$ of $b$ quadratic Boolean polynomials on $u$ independent bits. Our task is to find every joint count
 
-$
+$$
 T(\beta)=|\{x\in\mathbb F_2^u:Q(x)=\beta\}|.
-$
+$$
 
 Instead of listing the $2^u$ inputs, take the signed shadows of the distribution:
 
-$
+$$
 S(\lambda)=\sum_x(-1)^{\lambda\cdot Q(x)}.
-$
+$$
 
 Every exponent is quadratic, however large the region. In the two-report example the four shadows are $(16,8,8,8)$ and $(16,8,8,4)$. Only the final shadow differs; it is the missing joint relationship. Orthogonality reconstructs the full histogram:
 
-$
+$$
 T(\beta)=2^{-b}\sum_{\lambda\in\mathbb F_2^b}
 (-1)^{\lambda\cdot\beta}S(\lambda).
-$
+$$
 
 There is a short exact elimination law behind each signed sum. If the quadratic exponent contains a product $xy$, write it as $xy+xa+yb+r$, where $a,b$ are affine in the remaining variables and $r$ is quadratic. Summing over the two bits gives
 
-$
+$$
 \sum_{x,y\in\mathbb F_2}(-1)^{xy+xa+yb+r}
 =2(-1)^{r+ab}.
-$
+$$
 
 Summing over $y$ annihilates the term unless $x=b$. The surviving expression is again quadratic. Each step removes two variables. An affine residual either cancels completely or contributes a signed power of two. This is the reason that the shadow is cheap to calculate; it is not an approximation or a claim that a general Boolean circuit is easy.
 
