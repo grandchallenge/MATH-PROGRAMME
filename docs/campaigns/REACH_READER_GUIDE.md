@@ -124,7 +124,7 @@ For [later scalar readings](#what-if-we-only-need-the-later-readings) we can sen
 The [two approaching probes](#can-we-keep-just-one-number) show when a final number can lose the answer.
 See [what the probes record together](#where-did-the-pair-land), then [what happens when two fading inputs meet](#two-fading-signals-meet).
 The [two triangles](#can-we-close-the-loop) show when three colleagues can combine their final answers.
-See [what the three should send](#what-should-the-three-send) when their final numbers lose the answer.
+See [what the three should send](#what-should-the-three-send) when their final numbers lose the answer. Then try [the shortcut that removes a corner](#can-we-square-away-the-corner).
 
 ## What happens when two slots meet?
 
@@ -1019,6 +1019,26 @@ For readers who want to check the numbers, the squared standard deviations of th
 We proved that the colleagues can combine two pieces first, pass the resulting curve to the third colleague and then close the loop. Changing the starting point around the loop gives the same answer. Within this class, any difference in the recorded shape can be detected by a suitably chosen partner.
 
 **How far does this work?** Here the fading just balances the concentration at contact. The rule also handles branching diagrams in our free scalar model when the pieces have controlled shapes on a common shrinking scale. When concentration wins, we may also need to record how the shape changes as the width shrinks. We found an example where a small change of position supplies the entire finite answer. The general case of several different collision scales remains open. [The loop reading theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/2bf514d83be220eb3a3de2ed59e879583e213b37/research/condensed-qft/EXT-015/NORMAL_PROFILE_COMPOSITION_AND_LOOP_READINGS_UC337.md)
+
+### Can we square away the corner?
+
+Return to [the V-shaped graph](#the-change-of-slope-at-a-corner) at the start. Suppose two parts of a calculation are connected twice, at the same separation. Each connection carries half the distance. So we square that weight. The corner disappears. We have a smooth parabola.
+
+That looks like a welcome shortcut. Why spend any more time on collisions if the answer has no sharp corner left?
+
+The catch is the order of the instructions. Our field calculation asks us to round each V with the same small blur **before** multiplying. At zero separation the sharp V has height zero. The rounded V samples both sides of the corner, where the heights are positive. Squaring it still leaves something positive. Slide the second point away from the first and the difference soon becomes hard to see.
+
+[![The excess of the squared rounded weight over the parabola is largest at zero separation. With the blur width halved the peak is one quarter as high and the curve half as wide.](../assets/reach/wick-extra-area.png)](../assets/reach/wick-extra-area.png)
+
+*Subtract the parabola from the squared rounded curve. The area under each remaining bump measures the extra contribution across all separations. The orange bump has one eighth of the full teal area. Both curves continue beyond the frame.*
+
+**Would you cross out that shrinking area?** Halve the width and the bump is half as wide and a quarter as tall. Its area falls by a factor of eight. If another factor in the calculation grows eightfold at each halving, the two changes balance exactly.
+
+Try this at each end of the pair. Sample three equally spaced patches with the same shape. Add the two outer readings and subtract twice the middle one. On a parabola this gives a constant wherever you start. Take the numbers 1, 4 and 9. The result is 1 + 9 − 8 = 2. Move along to 4, 9 and 16. You get 4 + 16 − 18 = 2 again. Now repeat the test at the other end of the pair. The constant disappears. The shortcut gives zero.
+
+Keep the rounding instead. With the eightfold growth at each halving and the weights normalized as in our example, the answer approaches **0.376**. The tiny bump supplies the entire answer. In a different example the two regions stay apart. There the ordinary parabola supplies the whole limiting answer.
+
+The two examples tell us what colleagues need to exchange. Keep the positions of the pieces, so the distance between them is still available. Pass on the response curves measured in blur widths as well. In our one-dimensional model we can order the positions and check every combination of small and large gaps. This lets us assemble these calculations in different orders, even when several gaps shrink together. The rule requires controlled responses at one common scale and enough terms for the final reading. [The proof for Wick connections](https://github.com/grandchallenge/MATH-PROGRAMME/blob/87ffd3b09d6e6a3234033d95562d4cebe868e531/research/condensed-qft/EXT-015/COMPOSITION_WITH_UNDIFFERENTIATED_WICK_LINKS_UC340.md)
 
 ### How can every column agree while the whole comparison fails?
 

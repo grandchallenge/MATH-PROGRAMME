@@ -1,6 +1,6 @@
 # QFT-COND-001 — Condensed Functional Analysis and Quantum Observables
 
-**Status:** the teaching audit covers reconstruction with varying physical covers through UC143. The research overview now includes the separately reviewed joint probe, composition and loop results through UC337.
+**Status:** the teaching audit covers reconstruction with varying physical covers through UC143. The research overview now includes the separately reviewed joint probe, loop and Wick composition results through UC340.
 
 **Audience:** the REACH overview is for a mathematically curious reader. The worked background sections are for graduate readers and researchers.
 
@@ -14,7 +14,7 @@
 
 ## REACH in plain language
 
-**Current through UC337, 13 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
+**Current through UC340, 14 December 2026.** The proofs cover the declared one-dimensional Gaussian/Wick free scalar and its controlled families of singular kernels. The original comparison of support stages has a separate qualified verdict. The Gaussian covariance example farther down is an elementary benchmark that introduces the wider programme.
 
 ### Why this small problem matters
 
@@ -349,6 +349,8 @@ The declared renormalized model, its quantum identities and its correctly typed 
 **Which pieces can be joined?** The [composition theorem](EXT-015/MARKED_TERMINAL_COMPOSITION_AND_CYCLES_UC334.md) lets some positions keep singularities. Mark the positions that jointly pass the smooth response test while the others are tested as distributions. Every connection needs at least one marked end. Draw an arrow from the marked end to the other when only one is marked. Component endpoints always determine the answer to a finite labelled diagram exactly when every connection meets that requirement and the forced arrows have no directed cycle. Closing a forced cycle can produce a finite nonzero result even when every entry along it has zero endpoint.
 
 **What can we send when a loop loses the answer?** Keep the whole response shape measured on a ruler that shrinks with the blur, along with the power describing its strength. The [loop reading theorem](EXT-015/NORMAL_PROFILE_COMPOSITION_AND_LOOP_READINGS_UC337.md) gives a composition rule for controlled profiles on one common scale. When fading just balances concentration, the leading shape suffices. In a divergent calculation, higher terms and the change of base position can affect the finite coefficient. The answer is independent of where the loop is cut.
+
+**What if the connection still matters far from a collision?** In the [Wick composition theorem](EXT-015/COMPOSITION_WITH_UNDIFFERENTIATED_WICK_LINKS_UC340.md), keep the smoothed response at each end and the distance between the ends. Two such connections give a simple check. With separated inputs the distance term can supply the whole limiting answer. For overlapping inputs a correction from rounding the corner can instead supply the entire answer. Ordering the positions handles simultaneous collisions on the line. The theorem gives scalar readings for controlled diagrams at a common width, with an explicit limit on the precision available after each join. It does not classify all open entries.
 
 The strengthened negative result covers the case $\mathfrak d=\aleph_1$, including models without CH. Every single-coordinate degree-two group and the bounded-stage source colimit vanish. The global group has real dimension $2^{\aleph_1}$. The proof constructs its large subspace from compatible arrays modulo finite corrections and proves exactly which such arrays represent zero. [Sharp conditional support result](EXT-015/R3_DOMINATING_NUMBER_PHANTOM_SIZE_UC273.md)
 
