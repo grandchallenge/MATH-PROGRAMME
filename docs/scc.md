@@ -9,6 +9,8 @@
   <figcaption><strong>Plate I.</strong> Exact coefficient matrices over the two-element field. Dark squares denote coefficients equal to one, not simultaneous truth values of the switches.</figcaption>
 </figure>
 
+**Current constructive research:** [The geometry of acquisition](#the-geometry-of-acquisition-what-the-outside-must-know) — exact joint boundary responses replace high-width quadratic regions without reconstructing their complete interiors. The earlier lower-bound research remains below as supporting work.
+
 ## I. The weight of a relationship
 
 A calculation can express a great many relationships without doing a great deal of work. This is the phenomenon from which Structural Capacity Calculus (SCC) begins.
@@ -2878,6 +2880,79 @@ The [protected proof](https://github.com/grandchallenge/MATHSOLVE/blob/9b36fac21
 
 **Reader's reconstruction:** why does the six-label equality case identify the two omitted labels? Why do the two singleton phase equations refer to one common kernel direction rather than two freely chosen directions?
 
+## The geometry of acquisition: what the outside must know
+
+**Current constructive advance.** The exact joint quadratic-response algorithm has passed protected admission and author-side replay. It provides a deterministic count and witness for a specified class of computational regions. It is not a general fixed-c linear-AND SAT speedup, a new determinant lower bound, or independent certification. [Proof, executable method and replay](https://github.com/grandchallenge/MATHSOLVE/blob/c4e0f75802bdfef9920f2d5eb4fa3b0b7e5358d8/research/SCC-001/QUADRATIC_REGION_SAT.md).
+
+Imagine two machines which each report two bits. Both report a one in each position on four of their sixteen possible inputs. Would knowing those two frequencies suffice to predict what a third machine, which ANDs the reports, will see?
+
+No. For the outputs $(xy,xz)$ the reports are simultaneously one twice. For $(xy,zw)$ they are simultaneously one only once. The individual frequencies are identical. Their joint distributions are different.
+
+<figure class="f379-plate">
+<div class="plate-number">Acquisition plate I · The missing relationship</div>
+<img src="../assets/oai26/acquisition/01-joint-counts.svg" alt="Two exact joint response histograms on sixteen inputs. Shared operand counts 10,2,2,2; independent operands 9,3,3,1. Both output marginals are four ones." />
+<figcaption>Exact exhaustive counts, reproduced in Wolfram. Labels on the horizontal axis are the two output bits; the heights count assignments. Marginal information alone cannot determine the response to a new joint constraint.</figcaption>
+</figure>
+
+The lesson is not that we must retain every internal configuration. It is that we must retain precisely the joint relationship required by the continuation. We can do so without enumerating all of the inputs in a quadratic region.
+
+### A calculation with shadows
+
+Let a region contain actual AND gates none of which directly uses another gate in the region. Outside constraints remain intact. Each gate is a product of two affine forms on the external coordinates. The independent linear operand forms span a space of dimension $u$; the region's gate outputs are uniquely determined by their values.
+
+The outside interacts with the region through a common linear boundary of dimension $b$: the intersection of the spans of the actual inside and outside constraint forms. Substitute the internal products into its basis forms. We obtain a vector $Q(x)$ of $b$ quadratic Boolean polynomials on $u$ independent bits. Our task is to find every joint count
+
+$$
+T(\beta)=|\{x\in\mathbb F_2^u:Q(x)=\beta\}|.
+$$
+
+Instead of listing the $2^u$ inputs, take the signed shadows of the distribution:
+
+$$
+S(\lambda)=\sum_x(-1)^{\lambda\cdot Q(x)}.
+$$
+
+Every exponent is quadratic, however large the region. In the two-report example the four shadows are $(16,8,8,8)$ and $(16,8,8,4)$. Only the final shadow differs; it is the missing joint relationship. Orthogonality reconstructs the full histogram:
+
+$$
+T(\beta)=2^{-b}\sum_{\lambda\in\mathbb F_2^b}
+(-1)^{\lambda\cdot\beta}S(\lambda).
+$$
+
+There is a short exact elimination law behind each signed sum. If the quadratic exponent contains a product $xy$, write it as $xy+xa+yb+r$, where $a,b$ are affine in the remaining variables and $r$ is quadratic. Summing over the two bits gives
+
+$$
+\sum_{x,y\in\mathbb F_2}(-1)^{xy+xa+yb+r}
+=2(-1)^{r+ab}.
+$$
+
+Summing over $y$ annihilates the term unless $x=b$. The surviving expression is again quadratic. Each step removes two variables. An affine residual either cancels completely or contributes a signed power of two. This is the reason that the shadow is cheap to calculate; it is not an approximation or a claim that a general Boolean circuit is easy.
+
+The exact distribution therefore costs polynomial work per character, plus one fast inverse Walsh transform: time and space $O^*(2^b)$, with polynomial factors in the circuit size suppressed. To recover a witness for a selected positive entry, fix one input bit at a time and use the same conditional count to choose a positive branch. We reconstruct only the witness actually required.
+
+<figure class="f379-plate">
+<div class="plate-number">Acquisition plate II · Replace the region, retain the relationship</div>
+<img src="../assets/oai26/acquisition/02-region-reduction.svg" alt="Four eight-by-eight quadratic grid regions, each reduced to one parity response, feeding a three-gate outer tree. 256 inputs,451 gates, reduced width three." />
+<figcaption>Literal benchmark construction in its independent coordinate basis; the tested circuit uses a dense invertible input-basis change. Each grid has 64 inputs and 112 actual AND gates. The ochre nodes are the three outer gates. The response counts are glued on actual common boundary forms. Discovery and Gaussian arithmetic also incur polynomial work; the displayed operation counts are not elapsed time.</figcaption>
+</figure>
+
+### What has been established
+
+The new algorithm preserves exact counts and one original-circuit witness under the predecessor's relational gluing rule. For a supplied valid partition and reduced factor tree, maximum boundary dimension $k$ and maximum join dimension $j$ give time $O^*(2^{\max(k,j)})$ and space $O^*(2^k)$. Automatic grouping uses intersection of raw-affine operand subspaces, not a guessed coordinate ordering. It is sound but need not find the cheapest grouping.
+
+On independent connected quadratic graph banks followed by a read-once AND/OR tree, the reduced width is bounded by three using a suitable tree. Fixed-width discovery uses the previously imported subspace branch-decomposition theorem. The implemented greedy method attained width three in all eight tested dense-basis grid-bank cases, including the 256-input, 451-AND circuit. At that size it used 32 count Gauss sums, 38 joins, and 560 further Gauss sums for one witness. The independent bipartite matrix counting formula agreed exactly. The original large contraction was not run.
+
+For a constant-degree expander bank, the original factor tree necessarily has a linear-size separator in the bank size. Thus this is a proved separation from unchanged explicit relational contraction on that class, not an inference from finite grid tests. Direct algebraic methods may also exploit the special structure; no lower bound against all algorithms follows.
+
+### Try the mathematical mechanism
+
+[Wolfram companion](assets/wolfram/scc_joint_boundary.wl) checks the two sixteen-input joint histograms and their signed shadows and inverse transforms. Expected results are $(10,2,2,2)$ and $(9,3,3,1)$, and PASS: exact joint response exhibits. The [plate renderer](assets/oai26/acquisition/render.py) recomputes the finite counts independently. The [full Python replay](https://github.com/grandchallenge/MATHSOLVE/blob/c4e0f75802bdfef9920f2d5eb4fa3b0b7e5358d8/research/SCC-001/quadratic_region_sat_replay.py) checks 280 quadratic fixtures, 1,639 boundary witnesses, 280 whole circuits against raw enumeration and the predecessor, and eight scaled cases.
+
+The next bounded question is whether a region with internal gate dependencies can nevertheless have boundary characters of low degree after a small, efficiently discoverable conditioning. Input: actual circuit equations and a proposed region; output: exact joint table and one conditional witness with every branch and arithmetic cost included. Success requires a proved saving on a class, or a precise scalable counterexample. Neither a large width nor a small width alone is a lower bound on computation.
+
+This is the constructive side of our necessity question: when we can prove that an external continuation needs only a particular relation, the information that we do not acquire may be as consequential as the information that we do.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -2925,6 +3000,7 @@ The [protected proof](https://github.com/grandchallenge/MATHSOLVE/blob/9b36fac21
 | Rank-three shared flag cliques | Author proof; exact envelope census | Zero present requires a four-vertex even-parity space and kernel dimension two or three |
 | Shared feedback support dimension | Author proof; exact regression | Rank-three zero-present sector excluded; leading essential dimension at most twice support plus rank |
 | Affine support and common singleton polar conflict | Author proof; exact envelope census | Rank three at ten gates requires zero absent, support at least six, kernel dimension one or two |
+| Exact joint quadratic boundary response | Author proof; protected executable replay | Class-wide hybrid saving for specified quadratic banks; general linear-AND SAT remains open |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.
