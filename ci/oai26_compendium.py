@@ -1,6 +1,6 @@
 """Source-locked, noncertifying OAI-26 documentary compendium for MkDocs.
 
-The 376 family pages are generated *only* from protected bibliographic
+The 379 family pages are generated *only* from protected bibliographic
 metadata. An authored six-section manuscript is a DRAFT until an exact
 content-hash editorial admission is recorded. No automatic proof verdict.
 """
@@ -22,7 +22,8 @@ GENERATED = DOCS / "families"
 CATALOGUE_PAGE = DOCS / "catalogue.md"
 PIN = "1581d4cbdd69a0faf34b2089614fe2a814316a6a"
 NOVEMBER_PIN = "3344da59991ed94f9ba711217b29c1d760badfa6"
-LATEST_PIN = "231fff3d84657fd4e36282e32c099d048bbe6b68"
+DECEMBER_04_PIN = "231fff3d84657fd4e36282e32c099d048bbe6b68"
+LATEST_PIN = "0a7d702ba75db81ba09de7600adeefcd637588c1"
 MARKER = "<!-- GENERATED OAI26 SOURCE-LOCKED NONCERTIFYING PAGE -->"
 SECTIONS = (
     "## The question in plain language",
@@ -42,13 +43,13 @@ def load_catalogue(path: Path = CATALOGUE) -> dict:
         raise ValueError("source revision drift")
     if record.get("source_catalogue_git_blob") != "7a0b00eb9bfdeb59b157a98ee6522fc685580152":
         raise ValueError("source index Git blob identity drift")
-    if record.get("latest_source_revision") != LATEST_PIN or record.get("latest_contents_git_blob") != "4437c312534cbac5a213f2025c677db21a009a77":
+    if record.get("latest_source_revision") != LATEST_PIN or record.get("latest_contents_git_blob") != "e8bb2694a12b67458f60f2f4fe7b039e113f2893":
         raise ValueError("latest source revision or contents blob drift")
     families = record.get("families")
-    if not isinstance(families, list) or len(families) != 376:
-        raise ValueError("family coverage is not 376")
+    if not isinstance(families, list) or len(families) != 379:
+        raise ValueError("family coverage is not 379")
     identifiers = [f.get("family_id") for f in families]
-    if (len(set(identifiers)) != 376 or
+    if (len(set(identifiers)) != 379 or
             any(not isinstance(n, str) or not re.fullmatch(r"\d{3}", n) for n in identifiers) or
             identifiers != sorted(identifiers)):
         raise ValueError("family identities are duplicated, malformed or unordered")
@@ -67,21 +68,21 @@ def load_catalogue(path: Path = CATALOGUE) -> dict:
                     not manuscript.get("title")):
                 raise ValueError(f"unsafe or missing PDF source: {path_value!r}")
             pdfs.append(path_value)
-    if len(pdfs) != 736 or len(set(pdfs)) != 736:
-        raise ValueError("manuscript coverage not exactly 736 unique paths")
-    if record.get("expected_families") != 376 or record.get("expected_manuscript_paths") != 736:
+    if len(pdfs) != 748 or len(set(pdfs)) != 748:
+        raise ValueError("manuscript coverage not exactly 748 unique paths")
+    if record.get("expected_families") != 379 or record.get("expected_manuscript_paths") != 748:
         raise ValueError("snapshot denominators inconsistent")
     history = []
     new = []
     for family in families:
         for manuscript in family["manuscripts"] + family.get("historical_manuscripts", []):
             revision = manuscript.get("source_revision", PIN)
-            if revision not in (PIN, NOVEMBER_PIN, LATEST_PIN):
+            if revision not in (PIN, NOVEMBER_PIN, DECEMBER_04_PIN, LATEST_PIN):
                 raise ValueError("unknown manuscript source revision")
-            if revision in (NOVEMBER_PIN, LATEST_PIN):
+            if revision in (NOVEMBER_PIN, DECEMBER_04_PIN, LATEST_PIN):
                 if not re.fullmatch(r"[0-9a-f]{40}", manuscript.get("git_blob", "")):
                     raise ValueError("new manuscript lacks Git blob")
-                if revision == LATEST_PIN and (not re.fullmatch(r"[0-9a-f]{64}", manuscript.get("sha256", "")) or not isinstance(manuscript.get("bytes"), int) or manuscript["bytes"] <= 0):
+                if revision in (DECEMBER_04_PIN, LATEST_PIN) and (not re.fullmatch(r"[0-9a-f]{64}", manuscript.get("sha256", "")) or not isinstance(manuscript.get("bytes"), int) or manuscript["bytes"] <= 0):
                     raise ValueError("December manuscript lacks exact byte identity")
                 new.append(manuscript["pdf_path"])
         for manuscript in family.get("historical_manuscripts", []):
@@ -90,7 +91,7 @@ def load_catalogue(path: Path = CATALOGUE) -> dict:
                 raise ValueError("unsafe historical path")
             history.append(path)
     if (record.get("expected_historical_additions") != 1 or len(history) != 1
-            or set(history) & set(pdfs) or len(new) != 18 or len(set(new)) != 18):
+            or set(history) & set(pdfs) or len(new) != 30 or len(set(new)) != 30):
         raise ValueError("release delta coverage mismatch")
     return record
 
@@ -182,7 +183,7 @@ def validate_draft(content: str, number: str) -> None:
     for heading in SECTIONS:
         if content.count(heading) != 1:
             raise ValueError(f"missing or duplicate authored section: {number} {heading}")
-    if "NO_CERTIFICATION" not in content or not (PIN in content or NOVEMBER_PIN in content or LATEST_PIN in content):
+    if "NO_CERTIFICATION" not in content or not (PIN in content or NOVEMBER_PIN in content or DECEMBER_04_PIN in content or LATEST_PIN in content):
         raise ValueError("draft lacks exact source and certification boundary")
 
 
@@ -207,9 +208,9 @@ def build(output_dir: Path = DOCS, catalogue_path: Path = CATALOGUE,
         raise ValueError("generated output is not clean; remove only marked generated pages")
     articles, reviewed = 0, 0
     indices = ["# OAI-26 source catalogue", "",
-               "376 families and 736 indexed manuscript PDF paths, plus one superseded November release. Original evidence remains source-locked "
+               "379 families and 748 indexed manuscript PDF paths, plus one superseded November release. Original evidence remains source-locked "
                "to [openai/math](" + "https://github.com/openai/math/tree/" + PIN
-               + "), with additions pinned to [November 24](https://github.com/openai/math/tree/" + NOVEMBER_PIN + ") and [December 4](https://github.com/openai/math/tree/" + LATEST_PIN + "). **Catalogue presence is not a proof or an editorial review.**", "",
+               + "), with additions pinned to [November 24](https://github.com/openai/math/tree/" + NOVEMBER_PIN + ") and [December 4](https://github.com/openai/math/tree/" + DECEMBER_04_PIN + ") and [December 12](https://github.com/openai/math/tree/" + LATEST_PIN + "). **Catalogue presence is not a proof or an editorial review.**", "",
                "[Reader guide](index.md) | "
                "[Programme tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/2850)", ""]
     for i, family in enumerate(record["families"]):
@@ -236,9 +237,9 @@ def build(output_dir: Path = DOCS, catalogue_path: Path = CATALOGUE,
         indices.append(f"- [Family {n}: {md_text(family['headline'])}](families/{n}.md) "
                        f"({state}; {len(family['manuscripts'])} manuscripts)")
     (output_dir / "catalogue.md").write_text(MARKER + "\n" + "\n".join(indices) + "\n", encoding="utf-8")
-    return {"families": 376, "manuscript_paths": 736,
+    return {"families": 379, "manuscript_paths": 748,
             "editorial_drafts": articles-reviewed, "editorially_admitted": reviewed,
-            "reference_only": 376-articles, "generated_pages": 377}
+            "reference_only": 379-articles, "generated_pages": 380}
 
 
 def clean(output_dir: Path = DOCS) -> None:

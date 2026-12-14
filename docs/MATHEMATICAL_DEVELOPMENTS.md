@@ -2,11 +2,53 @@
 
 <p class="page-deck">An account of consequential mathematical results, the ideas connecting them, and the distinction between a released proof, a checked formal theorem and an independently understood argument.</p>
 
-**Original observation date:** 26 November 2026; December supplement: 11 December 2026. This is a source-linked editorial synthesis, not independent certification of the releases.
+**Editorial review:** 14 December 2026. Original observation: 26 November; December supplements: 11 and 14 December. This is a source-linked editorial synthesis, not independent certification of the releases.
+
+## December 12: arithmetic tensor geometry and transcendence
+
+OpenAI released [twelve manuscripts in three families](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md#december-12-2026), dated principally 11 December. The common intellectual development is a proposed passage from the Euclidean geometry of tensors used in November's complexity papers to arithmetic tensor geometry, then to comparison laws for periods and exponential values. The new [Family 382](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/382/) includes eight papers, spanning adelic comparison, Hodge filtrations, monodromy, Schanuel, Mumford–Tate, odd zeta values, Leopoldt and Gross–Kuz’min, and p-adic Schanuel.
+
+Schanuel's conjecture asks whether rationally independent complex numbers and their exponentials together contain at least as many algebraically independent quantities as there are inputs. For example, the claimed result implies the algebraic independence of the circle constant and the base of the natural logarithm. The odd-zeta manuscript claims algebraic independence of the circle constant together with all positive odd zeta values beyond one. This would be a much stronger conclusion than irrationality of zeta at three.
+
+[MIT's complex-transcendence checks](https://math.mit.edu/~drew/schanuel/) report all nine listed challenges passing the listed statement and proof checks; a whole-closure fresh Lean replay is still marked running on the 12 December report. The [p-adic and zeta report](https://math.mit.edu/~drew/leopoldt/) likewise lists eight challenges passing, including the named zeta-value and p-adic targets, while full fresh replays are still marked running. These reports bind to the publisher's challenge declarations, not every assertion in the eight manuscripts. In particular, the full arithmetic tensor comparison and Mumford–Tate manuscript semantics are not inferred from these passes.
+
+For GCL, the key scientific question is what is gained by imposing arithmetic compatibility jointly across embeddings and places. Our [Structural Capacity Calculus](scc.md), [geometry of information](oai26/geometry_of_information.md) and [odd zeta programme](campaigns/OZ_001_STATUS.md) can examine this proposed mechanism without assuming that the proof of transcendence or a Boolean complexity transfer follows from an analogy.
+
+## December 7–12: Diophantine geometry
+
+On 7 December Levent Alpöge announced results obtained with a colleague and Claude, including abc over number fields, effective Roth and Mordell results, Vojta, effective Zilber–Pink, and further analytic-number-theory claims. The [publisher's December 12 history](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md#december-12-2026) explicitly acknowledges that announcement and links the released formal statements. A statement archive is not a proof replay; this account does not transfer the November RH verdict to the December Alpöge claims.
+
+The three OpenAI papers in [Family 383](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/383/) claim explicit abc bounds, effective truncated Vojta inequalities for bounded-degree points with consequences for strong Bombieri–Lang, and effective Zilber–Pink in mixed Shimura varieties. The radical in abc counts each prime factor once, whereas the integer itself counts multiplicities. The claimed inequalities limit how far those two kinds of arithmetic information can diverge in a coprime additive triple. The wider results address the distribution of rational points and exceptional subvarieties.
+
+| External check | Reported result |
+| --- | --- |
+| [abc](https://math.mit.edu/~drew/abc/) | Three of four challenges pass all checks; MinimalFourTermException fails two Comparator variants, with other checks passing. |
+| [Vojta](https://math.mit.edu/~drew/vojta/) | All three challenges fail the v4.36 Comparator; eight other listed checks pass for each. |
+| [Zilber–Pink](https://math.mit.edu/~drew/zilber-pink/) | One challenge fails Comparator, five listed checks pass, three did not complete as of 13 December. |
+
+The reported mismatch concerns different proof terms for generated auxiliary propositions with matching statements. That diagnosis is not a completed repair or proof of full equivalence; neither a blanket PASS nor a mathematical refutation is justified. These are external observations, not GCL replay receipts.
+
+## December 12: the extended Riemann hypothesis
+
+[Family 384](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/384/) claims that the zeros of every number field's Dedekind zeta function inside its critical strip lie on the critical line. The classical RH is the special case of the rational field. The formal targets include classical RH, primitive Dirichlet GRH, Dedekind ERH and related Hecke and Artin statements.
+
+[Andrew Sutherland at MIT](https://math.mit.edu/~drew/erh/) reports both shipped challenge groups passing all checks, including the standard-axiom audit and kernel replays. [Michael Rubinstein at Waterloo](https://www.math.uwaterloo.ca/~mrubinst/openai_erh/) independently reports both Comparator groups and all his proof checks passing. This is substantial external formal evidence, not an assertion of full paper-semantic review or GCL certification. The [Clay statement of 4 December](https://www.claymath.org/news/millennium-prize-problems-update/) predates the new release and distinguishes formal verification from prize disposition.
+
+## December 6: resolution of singularities and semistable reduction
+
+[Bhargav Bhatt and János Kollár](https://www.math.ias.edu/~bhatt/resolutions/) published anonymous Lean materials for resolution and semistable reduction in positive and mixed characteristic on 6 December (updated 8 December). They report compiling approximately 4.5 million lines of code. Resolving singularities replaces a geometrically singular object by a suitably related regular one; semistable reduction controls degenerations after appropriate modifications. The announcement covers several precise field and scheme settings, not an undifferentiated universal theorem.
+
+The accompanying expositions were generated from the Lean code and the hosts expressly do not guarantee their correctness or their agreement with the formal statements. The compilation is real reported evidence; the exact theorem statements, hypotheses, axioms and proof mechanisms remain separate review obligations.
 
 ## December 4: exotic four-spheres
 
-The [upstream release](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68) reports exotic smooth structures on the topological four-sphere, via Khovanov homology and non-Abelian monopoles, with related results on knotting, Yamabe invariants and connected sums. The six manuscripts are indexed in [Family 381](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/381/); the publisher supplies a Lean comparison challenge. This is source intake, not GCL proof replay or mathematical acceptance. The question is not the three-dimensional Poincaré conjecture already solved by Perelman.
+The [upstream release](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68) reports exotic smooth structures on the topological four-sphere, via Khovanov homology and non-Abelian monopoles, with related results on knotting, Yamabe invariants and connected sums. The six manuscripts are indexed in [Family 381](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/381/); the publisher supplies a Lean comparison challenge. Subsequently [Sutherland’s verification report](https://math.mit.edu/~drew/exotic4sphere/) records successful external builds, standard-axiom audits, statement comparisons and Comparator checks for OpenAI and Anthropic formal developments, with a documented checker adjustment for duplicate generated theorems. The formal targets differ in their topological hypotheses; their correspondence requires explicit comparison. This is external evidence, not GCL proof replay or mathematical acceptance. The question is not the three-dimensional Poincaré conjecture already solved by Perelman.
+
+## December 2: invariant subspaces and class groups
+
+[Anthropic's Hilbert-space release](https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces) gives a paper and Lean development for a bounded operator on complex square-summable sequences with no nontrivial closed invariant subspace. This is a counterexample claim to the Hilbert-space invariant subspace problem, not merely a finite-dimensional construction. The exact statement and proof dependencies remain separate from publisher attribution; no GCL acceptance is claimed.
+
+[Cogentic's December 2 listing](https://github.com/google-research/google-research/tree/master/cogentic_research_papers) adds manuscripts on average 5-torsion in imaginary quadratic class groups and bounded second moments of 3-torsion in quadratic class groups. These concern the statistical structure of arithmetic ideal classes. The source claims are not new GCL replay or certification.
 
 ## Riemann: from prime distribution to arithmetic constraints
 
