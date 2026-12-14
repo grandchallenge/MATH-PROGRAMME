@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "work_class": "substantive",
+  "effects": [
+    "material_result"
+  ],
+  "reviewer_system_id": "Codex",
+  "logical_pass_id": "REACH-UC343-REFEREE-01",
+  "role": "Referee",
+  "mode": "non_authoring_read_only",
+  "subject": {
+    "repository": "grandchallenge/MATH-PROGRAMME",
+    "commit": "5fc8a5769c0ff442b6dc5b2005cbec146fe8b969",
+    "tree": "830f70af981ee8dc006925418976987ff33e8384",
+    "base_commit": "8f7b31a5daa184f43f8f05b2675d3a70f05d1793",
+    "dependency_closure_sha256": "fd729ee6f7e733020a6784cdf48db7f4a8763e78565f717fd2fa9cf27cb4410a",
+    "material_evidence_sha256": "157fa157c13a0cb44f669ef7f1af7fab9e9800aac61b2aa8909e1b4f575fbbab"
+  },
+  "criteria": [
+    "Exact cut, labelled orientation and repeated-pin powers at conservative precision",
+    "Ordered expansions, hidden integration, weighted remainders and locality on arbitrary opens",
+    "Admission and separation by the proposed short probes, including families and liquid kernel relations",
+    "Sharp examples, scope and frozen-source custody"
+  ],
+  "finding": "approved",
+  "evidence": [
+    "Verified proof blob 467a0fe7f8fb5e7ed3cd17509ad0cecfa33db452, parent, tree, both SHA-256 values, 55 repository bindings and both staffing-standard bindings. The local schema matches the pinned blob after CRLF normalization.",
+    "UC343 lines 7–35, 71–75 and UC340 lines 44–59, 108–118. The even cusp transposes in either direction. Sorting spatial positions leaves the labelled Koszul order fixed. A component with m true pins loses max(m−1,0) powers. The r direct factors cover all hole losses, leaving partner loss q.",
+    "UC343 lines 54–67, 87–103, 117–125. Independent PowerShell enumeration using restricted-growth words checked 5,295 ordered group patterns through eight slots, including 5,040 noncontiguous patterns, against all hole mark sets. In 593,521 cases there was no negative union-size excess over q. Every noncontiguous pattern gave strict excess.",
+    "UC343 lines 95–103. For 0<t<u<d and v=d/ε, integrating exp(−(t+d−u)/ε) gives ε²[1−(1+v)exp(−v)]. Inserting exp(−2(u−t)/ε) gives ε²exp(−v)[v−1+exp(−v)]. These independent controls exhibit the unmarked term plus rapid tail and persistence of a fully marked interval. The proof keeps Taylor errors on the original interval and never differentiates fast cusps.",
+    "UC343 lines 105–145 and UC337 lines 108–146. Localize a direct tie on its input side and a retained tie on its true partner coordinate. This covers disconnected opens without imposing support on direct Wick tails. Whole-source differentiation gives the direct Wick test Gaussian. Disjoint base intervals, induction on degree and mark count, and injectivity of Gaussian convolution detect every ordered interior. Continuity covers faces.",
+    "UC343 lines 147–169, UC340 lines 122–130 and 126 lines 168–170, 202. Complete row targets permit value detection after local lifts on compact projective generators. The scalar pairing factors bilinearly before currying. Tensoring the zero row map needs no flatness or singleton detection of arbitrary quotient sections. Constant probes preserve the ordinary jet argument.",
+    "UC343 lines 173–221. Independently, differentiating P at variance ε²(a+2) with respect to a gives ε²κ_{ε√(a+2)}/2 since H'' is the unit point mass. With the two direct factors this yields order four for separate smooth tests. Joint relative variance three gives the order-three difference (3−√6)/√(2π) = 0.219621817398458 before the common sign. Grade −2 converts this to physical power one. The self-pair, separated-support and retained-only controls have the stated compatible orientations."
+  ],
+  "unresolved_obligations": [],
+  "reserved_authority_ref": null,
+  "authority_claims": {
+    "human_authorized": false,
+    "mathcert_certified": false
+  }
+}
