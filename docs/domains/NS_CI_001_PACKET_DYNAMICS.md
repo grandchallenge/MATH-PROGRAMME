@@ -3382,7 +3382,7 @@ Its time integral is bounded below but does not grow proportionally to the windo
 
 The remaining obligation is long-history material recruitment: bound circulation on the shrinking predecessor loops, or prove enough inverse-perimeter occupation to force nonsummable selector expenditure. Viscous production before the selected window is not excluded. The natural record deformation clock is not the integrated actual strain clock; neither is automatically the selector clock. No nested family of record loops or uniform material geometry bound is assumed. Locked threshold calibration and A2 remain open; no independent certification.
 
-**Support:** [L5-72 mathematical development](https://github.com/grandchallenge/MATHSOLVE/pull/1634).
+**Support:** [Protected L5-72](https://github.com/grandchallenge/MATHSOLVE/blob/fc3cbc5215d3078d4f8e7f386efa521af6cf757f/work_packages/NS_CI_R014_A2_L5_72_C2_PERIMETER_CIRCULATION_INHERITANCE.md).
 
 
 ## 32. What would count as success?
