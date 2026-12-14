@@ -118,8 +118,8 @@ def curated_navigation_errors(nav: set[str], docs: set[str]) -> list[str]:
     config = yaml.safe_load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"))
     sections = config["nav"]
     pages = nav_leaves(sections)
-    if len(sections) != 7:
-        errors.append("mkdocs.yml: curated reader navigation must contain seven main sections")
+    if [next(iter(s)) for s in sections] != ["Home", "Research", "Mathematical Library", "Developments", "About", "Reference"]:
+        errors.append("mkdocs.yml: curated reader navigation must contain five reader sections and secondary Reference")
     if len(pages) != len(nav):
         errors.append("mkdocs.yml: duplicate menu entries")
     if len(pages) > 55:

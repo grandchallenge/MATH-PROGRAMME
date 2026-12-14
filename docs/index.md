@@ -8,16 +8,35 @@ hide:
   <div class="home-hero__inner">
     <p class="home-hero__eyebrow">Grand Challenge Labs · Research in mathematics</p>
     <h1>Mathematics Programme</h1>
-    <p class="home-hero__thesis">The enduring purpose of mathematical inquiry is not merely to establish what is true, but to discover the structures that make truth necessary.</p>
+
     <p class="home-hero__summary">Investigating difficult mathematical questions through proof, computation and formal verification. Explore the questions we pursue, the results we can support, and the obstacles that stand between a promising idea and a theorem.</p>
     <div class="home-hero__actions">
-      <a class="home-action home-action--primary" href="#mathematical-developments">Recent mathematical developments</a>
-      <a class="home-action" href="erdos/">Erdős Compendium</a>
-      <a class="home-action" href="oai26/">OpenAI Mathematics 2026</a>
+      <a class="home-action home-action--primary" href="CURRENT_WORK/">Explore current research</a>
+      <a class="home-action" href="SHOWCASE/">Research and results</a>
+      <a class="home-action" href="domains/">Mathematical library</a>
     </div>
     <p class="home-edition"><!-- GCL_PUBLIC_FRONTIER_DATE --></p>
   </div>
 </div>
+
+## Current frontier
+
+Three selected GCL investigations. Each identifies an established or bounded finding, its evidence, and the mathematical question that remains.
+
+<!-- GCL_PUBLIC_FRONTIER -->
+
+[Explore all twelve selected research directions](CURRENT_WORK.md).
+
+<article class="dispatch-feature">
+<div class="dispatch-feature__text">
+<p class="home-kicker">A worked mathematical example · Structural Capacity Calculus</p>
+<h3><a href="scc/#the-geometry-of-acquisition-what-the-outside-must-know">Why separate frequencies do not determine joint structure</a></h3>
+<p>On sixteen possible inputs, two Boolean outputs can each be one four times. When the outputs share an operand, both are one twice; when their operands are independent, both are one once. The individual frequencies agree but the joint relationship differs.</p>
+<p>GCL's restricted quadratic-region method recovers the exact joint counts from signed sums instead of enumerating all inputs. This identifies information sufficient for an outside computation, not a general lower bound.</p>
+<p class="home-card-links"><a href="scc/#the-geometry-of-acquisition-what-the-outside-must-know">Read the derivation and inspect the proof</a></p>
+</div>
+<img src="assets/oai26/acquisition/01-joint-counts.svg" alt="Exact histograms on sixteen inputs: shared operand counts 10,2,2,2; independent operands 9,3,3,1" width="800" height="470">
+</article>
 
 ## Foundations of inquiry
 
@@ -36,70 +55,11 @@ hide:
 
 ## Research dispatches
 
-<article class="dispatch-feature">
-<div class="dispatch-feature__text">
-<p class="home-kicker">Dispatch 001 · 28 November 2026</p>
-<h3><a href="dispatches/001-derived-solidity/">From ordinary to derived solidity</a></h3>
-<p>GCL reconstructs a substantial result of Clausen–Scholze mathematics: the canonical mapping comparison for genuine free solid condensed groups in every homological degree.</p>
-<p class="home-research-status">327 transitive Lean modules · Protected integration · Independent review pending</p>
-<p class="home-card-links"><a href="dispatches/001-derived-solidity/">Read the story</a> · <a href="dispatches/derived-mathematics-for-the-perplexed/">Explore the mathematics</a> · <a href="dispatches/001-evidence/">Inspect the evidence</a></p>
-</div>
-<img src="assets/dispatches/cm5-spine.svg" alt="Proof architecture joining Čech descent, real and circle products, and Breen–Deligne resolution" width="840" height="456">
-</article>
-
-[December research digest and all dispatches](dispatches/index.md)
+[From ordinary to derived solidity](dispatches/001-derived-solidity.md) explains the November reconstruction of a canonical mapping comparison in every homological degree. Independent review remains pending. [Read all research dispatches](dispatches/index.md).
 
 ## Mathematical developments
 
-<p class="page-deck">The mathematical landscape is changing rapidly. We trace the new results to their common mathematical ideas, the exact statements that have been checked, and the consequences for existing research.</p>
-
-<div class="home-research-grid">
-<article class="home-research-card">
-<p class="home-kicker">20–21 November · Number theory</p>
-<h3>The Riemann Hypothesis</h3>
-<p class="home-research-status">External formal proof independently validated</p>
-<p>Alpöge's proof of the classical critical-line statement has passed independent statement comparisons and several proof checkers. Clay now lists RH as Active, not Solved. GCL is reconstructing the arithmetic mechanism for human understanding.</p>
-<p class="home-card-links"><a href="MILLENNIUM_PRIZE_STATUS/">Prize status</a> · <a href="domains/rh_a26_audit_explained/">GCL reconstruction</a> · <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">External verification</a></p>
-</article>
-<article class="home-research-card">
-<p class="home-kicker">24 November · Algebraic complexity</p>
-<h3>A geometric cost of computation</h3>
-<p class="home-research-status">Matrix exponent and arithmetic hierarchy: bounded GCL Comparator acceptance</p>
-<p>Seven related manuscripts use tensor geometry to address matrix multiplication, Valiant's hierarchy, permanent and Hamiltonian cycle, Fourier and integer multiplication, and sunflowers. The square exponent 9/4, dual and rectangular declarations passed hardened replay; a separate split comparator accepted specified arithmetic hierarchy declarations on 10 December.</p>
-<p class="home-card-links"><a href="oai26/families/379/">Read the mathematical analysis</a> · <a href="https://github.com/grandchallenge/MATHFORGE/actions/runs/45584629927">Replay evidence</a></p>
-</article>
-<article class="home-research-card">
-<p class="home-kicker">25 November · Arithmetic and computation</p>
-<h3>Cogentic: factoring and the limits of communication</h3>
-<p class="home-research-status">Six new papers source-locked; formal sources not yet released</p>
-<p>Reported advances in integer factoring, fixed-characteristic discrete logarithms, approximate Nash equilibria, log-rank communication complexity and dense graph reconstruction. The log-rank method exposes a crucial distinction between a relaxed matrix model and exact Boolean structure.</p>
-<p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#cogentic-arithmetic-communication-and-reconstruction">Read the analysis</a> · <a href="https://github.com/grandchallenge/MATHFORGE/pull/618">GCL method extraction</a></p>
-</article>
-<article class="home-research-card">
-<p class="home-kicker">24 November · Optimization</p>
-<h3>Optimization without walking the edges</h3>
-<p class="home-research-status">Source claims; selected publisher formalizations</p>
-<p>A strongly polynomial LP algorithm and a superpolynomial polytope-diameter construction are compatible: finding an optimum need not require traversing the edges of a feasible region.</p>
-<p class="home-card-links"><a href="oai26/families/380/">Explore both claims</a></p>
-</article>
-<article class="home-research-card">
-<p class="home-kicker">26 October · Complexity and analysis</p>
-<h3>Beyond exponential search and the geometry of waves</h3>
-<p class="home-research-status">Source claims; selected publisher formalizations</p>
-<p>Subexponential exact SAT counting challenges ETH, not P versus NP. Euclidean local smoothing claims extend to Kakeya and Fourier restriction in specified ranges.</p>
-<p class="home-card-links"><a href="oai26/families/378/">ETH</a> · <a href="oai26/families/079/">Local smoothing and Kakeya</a></p>
-</article>
-</div>
-
-[Read the development dossier: the mathematical connections, verification scope and research consequences](MATHEMATICAL_DEVELOPMENTS.md).
-
-## Current frontier
-
-Selected GCL research milestones and the questions that remain. This is a dated editorial selection, not a live queue or a claim of certification.
-
-<!-- GCL_PUBLIC_FRONTIER -->
-
-[More research directions](CURRENT_WORK.md) · [Mathematical Estate](domains/index.md)
+[Explore significant external advances and GCL's bounded verification work](MATHEMATICAL_DEVELOPMENTS.md). The dossier distinguishes source claims, exact replay and mathematical acceptance.
 
 ## Mathematical compendia
 
@@ -124,45 +84,17 @@ Selected GCL research milestones and the questions that remain. This is a dated 
 
 ## What the programme is
 
-Our research spans number theory, combinatorics, geometry, analysis, mathematical physics and computational complexity. We investigate new ideas, reconstruct published arguments and make the resulting mathematics accessible. Explore the [Millennium Prize Problems](MILLENNIUM_PRIZE_STATUS.md) and [Research and Results](SHOWCASE.md).
+GCL investigates mathematical questions in number theory, combinatorics, geometry, analysis, mathematical physics and computational complexity. [How GCL studies a question](PROGRAMME_ATLAS.md) explains our research method and standards.
 
-## How a claim moves
-
-<div class="home-method">
-    <div class="home-pipeline" aria-label="Mathematical execution path">
-      <a class="home-pipeline__stage" href="https://github.com/grandchallenge/MATHFORGE">
-        <span class="home-pipeline__number">I</span>
-        <span class="home-pipeline__name">MATHFORGE</span>
-        <span class="home-pipeline__verb">Reconstruct the object, source, and candidate route</span>
-      </a>
-      <span class="home-pipeline__arrow" aria-hidden="true">→</span>
-      <a class="home-pipeline__stage" href="https://github.com/grandchallenge/MATHSOLVE">
-        <span class="home-pipeline__number">II</span>
-        <span class="home-pipeline__name">MATHSOLVE</span>
-        <span class="home-pipeline__verb">Close named mathematical obligations</span>
-      </a>
-      <span class="home-pipeline__arrow" aria-hidden="true">→</span>
-      <a class="home-pipeline__stage" href="https://github.com/grandchallenge/MATHCERT">
-        <span class="home-pipeline__number">III</span>
-        <span class="home-pipeline__name">MATHCERT</span>
-        <span class="home-pipeline__verb">Check the exact claim presented for certification</span>
-      </a>
-    </div>
-</div>
-
-Discovery, proof work and certification are distinct. MATH-PROGRAMME connects their records without conferring mathematical authority by itself. A failed proof attempt or a rigorous obstruction can be valuable research.
-
-[Programme Atlas](PROGRAMME_ATLAS.md) · [Reader guide](GRAND_CHALLENGE_READER_GUIDE.md) · [Status taxonomy](STATUS_TAXONOMY.md)
+<a id="how-a-claim-moves"></a>
 
 ## Where to go next
 
-- [Research and Results](SHOWCASE.md): bounded results, reconstructions and formal checking examples.
-- [Mathematical Estate](domains/index.md): the broader landscape of mathematical questions.
-- [Documentary library](documentaries/index.md): extended explanations.
-- [External agent work queue](EXTERNAL_AGENT_WORK_QUEUE.md): bounded contributions via the [public tracker](https://github.com/orgs/grandchallenge/projects/2).
+- [Research and Results](SHOWCASE.md): selected findings and formal reconstructions.
+- [Mathematical Estate](domains/index.md): enduring mathematical questions.
+- [Documentary Library](documentaries/index.md): extended explanations.
+- [Reference Library](REFERENCE_LIBRARY.md): supporting records and historical material.
 
 ## Claim boundary
 
-Formal replay checks an exact statement and its assumptions. Finite computation checks the cases executed. Neither, by itself, proves a stronger informal claim or establishes novelty. The linked protected records govern claim scope; independent certification remains separate.
-
-[Claim-boundary doctrine](CLAIM_BOUNDARY_DOCTRINE.md) · [Operational recovery reference](governance/CROSS_PROJECT_OPERATION_RECOVERY.md)
+Formal replay checks an exact statement and its assumptions. Finite computation checks the cases executed. Neither by itself establishes a stronger informal claim or novelty. [Read the claim boundaries](CLAIM_BOUNDARY_DOCTRINE.md).

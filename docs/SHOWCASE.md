@@ -4,7 +4,7 @@
 
 ## What you will find here
 
-**November 2026:** [Millennium Prize Problems: updated status](MILLENNIUM_PRIZE_STATUS.md), including the September Navier–Stokes announcement and significant reported advances related to Riemann and Hodge. These are distinguished from GCL’s independent mathematical results.
+[Millennium Prize Problems: status and evidence](MILLENNIUM_PRIZE_STATUS.md), including the September Navier–Stokes announcement and significant reported advances related to Riemann and Hodge. These are distinguished from GCL’s independent mathematical results.
 
 Our work ranges from explaining well-known mathematical questions to checking proofs with computer software and studying problems that are not yet solved. These are different kinds of achievements, and we identify them accordingly.
 
@@ -12,7 +12,7 @@ An article that explains a theorem is not the same as a new proof of that theore
 
 ## Selected protected research developments
 
-<!-- GCL_PUBLIC_FRONTIER -->
+[Read the current research overview](CURRENT_WORK.md#selected-research-frontier) for the single source of dated research summaries. The examples below are retained publications and bounded results.
 
 ## The Erdős Compendium: making difficult questions more accessible
 

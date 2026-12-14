@@ -50,7 +50,7 @@ VISIBLE_MARKDOWN_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 
 REQUIRED_HOME_SECTIONS = (
     "What the programme is",
-    "How a claim moves",
+    "Foundations of inquiry",
     "Current frontier",
     "Where to go next",
     "Claim boundary",

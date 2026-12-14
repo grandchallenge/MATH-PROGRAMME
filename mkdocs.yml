@@ -20,65 +20,48 @@ exclude_docs: |
 
 nav:
   - Home: index.md
-  - Explore Mathematics:
-      - Mathematical Estate: domains/index.md
-      - Millennium Prize Problems: MILLENNIUM_PRIZE_STATUS.md
-      - Erdős Compendium: erdos/index.md
-      - OpenAI Mathematics 2026 Compendium: oai26/index.md
+  - Research:
+      - Research Overview: CURRENT_WORK.md
+      - Structural Capacity Calculus: scc.md
+      - Categorical Statistical Mechanics: campaigns/CSM_001.md
+      - Distributed Update Geometry: dug/index.md
+      - P versus NP from Above: pnp_above/index.md
       - Union-Closed Sets: domains/union_closed.md
       - Navier–Stokes: domains/navier_stokes.md
       - Hodge Conjecture: domains/hodge.md
       - Birch–Swinnerton-Dyer: domains/birch_swinnerton_dyer.md
-      - Poincaré Conjecture: domains/poincare_reconstruction.md
       - Yang–Mills: domains/yang_mills.md
       - P versus NP: domains/p_vs_np.md
       - Riemann Hypothesis: domains/riemann_hypothesis.md
-  - Current Research:
-      - Research Overview: CURRENT_WORK.md
-      - Erdős Problem 3: campaigns/GCL_ERDOS3.md
-      - Geometric Mechanisms: campaigns/VGSE_001_STATUS.md
-      - Odd Zeta Values: campaigns/OZ_001_STATUS.md
-      - Figurate Diophantine Tuples: campaigns/FIGURATE_PILOT_001.md
-      - P versus NP from Above:
-          - Programme Overview: pnp_above/index.md
-          - Reader's Primer: pnp_above/primer.md
-          - Technical Spine: pnp_above/technical.md
-          - Evidence and Status: pnp_above/evidence.md
-          - Research Preprint: pnp_above/preprint.md
-  - Results:
-      - Research and Results: SHOWCASE.md
-      - Figurate Results Explained: campaigns/FIGURATE_RESULTS_EXPLAINED.md
-      - Figurate Closure Status: campaigns/FIGURATE_CLOSURE_RECONCILIATION.md
-      - Condensed Mathematics: CONDENSED_MATHEMATICS_FOR_THE_PERPLEXED.md
-      - CM4 Mathematical Result: CMDG_CM4.md
-      - Verified Lean Proofs: OPENAI_TEN_PROOFS_VERIFICATION.md
-      - RH 2026 Claim · Verification Guide: domains/riemann_hypothesis_2026_lean_announcement.md
-      - RH 2026 Claim · Independent Audit: domains/rh_a26_audit_explained.md
-      - Erdős 560 · Verification Status: erdos/proof-verification-0560.md
-      - Logarithmic GCD Result: LOG_GCD_PUBLICATION.md
-      - Poincaré Reconstruction: POINCARE_RECONSTRUCTION_ARCHIVE.md
-      - Proof-Checking Examples: FIXTURE_LEDGER.md
-  - Books:
+  - Mathematical Library:
+      - Mathematical Estate: domains/index.md
       - Documentary Library: documentaries/index.md
-  - About GCL:
+      - Erdős Compendium: erdos/index.md
+      - OpenAI Mathematics 2026: oai26/index.md
+      - Millennium Prize Problems: MILLENNIUM_PRIZE_STATUS.md
+      - Poincaré Conjecture: domains/poincare_reconstruction.md
+      - Condensed Mathematics: CONDENSED_MATHEMATICS_FOR_THE_PERPLEXED.md
+      - The Architecture of Impossibility: research/architecture_of_impossibility.md
+      - Structural Proof-Seeking: research/structural_proof_seeking.md
+  - Developments:
+      - Research and Results: SHOWCASE.md
+      - Research Dispatches: dispatches/index.md
+      - Mathematical Developments: MATHEMATICAL_DEVELOPMENTS.md
+      - CM4 Mathematical Result: CMDG_CM4.md
+      - RH Independent Audit: domains/rh_a26_audit_explained.md
+  - About:
       - How GCL Works: PROGRAMME_ATLAS.md
       - Reader Guide: GRAND_CHALLENGE_READER_GUIDE.md
       - Programme Charter: PROGRAMME_CHARTER.md
       - Understanding Claim Status: STATUS_TAXONOMY.md
       - Claim Boundaries: CLAIM_BOUNDARY_DOCTRINE.md
   - Reference:
-      - Prime Information: PRIME_INFORMATION_GEOMETRY.md
-      - FIGURATE Sources and Novelty: campaigns/FIGURATE_SOURCES.md
-      - FIGURATE Bounded Census: campaigns/FIGURATE_CENSUS.md
-      - FIGURATE Research Preprint: campaigns/FIGURATE_PREPRINT.md
       - Reference Library: REFERENCE_LIBRARY.md
       - Research Records: archives/research.md
       - Proofs and Results: archives/results.md
       - Mathematical Methods: archives/methods.md
       - Documentary Sources: archives/publications.md
       - Governance and History: archives/governance.md
-      - Declarative CI Component Routing: governance/DECLARATIVE_POLICY_COMPONENT_ROUTING.md
-      - Erdős Research-First Execution Contract: governance/ERDOS_RESEARCH_FIRST_EXECUTION.md
 
 theme:
   name: material
@@ -139,8 +122,7 @@ extra_javascript:
 # Temporary presentation-only suppression; keep the navigation tree intact.
 extra:
   hidden_header_tabs:
-    - Results
-    - Books
+    - Reference
 
   # Presentation-only selection; source bytes may be evidence-locked.
   focused_reading_pages:

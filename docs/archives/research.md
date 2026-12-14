@@ -2,23 +2,17 @@
 
 Past projects, supplementary research guides and original campaign descriptions. These records may predate subsequent advances or project closures.
 
-[Return to Reference Library](../REFERENCE_LIBRARY.md).
 
 These are supporting records, not necessarily current research instructions or certified claims. Their original URLs and source qualifications are preserved.
 
 ## Foundations of inquiry
 
-- [The Architecture of Impossibility — foundational GCL essay on necessary structure and constrained capacity](../research/architecture_of_impossibility.md)
 
 - [Three tests of necessity — three-track research continuation, exact mechanisms and boundaries](../research/three_tests_of_necessity.md)
 
 ## Projects and campaigns
 
-- [Mathematical developments — November 2026](../MATHEMATICAL_DEVELOPMENTS.md)
-- [Structural Capacity Calculus — illustrated active research chapter](../scc.md)
-- [Distributed Update Geometry — full illustrated executive research exposition](../dug/index.md)
 
-- [CSM-001 — Categorical Statistical Mechanics (active programme)](../campaigns/CSM_001.md)
 
 - [Prime Information Transition Problem](../PRIME_INFORMATION_TRANSITION.md)
 - [ERDOS Open Triage](../campaigns/ERDOS_OPEN_TRIAGE.md)
@@ -64,7 +58,21 @@ These are supporting records, not necessarily current research instructions or c
 
 ## Research dispatches
 
-- [Research Dispatches](../dispatches/index.md)
 - [Dispatch 001 · From ordinary to derived solidity](../dispatches/001-derived-solidity.md)
 - [Derived mathematics for the perplexed](../dispatches/derived-mathematics-for-the-perplexed.md)
 - [Dispatch 001 · Evidence and verification](../dispatches/001-evidence.md)
+
+## Further reading and retained records
+
+- [Erdős Problem 3](../campaigns/GCL_ERDOS3.md)
+- [Geometric Mechanisms](../campaigns/VGSE_001_STATUS.md)
+- [Odd Zeta Values](../campaigns/OZ_001_STATUS.md)
+- [Figurate Diophantine Tuples](../campaigns/FIGURATE_PILOT_001.md)
+- [Reader's Primer](../pnp_above/primer.md)
+- [Technical Spine](../pnp_above/technical.md)
+- [Evidence and Status](../pnp_above/evidence.md)
+- [Research Preprint](../pnp_above/preprint.md)
+- [Prime Information](../PRIME_INFORMATION_GEOMETRY.md)
+- [FIGURATE Sources and Novelty](../campaigns/FIGURATE_SOURCES.md)
+- [FIGURATE Bounded Census](../campaigns/FIGURATE_CENSUS.md)
+- [FIGURATE Research Preprint](../campaigns/FIGURATE_PREPRINT.md)

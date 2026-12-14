@@ -2,7 +2,6 @@
 
 Detailed proofs, reproducibility studies, mathematical appendices and earlier illustrative examples supporting the featured results.
 
-[Return to Reference Library](../REFERENCE_LIBRARY.md).
 
 These are supporting records, not necessarily current research instructions or certified claims. Their original URLs and source qualifications are preserved.
 
@@ -38,3 +37,14 @@ These are supporting records, not necessarily current research instructions or c
 - [Erdős problem 562: finite Ramsey existence and lower bound](../erdos/proof-verification-0562.md)
 
 - [Erdős problem 561: conditional star-forest factor gate](../erdos/proof-verification-0561.md)
+
+## Further reading and retained records
+
+- [Figurate Results Explained](../campaigns/FIGURATE_RESULTS_EXPLAINED.md)
+- [Figurate Closure Status](../campaigns/FIGURATE_CLOSURE_RECONCILIATION.md)
+- [Verified Lean Proofs](../OPENAI_TEN_PROOFS_VERIFICATION.md)
+- [RH 2026 Claim · Verification Guide](../domains/riemann_hypothesis_2026_lean_announcement.md)
+- [Erdős 560 · Verification Status](../erdos/proof-verification-0560.md)
+- [Logarithmic GCD Result](../LOG_GCD_PUBLICATION.md)
+- [Poincaré Reconstruction](../POINCARE_RECONSTRUCTION_ARCHIVE.md)
+- [Proof-Checking Examples](../FIXTURE_LEDGER.md)

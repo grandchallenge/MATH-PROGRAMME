@@ -19,7 +19,7 @@ def main() -> int:
             """<!doctype html><html><body>
             <h1>Mathematics Programme</h1>
             <h2>What the programme is</h2>
-            <h2>How a claim moves</h2>
+            <h2>Foundations of inquiry</h2>
             <h2>Current frontier</h2>
             <h2>Where to go next</h2>
             <h2>Claim boundary</h2>
@@ -48,7 +48,7 @@ def main() -> int:
             """<!doctype html><html><body>
             <h1>Mathematics Programme</h1>
             <h2>What the programme is</h2>
-            <h2>How a claim moves</h2>
+            <h2>Foundations of inquiry</h2>
             <h2>Current frontier</h2>
             <h2>Where to go next</h2>
             <h2>Claim boundary</h2>
