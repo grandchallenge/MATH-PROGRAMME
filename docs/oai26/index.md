@@ -1,12 +1,12 @@
 # OpenAI Mathematics 2026 — documentary compendium
 
-<p class="page-deck">A source-linked guide to 376 mathematical problem families in OpenAI's 2026 collection. Read the questions, examine the original manuscripts, and distinguish what formal tools have replayed from what the mathematics actually establishes.</p>
+<p class="page-deck">A source-linked guide to 379 mathematical problem families in OpenAI's 2026 collection. Read the questions, examine the original manuscripts, and distinguish what formal tools have replayed from what the mathematics actually establishes.</p>
 
-[**Browse all 376 families**](https://grandchallenge.github.io/MATH-PROGRAMME/oai26/catalogue/)
+[**Browse all 379 families**](https://grandchallenge.github.io/MATH-PROGRAMME/oai26/catalogue/)
 
 ## What this collection contains
 
-The pinned [OpenAI mathematics source collection](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a) originally listed **372 numbered families** and **719 distinct manuscript PDF paths**. The [November 24 source revision](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6) listed **375 families and 730 current indexed manuscript paths**. A further superseded November 23 VP versus VNP manuscript is preserved in Family 379. All twelve new PDF blobs were matched against the complete preprint tree and hashed. The [December 4 release](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68) adds Family 381 and six exact-byte-matched manuscripts, bringing the current total to **376 families and 736 indexed manuscript paths**. The original 200-declaration verification corpus and its receipts remain bound to the earlier snapshot.
+The pinned [OpenAI mathematics source collection](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a) originally listed **372 numbered families** and **719 distinct manuscript PDF paths**. The [November 24 source revision](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6) listed **375 families and 730 current indexed manuscript paths**. A further superseded November 23 VP versus VNP manuscript is preserved in Family 379. All twelve new PDF blobs were matched against the complete preprint tree and hashed. The [December 4 release](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68) adds Family 381 and six exact-byte-matched manuscripts, bringing that edition to **376 families and 736 indexed manuscript paths**. The [December 12 release](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1) adds Families 382–384 and twelve byte-verified manuscripts, bringing the current index to **379 families and 748 manuscript paths**. Nine auxiliary figure PDFs are not counted as manuscripts. The original 200-declaration verification corpus and its receipts remain bound to the earlier snapshot.
 
 Every numbered family has a bibliographic reference page with links to its exact original manuscript paths. Some families also have longer six-section explanatory drafts; those remain visibly marked until editorially accepted. A catalogue entry is **not** an independently verified theorem.
 
@@ -21,8 +21,12 @@ Four distinctions matter:
 - **Proposition or semantic concordance:** the statement, assumptions, definitions and source edition must actually correspond, rather than merely sharing a title.
 - **Mathematical assessment and certification:** independent mathematical criticism and any subsequent MATHCERT process are separate gates.
 
-## Latest OpenAI releases: October 26 to December 4, 2026
+## Latest OpenAI releases: October 26 to December 12, 2026
 
+- [Family 382 — Transcendence](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/382/): eight manuscripts on arithmetic tensor geometry, periods, Schanuel, Mumford–Tate and odd zeta values, Leopoldt and Gross–Kuz’min, and p-adic transcendence.
+- [Family 383 — Diophantine problems](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/383/): abc, Vojta and strong Bombieri–Lang, and effective Zilber–Pink.
+- [Family 384 — Extended Riemann Hypothesis](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/384/): Dedekind zeta functions for every number field. External replay reports and outstanding challenges are discussed in [Mathematical Developments](../MATHEMATICAL_DEVELOPMENTS.md).
+- [December 12 source delta](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/DECEMBER_12_SOURCE_DELTA.json): exact manuscript identities, not new GCL verification.
 - [Family 381 — Exotic four-spheres and smooth Poincaré](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/381/): six publisher manuscripts and accompanying formal scope; indexed only, not independently replayed or certified by GCL. The smooth four-dimensional question is distinct from the solved Millennium problem in dimension three.
 - [Family 079 — Euclidean wave local smoothing](https://grandchallenge.github.io/MATH-PROGRAMME/oai26/families/079/): all dimensions, Kakeya and related Fourier estimates.
 - [Family 378 — ETH is false](https://grandchallenge.github.io/MATH-PROGRAMME/oai26/families/378/): deterministic subexponential exact counting, with a weaker formal time bound.

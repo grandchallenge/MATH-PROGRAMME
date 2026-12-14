@@ -9,7 +9,7 @@ from oai26_compendium import build, clean
 
 def on_pre_build(config, **kwargs):
     result = build()
-    if result["families"] != 376 or result["manuscript_paths"] != 736:
+    if result["families"] != 379 or result["manuscript_paths"] != 748:
         raise RuntimeError("OAI-26 catalogue build incomplete")
     print("OAI26_COMPENDIUM_BUILD " + str(result))
 

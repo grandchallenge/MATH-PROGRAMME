@@ -25,50 +25,64 @@ hide:
 
 <div class="home-research-grid">
 <article class="home-research-card">
-<p class="home-kicker">4 December · Four-dimensional topology</p>
-<h3>Exotic four-spheres</h3>
-<p class="home-research-status">Publisher source claim · GCL source intake only</p>
-<p>The release reports exotic smooth structures on the topological four-sphere, with related results on knots, Yamabe invariants and connected sums. The supplied Lean comparison challenge has not been replayed or mathematically accepted by GCL.</p>
-<p class="home-card-links"><a href="oai26/families/381/">Explore Family 381</a> · <a href="MATHEMATICAL_DEVELOPMENTS/#december-4-exotic-four-spheres">Read the analysis</a></p>
+<p class="home-kicker">12 December · Transcendence</p>
+<h3>Schanuel and arithmetic tensor geometry</h3>
+<p class="home-research-status">Selected external formal checks passed; closure replay incomplete</p>
+<p>Eight manuscripts connect tensor geometry, periods and exponential values, including claims on Schanuel, odd zeta values and p-adic transcendence. The wider manuscript claims still require semantic comparison.</p>
+<p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-12-arithmetic-tensor-geometry-and-transcendence">Read the analysis</a> · <a href="oai26/families/382/">Family 382</a></p>
 </article>
 <article class="home-research-card">
-<p class="home-kicker">20–21 November · Number theory</p>
-<h3>The Riemann Hypothesis</h3>
-<p class="home-research-status">External formal proof independently validated</p>
-<p>Alpöge's proof of the classical critical-line statement has passed independent statement comparisons and several proof checkers. Clay now lists RH as Active, not Solved. GCL is reconstructing the arithmetic mechanism for human understanding.</p>
-<p class="home-card-links"><a href="MILLENNIUM_PRIZE_STATUS/">Prize status</a> · <a href="domains/rh_a26_audit_explained/">GCL reconstruction</a> · <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">External verification</a></p>
+<p class="home-kicker">7–12 December · Diophantine geometry</p>
+<h3>abc, Vojta and Zilber–Pink</h3>
+<p class="home-research-status">External checks: mixed results</p>
+<p>Two announcements address the constraints on rational points and arithmetic heights. Three abc challenges passed; Vojta and Zilber–Pink have unresolved Comparator exceptions.</p>
+<p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-712-diophantine-geometry">Read the analysis</a> · <a href="oai26/families/383/">Family 383</a></p>
+</article>
+<article class="home-research-card">
+<p class="home-kicker">12 December · Analytic number theory</p>
+<h3>Beyond the Riemann Hypothesis</h3>
+<p class="home-research-status">MIT and Waterloo report passing formal checks</p>
+<p>The new Dedekind zeta theorem extends the critical-line assertion to every number field. Classical RH is included; Clay prize disposition is separate.</p>
+<p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-12-the-extended-riemann-hypothesis">Read the analysis</a> · <a href="oai26/families/384/">Family 384</a></p>
+</article>
+<article class="home-research-card">
+<p class="home-kicker">6 December · Algebraic geometry</p>
+<h3>Resolution of singularities</h3>
+<p class="home-research-status">External compilation reported; semantics separate</p>
+<p>Bhatt and Kollár report compiling approximately 4.5 million lines of anonymous Lean code on resolution and semistable reduction in positive and mixed characteristic.</p>
+<p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-6-resolution-of-singularities-and-semistable-reduction">Read the analysis</a> · <a href="https://www.math.ias.edu/~bhatt/resolutions/">Source announcement</a></p>
+</article>
+<article class="home-research-card">
+<p class="home-kicker">4 December · Four-dimensional topology</p>
+<h3>Exotic four-spheres</h3>
+<p class="home-research-status">Two externally checked formal developments</p>
+<p>OpenAI and Anthropic formal developments have subsequent independent checker reports. Their topological hypotheses require explicit comparison; the three-dimensional Millennium theorem is distinct.</p>
+<p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-4-exotic-four-spheres">Read the analysis</a> · <a href="oai26/families/381/">Family 381</a></p>
+</article>
+<article class="home-research-card">
+<p class="home-kicker">2 December · Operator theory</p>
+<h3>Invariant subspaces</h3>
+<p class="home-research-status">Publisher paper and Lean proof</p>
+<p>Anthropic reports a bounded operator on complex square-summable sequences with no nontrivial closed invariant subspace.</p>
+<p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-2-invariant-subspaces-and-class-groups">Read the analysis</a> · <a href="https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces">Source release</a></p>
+</article>
+<article class="home-research-card">
+<p class="home-kicker">2 December · Arithmetic statistics</p>
+<h3>Class-group torsion</h3>
+<p class="home-research-status">Publisher source claims</p>
+<p>Cogentic adds two papers about average 5-torsion and bounded second moments of 3-torsion in quadratic class groups.</p>
+<p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-2-invariant-subspaces-and-class-groups">Read the analysis</a> · <a href="https://github.com/google-research/google-research/tree/master/cogentic_research_papers">Source listing</a></p>
 </article>
 <article class="home-research-card">
 <p class="home-kicker">24 November · Algebraic complexity</p>
 <h3>A geometric cost of computation</h3>
-<p class="home-research-status">Matrix exponent and arithmetic hierarchy: bounded GCL Comparator acceptance</p>
-<p>Seven related manuscripts use tensor geometry to address matrix multiplication, Valiant's hierarchy, permanent and Hamiltonian cycle, Fourier and integer multiplication, and sunflowers. The square exponent 9/4, dual and rectangular declarations passed hardened replay; a separate split comparator accepted specified arithmetic hierarchy declarations on 10 December.</p>
-<p class="home-card-links"><a href="oai26/families/379/">Read the mathematical analysis</a> · <a href="https://github.com/grandchallenge/MATHFORGE/actions/runs/45584629927">Replay evidence</a></p>
-</article>
-<article class="home-research-card">
-<p class="home-kicker">25 November · Arithmetic and computation</p>
-<h3>Cogentic: factoring and the limits of communication</h3>
-<p class="home-research-status">Six papers source-locked; no Lean files in pinned release</p>
-<p>Reported advances in integer factoring, fixed-characteristic discrete logarithms, approximate Nash equilibria, log-rank communication complexity and dense graph reconstruction. The log-rank method exposes a crucial distinction between a relaxed matrix model and exact Boolean structure.</p>
-<p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#cogentic-arithmetic-communication-and-reconstruction">Read the analysis</a> · <a href="https://github.com/grandchallenge/MATHFORGE/pull/618">GCL method extraction</a></p>
-</article>
-<article class="home-research-card">
-<p class="home-kicker">24 November · Optimization</p>
-<h3>Optimization without walking the edges</h3>
-<p class="home-research-status">Source claims; selected publisher formalizations</p>
-<p>A strongly polynomial LP algorithm and a superpolynomial polytope-diameter construction are compatible: finding an optimum need not require traversing the edges of a feasible region.</p>
-<p class="home-card-links"><a href="oai26/families/380/">Explore both claims</a></p>
-</article>
-<article class="home-research-card">
-<p class="home-kicker">26 October · Complexity and analysis</p>
-<h3>Beyond exponential search and the geometry of waves</h3>
-<p class="home-research-status">Source claims; selected publisher formalizations</p>
-<p>Subexponential exact SAT counting challenges ETH, not P versus NP. Euclidean local smoothing claims extend to Kakeya and Fourier restriction in specified ranges.</p>
-<p class="home-card-links"><a href="oai26/families/378/">ETH</a> · <a href="oai26/families/079/">Local smoothing and Kakeya</a></p>
+<p class="home-research-status">Bounded GCL Comparator acceptance</p>
+<p>Tensor geometry underlies claims on arithmetic circuit complexity and matrix multiplication. Selected declarations passed GCL replay; general Boolean transfer remains open.</p>
+<p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#tensor-geometry-a-possible-new-language-of-lower-bounds">Read the analysis</a> · <a href="oai26/families/379/">Family 379</a></p>
 </article>
 </div>
 
-[Read the development dossier: the mathematical connections, verification scope and research consequences](MATHEMATICAL_DEVELOPMENTS.md).
+[Read the complete development dossier](MATHEMATICAL_DEVELOPMENTS.md) · [Millennium Prize Problems: status and evidence](MILLENNIUM_PRIZE_STATUS.md).
 
 ## Current frontier
 
@@ -120,7 +134,7 @@ Three selected GCL investigations. Each identifies an established or bounded fin
 <article class="home-research-card">
 <p class="home-kicker">Sources and formal evidence</p>
 <h3><a href="oai26/">OpenAI Mathematics 2026</a></h3>
-<p>376 problem families and 736 current indexed manuscript paths through the pinned 4 December release. Explore the papers, their formalization scope and the distinction between replay and mathematical acceptance.</p>
+<p>379 problem families and 748 current indexed manuscript paths through the pinned 12 December release. Explore the papers, their formalization scope and the distinction between replay and mathematical acceptance.</p>
 <p><a href="oai26/catalogue/">Browse the families</a></p>
 </article>
 </div>
