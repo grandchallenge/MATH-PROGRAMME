@@ -8,4 +8,4 @@ Canonical decoded source identity:
 
 `sha256:48e2d1f32b1cbf8349ddd3a0f5a807781c6e75b50a411fba8a8f8f038302508e`
 
-This packet is an admission artifact, not a mathematical review or publication-authority record. Until protected merge and protected readback occur, RC1 is composition-complete but not durably admitted. Independent mathematical review remains pending and publication authority is not granted.
+This packet is an admission artifact, not a mathematical review or publication-authority record. RC1 is durably admitted at protected merge `f9a017327a7df5b34e110fa00ce5e21e33742cd0` ([Gate 7A readback](https://github.com/grandchallenge/MATH-PROGRAMME/issues/877#issuecomment-5577503947)). On 14 December 2026 the original release-tree identity and reconstructed source archive SHA-256 were verified at protected base `8f7b31a5daa184f43f8f05b2675d3a70f05d1793`. The staging-time note in `CHECKSUMS.sha256` is historical; current status is in `RELEASE_RECORD.json`. Independent mathematical review remains pending and publication authority is not granted.
