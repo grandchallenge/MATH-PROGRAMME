@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "work_class": "substantive",
+  "effects": [
+    "material_result"
+  ],
+  "reviewer_system_id": "Codex",
+  "logical_pass_id": "REACH-UC340-REFEREE-01",
+  "role": "Referee",
+  "mode": "non_authoring_read_only",
+  "subject": {
+    "repository": "grandchallenge/MATH-PROGRAMME",
+    "commit": "87ffd3b09d6e6a3234033d95562d4cebe868e531",
+    "tree": "8557ca30747b16f817e58e123c1f2226bc9187b9",
+    "base_commit": "e8c8d99e85b17cfaa9514fe6cc4e1f12696bb6da",
+    "dependency_closure_sha256": "7293346ab073588b6c75f75917648659b5a80adbe9fd71dfa0f7501365b69c5a",
+    "material_evidence_sha256": "f6ae9c5283ba7a81ff195c2b693aa36f735c4ebc43f88cfbdd9e6b5df6f14816"
+  },
+  "criteria": [
+    "Exact physical factorization for correlated compact inputs, including self-pairs",
+    "All simultaneous collision cells, uniform error control, power counting and regrouping",
+    "Ordinary jets, represented coefficient families and liquid tensor descent through actual relations",
+    "Independent contact calculation, hostile controls and scope"
+  ],
+  "finding": "approved",
+  "evidence": [
+    "The only changed file is research/condensed-qft/EXT-015/COMPOSITION_WITH_UNDIFFERENTIATED_WICK_LINKS_UC340.md, blob 7f20be0449e01261cee519ee94df1dc992692d35. Both subject digests, all 53 parent path/blob pairs, the 43 mathematical bindings at lines 166–208 and both cross-repository pins matched. The local schema agrees with the pinned schema after CRLF normalization.",
+    "UC340 lines 9–22 and 44–59, UC337 lines 48–52 and 69–96. At fixed positive width, transposition puts every source derivative on smooth bridges, with gaussian localization against linear growth. Distinct slots permit independent regularizations even within a correlated vertex. The retained bridge leaves exactly one Gaussian and one cusp. Each internal retained edge supplies one power. Direct cycle losses add under grouping.",
+    "UC340 lines 63–100. Ordered gaps have unit Jacobian and each rescaled small gap adds one power. A single large gap forces the sign even on parallel edges or cycles. The first and last shifted bases bound x and the total unbounded gap length with at most linear loss in the relative variables. Schwartz weights absorb the small-box volume and Taylor factors. Input errors need no Taylor expansion.",
+    "Independent in-memory Windows PowerShell test with no producer code. Four bases, six links (output base, input base, output displacement, input displacement) given by (0,1,0,0), (1,0,-2,3), (2,0,0,-4), (3,1,0,1), (2,3,-3,2), (3,2,4,-2). L=43. All 24 orders, eight cells, three gap samples and inverse widths 1,2,8,32 gave 13,824 exact integer comparisons after scaling absolute differences by inverse width. All matched, including 4,896 small-only cases, 912 small-gap orientation reversals and 8,928 large-gap cases.",
+    "UC340 lines 104–132, UC307 lines 86–96, UC328 lines 55–73. The shift Lambda−g=V−c+w is a nonnegative integer. A continuation uses the hole once and fixes the grade shift. The common scalar graph at each grade factors coefficient extraction through the actual scalar image before currying. This handles relations on liquid tensors without assuming finite-rank generation. For derivatives along arbitrary pullbacks one may first test on the product of the original and new parameter patches, differentiate the original coordinate and then restrict to the pullback graph.",
+    "UC340 lines 136–154. Independently, the heat identity gives dP_e/de=e kappa_e. Therefore I'(e)=2e^2 integral F(es)P_1(s)kappa_1(s)ds. Evenness removes the linear Taylor term and the Gaussian convolution gives integral P_1 kappa_1=1/sqrt(pi). Integration from zero recovers 2F(0)e^3/(3sqrt(pi)) with error O(e^5). The two vanishing moments kill the quadratic bulk term, separated bumps preserve it and the self-pair gives e/sqrt(2pi) times the mass."
+  ],
+  "unresolved_obligations": [],
+  "reserved_authority_ref": null,
+  "authority_claims": {
+    "human_authorized": false,
+    "mathcert_certified": false
+  }
+}
