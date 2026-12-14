@@ -1,9 +1,12 @@
-# Reviewer start — Volume IV PROTOCOL RC1
+# Volume IV RC1 — Gate 8 independent mathematical review
 
-**The camera-ready review PDFs will be the primary reading surface. Source reconstruction and TeX compilation are optional, not review prerequisites.**
+**PROTOCOL: Computation as Communication.** Read the admitted fourteen-chapter work without compiling TeX. The PDFs are recovered exact-source reviewer renderings, not a new mathematical revision or a claim of byte-identical historical PDF output.
 
-This packet is staged pending recovery and preflight of the three exact-source reviewer renderings. Do not treat the older Gate-1 preview as this edition, solicit review from this incomplete packet, or claim reviewer-delivery readiness.
+- [Read the manuscript](assets/01_PROTOCOL_RC1.pdf)
+- [Read the solutions companion](assets/02_SOLUTIONS_COMPANION_RC1.pdf)
+- [Read the 42-plate folio](assets/03_PLATE_FOLIO_RC1.pdf)
+- [Download the complete reviewer bundle](assets/GCL_Type_Theory_Volume_IV_PROTOCOL_RC1_Reviewer_Bundle.zip)
+- [Start guide](REVIEWER_START_HERE.md) · [Review packet](GATE8_REVIEW_PACKET.md) · [Coverage matrix](THEOREM_REVIEW_MATRIX.json) · [Review record](REVIEW_RECORD_TEMPLATE.yaml)
+- [Exact source archive](assets/04_PROTOCOL_RC1_Source.zip) · [Asset identities](REVIEWER_ASSET_MANIFEST.json) · [Optional rebuild](BUILD.md)
 
-Read the manuscript, then the companion solutions and plate folio as needed; consult [the review packet](GATE8_REVIEW_PACKET.md) and [24-row matrix](THEOREM_REVIEW_MATRIX.json). Record the exact source identity, materials actually examined, independence/conflicts, results, limitations and final disposition in [the review record template](REVIEW_RECORD_TEMPLATE.yaml). The source archive identity and original admission are fixed in the review packet.
-
-The tracking issue is [#877](https://github.com/grandchallenge/MATH-PROGRAMME/issues/877). External review and publication authorization remain pending.
+The recovered build passed the canonical RC validator and all fourteen laboratories. These are reproducibility and delivery evidence, not independent mathematical review. The original admitted source archive remains unchanged. All 24 independent review dispositions are pending, and neither Gate 8 qualification nor Gate 9 publication authority is claimed. Tracking: [#877](https://github.com/grandchallenge/MATH-PROGRAMME/issues/877).
