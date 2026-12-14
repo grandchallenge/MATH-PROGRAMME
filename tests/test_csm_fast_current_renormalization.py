@@ -407,3 +407,19 @@ class FastCurrentTests(unittest.TestCase):
                 self.assertGreater(rhs,0)
         with self.assertRaises(ValueError):
             z.binary_relay((1,1))
+
+
+    def test_weighted_checkerboard_slice_and_support_transfer(self):
+        from fractions import Fraction as F
+        for weights in ((1,1), (1,2,4,8), (F(1,16),1,3,16,9)):
+            checked,gap=z.weighted_slice_coupling_oracle(weights)
+            self.assertGreater(checked,0)
+            self.assertGreaterEqual(gap,1+(len(weights)-2)*min(weights)/(min(weights)+max(weights)))
+        for A in (1,2,1024):
+            groups,nonconstant,steps,maxbits,changes,edges=z.checkerboard_reservoir_oracle(A)
+            self.assertGreater(groups,0)
+            self.assertGreater(nonconstant,0)
+            self.assertGreater(steps,0)
+            self.assertLessEqual(maxbits,6)
+            self.assertGreater(changes,0)
+            self.assertGreater(edges,0)
