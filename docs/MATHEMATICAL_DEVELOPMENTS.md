@@ -6,6 +6,8 @@
 
 ## December 12: arithmetic tensor geometry and transcendence
 
+[Read the dedicated mathematical exposition](oai26/arithmetic_tensor_geometry.md): from geometric tensor prices to arithmetic transport and the proposed transcendence mechanism.
+
 OpenAI released [twelve manuscripts in three families](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md#december-12-2026), dated principally 11 December. The common intellectual development is a proposed passage from the Euclidean geometry of tensors used in November's complexity papers to arithmetic tensor geometry, then to comparison laws for periods and exponential values. The new [Family 382](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/382/) includes eight papers, spanning adelic comparison, Hodge filtrations, monodromy, Schanuel, Mumford–Tate, odd zeta values, Leopoldt and Gross–Kuz’min, and p-adic Schanuel.
 
 Schanuel's conjecture asks whether rationally independent complex numbers and their exponentials together contain at least as many algebraically independent quantities as there are inputs. For example, the claimed result implies the algebraic independence of the circle constant and the base of the natural logarithm. The odd-zeta manuscript claims algebraic independence of the circle constant together with all positive odd zeta values beyond one. This would be a much stronger conclusion than irrationality of zeta at three.

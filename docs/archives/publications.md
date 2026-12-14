@@ -63,3 +63,5 @@ The illustrated web recreations are retained for provenance and rebuilding, not 
 - [The Music of the Primes (archived web edition)](../documentaries/riemann.md)
 - [The Element in Half the Worlds (archived web edition)](../documentaries/union_closed.md)
 - [Measure, Common Measure, and the Road to gcd (archived web edition)](../documentaries/euclid_book_vii_micro.md)
+
+- [From the geometry of information to the arithmetic of relations](../oai26/arithmetic_tensor_geometry.md) — source-pinned exposition and reproducible finite examples.

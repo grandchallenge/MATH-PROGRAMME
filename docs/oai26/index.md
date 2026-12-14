@@ -40,6 +40,7 @@ These explanations distinguish source claims, selected formalization scope and n
 Read these essays as a connected route into the mathematics, rather than a catalogue of claims.
 
 - [The geometry of the impossible](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/379/) — paths, trees, grids and the arithmetic hierarchy; five plates and two interactive experiments, backed by the exact hierarchy replay.
+- [From the geometry of information to the arithmetic of relations](arithmetic_tensor_geometry.md) — two-error stability, adelic deficits, simultaneous transport, periods and transcendence.
 - [The geometry of information](geometry_of_information.md) — why a common bit costs a mean width, why rank averages fail, and why naive two-party prices cannot measure charged Boolean acquisition. Source-audited theorem, local deductions, exact Wolfram exhibits and a restricted obstruction.
 - [Structural Capacity Calculus](../scc.md) — the research frontier: target-relative structural acquisition in unrestricted Boolean histories.
 

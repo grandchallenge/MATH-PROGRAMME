@@ -26,7 +26,7 @@ hide:
 <div class="home-research-grid">
 <article class="home-research-card">
 <p class="home-kicker">12 December · Transcendence</p>
-<h3>Schanuel and arithmetic tensor geometry</h3>
+<h3><a href="oai26/arithmetic_tensor_geometry/">Schanuel and arithmetic tensor geometry</a></h3>
 <p class="home-research-status">Selected external formal checks passed; closure replay incomplete</p>
 <p>Eight manuscripts connect tensor geometry, periods and exponential values, including claims on Schanuel, odd zeta values and p-adic transcendence. The wider manuscript claims still require semantic comparison.</p>
 <p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-12-arithmetic-tensor-geometry-and-transcendence">Read the analysis</a> · <a href="oai26/families/382/">Family 382</a></p>

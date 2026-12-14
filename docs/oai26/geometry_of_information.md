@@ -229,3 +229,7 @@ First rotate the projection, then reproduce the zero-increment segment and posit
 The local conditional geometric statements and the unconditional two-party obstruction are given by the proofs above. The pricing theorem itself remains imported and source-audited within the named sections; the full spectral-flat existence proof, Hilbert-space extension, and the proposed SCC transfer are distinct remaining obligations. Certification would require the appropriate independent review and exact formal endpoints, not another replay of the hierarchy theorem.
 
 **Further reading.** [The geometry of the impossible](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/379/) · [Structural Capacity Calculus](https://grandchallenge.ai/MATH-PROGRAMME/scc/) · [The Architecture of Impossibility](../research/architecture_of_impossibility.md). Research evidence and live questions remain in the [OAI-26 tracker](https://github.com/grandchallenge/MATH-PROGRAMME/issues/2850) and [SCC tracker](https://github.com/grandchallenge/MATHSOLVE/issues/1309). NO_CERTIFICATION.
+
+## December continuation
+
+[From the geometry of information to the arithmetic of relations](arithmetic_tensor_geometry.md) follows the proposed extension to simultaneous arithmetic approximation, adelic comparison and transcendence, with its evidence boundaries.
