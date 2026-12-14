@@ -991,3 +991,98 @@ $$
 for fixed positive probes. At every fixed A>=1024 the analogous conclusion retains h. These reductions concern the full material and do not assert a Markov process on the retained variables.
 
 The new bound establishes that disconnected isolated charges can realize their required compensations with no distance-growing activation barrier, and can equilibrate relative signs throughout almost-macroscopic reservoirs on a vanishing diffusive timescale in the bounded-energy/variance sense. It does not establish scale-sharp conductance on macroscopic blocks: for b proportional to n the factor (R+1)^2 does not vanish, nor should the conserved density itself be eliminated by a fast-relaxation estimate at that scale. More importantly, the estimate holds conditional on the support and other charge information. It does not establish the replacement of charge-support motion, nonisolated component totals, or transfer between reservoir totals by a single constitutive coefficient. To decide finite-rate memory, the next step must control the current that changes those retained data, rather than further count isolated signs. No fixed-A transport closure, quantitative physically accessible onset, novelty adjudication or independent certification is claimed.
+
+
+## 13. Support-changing two-reservoir transport by weighted checkerboard slices
+
+Internal analytical candidate. Section 12 admitted via #4336, merge 8ac5a4b6ebdc109dd29e7af58527329198fac7be; protected starting revision 4a0a75c7c0ee3fded5106992a99cac74e3b4b76a. Fix A>=1024 before n tends to infinity. The SPS enrichment is to retain one entire checkerboard class temporarily, rather than freeze the charge support. The complementary class then has an exact weighted binary-slice law. We obtain a physical two-reservoir comparison that includes support-changing reactions and relative charge transfers, not just isolated-sign compensation. The new conditional estimates do not yet constitute the constitutive law for the full charge field.
+
+### 13.1 Conditional weighted slice and a uniform comparison
+
+For either checkerboard color iota on the even torus, freeze all bits on the other color. There are no intralayer interactions between sites of the free color and no vertical Gibbs interaction. Conditional on the frozen bits and the total number of particles on the free color, the free physical bits have law proportional to
+
+$$
+\prod_{j=1}^{N} w_j^{x_j}\ \mathbf1_{\{\sum_j x_j=k\}},
+\qquad A^{-4}\le w_j\le A^4.
+$$
+
+Here w_j is A raised to the difference in aligned neighbor bonds for bit values one and zero. The same formula applies on any selected region of the free color when its exterior bits are fixed. The particle count k fixes the total charge on the selected cells but does not fix their support, number of charged cells, or neutral states.
+
+Consider a comparison chain on the k-slice that at rate one for each unordered pair of distinct indices refreshes their occupations conditional on their sum. For active pairs the probability to transfer from occupied j to empty l is w_l/(w_j+w_l). Let r=(1+A^8)^(-1). This chain has spectral gap at least Nr in microscopic time, uniformly in the weight vector and k (singleton sectors require no gap).
+
+Proof: for two configurations at exchange distance one, let a,b be the two discrepant indices. Match pair clocks by the permutation interchanging a,b. Common pairs outside a,b update identically. For a common empty index j, match the possible transfers from a to j and from b to j; for a common occupied index j, match transfers from j into the respective vacant discrepant index. The other matched pair clocks are inactive in both chains. At each of the N-2 active matched clocks use the same uniform random number to decide the two transfers, so both succeed with probability at least r, making the configurations coincide. A single success leaves distance one. For the pair a,b couple its conditional heat baths identically, yielding equality at rate one. The instantaneous coupling of adjacent states therefore never increases distance and coalesces at rate at least 1+(N-2)r. To infer the gap directly, take a nonconstant eigenfunction of the positive generator, and select adjacent states whose signed difference equals its maximum absolute adjacent difference d>0. Each coupled jump leaves the difference at most d, or zero at coalescence. The eigenvalue equation for this difference gives eigenvalue times d at least [1+(N-2)r]d. All nonconstant eigenfunctions are covered since the slice graph is connected, and 1+(N-2)r>=Nr. Reversibility with the displayed weighted law follows by the pair heat bath. Consequently
+
+$$
+\mathrm{Var}(f)\le\frac{1}{2Nr}\sum_{j<l}\mathbb E[(f(T_{jl}X)-f(X))^2].
+$$
+
+T_jl is an ordinary bit transposition. We used the upper bound one on the active comparison rates. In contrast to Section 12.4 this slice can move individual bits between cells and between layers. No isolated charge assumption, reservoir density lower bound or contour rarity is used here.
+
+### 13.2 Physical realizations of cross-layer transfers
+
+For two physical bits on distinct free cells a,b in the same layer, Section 12.1 gives a relay along a Manhattan path between them. Equal bits require no move. For different layers, use the conjugation identity: first interchange the two bits at cell b by a physical rung; then relay the endpoint transposition in the layer of a; finally interchange the two bits at b by a rung again. As a permutation this exchanges exactly the requested bits and restores every other bit, including the other bit at b. All operations preserve the full count, and an inactive exchange is omitted. If a=b use a single rung. For path length l there are at most l+2 active exchanges, and at most six bits differ from the initial configuration throughout: at most two from the first rung and four from the relay. The Gibbs comparison factor is at most A^24, as in Section 12.2. Each elementary active exchange has heat-bath probability at least r. Before a rung step the current state is a fixed permutation of the initial state, so reconstruction has no ambiguity. Before a relay step the initial state is recovered from the current state, the direction and p,r indices of Section 12.1 (where r in that section denotes an index, not the rate bound), and the fixed first rung permutation if present.
+
+Define G_iota(R) by requiring that every cyclic straight interval of R cells contains among its frozen-color sites both bit values in each of the two layers. This condition is measurable in the frozen data. For the unconditioned physical two-layer product, finite energy gives probability at least c=(1+A^4)^(-1) of each value at a bit given all other bits. Iteration over the at least floor(R/2) frozen sites of an interval, a union bound over intervals, layers and values, and the canonical collision division of WP57 yield
+
+$$
+\pi_n(G_\iota(R)^c)\le C_A n^3\exp[-c\lfloor R/2\rfloor].
+$$
+
+The optional first rung only modifies the free endpoint b and hence never changes any anchor. On G_iota(R) the initial word for the relay has runs of identical bits of length at most 2R (the path has at most one turn). Its reconstruction indices have at most (2R+2)^2 possibilities per orientation at each path edge. As in Section 12.3 we restrict the initial configuration only; no condition is imposed on intermediate states. The path comparison, including the two possible endpoint rung steps, gives
+
+$$
+\mathbb E[\mathbf1_{G_\iota(R)}(f(T_{jl}X)-f(X))^2]
+\le C_A(l+2)(R+1)^2
+\sum_{e\in\mathcal P(j,l)}\mathbb E[c_e(\Delta_e f)^2].
+$$
+
+In this formula the path length l in the prefactor is the number of cell edges, independent of the bit-index notation. The set of physical bonds in the sum consists of the path in the layer of j and, for different layers, the rung at the destination cell. The bound uses telescoping Cauchy-Schwarz, the injective reconstruction just proved and the rate lower bound; at the destination rung count both possible visits. It also covers a same-cell transposition. Constants absorb the two orientations, two rung visits and the fixed A^24/r. No instantaneous rate of a fictitious distant exchange is asserted for the physical process.
+
+### 13.3 One- and two-reservoir comparisons
+
+Partition each cyclic coordinate into intervals of lengths between b and 2b, as in Section 12.4, with 2<=b<=n/8. A box U will be either a single block or the union of two adjacent blocks. These are rectangles of side lengths between b and 4b in periodic coordinates; choose a lift for paths within each rectangle. Write F_iota,U for the information consisting of every physical bit outside the free-color sites of U and the total number of particles in those free sites. Let K_iota,U denote conditional expectation onto this information. This retains the full total charge in U but not the separate totals on its constituent blocks, nor the local charge support on its free color.
+
+The number N of free physical bits in U is at least b^2-1. Apply the weighted-slice inequality to its conditional law. Integrate over the anchor event (which is retained by this projection). Compare each transposition by the relay estimate. Use a deterministic horizontal-then-vertical path for an ordered pair of endpoint cells, so length is at most 8b. Each cell edge in U occurs in O(b^3) of these ordered paths: one endpoint's row or column is fixed and at most three coordinates vary. Each rung can be used in O(b^2) paths, since its destination cell is fixed. Including the two layer labels at each endpoint changes these counts by at most a factor four. The factor 1/N of the slice inequality and these path counts give
+
+$$
+\mathbb E[\mathbf1_{G_\iota(R)}\mathrm{Var}(f\mid F_{\iota,U})]
+\le C_A b^2(R+1)^2
+\sum_{e\ \mathrm{inside}\ U}\mathbb E[c_e(\Delta_e f)^2].
+$$
+
+The sum includes physical rungs. On the bad event, retained measurability bounds the integrated conditional variance by E[1_bad f^2], at most the fourth norm squared times the square root of its probability. Adjacent-box unions in the partition overlap with bounded multiplicity: each block belongs to at most four adjacent pairs. Therefore with the full diffusive Dirichlet form,
+
+$$
+\boxed{
+\sum_{B\sim B'}\|(1-K_{\iota,B\cup B'})f\|^2
+\le C_A\frac{b^2(R+1)^2}{n^2}\langle f,Lf\rangle
++C(n/b)^2\|f\|_4^2\sqrt{\pi_n(G_\iota(R)^c)}.
+}
+$$
+
+The sum is over unordered adjacent block pairs. The same estimate holds with single blocks in place of pairs. For a single color, given its frozen complement and each block's free count, the conditional laws on different blocks are independent. Tensorization of the single-box estimate proves the corresponding bound for the squared error of the joint one-color projection, without requiring that adjacent-box projections commute.
+
+Take R=ceil(24 c^(-1) log n), b=floor(n/(log n)^2), for all sufficiently large n at fixed A. The bad probability is O_A(n^(-9)), and the energy coefficient is O_A((log n)^(-2)); the block count is O((log n)^4). The total error on the right tends to zero for bounded diffusive energy and fourth moment. More generally b=floor(n/(log n)^(1+alpha)) for any fixed alpha>0 gives an energy coefficient O_A((log n)^(-2alpha)). These are asymptotic existence scales, not practical onset estimates; the constant in R can be extremely large.
+
+This is a two-reservoir transport estimate rather than just independent sign compensation. It changes the charge support on the free checkerboard, including creating and annihilating charged cells and transferring their net charge between neighboring reservoirs. For example a bit transferred from a neutral cell to another neutral cell changes their charges to -1,+1; the conjugated relay realizes this by physical moves even when the two bits lie in different layers. The comparison does not freeze the intervening material along a path; it restores it only at the endpoint. It preserves the combined reservoir count, not each separate count.
+
+### 13.4 Exact conditional thermodynamic force and the remaining transport problem
+
+For two adjacent boxes, conditional on their exterior and frozen bits, let
+
+$$
+Z_B(j)=[t^j]\prod_{a\in B\ {\rm free}}(1+w_a t)
+$$
+
+where the product is over physical bits. Conditional on the combined free count k, the split count j has probability proportional to Z_B(j) Z_B'(k-j), where the prime on the block name denotes the neighboring block, not a derivative. These coefficient sequences are strictly positive on their feasible ranges. For the comparison complete-graph exchange process in the union, define the cross-box transition rates on the split count by conditional averaging of its actual pair heat-bath rates at each j. Call the rates u(j) for j to j+1 and d(j+1) for the reverse transfer. They obey exactly
+
+$$
+\frac{u(j)}{d(j+1)}
+=\frac{Z_B(j+1)Z_{B'}(k-j-1)}{Z_B(j)Z_{B'}(k-j)}
+$$
+
+on every feasible neighboring pair, by detailed balance. This identifies the discrete chemical-potential difference for the comparison transfer. Moreover u(j) is at least r times the number of occupied bits in B' times the number of vacant bits in B, since these counts are fixed on the split sector. Analogously the reverse rate is bounded below by r times the corresponding reverse count product. These are explicit conditional conductances of the comparison chain; the physical energy controls this chain through Section 13.3. We have not identified these rates with the actual averaged physical interface flux or asserted that the physical dynamics is Markov on the split count.
+
+The two-reservoir estimate applies uniformly to the full physical density semigroup orbit and normalized resolvent correction g_n(z) of Section 11.5 for z in a fixed compact positive interval. Their bounded energy and fourth moment are already established. Thus each such predictor is asymptotically insensitive, in aggregate squared conditional variance over adjacent pairs, to all support/sign/neutral rearrangements on either single checkerboard color of each adjacent union at fixed combined free count. This is a constraint on possible collective memory witnesses, now covering changes of support and exchanges of reservoir counts, not just isolated signs. It holds throughout A>=1024 and does not require Section 10's stronger neutral threshold.
+
+The projections for the two complementary colors do not in general commute. The weighted law is a product only conditional on the frozen color, and even after fixing the full combined reservoir charge the two sets of frozen bits can carry shared information. Separate vanishing conditional errors do not imply vanishing error for their intersection uniformly in n. Also the diffusive constitutive coefficient requires an energy-controlled constitutive replacement, not just the conditional variance estimates for the predictor. At macroscopic b the comparison has a logarithmic loss, and the retained block charge itself must not be discarded by an instantaneous mixing assumption. The next concrete obligation is a quantitative overlap comparison on the two colors, restricted to the phase-even charge sector, or a direct two-color constitutive replacement for the actual interface current with no such assumption. No complete collective transport decision, independent certification, or identification of the physical coefficient is claimed.
