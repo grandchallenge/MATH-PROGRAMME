@@ -1349,6 +1349,41 @@ Next priority is variance reduction for the separated-time residual, not an expe
 **Trust quartet:** exact Gaussian and mixing algebra; all nine source/data digests and 144 observations checked, 128 rational mixing controls, two Gaussian parity controls and two byte-identical replay observations; actual stationary resolved continuum correlation and dense-domain coercivity open; independent verification required.
 
 
+## Conditional temporal-slab variance reduction (December 14, 2026)
+
+!!! info "Result status: exact variance identity and exploratory estimator benchmark"
+    **Proved:** conditional factorization and variance decomposition for two disjoint Wilson temporal regions with fixed boundary spatial links. **Measured:** a cost-variance improvement over all-origin direct sampling at one finite cutoff. **Not established:** equilibrated stationary orientation correlation, continuum normalization, mass gap or independent certification. [Protected implementation, derivation and raw records](https://github.com/grandchallenge/MATHSOLVE/blob/dcd55fa6de37ee3c40088585b51a0e468589bb01/work_packages/YM_D003_WILSON_CONDITIONAL_SLAB_VARIANCE.md).
+
+Fix spatial links on two boundary slices of the periodic time circle. Each remaining temporal link belongs to the region beginning at its time coordinate. No plaquette contains variable links from both regions, so the conditional Wilson measure factors. Spatial-only flowed observables in the two interiors remain separate. Let $R=Z-z_0-b(S-h_0)$ use the fixed subtraction coefficient and centers of the preceding coarse pilot. For spatial residual vectors $A,B$ at the insertion times and their conditional means $\alpha,\gamma$, the spatial average of the product has expectation equal to the boundary expectation of $n^{-1}\alpha^\top\gamma$, where $n$ counts spatial sites. A connected estimate also subtracts the squared true residual mean.
+
+If the outer sample is at equilibrium, its conditional interiors are independent and stationary. Initialize the two restricted inner chains from these interiors with independent random streams. Every inner step preserves the conditional law. For their sample means $a_m,b_m$ and conditional covariance matrices $C_A(m),C_B(m)$, the exact conditional variance of the product estimator is
+
+$$
+\mathrm{Var}(n^{-1}a_m^\top b_m\mid\mathcal B)
+=n^{-2}\left[
+\gamma^\top C_A(m)\gamma+
+\alpha^\top C_B(m)\alpha+
+\mathrm{tr}(C_A(m)C_B(m))
+\right].
+$$
+
+The total variance adds the boundary floor $\mathrm{Var}(n^{-1}\alpha^\top\gamma)$. No independent spatial sites or inner Markov steps are assumed. For independent inner draws only, the variance has the form $F+A_0/m+B_0/m^2$. The product-noise contribution can therefore decrease quadratically until the boundary fluctuations dominate. With correlated inner draws use actual covariance matrices of the means. This explains why allocating compute to conditional averages can help; cost-optimal allocation still needs measurement.
+
+The frozen pilot uses the coarse $8^4$ lattice, beta 2.7, spatial flow time 0.5, four cold/hot starts, 240 burn sweeps, and 64 outer observations per chain separated by five sweeps. The residual centers and coefficient are taken from the prior experiment. The two interior chains sample up to 16 conditional sweeps each. The primary run records nested prefixes. Boundary preservation, mask separation, energy-preserving overrelaxation and single-slice flow equivalence pass. A stronger comparator subsequently replays the identical 256 outer action records, but averages direct products over all eight time origins. It is not an independent data set.
+
+| Inner depth | Elapsed seconds per outer record | Residual product SD | Efficiency gain over all-origin direct, block 8 |
+| --- | --- | --- | --- |
+| Direct all-origin | 0.0693 | 6.942e-8 | 1.00 |
+| 4 | 0.1546 | 4.646e-8 | 0.60 |
+| 8 | 0.2477 | 2.320e-8 | 1.76 |
+| 16 | 0.4349 | 1.254e-8 | 4.55 |
+
+At depth 16 the marginal variance reduction is about 31 times. Including measurement cost, the efficiency gain is 2.23 to 4.88 times depending on block length. This is descriptive, host-dependent elapsed-time evidence, excluding startup burn, not a guaranteed speedup. The depth-16 connected plug-in estimate is 1.861e-9; one of four chain means is negative, and the between-chain descriptive standard error is 1.193e-9. Neither a positive physical correlation nor a mass can be asserted. Equilibration and finite-period control remain unresolved. The estimator is an exploratory resource-saving improvement, not an infrared theorem.
+
+Next use an independent depth/allocation test, including the boundary variance floor and longer time period, before refining the lattice. Validate actual physical correlation and normalization rather than treating the pilot efficiency as a mass-gap result.
+
+**Trust quartet:** exact conditional variance algebra; 12 embedded digests, 64 rational covariance checks, 256 paired outer observations and two exact primary replay records excluding timing columns; actual stationary continuum correlation, dense-domain coercivity and phase bridge open; independent verification required.
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane has an actual periodic separated-time orientation pilot but its scalar-mixing residual is unresolved. Prioritize validated conditional temporal-slab variance reduction, physical scale matching, longer-period control and normalization before any mass fit. The stationary continuum correlation, dense physical contraction and phase correspondence remain open.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane has an implemented conditional slab variance-reduction estimator with an exploratory cost advantage, but the scalar-mixing residual remains unresolved. Prioritize independent depth/allocation tests, boundary variance and longer-period control before continuum refinement or mass fits. Phase correspondence and full dense-domain contraction remain open.
