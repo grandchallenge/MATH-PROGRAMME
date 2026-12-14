@@ -1077,13 +1077,14 @@ def binary_relay_oracle(max_length=10):
     return count,maximum
 
 
-def distant_charge_relay_oracle(A):
+def distant_charge_relay_oracle(A,cells=(0,1,3)):
     """Exact finite physical path comparison on opposite corners of 2x2.
 
     Two layers, fixed halo, actual conservative heat-bath rates.
     """
     sites,states,pi,rates=finite_conditional_block(A,2,4,lambda r,c,l:(r+c+l)%2)
-    cells=(0,1,3)
+    if len(cells)<2 or len(set(cells))!=len(cells) or any(i not in range(4) for i in cells) or any(sum(abs(a-b) for a,b in zip(divmod(i,2),divmod(j,2)))!=1 for i,j in zip(cells,cells[1:])):
+        raise ValueError("simple physical cell path required")
     def flip_edge(x,i,j,layer):
         return x ^ (1<<(2*i+layer)) ^ (1<<(2*j+layer))
     def word(x,path,layer):
