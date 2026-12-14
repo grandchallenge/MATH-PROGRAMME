@@ -881,3 +881,113 @@ The second replica automatically satisfies the same charge constraint. If the co
 This is the precise structural difference from the neutral-state descent: geometric disconnectedness does not imply independent component transformations. The allowed exchanges form a weighted balance slice of the component-label cube, rather than the full product cube. A physical implementation of a simultaneous compensating flip between distant components must transport conserved charge, and its conductance is not controlled by the local two-exchange polarization paths. The remaining collective target is to bound those compensating transfers, including support changes, splitting and merging of clusters, in the full physical generator. The net charge is the necessary jointly conserved information; neither a local-gap argument nor a product-orbit variance argument can simply discard it. The example does not establish slow propagation; it identifies exactly where a new transport estimate is required.
 
 No scalar autonomous density law, arbitrary charge-cluster Markov closure, fixed-A memory decision or independent certification is claimed. The stronger ordering threshold for joint neutral elimination has not been improved. The present advance proves a uniform physical polarization replacement on the entire original ordered range, a probe-independent energy comparison, and a charge-cluster localization of the remaining memory witness in the stronger regime.
+
+
+## 12. Compensating charge transport: bounded-disturbance relays and mesoscopic reservoirs
+
+Internal analytical candidate. Protected starting revision 88e1841cc97faf6ef5c5c9d73884b17f6dbdb98f. Section 11 admitted by #4319, merge 2aebdfa570c726a06ae2c806baf92782d211884e. All limits below fix A>=1024 first. SPS instrument: replace a distant compensating transformation by a relay that transports a discrepancy while restoring the intervening material. A bounded physical energy barrier, by itself, does not establish conductance; the proof also controls the multiplicity of the relay encoding. The resulting estimate eliminates the relative signs of isolated charges within almost-macroscopic blocks, conditional on their block net charges and the remaining data. It does not decide transport between the blocks.
+
+### 12.1 Binary relay lemma
+
+Consider a simple nearest-neighbor cell path with vertices indexed 0 through l, with distinct endpoint bits in one physical layer. Orient the path so the initial bit at 0 is 1 and that at l is 0. List all initial zero positions in increasing order, ending at l. Start with p=0. For each next zero position r, apply adjacent exchanges in the order r-1,r-2,...,p, where index j exchanges vertices j and j+1. Set p=r and continue.
+
+At the beginning of a segment, the current word agrees with the original word except that the endpoint 0 and the previously reached zero p have interchanged their bits (no change if p=0). The segment moves a vacancy left through an interval of ones and finally transfers the excess from p to r. Each step is an active exchange 10 to 01. Thus each path edge is used exactly once, the final word interchanges just its endpoint bits, and all intermediate words differ from the original at at most four sites. More explicitly, immediately before processing j in [p,r-1], the disagreement set with the original word is the symmetric difference of the pairs {0,p} and {r,j+1}, treating a coincident pair as empty. This proves the assertion also at the segment boundaries. Equal endpoints require no operation.
+
+In particular the map from an original word to its intermediate word, at a fixed directed edge and fixed indices p,r, is injective: invert the indicated bit flips. It is important to retain this encoding; bounded disturbance alone does not bound the number of paths through a physical transition.
+
+### 12.2 Physical compensating exchange of distant opposite charges
+
+Use the binary relay first in the upper layer, then in the lower layer, between two cells a,b with opposite charges. Both layers initially have the same endpoint bits, so their relay orientation agrees. The endpoint configuration has the two whole cell states interchanged, all other bits restored, and the neutral field unchanged. Every intermediate state is in the actual physical count sector. There are exactly 2l active exchanges. At any stage at most six physical bits differ from the initial configuration (two from the completed upper relay and at most four in the lower relay). Consequently the initial-to-intermediate equilibrium weight ratio is at most A^24, since each changed bit meets at most four intralayer bonds. The actual heat-bath exchange rate is at least 1/(1+A^6).
+
+For any fixed simple cell path of length l, let T_ab be the interchange of the two whole endpoint cell states. At a fixed path edge, layer and orientation, the initial configuration is determined by the intermediate configuration and p,r, by Section 12.1 and the known completed upper interchange in the lower stage. Thus the multiplicity is at most 2(l+1)^2 including both orientations. Telescoping Cauchy-Schwarz and this injection give, for every real f,
+
+$$
+\mathbb E[\mathbf1_{\{q_aq_b=-1\}}(f(T_{ab}X)-f(X))^2]
+\le 4l(l+1)^2 A^{24}(1+A^6)
+\sum_{e\in\mathrm{path},\,s=1,2}\mathbb E[c_{e,s}(\Delta_{e,s}f)^2].
+$$
+
+The terms on the right are physical rates and physical exchanges in the full equilibrium, not a new effective dynamics. In particular the energy factor is independent of separation. This comparison by itself has a cubic path-length overhead; it is not a sharp diffusive moving-particle bound.
+
+### 12.3 Equilibrium anchors reduce relay congestion
+
+Fix R and define G_R to be the event that every cyclic straight interval of R cells in either coordinate direction contains a neutral cell with h=+1 and a neutral cell with h=-1. Take R<=n. The event depends only on the full neutral field h and is invariant under exchanges of the signs of charged endpoints. On this event every straight segment of R cells contains both bit values in both physical layers.
+
+Let c=(1+A^4)^(-1). In the unconditioned physical product of the two Ising layers each physical bit, conditional on all other bits, has each value with probability at least c. Specifying any two bits at one cell therefore has conditional probability at least c^2 given the rest of the cells. Sequential conditioning along an interval bounds the probability of missing a specified neutral orientation by (1-c^2)^R. A union bound over the two orientations and the 2n^2 cyclic intervals, followed by division by the count-collision probability (at least c_A/n by WP57), gives
+
+$$
+\pi_n(G_R^c)\le C_A n^3 e^{-c^2 R}.
+$$
+
+This proof is in the unconditioned product before count conditioning; it does not assume uniform canonical single-cell conditional probabilities.
+
+For a Manhattan path with one turn and no repeated vertices, on G_R a run of identical initial bits in either layer has length at most 2R (split the run at the turn). For every relay segment above, r-p<=2R+1. Thus the p,r possibilities at a fixed edge are bounded by (2R+2)^2. Restricting only the initial configurations to G_R, and using the same injection into unrestricted physical intermediate states, improves the preceding estimate to
+
+$$
+\mathbb E[\mathbf1_{G_R}\mathbf1_{\{q_aq_b=-1\}}(f(T_{ab}X)-f(X))^2]
+\le 4l(2R+2)^2 A^{24}(1+A^6)
+\sum_{e\in\mathrm{path},\,s=1,2}\mathbb E[c_{e,s}(\Delta_{e,s}f)^2].
+$$
+
+The upper relay changes only upper-layer bits, so the original lower-layer anchor pattern remains valid at the beginning of the lower relay. No anchor condition is imposed on intermediate states. This is the equilibrium-weighted congestion improvement: the path length still appears through Cauchy-Schwarz, but its possible reconstruction indices are controlled by R rather than by the full separation.
+
+### 12.4 Isolated charge reservoirs
+
+Partition the torus into disjoint rectangles with both side lengths between b and 2b, for b<=n/2. For example partition each cyclic coordinate into floor(n/b) intervals, distributing the remainder among them. Let I_B be the charged cells in block B whose four neighbors are neutral (global singleton charge components). Their positions are determined by charge support S. Let M_B=|I_B|, and retain their signed net charge J_B=sum_{i in I_B} q_i. Define information H_iso to consist of S, h, every nonisolated charge sign, and all J_B. Let K_iso be its conditional expectation.
+
+By the exact conditional factorization in Section 11.1, given H_iso the signs on I_B are independent between blocks, and in each block are uniform on the binary slice with that prescribed sign sum. This holds even if an isolated site is near a block boundary because it has no charge interaction edges anywhere. It does not assume an independently sampled charge support.
+
+For a uniform binary slice on M sites (M>=1), the following elementary complete-graph inequality suffices:
+
+$$
+\mathrm{Var}(F)\le M^{-1}\sum_{i<j}\mathbb E[(F\circ T_{ij}-F)^2].
+$$
+
+Here T_ij exchanges two bits. For M=1 or a constant-count singleton sector the variance is zero. For induction average the conditional variance decomposition over a uniformly chosen site i. The conditional variance contribution, using the (M-1)-site inequality, is bounded by (M-2)/(M(M-1)) times the full pair sum. If the fraction of ones is p=k/M with 0<k<M, couple the two conditional laws at i by taking a uniform configuration with bit i equal to one and swapping i with a uniformly chosen zero. The result is uniform conditional on bit i equal to zero, by counting preimages. Jensen gives the variance of the two conditional means bounded by p(1-p) times the coupled squared difference, or (1/(2M)) times the sum of the unconditional squared swap differences over partners j. The factor one half follows by exchange symmetry of the uniform law. Averaging over i bounds this second contribution by 1/M^2 times the full pair sum. The sum of the two coefficients is at most 1/M. This proves the claimed inequality, without a spectral-gap assumption.
+
+We also need a lower bound on M_B holding simultaneously in all blocks with high equilibrium probability. In the interior of each block choose disjoint crosses of five cells, centered on sites spaced three apart in each coordinate. For all sufficiently large b the number N_B of crosses is at least b^2/100. Prescribe on a cross one positively charged central cell and neutral h=+1 on all four neighbors. Under the unconditioned product, every such event has conditional probability at least p_A=c^10 given all exterior bits, by finite energy applied to its ten specified physical bits. The success indicators need not be independent: iterating the conditional exponential-moment bound gives
+
+$$
+\Pr\left(\sum_{j=1}^{N_B}Y_j<p_A N_B/2\right)
+\le e^{-p_A N_B/8}.
+$$
+
+Indeed use Markov on the exponential with parameter -1, and 1-e^(-1)-1/2>1/8. Each success certifies a distinct isolated charged cell. Applying the canonical count division and the union bound over blocks gives
+
+$$
+\pi_n(G_{\rm res}^c)\le C_A n^3\exp(-p_A b^2/800),\qquad
+G_{\rm res}=\{\text{all }M_B\ge p_A b^2/200\}.
+$$
+
+Both G_res and G_R are H_iso measurable. These extraordinarily conservative finite-energy constants suffice asymptotically at each fixed A; they are not useful onset estimates for practical sample sizes.
+
+### 12.5 Mesoscopic compensation theorem
+
+Write G=G_R intersect G_res and delta=pi_n(G^c). On G, apply the slice inequality and tensorize over blocks conditionally on H_iso. Only opposite-charge endpoint swaps matter. For an ordered pair of cells in a block, route horizontally in the start row and then vertically in the destination column. Choose an arbitrary deterministic ordering of endpoints for unordered pairs. Paths stay in the block, have length <=4b, and any fixed horizontal or vertical edge occurs in at most (2b)^3 of these paths: for a horizontal edge the start row is fixed and the two columns and destination row vary, and the vertical case has fixed destination column. This counts all ordered cell pairs, hence bounds the restricted pairs as well.
+
+Integrate the conditional variance inequality on G, use M_B>=p_A b^2/200, drop the reservoir and isolated-endpoint restrictions after applying the relay comparison, and sum over disjoint blocks. On G^c the integrated conditional variance is at most E[1_{G^c}f^2] because G is retained. The full physical Dirichlet energy is n^2/2 times the sum of rate-weighted squared physical jumps, including rungs. We conclude that for all real f,
+
+$$
+\boxed{
+\|(1-K_{\rm iso})f\|^2
+\le C_A\frac{b^2(R+1)^2}{n^2}\langle f,Lf\rangle
++\|f\|_4^2\sqrt{\delta},
+}
+$$
+
+where delta is bounded by the sum of the two preceding exceptional probabilities. The constant is independent of n,b,R at fixed A. This controls compensating rearrangements between disconnected singleton components using actual physical exchanges that may transiently change charge support and neutral signs. It is not a restriction of the full material to configurations with isolated defects only.
+
+Take R_n=ceil((log n)^2) and b_n=floor(n/(log n)^3) for sufficiently large n. Then R_n<=n, b_n grows, and delta decays faster than every inverse power of n. The energy coefficient is O_A((log n)^(-2)). Thus every bounded-energy, bounded-fourth-moment family has vanishing discarded variance, and in particular the actual density semigroup orbit and each compact-positive-probe normalized resolvent correction have this property, uniformly over the indicated times or probes. The block count is O((log n)^6), although the remaining support and nonisolated signs are still extensive. The initial signs of isolated charges within each block, even when separated by distances of order n/(log n)^3, need not be retained individually for this prediction.
+
+### 12.6 Compatibility and remaining material boundary
+
+Combine K_iso with Section 11's polarization projection retaining S,h, all component net charges and exact signs in larger components. They commute: conditional on S,h, the nonisolated component signs given their totals are independent of isolated signs given their block totals. Their joint projection retains S,h, nonisolated component totals, larger nonisolated component signs, and isolated block totals. At the stronger fixed A>=2^320, K_q also commutes with both, by the neutral/charge conditional factorization. Let P_res be the joint projection without h in this stronger regime. The squared error for commuting projections is at most the sum of their squared errors. Applying the estimates to g_n(z) of Section 11.5 gives
+
+$$
+D_n(z_2)-D_n(z_1)
+=\int_{z_1}^{z_2}\|P_{\rm res}g_n(z)\|^2\,dz+o(1)
+$$
+
+for fixed positive probes. At every fixed A>=1024 the analogous conclusion retains h. These reductions concern the full material and do not assert a Markov process on the retained variables.
+
+The new bound establishes that disconnected isolated charges can realize their required compensations with no distance-growing activation barrier, and can equilibrate relative signs throughout almost-macroscopic reservoirs on a vanishing diffusive timescale in the bounded-energy/variance sense. It does not establish scale-sharp conductance on macroscopic blocks: for b proportional to n the factor (R+1)^2 does not vanish, nor should the conserved density itself be eliminated by a fast-relaxation estimate at that scale. More importantly, the estimate holds conditional on the support and other charge information. It does not establish the replacement of charge-support motion, nonisolated component totals, or transfer between reservoir totals by a single constitutive coefficient. To decide finite-rate memory, the next step must control the current that changes those retained data, rather than further count isolated signs. No fixed-A transport closure, quantitative physically accessible onset, novelty adjudication or independent certification is claimed.
