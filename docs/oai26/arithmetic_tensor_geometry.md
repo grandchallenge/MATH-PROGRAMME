@@ -76,7 +76,7 @@ $$
 
 Approximate $-A$ by a dyadic tensor $Z$, absorb the difference into the small real error and apply the preceding comparison. The important condition is a structural bound uniform in the polynomial parameters: a large coefficient at another embedding need not make the tensor expensive. The source imposes additional height, precision, growth and polynomial-certificate hypotheses; the displayed decomposition alone is not a transfer theorem.
 
-For an elementary illustration, the element $3+2\sqrt{2}$ in the quadratic field has conjugate $3-2\sqrt{2}$. Their product is one and their trace is six. Raising to the $n$th power makes one conjugate grow and the other shrink; the trace remains an integer. Bounding only one conjugate cannot bound the trace. The tensor argument seeks control over the type of contribution as well as its magnitude.
+For an elementary illustration, the element $3+2\sqrt{2}$ in the quadratic field has conjugate $3-2\sqrt{2}$. Their product is one and their trace is six. Raising to the power of order $n$ makes one conjugate grow and the other shrink; the trace remains an integer. Bounding only one conjugate cannot bound the trace. The tensor argument seeks control over the type of contribution as well as its magnitude.
 
 ## IV. An arithmetic budget for structural information
 
