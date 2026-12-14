@@ -1299,6 +1299,56 @@ This is a nonzero, finite response at physical resolution, with arbitrarily low 
 
 **Trust quartet:** exact analytic window, spin-two transport and Gaussian formulas; 64 rational contrast identities, four path geometries, six Bessel comparisons, 64 exact window identities and free spectral/asymptotic checks replayed on the candidate; actual SU(2) continuum spectral retention, physical contraction and phase bridge open; independent verification required. No new interacting ensemble simulation.
 
+## Actual separated-time orientation correlations and scalar mixing (December 11, 2026)
+
+!!! info "Result status: exact Gaussian comparator and exploratory interacting measurements"
+    **Proved:** finite-period Gaussian clover reference and scalar-mixing-invariant positive-time Gram diagnostic. **Observed:** positive orientation-magnetic-energy cross-correlation on six actual periodic Wilson chains. **Not established:** equilibrium, continuum normalization, independently persistent orientation signal, physical excitation threshold or gap. [Protected source, raw data and derivations](https://github.com/grandchallenge/MATHSOLVE/blob/a8e59afedad7a129849356d902f7dee7c225db9b/work_packages/YM_D003_WILSON_RESOLVED_CORRELATION_MIXING.md).
+
+Use spatial-only Wilson flow and the three imaginary spatial clover curvatures $B_i$. With the previous contrast $Z(p,q)=-2\mathrm{tr}(A(p)A(q))$, measure the cubic-symmetric pair average $Z_\beta=\beta^2\sum_{i<j}Z(B_i,B_j)/3$ and magnetic magnitude $S_\beta=\beta\sum_i|B_i|^2/3$. This is a clover/pair-average modification of the earlier based-plaquette source; quantum normalization is not assumed. Measure local temporal products averaged over all basepoints, not zero-momentum projected correlations.
+
+In the three-color Gaussian comparison the linear clover multiplies each curvature component by the two corresponding half-angle cosine factors. If $\hat q_i=2\sin(q_i/2)$, $\lambda=\sum_\mu\hat q_\mu^2$ and $\lambda_{\rm sp}=\sum_i\hat q_i^2$ over spatial axes, its exact finite-period diagonal covariance is
+
+$$
+c(n)=\ell^{-4}\sum_{q\ne0}
+\frac{(\hat q_1^2+\hat q_2^2)\cos^2(q_1/2)\cos^2(q_2/2)}
+{\lambda}e^{-2s\lambda_{\rm sp}}\cos(nq_0).
+$$
+
+Reflection parity removes cross-plane covariance at the same spatial point. Wick contraction gives $C_{ZZ}=80c^4/3$, $C_{SS}=2c^2$ and $C_{ZS}=0$, including finite periodic images and the lattice dispersion. Thus $C_{ZZ}=(20/3)C_{SS}^2$ independently of a common Gaussian curvature amplitude.
+
+### Mixing-insensitive diagnostic
+
+For the stationary physical transfer let $G(T)$ be the two-source Gram matrix. With centered sources, define
+
+$$
+D(T)=C_{ZZ}(T)-C_{ZS}(T)^2/C_{SS}(T)
+=\min_b\langle Z-bS,e^{-TH_a}(Z-bS)\rangle.
+$$
+
+The ratio of two positive $D$ values is unchanged by a constant additive admixture of $S$ or multiplicative normalization of $Z$. It does not remove arbitrary composite mixing, and the optimizing $b$ may depend on the separation. A stationary physical gap $m$ implies $D(T+\Delta)\le e^{-m\Delta}D(T)$; the converse does not hold because shared soft modes can be canceled. In the finite periodic trace the exact correlation Gram matrices are positive semidefinite, but the stationary contraction bound is not applicable.
+
+### Actual pilot and limitations
+
+The frozen protocol uses three cold/hot/cold starts per box, 120 heatbath-plus-overrelaxation burn sweeps and 24 records per chain at five-sweep intervals. Spatial flow maximum step is 0.035. Boxes are side 8 at beta 2.70 and flow time 0.5, and side 12 at beta 2.85 and flow time 1.125. Nominal spacing ratio is two-thirds, with the same physical box and smoothing length. Couplings reuse exploratory choices rather than independent scale matching. All 144 records completed. Numerical spatial-flow force, gauge covariance and strict time-slice locality checks passed. This is a periodic measure pilot, not a stationary vacuum measurement.
+
+The observed equal-time orientation-magnitude correlation coefficients are 0.5248 and 0.5293; all six chain-local estimates are positive. The exact Gaussian reference has zero cross-correlation. The large raw Z variance excess partly reflects magnetic magnitude: the amplitude-independent equal-time Wick ratios are 1.351 and 3.148, rather than the unadjusted excess factors 157 and 572. This can reflect nonlinear dynamics, operator mixing or cutoff effects, not necessarily a nonperturbative continuum effect.
+
+At the same nominal physical time, two coarse lattice steps and three fine steps:
+
+| Retained correlation | Coarse | Fine |
+| --- | --- | --- |
+| Magnetic magnitude | 0.018653 | 0.012397 |
+| Orientation | 0.006015 | 0.002559 |
+| Schur residual | 0.004357 | 0.000392 |
+| Gaussian orientation | 0.000218 | 0.000131 |
+
+Ratios use the respective zero-separation values. Chain-local residual estimates and leave-one-chain-out finer estimates include negative values, and pooled Gram matrices fail positivity at longer separation. These are unresolved sampling errors, not negative physical spectra. No clipping, mass fits, or statistically established residual persistence. No claim that the orientation channel is absent. Classical two-point normalization does not stabilize the two cutoff values. Full slow-sector equilibration, integration-step sensitivity and physical scale matching remain open.
+
+Next priority is variance reduction for the separated-time residual, not an expensive finer-cutoff repetition. Condition on both temporal boundary slices to separate periodic Wilson interiors and sample conditionally independent insertions. The spatial-only flow is compatible with this multilevel estimator. Validate the estimator and quantify signal-to-noise versus cost before larger volumes and continuum matching. This is a proposed next implementation, not executed multilevel sampling.
+
+**Trust quartet:** exact Gaussian and mixing algebra; all nine source/data digests and 144 observations checked, 128 rational mixing controls, two Gaussian parity controls and two byte-identical replay observations; actual stationary resolved continuum correlation and dense-domain coercivity open; independent verification required.
+
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane now has a one-slice resolved orientation source and a gap-independent finite physical-time response window, with exact raw transport and multicolor massless controls. Establish actual normalization and separated physical-time correlations of the spatially flowed Wilson source before claiming spectral retention. Full dense-domain coercivity and phase correspondence remain open.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane has an actual periodic separated-time orientation pilot but its scalar-mixing residual is unresolved. Prioritize validated conditional temporal-slab variance reduction, physical scale matching, longer-period control and normalization before any mass fit. The stationary continuum correlation, dense physical contraction and phase correspondence remain open.
