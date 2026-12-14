@@ -55,7 +55,7 @@ For $\alpha+\beta<1$ it claims
 
 $$
 (1-\alpha-\beta)(P(Y)-P(Z))
-\leq (\alpha+\beta)\operatorname{diam}(S)\log_2 D_Y+
+\leq (\alpha+\beta)\mathrm{diam}(S)\log_2 D_Y+
 W(S)\log_2 3.
 $$
 
@@ -70,13 +70,13 @@ For a number field $K$, the trace of an element is the sum of its conjugates. It
 At a distinguished embedding, a tensor $T$ approximates an expensive target $Y$. At some other embeddings it may have a low-price polynomial description, even though its entries are large. Multiplication by a carefully chosen field element enforces divisibility on the trace, retains the target contribution and suppresses unwanted terms. Schematically,
 
 $$
-G=\operatorname{Tr}_{K/\mathbb Q}(\xi T)=Y+A+R,
+G=\mathrm{Tr}_{K/\mathbb Q}(\xi T)=Y+A+R,
 \qquad Y=-A+G-R.
 $$
 
 Approximate $-A$ by a dyadic tensor $Z$, absorb the difference into the small real error and apply the preceding comparison. The important condition is a structural bound uniform in the polynomial parameters: a large coefficient at another embedding need not make the tensor expensive. The source imposes additional height, precision, growth and polynomial-certificate hypotheses; the displayed decomposition alone is not a transfer theorem.
 
-For an elementary illustration, in $K=\mathbb Q(\sqrt2)$ the element $3+2\sqrt2$ and its conjugate have product one and trace six. Raising to the $n$th power makes one conjugate grow and the other shrink; the trace remains an integer. Bounding only one conjugate cannot bound the trace. The tensor argument seeks control over the type of contribution as well as its magnitude.
+For an elementary illustration, the element $3+2\sqrt{2}$ in the quadratic field has conjugate $3-2\sqrt{2}$. Their product is one and their trace is six. Raising to the $n$th power makes one conjugate grow and the other shrink; the trace remains an integer. Bounding only one conjugate cannot bound the trace. The tensor argument seeks control over the type of contribution as well as its magnitude.
 
 ## IV. An arithmetic budget for structural information
 
@@ -105,7 +105,7 @@ $$
 
 This is an elementary deduction from the stated theorem. The product formula for scalars becomes an inequality for structural measurements. For a scalar $c\ne0$, $H(c)=0$ and $P_v(c)=\lambda\log|c|_v$, so the sum is zero. For a tensor the gaps need not vanish; their total expectation is charged to height.
 
-For a matrix $\operatorname{diag}(1,p^m)$ at two sites a unit apart, the source gives $H=\log 2$ and, at a place above $p$,
+For a matrix $\mathrm{diag}(1,p^m)$ at two sites a unit apart, the source gives $H=\log 2$ and, at a place above $p$,
 
 $$
 P_v=\log(1+p^{-m\lambda}),\qquad
@@ -167,7 +167,7 @@ $$
 for every polynomial with algebraic coefficients. Consequently the algebraic locus of $M$ contains the full orbit $GM$. Right multiplication by invertible $M$ identifies the orbit with $G$, so
 
 $$
-\operatorname{trdeg}_{\overline{\mathbb Q}}
+\mathrm{trdeg}_{\overline{\mathbb Q}}
 \overline{\mathbb Q}(M)\geq\dim G.
 $$
 
@@ -182,9 +182,9 @@ The hard step is not counting four dimensions. It is proving that arithmetic sym
 The paper [Schanuel's conjecture](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf) formulates the target as
 
 $$
-\operatorname{trdeg}_{\mathbb Q}
+\mathrm{trdeg}_{\mathbb Q}
 \mathbb Q(z_1,\ldots,z_m,e^{z_1},\ldots,e^{z_m})
-\geq\operatorname{rk}_{\mathbb Q}(z_1,\ldots,z_m).
+\geq\mathrm{rk}_{\mathbb Q}(z_1,\ldots,z_m).
 $$
 
 The right side counts rationally independent arguments. The left side counts algebraically independent quantities among the arguments and exponentials together. The two must not be confused.
@@ -197,7 +197,7 @@ $$
 \omega(z)=dz-\frac{d(e^z)}{e^z}.
 $$
 
-Here $d$ is the universal algebraic derivation, not analytic differentiation. It does not obey the analytic chain rule for an arbitrary transcendental function. Let $K=\mathbb Q(z_1,\ldots,z_m,e^{z_1},\ldots,e^{z_m})$. The complex span of its differentials has dimension $\operatorname{trdeg}_{\mathbb Q}K$: take a transcendence basis and use separability in characteristic zero. Since all the $\omega(z_j)$ belong to that span, the claimed independence implies Schanuel.
+Here $d$ is the universal algebraic derivation, not analytic differentiation. It does not obey the analytic chain rule for an arbitrary transcendental function. Let $K=\mathbb Q(z_1,\ldots,z_m,e^{z_1},\ldots,e^{z_m})$. The complex span of its differentials has dimension $\mathrm{trdeg}_{\mathbb Q}K$: take a transcendence basis and use separability in characteristic zero. Since all the $\omega(z_j)$ belong to that span, the claimed independence implies Schanuel.
 
 To establish differential independence, the source approximates local analytic branches by algebraic points and uses the arithmetic orbit and mean-order bounds of the monodromy paper. The proof outline compares polynomial spaces on an arithmetic group of dimension $h$, with size of order $d^h$ at degree $d$, against jets on a putative proper intersection. Truncating orders at $Ld$ would force mean order at least $Ld-O_L(1)$, while arithmetic comparison gives an upper bound $Cd$ independent of $L$. The contradiction for $L>C$ forces a group germ into the local image. A residue argument then supplies a direction excluded by a minimal differential-rank counterexample. This is the source's Sections 2 and 4–7 mechanism, not a deduction from the two-error estimate alone.
 
