@@ -1029,3 +1029,118 @@ def collective_charge_oracle(A, cutoff):
                     assert abs(imbalances[0]) == abs(imbalances[1]) == 1
                     locked += 1
     return len(states),len(seen),var,J,physical,valid,forbidden,locked
+
+
+def binary_relay(word):
+    """Geometry-fixed, oriented 1-to-0 endpoint relay.
+
+    Return (p,r,j,before,after) for every actual adjacent exchange.
+    """
+    word=tuple(word)
+    if len(word)<2 or any(x not in (0,1) for x in word) or word[0]!=1 or word[-1]!=0:
+        raise ValueError("oriented opposite binary endpoints required")
+    x=list(word);p=0;steps=[]
+    for r in range(1,len(word)):
+        if word[r]:continue
+        for j in range(r-1,p-1,-1):
+            before=tuple(x)
+            assert (x[j],x[j+1])==(1,0)
+            x[j],x[j+1]=x[j+1],x[j]
+            steps.append((p,r,j,before,tuple(x)))
+        p=r
+    return steps
+
+
+def binary_relay_oracle(max_length=10):
+    """Exhaustive reconstruction, distortion, and run-dependent congestion."""
+    from itertools import product
+    count=0;maximum=0
+    for length in range(1,max_length+1):
+        seen=set()
+        for middle in product((0,1),repeat=length-1):
+            word=(1,)+middle+(0,)
+            steps=binary_relay(word)
+            assert len(steps)==length
+            assert sorted(step[2] for step in steps)==list(range(length))
+            assert steps[-1][-1]==(0,)+middle+(1,)
+            run=max(r-p for p,r,_,_,_ in steps)
+            for p,r,j,before,after in steps:
+                diff=({0,p} if p else set()) ^ ({r,j+1} if r!=j+1 else set())
+                assert tuple(x ^ (i in diff) for i,x in enumerate(before))==word
+                assert r-p<=run and p<=j<r
+                key=(p,r,j,before)
+                assert key not in seen
+                seen.add(key)
+                maximum=max(maximum,sum(a!=b for a,b in zip(word,before)),
+                            sum(a!=b for a,b in zip(word,after)))
+            count+=1
+    return count,maximum
+
+
+def distant_charge_relay_oracle(A,cells=(0,1,3)):
+    """Exact finite physical path comparison on opposite corners of 2x2.
+
+    Two layers, fixed halo, actual conservative heat-bath rates.
+    """
+    sites,states,pi,rates=finite_conditional_block(A,2,4,lambda r,c,l:(r+c+l)%2)
+    if len(cells)<2 or len(set(cells))!=len(cells) or any(i not in range(4) for i in cells) or any(sum(abs(a-b) for a,b in zip(divmod(i,2),divmod(j,2)))!=1 for i,j in zip(cells,cells[1:])):
+        raise ValueError("simple physical cell path required")
+    def flip_edge(x,i,j,layer):
+        return x ^ (1<<(2*i+layer)) ^ (1<<(2*j+layer))
+    def word(x,path,layer):
+        return tuple((x>>(2*i+layer))&1 for i in path)
+    def f(x):
+        return F(sum((i+1)*((x>>i)&1) for i in range(8))**2)
+    lhs=F(0);checked=0;seen=set();maxbits=0
+    l=len(cells)-1
+    for initial in states:
+        a,b=cells[0],cells[-1]
+        qa=sum((initial>>(2*a+k))&1 for k in (0,1))-1
+        qb=sum((initial>>(2*b+k))&1 for k in (0,1))-1
+        if qa*qb!=-1:continue
+        path=cells if qa==1 else cells[::-1]
+        x=initial
+        for layer in (0,1):
+            steps=binary_relay(word(initial,path,layer))
+            for p,r,j,before,after in steps:
+                assert word(x,path,layer)==before
+                key=(layer,path,p,r,j,x)
+                assert key not in seen
+                seen.add(key)
+                y=flip_edge(x,path[j],path[j+1],layer)
+                assert (x,y) in rates and rates[x,y]>=F(1,1+A**6)
+                assert pi[initial]<=A**24*pi[x]
+                assert word(y,path,layer)==after
+                maxbits=max(maxbits,(initial^x).bit_count(),(initial^y).bit_count())
+                x=y;checked+=1
+        expected=initial ^ (3<<(2*a)) ^ (3<<(2*b))
+        assert x==expected
+        lhs+=pi[initial]*(f(x)-f(initial))**2
+    bonds={frozenset((2*i+s,2*j+s)) for i,j in zip(cells,cells[1:]) for s in (0,1)}
+    rhs=F(0)
+    for (x,y),rate in rates.items():
+        changed=frozenset(i for i in range(8) if (x^y)>>i&1)
+        if changed in bonds:rhs+=pi[x]*rate*(f(x)-f(y))**2
+    assert lhs<=4*l*(l+1)**2*A**24*(1+A**6)*rhs
+    return checked,maxbits,lhs,rhs
+
+
+def binary_slice_oracle(max_sites=8):
+    """Check the elementary slice comparison on basis and mixed functions."""
+    from itertools import combinations
+    count=0
+    for m in range(1,max_sites+1):
+        for k in range(m+1):
+            states=[sum(1<<i for i in c) for c in combinations(range(m),k)]
+            for f in (lambda x:F(x),lambda x:F((x*x+3*x)%17)):
+                mean=sum(f(x) for x in states)/len(states)
+                var=sum((f(x)-mean)**2 for x in states)/len(states)
+                energy=F(0)
+                for x in states:
+                    for i,j in combinations(range(m),2):
+                        if ((x>>i)^(x>>j))&1:
+                            y=x^(1<<i)^(1<<j)
+                            energy+=(f(x)-f(y))**2
+                assert var<=energy/(m*len(states))
+                count+=1
+    return count
