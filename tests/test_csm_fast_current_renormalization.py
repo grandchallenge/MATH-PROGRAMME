@@ -393,3 +393,17 @@ class FastCurrentTests(unittest.TestCase):
                 self.assertLessEqual(var,2*cutoff**4*A**(4*cutoff)*J)
         with self.assertRaises(ValueError):
             z.collective_charge_oracle(1024,0)
+
+
+    def test_compensating_charge_relay(self):
+        self.assertEqual(z.binary_relay_oracle(10),(1023,4))
+        self.assertEqual(z.binary_slice_oracle(8),88)
+        for A in (1,2,1024):
+            for cells,expected in (((0,1,3),4),((0,1,3,2),6)):
+                steps,bits,lhs,rhs=z.distant_charge_relay_oracle(A,cells)
+                self.assertGreater(steps,0)
+                self.assertEqual(bits,expected)
+                self.assertGreater(lhs,0)
+                self.assertGreater(rhs,0)
+        with self.assertRaises(ValueError):
+            z.binary_relay((1,1))
