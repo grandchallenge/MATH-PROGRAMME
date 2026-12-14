@@ -124,7 +124,7 @@ For [later scalar readings](#what-if-we-only-need-the-later-readings) we can sen
 The [two approaching probes](#can-we-keep-just-one-number) show when a final number can lose the answer.
 See [what the probes record together](#where-did-the-pair-land), then [what happens when two fading inputs meet](#two-fading-signals-meet).
 The [two triangles](#can-we-close-the-loop) show when three colleagues can combine their final answers.
-See [what the three should send](#what-should-the-three-send) when their final numbers lose the answer. Then try [the shortcut that removes a corner](#can-we-square-away-the-corner).
+See [what the three should send](#what-should-the-three-send) when their final numbers lose the answer. Then try [the shortcut that removes a corner](#can-we-square-away-the-corner). Finally, [test whether you can trust a shortcut](#can-i-trust-your-shortcut).
 
 ## What happens when two slots meet?
 
@@ -1039,6 +1039,28 @@ Try this at each end of the pair. Sample three equally spaced patches with the s
 Keep the rounding instead. With the eightfold growth at each halving and the weights normalized as in our example, the answer approaches **0.376**. The tiny bump supplies the entire answer. In a different example the two regions stay apart. There the ordinary parabola supplies the whole limiting answer.
 
 The two examples tell us what colleagues need to exchange. Keep the positions of the pieces, so the distance between them is still available. Pass on the response curves measured in blur widths as well. In our one-dimensional model we can order the positions and check every combination of small and large gaps. This lets us assemble these calculations in different orders, even when several gaps shrink together. The rule requires controlled responses at one common scale and enough terms for the final reading. [The proof for Wick connections](https://github.com/grandchallenge/MATH-PROGRAMME/blob/87ffd3b09d6e6a3234033d95562d4cebe868e531/research/condensed-qft/EXT-015/COMPOSITION_WITH_UNDIFFERENTIATED_WICK_LINKS_UC340.md)
+
+### Can I trust your shortcut?
+
+You find a simpler way to do part of my calculation. We get the same answer on every example we try. Can I safely replace my version with yours, even in a calculation neither of us has thought of yet?
+
+Imagine two dials numbered 1 to 5. A lamp lights whenever the numbers agree. First try every pair of settings once. Then link the dials so they turn together and go round once more. Each dial still spends a fifth of its time at each number. How much of the time does the lamp stay on?
+
+[![The rows and columns show two settings from 1 to 5. Five of the 25 independent pairs agree. When the dials turn together, all five possible pairs agree.](../assets/reach/paired-probes.png)](../assets/reach/paired-probes.png)
+
+*Each circle is a possible pair. Filled circles light the lamp. The individual dials behave the same way in both experiments. What changes is how they move together.*
+
+Now give each dial a hundred settings. Independent choices agree just once in a hundred. The linked dials agree every time. Adding more settings makes the difference easier to miss if you only try the first experiment.
+
+**What does this have to do with a quantum field?** Replace the dials by two positions on the line. The two versions of a calculation can differ appreciably only when the positions are within a few blur widths of one another. As the blur shrinks, two independent samples from fixed regions rarely come that close. A joint probe can follow the two positions together, keeping their separation on the scale of the blur.
+
+We constructed two pieces in our model that spread a connection over slightly different distances. Every separate probe gives the same result through the first four terms we check, counting from the prescribed starting power of the blur width. A joint probe sees a difference in the fourth term. With the same scaling of that probe, the limiting answers are **0.977 and 1.197** in our units. The five-setting picture explains where to look. The numbers come from integrating the field’s actual joining weights.
+
+**How many kinds of test do we need?** With three positions we can try them separately, move any two together while the third moves independently, or move all three together. That makes five ways of grouping them. We also have to check any allowed connections made inside the unfinished piece itself.
+
+We proved a rule for any finite number of positions in this controlled model on a line. After each possible set of internal connections, try every grouping of the remaining positions. Use one simple probe for each group and vary where the group sits and how far apart its members are, in units of the common blur width. If the tests agree to the chosen order as the blur shrinks, every allowed way of finishing the calculation agrees to that order too.
+
+The list of patterns is finite. The range of positions and offsets still matters. A few numerical samples can expose an unsafe substitution. They cannot by themselves prove that a substitution is safe. [The test for reusing a calculation](https://github.com/grandchallenge/MATH-PROGRAMME/blob/5fc8a5769c0ff442b6dc5b2005cbec146fe8b969/research/condensed-qft/EXT-015/TWO_SLOT_WICK_CONTINUATION_TEST_UC343.md)
 
 ### How can every column agree while the whole comparison fails?
 
