@@ -1597,14 +1597,23 @@ def corrected_current_closed_form_oracle(A):
     def energy(u,v):return ip(u,L(v))
     def project(u):
         u=center(u);return sub(u,scale(ip(density,u),density))
-    raw_h=project([F(((x>>0)&1)*((x>>3)&1)-((x>>4)&1)*((x>>7)&1))
-                   for x in states])
-    assert energy(raw_h,raw_h)>0
-    # Exact local one-parameter cell fit on this finite fixture.
-    h=scale(-energy(density,raw_h)/energy(raw_h,raw_h),raw_h)
+    # The projected physical current is a concrete current-sum lift. Its
+    # coefficient is nonzero whenever the finite density is not an eigenmode.
+    raw_h=project(L(density))
+    raw_E=energy(raw_h,raw_h)
+    if raw_E:
+        assert energy(density,raw_h)==ip(raw_h,raw_h)>0
+        h=scale(-energy(density,raw_h)/raw_E,raw_h)
+    else:
+        assert all(a==0 for a in raw_h)
+        h=[F(0)]*N
     corrected=add(density,h);J=energy(corrected,corrected)
     assert energy(corrected,raw_h)==0
-    response=[]
+    # Nonzero auxiliary potential for the product rule even at A=1.
+    probe=project([F(((x>>0)&1)*((x>>3)&1)-((x>>4)&1)*((x>>7)&1))
+                   for x in states])
+    assert energy(probe,probe)>0
+    response=[];fields=[density,h,probe]
     for z in (F(1,2),F(2)):
         matrix=[[F(i==j)*z for j in range(N)] for i in range(N)]
         for (x,y),c in rates.items():
@@ -1621,17 +1630,19 @@ def corrected_current_closed_form_oracle(A):
         assert energy(corrected,corrected)+z*ip(h,h)-D==energy(sub(h,g),sub(h,g))+z*ip(sub(h,g),sub(h,g))
         # Slowly modulated gradient identity and cancellation error.
         H=[F(1,2)+F((x.bit_count()+x)%5,10) for x in states]
-        hH=[u*t for u,t in zip(h,H)]
+        lift=h if raw_E else probe
+        hH=[u*t for u,t in zip(lift,H)]
         field=F(0);leibniz=F(0);errnorm=F(0)
         for (x,y),c in rates.items():
             i,j=idx[x],idx[y];w=2*pi[x]*c/chi
-            dh=h[j]-h[i];dH=H[j]-H[i];dv=v[j]-v[i]
-            assert hH[j]-hH[i]==H[i]*dh+h[j]*dH
+            dh=lift[j]-lift[i];dH=H[j]-H[i];dv=v[j]-v[i]
+            assert hH[j]-hH[i]==H[i]*dh+lift[j]*dH
             field+=w*H[i]*dh*dv
-            leibniz+=w*h[j]*dH*dv
-            errnorm+=w*(h[j]*dH)**2
+            leibniz+=w*lift[j]*dH*dv
+            errnorm+=w*(lift[j]*dH)**2
         assert field+leibniz==ip(hH,Lv)
-        assert leibniz**2<=errnorm*energy(v,v)
+        assert errnorm>0 and leibniz**2<=errnorm*energy(v,v)
+        fields.extend((v,g,hH))
         response.append((D,m,J,abs(energy(h,v)),energy(v,v)))
     assert response[1][0]>=response[0][0]
     # Closedness on all elementary commuting and braid exchange loops:
@@ -1646,12 +1657,13 @@ def corrected_current_closed_form_oracle(A):
     for a,b in combinations(bonds,2):
         seq=(a,b)* (2 if not set(a)&set(b) else 3)
         for x in states:
-            u=x;total=F(0)
+            u=x;total=[F(0)]*len(fields)
             for i,j in seq:
                 v=swap(u,i,j)
                 if v!=u:assert (u,v) in rates
-                total+=density[idx[v]]-density[idx[u]]
+                for a,field in enumerate(fields):
+                    total[a]+=field[idx[v]]-field[idx[u]]
                 u=v
-            assert u==x and total==0
+            assert u==x and all(a==0 for a in total)
             loops+=1
     return N,loops,response
