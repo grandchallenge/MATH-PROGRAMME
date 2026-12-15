@@ -453,3 +453,17 @@ class FastCurrentTests(unittest.TestCase):
             self.assertGreater(energy,0)
         with self.assertRaises(ValueError):
             z.finite_type_moving_particle_oracle((1,0))
+
+
+    def test_corrected_current_closed_forms(self):
+        for A in (1,2,1024):
+            states,loops,rows=z.corrected_current_closed_form_oracle(A)
+            self.assertEqual(states,28)
+            self.assertEqual(loops,1848)
+            for D,m,J,error,E in rows:
+                self.assertGreater(D,0)
+                self.assertGreaterEqual(m,0)
+                self.assertGreaterEqual(error,0)
+                self.assertGreaterEqual(J,0)
+                self.assertGreaterEqual(E,0)
+            self.assertGreaterEqual(rows[1][0],rows[0][0])
