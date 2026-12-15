@@ -423,3 +423,15 @@ class FastCurrentTests(unittest.TestCase):
             self.assertLessEqual(maxbits,6)
             self.assertGreater(changes,0)
             self.assertGreater(edges,0)
+
+
+    def test_physical_force_and_density_flow(self):
+        for A in (1,2,1024):
+            grads,steps,flows,bits,bonds,var,C2=z.physical_force_flow_oracle(A)
+            self.assertGreater(grads,0)
+            self.assertGreater(steps,0)
+            self.assertGreater(flows,0)
+            self.assertLessEqual(bits,6)
+            self.assertEqual(bonds,12)
+            self.assertGreater(var,0)
+            self.assertGreater(C2,0)

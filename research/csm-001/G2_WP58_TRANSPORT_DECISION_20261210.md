@@ -1086,3 +1086,169 @@ on every feasible neighboring pair, by detailed balance. This identifies the dis
 The two-reservoir estimate applies uniformly to the full physical density semigroup orbit and normalized resolvent correction g_n(z) of Section 11.5 for z in a fixed compact positive interval. Their bounded energy and fourth moment are already established. Thus each such predictor is asymptotically insensitive, in aggregate squared conditional variance over adjacent pairs, to all support/sign/neutral rearrangements on either single checkerboard color of each adjacent union at fixed combined free count. This is a constraint on possible collective memory witnesses, now covering changes of support and exchanges of reservoir counts, not just isolated signs. It holds throughout A>=1024 and does not require Section 10's stronger neutral threshold.
 
 The projections for the two complementary colors do not in general commute. The weighted law is a product only conditional on the frozen color, and even after fixing the full combined reservoir charge the two sets of frozen bits can carry shared information. Separate vanishing conditional errors do not imply vanishing error for their intersection uniformly in n. Also the diffusive constitutive coefficient requires an energy-controlled constitutive replacement, not just the conditional variance estimates for the predictor. At macroscopic b the comparison has a logarithmic loss, and the retained block charge itself must not be discarded by an instantaneous mixing assumption. The next concrete obligation is a quantitative overlap comparison on the two colors, restricted to the phase-even charge sector, or a direct two-color constitutive replacement for the actual interface current with no such assumption. No complete collective transport decision, independent certification, or identification of the physical coefficient is claimed.
+
+
+## 14. Physical thermodynamic force and nondegenerate diffusive response without logarithmic loss
+
+Internal analytical candidate. Section 13 admitted by #4348 (eed437a0c3e89cae7ce35a6f05398cb0c55e3ed5); protected starting revision b0797efafa9e6e8aae8d182a4a354289ee081f63. Fix A>=1024 before n tends to infinity. This section targets the actual physical response, not a new comparison-process constitutive coefficient. The SPS move is to descend a conditional Poisson solution as a flow, rather than transfer a worst-case Poincare inequality. This removes the logarithmic relay-congestion loss for a density source and proves strictly positive physical response at every fixed positive probe, and nonvanishing density spectral probability in a compact interval of finite positive diffusive rates. It does NOT prove that the physical response is independent of probe frequency.
+
+### 14.1 Exact physical force under a spatial chemical-potential tilt
+
+Write x_a for the physical bit at site a (including its layer). On an oriented physical bond a to b, let T_e be its exchange, c_e(X) the actual heat-bath exchange probability (take the active rate only), and J_e(X)=c_e(X)(x_a-x_b) the physical current. Set arbitrary positive fugacities t_a and tilt the equilibrium by the factor $\prod_a t_a^{x_a}$. Denote tilted expectations by E_t. Detailed balance of the original equilibrium pairs X and T_e X. For an active pair the ratio of their tilt factors, in the direction with x_a=1 and x_b=0, is exactly t_a/t_b. The equilibrium weights times their physical rates agree. Pairing their contributions therefore gives
+
+$$
+\boxed{
+\mathbb E_t J_e
+=\frac{t_a-t_b}{t_a+t_b}
+\mathbb E_t[c_e\mathbf1_{\{x_a\ne x_b\}}].
+}
+$$
+
+This is an exact instantaneous identity for the full physical generator in a tilted equilibrium initial distribution, including every defect interaction. It does not alter the physical transition rates. For t_a=exp(theta v_a), differentiation at theta=0 gives
+
+$$
+\left.\frac{d}{d\theta}\mathbb E_t J_e\right|_{\theta=0}
+=\tfrac12(v_a-v_b)\mathbb E_\pi[c_e\mathbf1_{\{x_a\ne x_b\}}].
+$$
+
+For a cell chemical potential, v is the same on both layers, so rungs carry no mean charge force. The identity establishes the actual instantaneous force-mobility relation, not merely the comparison-chain detailed balance of Section 13.4. It gives neither the renormalized transport coefficient nor its persistence after the state evolves away from the tilted family. In particular its initial mobility is the bare jump activity; the previously proved positive microscopic current spectral mass shows why it cannot automatically be substituted for the relaxed mobility.
+
+### 14.2 A conditional source of macroscopic density variance
+
+Let K_iota now be the conditional expectation given the entire frozen checkerboard color (the free count is determined by the global physical count). This projection is global, not mesoscopic. Write
+
+$$
+U_n=(1-K_\iota)Z_n,\qquad \sigma_n=\|U_n\|^2 .
+$$
+
+We have $\langle U_n,Z_n\rangle=\sigma_n$ and $\sigma_n\le1$. Moreover $\sigma_n\ge s_A>0$ uniformly for sufficiently large even n. Here is a direct proof not using a conditional susceptibility limit. In one free layer, choose disjoint pairs of free cells with columns in the first twelfth of the period and their translates by an even integer nearest n/2. For sufficiently large n there are at least a constant times n^2 pairs, and their normalized cosine weights differ by at least c_A/n (use the WP57 upper susceptibility bound). Condition on the frozen data, all other free bits, and the sum of the bits of each chosen pair. The weighted slice then factors into independent two-bit conditional laws. On an active pair its variance contribution to Z is at least $r(1-r)$ times the squared weight difference, where $r=(1+A^8)^{-1}$.
+
+For completeness the unconditional canonical probability of activity of any specified physical pair is at least $A^{-16}/2$. For any other ordered distinct pair of physical sites, a permutation using at most two transpositions maps that pair to the specified one. It changes at most four bits and at most sixteen aligned-bond indicators, is bijective on the exact physical count sector, and changes the Gibbs weight by at most A^16. Averaging the comparison over all ordered distinct pairs uses the deterministic half-count fraction of active pairs, $m/(2m-1)\ge1/2$. The conditional total variance inequality over the independent pair updates now proves the uniform lower bound on sigma. No conditional independence of the original unfrozen charge field is claimed.
+
+### 14.3 Conditional Poisson solution with a uniform exchange-gradient bound
+
+Given the frozen color, consider the weighted-slice complete-graph heat bath of Section 13.1 with rate one per unordered pair. Let M be its positive microscopic generator. The number of free physical bits is N=n^2. Its conditional equilibrium is the actual physical conditional law. On each slice solve the centered Poisson equation
+
+$$
+M\phi=U_n .
+$$
+
+For a singleton slice set phi=0. For all other slices the gap and irreducibility in Section 13.1 give a unique centered solution. The key estimate is not just its L2 norm. At two adjacent slice states, the absolute difference of U is at most C_A/n, since the conditional mean is constant on the slice and only two weights of Z change. The maximum-gradient argument from the explicit adjacent-state coupling of Section 13.1 applies also to this Poisson equation: choose adjacent states attaining the maximum signed difference d of phi. Matched jumps never increase the difference beyond d and coalesce at rate at least Nr. Subtract the two Poisson equations. The right side is at least Nrd, while the left side is at most C_A/n. Thus uniformly over all frozen data, counts and free endpoint swaps,
+
+$$
+|\phi(T_{ab}X)-\phi(X)|\le C_A/(nN).
+$$
+
+The constant absorbs 1/r and the susceptibility floor. In the actual full equilibrium the conditional integration by parts gives, for every real test f,
+
+$$
+\langle U_n,f\rangle
+=\tfrac12\sum_{a<b}\mathbb E_\pi[c^*_{ab}(X)\Delta_{ab}\phi(X)\Delta_{ab}f(X)] ,
+$$
+
+where the pair ranges over free physical bits and c* is the weighted-slice heat-bath rate, at most one. This is a representation of a density source as the divergence of a comparison flow with uniformly small edge coefficients.
+
+### 14.4 Equilibrium-averaged relay multiplicity
+
+Route each active comparison swap along the actual physical path of Section 13.2: a deterministic shortest horizontal-then-vertical cell path (length at most n), reversed if required to orient the occupied endpoint first, with the two endpoint rungs for distinct layers. Equal cell endpoints use one rung. No global anchor event is needed in the present proof.
+
+For fixed endpoint pair and a fixed physical bond e on its route, let m_e(X) be the number of possible starting configurations and relay step visits whose pre-step configuration is X. For a rung this is at most two, since the pre-step configuration is a fixed permutation of the original for each visit. For an intralayer bond, fix one of the two orientations and its position j in the path. A reconstruction is uniquely specified by the relay indices p<=j<r as in Section 12.1, including inversion of the optional first rung. The relay base word has all ones on the strictly intermediate positions p+1 through r-1. The pre-step word differs from that base word at no more than four positions. In particular, if a given reconstruction with r-p=t exists, the pre-step configuration has at most six zeros on a specified set of t-1 distinct bits of that physical layer. Using six rather than four only weakens the bound.
+
+We record the local canonical transfer needed for this event. For any event depending on at most 2n+10 specified physical bits, its canonical probability is at most C_A times its unconditioned two-layer probability, uniformly for sufficiently large n. Condition in the unconditioned product on the whole second transformed layer, one checkerboard class of the first, and the specified bits of the first. The event is measurable and at least n^2/4 first-layer free bits remain independent with probabilities in the interval [c,1-c], c=(1+A^4)^(-1). The WP57 checkerboard Fourier atom bound gives conditional count collision probability at most C_A/n, whereas its unconditional probability is at least c_A/n. Division proves the assertion. This extends Section 10.2's local inclusion argument to arbitrary events on the specified bits, without requiring a contour description.
+
+In the unconditioned product the probability of at most six zeros among t-1 prescribed bits is at most
+
+$$
+7(t+1)^6(1-c)^{\max(0,t-7)} .
+$$
+
+Indeed select the exceptional zeros and bound the probability that the rest are ones by sequential finite-energy conditioning. Thus the same estimate times C_A holds for the reconstruction event in the actual canonical law. At fixed j there are at most t index pairs of separation t. By the triangle inequality in L2,
+
+$$
+\|m_e\|_2\le
+C_A\sum_{t\ge1}t(t+1)^3(1-c)^{\max(0,t-7)/2}
+\le C'_A<\infty .
+$$
+
+This uniform bound is for each fixed endpoint pair and bond, not a pointwise bound on all relay paths. Rare long runs are paid for by equilibrium probability. This is the source of the removal of the logarithmic loss; it cannot be used to remove that loss from an arbitrary quadratic Dirichlet comparison where the test gradient is itself correlated with the reconstruction multiplicity.
+
+### 14.5 Descent of the conditional density flow
+
+Telescope each endpoint difference of f in the conditional Poisson identity along its physical route. Collect the pre-step terms into coefficients H_e(X) with the physical jump difference $\Delta_e f=f(T_eX)-f(X)$. More precisely each initial pair contribution to H is its coefficient $\tfrac12 c^*_{ab}\Delta_{ab}\phi$ times the original-to-pre-step Gibbs probability ratio. The latter is bounded by A^24 by Section 13.2, since every intermediate differs at at most six bits. Inactive physical moves are omitted. The exact finite identity is
+
+$$
+\langle U_n,f\rangle=\sum_e\mathbb E_\pi[H_e\Delta_e f].
+$$
+
+An intralayer bond lies on at most C n^3 deterministic endpoint-pair routes, by the same row/column count as in Section 13.3, including both possible layer labels and reversal of the route. A rung is on at most C n^2 such routes because the destination cell is fixed. The gradient bound of Section 14.3, the bounded Gibbs ratio and the mean-square multiplicity bound of Section 14.4, followed by the triangle inequality in L2 over pairs, imply
+
+$$
+\sup_e\|H_e\|_2\le C_A n^3/(nN)=C_A .
+$$
+
+On active physical exchanges c_e>=r, and H vanishes when the move is inactive. There are 5n^2 physical bonds. Cauchy-Schwarz with the actual reversible Dirichlet form therefore yields
+
+$$
+\boxed{
+|\langle U_n,f\rangle|
+\le C_A\langle f,L_nf\rangle^{1/2}
+}
+$$
+
+for every real test f, with a constant independent of n. Equivalently $\|L_n^{-1/2}U_n\|\le C_A$ on the positive spectrum; the inequality itself implies orthogonality to the kernel. This is a full physical inverse-energy estimate, at diffusive scaling, not an estimate for a collision-deleted generator. The construction accounts for support-changing paths and rungs. It needs no strong-temperature threshold beyond the existing A>=1024 setting. The bounds can be very pessimistic in A.
+
+### 14.6 Consequence: nonzero physical response and genuine finite diffusive-rate density activity
+
+Let $v_n(z)=(L_n+z)^{-1}Z_n/\widehat c_n(z)$ be the normalized variational optimizer for a fixed z>0. It satisfies $\langle Z_n,v_n\rangle=1$, and its actual energy identity is
+
+$$
+D_n(z)=\langle v_n,L_nv_n\rangle+z\|v_n-Z_n\|^2 .
+$$
+
+By the descended flow inequality and the definition of sigma,
+
+$$
+\sigma_n=\langle U_n,Z_n\rangle
+\le C_A\langle v_n,L_nv_n\rangle^{1/2}
++\sqrt{\sigma_n}\|v_n-Z_n\| .
+$$
+
+A two-term weighted Cauchy-Schwarz estimate gives
+
+$$
+\boxed{
+D_n(z)\ge\frac{\sigma_n^2}{C_A^2+\sigma_n/z}
+\ge\frac{s_A^2}{C_A^2+1/z}>0 .
+}
+$$
+
+The upper bound $D_n(z)\le a_0$ is the bare-energy trial bound. Thus for every fixed positive probe the physical response remains nondegenerate as n grows. This conclusion is stronger than a positive initial jump activity: microscopic fast spectral mass alone could provide that activity while the normalized density became frozen on diffusive time.
+
+To express the stronger content directly, let $\nu_n(I)=\|E_{L_n}(I)Z_n\|^2$ be the spectral probability of the normalized physical density. This is NOT the compressed inverse-energy current measure eta used in the memory criterion. The density has first moment at most a_0. For fixed 0<delta<M, the two endpoint parts of its pairing with U satisfy
+
+$$
+|\langle U_n,E_{L_n}([0,\delta])Z_n\rangle|\le C_A\sqrt{\delta},
+\qquad
+|\langle U_n,E_{L_n}([M,\infty))Z_n\rangle|
+\le\sqrt{a_0/M}.
+$$
+
+The first uses the full inverse-energy estimate (including kernel orthogonality); the second uses $\|U_n\|\le1$ and the bare-energy tail. Choose delta small and M large, independently of n at fixed A, so both bounds are at most s_A/4. Then Cauchy-Schwarz on the remaining interval proves
+
+$$
+\boxed{\nu_n((\delta,M))\ge s_A^2/4.}
+$$
+
+There is therefore a uniform nonzero amount of actual normalized density variance evolving at finite positive diffusive rates. Neither a completely frozen density nor a density response carried only by arbitrarily fast modes can explain the material. Any autonomous limiting single-rate density law, if established, must have a strictly positive rate.
+
+### 14.7 What remains for the autonomous constitutive law
+
+The instantaneous physical thermodynamic-force identity in Section 14.1 and the nondegenerate response theorem in Section 14.6 are complementary. The former identifies the physical force and bare activity exactly, and the latter proves that the full interacting dynamics realizes nonzero transport on diffusive time. They do not identify the frequency dependence of the renormalized response. In particular the existence of a positive compact interval of density spectral probability is compatible with a single rate OR a distribution of finite rates. The remaining objective is still
+
+$$
+D_n(z_2)-D_n(z_1)\longrightarrow0
+$$
+
+for fixed positive probes, or an actual surviving finite-rate compressed-current witness. A uniform zero-probe lower bound is not proved here; the displayed lower bound degenerates as z tends to zero. The conditional density source U is not the whole Z, so no full density inverse-energy bound follows simply by dropping its conditional mean.
+
+There is also a structural distinction in composing the preceding checkerboard updates. For a region with exterior fixed, the two ranges in Section 13 intersect in the information consisting of the exterior and BOTH checkerboard counts: at fixed counts each pair of color configurations has positive weight, and any function simultaneously measurable in each complementary color and the other count is constant on this product fiber. In particular the two update families preserve these two counts separately, even though a physical intralayer exchange transfers particles between colors. A uniform overlap-angle estimate alone would therefore not yield the full combined-count projection. The missing channel must be accounted for by cross-color physical transfers. The present Poisson-flow descent avoids an unjustified angle assumption and captures a nontrivial physical transport source, but does not prove that this source spans the entire charge-coupled slow sector. This is the precise residual boundary. No fixed-temperature scalar autonomy, unique limiting coefficient, hydrodynamic process limit, novelty or independent certification is claimed.
