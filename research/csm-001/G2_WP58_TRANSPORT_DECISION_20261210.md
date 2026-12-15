@@ -1369,3 +1369,175 @@ The scale distinction for the nongradient source is essential. The actual contin
 The no-log moving-particle comparison closes the mechanical conductance bottleneck across both colors, and the fixed-local-volume two-block inequality gives a direct physical inverse-energy replacement, on its stated source class. The unresolved obligation is not the possibility of a conserved transformation or the separate checkerboard counts. It is the phase-appropriate joint conditional current replacement at current normalization, after subtracting the optimized microscopic corrector. In particular we have not shown that the conditional slow components of the corrected current are exhausted by the conserved density gradient, with an inverse-energy error tending to zero. Neither the comparison form bound nor the iterated two-block estimate proves that fact.
 
 The classical Varadhan–Yau hydrodynamic theorem assumes a stronger mixing condition uniformly in boundary conditions and chemical potential (section 2, Assumption A) and uses finite-volume diffusive gap estimates in its current replacement and closed-form argument. The fixed ordered bilayer has two orientations; its existing phase-conditioned static decay is not that uniform hypothesis. We therefore do not invoke the theorem to conclude closure. The desired frequency-independence at fixed A, unique limiting coefficient, and independent certification remain open. No new WP or artificial phase-conditioned rate has been introduced.
+
+
+## 16. Corrected-current cancellation at diffusive normalization and closed-form localization of the remaining memory
+
+Internal analytical candidate. Section 15 admitted via #4364 (f73e95e4a0af768e0f773fb35dda65dc253ab7d1), protected starting revision 2ba390dee4db524bc292c1bafa9331060c721473. Continue the current replacement itself, not another mechanical transport comparison. Fix A>=1024 first. The SPS enrichment is to work in the physical jump-field Hilbert space, rather than try to approximate arbitrary slow observables by local functions. We prove uniform current-level annihilation of local potential gradients against the actual finite-rate spectral sector, including slowly modulated potentials, and show that a surviving memory gap requires a closed, locally coclosed limiting physical jump field. We obtain a sharper cell-energy upper bound on the possible memory derivative. The final charge calibration of the harmonic component is not proved.
+
+### 16.1 Physical scaled jump fields and uniform cancellation
+
+Work in the complex first axial translation sector of WP58 Section 9, conjugate-first inner product, $k=2\pi/n$, $Z=T_kq/\sqrt{\chi_n}$. The cosine and sine problems have the same scalar response by translation and reflection. For a function f in this sector and a representative physical bond e of each of the five types (including the rung), define
+
+$$
+\mathcal F_{n,e}(f)=n^2(f(X^e)-f(X)).
+$$
+
+Define the representative-bond norm and inner product by
+
+$$
+\|F\|_{\mathrm{edge},n}^2=\frac12\sum_e\mathbb E_{\pi_n}[c_e|F_e|^2].
+$$
+
+All fields below are set to zero on inactive bonds. Translation covariance gives the EXACT identity
+
+$$
+\langle f,L_ng\rangle=\langle\mathcal F_n(f),\mathcal F_n(g)\rangle_{\mathrm{edge},n}.
+$$
+
+Here the n^2 from diffusive time and the n^2 translates of each bond cancel the two factors n^-2 in the jump differences. For a fixed cylinder function phi let
+
+$$
+h_{n,\phi}=T_k\phi/n,\qquad
+\mathcal F_n(h_{n,\phi})=D_k\phi ,
+$$
+
+with the finite derivative sum $D_k$ of WP58 Section 9. That section proves $\|h_{n,\phi}\|\le C_{A,\phi}n^{-1/2}$; no bounded-energy approximation of f by h is assumed. Consequently, for every f in this sector with $\|L_nf\|\le C$,
+
+$$
+\boxed{
+|\langle D_k\phi,\mathcal F_n(f)\rangle_{\mathrm{edge},n}|
+=|\langle h_{n,\phi},L_nf\rangle|
+\le C_{A,\phi} C n^{-1/2}.
+}
+$$
+
+This estimate is at current normalization (the scaled jump field), not density normalization. In particular let f range over the norm-unit spectral subspace of the compressed B with spectrum in [0,M] in the axial sector. Since $P$ is the projection onto Z there,
+
+$$
+L_nf=Bf+Z\langle R,f\rangle,\qquad
+|\langle R,f\rangle|=|\langle L_n^{1/2}Z,L_n^{1/2}f\rangle|
+\le\sqrt{a_0 M}.
+$$
+
+Thus $\|L_nf\|\le M+\sqrt{a_0M}$ uniformly over the full spectral subspace, however nonlocal f is. Also $D_k\phi-D_0\phi=O_\phi(n^{-1})$ pointwise. The cancellation therefore holds uniformly for all these finite-rate tests and for the local zero-wavevector potential gradients themselves. This is stronger than exclusion of fixed-range additive observables as witnesses: the tests here need not be additive or local. It does not say that the whole corrected displacement field lies in the annihilated space.
+
+The same bound holds for the actual normalized optimizer $v_n(z)=(L_n+z)^{-1}Z/\widehat c_n(z)$, uniformly for z in any compact positive interval. Its defining equation implies $\|L_nv_n(z)\|\le a_0+z+z\|v_n(z)\|$, and $\|v_n(z)\|\le(a_0+z)/z$. These follow from $\widehat c_n(z)\ge1/(a_0+z)$ and the resolvent norm. The difference of two such optimizers also has bounded generator image. We do not apply this ordinary-generator-norm bound to $g_n(z)=v_n(z)-Z$ individually; $L_nZ$ has a growing microscopic contribution.
+
+### 16.2 Cancellation even with slowly varying collective coefficients
+
+There is a useful extension that rules out a class of nonlinear mixed microscopic/collective potential contributions. Let H_n be any bounded function of the full physical configuration with $\|H_n\|_\infty\le C_H$ and $\sup_{X,e}n^2|\Delta_eH_n(X)|\le C_H$ for all physical bonds. For example any fixed bounded smooth function with bounded derivatives of a fixed finite collection of normalized macroscopic density waves has this property, by their susceptibility floors and Fourier jump bounds. There is no assumption that H_n and the local field are independent.
+
+Use the all-bond norm $\|F\|_{\mathrm{all},n}^2=(2n^2)^{-1}\sum_{x,e}\mathbb E_{\pi_n}c_{e+x}|F_{e+x}|^2$, which gives the same energy identity for arbitrary functions with scaled jumps. The product difference has the exact decomposition
+
+$$
+n^2\Delta(h_{n,\phi}H_n)
+=H_n n^2\Delta h_{n,\phi}
++h_{n,\phi}(X^e)n^2\Delta H_n .
+$$
+
+Detailed balance implies $\mathbb E c_e|h_{n,\phi}(X^e)|^2=\mathbb E c_e|h_{n,\phi}(X)|^2\le\|h_{n,\phi}\|^2$. The second field in the decomposition has all-bond norm at most $\sqrt{5/2}C_H\|h_{n,\phi}\|$. The first field therefore satisfies, for any f,
+
+$$
+\boxed{
+|\langle H_n n^2\Delta h_{n,\phi},n^2\Delta f\rangle_{\mathrm{all},n}|
+\le C_H\|h_{n,\phi}\|
+\big(\|L_nf\|+\sqrt{5/2}\langle f,L_nf\rangle^{1/2}\big).
+}
+$$
+
+In particular it tends to zero uniformly for the finite-rate tests of Section 16.1, including normalized resolvent optimizers, and for all H_n with the stated common bounds. This is a direct cancellation of local-potential jump fields with macroscopic state-dependent coefficients. It is not a closure assumption for all nonlinear slow functions or all possible current fields.
+
+### 16.3 A surviving finite-rate witness yields an actual closed limiting jump field
+
+Take any subsequence with local equilibrium convergence $\pi_n\to\pi_*$ and $\chi_n\to\chi_*>0$, obtainable by compactness and the susceptibility bounds. No uniqueness of either limit is assumed. The finite-pattern probability bound of WP58 Section 3, applied to an arbitrary fixed set of bits, gives full cylinder support of $\pi_*$. Under any fixed finite permutation of physical bits the exact finite Gibbs probability ratio is a bounded positive cylinder function independent of n once the support lifts without wrap. Passing the change-of-measure identity on cylinders to the limit shows that the same ratio is the Radon-Nikodym derivative for the corresponding permutation of $\pi_*$. This is sufficient for all local change-of-variable operations below.
+
+Take arbitrary axial-sector f_n with bounded diffusive energy. The edge norm of $\mathcal F_n(f_n)$ is bounded; the rates are bounded below by $r_A=(1+A^8)^{-1}$ on active bonds. On a further subsequence the pairings of these five fields with every cylinder test converge (take a countable dense system of rational cylinder tests). By Cauchy-Schwarz, local equilibrium convergence, and the Riesz representation theorem, the limit is represented by an edge field F in the rate-weighted L2 space of $\pi_*$, with
+
+$$
+\|F\|_{\mathrm{edge},*}^2\le\liminf_n\langle f_n,L_nf_n\rangle .
+$$
+
+To attain the stated liminf choose a subsequence along it before taking the diagonal extraction, or use the finite-test dual norm formula directly along the convergent pairing subsequence. The field vanishes on inactive bonds. Extend it to all bonds by lattice translation. This is justified by the exact translation law $\mathcal F_{n,e+x}(f_n)(X)=e^{ikx_1}\mathcal F_{n,e}(f_n)(\tau_xX)$; the phase tends to one for fixed x. Antisymmetry under reversal of a physical exchange follows from the exact involution identity for each finite jump and the local change-of-measure identity.
+
+The limiting field is closed: for every finite sequence of actual allowed exchanges which returns the configuration to itself, the sum of its edge values evaluated at successive configurations is zero almost surely on that loop event. Indeed the finite scaled jump sum telescopes to zero pointwise. Multiply by a cylinder test and the indicator of the local loop event, change variables in each term by the preceding finite permutation, then pass to the pairing limits. All change-of-measure factors are bounded cylinder functions, and an unweighted active-field test can be represented as a weighted one using $1/c_e\le1/r_A$ on active bonds. Density of cylinder tests gives the loop identity almost surely. There are only countably many finite exchange sequences, so all these identities hold on a common full-measure set. This is genuine physical configuration-space closedness, not the assumption that the weak limit has finite support.
+
+Let $\mathscr G_*$ be the closed edge-norm span of all $D_0\phi$ with phi a cylinder potential. The preceding cancellation proves that if f_n also has bounded generator image, then $F\perp\mathscr G_*$. In particular every finite-rate compressed spectral witness yields a closed limiting field locally orthogonal to all potential gradients. The displacement field for the normalized density has the explicit local limit
+
+$$
+\xi_e=\lim_n\mathcal F_{n,e}(Z)
+=\begin{cases}
+(2\pi i/\sqrt{\chi_*})(x_a-x_b), & e=(a,b)\text{ in the positive first axis in either layer},\\
+0, & \text{transverse bonds and rungs}.
+\end{cases}
+$$
+
+The sign follows by expanding $n(1-e^{ik})(x_b-x_a)/\sqrt{\chi_n}$. If a compact compressed spectral interval [epsilon,M] has inverse-energy current mass at least delta>0 along a subsequence, choose $f_n=E_B([\epsilon,M])R/\|E_B([\epsilon,M])R\|$. Then f_n has norm one, energy at most M, and bounded generator image as above. The exact current pairing and local limit give
+
+$$
+\boxed{
+\langle \xi,F\rangle_{\mathrm{edge},*}
+=\lim_n\langle R,f_n\rangle\ge\sqrt{\epsilon\delta}>0 .
+}
+$$
+
+The scalar pairing is real nonnegative by this choice of f. This proves that a surviving memory contribution cannot be an exact local-potential component, even when arising from a collective or nonlocal observable. It must have a nonzero displacement pairing in the locally coclosed closed-form sector.
+
+### 16.4 Uniformly local cohomology of the physical bilayer
+
+For the purely geometric finite-range subclass, we can characterize the closed forms exactly. Use Bannai, Kametani and Sasada, *Topological structures of large-scale interacting systems via uniform functions and forms*, Forum of Mathematics, Sigma 12 (2024), e107, Theorem 5.17 and Corollary 5.19 (https://doi.org/10.1017/fms.2024.61). Their uniform cohomology theorem identifies the quotient of translation-invariant closed uniform forms by gradients of translation-invariant uniform potentials with the group of homomorphisms from translations into the vector space of conserved quantities. We use this algebraic theorem only, not an L2 closed-form theorem for a Gibbs equilibrium.
+
+Its hypotheses apply to the physical infinite graph $\mathbb Z^2\times\{0,1\}$ with horizontal, vertical and rung edges. The binary swap interaction has exactly one conserved singleton direction, the total bit count. On any finite connected induced graph adjacent swaps generate all permutations and hence connect every equal-count fiber. The graph has one infinite connected complement of every graph ball: in each layer the removed vertices form a lattice diamond (radii differing by one, with the empty layer allowed for radius zero), each planar complement is connected, and outside the larger diamond the two complements join by rungs. Thus it is strongly transferable and hence transferable in the sense of the theorem. The spatial translation group $\mathbb Z^2$ acts freely, with two vertices in its fundamental domain.
+
+If a limiting F from Section 16.3 is uniformly local (each representative depends on a fixed finite set of bits), its almost-sure closed identities extend to all configurations, because every finite cylinder pattern has positive $\pi_*$ probability. It therefore defines a uniform closed form on finite-support configurations. The theorem gives, after complexification,
+
+$$
+F=D_0\phi+\alpha_1\zeta_1+\alpha_2\zeta_2 ,
+$$
+
+where $\zeta_j$ is the exchange derivative of the formal total particle position in axis j: the signed occupation difference on positive bonds of that axis, zero on other bonds. The exact uniform potential is representable by one cylinder translation sum: its bounded-diameter square-free monomial coefficients are translation invariant, with finitely many support shapes up to spatial translation. Choosing one representative per shape expresses its exchange derivative as $D_0\phi$. The layer labels remain part of the support shapes. The transverse reflection symmetry of the first axial sector, inherited by the spectral witness and the actual optimizer, excludes the transverse coefficient. Rungs do not introduce a third independent displacement, since the layer coordinate has only two values and its difference is a local potential gradient. Equivalently the quotient is two-dimensional before selecting an axis and one-dimensional in the longitudinal reflection sector.
+
+Thus there is no independent finite-range cohomology class of microscopic rearrangements beyond spatial transport of the one conserved count. In the longitudinal sector, if F is uniformly local and $F\perp\mathscr G_*$, it must be a scalar multiple of the orthogonal projection of $\xi$ onto $\mathscr G_*^\perp$. More generally this conclusion holds if F lies in the edge-norm closure of the uniformly local closed forms in that symmetry sector: the sum of a closed subspace and a finite-dimensional space is closed.
+
+This statement does NOT establish that every rate-weighted L2 closed form in the actual low-temperature Gibbs law is such a limit of uniform forms. The L2 decomposition literature includes Bannai and Sasada, arXiv:2111.08934, where product equilibrium and an appropriate mean-field gap are assumptions; the physical bilayer equilibrium here is not product. Neither the uniform theorem nor the sharp moving-particle comparison of Section 15 justifies importing the L2 conclusion. Moreover, even an L2 decomposition would leave a longitudinal harmonic amplitude to be calibrated by the macroscopic density. A single allowed cohomology direction can still carry a frequency-dependent amplitude.
+
+### 16.5 Optimized local current and a sharper bound on the memory derivative
+
+Along the local-equilibrium subsequence of Section 16.3 define the actual equilibrium cell value
+
+$$
+\kappa_*=\inf_{\phi\ \mathrm{cylinder}}\|\xi+D_0\phi\|_{\mathrm{edge},*}^2
+=\|\Pi_{\mathscr G_*^\perp}\xi\|_{\mathrm{edge},*}^2.
+$$
+
+This includes horizontal, transverse and rung energy. It is not the bare rate and is not yet identified as the limiting diffusion rate. A fixed local cell trial $Z+Qh_{n,\phi}$ has energy tending to the displayed cell objective: the scaled jumps converge locally and the retained subtraction is negligible by the norm bound on h and the bare energy bound. Its mass correction tends to zero. Consequently any limit d(z) of $D_n(z)$ satisfies $0<d(z)\le\kappa_*\le a_0$, where strict positivity at fixed z follows from Section 14.6. In particular $\kappa_*>0$.
+
+A new quantitative relation follows from the uniform cancellation of Section 16.1, without assuming any L2 closed-form classification. Extract limits along a subsequence where $D_n(z)\to d(z)$ and $\|v_n(z)-Z\|^2\to m(z)$. The normalized physical optimizer has energy
+
+$$
+\langle v_n(z),L_nv_n(z)\rangle=D_n(z)-z\|v_n(z)-Z\|^2 .
+$$
+
+Its full physical current pairing is $\langle L_nZ,v_n(z)\rangle=D_n(z)$, by its defining equation. Adding any fixed local potential $h_{n,\phi}$ to Z changes this pairing by o(1), by Section 16.1. Cauchy-Schwarz in the physical energy, followed by the local convergence and the infimum over phi, now gives
+
+$$
+d(z)^2\le\kappa_*[d(z)-zm(z)].
+$$
+
+Since $D_n'(z)=\|v_n(z)-Z\|^2$, the conclusion is the strengthened defect bound
+
+$$
+\boxed{
+0\le z m(z)\le d(z)\big(1-d(z)/\kappa_*\big).
+}
+$$
+
+Compared with the usual energy trial error bound $\kappa_*-d(z)$, this gains the factor $d(z)/\kappa_*$. It directly constrains the finite-rate memory derivative by how close the full response is to the optimized local cell value. No assertion that the right side vanishes is made.
+
+In particular equality $d(z_0)=\kappa_*$ at ONE fixed positive probe on such a subsequence would imply $D_n'(z_0)\to0$ there. The exact compressed spectral formula $D_n'(z)=\int \lambda/(\lambda+z)^2\,\eta_n(d\lambda)$ then proves that the inverse-energy mass on every compact positive rate interval vanishes on that subsequence. Since the total mass of eta is uniformly bounded, the exact response-gap kernel (which vanishes at zero and infinity) proves frequency independence at all fixed positive probes on the subsequence. This is a one-probe sufficient criterion, not an assertion of equality or uniqueness of the cell limit.
+
+### 16.6 The precise current-level debt
+
+The proof has canceled every fixed local potential gradient, even with uniformly slowly varying collective coefficients, against the entire physical finite-rate spectral test class. A surviving current is represented by an actual closed limiting L2 jump field with nonzero longitudinal displacement pairing and orthogonality to local exact gradients. The uniform finite-range cohomology has no additional charge-transport direction. But two analytic obligations remain: establish the appropriate L2 closure for the phase-even Gibbs jump fields, or bypass it by a direct estimate of their displacement pairing; and prove that the longitudinal transport amplitude for the density-orthogonal bounded-rate witnesses is zero (charge calibration). Cohomological uniqueness alone does not imply this amplitude is zero. An alternative sufficient target is equality between the actual response and the optimized local cell value at a fixed positive probe. Neither has been established here.
+
+The current cancellation is at diffusive jump normalization and is a statement about the full actual generator including rungs; it is not another comparison of transport paths. No complete fixed-A memoryless law, unique coefficient, or independent certification is claimed.
