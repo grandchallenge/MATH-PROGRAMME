@@ -1424,3 +1424,136 @@ def physical_force_flow_oracle(A):
     for (a,b),v in currents.items():
         assert v==activities[a,b]*(fug[a]-fug[b])/(fug[a]+fug[b])
     return grad_checks,steps,len(flow),maxbits,len(currents),var,C2
+
+
+def finite_type_moving_particle_oracle(weights):
+    """Exact recursive type certificate on all binary slices of a short line.
+
+    Checks the permutations, Gibbs ratios and weighted telescoping lengths
+    used by the induction, not just a numerical value of its large bound.
+    """
+    from itertools import combinations
+    weights=tuple(map(F,weights))
+    if len(weights)<2 or min(weights)<=0:
+        raise ValueError("positive weights on a line of length >=2 required")
+    R=max(weights)/min(weights)
+    checks=0;intervals=0
+    def swap(x,a,b):
+        return x^((1<<a)|(1<<b)) if ((x>>a)^(x>>b))&1 else x
+    def verify(w):
+        nonlocal checks,intervals
+        N=len(w)-1
+        if N==1:return
+        chosen=w[1]
+        subseq=[0]+[i for i in range(1,N) if w[i]==chosen]+[N]
+        edges=list(zip(subseq,subseq[1:]))
+        seq=edges+edges[-2::-1]
+        assert sum(b-a for a,b in seq)<=2*N
+        assert all(sum(a<=j<b for a,b in seq)<=2 for j in range(N))
+        types=len(set(w[1:-1]))
+        for a,b in edges:
+            assert len(set(w[a+1:b]))<types
+            verify(w[a:b+1]);intervals+=1
+        for k in range(N+2):
+            states=[sum(1<<i for i in c) for c in combinations(range(N+1),k)]
+            def wt(x):
+                out=F(1)
+                for i,v in enumerate(w):
+                    if x>>i&1:out*=v
+                return out
+            mu={x:wt(x) for x in states}
+            images=list(states)
+            for a,b in seq:
+                assert len(set(images))==len(states)
+                for x,y in zip(states,images):
+                    assert mu[x]<=R**2*mu[y] and mu[y]<=R**2*mu[x]
+                    checks+=1
+                images=[swap(x,a,b) for x in images]
+            assert images==[swap(x,0,N) for x in states]
+            # Verify the resulting quadratic inequality for two independent
+            # deterministic nonconstant test functions, in exact arithmetic.
+            for test in (lambda x:F(x),lambda x:F((x*x+3*x)%19)):
+                lhs=sum(mu[x]*(test(swap(x,0,N))-test(x))**2 for x in states)
+                rhs=sum(mu[x]*(test(swap(x,j,j+1))-test(x))**2
+                        for x in states for j in range(N))
+                assert lhs<=(4*R**2)**types*N*rhs
+    verify(weights)
+    return checks,intervals
+
+
+def joint_physical_exchange_oracle(A):
+    """All-color/all-layer endpoint swaps on the 70-state physical fixture.
+
+    Checks the conjugation identity, count bridge, path-weight comparisons,
+    and exact reversible all-pair comparison energy. No phase gap asserted.
+    """
+    from itertools import combinations
+    from collections import defaultdict
+    sites,states,pi,rates=finite_conditional_block(A,2,4,lambda r,c,l:(r+c+l)%2)
+    def swap(x,i,j):
+        return x^((1<<i)|(1<<j)) if ((x>>i)^(x>>j))&1 else x
+    def color(i):
+        r,c,l=sites[i];return (r+c)%2
+    def count0(x):
+        return sum(x>>i&1 for i in range(8) if color(i)==0)
+    def f(x):
+        return F((x*x+3*x)%29)
+    bridge=0;checks=0;crosslayer=0;energy=F(0)
+    graph=defaultdict(set);same=defaultdict(set)
+    for i,j in combinations(range(8),2):
+        a,s=divmod(i,2);b,t=divmod(j,2)
+        ar,ac=divmod(a,2);br,bc=divmod(b,2)
+        # Deterministic horizontal-then-vertical cell path.
+        cells=[a]
+        if ac!=bc:cells.append(2*ar+bc)
+        if ar!=br:cells.append(b)
+        assert cells[-1]==b
+        if a==b:seq=[(i,j)]
+        else:
+            path_edges=[(2*u+s,2*v+s) for u,v in zip(cells,cells[1:])]
+            seq=path_edges+path_edges[-2::-1]
+            if s!=t:seq=[(2*b,2*b+1)]+seq+[(2*b,2*b+1)]
+        assert len(seq)<=5
+        loads=defaultdict(F)
+        lhs=F(0)
+        for x in states:
+            y=swap(x,i,j)
+            if x==y:continue
+            graph[x].add(y)
+            if color(i)==color(j):
+                same[x].add(y)
+                assert count0(x)==count0(y)
+            else:
+                assert abs(count0(x)-count0(y))==1
+                bridge+=1
+            if s!=t:crosslayer+=1
+            rate=pi[y]/(pi[x]+pi[y])
+            assert pi[x]*rate==pi[y]*pi[x]/(pi[y]+pi[x])
+            energy+=pi[x]*rate*(f(x)-f(y))**2/16
+            lhs+=pi[x]*(f(x)-f(y))**2
+            u=x
+            for p,q in seq:
+                v=swap(u,p,q)
+                if u!=v:
+                    assert (u,v) in rates
+                    assert pi[x]<=A**16*pi[u]
+                    loads[u,v]+=pi[x]*len(seq)
+                    checks+=1
+                u=v
+            assert u==y
+        rhs=F(0)
+        for (u,v),weight in loads.items():
+            assert weight<=len(seq)**2*A**16*(1+A**8)*pi[u]*rates[u,v]
+            rhs+=weight*(f(u)-f(v))**2
+        assert lhs<=rhs
+    def reach(adj,start):
+        seen={start};stack=[start]
+        while stack:
+            for y in adj[stack.pop()]:
+                if y not in seen:seen.add(y);stack.append(y)
+        return seen
+    assert len(reach(graph,states[0]))==len(states)
+    for x in states:
+        assert reach(same,x)=={y for y in states if count0(x)==count0(y)}
+    assert bridge>0 and energy>0
+    return len(states),checks,bridge,crosslayer,energy

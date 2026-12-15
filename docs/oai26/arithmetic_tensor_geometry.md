@@ -4,6 +4,70 @@
 
 **Research exposition · 14 December 2026.** This chapter reconstructs the dependency spine of six source-pinned manuscripts, with elementary worked examples and conditional deductions. It is not an independent proof of the imported theorems. Read it after [The geometry of information](geometry_of_information.md). Several December PDFs are internally dated 9 December and were released on 12 December.
 
+<figure class="f379-plate atg-dependency" id="arithmetic-tensor-dependency-map" aria-labelledby="atg-map-title">
+<div class="plate-number">Opening figure · Mathematical dependency map</div>
+<div class="atg-map-title" id="atg-map-title">From geometric cost to transcendence</div>
+<ol class="atg-map-stages">
+<li>
+<div class="atg-stage">
+<strong>Euclidean tensor geometry</strong>
+<p>Price the shared label: normalized mean width times its binary logarithmic size.</p>
+<p class="atg-reference">Euclidean geometry · Theorems 1.1 and 5.3</p>
+</div>
+<div class="atg-transition">
+<strong>Two-error stability</strong>
+<p>Arithmetic tensor geometry · Theorem 1.1 and Corollary 1.2. Fixed product of shared labels; dyadic denominators small relative to congruence depth; vanishing relative Frobenius error. For the wire-length conclusion, subexponentially many summands.</p>
+<p class="atg-evidence">Review: general bound outside published Family 382 Comparator scope; not independently reconstructed here.</p>
+</div>
+</li>
+<li>
+<div class="atg-stage">
+<strong>Arithmetic tensor geometry</strong>
+<p>Preserve the price obstruction under simultaneous Euclidean and divisibility errors. Field traces use uniform polynomial-certificate bounds.</p>
+<p class="atg-reference">Arithmetic tensor geometry · Theorems 16.4 and 16.7; additional height, precision and growth hypotheses</p>
+</div>
+<div class="atg-transition">
+<strong>Adelic comparison — a further construction</strong>
+<p>Adelic comparison · Theorem A.1. Over a totally imaginary number field, for each positive parameter, construct local functional distributions whose expected nonnegative deficits share a global height budget.</p>
+<p class="atg-evidence">Review: imported comparison theorem; not inferred from the two-error inequality alone.</p>
+</div>
+</li>
+<li>
+<div class="atg-stage">
+<strong>Adelic comparison</strong>
+<p>Local discrepancies cannot consume more than the common arithmetic height budget.</p>
+<p class="atg-reference">See Section IV for the exact weighted deficit inequality.</p>
+</div>
+<div class="atg-transition">
+<strong>Simultaneous arithmetic transport</strong>
+<p>Adelic comparison · Theorem H.1, with H1a–H1c. Polarized integral weight-zero variations, prescribed height bound and admissible tests. A common pair of embeddings and auxiliary choices serves the entire finite list at each scale; equality in the prescribed ultrafilter limit.</p>
+<p class="atg-evidence">Review: general Hodge comparison outside published Comparator scope; critical joint-choice quantifier.</p>
+</div>
+</li>
+<li>
+<div class="atg-stage">
+<strong>Arithmetic transport and monodromy</strong>
+<p>Compare filtration measurements on the same objects; control the rational orbit span and dyadic lattice index.</p>
+<p class="atg-reference">Monodromy and algebraic relations among periods · Theorems 5.5 and 6.1</p>
+</div>
+<div class="atg-transition">
+<strong>Period-orbit containment</strong>
+<p>Monodromy · Corollary 7.2 and Theorem 7.3. Compatibly presented cohomological systems at a number-field point. Polynomial relations on the inverse comparison matrix persist on its orbit under connected dyadic algebraic monodromy, descended to a rational group.</p>
+<p class="atg-evidence">Review: the general period-orbit theorem is outside published Comparator scope. The orbit dimension deduction is conditional on containment.</p>
+</div>
+</li>
+<li>
+<div class="atg-stage">
+<strong>Transcendence</strong>
+<p>Orbit dimension gives a lower bound on transcendence degree. Separate arguments are needed for varying exponential endpoints and for motivic period-map injectivity.</p>
+<p class="atg-reference">Schanuel · Theorems 1.5 and 1.1; odd zeta values · Theorems 1.1 and 1.2</p>
+<p class="atg-evidence">Selected downstream statements externally checked; this does not verify the full manuscript dependency chain.</p>
+</div>
+</li>
+</ol>
+<figcaption>Reading map, not a chain of independently established implications. The arrows identify source constructions and proof obligations; in particular A.1 is a further theorem, and Schanuel and the numerical Hoffman basis require their own application arguments. See Sections I–VII for exact statements and hypotheses and Section IX for pinned sources and verification boundaries. GCL's review priorities are two-error stability, the global deficit budget, simultaneous transport and orbit propagation.</figcaption>
+</figure>
+
 ## I. One relationship, three sites
 
 Suppose three sites form an equilateral triangle of side one. Let $D_I(d)$ denote a tensor whose factors at sites in $I$ share one label from a set of size $d$:

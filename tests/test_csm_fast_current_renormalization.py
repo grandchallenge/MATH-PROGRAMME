@@ -435,3 +435,21 @@ class FastCurrentTests(unittest.TestCase):
             self.assertEqual(bonds,12)
             self.assertGreater(var,0)
             self.assertGreater(C2,0)
+
+
+    def test_sharp_finite_type_and_joint_exchange(self):
+        from fractions import Fraction as F
+        for weights in ((1,1,1,1,1), (1,2,1,4,2,8),
+                        (F(1,16),1,4,16,F(1,4),F(1,16),16)):
+            checked,intervals=z.finite_type_moving_particle_oracle(weights)
+            self.assertGreater(checked,0)
+            self.assertGreater(intervals,0)
+        for A in (1,2,1024):
+            states,checks,bridge,crosslayer,energy=z.joint_physical_exchange_oracle(A)
+            self.assertEqual(states,70)
+            self.assertGreater(checks,0)
+            self.assertGreater(bridge,0)
+            self.assertGreater(crosslayer,0)
+            self.assertGreater(energy,0)
+        with self.assertRaises(ValueError):
+            z.finite_type_moving_particle_oracle((1,0))
