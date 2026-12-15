@@ -1474,6 +1474,60 @@ The next task is a materially richer spatial source basis, not merely another su
 **Trust quartet:** analytic stationary and periodic spectral bounds; nine new and 18 predecessor embedded digests, 128 rational periodic quotient controls, 32 weighted/Hankel controls, two exact observations excluding timings and isolated byte-identical analysis replay; actual stationary continuum spectrum and dense physical contraction open; independent verification required.
 
 
+## Multiscale zero-momentum reflected Gram test (December 15, 2026)
+
+!!! info "Result status: exact difference inequalities and exploratory seven-source comparison"
+    **Proved:** periodic reflected difference matrix constraints and the finite-box Gaussian zero-momentum magnetic comparator. **Observed:** longer-lived magnetic signal at the largest tested spatial smoothing scale. **Not established:** positivity-consistent full spectral matrix, stationary equilibration, continuum normalization, excitation threshold or mass gap. [Protected derivation, implementation and all 96 records](https://github.com/grandchallenge/MATHSOLVE/blob/a7ff224afe561eb86878e012d907a4b57dfad3b0/work_packages/YM_D003_WILSON_MULTISCALE_ZERO_MOMENTUM_GRAM.md).
+
+Use spatially averaged magnetic magnitude and traceless orientation clover sources at flow times 0.25, 0.5 and 1.0, and the spatial and plane average of a 2 by 2 Wilson loop deficit at flow time 0.5 divided by 16. Spatial means select zero momentum on the finite spatial torus. Incremental spatial flow uses fixed step 0.03125, a slight change from the previous numerical protocol. All seven sources pass gauge-invariance and time-locality checks. Fixed numerical conditioning factors are not continuum renormalization.
+
+For the reflected conditional mean vector at distance $j$ from the fixed boundary, adjacent differences cancel constant terms before multiplication. Use independent conditional trajectory averages in the two slabs. The exact periodic difference matrices are
+
+$$
+A=G(2)-2G(3)+G(4),\quad
+B=G(4)-2G(5)+G(6),\quad
+C=G(3)-2G(4)+G(5).
+$$
+
+At temporal period 16, the positive cosh transition-frequency measure gives the exact multipliers $2(\cosh x-1)$ times $\cosh(5x)$, $\cosh(3x)$ and $\cosh(4x)$ respectively, where $x=a|E_i-E_j|$. Hence
+
+$$
+0\preceq B\preceq C\preceq A,\qquad
+\begin{pmatrix}A&C\\C&B\end{pmatrix}\succeq0.
+$$
+
+The quotient for a fixed vector is the expectation of $q(x)=\cosh(3x)/\cosh(5x)$ in its normalized A-weighted spectral measure. This decreases from one to zero. A proposed lower bound on all contributing nonconstant frequencies implies $B\preceq q(x_*)A$. Small quotients bound weighted soft overlap, not absence of soft states. The weight vanishes quadratically at zero; finite-period transitions are not stationary vacuum energies. Every in-range shifted-time Hankel matrix must also be positive semidefinite.
+
+### Independent source selection and holdout
+
+Retain spatial side 8, temporal period 16 and beta 2.7. Four fresh cold/hot starts, 480 burn sweeps, 12 outer records per chain and five sweeps between records form the training cohort at inner depth 64. The selection rule maximizes the B/A quotient over singletons, pairs, the three magnetic sources and the full seven-source space, subject to the stated reduced matrix constraints. Only the magnetic source at flow time 1 passes training. Freeze it. Four independent held-out starts use the same outer protocol, with nested depths 64 and 128. All 96 outer records and the two slabs' raw means are retained.
+
+| Lag | Selected connected magnetic correlation | Descriptive between-chain SE |
+| --- | --- | --- |
+| 2 | 7.23114e-7 | 1.38831e-7 |
+| 3 | 2.82620e-7 | 8.56862e-8 |
+| 4 | 1.18218e-7 | 3.25066e-8 |
+| 5 | 4.62647e-8 | 1.94679e-8 |
+| 6 | 2.57426e-8 | 1.93012e-8 |
+
+At depth 128 all four chains are positive through lag five, but two are negative at lag six. The selected scalar passes its reduced difference and unshifted Hankel tests, yet the shifted two-by-two Hankel matrix has a negative eigenvalue. Its difference quotient falls from 0.43973 in training to 0.17067 on holdout, slightly below the flow-time-0.5 magnetic source. The full seven-source matrices are indefinite at both depths. No projection to PSD, mass fit or claim that selection improved the true spectral overlap.
+
+### Finite-box massless comparison
+
+The exact linearized Gaussian magnetic comparator for the spatial mean follows by spatial Parseval and Wick contraction. For spatial lattice momentum $p$, let $h_i=2\sin(p_i/2)$, $\lambda=\sum_i h_i^2$, $c_i=\cos(p_j/2)\cos(p_k/2)$ for the complementary plane, and $M_{ij}=c_i c_j(\lambda\delta_{ij}-h_i h_j)$. Write $R_p(t)$ for the periodic temporal resolvent. With $N=8^3$ and three independent Gaussian colors,
+
+$$
+G^{\rm free}_{S,s}(t)=\frac{2}{3N^2}
+\sum_{p\ne0}\|M(p)\|_{\rm HS}^2 e^{-4s\lambda}R_p(t)^2.
+$$
+
+At flow time 1 the interacting lag-three through lag-six retention ratios relative to lag two are approximately 0.391, 0.163, 0.0640 and 0.0356; the finite-period Gaussian values are 0.216, 0.0474, 0.0107 and 0.00256. These are not uncertainty-controlled physical continuum differences. The massless free vacuum has a finite spatial box two-photon threshold in this zero-momentum channel, $4\mathrm{arsinh}(\sin(\pi/8))$, in lattice units, which vanishes as the spatial period grows. The periodic trace also includes excited-to-excited transitions.
+
+Prioritize the more persistent magnetic channel with stationary-period and spatial-volume controls before increasing the source dimension again. Require shifted as well as unshifted spectral consistency; use a matched physical scale and justified normalization for any continuum inference. The larger basis is not dense in the full physical domain, and finite-precision overlaps cannot exclude arbitrarily soft states.
+
+**Trust quartet:** analytic difference and Gaussian comparator; 15 embedded digests, 128 rational spectral controls, frozen selection and analysis summaries reproduced byte-for-byte, one exact observation replay excluding timing from the lost-receipt chain; stationary continuum spectrum and dense-domain contraction open; independent verification required.
+
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane has reproduced the finite-period orientation residual through lag three, but the trained two-source advantage did not survive fresh seeds and long-time spectral consistency fails. Enlarge the physically distinct spatial source basis and acquire a positivity-consistent reflected correlation matrix with stationary and scale controls. The actual continuum excitation threshold, phase correspondence and dense-domain contraction remain open.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane has a multiscale zero-momentum scalar basis and a more persistent measured magnetic signal, but full and shifted-time spectral consistency fail. Prioritize stationary-period and spatial-volume controls, positive-time precision and matched physical scales before any mass extraction. Continuum reconstruction, phase correspondence and dense-domain contraction remain open.
