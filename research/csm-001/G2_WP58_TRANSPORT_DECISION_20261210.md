@@ -1369,3 +1369,339 @@ The scale distinction for the nongradient source is essential. The actual contin
 The no-log moving-particle comparison closes the mechanical conductance bottleneck across both colors, and the fixed-local-volume two-block inequality gives a direct physical inverse-energy replacement, on its stated source class. The unresolved obligation is not the possibility of a conserved transformation or the separate checkerboard counts. It is the phase-appropriate joint conditional current replacement at current normalization, after subtracting the optimized microscopic corrector. In particular we have not shown that the conditional slow components of the corrected current are exhausted by the conserved density gradient, with an inverse-energy error tending to zero. Neither the comparison form bound nor the iterated two-block estimate proves that fact.
 
 The classical Varadhan–Yau hydrodynamic theorem assumes a stronger mixing condition uniformly in boundary conditions and chemical potential (section 2, Assumption A) and uses finite-volume diffusive gap estimates in its current replacement and closed-form argument. The fixed ordered bilayer has two orientations; its existing phase-conditioned static decay is not that uniform hypothesis. We therefore do not invoke the theorem to conclude closure. The desired frequency-independence at fixed A, unique limiting coefficient, and independent certification remain open. No new WP or artificial phase-conditioned rate has been introduced.
+
+
+## 16. Corrected-current cancellation at diffusive normalization and closed-form localization of the remaining memory
+
+Internal analytical candidate. Section 15 admitted via #4364 (f73e95e4a0af768e0f773fb35dda65dc253ab7d1), protected starting revision 2ba390dee4db524bc292c1bafa9331060c721473. Continue the current replacement itself, not another mechanical transport comparison. Fix A>=1024 first. The SPS enrichment is to work in the physical jump-field Hilbert space, rather than try to approximate arbitrary slow observables by local functions. We prove uniform current-level annihilation of local potential gradients against the actual finite-rate spectral sector, including slowly modulated potentials, and show that a surviving memory gap requires a closed, locally coclosed limiting physical jump field. We obtain a sharper cell-energy upper bound on the possible memory derivative. The final charge calibration of the harmonic component is not proved.
+
+### 16.1 Physical scaled jump fields and uniform cancellation
+
+Work in the complex first axial translation sector of WP58 Section 9, conjugate-first inner product, $k=2\pi/n$, $Z=T_kq/\sqrt{\chi_n}$. The cosine and sine problems have the same scalar response by translation and reflection. For a function f in this sector and a representative physical bond e of each of the five types (including the rung), define
+
+$$
+\mathcal F_{n,e}(f)=n^2(f(X^e)-f(X)).
+$$
+
+Define the representative-bond norm and inner product by
+
+$$
+\|F\|_{\mathrm{edge},n}^2=\frac12\sum_e\mathbb E_{\pi_n}[c_e|F_e|^2].
+$$
+
+All fields below are set to zero on inactive bonds. Translation covariance gives the EXACT identity
+
+$$
+\langle f,L_ng\rangle=\langle\mathcal F_n(f),\mathcal F_n(g)\rangle_{\mathrm{edge},n}.
+$$
+
+Here the n^2 from diffusive time and the n^2 translates of each bond cancel the two factors n^-2 in the jump differences. For a fixed cylinder function phi let
+
+$$
+h_{n,\phi}=T_k\phi/n,\qquad
+\mathcal F_n(h_{n,\phi})=D_k\phi ,
+$$
+
+with the finite derivative sum $D_k$ of WP58 Section 9. That section proves $\|h_{n,\phi}\|\le C_{A,\phi}n^{-1/2}$; no bounded-energy approximation of f by h is assumed. Consequently, for every f in this sector with $\|L_nf\|\le C$,
+
+$$
+\boxed{
+|\langle D_k\phi,\mathcal F_n(f)\rangle_{\mathrm{edge},n}|
+=|\langle h_{n,\phi},L_nf\rangle|
+\le C_{A,\phi} C n^{-1/2}.
+}
+$$
+
+This estimate is at current normalization (the scaled jump field), not density normalization. In particular let f range over the norm-unit spectral subspace of the compressed B with spectrum in [0,M] in the axial sector. Since $P$ is the projection onto Z there,
+
+$$
+L_nf=Bf+Z\langle R,f\rangle,\qquad
+|\langle R,f\rangle|=|\langle L_n^{1/2}Z,L_n^{1/2}f\rangle|
+\le\sqrt{a_0 M}.
+$$
+
+Thus $\|L_nf\|\le M+\sqrt{a_0M}$ uniformly over the full spectral subspace, however nonlocal f is. Also $D_k\phi-D_0\phi=O_\phi(n^{-1})$ pointwise. The cancellation therefore holds uniformly for all these finite-rate tests and for the local zero-wavevector potential gradients themselves. This is stronger than exclusion of fixed-range additive observables as witnesses: the tests here need not be additive or local. It does not say that the whole corrected displacement field lies in the annihilated space.
+
+The same bound holds for the actual normalized optimizer $v_n(z)=(L_n+z)^{-1}Z/\widehat c_n(z)$, uniformly for z in any compact positive interval. Its defining equation implies $\|L_nv_n(z)\|\le a_0+z+z\|v_n(z)\|$, and $\|v_n(z)\|\le(a_0+z)/z$. These follow from $\widehat c_n(z)\ge1/(a_0+z)$ and the resolvent norm. The difference of two such optimizers also has bounded generator image. We do not apply this ordinary-generator-norm bound to $g_n(z)=v_n(z)-Z$ individually; $L_nZ$ has a growing microscopic contribution.
+
+### 16.2 Cancellation even with slowly varying collective coefficients
+
+There is a useful extension that rules out a class of nonlinear mixed microscopic/collective potential contributions. Let H_n be any bounded function of the full physical configuration with $\|H_n\|_\infty\le C_H$ and $\sup_{X,e}n^2|\Delta_eH_n(X)|\le C_H$ for all physical bonds. For example any fixed bounded smooth function with bounded derivatives of a fixed finite collection of normalized macroscopic density waves has this property, by their susceptibility floors and Fourier jump bounds. There is no assumption that H_n and the local field are independent.
+
+Use the all-bond norm $\|F\|_{\mathrm{all},n}^2=(2n^2)^{-1}\sum_{x,e}\mathbb E_{\pi_n}c_{e+x}|F_{e+x}|^2$, which gives the same energy identity for arbitrary functions with scaled jumps. The product difference has the exact decomposition
+
+$$
+n^2\Delta(h_{n,\phi}H_n)
+=H_n n^2\Delta h_{n,\phi}
++h_{n,\phi}(X^e)n^2\Delta H_n .
+$$
+
+Detailed balance implies $\mathbb E c_e|h_{n,\phi}(X^e)|^2=\mathbb E c_e|h_{n,\phi}(X)|^2\le\|h_{n,\phi}\|^2$. The second field in the decomposition has all-bond norm at most $\sqrt{5/2}C_H\|h_{n,\phi}\|$. The first field therefore satisfies, for any f,
+
+$$
+\boxed{
+|\langle H_n n^2\Delta h_{n,\phi},n^2\Delta f\rangle_{\mathrm{all},n}|
+\le C_H\|h_{n,\phi}\|
+\big(\|L_nf\|+\sqrt{5/2}\langle f,L_nf\rangle^{1/2}\big).
+}
+$$
+
+In particular it tends to zero uniformly for the finite-rate tests of Section 16.1, including normalized resolvent optimizers, and for all H_n with the stated common bounds. This is a direct cancellation of local-potential jump fields with macroscopic state-dependent coefficients. It is not a closure assumption for all nonlinear slow functions or all possible current fields.
+
+### 16.3 A surviving finite-rate witness yields an actual closed limiting jump field
+
+Take any subsequence with local equilibrium convergence $\pi_n\to\pi_*$ and $\chi_n\to\chi_*>0$, obtainable by compactness and the susceptibility bounds. No uniqueness of either limit is assumed. The finite-pattern probability bound of WP58 Section 3, applied to an arbitrary fixed set of bits, gives full cylinder support of $\pi_*$. Under any fixed finite permutation of physical bits the exact finite Gibbs probability ratio is a bounded positive cylinder function independent of n once the support lifts without wrap. Passing the change-of-measure identity on cylinders to the limit shows that the same ratio is the Radon-Nikodym derivative for the corresponding permutation of $\pi_*$. This is sufficient for all local change-of-variable operations below.
+
+Take arbitrary axial-sector f_n with bounded diffusive energy. The edge norm of $\mathcal F_n(f_n)$ is bounded; the rates are bounded below by $r_A=(1+A^8)^{-1}$ on active bonds. On a further subsequence the pairings of these five fields with every cylinder test converge (take a countable dense system of rational cylinder tests). By Cauchy-Schwarz, local equilibrium convergence, and the Riesz representation theorem, the limit is represented by an edge field F in the rate-weighted L2 space of $\pi_*$, with
+
+$$
+\|F\|_{\mathrm{edge},*}^2\le\liminf_n\langle f_n,L_nf_n\rangle .
+$$
+
+To attain the stated liminf choose a subsequence along it before taking the diagonal extraction, or use the finite-test dual norm formula directly along the convergent pairing subsequence. The field vanishes on inactive bonds. Extend it to all bonds by lattice translation. This is justified by the exact translation law $\mathcal F_{n,e+x}(f_n)(X)=e^{ikx_1}\mathcal F_{n,e}(f_n)(\tau_xX)$; the phase tends to one for fixed x. Antisymmetry under reversal of a physical exchange follows from the exact involution identity for each finite jump and the local change-of-measure identity.
+
+The limiting field is closed: for every finite sequence of actual allowed exchanges which returns the configuration to itself, the sum of its edge values evaluated at successive configurations is zero almost surely on that loop event. Indeed the finite scaled jump sum telescopes to zero pointwise. Multiply by a cylinder test and the indicator of the local loop event, change variables in each term by the preceding finite permutation, then pass to the pairing limits. All change-of-measure factors are bounded cylinder functions, and an unweighted active-field test can be represented as a weighted one using $1/c_e\le1/r_A$ on active bonds. Density of cylinder tests gives the loop identity almost surely. There are only countably many finite exchange sequences, so all these identities hold on a common full-measure set. This is genuine physical configuration-space closedness, not the assumption that the weak limit has finite support.
+
+Let $\mathscr G_*$ be the closed edge-norm span of all $D_0\phi$ with phi a cylinder potential. The preceding cancellation proves that if f_n also has bounded generator image, then $F\perp\mathscr G_*$. In particular every finite-rate compressed spectral witness yields a closed limiting field locally orthogonal to all potential gradients. The displacement field for the normalized density has the explicit local limit
+
+$$
+\xi_e=\lim_n\mathcal F_{n,e}(Z)
+=\begin{cases}
+(2\pi i/\sqrt{\chi_*})(x_a-x_b), & e=(a,b)\text{ in the positive first axis in either layer},\\
+0, & \text{transverse bonds and rungs}.
+\end{cases}
+$$
+
+The sign follows by expanding $n(1-e^{ik})(x_b-x_a)/\sqrt{\chi_n}$. If a compact compressed spectral interval [epsilon,M] has inverse-energy current mass at least delta>0 along a subsequence, choose $f_n=E_B([\epsilon,M])R/\|E_B([\epsilon,M])R\|$. Then f_n has norm one, energy at most M, and bounded generator image as above. The exact current pairing and local limit give
+
+$$
+\boxed{
+\langle \xi,F\rangle_{\mathrm{edge},*}
+=\lim_n\langle R,f_n\rangle\ge\sqrt{\epsilon\delta}>0 .
+}
+$$
+
+The scalar pairing is real nonnegative by this choice of f. This proves that a surviving memory contribution cannot be an exact local-potential component, even when arising from a collective or nonlocal observable. It must have a nonzero displacement pairing in the locally coclosed closed-form sector.
+
+### 16.4 Uniformly local cohomology of the physical bilayer
+
+For the purely geometric finite-range subclass, we can characterize the closed forms exactly. Use Bannai, Kametani and Sasada, *Topological structures of large-scale interacting systems via uniform functions and forms*, Forum of Mathematics, Sigma 12 (2024), e107, Theorem 5.17 and Corollary 5.19 (https://doi.org/10.1017/fms.2024.61). Their uniform cohomology theorem identifies the quotient of translation-invariant closed uniform forms by gradients of translation-invariant uniform potentials with the group of homomorphisms from translations into the vector space of conserved quantities. We use this algebraic theorem only, not an L2 closed-form theorem for a Gibbs equilibrium.
+
+Its hypotheses apply to the physical infinite graph $\mathbb Z^2\times\{0,1\}$ with horizontal, vertical and rung edges. The binary swap interaction has exactly one conserved singleton direction, the total bit count. On any finite connected induced graph adjacent swaps generate all permutations and hence connect every equal-count fiber. The graph has one infinite connected complement of every graph ball: in each layer the removed vertices form a lattice diamond (radii differing by one, with the empty layer allowed for radius zero), each planar complement is connected, and outside the larger diamond the two complements join by rungs. Thus it is strongly transferable and hence transferable in the sense of the theorem. The spatial translation group $\mathbb Z^2$ acts freely, with two vertices in its fundamental domain.
+
+If a limiting F from Section 16.3 is uniformly local (each representative depends on a fixed finite set of bits), its almost-sure closed identities extend to all configurations, because every finite cylinder pattern has positive $\pi_*$ probability. It therefore defines a uniform closed form on finite-support configurations. The theorem gives, after complexification,
+
+$$
+F=D_0\phi+\alpha_1\zeta_1+\alpha_2\zeta_2 ,
+$$
+
+where $\zeta_j$ is the exchange derivative of the formal total particle position in axis j: the signed occupation difference on positive bonds of that axis, zero on other bonds. The exact uniform potential is representable by one cylinder translation sum: its bounded-diameter square-free monomial coefficients are translation invariant, with finitely many support shapes up to spatial translation. Choosing one representative per shape expresses its exchange derivative as $D_0\phi$. The layer labels remain part of the support shapes. The transverse reflection symmetry of the first axial sector, inherited by the spectral witness and the actual optimizer, excludes the transverse coefficient. Rungs do not introduce a third independent displacement, since the layer coordinate has only two values and its difference is a local potential gradient. Equivalently the quotient is two-dimensional before selecting an axis and one-dimensional in the longitudinal reflection sector.
+
+Thus there is no independent finite-range cohomology class of microscopic rearrangements beyond spatial transport of the one conserved count. In the longitudinal sector, if F is uniformly local and $F\perp\mathscr G_*$, it must be a scalar multiple of the orthogonal projection of $\xi$ onto $\mathscr G_*^\perp$. More generally this conclusion holds if F lies in the edge-norm closure of the uniformly local closed forms in that symmetry sector: the sum of a closed subspace and a finite-dimensional space is closed.
+
+This statement does NOT establish that every rate-weighted L2 closed form in the actual low-temperature Gibbs law is such a limit of uniform forms. The L2 decomposition literature includes Bannai and Sasada, arXiv:2111.08934, where product equilibrium and an appropriate mean-field gap are assumptions; the physical bilayer equilibrium here is not product. Neither the uniform theorem nor the sharp moving-particle comparison of Section 15 justifies importing the L2 conclusion. Moreover, even an L2 decomposition would leave a longitudinal harmonic amplitude to be calibrated by the macroscopic density. A single allowed cohomology direction can still carry a frequency-dependent amplitude.
+
+### 16.5 Optimized local current and a sharper bound on the memory derivative
+
+Along the local-equilibrium subsequence of Section 16.3 define the actual equilibrium cell value
+
+$$
+\kappa_*=\inf_{\phi\ \mathrm{cylinder}}\|\xi+D_0\phi\|_{\mathrm{edge},*}^2
+=\|\Pi_{\mathscr G_*^\perp}\xi\|_{\mathrm{edge},*}^2.
+$$
+
+This includes horizontal, transverse and rung energy. It is not the bare rate and is not yet identified as the limiting diffusion rate. A fixed local cell trial $Z+Qh_{n,\phi}$ has energy tending to the displayed cell objective: the scaled jumps converge locally and the retained subtraction is negligible by the norm bound on h and the bare energy bound. Its mass correction tends to zero. Consequently any limit d(z) of $D_n(z)$ satisfies $0<d(z)\le\kappa_*\le a_0$, where strict positivity at fixed z follows from Section 14.6. In particular $\kappa_*>0$.
+
+A new quantitative relation follows from the uniform cancellation of Section 16.1, without assuming any L2 closed-form classification. Extract limits along a subsequence where $D_n(z)\to d(z)$ and $\|v_n(z)-Z\|^2\to m(z)$. The normalized physical optimizer has energy
+
+$$
+\langle v_n(z),L_nv_n(z)\rangle=D_n(z)-z\|v_n(z)-Z\|^2 .
+$$
+
+Its full physical current pairing is $\langle L_nZ,v_n(z)\rangle=D_n(z)$, by its defining equation. Adding any fixed local potential $h_{n,\phi}$ to Z changes this pairing by o(1), by Section 16.1. Cauchy-Schwarz in the physical energy, followed by the local convergence and the infimum over phi, now gives
+
+$$
+d(z)^2\le\kappa_*[d(z)-zm(z)].
+$$
+
+Since $D_n'(z)=\|v_n(z)-Z\|^2$, the conclusion is the strengthened defect bound
+
+$$
+\boxed{
+0\le z m(z)\le d(z)\big(1-d(z)/\kappa_*\big).
+}
+$$
+
+Compared with the usual energy trial error bound $\kappa_*-d(z)$, this gains the factor $d(z)/\kappa_*$. It directly constrains the finite-rate memory derivative by how close the full response is to the optimized local cell value. No assertion that the right side vanishes is made.
+
+In particular equality $d(z_0)=\kappa_*$ at ONE fixed positive probe on such a subsequence would imply $D_n'(z_0)\to0$ there. The exact compressed spectral formula $D_n'(z)=\int \lambda/(\lambda+z)^2\,\eta_n(d\lambda)$ then proves that the inverse-energy mass on every compact positive rate interval vanishes on that subsequence. Since the total mass of eta is uniformly bounded, the exact response-gap kernel (which vanishes at zero and infinity) proves frequency independence at all fixed positive probes on the subsequence. This is a one-probe sufficient criterion, not an assertion of equality or uniqueness of the cell limit.
+
+### 16.6 The precise current-level debt
+
+The proof has canceled every fixed local potential gradient, even with uniformly slowly varying collective coefficients, against the entire physical finite-rate spectral test class. A surviving current is represented by an actual closed limiting L2 jump field with nonzero longitudinal displacement pairing and orthogonality to local exact gradients. The uniform finite-range cohomology has no additional charge-transport direction. But two analytic obligations remain: establish the appropriate L2 closure for the phase-even Gibbs jump fields, or bypass it by a direct estimate of their displacement pairing; and prove that the longitudinal transport amplitude for the density-orthogonal bounded-rate witnesses is zero (charge calibration). Cohomological uniqueness alone does not imply this amplitude is zero. An alternative sufficient target is equality between the actual response and the optimized local cell value at a fixed positive probe. Neither has been established here.
+
+The current cancellation is at diffusive jump normalization and is a statement about the full actual generator including rungs; it is not another comparison of transport paths. No complete fixed-A memoryless law, unique coefficient, or independent certification is claimed.
+
+
+## 17. Microscopic cell completeness and an exact separation of the remaining memory
+
+Internal analytical candidate extending the Section 16 PR #4367, exact previous candidate 20dee004361ddd9fc91b6fe360dca919961cf32d. Its pre-queue routing check failed on a protected-base identity race (run 49536174818, job 152512920636); scientific replay and policy checks passed. Current protected base b0beda1d869693f8c50bbc0bf614ff0e94f542de. The following is a substantive extension, not a synchronization-only commit. Fix A>=1024 independently of n. The objective is to calibrate the optimized local cell energy against the entire actual microscopic-rate spectral correction. We establish equality at that scale, without invoking a Gibbs L2 closed-form theorem. This separates the unresolved longitudinal amplitude into genuinely finite-rate memory and a possible additional frequency-independent intermediate-scale renormalization. It does not prove the former vanishes.
+
+### 17.1 Uniform canonical Fourier moments for local potentials
+
+Let m=n^2, let p_j be the one-layer periodic transformed Ising count probabilities, c_n=sum_j p_j^2, and write E_j for expectation under that layer conditioned on count j. The exact bilayer law draws j with probability p_j^2/c_n, then draws its two transformed layers independently with that conditional count. WP57 and Section 7.3 give a uniform-in-n bound on max_j p_j/c_n at fixed A. Use the full discrete torus Fourier transform $T_p a=n^{-1}\sum_x e^{ip\cdot x}a_x$.
+
+For any fixed bounded one-layer cylinder observable a and every nonzero torus character p, uniformly in n,p,
+
+$$
+\mathbb E_{\mu_n}|T_p a|^4\le C_{A,a}.
+$$
+
+Here is the extension of WP57 Sections 3–4 from single bits to a fixed support. In the short contour gas conditional on either exterior sign, center a by its sign-conditioned mean; the Fourier sum is unchanged because p is nonzero. In the fourth-moment expansion choose the position with largest nearest-neighbor distance r among the four labelled translates (repeats allowed). Its fixed support is separated from the union of the three other supports by at least r minus a fixed support diameter constant. Apply WP57 Section 3's covariance bound to this centered factor and the product of the other three (conjugate factors are allowed). The absolute expectation is at most C_a q^r for q=19/20, with the constant absorbing overlapping supports and their diameter. The number of quadruples with largest nearest-neighbor distance at most r is at most 19 m^2(2r+1)^6 by the pair-or-spanning-tree argument of WP57 Section 4. The four Fourier weights have product m^-2, so summation gives a finite constant. On the exponentially rare long-contour event bound the fourth power by m^2 times the fourth power of the cylinder supremum. This proves the estimate for the original one-layer mixture and all nonzero characters; it makes no claim of decay of uncentered zero-wavevector phase fluctuations.
+
+Define the conditional centered structure factors
+
+$$
+s_{a,j}(p)=\mathbb E_j|T_p(a-\mathbb E_j a)|^2 .
+$$
+
+At nonzero p, Jensen and the preceding fourth moment show $\sum_j p_j s_{a,j}(p)^2\le C_{A,a}$. At zero p use the deterministic bound $s_{a,j}(0)\le4m\|a\|_\infty^2$. In particular for the bilayer count weight we have
+
+$$
+\sum_j\frac{p_j^2}{c_n}s_{a,j}(p)^2\le C_{A,a}\qquad(p\ne0).
+$$
+
+Now take a product cylinder $a_x(u)b_x(v)$ of observables from the two transformed layers. Any bounded bilayer cylinder is a finite linear combination of such products, by expansion on its finite Boolean support. Given j, write both factors as their conditional means plus centered functions. The constant term vanishes at nonzero k, and the two linear terms have uniformly bounded averaged second moments by the preceding estimates. The remaining centered product has the exact conditional identity
+
+$$
+\mathbb E\!\left[|T_k((a-\mathbb E_j a)(b-\mathbb E_j b))|^2\mid j\right]
+=\frac1m\sum_p s_{a,j}(p)s_{b,j}(k-p).
+$$
+
+This is Parseval applied to the product of the two conditional covariance functions, using conditional independence, not independence of the canonical bilayer without conditioning. For p different from 0 and k, Cauchy-Schwarz in the count weights and the fourth-moment estimates bound the average of each summand by a constant independent of p. The terms p=0 and p=k have one potentially large zero-mode factor, bounded by C_a m or C_b m; the other factor has bounded averaged first moment. The factor 1/m cancels that loss. Since there are m characters, we conclude
+
+$$
+\boxed{\sup_{n,\ k\ne0}\mathbb E_{\pi_n}|T_k\phi|^2\le C_{A,\phi}}
+$$
+
+for every fixed bounded physical bilayer cylinder phi. Constants depend on its support and A. This improves the earlier crude O(n) bound of WP58 Section 9, without assuming canonical uniform spatial mixing. In particular the local cell lift $h_{n,\phi}=T_k\phi/n$ has norm O(1/n). All cancellation estimates of Section 16.1–2 for fixed potentials consequently improve to O(1/n), uniformly over the stated bounded-generator-image tests and slowly varying bounded multipliers.
+
+### 17.2 Two rate scales and the actual cell energy
+
+Use the scalar axial sector and exact current measure of WP58, with $a_n=\langle Z,L_nZ\rangle$, $R=QL_nZ$, $B=QL_nQ$, and $\eta_n(d\lambda)=\lambda^{-1}\langle R,E_B(d\lambda)R\rangle$. Its mass is at most a_0. Its microscopic rescaling is the pushforward measure $\mu_n^{\rm mic}$ under $s=\lambda/n^2$. Along any subsequence with local equilibrium limit, positive susceptibility limit and weak compactified microscopic measure limit $\mu^{\rm mic}$, write a_* for the bare energy limit (which exists on this subsequence by the representative local jump formula), xi for the normalized displacement field and $\kappa_*=\inf_\phi\|\xi+D_0\phi\|_{\mathrm{edge},*}^2$ as in Section 16.5.
+
+The moment bound $\|R\|^2/n^2\le C_A$ from WP58 Sections 3–4 shows there is no atom of $\mu^{\rm mic}$ at infinity. We establish the exact sum rule
+
+$$
+\boxed{
+a_*-\kappa_*=\mu^{\rm mic}((0,\infty)).
+}
+$$
+
+It is an equality for the actual compressed physical generator. In particular no local-potential cell gain remains unaccounted for at rates small relative to n^2, and no inverse-energy current mass at strictly positive microscopic rates is missed by the optimized local cell problem.
+
+### 17.3 Local trials cannot extract a hidden submicroscopic gain
+
+For a fixed cylinder take g=Qh_{n,\phi}. Section 17.1 and contraction imply $\|g\|\le C_\phi/n$. Its zero-probe variational gain is
+
+$$
+J_n(g)=-2\mathrm{Re}\langle R,g\rangle-\langle g,Bg\rangle .
+$$
+
+Split at $\lambda=\delta n^2$. The gain from the lower spectral range is bounded above by $2\|g\|\|E_B([0,\delta n^2))R\|\le2C_\phi\sqrt{\delta a_0}$, since $\|E_B([0,\delta n^2))R\|^2\le\delta n^2 a_0$. On the upper range completing the square gives the upper bound $\eta_n([\delta n^2,\infty))$. This argument does not require a uniform spectral gap. Hence
+
+$$
+J_n(g)\le 2C_\phi\sqrt{\delta a_0}+\mu_n^{\rm mic}([\delta,\infty]).
+$$
+
+For fixed phi its energy limit exists by local convergence, and the retained projection subtraction is negligible by its O(1/n) norm and bounded bare energy. Pass to the limit (use the closed-set bound for [delta,infinity]) and then send delta to zero. Every fixed cell gain is at most the limiting strictly positive microscopic-rate mass. Taking the supremum over phi proves $a_*-\kappa_*\le\mu^{\rm mic}((0,\infty))$.
+
+The improved canonical local Fourier bound is essential here: an O(n^-1/2) norm for the cell lift would not control its pairing with the spectral source at cutoff delta n^2.
+
+### 17.4 Physical finite-time correctors are approximable in edge energy by fixed local potentials
+
+For fixed microscopic time T, use the actual forward corrector $g_n(T)=Qe^{-TH}Z$ of WP58 Section 8. Compare it with $g_n^0(T)=-(1-e^{-TB/n^2})B^{-1}R$. The exact projected Duhamel identity there yields
+
+$$
+\|B^{1/2}(g_n(T)-g_n^0(T))\|\le a_0^{3/2}T/n^2 .
+$$
+
+Its zero-probe gain therefore differs by o(1) from the exact compressed gain
+
+$$
+J_n(g_n^0(T))=\int(1-e^{-2Ts})\mu_n^{\rm mic}(ds).
+$$
+
+For example use $J_n(g)=-2\mathrm{Re}\langle B^{-1/2}R,B^{1/2}g\rangle-\|B^{1/2}g\|^2$, the bound $\|B^{-1/2}R\|\le\sqrt{a_0}$ and the bounded energies of both trials.
+
+We need a fixed-local-support approximation in the EDGE energy, not just a supremum error whose factor n could defeat a fixed truncation. Write the physical continuity equation in the complex axial sector as $HZ=(1-e^{ik})T_k j/\sqrt{\chi_n}$ with the appropriately oriented sum j of the two physical horizontal currents (the sign convention is fixed by this identity). Translation covariance gives
+
+$$
+g_n(T)=Q\,T_k\phi_{n,T}/n,\qquad
+\phi_{n,T}=-\frac{n(1-e^{ik})}{\sqrt{\chi_n}}\int_0^T e^{-tH}j\,dt .
+$$
+
+For radius l truncate the physical clock process around the fixed support of j, retaining only clocks whose full read supports lie in the ball. Let $\phi_{n,T,l}$ use that truncated evolution. At fixed T,l its only n-dependent coefficient is the displayed bounded Fourier factor, which converges along the subsequence. Denote the corresponding limiting cylinder by $\phi_{T,l}$.
+
+To control its edge error use the graphical backward-chain estimate of WP58 Section 8. Uniformly up to T the supremum error of truncation is bounded by a constant times
+
+$$
+u_T(l)=\sum_{r\ge\max(0,\lfloor(l-C)/3\rfloor)}(DT)^r/r!,
+$$
+
+with fixed constants C,D accounting for the read-support size. Moreover if a physical bond at distance d from the current support is swapped in the initial configuration, the resulting change in its full time-evolved expected current is bounded by C u_T(d), by coupling both initial configurations to the same physical clocks and marks. A nonzero difference requires a backward chain reaching the swapped bits. Both estimates hold uniformly in the initial configuration, and with periodic distances on the torus.
+
+In the finite derivative sum $D_k(\phi_{n,T}-\phi_{n,T,l})$ at a fixed representative bond, the translates within distance l+C contribute at most $C_{A,T}(1+l)^2u_T(l)$ by the uniform truncation error. Farther translates have zero truncated derivative; sum their full influence bound over distance shells, at most $C_{A,T}\sum_{d>l-C}(1+d)^2u_T(d)$. Both bounds tend to zero as l tends to infinity for fixed T, by factorial tails, uniformly over sufficiently large n. The all-bond norm of the scaled field error therefore tends to zero. Removing the retained direction also costs a vanishing error: the unprojected ordinary norm error is bounded by the uniform truncation error, since $T_k/n$ is a weighted average of n^2 translates; the retained energy is bounded by a_0 times its squared norm. Replacing the limiting Fourier coefficient by its finite-n value for fixed l makes a further o(1) energy error. Thus
+
+$$
+\lim_{l\to\infty}\limsup_n
+\|B^{1/2}(g_n(T)-Qh_{n,\phi_{T,l}})\|=0 .
+$$
+
+This proof works in the actual fixed-count chain, with rungs included and no artificial phase fixing. The bounded-time truncation is a proof approximation, not a modified equilibrium dynamics. In particular T is fixed before the limit in l; we do not claim the same estimate uniformly over growing T at fixed support.
+
+The exact gain functional is Lipschitz on bounded energy balls in the energy norm, by the same inverse-energy source bound used above. For each fixed T the preceding approximation implies
+
+$$
+\int(1-e^{-2Ts})\mu^{\rm mic}(ds)\le a_*-\kappa_* .
+$$
+
+The integral limit follows from weak compactified convergence; its integrand is continuous with value one at infinity. Increase T to infinity and apply monotone convergence. Together with Section 17.3 and the absence of mass at infinity this proves the sum rule. It also gives the physically constructive equality
+
+$$
+\lim_{T\to\infty}\lim_n
+\langle Z+g_n(T),L_n(Z+g_n(T))\rangle=\kappa_* .
+$$
+
+The inner limit is along the specified equilibrium/microscopic spectral subsequence. Thus physical forward evolution on microscopic time exhausts exactly the optimized cell correction, not merely a fixed fraction of it.
+
+### 17.5 What the material can still remember: exact scale separation
+
+Extract also the compactified diffusive spectral limit $\eta$ of $\eta_n$ along the same subsequence. Since every fixed positive microscopic cutoff corresponds to diverging diffusive rates, $\eta(\{\infty\})\ge\mu^{\rm mic}((0,\infty))$. More explicitly for continuity points delta>0 of the microscopic measure and any finite M, the closed compactified interval [M,infinity] contains the microscopic window [delta n^2,infinity] for all sufficiently large n. Pass to the limits and then increase M and decrease delta. Define
+
+$$
+\gamma_*=\eta(\{\infty\})-\mu^{\rm mic}((0,\infty))\ge0 .
+$$
+
+This is a possible additional inverse-energy mass at rates diverging on diffusive time but vanishing relative to microscopic n^2. The terminology denotes the difference of the two weak-limit masses; it does not assume a particular intermediate time scale or a separate physical mode.
+
+For fixed z>0 the response kernel $\lambda/(\lambda+z)$ extends continuously to the compactified half-line, with values zero and one at the endpoints. The exact physical response and the microscopic sum rule give
+
+$$
+\boxed{
+d(z)=\kappa_*-\gamma_*-
+\int_{(0,\infty)}\frac{\lambda}{\lambda+z}\,\eta(d\lambda).
+}
+$$
+
+The three terms have different meanings. The first is the calibrated, fully exhausted microscopic cell value. The second is a frequency-independent additional renormalization which could escape below every fixed positive microscopic cutoff. The third is the only possible frequency-dependent correction. In particular
+
+$$
+\lim_{z\to\infty}d(z)=\kappa_*-\gamma_*,
+\qquad
+d'(z)=\int_{(0,\infty)}\frac{\lambda}{(\lambda+z)^2}\,\eta(d\lambda).
+$$
+
+Differentiation is of this limiting integral on compact positive probe intervals, justified by the bounded continuous derivative kernel and finite mass. No interchange with an uncontrolled derivative at zero is needed. Consequently frequency independence is equivalent to the vanishing of the restriction of eta to (0,infinity); it is NOT equivalent to equality with the local cell value, because gamma_* might be positive even when no finite-rate memory survives. Section 16.5's one-probe equality remains sufficient but need not be necessary.
+
+The exact remaining longitudinal calibration target can now be stated without mixing these two effects: for every finite-rate density-orthogonal compressed spectral witness of Section 16.3, its limiting displacement pairing must vanish. Equivalently the difference between the physical response at two fixed positive probes must tend to zero. Proving that the microscopic cell correction exhausts the positive microscopic-scale mass does not bound the part of the spectrum collapsing to zero on that scale. In particular our new sum rule cannot be used to assert the sought autonomy merely by sending microscopic T to infinity after n. This is the order-of-limits obstruction, not an identified surviving memory mechanism. No finite-rate witness for the actual growing material, full Gibbs L2 calibration, unique limiting coefficient or independent certification is claimed.

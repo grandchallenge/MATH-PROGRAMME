@@ -1557,3 +1557,211 @@ def joint_physical_exchange_oracle(A):
         assert reach(same,x)=={y for y in states if count0(x)==count0(y)}
     assert bridge>0 and energy>0
     return len(states),checks,bridge,crosslayer,energy
+
+
+def corrected_current_closed_form_oracle(A):
+    """Exact finite physical checks for the current-field argument.
+
+    A frozen 2x2 bilayer with two particles, not a thermodynamic
+    approximation. Normalize inner products by the rational density variance
+    rather than introduce irrational square roots into the exact solve.
+    """
+    sites,states,pi,rates=finite_conditional_block(
+        A,2,2,lambda r,c,l:int(r<0 and l==0))
+    N=len(states);idx={x:i for i,x in enumerate(states)}
+    p=[pi[x] for x in states]
+    def add(u,v):return [a+b for a,b in zip(u,v)]
+    def scale(t,u):return [t*a for a in u]
+    def sub(u,v):return add(u,scale(-1,v))
+    def dot(u,v):return sum(a*b*w for a,b,w in zip(u,v,p))
+    def center(u):return [a-sum(b*w for b,w in zip(u,p)) for a in u]
+    def L(u):
+        out=[F(0)]*N
+        for (x,y),c in rates.items():
+            i,j=idx[x],idx[y];out[i]+=4*c*(u[i]-u[j])
+        return out
+    def solve(M,b):
+        a=[list(row)+[v] for row,v in zip(M,b)]
+        for i in range(N):
+            j=next(j for j in range(i,N) if a[j][i])
+            a[i],a[j]=a[j],a[i];d=a[i][i]
+            a[i]=[v/d for v in a[i]]
+            for j in range(N):
+                if j==i or not a[j][i]:continue
+                t=a[j][i];a[j]=[v-t*w for v,w in zip(a[j],a[i])]
+        return [r[-1] for r in a]
+    density=center([F(sum((1 if c==0 else -1)*((x>>i)&1)
+                          for i,(r,c,l) in enumerate(sites))) for x in states])
+    chi=dot(density,density);assert chi>0
+    def ip(u,v):return dot(u,v)/chi
+    def energy(u,v):return ip(u,L(v))
+    def project(u):
+        u=center(u);return sub(u,scale(ip(density,u),density))
+    # The projected physical current is a concrete current-sum lift. Its
+    # coefficient is nonzero whenever the finite density is not an eigenmode.
+    raw_h=project(L(density))
+    raw_E=energy(raw_h,raw_h)
+    if raw_E:
+        assert energy(density,raw_h)==ip(raw_h,raw_h)>0
+        h=scale(-energy(density,raw_h)/raw_E,raw_h)
+    else:
+        assert all(a==0 for a in raw_h)
+        h=[F(0)]*N
+    corrected=add(density,h);J=energy(corrected,corrected)
+    assert energy(corrected,raw_h)==0
+    # Nonzero auxiliary potential for the product rule even at A=1.
+    probe=project([F(((x>>0)&1)*((x>>3)&1)-((x>>4)&1)*((x>>7)&1))
+                   for x in states])
+    assert energy(probe,probe)>0
+    response=[];fields=[density,h,probe]
+    for z in (F(1,2),F(2)):
+        matrix=[[F(i==j)*z for j in range(N)] for i in range(N)]
+        for (x,y),c in rates.items():
+            i,j=idx[x],idx[y];matrix[i][i]+=4*c;matrix[i][j]-=4*c
+        v=solve(matrix,density);chat=ip(density,v);v=scale(1/chat,v)
+        g=sub(v,density);D=1/chat-z;m=ip(g,g);Lv=L(v)
+        assert ip(density,v)==1 and ip(density,g)==0
+        assert add(Lv,scale(z,v))==scale(D+z,density)
+        assert energy(v,v)==D-z*m and energy(density,v)==D
+        assert energy(h,v)==-z*ip(h,v)
+        # Exact prelimit Cauchy-Schwarz, including the finite mass error
+        # which vanishes only for the growing-volume small-norm local lift.
+        assert (D+energy(h,v))**2<=J*(D-z*m)
+        assert energy(corrected,corrected)+z*ip(h,h)-D==energy(sub(h,g),sub(h,g))+z*ip(sub(h,g),sub(h,g))
+        # Slowly modulated gradient identity and cancellation error.
+        H=[F(1,2)+F((x.bit_count()+x)%5,10) for x in states]
+        lift=h if raw_E else probe
+        hH=[u*t for u,t in zip(lift,H)]
+        field=F(0);leibniz=F(0);errnorm=F(0)
+        for (x,y),c in rates.items():
+            i,j=idx[x],idx[y];w=2*pi[x]*c/chi
+            dh=lift[j]-lift[i];dH=H[j]-H[i];dv=v[j]-v[i]
+            assert hH[j]-hH[i]==H[i]*dh+lift[j]*dH
+            field+=w*H[i]*dh*dv
+            leibniz+=w*lift[j]*dH*dv
+            errnorm+=w*(lift[j]*dH)**2
+        assert field+leibniz==ip(hH,Lv)
+        assert errnorm>0 and leibniz**2<=errnorm*energy(v,v)
+        fields.extend((v,g,hH))
+        response.append((D,m,J,abs(energy(h,v)),energy(v,v)))
+    assert response[1][0]>=response[0][0]
+    # Closedness on all elementary commuting and braid exchange loops:
+    # inactive swaps are identity moves, and active swaps use true rates.
+    from itertools import combinations
+    bonds=[]
+    for i,j in combinations(range(len(sites)),2):
+        if sum(abs(a-b) for a,b in zip(sites[i],sites[j]))==1:bonds.append((i,j))
+    loops=0
+    def swap(x,i,j):
+        return x^((1<<i)|(1<<j)) if ((x>>i)^(x>>j))&1 else x
+    for a,b in combinations(bonds,2):
+        seq=(a,b)* (2 if not set(a)&set(b) else 3)
+        for x in states:
+            u=x;total=[F(0)]*len(fields)
+            for i,j in seq:
+                v=swap(u,i,j)
+                if v!=u:assert (u,v) in rates
+                for a,field in enumerate(fields):
+                    total[a]+=field[idx[v]]-field[idx[u]]
+                u=v
+            assert u==x and all(a==0 for a in total)
+            loops+=1
+    return N,loops,response
+
+
+def canonical_local_fourier_oracle(A):
+    """Exact count-conditioned two-layer convolution on a 2x2 square.
+
+    Four real Fourier characters, including the exceptional zero mode.
+    This verifies conditional Fourier algebra, not the asymptotic moments.
+    """
+    from itertools import product
+    if type(A) is not int or A<1:
+        raise ValueError("positive integer aligned weight required")
+    sites=tuple(product(range(2),repeat=2))
+    chars=sites
+    edges=((0,1),(0,2),(1,3),(2,3))
+    states=list(product((0,1),repeat=4))
+    weight={x:F(A**sum(x[i]==x[j] for i,j in edges)) for x in states}
+    total=sum(weight.values())
+    groups={j:[x for x in states if sum(x)==j] for j in range(5)}
+    count_weight={j:sum(weight[x] for x in group) for j,group in groups.items()}
+    p={j:w/total for j,w in count_weight.items()}
+    collision=sum(w*w for w in p.values())
+    def trans(x,t):
+        return tuple(x[2*((r+t[0])%2)+(c+t[1])%2] for r,c in sites)
+    def a(x):return F(x[0]+2*x[0]*x[1])
+    def b(x):return F(2*x[0]-x[0]*x[2]+x[3])
+    def char(k,t):return (-1)**sum(u*v for u,v in zip(k,t))
+    def plus(k,p):return tuple((u+v)%2 for u,v in zip(k,p))
+    def T(vals,k):return sum(char(k,t)*v for t,v in zip(sites,vals))/2
+    checks=0;second={k:F(0) for k in chars[1:]}
+    fourth_a={k:sum(weight[x]/total*T([a(trans(x,t)) for t in sites],k)**4
+                    for x in states) for k in chars[1:]}
+    fourth_b={k:sum(weight[x]/total*T([b(trans(x,t)) for t in sites],k)**4
+                    for x in states) for k in chars[1:]}
+    average_square_a={k:F(0) for k in chars[1:]}
+    average_square_b={k:F(0) for k in chars[1:]}
+    for j,group in groups.items():
+        nu={x:weight[x]/count_weight[j] for x in group}
+        ma=sum(nu[x]*a(x) for x in group);mb=sum(nu[x]*b(x) for x in group)
+        av={x:[a(trans(x,t))-ma for t in sites] for x in group}
+        bv={x:[b(trans(x,t))-mb for t in sites] for x in group}
+        sa={k:sum(nu[x]*T(av[x],k)**2 for x in group) for k in chars}
+        sb={k:sum(nu[x]*T(bv[x],k)**2 for x in group) for k in chars}
+        for k in chars:
+            direct=sum(nu[x]*nu[y]*T([u*v for u,v in zip(av[x],bv[y])],k)**2
+                       for x in group for y in group)
+            convolution=sum(sa[t]*sb[plus(k,t)] for t in chars)/4
+            assert direct==convolution
+            checks+=1
+            if k!=(0,0):
+                # Three mutually orthogonal terms of the product expansion.
+                full=sum(nu[x]*nu[y]*T([a(trans(x,t))*b(trans(y,t))
+                                        for t in sites],k)**2
+                         for x in group for y in group)
+                assert full==direct+ma**2*sb[k]+mb**2*sa[k]
+                second[k]+=p[j]**2/collision*full
+                average_square_a[k]+=p[j]*sa[k]**2
+                average_square_b[k]+=p[j]*sb[k]**2
+    for k in chars[1:]:
+        assert average_square_a[k]<=fourth_a[k]
+        assert average_square_b[k]<=fourth_b[k]
+        direct=sum(weight[x]*weight[y]/total**2/collision*
+                   T([a(trans(x,t))*b(trans(y,t)) for t in sites],k)**2
+                   for x in states for y in states if sum(x)==sum(y))
+        assert direct==second[k] and direct>0
+    return checks,tuple(second.values())
+
+
+def microscopic_memory_split_oracle(n,finite_mass=F(1,8)):
+    """Rational four-scale spectral fixture, not a material simulation.
+
+    Its fixed positive microscopic mass is 1/4, its additional intermediate
+    renormalization is 1/8, and its finite-rate mass is configurable.
+    """
+    if type(n) is not int or n<2 or not 0<=finite_mass<=F(1,4):
+        raise ValueError("invalid spectral fixture")
+    n=F(n);a=F(1)
+    rates=(1/n**2,F(1),n,n**2)
+    mass=(F(1,16),F(finite_mass),F(1,8),F(1,4))
+    assert sum(mass)<=a
+    kappa=a-mass[-1];gamma=mass[-2]
+    def D(z):
+        return a-sum(w*l/(l+z) for l,w in zip(rates,mass))
+    def limit(z):
+        return kappa-gamma-mass[1]/(1+z)
+    # The exact gap separates the four nonnegative contributions.
+    z1,z2=F(1),F(2)
+    gap=D(z2)-D(z1)
+    assert gap==sum(w*l*(z2-z1)/((l+z1)*(l+z2))
+                    for l,w in zip(rates,mass))
+    assert abs(D(z1)-limit(z1))<=mass[0]/n**2+mass[2]/n+mass[3]/n**2
+    # Only the fixed finite positive diffusive rate survives in the gap.
+    assert limit(z2)-limit(z1)==mass[1]/6
+    assert kappa-gamma<kappa
+    # The microscopic cutoff separates the n^2 rate from the others.
+    cutoff=(n+n**2)/2
+    mic_mass=sum(w for l,w in zip(rates,mass) if l>=cutoff)
+    assert mic_mass==a-kappa
+    return gap,limit(z2)-limit(z1),kappa,gamma
