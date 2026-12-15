@@ -1605,7 +1605,7 @@ It is an equality for the actual compressed physical generator. In particular no
 For a fixed cylinder take g=Qh_{n,\phi}. Section 17.1 and contraction imply $\|g\|\le C_\phi/n$. Its zero-probe variational gain is
 
 $$
-J_n(g)=-2\operatorname{Re}\langle R,g\rangle-\langle g,Bg\rangle .
+J_n(g)=-2\mathrm{Re}\langle R,g\rangle-\langle g,Bg\rangle .
 $$
 
 Split at $\lambda=\delta n^2$. The gain from the lower spectral range is bounded above by $2\|g\|\|E_B([0,\delta n^2))R\|\le2C_\phi\sqrt{\delta a_0}$, since $\|E_B([0,\delta n^2))R\|^2\le\delta n^2 a_0$. On the upper range completing the square gives the upper bound $\eta_n([\delta n^2,\infty))$. This argument does not require a uniform spectral gap. Hence
@@ -1632,7 +1632,7 @@ $$
 J_n(g_n^0(T))=\int(1-e^{-2Ts})\mu_n^{\rm mic}(ds).
 $$
 
-For example use $J_n(g)=-2\operatorname{Re}\langle B^{-1/2}R,B^{1/2}g\rangle-\|B^{1/2}g\|^2$, the bound $\|B^{-1/2}R\|\le\sqrt{a_0}$ and the bounded energies of both trials.
+For example use $J_n(g)=-2\mathrm{Re}\langle B^{-1/2}R,B^{1/2}g\rangle-\|B^{1/2}g\|^2$, the bound $\|B^{-1/2}R\|\le\sqrt{a_0}$ and the bounded energies of both trials.
 
 We need a fixed-local-support approximation in the EDGE energy, not just a supremum error whose factor n could defeat a fixed truncation. Write the physical continuity equation in the complex axial sector as $HZ=(1-e^{ik})T_k j/\sqrt{\chi_n}$ with the appropriately oriented sum j of the two physical horizontal currents (the sign convention is fixed by this identity). Translation covariance gives
 
