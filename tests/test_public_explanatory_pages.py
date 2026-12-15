@@ -9,6 +9,24 @@ DOCS=ROOT/"docs"
 
 
 class PublicExplanatoryPagesTests(unittest.TestCase):
+    def test_arithmetic_tensor_opening_dependency_map(self):
+        text = (DOCS / "oai26/arithmetic_tensor_geometry.md").read_text()
+        start = text.index('id="arithmetic-tensor-dependency-map"')
+        end = text.index("</figure>", start)
+        figure = text[start:end]
+        self.assertLess(end, text.index("## I. One relationship, three sites"))
+        self.assertEqual(figure.count('class="atg-stage"'), 5)
+        self.assertEqual(figure.count('class="atg-transition"'), 4)
+        self.assertEqual(figure.count('class="atg-evidence"'), 5)
+        for term in ("Theorems 1.1 and 5.3", "Theorem 1.1 and Corollary 1.2",
+                     "Theorem A.1", "Theorem H.1", "Theorems 5.5 and 6.1",
+                     "Corollary 7.2 and Theorem 7.3",
+                     "not inferred from the two-error inequality alone",
+                     "outside published Comparator scope",
+                     "does not verify the full manuscript dependency chain"):
+            self.assertIn(term, figure)
+        self.assertIn(".atg-dependency", (DOCS / "stylesheets/f379-plates.css").read_text())
+
     def test_shared_frontier_and_staleness(self):
         import sys
         import tempfile
