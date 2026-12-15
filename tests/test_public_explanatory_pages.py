@@ -21,11 +21,30 @@ class PublicExplanatoryPagesTests(unittest.TestCase):
         for term in ("Theorems 1.1 and 5.3", "Theorem 1.1 and Corollary 1.2",
                      "Theorem A.1", "Theorem H.1", "Theorems 5.5 and 6.1",
                      "Corollary 7.2 and Theorem 7.3",
-                     "not inferred from the two-error inequality alone",
+                     "Not inferred from the two-error inequality alone",
                      "outside published Comparator scope",
                      "does not verify the full manuscript dependency chain"):
             self.assertIn(term, figure)
         self.assertIn(".atg-dependency", (DOCS / "stylesheets/f379-plates.css").read_text())
+        self.assertLess(len(re.sub(r"<[^>]*>", " ", figure).split()), 340)
+        anchors = re.findall(r'href="#([^"]+)"', figure)
+        self.assertEqual(len(set(anchors)), 9)
+        for anchor in anchors:
+            self.assertTrue(any(re.sub(r"[^a-z0-9 -]", "", h.lower()).replace(" ", "-") == anchor
+                                for h in re.findall(r"^#{2,3} (.+)$", text, re.M)), anchor)
+
+    def test_arithmetic_tensor_equal_flattenings_example(self):
+        # The supports of distinct rows are disjoint for all three cuts.
+        for d in range(2, 13):
+            support = {(0,j,j) for j in range(1,d)} | {(j,0,j) for j in range(1,d)} | {(j,j,0) for j in range(1,d)}
+            for i in range(3):
+                rows = [{tuple(t[k] for k in range(3) if k != i)
+                         for t in support if t[i] == j} for j in range(d)]
+                self.assertTrue(all(rows))
+                self.assertEqual(sum(map(len,rows)), len(set.union(*rows)))
+        # Conditional price separation, after exponentiating twice.
+        self.assertLess(255**2 * 3**3, 256**3)
+
 
     def test_shared_frontier_and_staleness(self):
         import sys

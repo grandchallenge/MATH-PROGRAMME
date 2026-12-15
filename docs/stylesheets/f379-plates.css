@@ -17,7 +17,7 @@
 
 /* Accessible, responsive opening dependency figure for the arithmetic tensor chapter. */
 .md-typeset .atg-dependency .atg-map-title {
-  font-size: 1.05rem; font-weight: 650; margin: .55rem 0 .9rem;
+  font-size: 1.15rem; font-weight: 650; margin: .55rem 0 .9rem;
 }
 .md-typeset .atg-dependency .atg-map-stages {
   list-style: none; padding: 0; margin: 0;
@@ -27,20 +27,20 @@
 }
 .md-typeset .atg-dependency .atg-stage {
   border: 1px solid var(--md-default-fg-color--lightest);
-  border-radius: .35rem; padding: .7rem .9rem;
-  background: var(--md-default-bg-color); text-align: center;
+  border-radius: .3rem; padding: .65rem .9rem;
+  background: var(--md-code-bg-color); text-align: center;
 }
 .md-typeset .atg-dependency .atg-stage > strong {
-  display: block; font-size: .95rem;
+  display: block; font-size: 1rem;
 }
 .md-typeset .atg-dependency p {
-  font-size: .76rem; line-height: 1.55; margin: .22rem 0;
+  font-size: .82rem; line-height: 1.5; margin: .18rem 0;
 }
 .md-typeset .atg-dependency .atg-reference {
-  color: var(--md-default-fg-color--light); font-size: .70rem;
+  color: var(--md-default-fg-color); font-size: .76rem;
 }
 .md-typeset .atg-dependency .atg-transition {
-  position: relative; margin: .8rem auto; width: 90%; box-sizing: border-box;
+  position: relative; margin: .45rem auto; width: 90%; box-sizing: border-box;
   border-left: 2px solid var(--md-default-fg-color--light);
   padding: .25rem .75rem;
 }
@@ -49,9 +49,9 @@
   color: var(--md-default-fg-color--light); font-size: 1rem; line-height: 1;
   margin-top: .3rem;
 }
-.md-typeset .atg-dependency .atg-transition > strong { font-size: .79rem; }
+.md-typeset .atg-dependency .atg-transition > strong { font-size: .86rem; }
 .md-typeset .atg-dependency .atg-evidence {
-  font-size: .70rem; color: var(--md-default-fg-color--light);
+  font-size: .76rem; color: var(--md-default-fg-color);
 }
 @media (max-width: 600px) {
   .md-typeset .atg-dependency .atg-stage { padding: .6rem; }
