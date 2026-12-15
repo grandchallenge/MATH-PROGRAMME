@@ -1292,3 +1292,135 @@ def checkerboard_reservoir_oracle(A):
             assert d>=F((j+1)*(2-(k-j-1)),1+A**8)
             split_edges+=1
     return len(groups),nonconstant,steps,maxbits,support_changes,split_edges
+
+
+def physical_force_flow_oracle(A):
+    """Exact finite physical force and conditional Poisson-flow descent.
+
+    The 70-state frozen bilayer is an algebraic fixture, not a macroscopic
+    transport measurement. The density is left unnormalized so all
+    calculations, including the flow energy, remain rational.
+    """
+    from collections import defaultdict
+    from itertools import combinations
+    sites,states,pi,rates=finite_conditional_block(A,2,4,lambda r,c,l:(r+c+l)%2)
+    free=(0,1,6,7)
+    frozen_mask=sum(1<<i for i in (2,3,4,5))
+    groups=defaultdict(list)
+    def swap(x,i,j):
+        return x^((1<<i)|(1<<j)) if ((x>>i)^(x>>j))&1 else x
+    def density(x):
+        return F(sum((1 if c==0 else -1)*((x>>i)&1)
+                     for i,(r,c,l) in enumerate(sites)))
+    def solve(matrix, rhs):
+        n=len(rhs);a=[list(row)+[v] for row,v in zip(matrix,rhs)]
+        for i in range(n):
+            pivot=next(j for j in range(i,n) if a[j][i])
+            a[i],a[pivot]=a[pivot],a[i]
+            d=a[i][i];a[i]=[v/d for v in a[i]]
+            for j in range(n):
+                if i==j or not a[j][i]:continue
+                d=a[j][i];a[j]=[v-d*w for v,w in zip(a[j],a[i])]
+        return [row[-1] for row in a]
+    for x in states:groups[x&frozen_mask].append(x)
+    U={};phi={};flow=defaultdict(F);grad_checks=0
+    max_gradient=F(0);maxbits=0;steps=0
+    for group in groups.values():
+        mass=sum(pi[x] for x in group)
+        mu={x:pi[x]/mass for x in group}
+        mean=sum(mu[x]*density(x) for x in group)
+        U.update({x:density(x)-mean for x in group})
+        if len(group)==1:
+            phi[group[0]]=F(0);continue
+        idx={x:i for i,x in enumerate(group)}
+        m=len(group);matrix=[[F(0) for _ in group] for _ in group]
+        comp={}
+        for x in group:
+            for i,j in combinations(free,2):
+                y=swap(x,i,j)
+                if x==y:continue
+                p=pi[y]/(pi[x]+pi[y]);comp[x,i,j]=p
+                matrix[idx[x]][idx[x]]+=p
+                matrix[idx[x]][idx[y]]-=p
+        rhs=[U[x] for x in group]
+        matrix[-1]=[mu[x] for x in group];rhs[-1]=F(0)
+        values=solve(matrix,rhs)
+        phi.update(zip(group,values))
+        assert sum(mu[x]*phi[x] for x in group)==0
+        for x in group:
+            assert U[x]==sum(p*(phi[x]-phi[swap(x,i,j)])
+                             for (u,i,j),p in comp.items() if u==x)
+        # The adjacent difference of the unnormalized density is <= 2.
+        bound=F(2*(1+A**8),len(free))
+        for (initial,i,j),p in comp.items():
+            end=swap(initial,i,j)
+            grad=phi[end]-phi[initial]
+            assert abs(grad)<=bound
+            max_gradient=max(max_gradient,abs(grad));grad_checks+=1
+            coefficient=pi[initial]*p*grad/2
+            a,layer=divmod(i,2);b,other=divmod(j,2);x=initial
+            def step(u,v):
+                nonlocal x,steps,maxbits
+                y=swap(x,u,v)
+                if x==y:return
+                assert (x,y) in rates
+                flow[x,y]+=coefficient
+                maxbits=max(maxbits,(initial^x).bit_count(),(initial^y).bit_count())
+                assert pi[initial]<=A**24*pi[x]
+                x=y;steps+=1
+            if a==b:
+                step(i,j)
+            else:
+                if layer!=other:step(2*b,2*b+1)
+                path=(a,1,b)
+                if not (x>>(2*a+layer))&1:path=path[::-1]
+                word=tuple((x>>(2*v+layer))&1 for v in path)
+                for _,_,t,before,after in binary_relay(word):
+                    assert tuple((x>>(2*v+layer))&1 for v in path)==before
+                    step(2*path[t]+layer,2*path[t+1]+layer)
+                    assert tuple((x>>(2*v+layer))&1 for v in path)==after
+                if layer!=other:step(2*b,2*b+1)
+            assert x==end
+    div=defaultdict(F)
+    for (x,y),value in flow.items():
+        div[x]-=value;div[y]+=value
+    assert all(div[x]==pi[x]*U[x] for x in states)
+    var=sum(pi[x]*U[x]**2 for x in states)
+    assert var>0 and sum(pi[x]*U[x]*density(x) for x in states)==var
+    C2=2*sum(v*v/(pi[x]*rates[x,y]) for (x,y),v in flow.items())
+    # The full, unnormalized density variational response at z=1.
+    # Replay the lower bound by solving the exact physical resolvent.
+    # Use only modest A for the dense rational solve.
+    if A<=2:
+        idx={x:i for i,x in enumerate(states)}
+        m=len(states);matrix=[[F(i==j) for j in range(m)] for i in range(m)]
+        mean=sum(pi[x]*density(x) for x in states)
+        Z={x:density(x)-mean for x in states}
+        chi=sum(pi[x]*Z[x]**2 for x in states)
+        for (x,y),p in rates.items():
+            matrix[idx[x]][idx[x]]+=p
+            matrix[idx[x]][idx[y]]-=p
+        f=solve(matrix,[Z[x] for x in states])
+        chat=sum(pi[x]*Z[x]*f[idx[x]] for x in states)/chi
+        D=1/chat-1
+        sigma=var/chi
+        assert D>=sigma**2/(C2/chi+sigma)>0
+    # Independently check exact actual-current tilt identity on every
+    # physical bond, using nonuniform rational fugacities.
+    fug=[F(i+2,i+1) for i in range(8)]
+    tilts={}
+    for x in states:
+        t=F(1)
+        for i in range(8):
+            if x>>i&1:t*=fug[i]
+        tilts[x]=pi[x]*t
+    total=sum(tilts.values())
+    tilted={x:w/total for x,w in tilts.items()}
+    currents,activities=defaultdict(F),defaultdict(F)
+    for (x,y),p in rates.items():
+        a,b=tuple(i for i in range(8) if (x^y)>>i&1)
+        currents[a,b]+=tilted[x]*p*(1 if x>>a&1 else -1)
+        activities[a,b]+=tilted[x]*p
+    for (a,b),v in currents.items():
+        assert v==activities[a,b]*(fug[a]-fug[b])/(fug[a]+fug[b])
+    return grad_checks,steps,len(flow),maxbits,len(currents),var,C2
