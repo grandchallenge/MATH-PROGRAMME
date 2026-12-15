@@ -470,3 +470,19 @@ class FastCurrentTests(unittest.TestCase):
             if A>1:
                 self.assertGreater(rows[1][0],rows[0][0])
                 self.assertTrue(any(row[3]>0 for row in rows))
+
+
+    def test_microscopic_cell_memory_separation(self):
+        from fractions import Fraction as F
+        for A in (1,2,1024):
+            checks,moments=z.canonical_local_fourier_oracle(A)
+            self.assertEqual(checks,20)
+            self.assertEqual(len(moments),3)
+            self.assertTrue(all(m>0 for m in moments))
+        for n in (4,16,256):
+            for mass in (F(0),F(1,8)):
+                gap,limit,kappa,gamma=z.microscopic_memory_split_oracle(n,mass)
+                self.assertGreater(gap,0)
+                self.assertEqual(limit,mass/6)
+                self.assertEqual(kappa,F(3,4))
+                self.assertEqual(gamma,F(1,8))
