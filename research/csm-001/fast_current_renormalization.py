@@ -1557,3 +1557,101 @@ def joint_physical_exchange_oracle(A):
         assert reach(same,x)=={y for y in states if count0(x)==count0(y)}
     assert bridge>0 and energy>0
     return len(states),checks,bridge,crosslayer,energy
+
+
+def corrected_current_closed_form_oracle(A):
+    """Exact finite physical checks for the current-field argument.
+
+    A frozen 2x2 bilayer with two particles, not a thermodynamic
+    approximation. Normalize inner products by the rational density variance
+    rather than introduce irrational square roots into the exact solve.
+    """
+    sites,states,pi,rates=finite_conditional_block(
+        A,2,2,lambda r,c,l:int(r<0 and l==0))
+    N=len(states);idx={x:i for i,x in enumerate(states)}
+    p=[pi[x] for x in states]
+    def add(u,v):return [a+b for a,b in zip(u,v)]
+    def scale(t,u):return [t*a for a in u]
+    def sub(u,v):return add(u,scale(-1,v))
+    def dot(u,v):return sum(a*b*w for a,b,w in zip(u,v,p))
+    def center(u):return [a-sum(b*w for b,w in zip(u,p)) for a in u]
+    def L(u):
+        out=[F(0)]*N
+        for (x,y),c in rates.items():
+            i,j=idx[x],idx[y];out[i]+=4*c*(u[i]-u[j])
+        return out
+    def solve(M,b):
+        a=[list(row)+[v] for row,v in zip(M,b)]
+        for i in range(N):
+            j=next(j for j in range(i,N) if a[j][i])
+            a[i],a[j]=a[j],a[i];d=a[i][i]
+            a[i]=[v/d for v in a[i]]
+            for j in range(N):
+                if j==i or not a[j][i]:continue
+                t=a[j][i];a[j]=[v-t*w for v,w in zip(a[j],a[i])]
+        return [r[-1] for r in a]
+    density=center([F(sum((1 if c==0 else -1)*((x>>i)&1)
+                          for i,(r,c,l) in enumerate(sites))) for x in states])
+    chi=dot(density,density);assert chi>0
+    def ip(u,v):return dot(u,v)/chi
+    def energy(u,v):return ip(u,L(v))
+    def project(u):
+        u=center(u);return sub(u,scale(ip(density,u),density))
+    raw_h=project([F(((x>>0)&1)*((x>>3)&1)-((x>>4)&1)*((x>>7)&1))
+                   for x in states])
+    assert energy(raw_h,raw_h)>0
+    # Exact local one-parameter cell fit on this finite fixture.
+    h=scale(-energy(density,raw_h)/energy(raw_h,raw_h),raw_h)
+    corrected=add(density,h);J=energy(corrected,corrected)
+    assert energy(corrected,raw_h)==0
+    response=[]
+    for z in (F(1,2),F(2)):
+        matrix=[[F(i==j)*z for j in range(N)] for i in range(N)]
+        for (x,y),c in rates.items():
+            i,j=idx[x],idx[y];matrix[i][i]+=4*c;matrix[i][j]-=4*c
+        v=solve(matrix,density);chat=ip(density,v);v=scale(1/chat,v)
+        g=sub(v,density);D=1/chat-z;m=ip(g,g);Lv=L(v)
+        assert ip(density,v)==1 and ip(density,g)==0
+        assert add(Lv,scale(z,v))==scale(D+z,density)
+        assert energy(v,v)==D-z*m and energy(density,v)==D
+        assert energy(h,v)==-z*ip(h,v)
+        # Exact prelimit Cauchy-Schwarz, including the finite mass error
+        # which vanishes only for the growing-volume small-norm local lift.
+        assert (D+energy(h,v))**2<=J*(D-z*m)
+        assert energy(corrected,corrected)+z*ip(h,h)-D==energy(sub(h,g),sub(h,g))+z*ip(sub(h,g),sub(h,g))
+        # Slowly modulated gradient identity and cancellation error.
+        H=[F(1,2)+F((x.bit_count()+x)%5,10) for x in states]
+        hH=[u*t for u,t in zip(h,H)]
+        field=F(0);leibniz=F(0);errnorm=F(0)
+        for (x,y),c in rates.items():
+            i,j=idx[x],idx[y];w=2*pi[x]*c/chi
+            dh=h[j]-h[i];dH=H[j]-H[i];dv=v[j]-v[i]
+            assert hH[j]-hH[i]==H[i]*dh+h[j]*dH
+            field+=w*H[i]*dh*dv
+            leibniz+=w*h[j]*dH*dv
+            errnorm+=w*(h[j]*dH)**2
+        assert field+leibniz==ip(hH,Lv)
+        assert leibniz**2<=errnorm*energy(v,v)
+        response.append((D,m,J,abs(energy(h,v)),energy(v,v)))
+    assert response[1][0]>=response[0][0]
+    # Closedness on all elementary commuting and braid exchange loops:
+    # inactive swaps are identity moves, and active swaps use true rates.
+    from itertools import combinations
+    bonds=[]
+    for i,j in combinations(range(len(sites)),2):
+        if sum(abs(a-b) for a,b in zip(sites[i],sites[j]))==1:bonds.append((i,j))
+    loops=0
+    def swap(x,i,j):
+        return x^((1<<i)|(1<<j)) if ((x>>i)^(x>>j))&1 else x
+    for a,b in combinations(bonds,2):
+        seq=(a,b)* (2 if not set(a)&set(b) else 3)
+        for x in states:
+            u=x;total=F(0)
+            for i,j in seq:
+                v=swap(u,i,j)
+                if v!=u:assert (u,v) in rates
+                total+=density[idx[v]]-density[idx[u]]
+                u=v
+            assert u==x and total==0
+            loops+=1
+    return N,loops,response
