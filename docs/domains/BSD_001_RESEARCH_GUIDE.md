@@ -2198,3 +2198,45 @@ The independent primitive ordinary measure has mu invariant zero, distinguished 
 **Full characteristic equality for the earlier five curves.** The intervening protected [CURVE-126–129](https://github.com/grandchallenge/MATHSOLVE/pull/1635) uses Kato's rational divisibility away from primes over two, not the excluded integral assertion at two. Independent equality of the integral Iwasawa degrees and zero mu invariants saturates that divisibility for 53a1, 61a1, 4983, 1607 and 1439. For 431, the same rational divisibility and exact leading coefficient would suffice for full equality if a higher-layer nonzero free ordinary projection were established. This last condition has not been verified.
 
 **Scope and evidence.** Both exact arithmetic certificates for conductor 431 passed; consult the linked package for its admission status. The exact integral fine kernel and algebraic Iwasawa degree of 431 are not claimed. No unboundedness result, uniform BSD theorem, historical source-packet verdict or independent certification is asserted.
+
+
+## 38. Finite source derivatives and a geometric cup-product evaluator
+
+**Everyone.** The outstanding ordinary projection for conductor 431 has been resolved. The quartic layer has no free residual ordinary projection, while an explicit unit in the octic layer does have one. The algebraic degree is consequently six, matching the analytic degree. The protected [CURVE-134–137](https://github.com/grandchallenge/MATHSOLVE/pull/1644) establishes full characteristic-ideal equality for this sixth example. The next question is whether a small, actual arithmetic source computation can establish the comparison without reconstructing the entire characteristic ideal.
+
+**Educated layperson.** The source class has to pass a specific nonzero test in a finite cyclotomic layer. For the first two source examples, the test can be settled using finite explicit reciprocity, independently of their already-known characteristic equalities. A different method would compute the underlying geometric source directly. The latest work reduces its cup-product evaluation to a norm equation and a finite list of ordinary quadratic-residue tests. Boundary conditions matter: even changing one chosen cusp sheet can reverse the answer.
+
+**Technical.** Let $J$ be the residual global norm module, $B=b+z$ its lower source divisibility budget, and $Z$ the period-normalized actual Kato source. If $C$ is the smoothed integral source, [CURVE-141–143](https://github.com/grandchallenge/MATHSOLVE/pull/1657) constructs a primitive odd-prime cusp with unit extra Euler factor and smoothers giving residual order exactly two. The uniform construction uses the non-Eisenstein residual representation, integral path periods and Chebotarev; it does not assume analytic mu zero. Thus $C$ modulo two is $U^2$ times a unit times the residual normalized source.
+
+For $L=2^n>B+2$, the desired finite identity is
+
+$$
+U^{L-1-B-2}\overline C_n=\operatorname{res}(e_0),
+$$
+
+where $e_0$ is the specified nonzero base universal-norm class. This is a sufficient test for characteristic saturation under the established source comparison and arithmetic hypotheses. The right-hand side is known independently; it must not be substituted for the actual source computation.
+
+The protected [CURVE-138–140](https://github.com/grandchallenge/MATHSOLVE/pull/1650) measures the actual 431 source by finite explicit reciprocity. The new [CURVE-144–147](https://github.com/grandchallenge/MATHSOLVE/pull/1661) obtains the contrasting 1439 result. The primitive cusp $3/19$ has normalized signed coordinate one and $a_{19}=-1$. The smoothers 77 and 229 give order two. The primitive conductor-64 finite character calculation gives raw residual order two and smoothed order four. Since the independent arithmetic ordinary projection defect is zero, this establishes
+
+$$
+\operatorname{ord}_U(\overline C)=4,\qquad
+\operatorname{ord}_U(\overline Z)=2,\qquad
+U\overline Z_2=\operatorname{res}(e_0).
+$$
+
+These two finite reciprocity proofs do not use the prior characteristic equalities as evidence for the source identity. They are not direct computations of an etale Chern cocycle.
+
+**A direct geometric arithmetic formula.** Let $X$ be a smooth proper geometrically connected curve over a finite field $k$ of odd characteristic, $D$ its reduced cusp boundary and $Y=X\setminus D$. Take a quadratic etale cover $X'\to X$ with chosen split sheets at $D$, representing a compact-support class $t$. Let $a,b$ be units on $Y$. Solve the norm equation $\operatorname{Norm}(f)=a$ and normalize $f$ to have square local class on each chosen boundary sheet. Such normalization is possible by weak approximation without changing the norm. For every split interior closed point $x$, choose one point $x^+$ above it. The relative cup is the cycle class of the interior divisor with coefficients $\operatorname{ord}_{x^+}(f)$ modulo two. In particular,
+
+$$
+(-1)^{\operatorname{Tr}(t\cup[a]\cup[b])}
+=
+\chi_k\left(
+\prod_{x\ \mathrm{split\ in}\ Y}
+\operatorname{Norm}_{k(x)/k}(b(x))^{\operatorname{ord}_{x^+}(f)}
+\right).
+$$
+
+Here $\chi_k$ is the quadratic character of the finite field. The proof uses an explicit quadratic trivializing cochain, relative localization and purity, followed by the projection formula. The chosen boundary sheets are retained throughout; one must not multiply both conjugate branches or replace residue norms by residue degrees. Exact split and connected finite-field controls agree with independent boundary Hilbert symbols, including examples in which changing one cusp sheet changes the answer from zero to one.
+
+**Remaining task and scope.** The formula gives a direct finite arithmetic evaluator without reconstructing a relative Picard group. The actual modular function field, the two smoothed Siegel-unit functions and the normalized elliptic torsor pullback still have to be presented and the corresponding norm equation solved. The predicted source test at 17 or 479 for 431 and at 449 for 1439 is not an observed Chern-cocycle bit. Consult the linked research packages for protected admission. No uniform source nonvanishing, historical source-packet adjudication or independent certification is claimed.
