@@ -2211,7 +2211,7 @@ The independent primitive ordinary measure has mu invariant zero, distinguished 
 For $L=2^n>B+2$, the desired finite identity is
 
 $$
-U^{L-1-B-2}\overline C_n=\operatorname{res}(e_0),
+U^{L-1-B-2}\overline C_n=\mathrm{res}(e_0),
 $$
 
 where $e_0$ is the specified nonzero base universal-norm class. This is a sufficient test for characteristic saturation under the established source comparison and arithmetic hypotheses. The right-hand side is known independently; it must not be substituted for the actual source computation.
@@ -2219,21 +2219,21 @@ where $e_0$ is the specified nonzero base universal-norm class. This is a suffic
 The protected [CURVE-138–140](https://github.com/grandchallenge/MATHSOLVE/pull/1650) measures the actual 431 source by finite explicit reciprocity. The new [CURVE-144–147](https://github.com/grandchallenge/MATHSOLVE/pull/1661) obtains the contrasting 1439 result. The primitive cusp $3/19$ has normalized signed coordinate one and $a_{19}=-1$. The smoothers 77 and 229 give order two. The primitive conductor-64 finite character calculation gives raw residual order two and smoothed order four. Since the independent arithmetic ordinary projection defect is zero, this establishes
 
 $$
-\operatorname{ord}_U(\overline C)=4,\qquad
-\operatorname{ord}_U(\overline Z)=2,\qquad
-U\overline Z_2=\operatorname{res}(e_0).
+\mathrm{ord}_U(\overline C)=4,\qquad
+\mathrm{ord}_U(\overline Z)=2,\qquad
+U\overline Z_2=\mathrm{res}(e_0).
 $$
 
 These two finite reciprocity proofs do not use the prior characteristic equalities as evidence for the source identity. They are not direct computations of an etale Chern cocycle.
 
-**A direct geometric arithmetic formula.** Let $X$ be a smooth proper geometrically connected curve over a finite field $k$ of odd characteristic, $D$ its reduced cusp boundary and $Y=X\setminus D$. Take a quadratic etale cover $X'\to X$ with chosen split sheets at $D$, representing a compact-support class $t$. Let $a,b$ be units on $Y$. Solve the norm equation $\operatorname{Norm}(f)=a$ and normalize $f$ to have square local class on each chosen boundary sheet. Such normalization is possible by weak approximation without changing the norm. For every split interior closed point $x$, choose one point $x^+$ above it. The relative cup is the cycle class of the interior divisor with coefficients $\operatorname{ord}_{x^+}(f)$ modulo two. In particular,
+**A direct geometric arithmetic formula.** Let $X$ be a smooth proper geometrically connected curve over a finite field $k$ of odd characteristic, $D$ its reduced cusp boundary and $Y=X\setminus D$. Take a quadratic etale cover $X'\to X$ with chosen split sheets at $D$, representing a compact-support class $t$. Let $a,b$ be units on $Y$. Solve the norm equation $\mathrm{Norm}(f)=a$ and normalize $f$ to have square local class on each chosen boundary sheet. Such normalization is possible by weak approximation without changing the norm. For every split interior closed point $x$, choose one point $x^+$ above it. The relative cup is the cycle class of the interior divisor with coefficients $\mathrm{ord}_{x^+}(f)$ modulo two. In particular,
 
 $$
-(-1)^{\operatorname{Tr}(t\cup[a]\cup[b])}
+(-1)^{\mathrm{Tr}(t\cup[a]\cup[b])}
 =
 \chi_k\left(
 \prod_{x\ \mathrm{split\ in}\ Y}
-\operatorname{Norm}_{k(x)/k}(b(x))^{\operatorname{ord}_{x^+}(f)}
+\mathrm{Norm}_{k(x)/k}(b(x))^{\mathrm{ord}_{x^+}(f)}
 \right).
 $$
 
