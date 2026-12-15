@@ -1421,6 +1421,59 @@ The next bounded objective is a more selective estimator for the longer separati
 
 **Trust quartet:** analytic conditional reflection identity; 18 embedded file digests, three reflection geometries (periods 8, 16, 24), 384 outer records and two exact allocation observation replays excluding timings; actual long-time continuum spectral control open; independent mathematical verification required.
 
+## Excitation threshold versus observable overlap (December 14, 2026)
+
+!!! info "Result status: exact spectral-weight criterion and held-out overlap experiment"
+    **Proved:** stationary finite-source spectral-weight inequalities, finite-period transition-frequency matrix bounds, and reflected cross-lag Gram identity. **Measured:** the fixed orientation residual at lags two and three; a trained two-source combination fails to reproduce its apparent late-time advantage. **Not established:** stationary equilibration, physical continuum normalization, a vacuum excitation threshold or mass gap. [Protected derivation, implementation and data](https://github.com/grandchallenge/MATHSOLVE/blob/544e9ed9d35727d37a26b1691e109845eef34446/work_packages/YM_D003_WILSON_SPECTRAL_OVERLAP_DISCRIMINATION.md).
+
+In the stationary physical Hilbert space, use a finite family of centered source vectors with synthesis map $F$ and Gram matrix $G(t)=F^*e^{-tH}F$. For any source coefficient vector $c$ with a nonzero denominator,
+
+$$
+r_c=\frac{c^*G(t+\Delta)c}{c^*G(t)c}
+=\int e^{-\Delta E}\,d\nu_c(E).
+$$
+
+Here $\nu_c$ is the probability spectral measure of the normalized filtered source $e^{-tH/2}Fc$. At a proposed energy threshold $E_*>0$,
+
+$$
+\max\left(0,\frac{r_c-e^{-\Delta E_*}}{1-e^{-\Delta E_*}}\right)
+\le \nu_c([0,E_*])
+\le \min(1,e^{\Delta E_*}r_c).
+$$
+
+A large quotient can witness soft spectral weight. A small quotient constrains weight, not absence of soft excitations. An arbitrarily small additional positive spectral measure with support accumulating at zero is invisible within any finite measurement tolerance. A finite operator basis therefore cannot establish a lower bound on the full gap. Uniform contraction on a dense centered physical domain, with a common positive rate and fixed positive filtering time, would imply the physical semigroup norm bound by continuity.
+
+### Periodic time and reflected cross-lags
+
+The simulation is periodic, not stationary. Its symmetric correlation matrix $G_P(n)$ is a positive matrix cosh measure over the dimensionless transition frequency $x=a|E_i-E_j|$, including excited-to-excited transitions. For temporal period 16, define
+
+$$
+A=G_P(2)-G_P(4),\qquad B=G_P(4)-G_P(6).
+$$
+
+The exact multiplier quotient is $q(x)=\sinh(3x)/\sinh(5x)$, decreasing from $3/5$ to zero. Thus $0\le B\le (3/5)A$ in quadratic-form order. Differences remove constant terms but downweight soft transitions quadratically and cannot identify vacuum energies. A generalized eigenvalue is interpretable only with valid denominators and positivity-consistent evidence.
+
+Condition on the spatial links at two opposite temporal boundaries. For reflection-even sources $f_i$, write $\alpha_j^i$ for the centered conditional spatial vector at time $j$. Conditional independence and reflection give $[G_P(j+k)]_{ih}=N^{-1}\mathbb E[(\alpha_j^i)^\top\alpha_k^h]$. Thus every pair among three slices yields all lags 2 through 6 without additional inner updates. The reflected block Hankel matrix is positive semidefinite in the exact law. Finite-sample products can violate this property; such violations diagnose unresolved sampling.
+
+### Held-out experiment
+
+The preceding protected data selected the fixed combination $Z-0.034339374227369691S$, compared with the original $Z-0.04183528155304026S$. The coefficient was frozen before fresh measurements. Spatial side 8, temporal period 16, beta 2.7, spatial smoothing time 0.5, four cold/hot starts, 480 burn sweeps, 16 outer observations per chain and five sweeps between records. Nested inner depths 64 and 128 share trajectories. All 64 fresh records completed.
+
+| Lag | Original connected residual | Trained connected residual |
+| --- | --- | --- |
+| 2 | 2.67128e-9 | 1.82416e-9 |
+| 3 | 3.23799e-10 | 1.41140e-10 |
+| 4 | -1.87505e-11 | -3.14487e-11 |
+| 5 | -1.83488e-10 | -2.00989e-10 |
+| 6 | 3.33756e-10 | 3.81936e-10 |
+
+At depth 128 all four original lag-three chain estimates are positive; the descriptive between-chain standard error is 9.91088e-11. The trained residual's lag-three retention is smaller, and its training advantage fails on the independent seeds. The empirical difference and block Hankel matrices remain indefinite at both depths. Long-lag nonmonotonicity, including positive lag-six point estimates, is unresolved noise; no clipping, PSD projection or mass fit. At depth 128, the original residual's difference cost-variance improvement over depth 64 is 2.21, 1.45 and 0.99 for block lengths 1, 4 and 8, respectively. Not a robust allocation optimum. No stationary equilibration or matched physical continuum scale.
+
+The next task is a materially richer spatial source basis, not merely another subtraction coefficient. Use multiple physical smoothing lengths and extended gauge-invariant scalar sources, independently selected fixed combinations and shared reflected Gram measurements. Use the zero-spatial-momentum sector for a rest-mass target; establish finite-period control and positive-time normalization. Demand spectral consistency before any energy interpretation. The unresolved boundary is low-energy overlap and stationary continuum control, not evidence of masslessness or of a positive gap.
+
+**Trust quartet:** analytic stationary and periodic spectral bounds; nine new and 18 predecessor embedded digests, 128 rational periodic quotient controls, 32 weighted/Hankel controls, two exact observations excluding timings and isolated byte-identical analysis replay; actual stationary continuum spectrum and dense physical contraction open; independent verification required.
+
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane has selected depth 64 among tested allocation depths and reproduced the finite-period short-lag residual on fresh chains. Longer lags remain unresolved. Prioritize slab geometry and conditional noise diagnostics before mass fits or cutoff refinement. Actual stationary decay, normalization, phase correspondence and dense-domain contraction remain open.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane has reproduced the finite-period orientation residual through lag three, but the trained two-source advantage did not survive fresh seeds and long-time spectral consistency fails. Enlarge the physically distinct spatial source basis and acquire a positivity-consistent reflected correlation matrix with stationary and scale controls. The actual continuum excitation threshold, phase correspondence and dense-domain contraction remain open.
