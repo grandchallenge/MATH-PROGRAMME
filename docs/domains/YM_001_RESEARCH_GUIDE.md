@@ -1384,6 +1384,43 @@ Next use an independent depth/allocation test, including the boundary variance f
 
 **Trust quartet:** exact conditional variance algebra; 12 embedded digests, 64 rational covariance checks, 256 paired outer observations and two exact primary replay records excluding timing columns; actual stationary continuum correlation, dense-domain coercivity and phase bridge open; independent verification required.
 
+## Reflected slab allocation and held-out decay test (December 14, 2026)
+
+!!! info "Result status: exact reflection identity and finite-cutoff estimator benchmark"
+    **Proved:** even-lag reflected conditional-mean square identity on the periodic Wilson measure. **Measured:** depth 64 wins among depths 16, 32, 64 at temporal periods 8 and 16; the independent period-16 experiment reproduces the residual at lag two, but not longer lags. **Not established:** stationary equilibrium, physical continuum normalization, a decay mass, or the mass gap. [Protected implementation, derivation and all 384 records](https://github.com/grandchallenge/MATHSOLVE/blob/428b9eac4d1c5774808fbb6169954a35c6533d9a/work_packages/YM_D003_WILSON_REFLECTED_SLAB_ALLOCATION.md).
+
+Condition on the spatial links of two opposite temporal boundary slices, at zero and half the even period. Time reflection fixes these spatial configurations, exchanges the conditional interiors and reverses temporal link orientation. For the fixed scalar-mixing residual $R$ of the preceding pilot, define $\alpha_j(x)=\mathbb E[R_j(x)-\mathbb ER\mid\mathcal B]$. Conditional factorization and reflection imply
+
+$$
+C_R(2j)=N^{-1}\mathbb E\sum_x|\alpha_j(x)|^2.
+$$
+
+Here time is in lattice units and $N$ counts spatial sites. The exact correlation is nonnegative. Multiplying separate conditional means avoids the positive noise bias from squaring a single sample mean. The conditional variance decomposition of the preceding result still applies. Independent random-stream replicas sharing the full initial outer field estimate a finite-depth shared-state covariance, not necessarily the true boundary variance floor. That distinction matters when allocating inner versus outer work.
+
+The frozen fresh benchmark retains spatial side 8, beta 2.7, spatial flow time 0.5, and the earlier fixed subtraction coefficient and centers. At each of periods 8 and 16 there are four cold/hot starts, 320 burn sweeps, 32 outer observations per chain, five sweeps between observations. Measure nested depths 16, 32 and 64. The all-origin direct comparator uses the identical outer fields. Additional independent random-stream pairs start from the same full outer configuration every fourth record. Timing excludes startup and the replica diagnostic. The predeclared selection rule minimizes the median cost-variance product over within-chain blocks of lengths 1, 4 and 8.
+
+| Depth | Period 8 gain | Period 16 gain |
+| --- | --- | --- |
+| 16 | 3.159 | 4.140 |
+| 32 | 6.659 | 8.570 |
+| 64 | 8.897 | 23.952 |
+
+Gains are the ratios of median cost-variance products to the direct baseline, not guaranteed speedups. Depth 64 wins among the tested depths at both periods; no global optimum. Replica covariance is small compared to half-difference variance, particularly at period 16, but 32 pairs per period are insufficient to determine the true boundary floor. At depth 64 the connected plug-in estimates at lag two are 2.96811e-9 and 2.79664e-9 respectively, positive in every individually centered chain.
+
+A separate frozen holdout at period 16 uses four new seeds, 480 burn sweeps and 32 observations per chain at the selected depth. Reuse each pair of conditional trajectories at the three reflected insertion pairs. No change of mixing coefficient and no clipping.
+
+| Lag | Connected residual | Descriptive between-chain standard error |
+| --- | --- | --- |
+| 2 | 2.55380e-9 | 3.49773e-10 |
+| 4 | 1.20510e-10 | 2.60905e-10 |
+| 6 | -2.50099e-10 | 2.61716e-10 |
+
+All four holdout lag-two individually centered estimates are positive. Longer lags are unresolved; the negative point estimate is sampling noise compatible with zero, not a negative spectrum. No validated confidence interval or mass fit. Bare action and raw clover charge checks do not demonstrate slow-sector equilibrium. The period comparison does not establish the stationary limit. Times are multiples of the fixed lattice spacing, not calibrated physical units. The connected estimator subtracts a squared sample mean and is not exactly unbiased at finite sample.
+
+The next bounded objective is a more selective estimator for the longer separations: vary conditional slab thickness and inner depth beyond 64, with explicit boundary-floor and cost diagnostics, rather than blindly multiplying outer records. At the present unresolved lag-four effect estimate and unchanged variance a three-descriptive-standard-error measurement would take about 42 times the effective sampling; this is an illustrative extrapolation, not a reliable budget. Actual stationary physical decay, continuum matching and normalization, phase correspondence and dense-domain contraction remain open.
+
+**Trust quartet:** analytic conditional reflection identity; 18 embedded file digests, three reflection geometries (periods 8, 16, 24), 384 outer records and two exact allocation observation replays excluding timings; actual long-time continuum spectral control open; independent mathematical verification required.
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane has an implemented conditional slab variance-reduction estimator with an exploratory cost advantage, but the scalar-mixing residual remains unresolved. Prioritize independent depth/allocation tests, boundary variance and longer-period control before continuum refinement or mass fits. Phase correspondence and full dense-domain contraction remain open.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane has selected depth 64 among tested allocation depths and reproduced the finite-period short-lag residual on fresh chains. Longer lags remain unresolved. Prioritize slab geometry and conditional noise diagnostics before mass fits or cutoff refinement. Actual stationary decay, normalization, phase correspondence and dense-domain contraction remain open.
