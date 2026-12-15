@@ -24,7 +24,7 @@
     "new_labs_03_14": "PASS",
     "new_plates_07_42": "RENDERED_STANDALONE"
   },
-  "next_action": "Prepare the PDF-first Gate 8 reviewer delivery using the existing series standard and exact admitted RC1 source; obtain the required independent mathematical review under issue #877. Publication authority remains NOT_GRANTED.",
+  "next_action": "Separate independent mathematical review of the exact admitted RC1 under #877. PDF-first reviewer delivery is protected and ready. Publication authority remains NOT_GRANTED.",
   "gate7": {
     "status": "PASS",
     "built_source_commit": "9e7d817daf388e020ceb2b4d83bb7543d8c57f12",
@@ -52,5 +52,14 @@
     "historical_receipt": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/877#issuecomment-5577503947",
     "exact_readback_base": "8f7b31a5daa184f43f8f05b2675d3a70f05d1793",
     "verified_source_archive_sha256": "48e2d1f32b1cbf8349ddd3a0f5a807781c6e75b50a411fba8a8f8f038302508e"
+  },
+  "reviewer_delivery": {
+    "status": "PROTECTED_PDF_FIRST_DELIVERY_READY",
+    "protected_merge_commit": "b06e1e30810a2268e7ad9665b2dc79fd8aa570ee",
+    "review_directory_tree_sha": "ff1f59831281d7ba61912e82096cbee59d126b95",
+    "asset_manifest_sha256": "0f491e3dcaf46be7a6f119bbe14bd7d61ec218708201ebcd375e517c0fd16797",
+    "reviewer_bundle_sha256": "cf598c76ec752d466728e27fd8f0760887a6075f90960ecd3ec95674b562030e",
+    "landing_path": "monographs/type-theory/volume-iv-protocol/reviews/RC1/README.md",
+    "tracking_issue": 877
   }
 }

@@ -95,7 +95,7 @@
       "slug": "protocol",
       "title": "PROTOCOL",
       "subtitle": "Computation as Communication",
-      "status": "RC1 durably admitted; external mathematical review pending",
+      "status": "RC1 durably admitted; PDF-first reviewer delivery ready; external mathematical review pending",
       "governing_question": "What changes when the primary computational object is interaction rather than closed function evaluation?",
       "formal_core": "Session types, duality, linear resources, channels, process calculi, protocol fidelity, progress/deadlock distinctions.",
       "next_threshold": "Effects and environmental interaction.",
@@ -108,7 +108,16 @@
       "protected_rc1_admission_release_tree_sha": "7247ac97fe85ff4eff17daf8e76a7b648e63dffd",
       "rc1_source_archive_sha256": "48e2d1f32b1cbf8349ddd3a0f5a807781c6e75b50a411fba8a8f8f038302508e",
       "source_path": "monographs/type-theory/volume-iv-protocol",
-      "release_path": "monographs/type-theory/volume-iv-protocol/releases/RC1"
+      "release_path": "monographs/type-theory/volume-iv-protocol/releases/RC1",
+      "reviewer_delivery": {
+        "status": "PROTECTED_PDF_FIRST_DELIVERY_READY",
+        "protected_merge_commit": "b06e1e30810a2268e7ad9665b2dc79fd8aa570ee",
+        "review_directory_tree_sha": "ff1f59831281d7ba61912e82096cbee59d126b95",
+        "asset_manifest_sha256": "0f491e3dcaf46be7a6f119bbe14bd7d61ec218708201ebcd375e517c0fd16797",
+        "reviewer_bundle_sha256": "cf598c76ec752d466728e27fd8f0760887a6075f90960ecd3ec95674b562030e",
+        "landing_path": "monographs/type-theory/volume-iv-protocol/reviews/RC1/README.md",
+        "tracking_issue": 877
+      }
     },
     {
       "number": "V",
