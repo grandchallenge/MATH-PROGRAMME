@@ -467,3 +467,6 @@ class FastCurrentTests(unittest.TestCase):
                 self.assertGreaterEqual(J,0)
                 self.assertGreaterEqual(E,0)
             self.assertGreaterEqual(rows[1][0],rows[0][0])
+            if A>1:
+                self.assertGreater(rows[1][0],rows[0][0])
+                self.assertTrue(any(row[3]>0 for row in rows))
