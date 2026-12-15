@@ -1252,3 +1252,120 @@ $$
 for fixed positive probes, or an actual surviving finite-rate compressed-current witness. A uniform zero-probe lower bound is not proved here; the displayed lower bound degenerates as z tends to zero. The conditional density source U is not the whole Z, so no full density inverse-energy bound follows simply by dropping its conditional mean.
 
 There is also a structural distinction in composing the preceding checkerboard updates. For a region with exterior fixed, the two ranges in Section 13 intersect in the information consisting of the exterior and BOTH checkerboard counts: at fixed counts each pair of color configurations has positive weight, and any function simultaneously measurable in each complementary color and the other count is constant on this product fiber. In particular the two update families preserve these two counts separately, even though a physical intralayer exchange transfers particles between colors. A uniform overlap-angle estimate alone would therefore not yield the full combined-count projection. The missing channel must be accounted for by cross-color physical transfers. The present Poisson-flow descent avoids an unjustified angle assumption and captures a nontrivial physical transport source, but does not prove that this source spans the entire charge-coupled slow sector. This is the precise residual boundary. No fixed-temperature scalar autonomy, unique limiting coefficient, hydrodynamic process limit, novelty or independent certification is claimed.
+
+
+## 15. Sharp physical moving-particle comparison and the joint two-block replacement
+
+Internal analytical candidate. Section 14 admitted by #4356 (254cb5b38d4673a7bff3768aed93584ef27d39a9), protected base 2b50a6dbb069cd25bcf01417881e171d10da5b85. Fix A>=1024, independently of n. The preceding relay argument has a logarithmic loss for arbitrary tests and a sharp diffusive estimate only for its particular Poisson source. Here we remove the loss for arbitrary tests and explicitly bridge the two checkerboard counts. The SPS move is to group the free-color sites by their finitely many conditional energy types. This adapts the finite-type moving-particle proof of Varadhan and Yau, *Diffusive limit of lattice gas with mixing conditions*, Asian J. Math. 1 (1997), section 6 (https://www.intlpress.com/site/pub/files/_fulltext/journals/ajm/1997/0001/0004/AJM-1997-0001-0004-a001.pdf). Their moving-particle construction, not their hydrodynamic theorem or its mixing assumptions, is used here. The original low-temperature canonical phase problem does not satisfy their arbitrary-boundary uniform mixing hypotheses by anything established in WP57–58.
+
+### 15.1 Finite energy types, not rare anchors
+
+Let a line of N+1 binary sites have probability proportional to the product of positive weights to the occupation bits, conditional on a specified total count. Let R be the ratio of maximal to minimal weight. Suppose there are at most r distinct weights among the interior sites (endpoints can have arbitrary weights in the same range). For any function f of the bits, write T_ij for a transposition. We establish
+
+$$
+\mathbb E[(f\circ T_{0N}-f)^2]
+\le (4R^2)^r N \sum_{j=0}^{N-1}
+\mathbb E[(f\circ T_{j,j+1}-f)^2].
+$$
+
+The r=0 case has N=1. For the induction select one interior weight type, and form the subsequence consisting of the endpoints and every interior site of that type. Exchange its endpoints by the usual sequence of consecutive subsequence transpositions, moving forward along the subsequence and back excluding the final edge. Each interval between consecutive subsequence sites has length d_i and is traversed at most twice. At each intermediate permutation of the subsequence the probability ratio relative to the initial state is at most R^2: only the two endpoint weights differ from the common interior weight and the total occupation on the subsequence is preserved. The permutations are fixed by the weights, not by the bit values, and are bijective on the slice. Apply weighted Cauchy-Schwarz along the sequence, using each interval length d_i as its weight. The sum of those lengths, with multiplicities, is at most 2N. After changing measure by the preceding ratio, apply the induction hypothesis to each interval, conditional on all its exterior bits. Its interior has at most r-1 distinct types. The interval-length factor in the induction bound cancels the inverse d_i in weighted Cauchy-Schwarz, and each original neighboring edge is used at most twice across the intervals. This gives the displayed coefficient by induction. There is no probability estimate on the occurrence or maximum spacing of any weight type, and no restriction to typical configurations.
+
+### 15.2 Real physical paths, including cross-color and cross-layer exchange
+
+Take a deterministic simple horizontal-then-vertical shortest cell path of length d on the even torus. For two endpoints in the same checkerboard class and the same physical layer, retain every other site of this path (including both endpoints). Freeze every other physical bit. Conditional on the count on these retained path sites, their weights are in the five-element set
+
+$$
+\{A^{-4},A^{-2},1,A^2,A^4\}.
+$$
+
+They do not interact directly because they are all of the same color. Apply section 15.1 and integrate the conditional estimate. A consecutive transposition on this subsequence exchanges sites at physical path distance two. Realize it by the three adjacent transpositions on the corresponding two-edge segment (forward, next, first). Each intermediate is a fixed permutation supported on at most three physical bits; the equilibrium weight ratio is at most A^12 and its map is bijective. Each active physical exchange has rate at least r_A=(1+A^8)^(-1). Cauchy-Schwarz over three steps and change of measure therefore bound the subsequence transposition by 6A^12/r_A times the sum of actual rate-weighted squared jumps on its two-edge segment. The segments are disjoint in edges. Thus the endpoint inequality has a constant depending only on A times d, not d times a logarithm.
+
+If the endpoints have opposite colors and d>1, conjugate the same-color transposition from the start to the penultimate cell by the last adjacent physical transposition. The first and last conjugating swaps, and the change of measure in the middle term, cost only a fixed constant: the first permutation involves two bits and the prefix before the last swap is a permutation of at most three bits. For d=1 use the physical exchange directly. If the endpoints lie in different layers, conjugate by the destination rung, as in section 13.2. For the final rung's change of measure the prefix again permutes at most three bits. A same-cell cross-layer transposition uses just its rung. Each application of the conjugation bound uses the inequality for a *fixed transposition of endpoint bits*, not the probability ratio of an arbitrarily long sequence. All changes of measure preserve the full physical count.
+
+Consequently there is a finite C_A independent of n, of the endpoints, and of f such that
+
+$$
+\boxed{
+\mathbb E_\pi[(f\circ T_{ab}-f)^2]
+\le C_A(d+1)\sum_{e\in\mathcal P(a,b)}
+\mathbb E_\pi[c_e(\Delta_e f)^2].
+}
+$$
+
+The set of physical bonds on the right is the chosen cell path in the starting layer and, when needed, the destination rung. This applies to *all* physical bit transpositions, regardless of support, color or charge signs, and to every square-integrable test. The proof works at any fixed A>=1; the ordered-regime hypotheses are needed for the earlier WP58 asymptotic statements, not this comparison. There is no exceptional event, fourth-moment assumption, or comparison with an independent physical process. This is a scale-sharp diffusive moving-particle estimate, in the sense of its path-length dependence. It is not a sharp numerical bound on the temperature-dependent transport coefficient.
+
+### 15.3 A full joint exchange energy, without a checkerboard conservation defect
+
+For a rectangle U of side lengths between b and 4b, define an auxiliary complete-graph heat bath on its N_U=2|U| physical bits at fixed exterior and total particle count. Each unordered pair has clock rate 1/N_U and is refreshed at its exact conditional Gibbs heat-bath probability c*_ab in the full interacting law. Its averaged microscopic energy is
+
+$$
+\mathcal D_U^*(f)=\frac{1}{2N_U}
+\sum_{a<b\ \mathrm{in}\ U}
+\mathbb E_\pi[c^*_{ab}(\Delta_{ab}f)^2].
+$$
+
+This is a reversible comparison form on the actual conditional interacting ensemble, NOT a weighted product slice. It includes all cross-color and cross-layer transfers. The only common invariant of its pair exchanges inside U is the total count (and exterior), because any two configurations with that count are related by transpositions. Thus the separate checkerboard counts identified in section 14.7 are no longer an artificial invariant.
+
+Choose horizontal-then-vertical paths inside U. A horizontal cell edge has fixed start row, a vertical edge fixed destination column, so at most Cb^3 endpoint-pair routes use it. A destination rung has at most Cb^2 routes. The path-length factor is O(b); N_U is at least 2b^2. Summing the preceding bound with c*<=1 gives
+
+$$
+\boxed{
+\mathcal D_U^*(f)
+\le C_A b^2\sum_{e\ \mathrm{inside}\ U}
+\mathbb E_\pi[c_e(\Delta_e f)^2].
+}
+$$
+
+For a collection of single boxes or adjacent unions in a partition with bounded overlap this proves
+
+$$
+\sum_U\mathcal D_U^*(f)
+\le C_A(b/n)^2\langle f,L_nf\rangle.
+$$
+
+This comparison holds for arbitrary f without the anchor logarithm or exceptional term of section 13.3. In particular for the normalized physical resolvent correction g_n(z), with z in any compact positive interval, the total joint comparison energy tends to zero for *any* b_n=o(n). Unlike the separate-color comparison, the comparison energy measures actual changes in both counts, charge support, and internal neutral information simultaneously.
+
+It would be invalid to infer a uniform conditional variance bound on this joint interacting chain merely from the uniform weighted-slice gap of section 13.1. Its equilibrium is not a product, and ordered phases with rare interfaces can give small eigenvalues. The above comparison by itself establishes no uniform gap for the full complete-graph interacting heat bath.
+
+### 15.4 A true two-block estimate at fixed local volume and growing separation
+
+We can nevertheless obtain a combined-count variance estimate, without any overlap-angle or phase-gap assumption, for two fixed-size boxes separated by a growing distance. Let Q be an l by l square, with l fixed. At a translation x, use the union U_x=(x+Q) union (x+y+Q), with disjoint boxes, and let K_x be conditional expectation given every exterior physical bit and the combined count in U_x. Write d for the shortest torus graph distance of y from zero. There are N_U=4l^2 bits in U_x. At fixed exterior and count, the probability ratio of maximal to minimal Gibbs weight on this union is at most A^{4N_U}: at most four intralayer bond indicators per included bit can depend on it. Compare the conditional variance and squared transposition energy to those of the uniform binary slice using this ratio and section 12.4's slice inequality. Integrate the result:
+
+$$
+\|(1-K_x)f\|^2\le
+\frac{A^{4N_U}}{N_U}
+\sum_{a<b\ \mathrm{in}\ U_x}\mathbb E_\pi[(\Delta_{ab}f)^2].
+$$
+
+Apply section 15.2 to deterministic translated routes, now allowing their middle portions to cross the intervening material. For each fixed pair of endpoint offsets there are at most C(d+l+1) bonds on the base route. Sum over every x on the torus. Each fixed bond type appears with multiplicity at most C(d+l+1) under these translations. The factor from path length is also at most C(d+l+1); the number of offset pairs is at most N_U^2. Thus
+
+$$
+\boxed{
+\sum_x\|(1-K_x)f\|^2
+\le C_{A,l}\frac{(d+l+1)^2}{n^2}\langle f,L_nf\rangle.
+}
+$$
+
+This is an aggregate two-block conditional variance comparison for the full interacting material. It retains only the combined count of the two boxes, not their separate counts or their checkerboard occupations. It covers growing separation d=o(n) at fixed l with vanishing aggregate error, and separation at most epsilon n with aggregate error O_{A,l}(epsilon^2) in the iterated limit n to infinity then epsilon to zero. It imposes no arbitrary-boundary uniform mixing assumption. The constant is not uniform in l, which must be fixed before taking these limits. The estimate is distinct from assuming the two separated boxes statistically independent after conditioning.
+
+### 15.5 A direct inverse-energy current-replacement consequence, with its scaling boundary
+
+For bounded translated cylinder functions F_x supported on one of the boxes or their union, define the centered local source Y_x=F_x-K_x F_x. Let a_x be deterministic weights bounded by C/n (the normalization of a two-dimensional density fluctuation wave). By conditional centering, Cauchy-Schwarz over x and the preceding aggregate variance inequality,
+
+$$
+\begin{aligned}
+|\langle \sum_x a_xY_x,f\rangle|
+&=|\sum_x a_x\langle Y_x,(1-K_x)f\rangle|\\
+&\le C_{A,l,F}\frac{d+l+1}{n}\langle f,L_nf\rangle^{1/2}.
+\end{aligned}
+$$
+
+The constant uses the uniform bound on F_x and sum_x |a_x|^2<=C^2. This is a direct physical inverse-energy bound for these two-block-centered sources, not merely a variance estimate on test functions. It applies to projections off the retained density modes as well when testing in their orthogonal complement. In particular it controls such centered pieces of density-normalized local gradient potentials in the binary-interaction current of section 7, at fixed local size and submacroscopic separation. No assertion is made that the remaining conditional expectation of the binary potential is a linear function of the charge.
+
+The scale distinction for the nongradient source is essential. The actual continuity equation in section 7 multiplies the higher-order current Fourier sum by a coefficient of order n. The displayed bound alone cannot make that entire current vanish: its error is multiplied by n, so even at fixed d,l it is only O(1). That is exactly the scale at which the local microscopic renormalization is known to occur. One still needs a cancellation from the physical local corrector, and a uniform large-block or current-closure argument to control its remaining collective part. Merely transferring the density-normalized estimate to the current-normalized source would be an incorrect proof of autonomy.
+
+### 15.6 Implication for the autonomy decision
+
+The no-log moving-particle comparison closes the mechanical conductance bottleneck across both colors, and the fixed-local-volume two-block inequality gives a direct physical inverse-energy replacement, on its stated source class. The unresolved obligation is not the possibility of a conserved transformation or the separate checkerboard counts. It is the phase-appropriate joint conditional current replacement at current normalization, after subtracting the optimized microscopic corrector. In particular we have not shown that the conditional slow components of the corrected current are exhausted by the conserved density gradient, with an inverse-energy error tending to zero. Neither the comparison form bound nor the iterated two-block estimate proves that fact.
+
+The classical Varadhan–Yau hydrodynamic theorem assumes a stronger mixing condition uniformly in boundary conditions and chemical potential (section 2, Assumption A) and uses finite-volume diffusive gap estimates in its current replacement and closed-form argument. The fixed ordered bilayer has two orientations; its existing phase-conditioned static decay is not that uniform hypothesis. We therefore do not invoke the theorem to conclude closure. The desired frequency-independence at fixed A, unique limiting coefficient, and independent certification remain open. No new WP or artificial phase-conditioned rate has been introduced.
