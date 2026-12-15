@@ -1667,3 +1667,101 @@ def corrected_current_closed_form_oracle(A):
             assert u==x and all(a==0 for a in total)
             loops+=1
     return N,loops,response
+
+
+def canonical_local_fourier_oracle(A):
+    """Exact count-conditioned two-layer convolution on a 2x2 square.
+
+    Four real Fourier characters, including the exceptional zero mode.
+    This verifies conditional Fourier algebra, not the asymptotic moments.
+    """
+    from itertools import product
+    if type(A) is not int or A<1:
+        raise ValueError("positive integer aligned weight required")
+    sites=tuple(product(range(2),repeat=2))
+    chars=sites
+    edges=((0,1),(0,2),(1,3),(2,3))
+    states=list(product((0,1),repeat=4))
+    weight={x:F(A**sum(x[i]==x[j] for i,j in edges)) for x in states}
+    total=sum(weight.values())
+    groups={j:[x for x in states if sum(x)==j] for j in range(5)}
+    count_weight={j:sum(weight[x] for x in group) for j,group in groups.items()}
+    p={j:w/total for j,w in count_weight.items()}
+    collision=sum(w*w for w in p.values())
+    def trans(x,t):
+        return tuple(x[2*((r+t[0])%2)+(c+t[1])%2] for r,c in sites)
+    def a(x):return F(x[0]+2*x[0]*x[1])
+    def b(x):return F(2*x[0]-x[0]*x[2]+x[3])
+    def char(k,t):return (-1)**sum(u*v for u,v in zip(k,t))
+    def plus(k,p):return tuple((u+v)%2 for u,v in zip(k,p))
+    def T(vals,k):return sum(char(k,t)*v for t,v in zip(sites,vals))/2
+    checks=0;second={k:F(0) for k in chars[1:]}
+    fourth_a={k:sum(weight[x]/total*T([a(trans(x,t)) for t in sites],k)**4
+                    for x in states) for k in chars[1:]}
+    fourth_b={k:sum(weight[x]/total*T([b(trans(x,t)) for t in sites],k)**4
+                    for x in states) for k in chars[1:]}
+    average_square_a={k:F(0) for k in chars[1:]}
+    average_square_b={k:F(0) for k in chars[1:]}
+    for j,group in groups.items():
+        nu={x:weight[x]/count_weight[j] for x in group}
+        ma=sum(nu[x]*a(x) for x in group);mb=sum(nu[x]*b(x) for x in group)
+        av={x:[a(trans(x,t))-ma for t in sites] for x in group}
+        bv={x:[b(trans(x,t))-mb for t in sites] for x in group}
+        sa={k:sum(nu[x]*T(av[x],k)**2 for x in group) for k in chars}
+        sb={k:sum(nu[x]*T(bv[x],k)**2 for x in group) for k in chars}
+        for k in chars:
+            direct=sum(nu[x]*nu[y]*T([u*v for u,v in zip(av[x],bv[y])],k)**2
+                       for x in group for y in group)
+            convolution=sum(sa[t]*sb[plus(k,t)] for t in chars)/4
+            assert direct==convolution
+            checks+=1
+            if k!=(0,0):
+                # Three mutually orthogonal terms of the product expansion.
+                full=sum(nu[x]*nu[y]*T([a(trans(x,t))*b(trans(y,t))
+                                        for t in sites],k)**2
+                         for x in group for y in group)
+                assert full==direct+ma**2*sb[k]+mb**2*sa[k]
+                second[k]+=p[j]**2/collision*full
+                average_square_a[k]+=p[j]*sa[k]**2
+                average_square_b[k]+=p[j]*sb[k]**2
+    for k in chars[1:]:
+        assert average_square_a[k]<=fourth_a[k]
+        assert average_square_b[k]<=fourth_b[k]
+        direct=sum(weight[x]*weight[y]/total**2/collision*
+                   T([a(trans(x,t))*b(trans(y,t)) for t in sites],k)**2
+                   for x in states for y in states if sum(x)==sum(y))
+        assert direct==second[k] and direct>0
+    return checks,tuple(second.values())
+
+
+def microscopic_memory_split_oracle(n,finite_mass=F(1,8)):
+    """Rational four-scale spectral fixture, not a material simulation.
+
+    Its fixed positive microscopic mass is 1/4, its additional intermediate
+    renormalization is 1/8, and its finite-rate mass is configurable.
+    """
+    if type(n) is not int or n<2 or not 0<=finite_mass<=F(1,4):
+        raise ValueError("invalid spectral fixture")
+    n=F(n);a=F(1)
+    rates=(1/n**2,F(1),n,n**2)
+    mass=(F(1,16),F(finite_mass),F(1,8),F(1,4))
+    assert sum(mass)<=a
+    kappa=a-mass[-1];gamma=mass[-2]
+    def D(z):
+        return a-sum(w*l/(l+z) for l,w in zip(rates,mass))
+    def limit(z):
+        return kappa-gamma-mass[1]/(1+z)
+    # The exact gap separates the four nonnegative contributions.
+    z1,z2=F(1),F(2)
+    gap=D(z2)-D(z1)
+    assert gap==sum(w*l*(z2-z1)/((l+z1)*(l+z2))
+                    for l,w in zip(rates,mass))
+    assert abs(D(z1)-limit(z1))<=mass[0]/n**2+mass[2]/n+mass[3]/n**2
+    # Only the fixed finite positive diffusive rate survives in the gap.
+    assert limit(z2)-limit(z1)==mass[1]/6
+    assert kappa-gamma<kappa
+    # The microscopic cutoff separates the n^2 rate from the others.
+    cutoff=(n+n**2)/2
+    mic_mass=sum(w for l,w in zip(rates,mass) if l>=cutoff)
+    assert mic_mass==a-kappa
+    return gap,limit(z2)-limit(z1),kappa,gamma
