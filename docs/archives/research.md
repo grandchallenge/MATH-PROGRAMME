@@ -34,6 +34,7 @@ These are supporting records, not necessarily current research instructions or c
 - [Erdős #677 — ratio 12 local radical descent saturation and full Jacobian torsion (unadjudicated handoff)](../handoffs/ERDOS-677-RATIO-TWELVE-RADICAL-SATURATION-001.md)
 - [Erdős #677 — ratio 12 joint integer diagonal separation (unadjudicated handoff)](../handoffs/ERDOS-677-RATIO-TWELVE-JOINT-DIAGONAL-001.md)
 - [Erdős #677 — ratio 12 central-line reciprocity and realization boundary (research candidate)](../handoffs/ERDOS-677-RATIO-TWELVE-RECIPROCITY-BOUNDARY-001.md)
+- [Erdős #677 — coherent reconstruction and three-block refinement (research candidate)](../handoffs/ERDOS-677-RATIO-TWELVE-RECONSTRUCTION-CAPACITY-001.md)
 - [VGSE Mechanical Semantics Mandate](../VGSE_MECHANICAL_SEMANTICS_MANDATE.md)
 - [OZ-001 Research Guide](../campaigns/OZ_001_RESEARCH_GUIDE.md)
 - [VGSE-001 Research Guide](../campaigns/VGSE_001_RESEARCH_GUIDE.md)
