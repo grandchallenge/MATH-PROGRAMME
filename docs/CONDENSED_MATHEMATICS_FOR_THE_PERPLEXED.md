@@ -14,6 +14,8 @@ hide:
     **Boundary:** GCL has *not* formalized all of condensed mathematics, the full derived theory, arbitrary-ring solidity, or the Liquid Tensor theorem. Selected derived and liquid-measure constructions are described in Section 8.
     **First exercise:** compare continuous maps from a convergent sequence into the usual and discrete real lines (Section 2).
 
+For the maintained research plan, mathematical milestones and current admission boundaries, see the [CM research roadmap](CM_ROADMAP.md).
+
 ## The one-sentence idea
 
 **Instead of asking only which points a space contains, ask what continuous maps into it are possible from every profinite test space.** Package those answers so that compatible local observations glue. This produces *condensed sets*. When the answers carry addition, one gets *condensed abelian groups*, an algebraically much better-behaved environment for studying topology and analysis.
