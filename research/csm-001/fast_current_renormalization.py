@@ -1951,3 +1951,143 @@ def calibrated_density_force_oracle(A):
             assert sum(mu[x]*V[x]*bit(x,j) for x in all_states)==(b if i==j else 0)
             innovation_checks+=1
     return len(states),checks,innovation_checks,aM,C
+
+
+def winding_row_flow_oracle(A):
+    """Exact periodic eight-site Gibbs row with frozen vertical neighbors.
+
+    The fixed-count finite fixture tests winding and physical routing, not
+    the two-dimensional infinite-volume Gram matrix or sharpness.
+    """
+    from collections import defaultdict
+    from itertools import combinations
+    n=8
+    def bit(x,i):return (x>>(i%n))&1
+    # One fixed occupied and one empty vertical neighbor per site.
+    # Intralayer odds remain A**(2*k-4) with k=1+two row neighbors.
+    def aligned(x):
+        return n+sum(bit(x,i)==bit(x,i+1) for i in range(n))
+    def odds(x,i):
+        return F(A)**(2*(1+bit(x,i-1)+bit(x,i+1))-4)
+    def swap(x,i,j):
+        i%=n;j%=n
+        return x^((1<<i)|(1<<j)) if bit(x,i)!=bit(x,j) else x
+    states=[sum(1<<i for i in inds) for inds in combinations(range(n),n//2)]
+    mass={x:A**aligned(x) for x in states}
+    total=sum(mass.values())
+    pi={x:F(v,total) for x,v in mass.items()}
+    def path(a,b,typ):
+        # unwrapped forward row interval, even endpoints
+        if b-a==2:return [(a,a+1),(a+1,b),(a,a+1)]
+        inner=list(range(a+2,b,2))
+        t=min(typ(i) for i in inner)
+        anchors=[a]+[i for i in inner if typ(i)==t]+[b]
+        spans=list(zip(anchors,anchors[1:]))
+        return [edge for u,v in spans+spans[-2::-1] for edge in path(u,v,typ)]
+    def run(w):
+        flow=defaultdict(F);source=defaultdict(F);winding=F(0);checks=0
+        for x in states:
+            for color in (0,1):
+                groups=defaultdict(list)
+                for i in range(color,n,2):groups[odds(x,i)].append(i)
+                for group in groups.values():
+                    if len(group)<2:continue
+                    for a,b in zip(group,group[1:]+[group[0]+n]):
+                        y=swap(x,a,b)
+                        assert pi[y]==pi[x]
+                        delta=bit(x,a)-bit(x,b)
+                        source[x]+=w[a]*delta
+                        if not delta:continue
+                        coef=-pi[x]*w[a]*delta/2
+                        u=x;disp=0
+                        for i,j in path(a,b,lambda i:odds(x,i)):
+                            assert j-i==1
+                            v=swap(u,i,j)
+                            if u!=v:
+                                flow[u,v]+=coef
+                                disp+=bit(u,i)-bit(u,j)
+                                checks+=1
+                            u=v
+                        assert u==y and disp==delta*(b-a)
+                        winding+=coef*disp
+        div=defaultdict(F)
+        for (x,y),val in flow.items():
+            div[x]-=val;div[y]+=val
+        assert all(div[x]==pi[x]*source[x] for x in states)
+        # Evaluate actual antisymmetrized field energy, without an inverse.
+        energy=F(0)
+        for x,y in set(flow)|{(y,x) for x,y in flow}:
+            conductance=pi[x]*F(mass[y],mass[x]+mass[y])
+            assert conductance==pi[y]*F(mass[x],mass[x]+mass[y])
+            net=flow[x,y]-flow[y,x]
+            energy+=net*net/(2*conductance)
+        return source,winding,energy,checks
+    src0,wind0,E0,c0=run((F(1),)*n)
+    assert all(v==0 for v in src0.values())
+    assert wind0<0 and E0>0 and c0>0
+    src,wind,E,c=run(tuple(map(F,(1,1,0,-1,-1,-1,0,1))))
+    assert sum(pi[x]*src[x] for x in states)==0
+    assert any(src.values()) and E>0 and c>0
+    return len(states),c0+c,wind0,E0,E
+
+
+def winding_detour_oracle(A):
+    """Exact alternative physical routes on the frozen 2x2 bilayer.
+
+    All routes have the same modulated endpoint source. Their differences
+    have exactly zero divergence, including on the nonzero modulation.
+    """
+    from collections import defaultdict
+    sites,states,pi,rates=finite_conditional_block(A,2,4,lambda r,c,l:(r+c+l)%2)
+    idx={s:i for i,s in enumerate(sites)}
+    def bit(x,i):return x>>i&1
+    def swap(x,i,j):return x^(1<<i)^(1<<j) if bit(x,i)!=bit(x,j) else x
+    a,b=idx[(0,0,0)],idx[(0,1,0)]
+    c,d=idx[(1,0,0)],idx[(1,1,0)]
+    u,v=idx[(0,0,1)],idx[(0,1,1)]
+    routes=[[(a,b)],[(a,c),(c,d),(d,b),(c,d),(a,c)],
+            [(a,u),(u,v),(v,b),(u,v),(a,u)]]
+    target=defaultdict(F);flows=[]
+    for x in states:
+        y=swap(x,a,b)
+        if y!=x:
+            val=pi[x]*rates[x,y]*(bit(x,a)-bit(x,b))/2
+            target[x]-=val;target[y]+=val
+    for route in routes:
+        flow=defaultdict(F)
+        for x in states:
+            y=swap(x,a,b);z=x
+            val=pi[x]*rates[x,y]*(bit(x,a)-bit(x,b))/2 if y!=x else F(0)
+            for i,j in route:
+                t=swap(z,i,j)
+                if z!=t:
+                    assert (z,t) in rates
+                    flow[z,t]+=val
+                z=t
+            assert z==y
+        div=defaultdict(F)
+        for (x,y),val in flow.items():div[x]-=val;div[y]+=val
+        assert dict((x,div[x]) for x in states)==dict((x,target[x]) for x in states)
+        flows.append(flow)
+    edges=set().union(*(set(f)|{(y,x) for x,y in f} for f in flows))
+    def pair(f,g):
+        return sum((f[x,y]-f[y,x])*(g[x,y]-g[y,x])/
+                   (2*pi[x]*rates[x,y]) for x,y in edges)
+    G=[[pair(f,g) for g in flows] for f in flows]
+    assert G[0][0]>0
+    # Orthogonal projection onto two divergence-free route differences:
+    # do this sequentially to avoid any nonsingularity assumption.
+    residual=defaultdict(F,flows[0])
+    costs=[pair(residual,residual)]
+    for f in flows[1:]:
+        diff=defaultdict(F,{e:f[e]-flows[0][e] for e in edges})
+        denom=pair(diff,diff)
+        if denom:
+            coef=pair(residual,diff)/denom
+            residual=defaultdict(F,{e:residual[e]-coef*diff[e] for e in edges})
+        costs.append(pair(residual,residual))
+        assert costs[-1]<=costs[-2]
+    div=defaultdict(F)
+    for (x,y),val in residual.items():div[x]-=val;div[y]+=val
+    assert all(div[x]==target[x] for x in states)
+    return len(states),tuple(costs)

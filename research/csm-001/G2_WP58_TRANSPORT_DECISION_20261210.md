@@ -2117,3 +2117,182 @@ It follows that the autonomy theorem is equivalent to construction of a physical
 ### 20.6 Exact finite checks
 
 The factorized-density-force oracle enumerates the actual 70-state half-count frozen 2 by 2 physical bilayer, builds the same-color comparison rates, verifies detailed balance and the factorized drift independently on every state, and checks the physical energy bound using the existing exact finite path certificate. A separate 256-state unconditional Gibbs enumeration verifies the conditional-innovation covariance identity for every site pair. The latter is deliberately not evaluated as an unconditional single-site Gibbs identity in the fixed-count law. These exact rational tests cover A=1,2,1024. They check the finite algebra and evidence boundaries, not the subsequential block-count replacement or thermodynamic flow sharpness.
+
+
+## 21. Constructive winding charge flows with a localizable physical cost
+
+Internal analytical candidate. Section 20 admitted in PR #4377 at e717cec20e3e749a951fb5f9db8ba0cccdade521. Fix A>=1024. Unlike the comparison bound of Section 20, the following flows are constructed by explicit routing of charge through actual bonds, without an inverse generator solve. Their energy has a convergent local Gram representation. Sharpness at the fast plateau remains open.
+
+### 21.1 Equal-type winding circuits
+
+In each physical layer, row and checkerboard color, freeze the opposite color. Write p_a for the conditional Gibbs probability used in Section 20.1 and let P_A be the five distinct possible probabilities. For each type p, list the sites of that type in positive axial cyclic order. For each consecutive pair a,b in this list use the forward row interval of length d_ab, an even positive integer. Ignore empty or singleton circuits in the exchange sum. When measuring the backward gap d_a from a site to its predecessor, set d_a=n for a singleton. These conventions give sum of gaps n on every nonempty type circuit. Let theta_p be real, with theta_p=theta_(1-p), and let omega_a=exp(ik a_1), k=2pi/n.
+
+The selected endpoint transposition preserves its conditional Gibbs weight exactly: the type list depends only on the frozen opposite color and the two endpoints have equal odds. This remains true after conditioning on the global physical count and the other layer. The source
+
+$$
+U_{n,\theta}=\sum_{a\to b}\theta_{p_a}\omega_a(x_a-x_b)
+$$
+
+therefore has the exact test pairing
+
+$$
+\langle U_{n,\theta},f\rangle
+=-\frac12\mathbb E_\pi\sum_{a\to b}
+\theta_{p_a}\overline{\omega_a}(x_a-x_b)(f(X^{ab})-f(X)).
+$$
+
+At k=0 the source vanishes pointwise by telescoping, although the directed transport winds around a physical row.
+
+### 21.2 Explicit descent to actual bonds
+
+Route each selected transposition along its forward interval (not necessarily a shortest arc). Use the recursive subsequence algorithm of Section 15.1 on the sites of its checkerboard color: choose an interior weight type, retain all its occurrences and the endpoints, exchange consecutive retained positions forward and then backward excluding the last step, and recursively implement those interval exchanges. Stop at consecutive same-color sites. Implement their exchange by the three nearest-neighbor swaps of Section 15.2. The choice depends only on the original frozen color. At each abstract same-color exchange that color is restored, and every prefix at the abstract level is a fixed permutation on its conditional weighted slice.
+
+Let G be an arbitrary physical edge field, zero on inactive edges, and let I_ab(G) be its sum on the directed successive configurations of this path. The following extension of Section 15.1 holds for path integrals, not just gradients. On the conditional free-color slice, regard the sum of G on a three-swap implementation as an abstract consecutive-pair field H. For an interval of d/2 free-color steps, weighted Cauchy-Schwarz applied recursively to the sums of H gives
+
+$$
+\mathbb E[|I_{ab}(G)|^2\mid{\rm frozen}]
+\le C_A d_{ab}\sum_{j\ {\rm in\ interval}}\mathbb E[|H_j|^2\mid{\rm frozen}].
+$$
+
+At each recursion level the prefix of subsequence transpositions has conditional probability ratio at most the square of the maximal odds ratio, and the weighted Cauchy-Schwarz factors and interval multiplicities are those of Section 15.1. The depth is at most five. These arguments do not use telescoping of H. For each type its successive intervals partition the row. Sum the inequality divided by d_ab and integrate the frozen data, including all other bits and the free count. Bound the resulting sum of consecutive-pair H norms by the full physical edge sum: in each three-swap implementation use three-term Cauchy-Schwarz, a fixed permutation of at most three sites with Gibbs weight ratio at most A^12, and the active-rate lower bound. Each physical edge belongs to at most a fixed number of such two-step segments across the two colors. Thus
+
+$$
+\mathbb E_\pi\sum_{a\to b}|I_{ab}(G)|^2/d_{ab}
+\le C'_A\sum_e\mathbb E_\pi[c_e|G_e|^2].
+$$
+
+This is a path-congestion bound for arbitrary edge fields.
+
+In the all-bond norm of Section 16.2 define J by the Riesz representation
+
+$$
+\langle J_{n,\theta},G\rangle_{\rm all,n}
+=-\frac1{2n^2}\mathbb E_\pi\sum_{a\to b}
+\theta_{p_a}\overline{\omega_a}(x_a-x_b)I_{ab}(G).
+$$
+
+Equivalently, push each weighted directed flow through every step of its specified path, divide by the physical edge equilibrium weight, and antisymmetrize under reversal. Use the antisymmetric edge Hilbert space throughout. By Cauchy-Schwarz with weights d_ab, the sum of d_ab over all circuits is at most 20n^2 (two layers, two colors, five types, n rows). The path bound gives a uniform finite bound on the squared norm of J depending on A and theta. For G=grad_n f, the physical path sum telescopes to n^2 times the endpoint difference. Hence the physical divergence of J is exactly U. At zero wavevector the physical field is divergence-free on every finite torus. This is a directed charge circulation, not the solution of a Poisson equation.
+
+### 21.3 Exponential localization of the actual routed field
+
+For every type, its mark at a free-color site is a prescribed count of the four opposite-color neighbors. Under the unconditioned one-layer Gibbs law each such count has a conditional probability bounded below by a positive constant depending only on A, given all bits outside those four neighbors: prescribe a specific pattern using four successive finite-energy lower bounds. Along a row choose sites with disjoint four-neighbor sets (spacing at least four cells). Iterated conditioning shows that the probability of seeing no given type within a preceding segment of length l is at most C_A exp(-c_A l), for l<=n, with adjusted constants for short segments and wraparound. The union over five types gives the same tail for the backward and forward gaps at any site, including singleton circuits. The bounded one-layer marginal ratio of Section 7.3 transfers this estimate to the canonical bilayer. All fixed gap moments are bounded uniformly in n.
+
+Let J^(l) retain only paths with d_ab<=l. The omitted paths satisfy the same congestion bound, because it was proved conditionally on the frozen data and uses nonnegative squared terms. The weighted Cauchy-Schwarz first factor now has squared size at most C_A n^2 exp(-c_A l), by the gap tail (adjust constants to absorb the factor d). Consequently
+
+$$
+\sup_{n>2l}\|J_{n,\theta}-J_{n,\theta}^{(l)}\|_{\rm all,n}^2
+\le C_{A,\theta}e^{-c_A l}.
+$$
+
+At fixed l every contribution to a representative physical edge comes from an interval within distance l+2. Its selection and path are finite-cylinder operations and all pushforward Gibbs ratios are local, since only a finite permutation was made. The antisymmetrization is also local by detailed balance. Translation by x multiplies the field by exp(ik x_1); the residual phase between the path origin and the representative edge tends uniformly to one at fixed l. Use a fixed ordering of the five odds types for the recursion so that the algorithm is translation-covariant. Thus on any common subsequence with local equilibrium convergence, the norm and mutual inner products of these truncated fields converge to those of their zero-wavevector local cylinder representatives. The exponential tail bound and Cauchy-Schwarz give a finite limiting Gram matrix for the full fields, computable as a limit of local equilibrium edge sums with exponentially controlled truncation error at fixed A. No practical truncation radius uniform in A is asserted.
+
+### 21.4 Exact charge calibration of the winding flows
+
+Reindex the source by the arriving site a. For a singleton put its predecessor at a-n in the unwrapped row. Then
+
+$$
+U_{n,\theta}=\sum_a\theta_{p_a}\omega_a
+(1-e^{-ik d_a})(x_a-p_a).
+$$
+
+The subtracted p terms sum to zero exactly within each type circuit. For the unconditioned one-layer law, conditional on the opposite color, the bits of the free color are independent Bernoulli(p_a). The gap and weight coefficients are measurable under this conditioning. Therefore for either free color the squared norm of the error on replacing the phase factor by ik d_a is bounded by
+
+$$
+\frac{k^4}{4}\sum_a
+\mathbb E[\theta_{p_a}^2 d_a^4 p_a(1-p_a)]
+=O_A(n^{-2})
+$$
+
+by the gap moments. Sum the two color and two layer estimates using the triangle inequality and the bounded one-layer marginal ratio. This argument deliberately uses conditional independence only before canonical count matching. Consequently
+
+$$
+\|U_{n,\theta}-2\pi i T_k V_{n,\theta}\|\to0,
+\qquad V_{n,\theta,a}=\theta_{p_a}d_a(x_a-p_a),
+$$
+
+where T_k here sums both physical layers with weight omega/n. The same conditional-variance argument, with squared weights n^-2 and the exponential tail moment, allows replacing d_a by d_a times the indicator of d_a<=l with squared error O_A(exp(-c_A l)), uniformly for n>2l.
+
+The truncated cylinder, expressed in the oriented minority variables t, is V_l=theta_(p_t) d_l(t-p_t), where the gap factor uses only bits opposite to the central color. It is odd under global complement because the type weights are complement-symmetric and equality of types is unchanged by complement. Its covariance with every t_y except the central bit is zero by the Gibbs conditional identity. At the central bit the covariance is E_nu[theta_(p_t) d_l p_t(1-p_t)]. Thus its Section 19 regression coefficient tends as l increases to
+
+$$
+\beta_\theta=\frac{2\sum_{p\in P_A}\theta_p p(1-p)}{s}.
+$$
+
+To verify the factor two, for each type p sum the backward gaps over all sites of that type in a single color row; the sum is n if that type occurs and zero otherwise. By translation invariance on the color row, the expectation of the gap times its type indicator is twice the probability of occurrence. This probability tends to one by the finite-energy estimate. Truncation and local convergence pass the identity to the limiting minority law. The same type set and coefficient apply in both layers. Section 19.3 applies to each fixed l, and the uniform squared tail estimate then permits l to tend to infinity.
+
+Define the normalized routed field and source by division by $2\pi i\sqrt{\chi_n}$. Denote them by Jhat and Uhat respectively. Combining these steps gives, for every fixed finite H,
+
+$$
+\boxed{
+\sup_{\|f\|\le1,\ \langle f,L_nf\rangle\le H}
+|\langle \widehat U_{n,\theta}-\beta_\theta Z,f\rangle|
+\longrightarrow0.
+}
+$$
+
+Their source norms are uniformly bounded, by the same unconditioned one-layer conditional variance estimate for d_a(x_a-p_a) and the marginal transfer. This is a direct density calibration of the explicitly routed physical current, not a calibration of a coarse comparison generator.
+
+### 21.5 Optimized localizable flow cost and sharpness gap
+
+Write $\nabla_n$ for the scaled physical gradient of Section 20.5; its adjoint satisfies $\nabla_n^*\nabla_n=L_n$. On the physical edge space use the contraction
+
+$$
+\mathcal S_n(t)=\exp(-t\nabla_n\nabla_n^*),
+\qquad \nabla_n^*\mathcal S_n(t)=e^{-tL_n}\nabla_n^*.
+$$
+
+This finite-dimensional identity follows by the power series, or spectral calculus. Equivalently the action on J is J minus $\nabla_n\int_0^t e^{-uL_n}\nabla_n^*J\,du$. It uses only forward physical evolution, not a macroscopic inverse. The calibrated drift and the fixed-time smoothing argument of Section 20.5 permit a slow diagonal t_n down to zero for which
+
+$$
+\|\nabla_n^*\mathcal S_n(t_n)\widehat J_{n,\theta}-\beta_\theta Z\|\to0.
+$$
+
+For any theta with nonzero beta, divide the smoothed field by beta. This is an explicit sequence of admissible physical charge flows, up to the slow diagonal selection, with limiting upper cost
+
+$$
+\frac{\theta^{\mathsf T}G_*\theta}{\beta_\theta^2},
+\qquad
+\theta^{\mathsf T}G_*\theta=\lim_n\|\widehat J_{n,\theta}\|_{\rm all,n}^2.
+$$
+
+Here use the three complement-symmetric type coordinates (one coordinate for p=1/2 and two for complementary pairs), and G_* is their real Gram matrix from Section 21.3 including the common normalization. If b is the vector of coefficients of the linear functional beta_theta, then b is orthogonal to the kernel of G_*: pair the divergence against Z and use the bounded physical energy of Z. In particular b is nonzero. The finite-dimensional optimal bound is
+
+$$
+\boxed{
+d_0\ge D_{\rm wind}:=b^{\mathsf T}G_*^+b>0,
+\qquad
+\inf_{\beta_\theta=1}\theta^{\mathsf T}G_*\theta=1/D_{\rm wind}.
+}
+$$
+
+Here G_*^+ is the inverse on its range and zero on its kernel. This optimization may be evaluated from local marginals, path coefficients and the susceptibility. It need not numerically improve the comparison lower bound ell_* without actual evaluation; the two bounds may be combined by taking their maximum. We have not evaluated the infinite-volume Gram matrix numerically or proved that its optimized value equals K_*.
+
+The same flows have a useful direct relation to the fast plateau. Since W_n-Z has vanishing norm and the routed source is bounded in ordinary norm, its pairing with W_n tends to beta_theta. Thus for any beta_theta=1,
+
+$$
+\lim_n\|\widehat J_{n,\theta}-\nabla_n W_n/K_*\|_{\rm all,n}^2
+=\theta^{\mathsf T}G_*\theta-1/K_*.
+$$
+
+For an admissible smoothed flow the corresponding limsup identity uses its own limiting upper cost in place of the raw Gram cost, since its source converges to Z. In particular a sufficient next construction is a sequence of optimizations of routed physical circulations whose edge fields approximate the fast-plateau gradient divided by K_* in the full edge norm, including any intermediate-scale part. Enlarging the route class by adding fields with exactly zero physical divergence at the modulated wavevector can lower cost without changing the calibrated source. The exact zero-wavevector circulation property by itself does not show such norm approximation; local weak convergence of the plateau jump field is not enough. The remaining boundary is the sharp physical energy cost, not existence, reversible routing, locality of the trial cost, or positive charge calibration. No independence, sharpness, unique coefficient or autonomy is certified.
+
+### 21.6 Full-bilayer detour enrichment
+
+The basic route uses only horizontal exchanges. It is not justified to restrict the physical energy minimization to this subclass. There is an explicit cost-reducing extension preserving the source exactly. For each elementary horizontal swap (a,b) choose either its original edge, a three-edge path a,c,d,b around the neighboring transverse plaquette, or a three-edge path around the rung plaquette in the other layer. A path of three edges implements the endpoint transposition by the five swaps
+
+$$
+(a,c),(c,d),(d,b),(c,d),(a,c).
+$$
+
+The net permutation is exactly (a,b), including when some of the swaps are inactive. Replace each step of the recursive route by one of these detours, with a translation-covariant choice. The resulting path has exactly the same endpoints in configuration space. Thus the new routed fields have EXACTLY the same modulated divergence U as the original field, not merely the same zero-wavevector divergence. Their differences are genuine physical divergence-free corrections at the actual wavevector.
+
+The norm estimates survive these bounded detours. For any physical test field G replace its evaluation on each original horizontal directed exchange by the sum along the selected detour. Five-term Cauchy-Schwarz and bounded Gibbs probability ratios under the at most four-site prefix permutations bound the resulting squared edge sum by a constant depending only on A times the full physical squared edge sum. Every physical bond is traversed by only boundedly many translated detour templates. Use this estimate in Section 21.2 for the original recursive route. The long-interval tail in Section 21.3 is unchanged up to a constant, and the fixed-cutoff path coefficients are still local. This works with deterministic choices of template and finite linear combinations of such routed fields. In particular no comparison with a generator with missing rungs or transverse bonds is used.
+
+One can compute an enriched Gram matrix using all three symmetric type groups and four template choices (direct, positive transverse, negative transverse and rung). The coefficient functional repeats the same b for each choice, since their divergence is identical before smoothing. The inverse-on-range optimization of Section 21.5 gives the optimal upper cost within the enlarged twelve-field trial class, no greater than the original upper cost. Further finite libraries can include other bounded detours and alternative recursive paths. Optimization over coefficients is an ordinary positive quadratic problem with one linear calibration constraint; singular directions have zero calibration. It does not require inversion of the macroscopic physical generator. Numerical evaluation of the thermodynamic enriched Gram and a proof that any such hierarchy saturates K_* remain open. In particular a finite library need not contain the fast-plateau field, and its cost improvement need not be strict. No claim of completeness of these detours is made.
+
+### 21.7 Exact finite routing checks
+
+The finite row oracle checks the actual Gibbs weight ratios, the conditional equal-type winding circuits, explicit recursive same-color paths and their three-neighbor-swap descent, and equality of the configuration-space divergence with the independent circuit source. At zero modulation the divergence is identically zero even though the net unwrapped longitudinal displacement pairing is nonzero. This tests the winding mechanism, not the thermodynamic value of G_* or the saturation of K_*.
+
+
+The second oracle uses the 70-state physical half-count frozen 2 by 2 bilayer. It checks both transverse and rung detours for every state, including inactive endpoint swaps, and equality of the physical configuration-space source for all three routes. It then applies two sequential one-dimensional energy projections along exact divergence-free route differences. The projections need not be the joint Gram optimizer. At A=1,2,1024 respectively, the final cost divided by the original cost in this fixture is 0.609375, approximately 0.9325303, and approximately 0.9999999999995453. These finite ratios demonstrate the validity of the descent operation, not a thermodynamic reduction or a useful numerical improvement at fixed A=1024. The eight-site row fixture checks a frozen vertical halo with three possible types, not all five two-dimensional types.

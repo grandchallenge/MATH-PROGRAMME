@@ -526,3 +526,22 @@ class FastCurrentTests(unittest.TestCase):
             self.assertEqual(innovations,64)
             self.assertGreater(aM,0)
             self.assertGreaterEqual(C,1)
+
+
+    def test_winding_row_flow(self):
+        for A in (1,2,1024):
+            n,checks,winding,E0,E=z.winding_row_flow_oracle(A)
+            self.assertEqual(n,70)
+            self.assertGreater(checks,0)
+            self.assertLess(winding,0)
+            self.assertGreater(E0,0)
+            self.assertGreater(E,0)
+
+
+    def test_winding_detour(self):
+        for A in (1,2,1024):
+            n,costs=z.winding_detour_oracle(A)
+            self.assertEqual(n,70)
+            self.assertGreater(costs[0],0)
+            self.assertGreater(costs[-1],0)
+            self.assertLessEqual(costs[-1],costs[0])
