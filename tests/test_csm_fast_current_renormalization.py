@@ -516,3 +516,13 @@ class FastCurrentTests(unittest.TestCase):
                 self.assertEqual(raw-corrected,p**3*(1-p))
         with self.assertRaises(ValueError):
             z.block_count_projection_oracle(3,F(1,2))
+
+
+    def test_calibrated_density_force(self):
+        for A in (1,2,1024):
+            states,checks,innovations,aM,C=z.calibrated_density_force_oracle(A)
+            self.assertEqual(states,70)
+            self.assertGreater(checks,0)
+            self.assertEqual(innovations,64)
+            self.assertGreater(aM,0)
+            self.assertGreaterEqual(C,1)
