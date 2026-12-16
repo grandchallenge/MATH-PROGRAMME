@@ -1840,3 +1840,21 @@ def fast_plateau_rational_oracle(n,finite_mass=F(1,8)):
     assert rho[3]+rho[4]<=mass[3]/n+mass[4]/n**3
     assert sum(mass[1:3])-sum(rho[1:3])<=6*finite_mass/w
     return K,E,norm2,rho,tuple(checks)
+
+
+def block_count_projection_oracle(N,p):
+    """Independent Bernoulli pairs; exact count-regression algebra, not physical mixing."""
+    from math import comb
+    p=F(p)
+    if N<2 or N%2 or not 0<p<1:
+        raise ValueError("positive even number of sites and nondegenerate p required")
+    mean=F(N,2)*p*p
+    weights=[comb(N,j)*p**j*(1-p)**(N-j) for j in range(N+1)]
+    raw=[F(j*(j-1),2*(N-1))-mean for j in range(N+1)]
+    centered=[v-p*(j-N*p) for j,v in enumerate(raw)]
+    assert sum(weights)==1
+    assert sum(w*v for w,v in zip(weights,centered))==0
+    assert sum(w*v*(j-N*p) for j,(w,v) in enumerate(zip(weights,centered)))==0
+    rawvar=sum(w*v*v for w,v in zip(weights,raw))/N
+    corrected=sum(w*v*v for w,v in zip(weights,centered))/N
+    return rawvar,corrected
