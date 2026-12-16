@@ -102,6 +102,6 @@
 .md-typeset .atg-visual .atg-ledger-slack { background:var(--md-default-bg-color); color:var(--md-default-fg-color); }
 @media (min-width: 601px) {
   .md-typeset #atg-triangle .atg-panel { display:flex; flex-direction:column; }
-  .md-typeset #atg-triangle .atg-panel > strong { display:block; min-height:2.8em; }
+  .md-typeset #atg-triangle .atg-panel > strong { display:flex; align-items:center; justify-content:center; line-height:1.35; min-height:3.1em; }
   .md-typeset #atg-triangle .atg-panel > p:last-child { margin-top:auto; }
 }
