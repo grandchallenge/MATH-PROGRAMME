@@ -1705,3 +1705,116 @@ $$
 Differentiation is of this limiting integral on compact positive probe intervals, justified by the bounded continuous derivative kernel and finite mass. No interchange with an uncontrolled derivative at zero is needed. Consequently frequency independence is equivalent to the vanishing of the restriction of eta to (0,infinity); it is NOT equivalent to equality with the local cell value, because gamma_* might be positive even when no finite-rate memory survives. Section 16.5's one-probe equality remains sufficient but need not be necessary.
 
 The exact remaining longitudinal calibration target can now be stated without mixing these two effects: for every finite-rate density-orthogonal compressed spectral witness of Section 16.3, its limiting displacement pairing must vanish. Equivalently the difference between the physical response at two fixed positive probes must tend to zero. Proving that the microscopic cell correction exhausts the positive microscopic-scale mass does not bound the part of the spectrum collapsing to zero on that scale. In particular our new sum rule cannot be used to assert the sought autonomy merely by sending microscopic T to infinity after n. This is the order-of-limits obstruction, not an identified surviving memory mechanism. No finite-rate witness for the actual growing material, full Gibbs L2 calibration, unique limiting coefficient or independent certification is claimed.
+
+
+## 18. Physical fast-plateau corrector and exact finite-rate calibration
+
+Internal analytical candidate continuing Section 17, admitted in PR #4367 at protected merge df5b5df4c847af74c5cff5358e1f0322cb1fc39e. Fix A>=1024 and a common subsequence as in Section 17. The objective is to remove ALL diverging diffusive-rate current contributions, without requiring them to be microscopic. No change of physical generator, new work package, or mathematical certification is made.
+
+### 18.1 The smallest energy accessible with vanishing observable displacement
+
+Write $K_*=\kappa_*-\gamma_*=\lim_{z\to\infty}d(z)=a_*-\eta(\{\infty\})$. Section 14.6 implies $K_*\ge d(1)>0$. For any sequence $u_n\in Q$ of ordinary norm tending to zero, the exact physical resolvent variational formula gives
+
+$$
+\langle Z+u_n,L_n(Z+u_n)\rangle\ge D_n(z)-z\|u_n\|^2 .
+$$
+
+Take the liminf at fixed z, then the supremum over z>0. Thus every such trial has limiting lower energy at least K_*, regardless of support, spatial localization or intermediate time scale.
+
+This lower bound is attained by a forward physical corrector. For fixed diffusive time t>0 the functions $1-e^{-t\lambda}$ and $(1-e^{-t\lambda})^2$ are continuous on the compactified rate axis, with value one at infinity and zero at zero. After the thermodynamic limit, sending t down to zero leaves exactly the atom at infinity. A slow diagonal choice $\tau_n\downarrow0$ therefore gives, for j=1,2,
+
+$$
+\int(1-e^{-\tau_n\lambda})^j\,\eta_n(d\lambda)\longrightarrow\eta(\{\infty\}).
+$$
+
+Explicitly take t=1/l on successive sufficiently late subsequence intervals so that both integral errors at this fixed t are at most 1/l, and choose each onset n>=l^2. This also ensures $n^2\tau_n\to\infty$. No prescribed power of n is justified for these onset indices.
+
+Put
+
+$$
+g_n=Qe^{-\tau_n L_n}Z,\qquad
+g_n^0=-(1-e^{-\tau_n B})B^{-1}R,\qquad W_n=Z+g_n .
+$$
+
+Use the actual physical projected Duhamel estimate of WP58 Section 8 in diffusive time: $\|g_n\|^2\le a_0\tau_n$ and $\|B^{1/2}(g_n-g_n^0)\|\le a_0^{3/2}\tau_n$. The first and second filter integrals respectively equal $-\langle R,g_n^0\rangle$ and $\|B^{1/2}g_n^0\|^2$. The uniform inverse-energy source bound transfers both limits to g_n. Consequently
+
+$$
+\langle Z,L_nW_n\rangle\to K_*,
+\qquad
+\langle W_n,L_nW_n\rangle\to K_* .
+$$
+
+This proves the exact variational calibration
+
+$$
+\boxed{K_*=\inf_{\substack{u_n\in Q\\\|u_n\|\to0}}\liminf_n
+\langle Z+u_n,L_n(Z+u_n)\rangle.}
+$$
+
+Unlike the local cell infimum, the minimizing class includes all intermediate renormalization. The recovery sequence is forward evolution by the full physical heat bath (including rungs), not an assumed coarse evolution. The diagonal window is an existence construction along the specified subsequence, not a uniform implementable stopping time or a fixed-support localization result.
+
+### 18.2 All vanishing-norm rearrangements are calibrated
+
+Let $h_n\in Q$ have norm tending to zero and bounded physical energy. Then
+
+$$
+\langle h_n,L_nW_n\rangle\longrightarrow0 .
+$$
+
+For proof, if the absolute pairing stays above delta along a further subsequence, multiply h_n by a unit complex phase so the real part is positive and subtract a fixed small multiple of that rotated field from W_n. The new affine correction still has norm tending to zero. Its energy is at most the energy of W_n minus twice that multiple times delta plus the squared multiple times the common energy bound. Choose the multiple small enough for a strictly positive gain. This contradicts the lower bound of Section 18.1 on that subsequence. The argument gives uniformity for any family with a common vanishing norm bound and common energy bound, by selecting a violating sequence.
+
+In particular the locally weak jump field of W_n (Section 16.3) is closed, orthogonal to every fixed cylinder gradient, and its displacement pairing is K_*. The last statement follows from the local convergence of the displacement field and the exact energy pairing with Z. It is not asserted that the locally weak field has squared norm K_*: nonlocal energy can be lost by weak convergence. This calibration does not use an L2 closed-form classification.
+
+### 18.3 The fast-corrected current has no escaping high-rate mass
+
+Let $S_n=R+Bg_n=QL_nW_n$ and define its inverse-energy spectral measure
+
+$$
+\rho_n(d\lambda)=\lambda^{-1}\langle S_n,E_B(d\lambda)S_n\rangle .
+$$
+
+In the inverse-energy Hilbert space,
+
+$$
+\|B^{-1/2}S_n-e^{-\tau_n B}B^{-1/2}R\|
+\le a_0^{3/2}\tau_n .
+$$
+
+For bounded vectors x,y the difference of their scalar spectral measures tested against any function bounded by one is at most $\|x-y\|(\|x\|+\|y\|)$, by expanding the two quadratic pairings. Thus rho_n differs in total variation by o(1) from $e^{-2\tau_n\lambda}\eta_n(d\lambda)$. On every compact finite-rate interval the filter tends uniformly to one. Its total mass tends to $\eta([0,\infty))$, since the integral of $1-e^{-2\tau_n\lambda}$ is twice the first filter integral minus the second. For any continuous test on the compactified half-line, subtract its value at infinity and approximate the remaining function by finite-support continuous tests; the mass bound makes the approximation uniform in n. We conclude
+
+$$
+\rho_n\ \Longrightarrow\ \eta|_{[0,\infty)} .
+$$
+
+The right side is regarded as a compactified measure with zero infinity atom. In particular this single physical corrector removes precisely the diverging-rate contribution while preserving every finite-rate current component, including possible mass at zero. It cannot conceal genuine finite-positive-rate memory by a choice of intermediate relaxation window.
+
+### 18.4 A necessary and sufficient one-probe energy comparison
+
+For every fixed z>0 use the actual normalized optimizer v_n(z) of Section 16.1. The exact affine energy identity gives
+
+$$
+\begin{aligned}
+\|(L_n+z)^{1/2}(W_n-v_n(z))\|^2
+&=\langle W_n,L_n W_n\rangle+z\|g_n\|^2-D_n(z)\\
+&\longrightarrow K_*-d(z)\\
+&=\int_{(0,\infty)}\frac{\lambda}{\lambda+z}\,\eta(d\lambda).
+\end{aligned}
+$$
+
+Equivalently the left side is the squared compressed inverse-energy residual of $R+(B+z)g_n$. Thus matching the calibrated fast plateau at ONE fixed positive probe is now both necessary and sufficient for eliminating finite-rate memory. It no longer asks for microscopic completeness at diffusive scales. For 0<epsilon<M, the mass on [epsilon,M] is bounded by $(\epsilon+z)(K_*-d(z))/\epsilon$. The zero atom plays no role.
+
+Cauchy-Schwarz applied to the actual physical energies gives a sharper derivative bound than Section 16.5. Indeed $L_nv_n=D_n(z)Z-z(v_n-Z)$, and the norm of g_n tends to zero, so $\langle W_n,L_nv_n\rangle\to d(z)$. Taking limits gives
+
+$$
+0\le z d'(z)\le d(z)(1-d(z)/K_*).
+$$
+
+There is also a two-endpoint refinement. Let $d_0=\lim_{z\downarrow0}d(z)\ge0$. With $p=\lambda/(\lambda+z)$ on the finite positive spectrum, the mass there is $K_*-d_0$, its p-integral is $K_*-d(z)$, and its p(1-p)-integral is $zd'(z)$. Cauchy-Schwarz proves, if K_*>d_0,
+
+$$
+zd'(z)\le\frac{(K_*-d(z))(d(z)-d_0)}{K_*-d_0}.
+$$
+
+If K_*=d_0 the finite-rate measure is already zero. No positivity of d_0 is needed or established by this refinement.
+
+The exact remaining physical estimate is $d(z)=K_*$ at one fixed z>0 along every common subsequence, or the equivalent vanishing residual after the plateau calibration. We have constructed the minimum-energy small-norm physical lift and removed the ambiguity from its escaping current mass. We have NOT proved equality with the finite-probe optimizer: this requires a charge-calibration or equivalent physical replacement estimate for density-orthogonal finite-rate witnesses. Neither the diagonal construction nor finite algebra fixtures establish that estimate. No unique coefficient, full fixed-A autonomy, or independent certification is claimed.

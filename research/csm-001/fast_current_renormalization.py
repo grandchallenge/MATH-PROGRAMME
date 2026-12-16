@@ -1613,12 +1613,24 @@ def corrected_current_closed_form_oracle(A):
     probe=project([F(((x>>0)&1)*((x>>3)&1)-((x>>4)&1)*((x>>7)&1))
                    for x in states])
     assert energy(probe,probe)>0
-    response=[];fields=[density,h,probe]
-    for z in (F(1,2),F(2)):
+    def normalized_optimizer(z):
         matrix=[[F(i==j)*z for j in range(N)] for i in range(N)]
         for (x,y),c in rates.items():
             i,j=idx[x],idx[y];matrix[i][i]+=4*c;matrix[i][j]-=4*c
-        v=solve(matrix,density);chat=ip(density,v);v=scale(1/chat,v)
+        v=solve(matrix,density);chat=ip(density,v)
+        return scale(1/chat,v),1/chat-z
+    # Rational high-probe lift: same affine variational calibration as
+    # the forward trial, tested on the actual finite physical generator.
+    w=F(32);W,Dw=normalized_optimizer(w);gw=sub(W,density)
+    Ew=energy(W,W);massw=ip(gw,gw);a=energy(density,density)
+    assert ip(density,gw)==0
+    assert Ew+w*massw==Dw<=a
+    assert massw<=a/(4*w)
+    if raw_E:
+        assert massw>0
+    response=[];fields=[density,h,probe]
+    for z in (F(1,2),F(2)):
+        v,D=normalized_optimizer(z);chat=1/(D+z)
         g=sub(v,density);D=1/chat-z;m=ip(g,g);Lv=L(v)
         assert ip(density,v)==1 and ip(density,g)==0
         assert add(Lv,scale(z,v))==scale(D+z,density)
@@ -1628,6 +1640,13 @@ def corrected_current_closed_form_oracle(A):
         # which vanishes only for the growing-volume small-norm local lift.
         assert (D+energy(h,v))**2<=J*(D-z*m)
         assert energy(corrected,corrected)+z*ip(h,h)-D==energy(sub(h,g),sub(h,g))+z*ip(sub(h,g),sub(h,g))
+        # Fast-relaxed lift versus finite-probe optimizer; retain the
+        # finite norm term rather than silently invoking a limit.
+        diff=sub(W,v)
+        assert Ew+z*massw-D==energy(diff,diff)+z*ip(diff,diff)
+        assert energy(W,v)==D-z*ip(gw,g)
+        assert energy(W,v)**2<=Ew*(D-z*m)
+        assert Ew>=D-z*massw
         # Slowly modulated gradient identity and cancellation error.
         H=[F(1,2)+F((x.bit_count()+x)%5,10) for x in states]
         lift=h if raw_E else probe
@@ -1765,3 +1784,59 @@ def microscopic_memory_split_oracle(n,finite_mass=F(1,8)):
     mic_mass=sum(w for l,w in zip(rates,mass) if l>=cutoff)
     assert mic_mass==a-kappa
     return gap,limit(z2)-limit(z1),kappa,gamma
+
+
+def fast_plateau_rational_oracle(n,finite_mass=F(1,8)):
+    """Exact rational five-rate Schur fixture, not a physical measurement.
+
+    A high-probe variational filter is used for exact rational checking.
+    The paper's forward exponential filter has a separate analytical proof.
+    Two finite rates allow strict as well as saturated endpoint bounds.
+    """
+    if type(n) is not int or n<4 or isqrt(n)**2!=n or not 0<=finite_mass<=F(1,4):
+        raise ValueError("square n>=4 and finite mass in [0,1/4] required")
+    n=F(n);a=F(1);w=F(isqrt(int(n)))
+    rates=(1/n**2,F(1),F(3),n,n**2)
+    mass=(F(1,16),F(finite_mass)/2,F(finite_mass)/2,F(1,8),F(1,4))
+    assert sum(mass)<=a
+    def D(z):
+        return a-sum(m*l/(l+z) for l,m in zip(rates,mass))
+    def derivative(z):
+        return sum(m*l/(l+z)**2 for l,m in zip(rates,mass))
+    p=tuple(l/(l+w) for l in rates)
+    norm2=sum(m*t*t/l for l,m,t in zip(rates,mass,p))
+    E=a-sum(m*(2*t-t*t) for m,t in zip(mass,p))
+    cross=a-sum(m*t for m,t in zip(mass,p))
+    rho=tuple(m*(1-t)**2 for m,t in zip(mass,p))
+    assert E+w*norm2==D(w)==cross
+    assert norm2==derivative(w)<=a/(4*w)
+    K=a-mass[-2]-mass[-1]
+    d0=K-finite_mass
+    checks=[]
+    for z in (F(1,2),F(1),F(2),F(5)):
+        residual=sum(m*l/(l+z)*((w-z)/(l+w))**2
+                     for l,m in zip(rates,mass))
+        assert residual==E+z*norm2-D(z)>=0
+        assert residual==(w-z)**2*sum(m*l/((l+z)*(l+w)**2)
+                                     for l,m in zip(rates,mass))
+        # Endpoint inequality in the limiting finite-rate measure only.
+        I=sum(m*l/(l+z) for l,m in zip(rates[1:3],mass[1:3]))
+        d=K-I
+        slope=sum(m*l/(l+z)**2 for l,m in zip(rates[1:3],mass[1:3]))
+        assert 0<=z*slope<=d*(1-d/K)
+        if finite_mass:
+            assert z*slope < (K-d)*(d-d0)/(K-d0)
+            assert residual>=0 and K-d>0
+        else:
+            assert K==d==d0 and slope==0
+        # The finite-probe limit ignores both escaping rate scales.
+        assert abs(D(z)-d)<=mass[0]/(n*n*z)+mass[3]*z/n+mass[4]*z/n**2
+        # Calibrated rational residual at finite n can be compared with
+        # the true memory deficit, without conflating finite-size errors.
+        err=abs(E-K)+z*norm2+abs(D(z)-d)
+        assert abs(residual-(K-d))<=err
+        checks.append((residual,K-d,err))
+    # Both high rate windows are suppressed; the finite ones are retained.
+    assert rho[3]+rho[4]<=mass[3]/n+mass[4]/n**3
+    assert sum(mass[1:3])-sum(rho[1:3])<=6*finite_mass/w
+    return K,E,norm2,rho,tuple(checks)

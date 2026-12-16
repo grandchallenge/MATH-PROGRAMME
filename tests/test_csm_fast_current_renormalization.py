@@ -486,3 +486,23 @@ class FastCurrentTests(unittest.TestCase):
                 self.assertEqual(limit,mass/6)
                 self.assertEqual(kappa,F(3,4))
                 self.assertEqual(gamma,F(1,8))
+
+
+    def test_fast_plateau_all_rate_calibration(self):
+        for mass in (F(0),F(1,8),F(1,4)):
+            last_error=None
+            for n in (16,256,4096,65536):
+                K,E,norm2,rho,checks=z.fast_plateau_rational_oracle(n,mass)
+                self.assertEqual(K,F(5,8))
+                self.assertGreater(norm2,0)
+                self.assertEqual(len(checks),4)
+                error=max(row[2] for row in checks)
+                if last_error is not None:
+                    self.assertLess(error,last_error)
+                last_error=error
+                for residual,deficit,bound in checks:
+                    self.assertLessEqual(abs(residual-deficit),bound)
+                    self.assertEqual(deficit==0,mass==0)
+            self.assertLess(last_error,F(1,100))
+        with self.assertRaises(ValueError):
+            z.fast_plateau_rational_oracle(17)
