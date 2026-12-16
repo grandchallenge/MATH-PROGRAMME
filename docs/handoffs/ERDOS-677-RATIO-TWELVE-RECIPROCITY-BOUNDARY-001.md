@@ -22,7 +22,7 @@ $$
 D=5^{v_5(D)}11^b P_-,\qquad H=5^{v_5(H)}13^c P_+,\qquad b,c\in\{0,1\}.
 $$
 
-The symbols of 11 and 13 on the packets are added as separate binary variables. If a prime dividing a central margin is also in a central packet, the following normalization handles cancellation even at that prime. Write $F(t)=(t+i)G_i(t)$. For a cell on the difference diagonal, $G_i(Y)$ is a unit at every packet prime and $G_i(Y)-G_i(X)$ is divisible by $D$. The identity yields $D/(X+i)=11+12(G_i(X)-G_i(Y))/G_i(Y)$. After division by $11^b$ the correction still vanishes modulo the packet prime power, because the margin valuation is at least the packet valuation plus b at 11. On the sum diagonal use $G_{-i}(-X)=G_i(X)$ and $H/(X+i)=13+12(G_i(X)-G_{-i}(Y))/G_{-i}(Y)$. If $R=U_i/W$, the two normalized ratios at an intersection are consequently
+The symbols of 11 and 13 on the packets are added as separate binary variables. If a prime dividing a central margin is also in a central packet, the following normalization handles cancellation even at that prime. Write $F(t)=(t+i)G_i(t)$. For a cell on the difference diagonal, $G_i(Y)$ is a unit at every packet prime and $G_i(Y)-G_i(X)$ is divisible by $D$. Set $E_-=G_i(X)-G_i(Y)$. The identity yields $D/(X+i)=11+12E_-/G_i(Y)$. After division by $11^b$ the correction still vanishes modulo the packet prime power, because the margin valuation is at least the packet valuation plus b at 11. On the sum diagonal use $G_{-i}(-X)=G_i(X)$ and set $E_+=G_i(X)-G_{-i}(Y)$. Then $H/(X+i)=13+12E_+/G_{-i}(Y)$. If $R=U_i/W$, the two normalized ratios at an intersection are consequently
 
 $$
 P_-/W\equiv 11^{1-b}5^{-v_5(D)}a_iR\pmod W,\qquad
