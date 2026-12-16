@@ -1,0 +1,849 @@
+{
+  "record": "CM-MILESTONES-001",
+  "version": "1.0",
+  "snapshot_date": "2026-12-16",
+  "protected_baseline": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+  "roadmap": "docs/CM_ROADMAP.md",
+  "authority": {
+    "live_tracker": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3924",
+    "charter": {
+      "path": "CMDG_CHARTER.md",
+      "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+      "blob": "ede60d26617bbff806972cfac510e5d7f869f9d8"
+    },
+    "source_intake": "https://github.com/grandchallenge/MATHFORGE/issues/657",
+    "certification": "https://github.com/grandchallenge/MATHCERT/issues/375"
+  },
+  "pins": {
+    "lean": "4.33.0-rc1",
+    "lean_commit": "62eed1db4d67327ec8120be05f1a1b0847d74561",
+    "mathlib": "79d0395a1825a6264ad5d269e35e60537518955e"
+  },
+  "sources": {
+    "analytic_geometry": {
+      "url": "https://people.mpim-bonn.mpg.de/scholze/Analytic.pdf",
+      "sha256": "1d9fe538cfae023ecae4cac8cfc62fb307dbe4b8a06c8514e1bf8ec422224f8b",
+      "target": "Theorem 6.5, printed p.35, May 2026; proposed source-concordance intake"
+    },
+    "historical_LTE": {
+      "repository": "leanprover-community/lean-liquid",
+      "commit": "ee4795874a99ea5f9d85bd0b364425f07b932377",
+      "path": "src/challenge.lean",
+      "sha256": "d426789da3e4d4a9f002fcff35410e5734a805ed16a40a68c415a845fc3f3323",
+      "target": "0 < pprime < p <= 1, profinite S, p-Banach V; positive Ext vanishing in condensed abelian groups"
+    }
+  },
+  "dependency_semantics": "Planning only; not certified proof dependencies. Revise against actual proof routes.",
+  "milestones": [
+    {
+      "id": "F-00",
+      "track": "F",
+      "target": "Pinned condensed definitions and presentation concordance",
+      "planning_prerequisites": [],
+      "mathematical_state": "scoped_interface",
+      "admission_state": "protected_record",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "CMDG_CHARTER.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "ede60d26617bbff806972cfac510e5d7f869f9d8"
+        }
+      ],
+      "endpoints": [],
+      "next_action": "Retain scope; use exact evidence for downstream work.",
+      "scope": "C04 retained; no unrestricted cardinality concordance"
+    },
+    {
+      "id": "F-01",
+      "track": "F",
+      "target": "Discrete/underlying adjunction",
+      "planning_prerequisites": [
+        "F-00"
+      ],
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected_record",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "governance/cmdg_condensed_cm1_001.json",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "d85305fe900eeb10f3857f82635841a5f175b222"
+        }
+      ],
+      "endpoints": [],
+      "next_action": "Retain scope; use exact evidence for downstream work.",
+      "scope": "Original governed target only; exact receipt controls certification"
+    },
+    {
+      "id": "F-02",
+      "track": "F",
+      "target": "Cartesian closed condensed sets",
+      "planning_prerequisites": [
+        "F-01"
+      ],
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected_record",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "governance/cmdg_condensed_cm2_001.json",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "11ceaa9577add91a1fa231cab9f403b5d4df2db0"
+        }
+      ],
+      "endpoints": [],
+      "next_action": "Retain scope; use exact evidence for downstream work.",
+      "scope": "Original governed target only; exact receipt controls certification"
+    },
+    {
+      "id": "F-03",
+      "track": "F",
+      "target": "Condensed abelian and homological structure",
+      "planning_prerequisites": [
+        "F-02"
+      ],
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected_record",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "governance/cmdg_condensed_cm3_001.json",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "301bc288ef54288282fa7287696edba621e98327"
+        }
+      ],
+      "endpoints": [],
+      "next_action": "Retain scope; use exact evidence for downstream work.",
+      "scope": "Original governed target only; exact receipt controls certification"
+    },
+    {
+      "id": "F-C05",
+      "track": "F",
+      "target": "Source-concordant solid predicate and coefficient boundary",
+      "planning_prerequisites": [
+        "F-03"
+      ],
+      "mathematical_state": "scoped_interface",
+      "admission_state": "protected_record",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "governance/cmdg_solid_c05_001.json",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "76f1e0c34da6e5b3da39045c32043f2c7b766b0d"
+        }
+      ],
+      "endpoints": [],
+      "next_action": "Retain scope; use exact evidence for downstream work.",
+      "scope": "No arbitrary-ring or unrestricted presentation equivalence"
+    },
+    {
+      "id": "S-CM4",
+      "track": "S",
+      "target": "Integer free-solid profinite object solidity",
+      "planning_prerequisites": [
+        "F-C05"
+      ],
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected",
+      "certification_state": "restricted_cm4_receipt_controls",
+      "evidence": [
+        {
+          "path": "governance/cmdg_condensed_cm4_terminal_readback_001.json",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "a4e1a5ce994472154c965a3605ba805a762a4904"
+        },
+        {
+          "path": "docs/CMDG_CM4.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "5ca99229e449473247f3cc5399e6d1ea0a3f8a0f"
+        }
+      ],
+      "endpoints": [
+        "CMDG.CondensedCM4.cm4Target_via_pointFunctional"
+      ],
+      "next_action": "Retain scope; use exact evidence for downstream work.",
+      "scope": "Module-level integer theorem; external review/upstream #1222/#1223 separate"
+    },
+    {
+      "id": "S-R0",
+      "track": "S",
+      "target": "Source-specific derived duality and biduality",
+      "planning_prerequisites": [
+        "S-CM4"
+      ],
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "research/cmdg/CM5_R0_CANONICAL_DERIVED_BIDUALITY_047.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "66eec9e24b20666408f26408794b8f2906f7f7ae"
+        }
+      ],
+      "endpoints": [
+        "solidDerivedBidualEvaluation_isIso"
+      ],
+      "next_action": "Retain scope; use exact evidence for downstream work."
+    },
+    {
+      "id": "S-010",
+      "track": "S",
+      "target": "Reflector, abelian closure, projectivity and canonical Ext comparison",
+      "planning_prerequisites": [
+        "S-CM4"
+      ],
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "research/cm/CM_COMPACT_CIRCLE_KERNEL_SUPPORT_007.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "1b4f94d8b2ca01ed77ae5ec7ea2066bd2bd05aa3"
+        },
+        {
+          "path": "research/cm/CM_FINITE_KERNEL_RECTANGLE_005.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "94fa6836b040b2dcbb1a0c76ebf982b8e62ad2a1"
+        },
+        {
+          "path": "research/cm/CM_GENERATOR_SUM_ACYCLIC_003.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "72b1b67ba25b1ece3ed0c7f4a23b4e0e369b4298"
+        },
+        {
+          "path": "research/cm/CM_KERNEL_COKERNEL_EXT_004.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "27dc11c42d4658c44eb000896f3b6fccae0f0f6b"
+        },
+        {
+          "path": "research/cm/CM_KERNEL_EXT_ALL_DEGREES_006.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "18aafdc5aa96c00ad8d60536b79ac4415b25dccc"
+        },
+        {
+          "path": "research/cm/CM_KERNEL_GEOMETRY_004.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "d517fb748f1131aa21b6c239937e5d712a73c531"
+        },
+        {
+          "path": "research/cm/CM_REAL_KERNEL_LOCALIZATION_008.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "08d6e7516ca933558975408731aa5a5b0d11a946"
+        },
+        {
+          "path": "research/cm/CM_SOLIDIFICATION_REFLECTOR_001.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "4fd863499ef748200a5345ca3e907de138206270"
+        },
+        {
+          "path": "research/cm/CM_SOLID_ABELIAN_CLOSURE_009.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "7c39cd665b26aba357769145eeac194db370d69b"
+        },
+        {
+          "path": "research/cm/CM_SOLID_DERIVED_EXT_010.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "b01c4f6977855a2c6bb5c8a3e4a43703cf95a6de"
+        },
+        {
+          "path": "research/cm/CM_SOLID_EXACT_CLOSURE_002.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "afbca164bf339ac6a18f7fb5799690ee69bc60c0"
+        }
+      ],
+      "endpoints": [
+        "CM.solidExtCompare"
+      ],
+      "next_action": "Retain scope; use exact evidence for downstream work."
+    },
+    {
+      "id": "S-011",
+      "track": "S",
+      "target": "Bounded derived essential image",
+      "planning_prerequisites": [
+        "S-010"
+      ],
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "research/cm/CM_SOLID_BOUNDED_DERIVED_011.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "71a92a07bd76dddbfcd58ee31034c6c73f854e08"
+        }
+      ],
+      "endpoints": [
+        "CM.solidBoundedEquivalence"
+      ],
+      "next_action": "Retain scope; use exact evidence for downstream work."
+    },
+    {
+      "id": "S-012",
+      "track": "S",
+      "target": "Ordinary symmetric closed monoidal reflection and relative acyclicity",
+      "planning_prerequisites": [
+        "S-010"
+      ],
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "research/cm/CM_SOLID_TENSOR_LOCALIZATION_012.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "a671d0c9ce22e845453d61e964a0ffc6b9b69f7e"
+        }
+      ],
+      "endpoints": [
+        "CM.solidifyMonoidal"
+      ],
+      "next_action": "Retain scope; use exact evidence for downstream work."
+    },
+    {
+      "id": "S-013",
+      "track": "S",
+      "target": "Derived tensor models",
+      "planning_prerequisites": [
+        "S-012"
+      ],
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "research/cm/CM_DERIVED_TENSOR_MODELS_013.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "49986885c881c1dbc536b8098ea0ae0f62c05726"
+        }
+      ],
+      "endpoints": [],
+      "next_action": "Retain scope; use exact evidence for downstream work."
+    },
+    {
+      "id": "S-014",
+      "track": "S",
+      "target": "Derived tensor common refinements",
+      "planning_prerequisites": [
+        "S-013"
+      ],
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "research/cm/CM_DERIVED_TENSOR_REFINEMENT_014.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "3f1059643a7e0c73b2ed7b0fd21a1d3eb1c42519"
+        }
+      ],
+      "endpoints": [],
+      "next_action": "Retain scope; use exact evidence for downstream work."
+    },
+    {
+      "id": "S-015",
+      "track": "S",
+      "target": "Derived tensor descent",
+      "planning_prerequisites": [
+        "S-014"
+      ],
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "research/cm/CM_DERIVED_TENSOR_DESCENT_015.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "fba1353e59f5847aef289ee58e2a6d7227bebbcf"
+        }
+      ],
+      "endpoints": [],
+      "next_action": "Retain scope; use exact evidence for downstream work."
+    },
+    {
+      "id": "S-016",
+      "track": "S",
+      "target": "Relative tensor coherence",
+      "planning_prerequisites": [
+        "S-015"
+      ],
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "research/cm/CM_RELATIVE_TENSOR_COHERENCE_016.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "ad968c247a28a6547df5dc1ac89ebfe5be412b40"
+        }
+      ],
+      "endpoints": [],
+      "next_action": "Retain scope; use exact evidence for downstream work."
+    },
+    {
+      "id": "S-017",
+      "track": "S",
+      "target": "Ambient nonnegative flat tensor and localized associator",
+      "planning_prerequisites": [
+        "S-016"
+      ],
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "research/cm/CM_AMBIENT_FLAT_TENSOR_017.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "45cbd9b9392589815ae136c1e9849fb14c122b45"
+        }
+      ],
+      "endpoints": [],
+      "next_action": "Retain scope; use exact evidence for downstream work."
+    },
+    {
+      "id": "S-018",
+      "track": "S",
+      "target": "Actual connective symmetric monoidal derived tensor",
+      "planning_prerequisites": [
+        "S-017"
+      ],
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "research/cm/CM_DERIVED_MONOIDAL_COHERENCE_018.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "51a002c0e6ebea6ed0d14fab2b417451e6767656"
+        }
+      ],
+      "endpoints": [],
+      "next_action": "Retain scope; use exact evidence for downstream work."
+    },
+    {
+      "id": "S-019",
+      "track": "S",
+      "target": "Connective reflective derived adjunction and exact inclusion",
+      "planning_prerequisites": [
+        "S-018"
+      ],
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "research/cm/CM_DERIVED_REFLECTIVE_LOCALIZATION_019.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "14999027207ed5382ff2268d52676a539b33728d"
+        }
+      ],
+      "endpoints": [
+        "CM.derivedSolidificationAdjunction",
+        "CM.derivedSolidificationLocalization"
+      ],
+      "next_action": "Retain scope; use exact evidence for downstream work."
+    },
+    {
+      "id": "S-020",
+      "track": "S",
+      "target": "Connective intrinsic homology criterion and equivalence",
+      "planning_prerequisites": [
+        "S-019",
+        "S-011"
+      ],
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "research/cm/CM_CONNECTIVE_SOLID_IMAGE_020.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "eca2dc243d6a0f2b876f7c7fdcc8c882c1815654"
+        }
+      ],
+      "endpoints": [
+        "CM.connective_solid_essImage_iff",
+        "CM.connectiveSolidEquivalence"
+      ],
+      "next_action": "Retain scope; use exact evidence for downstream work."
+    },
+    {
+      "id": "S-021",
+      "track": "S",
+      "target": "Intrinsic tensor-Hom for degree-zero solid projectives",
+      "planning_prerequisites": [
+        "S-020"
+      ],
+      "mathematical_state": "local_lean_verified",
+      "admission_state": "pr_open_auto_merge",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "research/cm/CM_INTRINSIC_PROJECTIVE_MAPPING_021.md",
+          "commit": "9d2443a3b77d0b0421640a294553cf5eaafae9d3",
+          "blob": "a502806c18767bcf18da9aefdd37fea42b4eb000"
+        }
+      ],
+      "endpoints": [
+        "CM.intrinsicProjectiveTensorHomAdjunction"
+      ],
+      "next_action": "Read exact PR checks and merge/readback candidate blobs.",
+      "candidate_head": "9d2443a3b77d0b0421640a294553cf5eaafae9d3",
+      "pr": 4375,
+      "replay_capture": "713eb491a32044c787411e4552f69174"
+    },
+    {
+      "id": "S-022",
+      "track": "S",
+      "target": "Monoidal closedness for all connective derived solid objects",
+      "planning_prerequisites": [
+        "S-021"
+      ],
+      "mathematical_state": "local_lean_verified",
+      "admission_state": "exact_remote_candidate",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "research/cm/CM_CONNECTIVE_DERIVED_CLOSED_022.md",
+          "commit": "4164159a3f96864920abc7fa8d8adf4030dfbd1c",
+          "blob": "3d2b51180474410ae86c538fda9c16c2a62e2aa1"
+        }
+      ],
+      "endpoints": [
+        "CM.connectiveSolidClosed"
+      ],
+      "next_action": "After predecessor admission verify inherited identities on protected main; submit exact head and run protected checks.",
+      "candidate_head": "4164159a3f96864920abc7fa8d8adf4030dfbd1c",
+      "pr": null,
+      "replay_capture": "dc278ed541a54538adaab94083e76919"
+    },
+    {
+      "id": "S-023",
+      "track": "S",
+      "target": "Mixed ambient-to-solid derived mapping law",
+      "planning_prerequisites": [
+        "S-022"
+      ],
+      "mathematical_state": "local_lean_verified",
+      "admission_state": "exact_remote_candidate",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "research/cm/CM_MIXED_DERIVED_MAPPING_023.md",
+          "commit": "fcfea7053f0d7044980b7a02011b0d236427e13d",
+          "blob": "d1d8e2b84aa58dffe9bea977c725e9bee3761bad"
+        }
+      ],
+      "endpoints": [
+        "CM.mixedDerivedTensorHomAdjunction",
+        "CM.mixedDerivedMappingEquiv"
+      ],
+      "next_action": "After predecessor admission verify inherited identities on protected main; submit exact head and run protected checks.",
+      "candidate_head": "fcfea7053f0d7044980b7a02011b0d236427e13d",
+      "pr": null,
+      "replay_capture": "d8a7e4fb35f841318a745018adff1e40"
+    },
+    {
+      "id": "S-024",
+      "track": "U",
+      "target": "Exact coproducts and mapping-telescope reconstruction",
+      "planning_prerequisites": [
+        "S-020"
+      ],
+      "mathematical_state": "planned",
+      "admission_state": "not_submitted",
+      "certification_state": "not_asserted",
+      "evidence": [],
+      "endpoints": [],
+      "next_action": "Define exact statement and verify dependencies; prove or characterize obstruction.",
+      "packet": "CM-024"
+    },
+    {
+      "id": "S-025",
+      "track": "U",
+      "target": "Unrestricted fully faithful inclusion and solid-homology essential image",
+      "planning_prerequisites": [
+        "S-024",
+        "S-020"
+      ],
+      "mathematical_state": "planned",
+      "admission_state": "not_submitted",
+      "certification_state": "not_asserted",
+      "evidence": [],
+      "endpoints": [],
+      "next_action": "Define exact statement and verify dependencies; prove or characterize obstruction.",
+      "packet": "CM-025"
+    },
+    {
+      "id": "S-026",
+      "track": "U",
+      "target": "Unbounded homotopically projective and tensor-acyclic resolutions",
+      "planning_prerequisites": [
+        "S-024"
+      ],
+      "mathematical_state": "planned",
+      "admission_state": "not_submitted",
+      "certification_state": "not_asserted",
+      "evidence": [],
+      "endpoints": [],
+      "next_action": "Define exact statement and verify dependencies; prove or characterize obstruction.",
+      "packet": "CM-026"
+    },
+    {
+      "id": "S-027",
+      "track": "U",
+      "target": "Unrestricted derived reflection and localization",
+      "planning_prerequisites": [
+        "S-025",
+        "S-026"
+      ],
+      "mathematical_state": "planned",
+      "admission_state": "not_submitted",
+      "certification_state": "not_asserted",
+      "evidence": [],
+      "endpoints": [],
+      "next_action": "Define exact statement and verify dependencies; prove or characterize obstruction.",
+      "packet": "CM-027"
+    },
+    {
+      "id": "S-028",
+      "track": "U",
+      "target": "Infinite signed tensor totalization, coherence and strong monoidality",
+      "planning_prerequisites": [
+        "S-027",
+        "S-018"
+      ],
+      "mathematical_state": "planned",
+      "admission_state": "not_submitted",
+      "certification_state": "not_asserted",
+      "evidence": [],
+      "endpoints": [],
+      "next_action": "Define exact statement and verify dependencies; prove or characterize obstruction.",
+      "packet": "CM-028"
+    },
+    {
+      "id": "S-029",
+      "track": "U",
+      "target": "Unrestricted internal Hom and tensor-Hom law",
+      "planning_prerequisites": [
+        "S-028",
+        "S-022"
+      ],
+      "mathematical_state": "planned",
+      "admission_state": "not_submitted",
+      "certification_state": "not_asserted",
+      "evidence": [],
+      "endpoints": [],
+      "next_action": "Define exact statement and verify dependencies; prove or characterize obstruction.",
+      "packet": "CM-029"
+    },
+    {
+      "id": "S-030",
+      "track": "U",
+      "target": "Connective comparison and unrestricted consolidation",
+      "planning_prerequisites": [
+        "S-029",
+        "S-023"
+      ],
+      "mathematical_state": "planned",
+      "admission_state": "not_submitted",
+      "certification_state": "not_asserted",
+      "evidence": [],
+      "endpoints": [],
+      "next_action": "Define exact statement and verify dependencies; prove or characterize obstruction.",
+      "packet": "CM-030"
+    },
+    {
+      "id": "L-01",
+      "track": "L",
+      "target": "Actual bounded measure balls and additive coefficient algebra",
+      "planning_prerequisites": [
+        "F-03"
+      ],
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected",
+      "certification_state": "not_asserted",
+      "evidence": [
+        {
+          "path": "research/cmdg/CM5_R1_LIQUID_MEASURE_BALLS_048.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "756bc8b45903dd10f90844693056314fff183ebe"
+        },
+        {
+          "path": "research/cm/CM_LIQUID_BOUNDED_ADDITION_001.md",
+          "commit": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+          "blob": "c585844544ba70968034cc9d6b7c992a4eb62e84"
+        }
+      ],
+      "endpoints": [
+        "measureBallProfinite",
+        "profiniteMeasureBallIsLimit",
+        "boundedCoefficients"
+      ],
+      "next_action": "Retain scope; use exact evidence for downstream work."
+    },
+    {
+      "id": "L-02",
+      "track": "L",
+      "target": "Bounded maps, radii, lattices, finite quotient and limit naturality",
+      "planning_prerequisites": [
+        "L-01"
+      ],
+      "mathematical_state": "planned",
+      "admission_state": "not_submitted",
+      "certification_state": "not_asserted",
+      "evidence": [],
+      "endpoints": [],
+      "next_action": "Define exact statement and verify dependencies; prove or characterize obstruction."
+    },
+    {
+      "id": "L-03",
+      "track": "L",
+      "target": "Uniform lattice splitting estimate (Lemma 9.8) and compactness lift",
+      "planning_prerequisites": [
+        "L-02"
+      ],
+      "mathematical_state": "planned",
+      "admission_state": "not_submitted",
+      "certification_state": "not_asserted",
+      "evidence": [],
+      "endpoints": [],
+      "next_action": "Define exact statement and verify dependencies; prove or characterize obstruction."
+    },
+    {
+      "id": "L-04",
+      "track": "L",
+      "target": "Normed chain systems, controlled homotopies and quantitative exactness",
+      "planning_prerequisites": [
+        "L-03"
+      ],
+      "mathematical_state": "planned",
+      "admission_state": "not_submitted",
+      "certification_state": "not_asserted",
+      "evidence": [],
+      "endpoints": [],
+      "next_action": "Define exact statement and verify dependencies; prove or characterize obstruction."
+    },
+    {
+      "id": "L-05",
+      "track": "L",
+      "target": "Analytic reductions and condensed measure/p-Banach Ext comparison",
+      "planning_prerequisites": [
+        "L-04"
+      ],
+      "mathematical_state": "planned",
+      "admission_state": "not_submitted",
+      "certification_state": "not_asserted",
+      "evidence": [],
+      "endpoints": [],
+      "next_action": "Define exact statement and verify dependencies; prove or characterize obstruction."
+    },
+    {
+      "id": "L-06",
+      "track": "L",
+      "target": "Exact historical LTE positive Ext vanishing",
+      "planning_prerequisites": [
+        "L-05"
+      ],
+      "mathematical_state": "planned",
+      "admission_state": "not_submitted",
+      "certification_state": "not_asserted",
+      "evidence": [],
+      "endpoints": [],
+      "next_action": "Define exact statement and verify dependencies; prove or characterize obstruction."
+    },
+    {
+      "id": "A-01",
+      "track": "A",
+      "target": "Source-concordant analytic rings and complete modules",
+      "planning_prerequisites": [
+        "F-C05"
+      ],
+      "mathematical_state": "planned",
+      "admission_state": "not_submitted",
+      "certification_state": "not_asserted",
+      "evidence": [],
+      "endpoints": [],
+      "next_action": "Define exact statement and verify dependencies; prove or characterize obstruction.",
+      "scope": "Determine actual required unbounded interfaces; no blanket necessity of whole U lane"
+    },
+    {
+      "id": "A-02",
+      "track": "A",
+      "target": "Needed derived completion, base change, tensor, Hom and limit comparisons",
+      "planning_prerequisites": [
+        "A-01"
+      ],
+      "mathematical_state": "planned",
+      "admission_state": "not_submitted",
+      "certification_state": "not_asserted",
+      "evidence": [],
+      "endpoints": [],
+      "next_action": "Define exact statement and verify dependencies; prove or characterize obstruction.",
+      "scope": "Determine actual required unbounded interfaces; no blanket necessity of whole U lane"
+    },
+    {
+      "id": "A-03",
+      "track": "A",
+      "target": "Every source-normalized assertion of proposed Theorem 6.5",
+      "planning_prerequisites": [
+        "A-02",
+        "L-06"
+      ],
+      "mathematical_state": "planned",
+      "admission_state": "not_submitted",
+      "certification_state": "not_asserted",
+      "evidence": [],
+      "endpoints": [],
+      "next_action": "Define exact statement and verify dependencies; prove or characterize obstruction.",
+      "scope": "Determine actual required unbounded interfaces; no blanket necessity of whole U lane"
+    },
+    {
+      "id": "A-04",
+      "track": "A",
+      "target": "Dependency and source-semantic audit, independent MATHCERT route",
+      "planning_prerequisites": [
+        "A-03"
+      ],
+      "mathematical_state": "planned",
+      "admission_state": "not_submitted",
+      "certification_state": "not_asserted",
+      "evidence": [],
+      "endpoints": [],
+      "next_action": "Define exact statement and verify dependencies; prove or characterize obstruction.",
+      "scope": "Determine actual required unbounded interfaces; no blanket necessity of whole U lane"
+    },
+    {
+      "id": "G-01",
+      "track": "G",
+      "target": "Select exact analytic descent and higher-category targets",
+      "planning_prerequisites": [
+        "A-04"
+      ],
+      "mathematical_state": "exploratory",
+      "admission_state": "not_submitted",
+      "certification_state": "not_asserted",
+      "evidence": [],
+      "endpoints": [],
+      "next_action": "Select and authorize exact target; no mandatory capstone obligation."
+    },
+    {
+      "id": "G-02",
+      "track": "G",
+      "target": "Select concrete analytic geometry and application benchmarks",
+      "planning_prerequisites": [
+        "G-01"
+      ],
+      "mathematical_state": "exploratory",
+      "admission_state": "not_submitted",
+      "certification_state": "not_asserted",
+      "evidence": [],
+      "endpoints": [],
+      "next_action": "Select and authorize exact target; no mandatory capstone obligation."
+    }
+  ]
+}
