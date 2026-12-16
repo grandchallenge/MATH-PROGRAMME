@@ -506,3 +506,13 @@ class FastCurrentTests(unittest.TestCase):
             self.assertLess(last_error,F(1,100))
         with self.assertRaises(ValueError):
             z.fast_plateau_rational_oracle(17)
+
+
+    def test_block_count_projection_regression(self):
+        for p in (F(1,16),F(1,3),F(1,2)):
+            for N in (2,8,32,128):
+                raw,corrected=z.block_count_projection_oracle(N,p)
+                self.assertEqual(corrected,p*p*(1-p)**2/(2*(N-1)))
+                self.assertEqual(raw-corrected,p**3*(1-p))
+        with self.assertRaises(ValueError):
+            z.block_count_projection_oracle(3,F(1,2))
