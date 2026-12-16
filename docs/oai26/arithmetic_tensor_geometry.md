@@ -253,9 +253,9 @@ $$
 
 All these matrices have rank two in characteristic zero and rank one modulo $p$. The gap distinguishes congruence depths and approaches $\log 2$, not infinity. The rank is a discrete verdict; the local measurement supplies a continuous scale of loss.
 
-<figure class="f379-plate">
+<figure class="f379-plate" id="atg-deficit">
 <div class="plate-number">Figure 7 · Same rank, different arithmetic deficit</div>
-<img src="../../assets/oai26/arithmetic-tensor/01-deficit.svg" alt="The deficit for a diagonal matrix with entries one and two to the m, plotted for m from zero to twelve, increases toward log two while the rank mod two is one for every positive m." />
+<picture><source media="(max-width: 600px)" srcset="../../assets/oai26/arithmetic-tensor/11-deficit-compact.svg" /><img src="../../assets/oai26/arithmetic-tensor/01-deficit.svg" alt="The deficit for a diagonal matrix with entries one and two to the m, plotted for m from zero to twelve, increases toward log two while the rank mod two is one for every positive m." /></picture>
 <figcaption>Illustrative values for the source's two-site formula at prime two and parameter one, in natural-log units. The curve is a consequence of the stated formula, not numerical evidence for the general comparison theorem.</figcaption>
 </figure>
 
@@ -284,7 +284,11 @@ The inequality requires both rows to act on the *same* subgroup. On $C$ each ima
 
 <figure class="f379-plate atg-visual" id="atg-joint">
 <div class="plate-number">Figure 8 · Separate choices versus one common choice</div>
-<img src="../../assets/oai26/arithmetic-tensor/02-joint.svg" alt="Three eight by eight grids show horizontal, vertical and diagonal subgroups with coordinate image sizes (8,1), (1,8), and (8,8)." /><div class="atg-panels">
+<div class="atg-panels three">
+<div class="atg-panel"><strong>A · horizontal</strong><img src="../../assets/oai26/arithmetic-tensor/12-horizontal.svg" alt="Eight points along the horizontal axis; coordinate images have sizes eight and one." /></div>
+<div class="atg-panel"><strong>B · vertical</strong><img src="../../assets/oai26/arithmetic-tensor/13-vertical.svg" alt="Eight points along the vertical axis; coordinate images have sizes one and eight." /></div>
+<div class="atg-panel"><strong>C · diagonal</strong><img src="../../assets/oai26/arithmetic-tensor/14-diagonal.svg" alt="Eight diagonal points; each coordinate image has size eight." /></div>
+</div><div class="atg-panels">
 <div class="atg-panel"><strong>Separate choices</strong><p>First coordinate vanishes on B. Second coordinate vanishes on A.</p><p>Both tests can separately return zero.</p></div>
 <div class="atg-panel"><strong>One common choice</strong><p>Both coordinates vanish together only at the zero vector. No eight-element subgroup works for both.</p></div>
 </div><div class="atg-result"><strong>Observe:</strong> C has eight joint outcomes, not sixty-four. Two marginal image sizes do not determine their simultaneous realization.</div>

@@ -100,3 +100,8 @@
 .md-typeset .atg-visual .atg-ledger > div { flex:1; min-width:0; padding:.35rem .15rem; overflow-wrap:anywhere; }
 .md-typeset .atg-visual .atg-ledger-used { background:#e9ddce; color:#252525; border-right:1px solid #888; }
 .md-typeset .atg-visual .atg-ledger-slack { background:var(--md-default-bg-color); color:var(--md-default-fg-color); }
+@media (min-width: 601px) {
+  .md-typeset #atg-triangle .atg-panel { display:flex; flex-direction:column; }
+  .md-typeset #atg-triangle .atg-panel > strong { display:block; min-height:2.8em; }
+  .md-typeset #atg-triangle .atg-panel > p:last-child { margin-top:auto; }
+}

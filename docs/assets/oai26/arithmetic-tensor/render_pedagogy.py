@@ -61,3 +61,28 @@ b+=dot(p,5)+label((p[0]+14,p[1]-12),"M")+dot(q,4)+label((q[0]-12,q[1]+19),"gM")+
 save("10-orbit.svg","Orbit containment","Schematic algebraic locus containing an orbit and two marked orbit points. Not a dimension drawing.",b,300,190)
 assert 255**2*3**3<256**3
 print("PASS: 8 vector assets; conditional price comparison",log2(255)+1.5*log2(3))
+
+# Mobile-sized exact exhibits: avoid reducing 840-unit plates to a narrow column.
+from math import log, log1p
+b=label((210,26),"Local deficit",20)
+def X(m):return 62+326*m/12
+def Y(g):return 245-176*g/log(2)
+for frac,txt in [(0,"0"),(0.5,"½ log 2"),(1,"log 2")]:
+    y=Y(frac*log(2))
+    b+=line((62,y),(388,y),MUTED,1,'stroke-dasharray="4 4"')+label((31,y+5),txt,13)
+b+=line((62,69),(62,245))+line((62,245),(388,245))
+values=[log(2)-log1p(2.0**(-m)) for m in range(13)]
+b+=f'<polyline points="{" ".join(f"{X(m):.3f},{Y(g):.3f}" for m,g in enumerate(values))}" fill="none" stroke="{ACC}" stroke-width="3"/>'
+for m,g in enumerate(values):
+    b+=dot((X(m),Y(g)),3.5,ACC)
+    if m%3==0:b+=label((X(m),265),str(m),14)
+b+=label((225,291),"Dyadic exponent m",17)
+save("11-deficit-compact.svg","Local deficit","Deficit increases towards log two; exponent zero through twelve.",b,420,310)
+groups=[[(i,0) for i in range(8)],[(0,i) for i in range(8)],[(i,i) for i in range(8)]]
+for name,group,title,counts in zip(["12-horizontal.svg","13-vertical.svg","14-diagonal.svg"],groups,["A","B","C"],["(8, 1)","(1, 8)","(8, 8)"]):
+    assert len(set(group))==8
+    b=grid(49,19,7,25)
+    b+="".join(dot((49+25*x,19+25*(7-y)),5,ACC) for x,y in group)
+    b+=label((136,219),counts,17)
+    save(name,title,"Eight exact subgroup points; coordinate image cardinalities "+counts,b,272,236)
+print("PASS: compact deficit and three subgroup plates")
