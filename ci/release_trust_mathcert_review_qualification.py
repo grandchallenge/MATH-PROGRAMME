@@ -147,9 +147,68 @@ def qualification(client, *, apply=False):
     }
 
 
+
+# Stage 2: retain native last-pusher separation, without changing production.
+CANARY_RULESET = 29636593
+STAGE2_BASE = "4cca6d01e1c33c4038b694aec92bd2ff261b4639"
+
+
+def qualify_last_push(client, *, apply=False):
+    prefix = "/repos/" + REPO
+    main_path = f"{prefix}/rulesets/{MAIN_RULESET}"
+    tag_path = f"{prefix}/rulesets/{TAG_RULESET}"
+    isolated_path = f"{prefix}/rulesets/{CANARY_RULESET}"
+    main = client.request("GET", main_path)
+    tags = client.request("GET", tag_path)
+    predecessor = proposed_canary(main)
+    if (tags.get("id") != TAG_RULESET or tags.get("target") != "tag"
+            or tags.get("enforcement") != "active"):
+        raise ValueError("immutable tag protection identity drift")
+    branch = client.request("GET", prefix + "/git/ref/heads/" + CANARY_BRANCH)
+    if (branch.get("ref") != "refs/heads/" + CANARY_BRANCH
+            or branch.get("object", {}).get("sha") != STAGE2_BASE):
+        raise ValueError("stage 2 isolated branch identity drift")
+    inventory = client.request("GET", prefix + "/rulesets?per_page=100")
+    if (not isinstance(inventory, list) or len(inventory) != 3
+            or {row.get("id") for row in inventory} != {MAIN_RULESET, TAG_RULESET, CANARY_RULESET}):
+        raise ValueError("ruleset inventory drift")
+    target = copy.deepcopy(predecessor)
+    pr_rule(target)["require_last_push_approval"] = True
+    before = client.request("GET", isolated_path)
+    if before.get("id") != CANARY_RULESET:
+        raise ValueError("isolated ruleset identity drift")
+    if projection(before) not in (projection(predecessor), projection(target)):
+        raise ValueError("isolated ruleset outside exact stage 2 scope")
+    changed = apply and projection(before) == projection(predecessor)
+    if changed:
+        # The sole write strengthens the isolated rule; no production PUT.
+        client.request("PUT", isolated_path, target)
+    after = client.request("GET", isolated_path)
+    if after.get("id") != CANARY_RULESET or projection(after) != projection(target if apply else before):
+        raise ValueError("stage 2 isolated rule readback mismatch")
+    if projection(client.request("GET", main_path)) != projection(main):
+        raise ValueError("production main protection drift")
+    if projection(client.request("GET", tag_path)) != projection(tags):
+        raise ValueError("production tag protection drift")
+    return {
+        "record_type": "MC_REVIEW_GATE_LAST_PUSH_QUALIFICATION/1",
+        "branch": CANARY_BRANCH, "base_sha": STAGE2_BASE,
+        "canary_ruleset_id": CANARY_RULESET, "changed": changed,
+        "last_push_approval": pr_rule(after)["require_last_push_approval"],
+        "isolated_rule_digest": digest(projection(after)),
+        "production_main_digest": digest(projection(main)),
+        "production_tags_digest": digest(projection(tags)),
+        "production_review_gate_unchanged": True,
+        "zero_approval_routine_merge_verified": False,
+        "reserved_independence_verified": False,
+        "production_migration_authorized_to_apply": False,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=("validate", "verify", "apply"), required=True)
+    parser.add_argument("--stage", choices=("initial", "last-push"), default="initial")
     parser.add_argument("--evidence", type=Path, default=Path("mathcert-review-gate-qualification.json"))
     args = parser.parse_args()
     if args.mode == "validate":
@@ -159,7 +218,8 @@ def main():
         raise SystemExit("qualification must run from protected Programme main")
     from release_trust_admin import GitHubClient
     client = GitHubClient(os.environ.get("GCL_REPOSITORY_ADMIN_TOKEN", ""), "2022-11-28")
-    receipt = qualification(client, apply=args.mode == "apply")
+    operation = qualify_last_push if args.stage == "last-push" else qualification
+    receipt = operation(client, apply=args.mode == "apply")
     args.evidence.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(receipt, sort_keys=True))
 

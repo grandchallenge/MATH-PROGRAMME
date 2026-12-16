@@ -12,6 +12,7 @@ on:
           - programme_formal_context
           - intellect_profile
           - mathcert_review_qualification
+          - mathcert_review_last_push_qualification
         default: release_trust
       mode:
         description: Apply or only verify the selected administration contract
@@ -204,7 +205,7 @@ jobs:
           compression-level: 0
 
   qualify-mathcert-review-gate:
-    if: inputs.operation == 'mathcert_review_qualification' && github.ref == 'refs/heads/main' && github.repository == 'grandchallenge/MATH-PROGRAMME'
+    if: (inputs.operation == 'mathcert_review_qualification' || inputs.operation == 'mathcert_review_last_push_qualification') && github.ref == 'refs/heads/main' && github.repository == 'grandchallenge/MATH-PROGRAMME'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: release-trust
@@ -232,7 +233,12 @@ jobs:
         env:
           GCL_REPOSITORY_ADMIN_TOKEN: ${{ steps.app-token.outputs.token }}
           ADMIN_MODE: ${{ inputs.mode }}
-        run: python ci/release_trust_mathcert_review_qualification.py --mode "$ADMIN_MODE"
+          QUALIFICATION_OPERATION: ${{ inputs.operation }}
+        run: |
+          set -euo pipefail
+          stage=initial
+          if [[ "$QUALIFICATION_OPERATION" == mathcert_review_last_push_qualification ]]; then stage=last-push; fi
+          python ci/release_trust_mathcert_review_qualification.py --mode "$ADMIN_MODE" --stage "$stage"
       - name: Upload isolated qualification evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
