@@ -1940,3 +1940,180 @@ N^{-1}\mathrm{Var}(E[V-pJ\mid J])
 $$
 
 Without subtracting pJ the variance divided by N is larger by p^3(1-p), which does not vanish. The fixture tests both formulas at three densities and four sizes. The physical interacting limit rests on Sections 19.1-19.3, not on this independent fixture.
+
+
+## 20. Calibrated density force and strictly positive zero-frequency response
+
+Internal analytical candidate continuing Section 19, admitted via PR #4372 at protected merge ee566e5b488ac33ee8ec730b7a370cc7ee2f20ed. Fix A>=1024. We construct a comparison density force calibrated uniformly against the full bounded-energy physical test class. This yields a positive lower bound for the limiting zero-frequency response, rather than a bound degenerating as the probe tends to zero. It also subtracts a strictly positive density-only contribution from the energy budget available for higher-order memory. The comparison operator is a proof device; the actual L and B are unchanged.
+
+### 20.1 Factorized reversible conditional exchanges
+
+Use physical occupations x_a and the two cell checkerboard colors. Each color contains N=n^2 physical sites across both layers. Given the opposite color, let p_a denote the Bernoulli probability at site a determined by its four physical intralayer neighbors and the unconditioned Gibbs weight. In the lower layer this is the physical-bit probability, not the transformed-bit probability. Put r=(1+A^4)^-1. All p_a lie in [r,1-r]. Conditional on the opposite color, the remaining law is exactly the corresponding weighted independent-bit law conditioned on its total physical count. There is no vertical Gibbs interaction, including for two sites in the same cell.
+
+Define
+
+$$
+h_a=(1-p_a)x_a,\qquad j_a=p_a(1-x_a).
+$$
+
+For each unordered same-color pair a,b, including different layers, take exchange rate $c_{ab}=h_a j_b+h_b j_a$. The auxiliary positive generator M is the sum over both colors and all such pairs of the rate-weighted transposition generators, with common prefactor 1/N. Detailed balance holds exactly: on active endpoints the forward/backward ratio is the ratio of the conditional Gibbs odds at the arriving and departing sites; the frozen color and the free count are unchanged. The rates are bounded by one. This is not a product approximation to the full equilibrium.
+
+The sharp physical moving-particle estimate in Section 15.2 gives a constant C_A>=1, independent of n, such that
+
+$$
+\langle f,Mf\rangle\le C_A\langle f,L_nf\rangle.
+$$
+
+Indeed sum the endpoint bound along deterministic shortest horizontal-then-vertical paths with optional destination rungs. Their lengths are O(n); each physical intralayer bond is used by O(n^3) endpoint pairs, and each rung by O(n^2). The normalization 1/N cancels two powers of n. This establishes the comparison for arbitrary f on the full canonical space, not a gap assertion about the auxiliary operator. All subsequent energy estimates use the actual L_n.
+
+### 20.2 Density regression of the complete comparison drift
+
+Use the complex first axial sector as in Section 16. Let $w_a=e^{ik a_1}/(n\sqrt{\chi_n})$ on both physical layers. Thus $Z=\sum_a w_a x_a$ because the constant Fourier sum vanishes. For each color iota denote its average over N sites by an overbar with subscript iota. The exact factorization of the pair current is $h_a j_b-h_b j_a$. It gives
+
+$$
+MZ=\sum_{\iota}
+\left[\overline j_{\iota}\sum_{a\in\iota}w_a h_a
+-\overline h_{\iota}\sum_{a\in\iota}w_a j_a\right].
+$$
+
+This identity includes all same-color cross-layer moves and does not require independence between the two actual canonical layers.
+
+Pass to any common subsequence on which the oriented minority gas converges locally to nu as in Section 19.1 and the physical susceptibility and current measures converge as in Section 17. The infinite-volume conditional probability of its minority bit at a site, given every other site, is p_t, the same local four-neighbor Gibbs function in the minority variables. Put
+
+$$
+b_*=\mathbb E_\nu[p_t(1-p_t)],\qquad
+s=\sum_y\mathrm{Cov}_\nu(t_0,t_y).
+$$
+
+The bounds in Section 19.1 give s>0 and s uniformly bounded above at fixed A; also $b_*\ge r(1-r)>0$.
+
+For either color, both empirical averages in the drift identity converge in L4 to b_*. To see this, work first in each one-layer oriented short gas. The uniform row covariance bound gives variance O_A(n^-2) of every bounded local cylinder averaged over a checkerboard. Local convergence gives its mean limit. By the Gibbs conditional identity, h and j both have limiting mean b_* in the minority phase. Their means are interchanged by complement, and therefore have the same limit in either orientation. Boundedness upgrades convergence in L2 to L4. The rare long-contour event is negligible, and the one-layer marginal transfer ratio of Section 7.3 is bounded. These arguments apply to the lower physical layer as well. Taking sums over the two layers proves the stated empirical convergence, without using unconditioned two-layer independence after canonical matching.
+
+Each color-restricted weighted local Fourier sum of h or j has bounded L4 norm. It is half the sum or difference of two one-layer Fourier sums, with characters k and k+(pi,pi), both nonzero for sufficiently large n, followed by layer summation and the bounded susceptibility normalization. Apply Section 17.1 and the marginal ratio. Holder's inequality in the exact drift identity thus gives
+
+$$
+\left\|MZ-b_*\sum_a w_a(x_a-p_a)\right\|_2\longrightarrow0.
+$$
+
+The local conditional innovation V in minority variables is $V=t-p_t$. Its mean is zero under nu, and
+
+$$
+\mathrm{Cov}_\nu(V_0,t_y)=0\ (y\ne0),\qquad
+\mathrm{Cov}_\nu(V_0,t_0)=b_*.
+$$
+
+These are exact Gibbs conditional-expectation identities; they do not neglect interactions. Hence its density regression coefficient in Section 19.2 is b_*/s. Under complement the innovation changes sign. Apply the general signed one-layer cylinder replacement of Section 19.3 to V, and divide by the physical susceptibility normalization. The result, for every fixed finite H, is
+
+$$
+\boxed{
+\sup_{\|f\|\le1,\ \langle f,L_nf\rangle\le H}
+|\langle MZ-\beta_* Z,f\rangle|\longrightarrow0,
+\qquad \beta_*=\frac{b_*^2}{s}>0 .
+}
+$$
+
+The sign convention is immaterial because the physical lower layer is the complement of its transformed layer; its innovation contributes the negative of the corresponding transformed innovation. The replacement is valid on the full stated test class, not just on observables of the comparison variables. In particular the norm of MZ is uniformly bounded and $\langle Z,MZ\rangle\to\beta_*$. No statement is made that MZ converges to beta_* Z in ordinary norm. On density-orthogonal bounded physical rates its projected coupling vanishes.
+
+### 20.3 A uniform lower bound down to zero frequency
+
+By positive-form Cauchy-Schwarz and the comparison estimate,
+
+$$
+|\langle MZ,f\rangle|^2\le
+C_A\langle Z,MZ\rangle\langle f,L_nf\rangle .
+$$
+
+Combined with the calibrated drift, this proves, for every sequence of tests with bounded norm and bounded physical energy,
+
+$$
+\liminf_n\big[\langle f,L_nf\rangle
+-\ell_*|\langle Z,f\rangle|^2\big]\ge0,\qquad
+\ell_*=\beta_*/C_A>0 .
+$$
+
+The constants can be bounded away from zero uniformly over the extracted oriented limits at each fixed A: the conditional lower bound for b_* and the summable covariance upper bound for s are uniform.
+
+Apply this inequality to the actual normalized optimizer v_n(z) at any fixed z>0. Its norm is bounded at that probe and its energy is at most a_0, with $\langle Z,v_n(z)\rangle=1$. The exact energy identity from Section 16 gives
+
+$$
+d(z)-zd'(z)\ge\ell_* .
+$$
+
+In particular
+
+$$
+\boxed{d_0=\lim_{z\downarrow0}d(z)\ge\ell_*>0.}
+$$
+
+This improves Section 14.6, whose lower bound degenerates as z tends to zero. The order of limits is essential: this is the zero-frequency limit AFTER the common thermodynamic subsequence, not a uniform finite-volume estimate of D_n(0). It requires neither a spectral gap on the full physical space nor absence of finite-positive-rate memory.
+
+There is a further direct spectral consequence. For $f_n=E_{L_n}([0,\delta])Z$ one has $\langle Z,f_n\rangle=\|f_n\|^2$, norm at most one, and energy at most $\delta\|f_n\|^2$. The same calibrated inequality yields
+
+$$
+\limsup_n\|E_{L_n}([0,\delta])Z\|^2\le\delta/\ell_*.
+$$
+
+In particular any limiting normalized full density spectral probability has no atom at zero. More strongly its inverse first moment is at most 1/ell_* by the limit of its Stieltjes transform at positive probes, since $\widehat c(z)=1/(d(z)+z)$. This says the observed density is not diffusive-scale frozen, not that its finite positive rates are concentrated at one point. The compressed current measure eta is a different measure; we have not excluded its atom at zero by this reasoning.
+
+### 20.4 Subtract the calibrated density-only energy from the remaining current budget
+
+Let W_n be the full fast-plateau recovery sequence of Section 18. Both W_n and v_n(z) have bounded norm and physical energy, and their pairings with Z are one. Apply Section 20.3 to every fixed linear combination of these two vectors. Their physical energy matrix converges by Section 18.4. It follows that the matrix
+
+$$
+\begin{pmatrix}
+K_*-\ell_* & d(z)-\ell_*\\
+d(z)-\ell_* & d(z)-zd'(z)-\ell_*
+\end{pmatrix}
+$$
+
+is positive semidefinite. In particular K_*>=ell_*. If equality holds, d(z)=K_* for all positive z and there is no finite-rate memory. Otherwise
+
+$$
+\boxed{
+0\le zd'(z)\le
+\frac{(d(z)-\ell_*)(K_*-d(z))}{K_*-\ell_*}.
+}
+$$
+
+The positive finite-rate mass in Section 17 is at most K_*-ell_* because it equals K_*-d_0. This bound does not penalize intermediate-scale renormalization. The two-endpoint refinement in Section 18.4 is at least as sharp when d_0 itself is known; here ell_* supplies a constructive strictly positive lower endpoint.
+
+For f density-orthogonal in a bounded compressed-rate window, the calibrated comparison coupling vanishes, so one may subtract M/C_A from L_n in the higher-order current pairing, up to o(1). The remainder is a positive quadratic form by Section 20.1; it is not a Markov generator. This identifies a density-only contribution to the physical energy budget which cannot by itself sustain finite-rate memory. It does NOT show that the remaining positive form is exhausted by fast renormalization. The next decisive task is to construct a sharp physical charge flow or prove saturation of this density calibration at K_*, or directly annul the remaining R_3 pairing. The present comparison constant is a bound, not a sharp conductivity. Fixed-A autonomy and independent certification remain open.
+
+### 20.5 Dual physical charge-flow target, with no rate cutoff in the target
+
+Use the all-bond Hilbert norm of Section 16.2 and write $\nabla_n f=n^2\Delta f$ for the physical jump field. Its adjoint in that weighted edge norm is denoted $\nabla_n^*$, so $\nabla_n^*\nabla_n=L_n$. The adjoint here is a finite-dimensional divergence with a fixed sign convention. Call an edge field J_n a charge flow if its physical divergence tends to the normalized density in ordinary equilibrium norm:
+
+$$
+\|\nabla_n^*J_n-Z\|\longrightarrow0.
+$$
+
+There exists such a sequence of bounded-cost flows without invoking a uniform finite-volume inverse-density bound. Indeed the complete comparison drift $M_nZ$ has a finite-volume physical inverse-energy bound $C_A\langle Z,M_nZ\rangle$ by the Cauchy-Schwarz estimate in Section 20.3. Equivalently it has a physical flow representation of squared edge norm at most that quantity, by finite-dimensional energy duality. This does not require the auxiliary comparison moves themselves to be physical edges.
+
+Let $S_n(t)=e^{-tL_n}$. The calibrated regression in Section 20.2 implies for each fixed t>0
+
+$$
+\|S_n(t)(M_nZ-\beta_* Z)\|\to0,
+$$
+
+because S_n(t) maps the ordinary unit ball to a physical energy ball of radius squared at most 1/(2et). Take a slow diagonal $t_n\downarrow0$ along the common subsequence to preserve this convergence. Also $\|(I-S_n(t_n))Z\|^2\le a_0t_n$. A charge flow is therefore obtained by taking the minimal physical flow with source $S_n(t_n)M_n Z/\beta_*$. The source is centered and physical inverse energy is contracted by S_n(t_n). Its squared edge norm has limsup at most $C_A/\beta_*=1/\ell_*$. The use of minimal flows here is an existence argument, not an efficient algorithm for constructing them.
+
+We can sharpen the cost target exactly. For every charge-flow sequence J_n of bounded cost, test its divergence against $u_n(z)=(L_n+z)^{-1}Z$ at fixed z>0. Its ordinary norm is uniformly bounded at fixed z. The divergence pairing tends to $1/(d(z)+z)$ and the squared jump norm of u is at most $\langle Z,u\rangle$. Cauchy-Schwarz gives
+
+$$
+\liminf_n\|J_n\|_{\mathrm{all},n}^2\ge\frac{1}{d(z)+z}.
+$$
+
+Send z down to zero. Conversely use $J_n=\nabla_n u_n(z_n)$ at a slow diagonal $z_n\downarrow0$ chosen so that $\langle Z,u_n(z_n)\rangle\to1/d_0$. The norm of its divergence error is at most $\sqrt{z_n\langle Z,u_n(z_n)\rangle}$ by spectral calculus, and its cost is at most $\langle Z,u_n(z_n)\rangle$. This proves the exact dual characterization
+
+$$
+\boxed{
+\inf_{\|\nabla_n^*J_n-Z\|\to0}
+\liminf_n\|J_n\|_{\mathrm{all},n}^2=\frac1{d_0}.
+}
+$$
+
+It follows that the autonomy theorem is equivalent to construction of a physical charge flow with limiting cost at most $1/K_*$. Indeed $d_0\le K_*$, and equality is equivalent to zero finite-positive-rate memory by Section 17. A flow at the weaker cost $1/\ell_*$ has just been established. The unresolved sharpness gap is the difference between that cost and $1/K_*$. This provides a dual target stated solely in terms of physical charge transport and its energy, with no requirement that the microscopic or intermediate-scale renormalization vanish. The optimal resolvent flow used to prove the characterization already depends on the unknown full material response, so it is not a construction attaining $1/K_*$.
+
+### 20.6 Exact finite checks
+
+The factorized-density-force oracle enumerates the actual 70-state half-count frozen 2 by 2 physical bilayer, builds the same-color comparison rates, verifies detailed balance and the factorized drift independently on every state, and checks the physical energy bound using the existing exact finite path certificate. A separate 256-state unconditional Gibbs enumeration verifies the conditional-innovation covariance identity for every site pair. The latter is deliberately not evaluated as an unconditional single-site Gibbs identity in the fixed-count law. These exact rational tests cover A=1,2,1024. They check the finite algebra and evidence boundaries, not the subsequential block-count replacement or thermodynamic flow sharpness.

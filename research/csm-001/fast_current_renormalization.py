@@ -1858,3 +1858,96 @@ def block_count_projection_oracle(N,p):
     rawvar=sum(w*v*v for w,v in zip(weights,raw))/N
     corrected=sum(w*v*v for w,v in zip(weights,centered))/N
     return rawvar,corrected
+
+
+def calibrated_density_force_oracle(A):
+    """Exact factorized comparison drift on a frozen 2x2 physical bilayer.
+
+    The count-conditioned fixture checks detailed balance and energy algebra.
+    A separate unconditional Gibbs enumeration checks the innovation identity.
+    Neither is a measurement of the thermodynamic response.
+    """
+    from itertools import combinations
+    from collections import defaultdict
+    boundary=lambda r,c,l:(r+c+l)%2
+    sites,states,pi,rates=finite_conditional_block(A,2,4,boundary)
+    index={s:i for i,s in enumerate(sites)}
+    def bit(x,i):return (x>>i)&1
+    def neighbor_sites(i):
+        r,c,l=sites[i]
+        return ((r-1,c,l),(r+1,c,l),(r,c-1,l),(r,c+1,l))
+    def prob(x,i):
+        k=sum(bit(x,index[s]) if s in index else boundary(*s)
+              for s in neighbor_sites(i))
+        odds=F(A)**(2*k-4)
+        return odds/(1+odds)
+    colors=tuple(tuple(i for i,(r,c,l) in enumerate(sites)
+                       if (r+c)%2==color) for color in (0,1))
+    w=tuple(F(1 if c==0 else -1) for r,c,l in sites)
+    density={x:sum(w[i]*bit(x,i) for i in range(8)) for x in states}
+    mean=sum(pi[x]*density[x] for x in states)
+    Z={x:density[x]-mean for x in states}
+    var=sum(pi[x]*Z[x]**2 for x in states)
+    assert var>0
+    compare={};drift={};checks=0
+    for x in states:
+        p=[prob(x,i) for i in range(8)]
+        h=[(1-p[i])*bit(x,i) for i in range(8)]
+        j=[p[i]*(1-bit(x,i)) for i in range(8)]
+        direct=F(0);factored=F(0)
+        for color in colors:
+            N=len(color)
+            factored+=(sum(j[i] for i in color)*sum(w[i]*h[i] for i in color)
+                       -sum(h[i] for i in color)*sum(w[i]*j[i] for i in color))/N
+            for a,b in combinations(color,2):
+                if bit(x,a)==bit(x,b):continue
+                y=x^(1<<a)^(1<<b)
+                assert prob(y,a)==p[a] and prob(y,b)==p[b]
+                c=(h[a]*j[b]+h[b]*j[a])/N
+                compare[x,y]=c
+                direct+=c*(Z[x]-Z[y])
+                checks+=1
+        assert direct==factored
+        drift[x]=direct
+    for (x,y),c in compare.items():
+        assert pi[x]*c==pi[y]*compare[y,x]
+    assert sum(pi[x]*drift[x] for x in states)==0
+    def form(edges,f,g):
+        return sum(pi[x]*c*(f[x]-f[y])*(g[x]-g[y])
+                   for (x,y),c in edges.items())/2
+    aM=form(compare,Z,Z)
+    assert aM==sum(pi[x]*Z[x]*drift[x] for x in states)>0
+    exit_rates=defaultdict(F)
+    for (x,y),c in compare.items():exit_rates[x]+=c
+    C=max(F(1),2*max(exit_rates.values())*finite_block_path_certificate(states,pi,rates))
+    # This finite, deliberately loose C follows from the exact physical
+    # path variance bound and E_M <= 2 max_exit(M) Var.
+    probes=[Z,{x:F((x*x+3*x)%29) for x in states},
+              {x:F(bit(x,0)*bit(x,5)) for x in states}]
+    for f in probes:
+        eM=form(compare,f,f);eL=form(rates,f,f)
+        cross=sum(pi[x]*drift[x]*f[x] for x in states)
+        assert eM<=C*eL
+        assert cross==form(compare,Z,f)
+        assert cross**2<=aM*eM
+        assert eL-cross**2/(C*aM)>=0
+    # DLR innovation must be checked in an unconditional Gibbs law, not
+    # incorrectly conditioned on a fixed count.
+    all_states=range(256)
+    bonds=[(i,index[s]) for i in range(8) for s in neighbor_sites(i)
+           if s in index and i<index[s]]
+    halo=[(i,boundary(*s)) for i in range(8) for s in neighbor_sites(i)
+          if s not in index]
+    weights={x:A**(sum(bit(x,i)==bit(x,j) for i,j in bonds)
+                   +sum(bit(x,i)==q for i,q in halo)) for x in all_states}
+    total=sum(weights.values())
+    mu={x:F(v,total) for x,v in weights.items()}
+    innovation_checks=0
+    for i in range(8):
+        V={x:bit(x,i)-prob(x,i) for x in all_states}
+        b=sum(mu[x]*prob(x,i)*(1-prob(x,i)) for x in all_states)
+        assert b>0 and sum(mu[x]*V[x] for x in all_states)==0
+        for j in range(8):
+            assert sum(mu[x]*V[x]*bit(x,j) for x in all_states)==(b if i==j else 0)
+            innovation_checks+=1
+    return len(states),checks,innovation_checks,aM,C
