@@ -2296,3 +2296,113 @@ The finite row oracle checks the actual Gibbs weight ratios, the conditional equ
 
 
 The second oracle uses the 70-state physical half-count frozen 2 by 2 bilayer. It checks both transverse and rung detours for every state, including inactive endpoint swaps, and equality of the physical configuration-space source for all three routes. It then applies two sequential one-dimensional energy projections along exact divergence-free route differences. The projections need not be the joint Gram optimizer. At A=1,2,1024 respectively, the final cost divided by the original cost in this fixture is 0.609375, approximately 0.9325303, and approximately 0.9999999999995453. These finite ratios demonstrate the validity of the descent operation, not a thermodynamic reduction or a useful numerical improvement at fixed A=1024. The eight-site row fixture checks a frozen vertical halo with three possible types, not all five two-dimensional types.
+
+
+## 22. Rate-stencil rigidity of stationary physical currents
+
+Internal analytical candidate continuing Section 21 (PR #4378, protected merge cfeb7e71c71fdedfb768445ccbb95c7d2bd5d9d7). We test the structural restriction of the local route class instead of merely adding selected paths. The result is an obstruction for currents supported on their own heat-bath rate stencils; it does NOT require that intermediate renormalization disappear. The actual generator and claim boundary are unchanged.
+
+### 22.1 A finite exact stationarity system
+
+Use physical occupations, not the complemented lower-layer bits. The two physical layers have ferromagnetic intralayer weights and no rung Gibbs interaction. Let S be the space of translation-covariant, inactive-zero, exchange-antisymmetric fields J on the five representative physical bond types, with each representative depending only on its two endpoints and the other intralayer neighbors of those endpoints. A horizontal or transverse stencil has six other bits; a rung stencil has eight. Impose just the symmetry under transverse reflection for horizontal representatives (reflection leaves the endpoints of a positive horizontal bond fixed). Vertical and rung representatives are unrestricted beyond the preceding conditions. This space contains the rate-stencil subclass in the actual longitudinal reflection-even sector, without assuming layer symmetry or complement parity.
+
+Write q=A^2, and use $a_e=c_e J_e$ as the equilibrium-weighted current factor, NOT as the jump field itself. For a fixed environment pattern let d be the neighbor count at the arriving endpoint minus that at the departing endpoint for the endpoint pattern 10. The swap Gibbs weight ratio is q^d, both for intralayer bonds and rungs. Exchange antisymmetry and the actual heat-bath rates give exactly the parametrization
+
+$$
+a_e(10,\mathrm{env})=q^{\max(d,0)}t_{e,\mathrm{env}},
+\qquad
+a_e(01,\mathrm{env})=-q^{\max(-d,0)}t_{e,\mathrm{env}}.
+$$
+
+All other endpoint patterns have zero value. No variable is divided by a vanishing rate on an active bond. There are 4 times 64 plus 256, or 512, independent environment coefficients before symmetry constraints. Complex fields use the same real matrix separately for real and imaginary coefficients.
+
+Let $a=\sum_e a_e$ at the reference cell and write its square-free monomial expansion on the finite union of the stencils. A translated spatial sum of a has coefficients given by grouping each monomial into its spatial translation orbit (layer labels are retained). For example, to form a column for a specified 10 pattern, expand the indicator as the product of occupied bits and factors (1-x) on the prescribed empty bits; subtract the analogous 01 term with the weight displayed above. Normalize every nonempty monomial's orbit by subtracting its two coordinate minima independently. The zero-wavevector exact stationarity condition is that every such orbit coefficient vanish. Conversely if those sums vanish the translated spatial sum vanishes on every sufficiently large torus. The inactive-zero property leaves no constant monomial.
+
+Append the horizontal reflection equations equating a coefficient to the one obtained by reflecting all its other bits across the longitudinal axis. The rate ratio is unchanged under this reflection. This is precisely the matrix constructed in stationary_stencil_obstruction.py; vertical and rung equations are not imposed by reflection. At every q>1 the matrix has 1261 rows and 512 columns. A deterministic sparse rational-function elimination over the field of rational functions in q has 512 pivots. The proof certificate checks every numerator and denominator polynomial after substituting q=1+t: all its coefficients have the same weak sign and at least one is nonzero. Hence every division used in the elimination is valid for every real t>0. The rank is full at ALL real A>1, not just away from unspecified exceptional temperatures. Exact rational rank replay gives 512 at A=2,1024; at A=1 the rank is 487 and the horizontal occupation-difference field is a nonzero kernel element. Independent direct finite-pattern incidence counts verify the orbit encoding for every column.
+
+Thus the only transverse-even horizontal, rate-stencil field satisfying the zero-wavevector pointwise stationarity equations is the zero field, even when allowing arbitrary vertical and rung coefficients of their own rate-stencil support. This is not a numerical nullspace threshold or a statement about all larger finite supports.
+
+### 22.2 From local weak coclosedness to exact polynomial stationarity
+
+The preceding matrix condition is also forced by local coclosedness under the actual canonical Gibbs limit. This is important: a weak limit need not have pointwise zero divergence on a finite torus. Fix A>=1024 and any common local equilibrium subsequence of Section 16.3, with limit pi_*. Suppose a field J in S is locally coclosed, meaning that its weighted edge pairing with $D_0\phi$ vanishes for every fixed cylinder potential phi. Here D_0 is the translation-summed local exchange derivative of Section 16.
+
+By the actual swap change-of-measure identity and antisymmetry,
+
+$$
+\langle J,D_0\phi\rangle_{\mathrm{edge},*}
+=-\sum_x\mathbb E_{\pi_*}[\overline{a}\,\phi_x].
+$$
+
+The sum is finite: for each e, the expectation with a translated test not meeting either endpoint of e is zero, by changing variables by that endpoint exchange. In particular each a_e has mean zero, and the covariance of a with its sufficiently distant translates is exactly zero. This argument is valid even in a mixture of phases; it is not a decay-of-correlations assumption. Take phi=a (complex tests may be split into real and imaginary parts). Thus the finite sum of covariances is zero. On the finite canonical tori define the same cylinder a and set $Y_n=\sum_x a_x$. The same finite-range covariance cancellation holds at every n sufficiently large. By local convergence,
+
+$$
+n^{-2}\mathbb E_{\pi_n}|Y_n|^2
+=\sum_x\mathbb E_{\pi_n}[\overline a\,a_x]
+\longrightarrow0.
+$$
+
+We now show this forces the orbit coefficients of a to vanish; merely assuming that variance zero at the thermodynamic scale implies a pointwise identity would not be sufficient.
+
+For a finite set P of occupied physical sites in the otherwise empty infinite bilayer, let Y(P) be the finite translated sum of a on that configuration. If Y(P) depends only on the cardinality of P, then it equals alpha times that cardinality: realize any count by well-separated singletons (including either layer), and use locality and a(empty)=0. Since a also vanishes on the completely filled configuration, take P to fill both layers of a square of side b. Only translates within a fixed distance of its boundary contribute to Y(P), so Y(P)=O(b), whereas its cardinality is 2b^2. Hence alpha=0. If Y(P)=0 for all finite P then the orbit coefficient of every nonempty finite shape is zero by induction on its size: evaluate on that shape, subtract the already vanishing proper-subset terms, and note that a finite nonempty shape has no nontrivial translation stabilizer. Equivalently this is ordinary Boolean monomial independence on finite sets. Therefore, if the orbit condition fails, there are two finite patterns P,P' of equal cardinality with Y(P) different from Y(P').
+
+Embed these patterns inside the same fixed rectangular bilayer block, leaving an empty internal collar wider than the support diameter of a. Changing the block between these two patterns changes the full translated sum by the same nonzero difference, irrespective of the configuration beyond the block. Tile a positive density of mutually separated translated copies of this block on the large torus, with separation exceeding both the interaction and the support diameters. Condition on all exterior bits and on the physical count inside EACH block. Under the actual canonical law the remaining blocks are independent: their weights have no shared interaction, and the global count constraint is exhausted by the fixed counts. Furthermore Y_n, conditional on this information, is a constant plus a sum of functions each of one block. No translated stencil intersects two of the retained blocks.
+
+At the count shared by P,P', each prescribed block pattern has conditional probability bounded below by a positive fixed constant, uniformly in the frozen boundary: use the bounded weight ratio and the finite number of states of this fixed-size count sector. Thus the conditional variance of that block's contribution is bounded below by a fixed positive multiple of the squared nonzero difference, on the event that its count has the required value. This event has probability bounded below uniformly in n by the arbitrary-fixed-pattern finite-energy bound of G2_FAST_CURRENT_RENORMALIZATION Section 3. Sum the conditional variances of the separated blocks and use the law of total variance. It follows that
+
+$$
+\liminf_n n^{-2}\mathbb E_{\pi_n}|Y_n|^2>0,
+$$
+
+contradicting local coclosedness. This proves the required orbit condition on the actual canonical subsequence, without invoking product equilibrium, an arbitrary-boundary gap, or a Gibbs closed-form classification. The rank certificate of Section 22.1 now implies J=0. In particular there is no nonzero locally coclosed field confined to the physical rate stencils in the longitudinal sector.
+
+### 22.3 A positive separation from the rate-stencil class
+
+Write G for the closed span of all fixed cylinder potential derivatives in the limiting edge Hilbert space. Section 22.2 proves $S\cap G^\perp=\{0\}$. This also supplies a finite, quantitative separation test. Indeed let U be the span of the finitely many fields $D_0a_J$ for J in S, where $a_J=\sum_e c_e J_e$ is the cylinder above. The map is linear, and the conditional variance argument proves that $\langle J,D_0a_J\rangle$ is strictly negative for nonzero J in S. Thus the projection onto U has no kernel on S. Compactness of the unit sphere of S gives a number $\delta_*>0$ such that $\|P_UJ\|\ge\delta_*\|J\|$ for J in S. This number can be computed by a finite Gram problem using local Gibbs marginals; it is not evaluated here. The orthogonal projection onto U is taken in the physical rate-weighted edge norm. In particular for any F in the orthogonal complement of G,
+
+$$
+\mathrm{dist}(F,S)\ge\delta_*\|F\|.
+$$
+
+For proof, a unit vector J in S has component in the orthogonal complement of U of norm at most $\sqrt{1-\delta_*^2}$. Pair with F and take the supremum over such J to bound its projection onto S. This is stronger than saying a particular finite-stencil ansatz has failed. No locally coclosed field of nonzero norm can lie arbitrarily close to this finite-dimensional class relative to its own norm.
+
+For the fast-plateau sequence $W_n$ of Section 18 take a local weak limit F of its physical jump fields. It is in the orthogonal complement of G, and its displacement pairing is K_* by Section 18.2. If xi is the limiting density displacement field and $a_*=\|\xi\|^2$ is the limiting bare density energy, then $\|F\|\ge K_*/\sqrt{a_*}>0$. Let S_n be the modulated finite-volume rate-stencil class, with the same horizontal transverse reflection constraint. Along the common subsequence,
+
+$$
+\liminf_n\mathrm{dist}(\nabla_n W_n,S_n)
+\ge \delta_* K_*/\sqrt{a_*}.
+$$
+
+Here distances at finite n use the all-bond norm. To pass to the limit, take nearest stencil fields along a minimizing subsequence. Their bounded norms give bounded finite coefficients, by the uniform fixed-pattern probability lower bound and the active-rate lower bound. Pass to convergent coefficients and use local weak lower semicontinuity of the jump-field norm. The same argument for any bounded-cost charge-flow sequence with divergence converging to Z gives a lower bound $\delta_*/\sqrt{a_*}$ instead, after projection onto the first axial character and transverse reflection symmetry. Such projection preserves the target divergence and does not increase the norm; the local coclosedness follows by pairing its bounded source with the vanishing-norm local potential lift. The displacement pairing tends to one.
+
+Consequently the fast plateau itself, whether or not it has persistent finite-rate memory, necessarily uses more information than the occupation variables controlling each elementary rate. The bound does NOT say this extra information is mesoscopic or slow: larger fixed microscopic stencils are not excluded, and the additional dependence might be exhausted by microscopic renormalization. In particular this is not a proof of a positive finite-rate mass.
+
+### 22.4 Complete local cycle descent and a sharpness diagnostic
+
+Instead of enumerating selected detour templates, allow every finite configuration-space closed walk of actual physical exchanges with bounded cylinder weights on its initial state, on the event that the walk returns to that state. The event and weight have fixed finite support. Pair a test edge field with the weighted sum of its values along the walk, translate the walk over the torus and modulate its anchor at the axial character, with the all-bond normalization. This linear functional has a finite-range physical Riesz representative: change variables by each finite prefix permutation, use the local Gibbs ratios and divide by the positive active rates. Equivalently route the signed initial equilibrium mass around the walk and use the antisymmetric physical edge representation. Its divergence at the actual modulated wavevector is exactly zero, since the sum of every physical potential difference around the walk telescopes pointwise, independently of the weight and anchor phase. Inactive steps contribute zero.
+
+At zero limiting wavevector let C denote the closed span of these local cycle fields, projected onto the longitudinal symmetry sector. Its orthogonal complement consists exactly of fields satisfying all finite-loop closedness identities of Section 16.3: to detect a failed identity, pair its loop sum with arbitrary bounded cylinder tests on the loop event, then use their density in the finite-loop L2 space. This does not classify the resulting closed forms by local potential gradients. Each cycle is orthogonal both to G and to xi (the unwrapped displacement telescopes around every fixed finite walk in the infinite lattice). In particular the limiting winding fields from Section 21 are in the orthogonal complement of G, and projection away from C keeps them there, makes them closed and preserves their displacement calibration.
+
+For each finite local cycle library the optimization is an ordinary weighted Gram projection, with every subtraction retaining EXACTLY the modulated physical source of the original winding fields. Exhaust the countable family of finite loop words and cylinder indicator tests, with finite support cutoffs tending to infinity AFTER the thermodynamic limit. Then the projected Gram matrix of the three normalized winding basis fields has the limit
+
+$$
+\widetilde G_{ij}
+=\langle (I-P_C)\widehat J_i,(I-P_C)\widehat J_j\rangle_{\mathrm{edge},*}.
+$$
+
+Here the limiting winding fields exist in the local edge Hilbert space by the exponential localization of Section 21.3; approximation by finite cycle libraries and that same localization control their limiting Gram pairings. Since the calibration b is unchanged, the proof of Section 21.5 gives
+
+$$
+d_0\ge b^{\mathsf T}\widetilde G^+b
+\ge D_{\rm wind}.
+$$
+
+For each fixed library all subtractions preserve the actual source, so the forward physical smoothing argument still applies. The infimum over finite libraries approaches the projection cost by the definition of C; a slow diagonal implements any limiting finite-cost sequence of these optimizations. There is no assertion that this bound is numerically stronger at A=1024 or sharp at K_*. This exhausts local cycle directions for the given source family, not all possible sources or all nonlocal flows.
+
+There is also a precise limitation on any strongly localizable route hierarchy. For the same local weak plateau field F above, let J be a calibrated flow sequence of bounded cost approximable in the full edge norm by fixed cylinder fields with a uniform vanishing approximation tail (support increased after volume). Then along a further subsequence its limiting local edge representative pairs with F to give one. Indeed pairing against the physical gradient of W_n tends to one by the divergence condition and $\|W_n-Z\|\to0$, and the uniform local approximation permits passage to the weak limit of the plateau field. Cauchy-Schwarz therefore gives
+
+$$
+\liminf_n\|J_n\|^2_{\mathrm{all},n}\ge
+\frac1{\|F\|^2}\ge\frac1{K_*}.
+$$
+
+The same lower bound applies to calibrated raw winding flows with uniformly bounded source norms, and to their iterated local cycle optimizations, since local cycles are orthogonal to the plateau gradient. If $\|F\|^2<K_*$, the loss of plateau energy under local weak convergence is a strictly positive sharpness gap for every such local route construction. This does not prove that such loss occurs; it explains why a local Gram hierarchy must not be presumed complete. Neither microscopic nor intermediate-scale renormalization is identified with finite-rate memory here. The next decisive investigation must either establish sufficient full-edge approximation of the plateau field, including any nonlocal energy, or construct a persistent finite-rate witness. No fixed-A autonomy, unique coefficient, or independent certification is claimed.
