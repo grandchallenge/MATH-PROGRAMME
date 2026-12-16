@@ -2,7 +2,7 @@
 
 <p class="page-deck">Why the cost of copying a tensor index may constrain the algebraic relations among numbers: a mathematical reading of the November and December 2026 developments.</p>
 
-**Research exposition · Editorial revision 15 December 2026.** A reading of six pinned manuscripts, with worked examples and conditional deductions. It is not an independent proof of the imported theorems. Companion essay: [The geometry of information](geometry_of_information.md).
+**Research exposition · Visual editorial revision 16 December 2026.** A reading of six pinned manuscripts, with worked examples and conditional deductions. It is not an independent proof of the imported theorems. Companion essay: [The geometry of information](geometry_of_information.md).
 
 **The central idea.** In November, the source papers measure the cost of sharing a label across a tensor network. In December, they propose that this cost survives carefully controlled arithmetic approximations. The resulting comparison machinery is used to constrain polynomial relations among periods, the numbers obtained by integrating algebraic differential forms.
 
@@ -80,16 +80,29 @@ $$
 D_I(d)=\sum_{j=1}^{d}\bigotimes_{x\in I}e_j.
 $$
 
+<figure class="f379-plate atg-visual" id="atg-indices">
+<div class="plate-number">Figure 1 · Two indices, then three</div>
+<div class="atg-panels">
+<div class="atg-panel"><strong>Matrix Aᵢⱼ</strong><img src="../../assets/oai26/arithmetic-tensor/03-matrix.svg" alt="A square array with row two column two highlighted." /><p>Two addresses locate an entry.</p></div>
+<div class="atg-panel"><strong>Tensor Tᵢⱼₖ</strong><img src="../../assets/oai26/arithmetic-tensor/04-slices.svg" alt="Three matrix slices; row two column two in slice two highlighted." /><p>The third address chooses a slice.</p></div>
+</div>
+<figcaption>Illustration only. A tensor with three indices can be displayed as a stack of matrices. The same idea extends to more indices.</figcaption>
+</figure>
+
 Trivial factors at other sites are suppressed. A two-site diagonal is a wire. On the plane let $W(I)$ be half the perimeter of the convex hull, with the length convention for segments and zero for singletons. The November paper [Euclidean geometry in the asymptotic spectrum of tensors](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf) constructs compatible spectral measurements whose value on a shared label is $W(I)\log_2 d$.
 
 The nonzero coefficients of this diagonal tensor occur precisely when all the participating indices agree. There are $d$ such entries. On a triangle, one common binary label costs $3/2$, not three: the invariant accounts for one shared relation rather than three independent pairwise relations. For independent diagonals the prices add. For a fixed placement $S$ of positive width the functional has the form $W(S)\log_2\phi_S(T)$, where $\phi_S$ is multiplicative under tensor products, additive on separate-block direct sums, and monotone under local linear restrictions. The price is not an ordinary tensor rank or the Shannon entropy of a random variable.
 
-| Configuration | Price in the unit triangle |
-| --- | ---: |
-| One binary label on an edge | 1 |
-| One binary label shared by all three sites | 3/2 |
-| Three independent binary edge labels | 3 |
-| A common label with $2^n$ values | $3n/2$ |
+<figure class="f379-plate atg-visual" id="atg-triangle">
+<div class="plate-number">Figure 2 · Same placement, different relationships</div>
+<div class="atg-panels three">
+<div class="atg-panel"><strong>One edge label</strong><img src="../../assets/oai26/arithmetic-tensor/05-edge.svg" alt="One shared binary label on the bottom edge of an equilateral triangle." /><p>One bit on one unit edge.</p><p><strong>Price 1</strong></p></div>
+<div class="atg-panel"><strong>One common label</strong><img src="../../assets/oai26/arithmetic-tensor/06-common.svg" alt="All three sites connected to one common label a, with dashed placement triangle." /><p>One bit shared at all three sites.</p><p><strong>Price 3/2</strong></p></div>
+<div class="atg-panel"><strong>Independent edge labels</strong><img src="../../assets/oai26/arithmetic-tensor/07-independent.svg" alt="Each of three triangle edges has a distinct binary label a, b, or c." /><p>Three independent bits.</p><p><strong>Price 3</strong></p></div>
+</div>
+<div class="atg-result"><strong>Observe:</strong> three sites sharing one label is not the same tensor as three pairwise labels. Replacing a bit by a label of 2ⁿ values multiplies its price by n.</div>
+<figcaption>Source pricing theorem. The hub denotes one common index, not a wire network or an asserted optimal Steiner tree. The dashed triangle is the placement.</figcaption>
+</figure>
 
 A product of wires provides a supply of independent shared indices. Applying a linear map at each site cannot increase its price. Thus a network represented by such a restriction must supply at least the output price. This is a resource inequality for a specified algebraic model. In November the authors use geometric price comparisons in their arithmetic-circuit lower-bound arguments; the shared-label formula alone is not a lower bound for arbitrary Boolean gates.
 
@@ -101,6 +114,15 @@ e_j\otimes e_1\otimes e_j+e_j\otimes e_j\otimes e_1).
 $$
 
 For $d\geq2$, each of the three flattenings of either tensor into a matrix has rank $d$: the rows at the singled-out site are nonzero and have disjoint supports. Yet $U_d$ is a sum of three wires, each with a fixed factor at the remaining site. On the unit triangle the spectral sum rule bounds its price by $\log_2(d-1)+(3/2)\log_2 3$, while the three-site diagonal has price $(3/2)\log_2 d$. At $d=256$, these are respectively less than $10.38$ and exactly $12$.
+
+<figure class="f379-plate atg-visual" id="atg-equal-rank">
+<div class="plate-number">Figure 3 · Identical cut ranks do not identify the tensor</div>
+<div class="atg-panels">
+<div class="atg-panel"><strong>Three-site diagonal</strong><img src="../../assets/oai26/arithmetic-tensor/08-diagonal.svg" alt="Four slices of a dimension-four tensor, with one diagonal entry per slice." /><p>All three flattening ranks: d</p><p>At d = 256: <strong>price 12</strong></p><div class="atg-price-track" aria-hidden="true"><div class="atg-price-fill" style="width:100%"></div></div></div>
+<div class="atg-panel"><strong>Sum of three wires</strong><img src="../../assets/oai26/arithmetic-tensor/09-wire-sum.svg" alt="Four slices of the dimension-four tensor U; nonzero entries have one index one and the other two equal and greater than one." /><p>All three flattening ranks: d</p><p>At d = 256: <strong>price ≤ 10.372</strong></p><div class="atg-price-track" aria-hidden="true"><div class="atg-bound-fill" style="width:86.433333%"></div></div></div>
+</div><div class="atg-result"><strong>Observe:</strong> each cut sees the same rank, yet the joint price separates the tensors at dimension 256.</div>
+<figcaption>Exact support diagrams at d = 4; the price bars refer to d = 256 on a common scale. The hatched bar is an upper bound, rounded upward, not a measured price. Rank identities are elementary; prices are conditional on the source spectral rules.</figcaption>
+</figure>
 
 The ranks alone cannot distinguish these two tensors. The price bound does so because it measures the joint arrangement of the indices, not merely how much rank crosses each cut. This example uses the source's spectral rules; it is not a new proof of those rules.
 
@@ -122,6 +144,16 @@ $$
 \frac{b_n}{q_n}\longrightarrow 0,\qquad
 \frac{\lVert L_n\rVert_F}{\lVert Y\rVert_F^n}\longrightarrow 0.
 $$
+
+<figure class="f379-plate atg-visual" id="atg-two-errors">
+<div class="plate-number">Figure 4 · Two different notions of error</div>
+<div class="atg-node"><strong>Target: n copies of Y</strong></div><div class="atg-arrow" aria-hidden="true">↓</div><div class="atg-panels three">
+<div class="atg-panel"><strong>Zₙ · dyadic approximation</strong><p>Denominator divides 2 raised to bₙ.</p></div>
+<div class="atg-panel"><strong>Gₙ · congruence term</strong><p>Entries divisible by 2 raised to qₙ. Real size need not be small.</p></div>
+<div class="atg-panel"><strong>Lₙ · norm error</strong><p>Small relative Frobenius norm. Need not respect the congruence.</p></div>
+</div><div class="atg-node">Zₙ + Gₙ + Lₙ = target</div><div class="atg-arrow" aria-hidden="true">↓</div><div class="atg-node">Denominator bits / congruence depth → 0<br />Relative norm error → 0</div><div class="atg-arrow" aria-hidden="true">↓</div><div class="atg-node"><strong>Lower bound per copy survives</strong></div>
+<figcaption>Schematic of Theorem 1.1 and Corollary 1.2. The three terms are added, not independent statistical errors. The hypotheses above and the fixed shared-index target matter. The wire-product conclusion also needs subexponentially many summands.</figcaption>
+</figure>
 
 The paper's finite two-error estimate uses the supremum $P$ over compatible planar spectral systems, the number $D_Y$ of entries of $Y$ (including zeros), and
 
@@ -161,6 +193,16 @@ $$
 
 Approximate $-A$ by a dyadic tensor $Z$, absorb the difference into the small real error and apply the preceding comparison. The important condition is a structural bound uniform in the polynomial parameters: a large coefficient at another embedding need not make the tensor expensive. The source imposes additional height, precision, growth and polynomial-certificate hypotheses; the displayed decomposition alone is not a transfer theorem.
 
+<figure class="f379-plate atg-visual" id="atg-trace">
+<div class="plate-number">Figure 5 · Many embeddings, one trace</div>
+<div class="atg-node"><strong>Tensor T over the number field K</strong><br />Multiply by a chosen scalar ξ in K</div><div class="atg-arrow" aria-hidden="true">↓</div><div class="atg-panels three">
+<div class="atg-panel"><strong>Distinguished embedding</strong><p>Retain the target contribution Y.</p></div>
+<div class="atg-panel"><strong>Selected other embeddings</strong><p>Uniformly low-price descriptions contribute A.</p></div>
+<div class="atg-panel"><strong>Remaining errors</strong><p>Unwanted terms and approximation errors contribute R.</p></div>
+</div><div class="atg-arrow" aria-hidden="true">↓</div><div class="atg-node"><strong>Entrywise trace: G = Y + A + R</strong><br />Enforce divisibility on G</div><div class="atg-arrow" aria-hidden="true">↓</div><div class="atg-node">Y = −A + G − R<br />Approximate −A by Z and absorb the difference into the norm error.</div>
+<figcaption>Schematic of the trace-transfer strategy, not a proof. At a complex place both conjugate embeddings contribute to the trace. The scalar choice, polynomial certificates, height and precision conditions in Theorems 16.4 and 16.7 are substantive obligations.</figcaption>
+</figure>
+
 For an elementary illustration, the element $3+2\sqrt{2}$ in the quadratic field has conjugate $3-2\sqrt{2}$. Their product is one and their trace is six. As positive integer powers increase, one conjugate grows and the other shrinks; the trace remains an integer. Knowing that one conjugate is small does not bound the trace. The tensor argument seeks control over the type of contribution as well as its magnitude.
 
 ## IV. An arithmetic budget for structural information
@@ -190,6 +232,18 @@ $$
 
 This is an elementary deduction from the stated theorem. The product formula for scalars becomes an inequality for structural measurements. For a scalar $c\ne0$, $H(c)=0$ and $P_v(c)=\lambda\log|c|_v$, so the sum is zero. For a tensor the gaps need not vanish; their total expectation is charged to height.
 
+<figure class="f379-plate atg-visual" id="atg-budget">
+<div class="plate-number">Figure 6 · Many places, one budget</div>
+<div class="atg-panels">
+<div class="atg-panel"><strong>Archimedean places</strong><p>Weighted expected local deficits</p><p>Euclidean coefficient norms</p></div>
+<div class="atg-panel"><strong>Finite places</strong><p>Weighted expected local deficits</p><p>Maximum coefficient norms</p></div>
+</div><div class="atg-arrow" aria-hidden="true">↓</div><div class="atg-node"><strong>Sum of all weighted expected deficits</strong><br />Every summand is nonnegative</div><div class="atg-arrow" aria-hidden="true">↓</div><div class="atg-node"><strong>At most λ × logarithmic height of T</strong></div><div class="atg-ledger" role="img" aria-label="Schematic global budget divided into three nonnegative weighted expected local deficits and an unused remainder. Widths are arbitrary.">
+<div class="atg-ledger-used">place 1</div><div class="atg-ledger-used">place 2</div><div class="atg-ledger-used">other places</div><div class="atg-ledger-slack">unused</div>
+</div>
+<div class="atg-result">The local deficits draw from one budget. The ledger is schematic, with no numerical scale.</div>
+<figcaption>Elementary deduction from the stated adelic theorem A.1, with the exact inequality above. The diagram depicts a bound on the sum of expectations, not a pointwise bound on arbitrary local samples. No invented numerical budget is shown.</figcaption>
+</figure>
+
 For a matrix $\mathrm{diag}(1,p^m)$ at two sites a unit apart, with prime $p$ and positive integer $m$, the source gives $H=\log 2$ and, at a place above $p$,
 
 $$
@@ -200,7 +254,7 @@ $$
 All these matrices have rank two in characteristic zero and rank one modulo $p$. The gap distinguishes congruence depths and approaches $\log 2$, not infinity. The rank is a discrete verdict; the local measurement supplies a continuous scale of loss.
 
 <figure class="f379-plate">
-<div class="plate-number">Plate I · Same rank, different arithmetic deficit</div>
+<div class="plate-number">Figure 7 · Same rank, different arithmetic deficit</div>
 <img src="../../assets/oai26/arithmetic-tensor/01-deficit.svg" alt="The deficit for a diagonal matrix with entries one and two to the m, plotted for m from zero to twelve, increases toward log two while the rank mod two is one for every positive m." />
 <figcaption>Illustrative values for the source's two-site formula at prime two and parameter one, in natural-log units. The curve is a consequence of the stated formula, not numerical evidence for the general comparison theorem.</figcaption>
 </figure>
@@ -228,10 +282,13 @@ $$
 
 The inequality requires both rows to act on the *same* subgroup. On $C$ each image has eight elements but the joint image has only eight, not sixty-four. Thus separate image sizes can also overcount joint capacity. This elementary example explains the logical role of simultaneous transport; it is not a proof of H.1.
 
-<figure class="f379-plate">
-<div class="plate-number">Plate II · One object, two tests</div>
-<img src="../../assets/oai26/arithmetic-tensor/02-joint.svg" alt="Three eight by eight grids show a horizontal axis, a vertical axis, and a diagonal subgroup; choosing different subgroups lets each separate coordinate measurement vanish, while no nonzero subgroup has both zero." />
-<figcaption>Exact finite subgroups modulo eight. Coordinate image cardinalities are respectively (8,1), (1,8), and (8,8). The common diagonal has eight elements, despite the product of its marginal image sizes being sixty-four.</figcaption>
+<figure class="f379-plate atg-visual" id="atg-joint">
+<div class="plate-number">Figure 8 · Separate choices versus one common choice</div>
+<img src="../../assets/oai26/arithmetic-tensor/02-joint.svg" alt="Three eight by eight grids show horizontal, vertical and diagonal subgroups with coordinate image sizes (8,1), (1,8), and (8,8)." /><div class="atg-panels">
+<div class="atg-panel"><strong>Separate choices</strong><p>First coordinate vanishes on B. Second coordinate vanishes on A.</p><p>Both tests can separately return zero.</p></div>
+<div class="atg-panel"><strong>One common choice</strong><p>Both coordinates vanish together only at the zero vector. No eight-element subgroup works for both.</p></div>
+</div><div class="atg-result"><strong>Observe:</strong> C has eight joint outcomes, not sixty-four. Two marginal image sizes do not determine their simultaneous realization.</div>
+<figcaption>Exact finite example modulo eight, not a demonstration of Theorem H.1. The diagram isolates the quantifier: a common object must serve the prescribed tests.</figcaption>
 </figure>
 
 ## VI. From transport to algebraic independence
@@ -255,6 +312,15 @@ $$
 \mathrm{trdeg}_{\overline{\mathbb Q}}
 \overline{\mathbb Q}(M)\geq\dim G.
 $$
+
+<figure class="f379-plate atg-visual" id="atg-orbit">
+<div class="plate-number">Figure 9 · A relation must persist on the orbit</div>
+<div class="atg-panels">
+<div class="atg-panel"><strong>Containment</strong><img src="../../assets/oai26/arithmetic-tensor/10-orbit.svg" alt="Abstract locus enclosing an orbit curve with marked points M and gM." /><p>Relations vanishing at M also vanish at every gM.</p></div>
+<div class="atg-panel"><strong>Dimension consequence</strong><div class="atg-node">Orbit is contained in the algebraic locus</div><div class="atg-arrow" aria-hidden="true">↓</div><div class="atg-node">Locus dimension ≥ orbit dimension</div><div class="atg-arrow" aria-hidden="true">↓</div><div class="atg-node"><strong>Transcendence degree ≥ dim G</strong></div></div>
+</div>
+<figcaption>Conditional illustration of Theorem 7.3 and its elementary dimension consequence. The drawn curve is not a literal group or a dimensional calculation. Orbit containment is the substantive source theorem.</figcaption>
+</figure>
 
 The dimension deduction is elementary once the orbit containment is granted. For example, when $G=\mathrm{GL}_2$, the orbit has dimension four. A polynomial in four entries vanishing on that orbit vanishes on the open set of invertible matrices and hence identically. This gives four algebraically independent entries, conditionally on the source's comparison theorem. The paper applies this to periods and quasiperiods of a non-CM elliptic curve using Serre's open image theorem.
 
@@ -311,6 +377,15 @@ $$
 
 There are twelve such words of weight twelve: six twos, four threes, and ten arrangements of three twos and two threes. Counting the words is elementary; identifying them as a numerical basis is the claimed transcendence advance.
 
+<figure class="f379-plate atg-visual" id="atg-two-routes">
+<div class="plate-number">Figure 10 · Two applications, distinct proof obligations</div>
+<div class="atg-node"><strong>Comparison, transport and arithmetic orbit machinery</strong></div><div class="atg-arrow" aria-hidden="true">↓</div><div class="atg-panels">
+<div class="atg-panel"><strong>Schanuel</strong><div class="atg-node">Vary exponential endpoints</div><div class="atg-arrow" aria-hidden="true">↓</div><div class="atg-node">Exclude a differential-rank deficit</div><div class="atg-arrow" aria-hidden="true">↓</div><div class="atg-node">Transcendence-degree bound</div></div>
+<div class="atg-panel"><strong>Odd zeta values</strong><div class="atg-node">Motivic iterated integrals</div><div class="atg-arrow" aria-hidden="true">↓</div><div class="atg-node">Identify arithmetic monodromy with tensor automorphisms</div><div class="atg-arrow" aria-hidden="true">↓</div><div class="atg-node">Period-map injectivity; numerical Hoffman basis</div></div>
+</div>
+<figcaption>Summary of the two source strategies. Shared machinery does not make either application automatic. The endpoint statements have selected external checks; this figure is not evidence for the full dependency chain.</figcaption>
+</figure>
+
 ## VIII. What GCL should extract
 
 The connection to [Structural Capacity Calculus](../scc.md) is not that arithmetic height is a Boolean gate count. The shared idea is that the object of comparison must preserve the relationships that an eventual test requires jointly.
@@ -333,4 +408,6 @@ The six PDFs linked above were matched to the November 24 and December 12 catalo
 
 The dated [complex checks](https://math.mit.edu/~drew/schanuel/) and [p-adic and zeta checks](https://math.mit.edu/~drew/leopoldt/) report external verification of selected targets, with fresh closure replay still marked incomplete on the December 12 reports. These do not independently verify the manuscript dependency chain reconstructed here. The [Family 382 reference page](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/382/) links all eight December manuscripts. The remaining papers on Leopoldt and Gross–Kuz’min, p-adic Schanuel and Mumford–Tate merit further source reading; this chapter does not reconstruct those proofs.
 
-The elementary plates are reproduced by the [companion renderer](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/docs/assets/oai26/arithmetic-tensor/render.py). They check local example calculations only. No new Lean replay, novelty determination, unrestricted Boolean bound, or independent GCL certification is asserted.
+The original deficit and subgroup plates are reproduced by the [companion renderer](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/docs/assets/oai26/arithmetic-tensor/render.py). They check local example calculations only. No new Lean replay, novelty determination, unrestricted Boolean bound, or independent GCL certification is asserted.
+
+The additional geometry plates have a [deterministic vector renderer](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/docs/assets/oai26/arithmetic-tensor/render_pedagogy.py). The [visual production brief](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/ARITHMETIC_TENSOR_VISUAL_BRIEF.md) records the editorial design and finite Wolfram checks.

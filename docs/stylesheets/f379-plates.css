@@ -57,3 +57,46 @@
   .md-typeset .atg-dependency .atg-stage { padding: .6rem; }
   .md-typeset .atg-dependency .atg-transition { width: 96%; padding-right: .25rem; }
 }
+
+/* Arithmetic tensor chapter: responsive, text-first visual arguments. */
+.md-typeset .atg-visual .atg-panels {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .7rem; align-items: stretch; margin: .75rem 0;
+}
+.md-typeset .atg-visual .atg-panels.three {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+.md-typeset .atg-visual .atg-panel {
+  min-width: 0; padding: .55rem; border: 1px solid var(--md-default-fg-color--lightest);
+  text-align: center; border-radius: .2rem;
+}
+.md-typeset .atg-visual .atg-panel img { margin: .35rem auto; }
+.md-typeset .atg-visual .atg-panel p { margin: .35rem 0; font-size: .82rem; line-height: 1.5; }
+.md-typeset .atg-visual .atg-panel strong { font-size: .91rem; }
+.md-typeset .atg-visual .atg-result {
+  padding: .6rem .75rem; border-left: 3px solid #946b38; margin: .65rem 0;
+  background: var(--md-code-bg-color); font-size: .85rem;
+}
+.md-typeset .atg-visual .atg-flow { text-align: center; margin: .5rem 0; }
+.md-typeset .atg-visual .atg-node {
+  margin: .35rem auto; max-width: 27rem; border: 1px solid var(--md-default-fg-color--light);
+  padding: .5rem .75rem; border-radius: .2rem; text-align: center;
+}
+.md-typeset .atg-visual .atg-arrow { text-align:center; font-size: 1.1rem; line-height: 1.15; margin: .2rem 0; }
+.md-typeset .atg-visual .atg-price-track {
+  width: 100%; height: .65rem; background: var(--md-code-bg-color); margin:.45rem 0;
+}
+.md-typeset .atg-visual .atg-price-fill { height:100%; background:#946b38; }
+.md-typeset .atg-visual .atg-bound-fill {
+  height:100%; border-right:2px solid #946b38;
+  background: repeating-linear-gradient(135deg,#946b38 0,#946b38 2px,transparent 2px,transparent 6px);
+}
+@media (max-width: 600px) {
+  .md-typeset .atg-visual .atg-panels,
+  .md-typeset .atg-visual .atg-panels.three { grid-template-columns: minmax(0,1fr); }
+  .md-typeset .atg-visual .atg-panel img { max-width: 280px; }
+}
+.md-typeset .atg-visual .atg-ledger { display:flex; min-height:2.2rem; border:1px solid var(--md-default-fg-color--light); margin:.8rem 0; text-align:center; font-size:.68rem; }
+.md-typeset .atg-visual .atg-ledger > div { flex:1; min-width:0; padding:.35rem .15rem; overflow-wrap:anywhere; }
+.md-typeset .atg-visual .atg-ledger-used { background:#e9ddce; color:#252525; border-right:1px solid #888; }
+.md-typeset .atg-visual .atg-ledger-slack { background:var(--md-default-bg-color); color:var(--md-default-fg-color); }

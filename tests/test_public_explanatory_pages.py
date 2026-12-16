@@ -33,6 +33,22 @@ class PublicExplanatoryPagesTests(unittest.TestCase):
             self.assertTrue(any(re.sub(r"[^a-z0-9 -]", "", h.lower()).replace(" ", "-") == anchor
                                 for h in re.findall(r"^#{2,3} (.+)$", text, re.M)), anchor)
 
+    def test_arithmetic_tensor_visual_sequence(self):
+        text = (DOCS / "oai26/arithmetic_tensor_geometry.md").read_text()
+        self.assertEqual(re.findall(r'class="plate-number">Figure (\d+) ·', text),
+                         [str(n) for n in range(1, 11)])
+        figures = re.findall(r'<figure class="f379-plate atg-visual" id="([^"]+)">([\s\S]*?)</figure>', text)
+        self.assertEqual(len(figures), 9)
+        self.assertEqual(len({name for name, _ in figures}), 9)
+        for name, body in figures:
+            self.assertIn("<figcaption>", body, name)
+            for path in re.findall(r'<img src="([^"]+)"', body):
+                self.assertTrue((DOCS / "oai26/arithmetic_tensor_geometry" / path).resolve().is_file(), path)
+        self.assertIn("hatched bar is an upper bound", text)
+        self.assertIn("not a pointwise bound", text)
+        self.assertIn("not a demonstration of Theorem H.1", text)
+        self.assertTrue((ROOT / "governance/oai26_documentary/ARITHMETIC_TENSOR_VISUAL_BRIEF.md").is_file())
+
     def test_arithmetic_tensor_equal_flattenings_example(self):
         # The supports of distinct rows are disjoint for all three cuts.
         for d in range(2, 13):
