@@ -11,10 +11,23 @@
     "technical_writing_reference": "docs/TECHNICAL_WRITING_REFERENCE.md",
     "trim": "7 x 10 in",
     "default_chapters": 14,
-    "chapter_range": [12, 15],
+    "chapter_range": [
+      12,
+      15
+    ],
     "default_plate_target": 42,
-    "plate_range": [36, 48],
-    "exercise_modes": ["Checkpoint", "Core", "Synthesis", "Proof Workshop", "Design Clinic", "Challenge"],
+    "plate_range": [
+      36,
+      48
+    ],
+    "exercise_modes": [
+      "Checkpoint",
+      "Core",
+      "Synthesis",
+      "Proof Workshop",
+      "Design Clinic",
+      "Challenge"
+    ],
     "default_exercises_per_chapter": 12,
     "default_labs_per_teaching_chapter": 1
   },
@@ -77,12 +90,94 @@
       "formal_core": "Curry–Howard beyond slogans: natural deduction, normalization, propositions-as-types, constructive logics, proof terms, extraction, parametricity preview.",
       "next_threshold": "Open interaction and protocols."
     },
-    {"number":"IV","slug":"protocol","title":"PROTOCOL","subtitle":"Computation as Communication","status":"queued","governing_question":"What changes when the primary computational object is interaction rather than closed function evaluation?","formal_core":"Session types, duality, linear resources, channels, process calculi, protocol fidelity, progress/deadlock distinctions.","next_threshold":"Effects and environmental interaction."},
-    {"number":"V","slug":"effects","title":"EFFECTS","subtitle":"Computation Meets the World","status":"queued","governing_question":"How can types describe not merely returned values but the events computations may perform?","formal_core":"State, exceptions, I/O, algebraic effects/handlers, monads, graded and capability types, probabilistic effects, recursion/partiality boundaries.","next_threshold":"Types and languages as objects."},
-    {"number":"VI","slug":"universes","title":"UNIVERSES","subtitle":"Languages That Speak About Languages","status":"queued","governing_question":"What happens when descriptions of computational spaces themselves become computational objects?","formal_core":"Universes, codes/decoding, polymorphism, generic programming, reflection, metaprogramming, stratification and paradox avoidance.","next_threshold":"Identity as internal computational structure."},
-    {"number":"VII","slug":"identity","title":"IDENTITY","subtitle":"Equality Becomes Structure","status":"queued","governing_question":"What is equality when evidence of sameness itself carries computational information?","formal_core":"Identity types, intensional/extensional equality, J, transport, higher identities, HITs, HoTT and univalence with computational caveats.","next_threshold":"Multiple semantics for the same syntax."},
-    {"number":"VIII","slug":"semantics","title":"SEMANTICS","subtitle":"What Makes a Type Theory Mean Something?","status":"queued","governing_question":"Which semantic structures validate type-theoretic rules, and which parts survive changes of model?","formal_core":"Operational, denotational, categorical, realizability, game, domain, geometric and homotopical semantics; adequacy/full abstraction distinctions.","next_threshold":"Expressive and epistemic limits."},
-    {"number":"IX","slug":"limits","title":"THE LIMITS OF CONSTRUCTION","subtitle":"Computation, Incompleteness, Partiality, and Boundaries","status":"queued","governing_question":"What do undecidability, incompleteness, nontermination, paradox, openness and physical interaction reveal about the limits of typed construction?","formal_core":"Gödel/Turing/Church boundaries, strong normalization vs Turing completeness, recursive types, partiality, guarded recursion, oracles/open systems, probabilistic/continuous computation boundaries.","next_threshold":"Series-wide synthesis under adversarial pressure."},
-    {"number":"X","slug":"synthesis","title":"THE TYPE-THEORETIC SYNTHESIS","subtitle":"A Grammar of Computational Possibility","status":"queued","governing_question":"What strongest unifying thesis survives the previous nine volumes?","formal_core":"Cross-volume synthesis of judgment, context, comprehension, substitution, construction, interaction, effects, reflection, identity and semantics; explicit residual counterexamples and open problems.","next_threshold":"Research programme beyond the monograph collection."}
+    {
+      "number": "IV",
+      "slug": "protocol",
+      "title": "PROTOCOL",
+      "subtitle": "Computation as Communication",
+      "status": "RC1 durably admitted; PDF-first reviewer delivery ready; external mathematical review pending",
+      "governing_question": "What changes when the primary computational object is interaction rather than closed function evaluation?",
+      "formal_core": "Session types, duality, linear resources, channels, process calculi, protocol fidelity, progress/deadlock distinctions.",
+      "next_threshold": "Effects and environmental interaction.",
+      "composition_status": "RC_COMPOSITION_COMPLETE",
+      "durable_admission_status": "RC_DURABLY_ADMITTED",
+      "independent_review_status": "PENDING_EXTERNAL_MATHEMATICAL_REVIEW",
+      "publication_authority_status": "NOT_GRANTED",
+      "tracking_issue": 877,
+      "protected_rc1_admission_commit": "f9a017327a7df5b34e110fa00ce5e21e33742cd0",
+      "protected_rc1_admission_release_tree_sha": "7247ac97fe85ff4eff17daf8e76a7b648e63dffd",
+      "rc1_source_archive_sha256": "48e2d1f32b1cbf8349ddd3a0f5a807781c6e75b50a411fba8a8f8f038302508e",
+      "source_path": "monographs/type-theory/volume-iv-protocol",
+      "release_path": "monographs/type-theory/volume-iv-protocol/releases/RC1",
+      "reviewer_delivery": {
+        "status": "PROTECTED_PDF_FIRST_DELIVERY_READY",
+        "protected_merge_commit": "b06e1e30810a2268e7ad9665b2dc79fd8aa570ee",
+        "review_directory_tree_sha": "ff1f59831281d7ba61912e82096cbee59d126b95",
+        "asset_manifest_sha256": "0f491e3dcaf46be7a6f119bbe14bd7d61ec218708201ebcd375e517c0fd16797",
+        "reviewer_bundle_sha256": "cf598c76ec752d466728e27fd8f0760887a6075f90960ecd3ec95674b562030e",
+        "landing_path": "monographs/type-theory/volume-iv-protocol/reviews/RC1/README.md",
+        "tracking_issue": 877
+      }
+    },
+    {
+      "number": "V",
+      "slug": "effects",
+      "title": "EFFECTS",
+      "subtitle": "Computation Meets the World",
+      "status": "queued",
+      "governing_question": "How can types describe not merely returned values but the events computations may perform?",
+      "formal_core": "State, exceptions, I/O, algebraic effects/handlers, monads, graded and capability types, probabilistic effects, recursion/partiality boundaries.",
+      "next_threshold": "Types and languages as objects."
+    },
+    {
+      "number": "VI",
+      "slug": "universes",
+      "title": "UNIVERSES",
+      "subtitle": "Languages That Speak About Languages",
+      "status": "queued",
+      "governing_question": "What happens when descriptions of computational spaces themselves become computational objects?",
+      "formal_core": "Universes, codes/decoding, polymorphism, generic programming, reflection, metaprogramming, stratification and paradox avoidance.",
+      "next_threshold": "Identity as internal computational structure."
+    },
+    {
+      "number": "VII",
+      "slug": "identity",
+      "title": "IDENTITY",
+      "subtitle": "Equality Becomes Structure",
+      "status": "queued",
+      "governing_question": "What is equality when evidence of sameness itself carries computational information?",
+      "formal_core": "Identity types, intensional/extensional equality, J, transport, higher identities, HITs, HoTT and univalence with computational caveats.",
+      "next_threshold": "Multiple semantics for the same syntax."
+    },
+    {
+      "number": "VIII",
+      "slug": "semantics",
+      "title": "SEMANTICS",
+      "subtitle": "What Makes a Type Theory Mean Something?",
+      "status": "queued",
+      "governing_question": "Which semantic structures validate type-theoretic rules, and which parts survive changes of model?",
+      "formal_core": "Operational, denotational, categorical, realizability, game, domain, geometric and homotopical semantics; adequacy/full abstraction distinctions.",
+      "next_threshold": "Expressive and epistemic limits."
+    },
+    {
+      "number": "IX",
+      "slug": "limits",
+      "title": "THE LIMITS OF CONSTRUCTION",
+      "subtitle": "Computation, Incompleteness, Partiality, and Boundaries",
+      "status": "queued",
+      "governing_question": "What do undecidability, incompleteness, nontermination, paradox, openness and physical interaction reveal about the limits of typed construction?",
+      "formal_core": "Gödel/Turing/Church boundaries, strong normalization vs Turing completeness, recursive types, partiality, guarded recursion, oracles/open systems, probabilistic/continuous computation boundaries.",
+      "next_threshold": "Series-wide synthesis under adversarial pressure."
+    },
+    {
+      "number": "X",
+      "slug": "synthesis",
+      "title": "THE TYPE-THEORETIC SYNTHESIS",
+      "subtitle": "A Grammar of Computational Possibility",
+      "status": "queued",
+      "governing_question": "What strongest unifying thesis survives the previous nine volumes?",
+      "formal_core": "Cross-volume synthesis of judgment, context, comprehension, substitution, construction, interaction, effects, reflection, identity and semantics; explicit residual counterexamples and open problems.",
+      "next_threshold": "Research programme beyond the monograph collection."
+    }
   ]
 }

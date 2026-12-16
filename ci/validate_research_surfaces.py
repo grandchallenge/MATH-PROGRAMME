@@ -127,7 +127,9 @@ def validate(registry: dict[str, Any] | None = None) -> list[str]:
     for campaign_id in missing_active:
         errors.append(f"registry: active governed campaign missing research surface: {campaign_id}")
 
-    nav = _nav_paths(yaml.safe_load(MKDOCS.read_text(encoding="utf-8")).get("nav", []))
+    config = yaml.safe_load(MKDOCS.read_text(encoding="utf-8"))
+    nav = _nav_paths(config.get("nav", []))
+    excluded = set(config.get("exclude_docs", "").splitlines())
     public_paths = _published_reference_paths(nav)
 
     for row in data.get("surfaces", []):
@@ -139,13 +141,23 @@ def validate(registry: dict[str, Any] | None = None) -> list[str]:
 
         expo = row.get("exposition", {})
         page = expo.get("primary_page")
+        # Steward-authorized retirement of the two public OPENMATH views.
+        # The original files still receive every source/claim relation check.
+        # No other campaign receives a discoverability exception.
+        retired = (cid == "OPENMATH-2026"
+                   and page == "docs/campaigns/OPENMATH_2026_STATUS.md"
+                   and expo.get("research_guide") == "docs/campaigns/OPENMATH_2026_RESEARCH_AGENDA.md"
+                   and {"/campaigns/OPENMATH_2026_STATUS.md",
+                        "/campaigns/OPENMATH_2026_RESEARCH_AGENDA.md"} <= excluded)
+        if retired and ({page.removeprefix("docs/"), expo["research_guide"].removeprefix("docs/")} & public_paths):
+            errors.append(f"{cid}: retired exposition must not be publicly indexed")
         if page:
             p = ROOT / page
             if not p.is_file():
                 errors.append(f"{cid}: exposition page missing: {page}")
                 continue
             nav_ref = page.removeprefix("docs/")
-            if nav_ref not in public_paths:
+            if nav_ref not in public_paths and not retired:
                 errors.append(f"{cid}: exposition page missing from mkdocs nav: {nav_ref}")
             text = p.read_text(encoding="utf-8")
             if "Research surface authority" not in text:
@@ -168,7 +180,7 @@ def validate(registry: dict[str, Any] | None = None) -> list[str]:
             gp = ROOT / guide
             if not gp.is_file():
                 errors.append(f"{cid}: research guide missing: {guide}")
-            elif guide.removeprefix("docs/") not in public_paths:
+            elif guide.removeprefix("docs/") not in public_paths and not retired:
                 errors.append(f"{cid}: research guide missing from mkdocs nav: {guide}")
             else:
                 gtext = gp.read_text(encoding="utf-8")

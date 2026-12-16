@@ -12,12 +12,14 @@ import urllib.request
 # are *not* site inputs until admitted into the editorial source records.
 SITE_PREFIXES = (
     'docs/',
+    'research/cm/',
     'overrides/',
     'governance/erdos_compendium/editorial/',
     'governance/erdos_compendium/EDITORIAL_',
     'governance/oai26_documentary/editorial/',
 )
 SITE_FILES = frozenset({
+    'ci/public_frontier_hook.py', 'docs/assets/public_research_frontier.json',
     'mkdocs.yml', 'requirements/docs.txt', 'requirements/policy.txt',
     'governance/erdos_catalogue/REGISTRY.json',
     'governance/oai26_documentary/FAMILY_CATALOGUE.json',

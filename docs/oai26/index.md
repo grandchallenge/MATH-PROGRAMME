@@ -1,12 +1,12 @@
 # OpenAI Mathematics 2026 — documentary compendium
 
-<p class="page-deck">A source-linked guide to 375 mathematical problem families in OpenAI's 2026 collection. Read the questions, examine the original manuscripts, and distinguish what formal tools have replayed from what the mathematics actually establishes.</p>
+<p class="page-deck">A source-linked guide to 379 mathematical problem families in OpenAI's 2026 collection. Read the questions, examine the original manuscripts, and distinguish what formal tools have replayed from what the mathematics actually establishes.</p>
 
-[**Browse all 375 families**](https://grandchallenge.github.io/MATH-PROGRAMME/oai26/catalogue/)
+[**Browse all 379 families**](https://grandchallenge.github.io/MATH-PROGRAMME/oai26/catalogue/)
 
 ## What this collection contains
 
-The pinned [OpenAI mathematics source collection](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a) originally listed **372 numbered families** and **719 distinct manuscript PDF paths**. The [November 24 source revision](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6) now lists **375 families and 730 current indexed manuscript paths**. A further superseded November 23 VP versus VNP manuscript is preserved in Family 379. All twelve new PDF blobs were matched against the complete preprint tree and hashed. The original 200-declaration verification corpus and its receipts remain bound to the earlier snapshot.
+The pinned [OpenAI mathematics source collection](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a) originally listed **372 numbered families** and **719 distinct manuscript PDF paths**. The [November 24 source revision](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6) listed **375 families and 730 current indexed manuscript paths**. A further superseded November 23 VP versus VNP manuscript is preserved in Family 379. All twelve new PDF blobs were matched against the complete preprint tree and hashed. The [December 4 release](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68) adds Family 381 and six exact-byte-matched manuscripts, bringing that edition to **376 families and 736 indexed manuscript paths**. The [December 12 release](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1) adds Families 382–384 and twelve byte-verified manuscripts, bringing the current index to **379 families and 748 manuscript paths**. Nine auxiliary figure PDFs are not counted as manuscripts. The original 200-declaration verification corpus and its receipts remain bound to the earlier snapshot.
 
 Every numbered family has a bibliographic reference page with links to its exact original manuscript paths. Some families also have longer six-section explanatory drafts; those remain visibly marked until editorially accepted. A catalogue entry is **not** an independently verified theorem.
 
@@ -21,14 +21,28 @@ Four distinctions matter:
 - **Proposition or semantic concordance:** the statement, assumptions, definitions and source edition must actually correspond, rather than merely sharing a title.
 - **Mathematical assessment and certification:** independent mathematical criticism and any subsequent MATHCERT process are separate gates.
 
-## Latest OpenAI releases: October 26 to November 24, 2026
+## Latest OpenAI releases: October 26 to December 12, 2026
 
+- [Family 382 — Transcendence](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/382/): eight manuscripts on arithmetic tensor geometry, periods, Schanuel, Mumford–Tate and odd zeta values, Leopoldt and Gross–Kuz’min, and p-adic transcendence.
+- [Family 383 — Diophantine problems](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/383/): abc, Vojta and strong Bombieri–Lang, and effective Zilber–Pink.
+- [Family 384 — Extended Riemann Hypothesis](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/384/): Dedekind zeta functions for every number field. External replay reports and outstanding challenges are discussed in [Mathematical Developments](../MATHEMATICAL_DEVELOPMENTS.md).
+- [December 12 source delta](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/DECEMBER_12_SOURCE_DELTA.json): exact manuscript identities, not new GCL verification.
+- [Family 381 — Exotic four-spheres and smooth Poincaré](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/381/): six publisher manuscripts and accompanying formal scope; indexed only, not independently replayed or certified by GCL. The smooth four-dimensional question is distinct from the solved Millennium problem in dimension three.
 - [Family 079 — Euclidean wave local smoothing](https://grandchallenge.github.io/MATH-PROGRAMME/oai26/families/079/): all dimensions, Kakeya and related Fourier estimates.
 - [Family 378 — ETH is false](https://grandchallenge.github.io/MATH-PROGRAMME/oai26/families/378/): deterministic subexponential exact counting, with a weaker formal time bound.
 - [Family 379 — Euclidean tensor geometry and complexity](https://grandchallenge.github.io/MATH-PROGRAMME/oai26/families/379/): matrix multiplication exponent 9/4, VP versus VNP, Hamiltonian cycle and permanent, Fourier and integer multiplication, and sunflowers. Includes the November 23 historical manuscript.
 - [Family 380 — Strongly polynomial LP and Hirsch](https://grandchallenge.github.io/MATH-PROGRAMME/oai26/families/380/): rational/real optimization and superpolynomial diameter.
 
 These explanations distinguish source claims, selected formalization scope and new independent replay. The [release delta evidence](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/NOVEMBER_24_SOURCE_DELTA.json) records 13 added or changed formal scope documents and 22 added or changed Comparator configurations (43 theorem-name entries). This includes new CM Hodge (032) and integer multiplication (109) scope documents and other revised configurations. None of those changes inherit a new-revision PASS from October's receipts.
+
+## Illustrated mathematical library
+
+Read these essays as a connected route into the mathematics, rather than a catalogue of claims.
+
+- [The geometry of the impossible](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/379/) — paths, trees, grids and the arithmetic hierarchy; five plates and two interactive experiments, backed by the exact hierarchy replay.
+- [From the geometry of information to the arithmetic of relations](arithmetic_tensor_geometry.md) — two-error stability, adelic deficits, simultaneous transport, periods and transcendence.
+- [The geometry of information](geometry_of_information.md) — why a common bit costs a mean width, why rank averages fail, and why naive two-party prices cannot measure charged Boolean acquisition. Source-audited theorem, local deductions, exact Wolfram exhibits and a restricted obstruction.
+- [Structural Capacity Calculus](../scc.md) — the research frontier: target-relative structural acquisition in unrestricted Boolean histories.
 
 ## Recent verification-backed explanations
 

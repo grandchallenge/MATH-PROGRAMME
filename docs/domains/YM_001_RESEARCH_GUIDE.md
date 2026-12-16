@@ -1240,6 +1240,240 @@ For the dense bare source the integrated low-energy source weight per lattice si
 
 **Trust quartet:** analytic uniform stationary moment and conditional variance bounds, exact vacuum source and pressure formulas; 96 rational susceptibility identities, 288 energy-band comparisons, 16 finite numerical eigenpair checks, three sparse incidence checks, 48 rational tangent variance bounds and 32 positive-matrix orientation checks replayed on the candidate; physical-energy response, continuum normalization, phase transfer and dense-domain coercivity open; independent verification required. No new ensemble simulation.
 
+## Resolved orientation and the physical vacuum response window (December 11, 2026)
+
+!!! info "Result status: exact physical response identity, raw transport obstruction and massless control"
+    **Proved:** one-slice gauge-invariant source construction; finite physical-time window for its vacuum derivative without uniform inverse-energy control; actual Wilson suppression of straight raw orientation transport at physical distance; exact fourth-chaos multicolor Maxwell response. **Not proved:** actual SU(2) resolved continuum normalization, finite-energy retention, nonperturbative enhancement, phase correspondence or gap. [Protected derivation](https://github.com/grandchallenge/MATHSOLVE/blob/84add9458a14a8768432cfd10dcd28c15f2c40c3/work_packages/YM_D003_WILSON_RESOLVED_ORIENTATION_RESPONSE.md).
+
+For an imaginary quaternion vector $p$ let $A(p)=pp^\top-|p|^2I/3$. The commutator deficit after subtracting its uniform relative-rotation average is
+
+$$
+Z(p,q)=-2\mathrm{tr}(A(p)A(q)).
+$$
+
+This is a magnitude-weighted orientation contrast in the dimension-five spin-two representation. Apply spatial Wilson gradient flow to a single slice at lattice smoothing time $L^2/a^2$, with $L$ fixed physically, and form the contrast of two based spatial plaquettes of the evolved field. The source $O_{a,L}=a^{-8}Z(p_L,q_L)$ has classical geometric normalization and is bounded and nonconstant at every finite cutoff. Quantum renormalization, possible operator mixing and physical spatial locality on rough fields still require justification. Spatial-only gradient flow is an established [glueball smearing technique](https://arxiv.org/abs/2211.15176) and preserves the Euclidean time support.
+
+### Exact finite response window
+
+For centered source $f$ use the perturbation $M_\eta=e^{-a\eta O/2}M e^{-a\eta O/2}$ of the actual stationary transfer. The factor $a$ couples at Hamiltonian scale. The vacuum derivative is $v=-a(I+K)(I-K)^{-1}f/2$. A finite response window is
+
+$$
+v_{n,m}=(I-K^m)K^n v
+=-\frac a2(I+K)\sum_{j=n}^{n+m-1}K^j f.
+$$
+
+It obeys $\|v_{n,m}\|\le am\|K^n f\|$. If the source spectral measures converge weakly as finite measures, $na\to T>0$ and $ma\to D>0$, the window multiplier tends uniformly on nonnegative energies to $-e^{-TE}(1-e^{-DE})/E$, with its removable zero-energy value. Hence the limiting squared norm is
+
+$$
+\|v_{T,D}\|^2=\int_0^D\int_0^D C_f(2T+u+w)\,du\,dw .
+$$
+
+No gap assumption is used. The full filtered susceptibility is the monotone limit as $D$ grows; its interchange with cutoff removal requires additional infrared uniform integrability.
+
+### Actual raw transport obstruction
+
+Use two endpoint plaquettes in the 23 plane, separated by $k$ straight direction-1 links. No path link occurs in the endpoint plaquettes and no two path links share a plaquette. Condition on the other midpoint links and both neighboring full slices. The actual tilted Haar laws factorize, and the spin-two Fourier coefficient is $I_5(t)/I_1(t)$, with tilt at most $6\beta$. The previously proved uniform one-link contraction bounds the conditional expectation of $Z(p,\mathrm{Ad}_W q)$ in absolute value by $(4/3)\exp[-ck/(1+\beta)]$. For weighted sums of such contrasts, with absolute weight sum $B_a$, the centered source satisfies
+
+$$
+\|Kf\|_\infty\le(8/3)B_a e^{-ck/(1+\beta)}.
+$$
+
+At fixed positive physical separation and logarithmic bare running, any polynomially bounded weight sum gives decay faster than every power of the mesh. The bounded physical-energy bands of the raw source and every fixed positive physical-time finite response window vanish. This is not a mass-gap estimate; arbitrarily small energies could amplify a small overlap in the unwindowed response. Nor does the argument cover smeared transport or exponential perimeter renormalization.
+
+### An exact multicolor massless comparison
+
+Take three independent Maxwell copies with global color rotations, not a locally SU(2)-invariant interacting theory. At a point the two distinct magnetic components are independent three-color Gaussian processes after spatial heat smoothing. Their component covariance is
+
+$$
+c_L(T)=\frac1{6\pi^2}\int_0^\infty p^3 e^{-2L^2p^2-Tp}\,dp .
+$$
+
+The centered traceless quadratic tensors have covariance twice $c_L(T)^2$ times the rank-five symmetric traceless projector. Wick contraction gives the pure fourth-chaos orientation correlation $C_Z(T)=80c_L(T)^4$. Its spectral density is positive at every positive energy and behaves as $80 E^{15}/(\pi^8 15!)$ near zero. The continuum linear-response vector has multiplier $-1/E$ and its filtered squared norm satisfies
+
+$$
+\chi_L^{\rm free}(T)=\int_0^\infty u C_Z(2T+u)\,du
+\sim\frac8{21\pi^8}(2T)^{-14}.
+$$
+
+This is a nonzero, finite response at physical resolution, with arbitrarily low energies. No stable nonlinear free Hamiltonian deformation by the indefinite quartic is claimed. Noncommuting colors, orientation subtraction and positive resolved susceptibility are insufficient criteria for mass generation. The next substantive estimate is an actual renormalized separated-time orientation correlation in the Wilson family, with an exponential physical contraction rather than merely a deviation from the Gaussian comparison.
+
+**Trust quartet:** exact analytic window, spin-two transport and Gaussian formulas; 64 rational contrast identities, four path geometries, six Bessel comparisons, 64 exact window identities and free spectral/asymptotic checks replayed on the candidate; actual SU(2) continuum spectral retention, physical contraction and phase bridge open; independent verification required. No new interacting ensemble simulation.
+
+## Actual separated-time orientation correlations and scalar mixing (December 11, 2026)
+
+!!! info "Result status: exact Gaussian comparator and exploratory interacting measurements"
+    **Proved:** finite-period Gaussian clover reference and scalar-mixing-invariant positive-time Gram diagnostic. **Observed:** positive orientation-magnetic-energy cross-correlation on six actual periodic Wilson chains. **Not established:** equilibrium, continuum normalization, independently persistent orientation signal, physical excitation threshold or gap. [Protected source, raw data and derivations](https://github.com/grandchallenge/MATHSOLVE/blob/a8e59afedad7a129849356d902f7dee7c225db9b/work_packages/YM_D003_WILSON_RESOLVED_CORRELATION_MIXING.md).
+
+Use spatial-only Wilson flow and the three imaginary spatial clover curvatures $B_i$. With the previous contrast $Z(p,q)=-2\mathrm{tr}(A(p)A(q))$, measure the cubic-symmetric pair average $Z_\beta=\beta^2\sum_{i<j}Z(B_i,B_j)/3$ and magnetic magnitude $S_\beta=\beta\sum_i|B_i|^2/3$. This is a clover/pair-average modification of the earlier based-plaquette source; quantum normalization is not assumed. Measure local temporal products averaged over all basepoints, not zero-momentum projected correlations.
+
+In the three-color Gaussian comparison the linear clover multiplies each curvature component by the two corresponding half-angle cosine factors. If $\hat q_i=2\sin(q_i/2)$, $\lambda=\sum_\mu\hat q_\mu^2$ and $\lambda_{\rm sp}=\sum_i\hat q_i^2$ over spatial axes, its exact finite-period diagonal covariance is
+
+$$
+c(n)=\ell^{-4}\sum_{q\ne0}
+\frac{(\hat q_1^2+\hat q_2^2)\cos^2(q_1/2)\cos^2(q_2/2)}
+{\lambda}e^{-2s\lambda_{\rm sp}}\cos(nq_0).
+$$
+
+Reflection parity removes cross-plane covariance at the same spatial point. Wick contraction gives $C_{ZZ}=80c^4/3$, $C_{SS}=2c^2$ and $C_{ZS}=0$, including finite periodic images and the lattice dispersion. Thus $C_{ZZ}=(20/3)C_{SS}^2$ independently of a common Gaussian curvature amplitude.
+
+### Mixing-insensitive diagnostic
+
+For the stationary physical transfer let $G(T)$ be the two-source Gram matrix. With centered sources, define
+
+$$
+D(T)=C_{ZZ}(T)-C_{ZS}(T)^2/C_{SS}(T)
+=\min_b\langle Z-bS,e^{-TH_a}(Z-bS)\rangle.
+$$
+
+The ratio of two positive $D$ values is unchanged by a constant additive admixture of $S$ or multiplicative normalization of $Z$. It does not remove arbitrary composite mixing, and the optimizing $b$ may depend on the separation. A stationary physical gap $m$ implies $D(T+\Delta)\le e^{-m\Delta}D(T)$; the converse does not hold because shared soft modes can be canceled. In the finite periodic trace the exact correlation Gram matrices are positive semidefinite, but the stationary contraction bound is not applicable.
+
+### Actual pilot and limitations
+
+The frozen protocol uses three cold/hot/cold starts per box, 120 heatbath-plus-overrelaxation burn sweeps and 24 records per chain at five-sweep intervals. Spatial flow maximum step is 0.035. Boxes are side 8 at beta 2.70 and flow time 0.5, and side 12 at beta 2.85 and flow time 1.125. Nominal spacing ratio is two-thirds, with the same physical box and smoothing length. Couplings reuse exploratory choices rather than independent scale matching. All 144 records completed. Numerical spatial-flow force, gauge covariance and strict time-slice locality checks passed. This is a periodic measure pilot, not a stationary vacuum measurement.
+
+The observed equal-time orientation-magnitude correlation coefficients are 0.5248 and 0.5293; all six chain-local estimates are positive. The exact Gaussian reference has zero cross-correlation. The large raw Z variance excess partly reflects magnetic magnitude: the amplitude-independent equal-time Wick ratios are 1.351 and 3.148, rather than the unadjusted excess factors 157 and 572. This can reflect nonlinear dynamics, operator mixing or cutoff effects, not necessarily a nonperturbative continuum effect.
+
+At the same nominal physical time, two coarse lattice steps and three fine steps:
+
+| Retained correlation | Coarse | Fine |
+| --- | --- | --- |
+| Magnetic magnitude | 0.018653 | 0.012397 |
+| Orientation | 0.006015 | 0.002559 |
+| Schur residual | 0.004357 | 0.000392 |
+| Gaussian orientation | 0.000218 | 0.000131 |
+
+Ratios use the respective zero-separation values. Chain-local residual estimates and leave-one-chain-out finer estimates include negative values, and pooled Gram matrices fail positivity at longer separation. These are unresolved sampling errors, not negative physical spectra. No clipping, mass fits, or statistically established residual persistence. No claim that the orientation channel is absent. Classical two-point normalization does not stabilize the two cutoff values. Full slow-sector equilibration, integration-step sensitivity and physical scale matching remain open.
+
+Next priority is variance reduction for the separated-time residual, not an expensive finer-cutoff repetition. Condition on both temporal boundary slices to separate periodic Wilson interiors and sample conditionally independent insertions. The spatial-only flow is compatible with this multilevel estimator. Validate the estimator and quantify signal-to-noise versus cost before larger volumes and continuum matching. This is a proposed next implementation, not executed multilevel sampling.
+
+**Trust quartet:** exact Gaussian and mixing algebra; all nine source/data digests and 144 observations checked, 128 rational mixing controls, two Gaussian parity controls and two byte-identical replay observations; actual stationary resolved continuum correlation and dense-domain coercivity open; independent verification required.
+
+
+## Conditional temporal-slab variance reduction (December 14, 2026)
+
+!!! info "Result status: exact variance identity and exploratory estimator benchmark"
+    **Proved:** conditional factorization and variance decomposition for two disjoint Wilson temporal regions with fixed boundary spatial links. **Measured:** a cost-variance improvement over all-origin direct sampling at one finite cutoff. **Not established:** equilibrated stationary orientation correlation, continuum normalization, mass gap or independent certification. [Protected implementation, derivation and raw records](https://github.com/grandchallenge/MATHSOLVE/blob/dcd55fa6de37ee3c40088585b51a0e468589bb01/work_packages/YM_D003_WILSON_CONDITIONAL_SLAB_VARIANCE.md).
+
+Fix spatial links on two boundary slices of the periodic time circle. Each remaining temporal link belongs to the region beginning at its time coordinate. No plaquette contains variable links from both regions, so the conditional Wilson measure factors. Spatial-only flowed observables in the two interiors remain separate. Let $R=Z-z_0-b(S-h_0)$ use the fixed subtraction coefficient and centers of the preceding coarse pilot. For spatial residual vectors $A,B$ at the insertion times and their conditional means $\alpha,\gamma$, the spatial average of the product has expectation equal to the boundary expectation of $n^{-1}\alpha^\top\gamma$, where $n$ counts spatial sites. A connected estimate also subtracts the squared true residual mean.
+
+If the outer sample is at equilibrium, its conditional interiors are independent and stationary. Initialize the two restricted inner chains from these interiors with independent random streams. Every inner step preserves the conditional law. For their sample means $a_m,b_m$ and conditional covariance matrices $C_A(m),C_B(m)$, the exact conditional variance of the product estimator is
+
+$$
+\mathrm{Var}(n^{-1}a_m^\top b_m\mid\mathcal B)
+=n^{-2}\left[
+\gamma^\top C_A(m)\gamma+
+\alpha^\top C_B(m)\alpha+
+\mathrm{tr}(C_A(m)C_B(m))
+\right].
+$$
+
+The total variance adds the boundary floor $\mathrm{Var}(n^{-1}\alpha^\top\gamma)$. No independent spatial sites or inner Markov steps are assumed. For independent inner draws only, the variance has the form $F+A_0/m+B_0/m^2$. The product-noise contribution can therefore decrease quadratically until the boundary fluctuations dominate. With correlated inner draws use actual covariance matrices of the means. This explains why allocating compute to conditional averages can help; cost-optimal allocation still needs measurement.
+
+The frozen pilot uses the coarse $8^4$ lattice, beta 2.7, spatial flow time 0.5, four cold/hot starts, 240 burn sweeps, and 64 outer observations per chain separated by five sweeps. The residual centers and coefficient are taken from the prior experiment. The two interior chains sample up to 16 conditional sweeps each. The primary run records nested prefixes. Boundary preservation, mask separation, energy-preserving overrelaxation and single-slice flow equivalence pass. A stronger comparator subsequently replays the identical 256 outer action records, but averages direct products over all eight time origins. It is not an independent data set.
+
+| Inner depth | Elapsed seconds per outer record | Residual product SD | Efficiency gain over all-origin direct, block 8 |
+| --- | --- | --- | --- |
+| Direct all-origin | 0.0693 | 6.942e-8 | 1.00 |
+| 4 | 0.1546 | 4.646e-8 | 0.60 |
+| 8 | 0.2477 | 2.320e-8 | 1.76 |
+| 16 | 0.4349 | 1.254e-8 | 4.55 |
+
+At depth 16 the marginal variance reduction is about 31 times. Including measurement cost, the efficiency gain is 2.23 to 4.88 times depending on block length. This is descriptive, host-dependent elapsed-time evidence, excluding startup burn, not a guaranteed speedup. The depth-16 connected plug-in estimate is 1.861e-9; one of four chain means is negative, and the between-chain descriptive standard error is 1.193e-9. Neither a positive physical correlation nor a mass can be asserted. Equilibration and finite-period control remain unresolved. The estimator is an exploratory resource-saving improvement, not an infrared theorem.
+
+Next use an independent depth/allocation test, including the boundary variance floor and longer time period, before refining the lattice. Validate actual physical correlation and normalization rather than treating the pilot efficiency as a mass-gap result.
+
+**Trust quartet:** exact conditional variance algebra; 12 embedded digests, 64 rational covariance checks, 256 paired outer observations and two exact primary replay records excluding timing columns; actual stationary continuum correlation, dense-domain coercivity and phase bridge open; independent verification required.
+
+## Reflected slab allocation and held-out decay test (December 14, 2026)
+
+!!! info "Result status: exact reflection identity and finite-cutoff estimator benchmark"
+    **Proved:** even-lag reflected conditional-mean square identity on the periodic Wilson measure. **Measured:** depth 64 wins among depths 16, 32, 64 at temporal periods 8 and 16; the independent period-16 experiment reproduces the residual at lag two, but not longer lags. **Not established:** stationary equilibrium, physical continuum normalization, a decay mass, or the mass gap. [Protected implementation, derivation and all 384 records](https://github.com/grandchallenge/MATHSOLVE/blob/428b9eac4d1c5774808fbb6169954a35c6533d9a/work_packages/YM_D003_WILSON_REFLECTED_SLAB_ALLOCATION.md).
+
+Condition on the spatial links of two opposite temporal boundary slices, at zero and half the even period. Time reflection fixes these spatial configurations, exchanges the conditional interiors and reverses temporal link orientation. For the fixed scalar-mixing residual $R$ of the preceding pilot, define $\alpha_j(x)=\mathbb E[R_j(x)-\mathbb ER\mid\mathcal B]$. Conditional factorization and reflection imply
+
+$$
+C_R(2j)=N^{-1}\mathbb E\sum_x|\alpha_j(x)|^2.
+$$
+
+Here time is in lattice units and $N$ counts spatial sites. The exact correlation is nonnegative. Multiplying separate conditional means avoids the positive noise bias from squaring a single sample mean. The conditional variance decomposition of the preceding result still applies. Independent random-stream replicas sharing the full initial outer field estimate a finite-depth shared-state covariance, not necessarily the true boundary variance floor. That distinction matters when allocating inner versus outer work.
+
+The frozen fresh benchmark retains spatial side 8, beta 2.7, spatial flow time 0.5, and the earlier fixed subtraction coefficient and centers. At each of periods 8 and 16 there are four cold/hot starts, 320 burn sweeps, 32 outer observations per chain, five sweeps between observations. Measure nested depths 16, 32 and 64. The all-origin direct comparator uses the identical outer fields. Additional independent random-stream pairs start from the same full outer configuration every fourth record. Timing excludes startup and the replica diagnostic. The predeclared selection rule minimizes the median cost-variance product over within-chain blocks of lengths 1, 4 and 8.
+
+| Depth | Period 8 gain | Period 16 gain |
+| --- | --- | --- |
+| 16 | 3.159 | 4.140 |
+| 32 | 6.659 | 8.570 |
+| 64 | 8.897 | 23.952 |
+
+Gains are the ratios of median cost-variance products to the direct baseline, not guaranteed speedups. Depth 64 wins among the tested depths at both periods; no global optimum. Replica covariance is small compared to half-difference variance, particularly at period 16, but 32 pairs per period are insufficient to determine the true boundary floor. At depth 64 the connected plug-in estimates at lag two are 2.96811e-9 and 2.79664e-9 respectively, positive in every individually centered chain.
+
+A separate frozen holdout at period 16 uses four new seeds, 480 burn sweeps and 32 observations per chain at the selected depth. Reuse each pair of conditional trajectories at the three reflected insertion pairs. No change of mixing coefficient and no clipping.
+
+| Lag | Connected residual | Descriptive between-chain standard error |
+| --- | --- | --- |
+| 2 | 2.55380e-9 | 3.49773e-10 |
+| 4 | 1.20510e-10 | 2.60905e-10 |
+| 6 | -2.50099e-10 | 2.61716e-10 |
+
+All four holdout lag-two individually centered estimates are positive. Longer lags are unresolved; the negative point estimate is sampling noise compatible with zero, not a negative spectrum. No validated confidence interval or mass fit. Bare action and raw clover charge checks do not demonstrate slow-sector equilibrium. The period comparison does not establish the stationary limit. Times are multiples of the fixed lattice spacing, not calibrated physical units. The connected estimator subtracts a squared sample mean and is not exactly unbiased at finite sample.
+
+The next bounded objective is a more selective estimator for the longer separations: vary conditional slab thickness and inner depth beyond 64, with explicit boundary-floor and cost diagnostics, rather than blindly multiplying outer records. At the present unresolved lag-four effect estimate and unchanged variance a three-descriptive-standard-error measurement would take about 42 times the effective sampling; this is an illustrative extrapolation, not a reliable budget. Actual stationary physical decay, continuum matching and normalization, phase correspondence and dense-domain contraction remain open.
+
+**Trust quartet:** analytic conditional reflection identity; 18 embedded file digests, three reflection geometries (periods 8, 16, 24), 384 outer records and two exact allocation observation replays excluding timings; actual long-time continuum spectral control open; independent mathematical verification required.
+
+## Excitation threshold versus observable overlap (December 14, 2026)
+
+!!! info "Result status: exact spectral-weight criterion and held-out overlap experiment"
+    **Proved:** stationary finite-source spectral-weight inequalities, finite-period transition-frequency matrix bounds, and reflected cross-lag Gram identity. **Measured:** the fixed orientation residual at lags two and three; a trained two-source combination fails to reproduce its apparent late-time advantage. **Not established:** stationary equilibration, physical continuum normalization, a vacuum excitation threshold or mass gap. [Protected derivation, implementation and data](https://github.com/grandchallenge/MATHSOLVE/blob/544e9ed9d35727d37a26b1691e109845eef34446/work_packages/YM_D003_WILSON_SPECTRAL_OVERLAP_DISCRIMINATION.md).
+
+In the stationary physical Hilbert space, use a finite family of centered source vectors with synthesis map $F$ and Gram matrix $G(t)=F^*e^{-tH}F$. For any source coefficient vector $c$ with a nonzero denominator,
+
+$$
+r_c=\frac{c^*G(t+\Delta)c}{c^*G(t)c}
+=\int e^{-\Delta E}\,d\nu_c(E).
+$$
+
+Here $\nu_c$ is the probability spectral measure of the normalized filtered source $e^{-tH/2}Fc$. At a proposed energy threshold $E_*>0$,
+
+$$
+\max\left(0,\frac{r_c-e^{-\Delta E_*}}{1-e^{-\Delta E_*}}\right)
+\le \nu_c([0,E_*])
+\le \min(1,e^{\Delta E_*}r_c).
+$$
+
+A large quotient can witness soft spectral weight. A small quotient constrains weight, not absence of soft excitations. An arbitrarily small additional positive spectral measure with support accumulating at zero is invisible within any finite measurement tolerance. A finite operator basis therefore cannot establish a lower bound on the full gap. Uniform contraction on a dense centered physical domain, with a common positive rate and fixed positive filtering time, would imply the physical semigroup norm bound by continuity.
+
+### Periodic time and reflected cross-lags
+
+The simulation is periodic, not stationary. Its symmetric correlation matrix $G_P(n)$ is a positive matrix cosh measure over the dimensionless transition frequency $x=a|E_i-E_j|$, including excited-to-excited transitions. For temporal period 16, define
+
+$$
+A=G_P(2)-G_P(4),\qquad B=G_P(4)-G_P(6).
+$$
+
+The exact multiplier quotient is $q(x)=\sinh(3x)/\sinh(5x)$, decreasing from $3/5$ to zero. Thus $0\le B\le (3/5)A$ in quadratic-form order. Differences remove constant terms but downweight soft transitions quadratically and cannot identify vacuum energies. A generalized eigenvalue is interpretable only with valid denominators and positivity-consistent evidence.
+
+Condition on the spatial links at two opposite temporal boundaries. For reflection-even sources $f_i$, write $\alpha_j^i$ for the centered conditional spatial vector at time $j$. Conditional independence and reflection give $[G_P(j+k)]_{ih}=N^{-1}\mathbb E[(\alpha_j^i)^\top\alpha_k^h]$. Thus every pair among three slices yields all lags 2 through 6 without additional inner updates. The reflected block Hankel matrix is positive semidefinite in the exact law. Finite-sample products can violate this property; such violations diagnose unresolved sampling.
+
+### Held-out experiment
+
+The preceding protected data selected the fixed combination $Z-0.034339374227369691S$, compared with the original $Z-0.04183528155304026S$. The coefficient was frozen before fresh measurements. Spatial side 8, temporal period 16, beta 2.7, spatial smoothing time 0.5, four cold/hot starts, 480 burn sweeps, 16 outer observations per chain and five sweeps between records. Nested inner depths 64 and 128 share trajectories. All 64 fresh records completed.
+
+| Lag | Original connected residual | Trained connected residual |
+| --- | --- | --- |
+| 2 | 2.67128e-9 | 1.82416e-9 |
+| 3 | 3.23799e-10 | 1.41140e-10 |
+| 4 | -1.87505e-11 | -3.14487e-11 |
+| 5 | -1.83488e-10 | -2.00989e-10 |
+| 6 | 3.33756e-10 | 3.81936e-10 |
+
+At depth 128 all four original lag-three chain estimates are positive; the descriptive between-chain standard error is 9.91088e-11. The trained residual's lag-three retention is smaller, and its training advantage fails on the independent seeds. The empirical difference and block Hankel matrices remain indefinite at both depths. Long-lag nonmonotonicity, including positive lag-six point estimates, is unresolved noise; no clipping, PSD projection or mass fit. At depth 128, the original residual's difference cost-variance improvement over depth 64 is 2.21, 1.45 and 0.99 for block lengths 1, 4 and 8, respectively. Not a robust allocation optimum. No stationary equilibration or matched physical continuum scale.
+
+The next task is a materially richer spatial source basis, not merely another subtraction coefficient. Use multiple physical smoothing lengths and extended gauge-invariant scalar sources, independently selected fixed combinations and shared reflected Gram measurements. Use the zero-spatial-momentum sector for a rest-mass target; establish finite-period control and positive-time normalization. Demand spectral consistency before any energy interpretation. The unresolved boundary is low-energy overlap and stationary continuum control, not evidence of masslessness or of a positive gap.
+
+**Trust quartet:** analytic stationary and periodic spectral bounds; nine new and 18 predecessor embedded digests, 128 rational periodic quotient controls, 32 weighted/Hankel controls, two exact observations excluding timings and isolated byte-identical analysis replay; actual stationary continuum spectrum and dense physical contraction open; independent verification required.
+
+
 ## 9. First executable step
 
-Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane has sharper stationary local curvature control and a bare non-Abelian vacuum source sensitivity theorem. Now construct a physically resolved source and control its actual finite-energy vacuum susceptibility with justified continuum normalization. Neither bare fidelity nor commutator fluctuations alone identify a nonperturbative mass mechanism. Full dense-domain coercivity and phase correspondence remain open.
+Read #164 and the protected audit and physical-gap records above. The MRS lane requires the actual rooted source activity bridge. The Wilson lane has reproduced the finite-period orientation residual through lag three, but the trained two-source advantage did not survive fresh seeds and long-time spectral consistency fails. Enlarge the physically distinct spatial source basis and acquire a positivity-consistent reflected correlation matrix with stationary and scale controls. The actual continuum excitation threshold, phase correspondence and dense-domain contraction remain open.

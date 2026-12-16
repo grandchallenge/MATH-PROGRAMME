@@ -735,3 +735,87 @@ p += [line(24,420,736,420),txt(28,456,"Two earlier directions + one unit flag",2
       txt(28,577,"Ten-gate feasibility remains open.",17,MUTED)]
 write("45-hereditary-quartic","45","Primal restriction and spectral capacity",606,
       "Every hyperplane retains the nondivisible quartic. Deleting an affine-controlled gate cannot reduce rank three. A coordinate flag requires two earlier feedback directions, leaving earlier edges without row amplification.",p)
+
+# XLVI: the same feedback space cannot support both demands.
+p=[txt(28,78,"The two requirements contradict each other",26,serif=True),
+   txt(28,106,"Rank three, zero flag present, one unit flag.",17,MUTED)]
+for x,a,b in [(28,"Spectral necessity","Deletion loss = 1"),
+              (394,"Primal necessity","Deletion loss = 0")]:
+    p += [rect(x,137,338,84,PALE,TEAL,5),
+          txt(x+169,169,a,22,INK,"middle",weight="700"),
+          txt(x+169,197,b,20,TEAL,"middle")]
+p += [line(197,222,197,252,TEAL,2),line(563,222,563,252,TEAL,2),
+      line(197,252,563,252,TEAL,2),line(380,252,380,280,TEAL,2,True),
+      rect(65,282,630,90,WARM,GOLD,5),
+      txt(380,314,"A shared chronological Boolean normal form",21,INK,"middle",weight="700"),
+      txt(380,343,"Affine specialization forces a forbidden quartic factor.",18,INK,"middle"),
+      line(24,398,736,398),txt(28,437,"No compatible history in this sector",26,INK,serif=True),
+      txt(28,468,"Zero-absent and no-unit rank-three cases remain open.",17,MUTED),
+      txt(28,497,"The numerical interval is still [10, 16].",17,MUTED)]
+write("46-spectral-primal-factor","46","Spectral and primal deletion-loss conflict",530,
+      "The same gate must have deletion loss one for spectral compatibility and loss zero to preserve hereditary quartic nondivisibility. The exact chronological normal form proves the incompatibility.",p)
+
+# XLVII: graph components of the common weight-two flag space.
+import math
+p=[txt(28,78,"One clique geometry survives",26,serif=True),
+   txt(28,106,"All six nonempty rank-three edge patterns.",17,MUTED)]
+for row,(sizes,name,n) in enumerate([([2],"K2",0),([3],"K3",0),([2,2],"K2 + K2",0),
+                                    ([4],"K4",168),([3,2],"K3 + K2",0),([2,2,2],"K2 + K2 + K2",0)]):
+    y=155+57*row
+    p += [txt(28,y+5,name,19,INK,weight="700")]
+    for j,size in enumerate(sizes):
+        cx=290+65*j
+        pts=[(cx+17*math.cos(2*math.pi*i/size-math.pi/2),y+17*math.sin(2*math.pi*i/size-math.pi/2)) for i in range(size)]
+        for i,(x1,y1) in enumerate(pts):
+            for x2,y2 in pts[i+1:]:p.append(line(x1,y1,x2,y2,GOLD if n else MUTED,1.5))
+        for x,y0 in pts:p.append(circle(x,y0,3.5,GOLD if n else TEAL,GOLD if n else TEAL))
+    p.append(txt(725,y+5,"168 envelopes" if n else "Excluded",18,GOLD if n else TEAL,"end"))
+p += [line(24,486,736,486),txt(28,521,"Common kernel dimension two or three.",21,INK,serif=True),
+      txt(28,550,"The ten-gate question is still open.",17,MUTED)]
+write("47-rank-three-cliques","47","Rank-three flag clique reduction",580,
+      "Six possible nonempty weight-two flag clique patterns. All except the four-vertex clique are excluded; 168 necessary envelopes remain, not circuits.",p)
+
+# XLVIII: a common input space, not independent packet directions.
+p=[txt(28,78,"The shared input space is too small",26,serif=True),
+   txt(28,106,"Four feedback positions, rank three.",17,MUTED)]
+for i in range(4):
+    x=35+173*i
+    p += [rect(x,143,158,66,PALE,TEAL,5),txt(x+79,169,"Gate "+str(i+1),19,INK,"middle"),
+          txt(x+79,193,"2 affine controls",16,MUTED,"middle")]
+p += [txt(380,244,"At most 8 independent source directions",20,INK,"middle",weight="700"),
+      txt(380,275,"+ at most 3 readout slopes",19,INK,"middle"),
+      line(24,298,736,298),txt(28,332,"Available",18,INK)]
+for i in range(14):
+    p.append(rect(166+38*i,311,32,29,TEAL if i<11 else PALE,TEAL if i<11 else MUTED,3))
+p += [txt(28,385,"Required",18,INK)]
+for i in range(14):
+    p.append(rect(166+38*i,364,32,29,GOLD,GOLD,3))
+p += [txt(380,431,"11 < 14",30,INK,"middle",weight="700"),
+      txt(380,461,"All 168 remaining envelopes excluded.",19,INK,"middle"),
+      line(24,482,736,482),txt(28,518,"Rank-three zero-present sector closed.",21,INK,serif=True),
+      txt(28,545,"Ten-gate feasibility remains open.",17,MUTED)]
+write("48-feedback-support-dimension","48","Essential dimension obstruction",575,
+      "Four gate positions give at most eight source slopes and three readout slopes. The resulting eleven-dimensional common space cannot contain the target's fourteen-dimensional leading symbol.",p)
+
+# XLIX: support and saturation force a common polar conflict.
+p=[txt(28,78,"Extensive support limits spectral coverage",25,serif=True),
+   txt(28,107,"At least six varying positions; at most five low flags.",17,MUTED)]
+for i in range(8):
+    p.append(rect(32+87*i,132,77,32,TEAL if i<5 else PALE,TEAL if i<5 else MUTED,3))
+p += [txt(28,191,"Eight cells at kernel dimension four: insufficient packets.",18,INK),
+      line(24,210,736,210),txt(28,242,"Kernel dimension three: four saturated packets",21,INK,serif=True)]
+for i,(name,desc) in enumerate([("Singleton i","Phase agrees"),("Singleton j","Phase agrees"),
+                                ("Required edge","Must vanish"),("Other edge","Required")]):
+    x=28+178*i
+    p += [rect(x,263,166,75,WARM if i==2 else PALE,GOLD if i==2 else TEAL,5),
+          txt(x+83,290,name,17,INK,"middle",weight="700"),
+          txt(x+83,315,desc,16,MUTED,"middle")]
+p += [line(111,339,111,369,TEAL,2),line(289,339,289,369,TEAL,2),line(111,369,289,369,TEAL,2),
+      rect(58,385,285,58,PALE,TEAL,4),txt(200,409,"One common polar direction",18,INK,"middle"),
+      txt(200,430,"Annihilates singleton difference",15,MUTED,"middle"),
+      line(344,414,467,414,TEAL,2),line(467,414,467,340,TEAL,2,True),
+      line(24,465,736,465),txt(28,502,"1,056 saturated extensions; zero survive.",23,INK,serif=True),
+      txt(28,530,"Rank three now requires kernel dimension one or two.",17,MUTED),
+      txt(28,558,"Numerical gate interval remains [10, 16].",17,MUTED)]
+write("49-affine-support-polar-conflict","49","Support and shared polar conflict",588,
+      "Six varying positions allow at most five low flags. At kernel dimension three, saturated singleton phase agreement on one common direction annihilates a required edge; all remaining envelopes are excluded by this or the primal unit condition.",p)

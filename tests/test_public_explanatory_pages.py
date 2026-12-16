@@ -9,6 +9,80 @@ DOCS=ROOT/"docs"
 
 
 class PublicExplanatoryPagesTests(unittest.TestCase):
+    def test_arithmetic_tensor_opening_dependency_map(self):
+        text = (DOCS / "oai26/arithmetic_tensor_geometry.md").read_text()
+        start = text.index('id="arithmetic-tensor-dependency-map"')
+        end = text.index("</figure>", start)
+        figure = text[start:end]
+        self.assertLess(end, text.index("## I. One relationship, three sites"))
+        self.assertEqual(figure.count('class="atg-stage"'), 5)
+        self.assertEqual(figure.count('class="atg-transition"'), 4)
+        self.assertEqual(figure.count('class="atg-evidence"'), 5)
+        for term in ("Theorems 1.1 and 5.3", "Theorem 1.1 and Corollary 1.2",
+                     "Theorem A.1", "Theorem H.1", "Theorems 5.5 and 6.1",
+                     "Corollary 7.2 and Theorem 7.3",
+                     "Not inferred from the two-error inequality alone",
+                     "outside published Comparator scope",
+                     "does not verify the full manuscript dependency chain"):
+            self.assertIn(term, figure)
+        self.assertIn(".atg-dependency", (DOCS / "stylesheets/f379-plates.css").read_text())
+        self.assertLess(len(re.sub(r"<[^>]*>", " ", figure).split()), 340)
+        anchors = re.findall(r'href="#([^"]+)"', figure)
+        self.assertEqual(len(set(anchors)), 9)
+        for anchor in anchors:
+            self.assertTrue(any(re.sub(r"[^a-z0-9 -]", "", h.lower()).replace(" ", "-") == anchor
+                                for h in re.findall(r"^#{2,3} (.+)$", text, re.M)), anchor)
+
+    def test_arithmetic_tensor_equal_flattenings_example(self):
+        # The supports of distinct rows are disjoint for all three cuts.
+        for d in range(2, 13):
+            support = {(0,j,j) for j in range(1,d)} | {(j,0,j) for j in range(1,d)} | {(j,j,0) for j in range(1,d)}
+            for i in range(3):
+                rows = [{tuple(t[k] for k in range(3) if k != i)
+                         for t in support if t[i] == j} for j in range(d)]
+                self.assertTrue(all(rows))
+                self.assertEqual(sum(map(len,rows)), len(set.union(*rows)))
+        # Conditional price separation, after exponentiating twice.
+        self.assertLess(255**2 * 3**3, 256**3)
+
+
+    def test_shared_frontier_and_staleness(self):
+        import sys
+        import tempfile
+        sys.path.insert(0, str(ROOT / "ci"))
+        import public_frontier_hook as h
+        data, stale = h.load()
+        # A newer source is a visible warning, not automatic claim promotion.
+        self.assertTrue(set(stale) <= {r["id"] for r in data["campaigns"]})
+        self.assertGreaterEqual(len(data["campaigns"]), 12)
+        for page in h.PAGES:
+            self.assertEqual((DOCS / page).read_text().count(h.MARKER), 1)
+        self.assertEqual((DOCS / "index.md").read_text().count(h.DATE), 1)
+        from types import SimpleNamespace
+        rendered = {}
+        for page in ("index.md", "CURRENT_WORK.md", "SHOWCASE.md", "dispatches/index.md"):
+            text = (DOCS / page).read_text()
+            rendered[page] = h.on_page_markdown(text, SimpleNamespace(file=SimpleNamespace(src_uri=page)), None, None)
+        self.assertEqual(rendered["index.md"].count('class="home-research-boundary"'), len(h.FEATURED_IDS))
+        self.assertEqual(rendered["CURRENT_WORK.md"].count('class="home-research-boundary"'), len(data["campaigns"]))
+        self.assertEqual(rendered["SHOWCASE.md"].count('class="home-research-boundary"'), 0)
+        self.assertEqual(rendered["dispatches/index.md"].count('class="home-research-boundary"'), 0)
+        self.assertLess(rendered["index.md"].index("## Mathematical developments"), rendered["index.md"].index("## Current frontier"))
+        self.assertNotIn('class="home-pipeline"', rendered["index.md"])
+        sample = data["campaigns"][0]["id"]
+        html = h.render(data, [sample])
+        self.assertIn("Source has changed", html)
+        self.assertIn("not certification", html)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "a.md").write_text("before")
+            old = h.digest(root, ["*.md"])
+            (root / "b.md").write_text("new successor")
+            self.assertNotEqual(old, h.digest(root, ["*.md"]))
+            (root / "b.md").unlink()
+            (root / "a.md").write_text("after")
+            self.assertNotEqual(old, h.digest(root, ["*.md"]))
+
     def test_documentary_library_complete_and_pdf_first(self):
         text=(DOCS/"documentaries/index.md").read_text(encoding="utf8")
         manifest=json.loads((DOCS/"documentaries/ARTIFACT_MANIFEST.json").read_text())

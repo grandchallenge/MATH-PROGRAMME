@@ -374,3 +374,145 @@ class FastCurrentTests(unittest.TestCase):
         self.assertEqual(F(21,5)*F(49,100)-2,F(29,500))
         self.assertEqual(2-4*F(49,100),F(1,25))
         self.assertEqual(512**32*2**32,2**320)
+
+
+    def test_collective_charge_polarization_and_balance(self):
+        for A in (1,2,1024):
+            for cutoff in (2,4):
+                states,steps,var,J,physical,valid,forbidden,locked = (
+                    z.collective_charge_oracle(A,cutoff))
+                self.assertEqual(states,70)
+                self.assertGreater(steps,0)
+                self.assertGreater(var,0)
+                self.assertGreater(J,0)
+                self.assertGreater(physical,0)
+                self.assertGreater(valid,0)
+                self.assertGreater(forbidden,0)
+                self.assertGreater(locked,0)
+                self.assertLessEqual(J,4*A**6*(1+A**6)*physical)
+                self.assertLessEqual(var,2*cutoff**4*A**(4*cutoff)*J)
+        with self.assertRaises(ValueError):
+            z.collective_charge_oracle(1024,0)
+
+
+    def test_compensating_charge_relay(self):
+        self.assertEqual(z.binary_relay_oracle(10),(1023,4))
+        self.assertEqual(z.binary_slice_oracle(8),88)
+        for A in (1,2,1024):
+            for cells,expected in (((0,1,3),4),((0,1,3,2),6)):
+                steps,bits,lhs,rhs=z.distant_charge_relay_oracle(A,cells)
+                self.assertGreater(steps,0)
+                self.assertEqual(bits,expected)
+                self.assertGreater(lhs,0)
+                self.assertGreater(rhs,0)
+        with self.assertRaises(ValueError):
+            z.binary_relay((1,1))
+
+
+    def test_weighted_checkerboard_slice_and_support_transfer(self):
+        from fractions import Fraction as F
+        for weights in ((1,1), (1,2,4,8), (F(1,16),1,3,16,9)):
+            checked,gap=z.weighted_slice_coupling_oracle(weights)
+            self.assertGreater(checked,0)
+            self.assertGreaterEqual(gap,1+(len(weights)-2)*min(weights)/(min(weights)+max(weights)))
+        for A in (1,2,1024):
+            groups,nonconstant,steps,maxbits,changes,edges=z.checkerboard_reservoir_oracle(A)
+            self.assertGreater(groups,0)
+            self.assertGreater(nonconstant,0)
+            self.assertGreater(steps,0)
+            self.assertLessEqual(maxbits,6)
+            self.assertGreater(changes,0)
+            self.assertGreater(edges,0)
+
+
+    def test_physical_force_and_density_flow(self):
+        for A in (1,2,1024):
+            grads,steps,flows,bits,bonds,var,C2=z.physical_force_flow_oracle(A)
+            self.assertGreater(grads,0)
+            self.assertGreater(steps,0)
+            self.assertGreater(flows,0)
+            self.assertLessEqual(bits,6)
+            self.assertEqual(bonds,12)
+            self.assertGreater(var,0)
+            self.assertGreater(C2,0)
+
+
+    def test_sharp_finite_type_and_joint_exchange(self):
+        from fractions import Fraction as F
+        for weights in ((1,1,1,1,1), (1,2,1,4,2,8),
+                        (F(1,16),1,4,16,F(1,4),F(1,16),16)):
+            checked,intervals=z.finite_type_moving_particle_oracle(weights)
+            self.assertGreater(checked,0)
+            self.assertGreater(intervals,0)
+        for A in (1,2,1024):
+            states,checks,bridge,crosslayer,energy=z.joint_physical_exchange_oracle(A)
+            self.assertEqual(states,70)
+            self.assertGreater(checks,0)
+            self.assertGreater(bridge,0)
+            self.assertGreater(crosslayer,0)
+            self.assertGreater(energy,0)
+        with self.assertRaises(ValueError):
+            z.finite_type_moving_particle_oracle((1,0))
+
+
+    def test_corrected_current_closed_forms(self):
+        for A in (1,2,1024):
+            states,loops,rows=z.corrected_current_closed_form_oracle(A)
+            self.assertEqual(states,28)
+            self.assertEqual(loops,1848)
+            for D,m,J,error,E in rows:
+                self.assertGreater(D,0)
+                self.assertGreaterEqual(m,0)
+                self.assertGreaterEqual(error,0)
+                self.assertGreaterEqual(J,0)
+                self.assertGreaterEqual(E,0)
+            self.assertGreaterEqual(rows[1][0],rows[0][0])
+            if A>1:
+                self.assertGreater(rows[1][0],rows[0][0])
+                self.assertTrue(any(row[3]>0 for row in rows))
+
+
+    def test_microscopic_cell_memory_separation(self):
+        from fractions import Fraction as F
+        for A in (1,2,1024):
+            checks,moments=z.canonical_local_fourier_oracle(A)
+            self.assertEqual(checks,20)
+            self.assertEqual(len(moments),3)
+            self.assertTrue(all(m>0 for m in moments))
+        for n in (4,16,256):
+            for mass in (F(0),F(1,8)):
+                gap,limit,kappa,gamma=z.microscopic_memory_split_oracle(n,mass)
+                self.assertGreater(gap,0)
+                self.assertEqual(limit,mass/6)
+                self.assertEqual(kappa,F(3,4))
+                self.assertEqual(gamma,F(1,8))
+
+
+    def test_fast_plateau_all_rate_calibration(self):
+        for mass in (F(0),F(1,8),F(1,4)):
+            last_error=None
+            for n in (16,256,4096,65536):
+                K,E,norm2,rho,checks=z.fast_plateau_rational_oracle(n,mass)
+                self.assertEqual(K,F(5,8))
+                self.assertGreater(norm2,0)
+                self.assertEqual(len(checks),4)
+                error=max(row[2] for row in checks)
+                if last_error is not None:
+                    self.assertLess(error,last_error)
+                last_error=error
+                for residual,deficit,bound in checks:
+                    self.assertLessEqual(abs(residual-deficit),bound)
+                    self.assertEqual(deficit==0,mass==0)
+            self.assertLess(last_error,F(1,100))
+        with self.assertRaises(ValueError):
+            z.fast_plateau_rational_oracle(17)
+
+
+    def test_block_count_projection_regression(self):
+        for p in (F(1,16),F(1,3),F(1,2)):
+            for N in (2,8,32,128):
+                raw,corrected=z.block_count_projection_oracle(N,p)
+                self.assertEqual(corrected,p*p*(1-p)**2/(2*(N-1)))
+                self.assertEqual(raw-corrected,p**3*(1-p))
+        with self.assertRaises(ValueError):
+            z.block_count_projection_oracle(3,F(1,2))

@@ -14,4 +14,8 @@ Research dispatches distinguish discovery from reconstruction, formal verificati
 </article>
 </div>
 
+## December research digest
+
+The [current research overview](../CURRENT_WORK.md#selected-research-frontier) contains the dated editorial digest and evidence links.
+
 [How GCL qualifies mathematical claims](../CLAIM_BOUNDARY_DOCTRINE.md)

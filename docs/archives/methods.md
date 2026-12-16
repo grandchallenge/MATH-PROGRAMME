@@ -2,13 +2,11 @@
 
 Specialist techniques, technical routes, scholarly conventions, and source-intake instructions.
 
-[Return to Reference Library](../REFERENCE_LIBRARY.md).
 
 These are supporting records, not necessarily current research instructions or certified claims. Their original URLs and source qualifications are preserved.
 
 ## Research methods and standards
 
-- [Structural Proof-Seeking (SPS)](../research/structural_proof_seeking.md) — the named GCL research method and Enrichment–Transformation–Descent principle.
 - [SPS: Human discovery guide](../research/sps_discovery_guide.md) — generative mathematical instruments, classical worked proofs and challenge ladder.
 - [SPS: Research agent companion](../research/sps_agent_companion.md) — reproducible investigation, mechanism extraction and comparative evaluation.
 

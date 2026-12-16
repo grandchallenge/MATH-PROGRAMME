@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/identifiability_preflight.schema.json",
+  "schema_version": "1.0.0",
+  "record_type": "GCL_IDENTIFIABILITY_PREFLIGHT",
+  "identifier": "EXT-015-REACH-UC328-ID-001",
+  "work_package": "EXT-015 REACH R4, UC328",
+  "status": "COMPLETE",
+  "standard": "GCL-ID-00",
+  "standard_version": "0.1.0",
+  "programme_adoption": "governance/GCL-ID-00-ADOPTION.json",
+  "level": "ID-PREFLIGHT-LITE",
+  "recovery_target": {
+    "description": "Determine whether a scalar output with the joint model's actual families admits a natural, normalized real reading. Identify what additional uniform control would suffice at the end of a calculation.",
+    "representative_level_claim": false
+  },
+  "observation_contract": {
+    "solver_observations": [
+      "The arity-zero coefficient object, ordinary parameter pullback and actual profinite coefficient tests, with the joint rapid relation.",
+      "Constants in the model, scale substitutions and products of scalar histories."
+    ],
+    "side_information": [
+      "UC325 preserves the whole scalar history under continuation. The finite scheme of 111 and the filtered test of UC189 use smaller domains."
+    ],
+    "training_or_fixture_information_not_available_to_solver": [
+      "No separate topology enforcing convergence of pointwise limiting values.",
+      "No extra choice of representatives, subtraction or distinguished regulator."
+    ]
+  },
+  "observational_equivalence": {
+    "known_transformations": [
+      "Scalar changes rapid uniformly on coefficient tests and parameter compacts for each mixed jet.",
+      "Different lifts with equal evaluated scalar section."
+    ],
+    "status": "UNRESOLVED"
+  },
+  "recoverable_object": {
+    "strongest_justified_object": "The scalar class is available. Even on inputs with limiting values at every setting, the existence of a normalized natural real-valued reading has yet to be tested.",
+    "classification": "UNRESOLVED"
+  },
+  "symmetry_breaking": {
+    "extra_information_or_normalization_for_stronger_recovery": [
+      "One may need a refined domain controlling how convergence depends on the settings."
+    ]
+  },
+  "solver_gate": {
+    "target_after_preflight": "Test simple cutoffs on the actual completed source against ordinary and liquid naturality. Prove or refute a normalized readout, and exhibit an explicit sufficient domain if possible.",
+    "full_representative_recovery_claim_permitted": false,
+    "reason": "A final number need not determine the full regulator history."
+  },
+  "failure_classification": [
+    "UNRESOLVED"
+  ],
+  "evidence_refs": [
+    "grandchallenge/MATH-PROGRAMME@48a249819e9606458bdff630b335e21675100289",
+    "research/condensed-qft/EXT-015/SHARP_OBSERVATION_ACCEPTANCE_UC327.md",
+    "research/condensed-qft/EXT-015/SHARP_GAUSSIAN_SCALAR_OBSERVATION_UC325.md",
+    "research/condensed-qft/EXT-015/FILTERED_SPECTRAL_BOUNDARY_UC189.md",
+    "research/condensed-qft/EXT-015/RENORMALIZED_QUANTUM_STRUCTURE_111.md",
+    "research/condensed-qft/EXT-015/POLYNOMIAL_BAND_HISTORY_CRITERION_UC304.md",
+    "research/condensed-qft/EXT-015/JOINT_SCALAR_EXTENSION_UC307.md"
+  ],
+  "unresolved_assumptions": [
+    "Do cutoff families that switch on at ever smaller scales genuinely enter the scalar source?",
+    "Which naturality requirements already obstruct normalization?",
+    "Can a restricted reading respect the original error rule, products and smooth dependence?"
+  ],
+  "claim_boundaries": {
+    "mathematical_certification": false,
+    "scientific_claim_promotion": false,
+    "publication": false,
+    "production_activation": false,
+    "commercial_claim": false
+  }
+}

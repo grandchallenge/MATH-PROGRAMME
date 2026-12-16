@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schemas/identifiability_preflight.schema.json",
+  "schema_version": "1.0.0",
+  "record_type": "GCL_IDENTIFIABILITY_PREFLIGHT",
+  "identifier": "EXT-015-REACH-UC304-ID-001",
+  "work_package": "EXT-015 REACH R4, UC304",
+  "status": "COMPLETE",
+  "standard": "GCL-ID-00",
+  "standard_version": "0.1.0",
+  "programme_adoption": "governance/GCL-ID-00-ADOPTION.json",
+  "level": "ID-PREFLIGHT-LITE",
+  "recovery_target": {
+    "description": "Decide membership in the completed UC285 and UC294 evaluated image modulo the original mixed-jet rapid relation, locally in parameters, at any fixed arity including zero.",
+    "representative_level_claim": false
+  },
+  "observation_contract": {
+    "solver_observations": [
+      "One moderate distribution family at positive regulator and its genuine mixed jets on compact parameter patches.",
+      "Weak norms restricted to physical frequencies below each fixed inverse power of the regulator."
+    ],
+    "side_information": [
+      "The original uniform fixed-order mixed-jet rapid relation and the completed coefficient rules of UC285 and UC298.",
+      "UC301 gives a common growth power for all logarithmic regulator derivatives of a represented row."
+    ],
+    "training_or_fixture_information_not_available_to_solver": [
+      "Whole-coefficient witnesses and their seminorm bounds are not assumed as observations.",
+      "No preferred coefficient decomposition or natural section of history evaluation is provided."
+    ]
+  },
+  "observational_equivalence": {
+    "known_transformations": [
+      "Actual whole evaluated equality identifies different coefficient tensors and histories.",
+      "Adding an error in the original uniform fixed-order mixed-jet rapid relation preserves the target class."
+    ],
+    "status": "UNRESOLVED"
+  },
+  "recoverable_object": {
+    "strongest_justified_object": "Before the test, a necessary common-exponent estimate on fixed polynomial frequency bands. Sufficiency remains to be proved.",
+    "classification": "UNRESOLVED"
+  },
+  "symmetry_breaking": {
+    "extra_information_or_normalization_for_stronger_recovery": [
+      "A choice of cutoffs, dyadic dilation chart and Fourier lifts can select a presentation. Actual evaluation need not identify a unique source."
+    ]
+  },
+  "solver_gate": {
+    "target_after_preflight": "Test whether a diagonal frequency truncation and a single auxiliary distance can construct all compatible coefficient rows and preserve the original error rule.",
+    "full_representative_recovery_claim_permitted": false,
+    "reason": "Only the evaluated image modulo rapid errors is sought. The history, choices of lift and decomposition are not recoverable as unique latent data."
+  },
+  "failure_classification": [
+    "UNRESOLVED"
+  ],
+  "evidence_refs": [
+    "grandchallenge/MATH-PROGRAMME@88296e75599fa118e832828cac7cbe109fdf4e24",
+    "research/condensed-qft/EXT-015/REGULATOR_DERIVATIVE_FAMILY_OBSTRUCTION_UC301.md",
+    "research/condensed-qft/EXT-015/COMPLETED_FACTORIZED_AFFINE_HISTORY_EQUIVALENCE_UC298.md",
+    "research/condensed-qft/EXT-015/BOUNDED_GAUSSIAN_OBSERVATION_TOWER_UC234.md"
+  ],
+  "unresolved_assumptions": [
+    "The complete image of the parameter comparison is not characterized.",
+    "The separate original degree-two liquid comparison is outside this test."
+  ],
+  "claim_boundaries": {
+    "mathematical_certification": false,
+    "scientific_claim_promotion": false,
+    "publication": false,
+    "production_activation": false,
+    "commercial_claim": false
+  }
+}

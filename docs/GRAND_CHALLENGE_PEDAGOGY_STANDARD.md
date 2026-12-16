@@ -91,6 +91,27 @@ any concrete remaining publication obligation in the existing live issue.
 This is an expository duty, not a certification or new research gate.
 
 
+### Editorial minimum for public research exposition
+
+The Human Steward's organization-wide editorial direction (15 December 2026)
+requires more than correct and accessible exposition: convey why the question
+is worth answering, what remains mysterious, and what discovering the answer
+might make possible. Make the scientific or mathematical adventure visible.
+
+In public reading surfaces, connect the actual object and obstruction to the
+larger endeavour. Explain the source-grounded context, the stakes, what is
+surprising, the contribution of the present work, and the next consequential
+question. Distinguish established findings from possibilities and aspirations.
+Make the local result meaningful without inflating its claim class. This is a
+minimum expectation, not a mandatory narrative template.
+
+The technical nine-move pattern and status-first evidence structure remain
+unchanged. A public article may establish motivation before specialist
+machinery, with epistemic status visible from the outset and a direct route to
+the complete mathematical record. Review this as part of the existing editorial
+cycle, not a new approval or publication gate. Apply improvements to existing
+expositions as they are revisited; do not rewrite evidence-locked artifacts.
+
 A substantive source audit, mathematical reconstruction, obstruction, or verified computation is not fully communicated merely because its evidence PR has merged. Apply the existing [Research Surface Contract](RESEARCH_SURFACE_CONTRACT.md): the live issue records current progress; protected evidence fixes the permitted claim; the public MkDocs page teaches the object, obstruction, supported result, and open boundary. Do not create a second claim ledger or introduce a new publication authority.
 
 At each material protected-evidence transition, the responsible work package should check the current public page and publish a bounded reconciliation **in the same completion cycle** where possible:

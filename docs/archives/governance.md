@@ -2,7 +2,6 @@
 
 Institutional decisions, administrative processes, implementation records and historical audits; preserved for provenance.
 
-[Return to Reference Library](../REFERENCE_LIBRARY.md).
 
 These are supporting records, not necessarily current research instructions or certified claims. Their original URLs and source qualifications are preserved.
 
@@ -107,3 +106,8 @@ These are supporting records, not necessarily current research instructions or c
 - [Integration Audit 2026-06-21](../INTEGRATION_AUDIT_2026_06_21.md)
 
 - [GCL Project lifecycle integrity](../operations/GCL_PROJECT_LIFECYCLE_INTEGRITY.md) — Project #2 status and availability semantics, audit and recovery.
+
+## Further reading and retained records
+
+- [Declarative CI Component Routing](../governance/DECLARATIVE_POLICY_COMPONENT_ROUTING.md)
+- [Erdős Research-First Execution Contract](../governance/ERDOS_RESEARCH_FIRST_EXECUTION.md)

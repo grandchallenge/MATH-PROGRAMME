@@ -2085,3 +2085,116 @@ $$
 Both augmentation lengths are one; the global universal-norm index is sixteen. No ordinary main-conjecture or classical BSD identity follows until the compact Kummer cokernel and the actual analytic comparison are addressed.
 
 **Evidence.** [CURVE-102–105](https://github.com/grandchallenge/MATHSOLVE/pull/1604), merged with exact proof and replay readback. The consolidated certified arithmetic verifies the dual conditions, norm-zero witness, and nonzero local pairing in the same ray basis. No novelty, uniform theorem or independent certification is claimed.
+
+
+## 35. Exact leading ideals for conductor 4983
+
+**Everyone.** The finite fine obstruction of Section 34 is not the end of the argument. The ordinary local quotient and the real leading term must still be determined. The classical quotient for this curve is exactly eight, rather than one as in our first two examples. The separate analytic and algebraic cyclotomic leading ideals also have valuation three. The latest proof determines the missing algebraic slope without needing to evaluate a complete 2-adic height function.
+
+**Educated layperson.** The real proof again uses a discrete constraint. A nonvanishing quadratic twist has exact normalized central value sixteen, so the classical leading quotient is an integer square divided by eight. Rigorous bounds force that integer to have absolute value eight. The classical quotient is therefore eight, matching the independently established arithmetic contribution from the component group of order eight at the bad prime three. The cyclotomic proof takes a different route: an exact local residue determines the valuation of the height, even though computing the entire height would require more information.
+
+**Technical.** [CURVE-106–109](https://github.com/grandchallenge/MATHSOLVE/pull/1607), merged and protected, uses the Heegner discriminant minus 263, normalized twist central value sixteen, the exact primitive rational generator $(7,10)$ and rational analytic bounds to obtain
+
+$$
+\frac{L'(E,1)}{\Omega_E\mathrm{Reg}_E}=8.
+$$
+
+The previously established trivial 2-primary Tate-Shafarevich group and the Tamagawa product eight give classical BSD equality at 2 for this selected instance. The exact primitive modular-symbol measure independently gives analytic mu zero, lambda four, and its first coefficient congruent to eight modulo sixteen. The [CURVE-110–113](https://github.com/grandchallenge/MATHSOLVE/pull/1614) proof establishes the algebraic degree conservation law on the subfamily with fine-kernel mu zero. The explicit octic residual norm detector proves algebraic mu zero and lambda four for 4983. Equality of these degrees does not determine the leading coefficient.
+
+[CURVE-114–117](https://github.com/grandchallenge/MATHSOLVE/pull/1618) addresses this remaining coefficient. Use the literal Coleman-Gross divisor height with the standard idele logarithm and the ordinary unit-root complement. It is not the half-height or the height with logarithm divided by two. Write $H_{\log}$ for this pairing, $t$ for the valuation of the order of the ordinary reduction group, and $\delta_{\mathrm{loc}}$ for the compact local index. The rational Selmer-cone Bockstein derivative, the cyclotomic coordinate factor and the actual integral local free Tate pairing give
+
+$$
+v_2(B_{\mathrm{ord}})=v_2(H_{\log}(P,P))+t-\delta_{\mathrm{loc}}-1.
+$$
+
+The source comparison uses the crystalline norm-adapted height of Nekovar and the Coleman-Gross comparison of Besser, with the rational derivative reproduced directly in the proof. The unit-root complement in the integral de Rham basis has integral slope. For the parameter $z=-x/y$ of a point $Q$ with valuation three, the logarithmic sigma expansion is
+
+$$
+\log_2(\sigma(Q)/d)\equiv\log_2(z/d)+a_1z/2\pmod {16},
+$$
+
+where $d^2$ is the reduced denominator of the rational x coordinate. The formal-series coefficient bound makes the omitted terms divisible by sixteen. The exact rational replay on $Q=8P$ for each of 53a1, 61a1 and 4983 gives the two residues eleven and twelve for $z/d$ and $z/2$. In all three cases the log sigma residue is eight, and the literal divisor height of $8P$ is sixteen modulo thirty-two. Thus
+
+$$
+v_2(H_{\log}(P,P))=-2.
+$$
+
+This proves the required valuation without computing the unit-root coefficient itself. The actual compact ordinary image for 4983 is the ideal $(8,U)$ in the reflexive hull of the local quotient. The global ordinary projection has coordinate $Uh$ with $h(0)$ of valuation three and residual order three. Consequently
+
+$$
+Y=(8,U)/(Uh),\qquad
+0\longrightarrow\Lambda/(h)\longrightarrow Y\longrightarrow 8\mathbb Z_2\longrightarrow0.
+$$
+
+The compact Kummer cokernel is free of rank four over the 2-adic integers. Its augmentation quotient is the direct sum of a free rank-one lattice and a cyclic group of order eight. Since the fine kernel has finite cardinality, the characteristic ideal of the primitive Selmer dual is generated by $Uh$. The three leading ideals in the primitive cyclotomic coordinate therefore agree:
+
+$$
+(f_X'(0))=(F_E'(0))=
+\left(\frac{L'(E,1)}{\Omega_E\mathrm{Reg}_E}\right)=(8).
+$$
+
+The coordinate change to the usual logarithmic cyclotomic variable adds valuation two; removing the ordinary Euler factor subtracts valuation four. The resulting height-normalized valuation is one. Neither factor is absorbed into an unspecified unit.
+
+**Scope and evidence.** The classical and degree packages are protected. The new height and slope package has an exact standard-library arithmetic replay which passed; consult the linked pull request for protected admission. Equality of leading ideals and degrees does not identify the full distinguished cubic polynomial, so the full ordinary main conjecture for 4983 is not claimed. No uniform BSD theorem, actual Kato source adjudication, literature novelty or independent certification is asserted.
+
+
+## 36. Nonunit regulator corrections and base-only residual norm detection
+
+**Everyone.** The real and cyclotomic leading ideals need not agree. Two new rank-one examples, of conductors 1607 and 1439, have classical normalized quotient one but cyclotomic leading ideal generated by two. The difference is the canonical regulator correction, not an error in the coordinate or period normalization.
+
+**Educated layperson.** The first three examples could have suggested that the correction was always zero. The new examples demonstrate why that assumption would be false. They have different ordinary reduction groups and different height valuations, yet the same nonzero correction. A separate improvement eliminates the need to calculate in a larger number field whenever the strict residual localization test is injective: the global residual norm line is then determined exactly by the local tests at the base.
+
+**Technical.** The finite formal-height criterion of [CURVE-118–121](https://github.com/grandchallenge/MATHSOLVE/pull/1622) extends Section 35. For a suitable multiple $Q=2^kP$ with formal parameter valuation $m\ge3$, write $R=\log_2(-a/b)+a_1z/2$, using reduced rational coordinates as above. If the valuation of $R$ is strictly below $2m-2$, the exact canonical logarithmic height valuation is $1+v_2(R)-2k$. The omitted formal terms cannot affect this valuation. An odd multiplier to remove odd component factors does not change the formula. If the residue vanishes at the cutoff, no height conclusion is inferred.
+
+The 1607 curve is $y^2+xy=x^3-7x-8$ with primitive generator $(3,-2)$. Its reduction group has order four; the formal residue at eight times the generator proves height valuation minus one. Exact quadratic twist arithmetic and real bounds give classical quotient one. Certified descent proves vanishing of the 2-primary Tate-Shafarevich group. The algebraic and independent analytic degrees are both two, and their leading ideals are both generated by two.
+
+[CURVE-122–125](https://github.com/grandchallenge/MATHSOLVE/pull/1626) extends the test to the other ordinary type. The curve $y^2+xy=x^3+x^2+2x-1$ has conductor 1439 and primitive generator $(2,3)$. Its reduction group has order two. Exact doubling gives $(25/64,-191/512)$, with formal parameter of valuation three and truncated log sigma residue four modulo sixteen. This gives canonical height valuation one. In both new cases the actual correction
+
+$$
+\eta_{\mathrm{ord}}=2t-2+v_2(H_{\log}(P,P))
+$$
+
+is one. For 1439, the exact real bounds and the twist with discriminant minus seven force classical quotient one. Certified cubic-field and local Kummer arithmetic give vanishing 2-primary Tate-Shafarevich group. The exact modular-symbol leading coefficient is two modulo four, and the residual polynomial at real quotient degree four is $U^2+U^3$.
+
+There is also a new exact base-only test. If the strict residual fine group over the real tower is zero, Poitou–Tate identifies the global residual second Iwasawa cohomology with the entire local sum. Naturality of the augmentation sequences then identifies the image of the base global universal residual norms with the intersection of the actual local universal-norm conditions. Finite Tate duality identifies each local norm condition as the annihilator of the kernel of restriction to infinity. When residual torsion splits at two, these tests are precisely the Hilbert symbols against two on the three cubic branches. At odd-depth multiplicative primes the test is even ramified valuation. This includes decomposition delays via the induced local modules.
+
+For 1439 the certified square-class rows give a single global norm line whose connected ordinary projection has square class minus one. It is outside the cyclotomic torsion line generated by two. Thus the residual ordinary projection is primitive and the degree conservation law gives algebraic mu zero and lambda two. The same base-only calculation recovers the 1607 norm direction without its prior quartic-field witness. The hypothesis is essential: for 4983 the strict residual fine group is nonzero, and the intersection test gives only necessary conditions.
+
+**Scope and evidence.** The 1607 package is protected, and both exact arithmetic replays for the 1439 package passed. Consult the linked packages for their admission state. These are fixed-instance classical 2-primary equalities and cyclotomic leading-ideal comparisons under the named theorem dependencies. The exact integral fine kernel for 1439 is not determined, nor are the full characteristic polynomials, the actual source-normalized Kato transport factor, a uniform BSD theorem or independent certification.
+
+
+## 37. Intrinsic height precision and a correction of valuation three
+
+**Everyone.** A further rank-one curve, of conductor 431, has classical leading quotient one and cyclotomic leading ideal generated by eight. The regulator correction can therefore be substantially larger than in the two preceding examples. There is also a precise limit to what can be learned from the first-order formal height calculation. Doubling the rational point farther into the formal group does not, by itself, increase the relative precision of that calculation.
+
+**Educated layperson.** The preceding examples admitted a base-field test for a nonzero ordinary residual direction. The new curve has actual local points of order four. The base norm line survives globally, but its local projection belongs to the cyclotomic torsion line instead of detecting the free direction. The height valuation and leading ideal can nevertheless be determined. A separate higher-layer test is necessary to establish the full cyclotomic characteristic ideal.
+
+**Technical.** In the notation of Section 36, put $l=v_2(\log_E(P))$ and $\delta_{\mathrm{loc}}=l+t-1$. Choose a suitable formal multiple $Q=2^kuP$ with odd $u$ and formal parameter valuation $m=l+k\ge3$. For the first-order residue $R$ defined there, the logarithmic sigma tail and height quadraticity give the exact congruence in the rational 2-adic field
+
+$$
+2^{2t-1-2k}u^{-2}R
+\equiv-2^{2t-2}H_{\log}(P,P)
+\pmod {2^{2\delta_{\mathrm{loc}}-1}\mathbb Z_2}.
+$$
+
+The error ideal is independent of the depth of doubling. Thus the first-order detector determines the exact correction whenever its valuation is strictly below $2\delta_{\mathrm{loc}}-1$. If the residue is zero at that precision, it supplies only a lower bound on the correction, or allows zero height. This is a limit of the detector and not a bound on the actual regulator correction.
+
+The new curve in [CURVE-130–133](https://github.com/grandchallenge/MATHSOLVE/pull/1638) is
+
+$$
+E:y^2+xy=x^3-1,\qquad P=(1,0).
+$$
+
+Its minimal discriminant is minus 431. Exact rational Mellin and period bounds establish analytic rank one; the Heegner discriminant minus 31 has normalized twist value two, and the real quotient is forced to be one. Exact duplication and rational height bounds establish primitivity of the generator. At the dyadic place the cubic splits, but a nonzero rational 2-torsion point is divisible by two. The resulting actual local torsion group has order eight and is the direct product of cyclic groups of orders four and two. The half-point and the independent order-two point have even cubic valuation parities; the formal subgroup also has even parities. Keeping this actual local torsion, the certified cubic class group and Kummer rows prove that the 2-primary Tate-Shafarevich group vanishes. The classical 2-primary BSD equality follows.
+
+Strict residual joint detection holds. The exact base universal norm line projects to square class two in the ordinary quotient, which is the cyclotomic torsion line, so this test does not establish a nonzero free ordinary projection. Nevertheless the global free Iwasawa lattice and the augmentation comparison apply. The formal parameter of $4P$ has valuation six, and the truncated log sigma residue is 336 modulo 1024. This yields
+
+$$
+v_2(H_{\log}(P,P))=1,\qquad \eta_{\mathrm{ord}}=3.
+$$
+
+The independent primitive ordinary measure has mu invariant zero, distinguished degree six, and derivative eight modulo sixteen. The actual algebraic and analytic leading ideals are both generated by eight, while the real leading ideal is the unit ideal.
+
+**Full characteristic equality for the earlier five curves.** The intervening protected [CURVE-126–129](https://github.com/grandchallenge/MATHSOLVE/pull/1635) uses Kato's rational divisibility away from primes over two, not the excluded integral assertion at two. Independent equality of the integral Iwasawa degrees and zero mu invariants saturates that divisibility for 53a1, 61a1, 4983, 1607 and 1439. For 431, the same rational divisibility and exact leading coefficient would suffice for full equality if a higher-layer nonzero free ordinary projection were established. This last condition has not been verified.
+
+**Scope and evidence.** Both exact arithmetic certificates for conductor 431 passed; consult the linked package for its admission status. The exact integral fine kernel and algebraic Iwasawa degree of 431 are not claimed. No unboundedness result, uniform BSD theorem, historical source-packet verdict or independent certification is asserted.

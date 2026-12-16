@@ -15,52 +15,42 @@
     "programme_adoption_ref": "grandchallenge/gcl-standards:programme-adoption/MATH-PROGRAMME.yaml",
     "governing_issue": "grandchallenge/MATH-PROGRAMME#877"
   },
-  "phase": "Gate 7 composition candidate is materially assembled; durable resume state must be reconciled before exact-head replay and Gate 7A admission.",
-  "state": "IN_PROGRESS",
+  "phase": "Volume IV RC1 composition, durable admission and PDF-first Gate 8 delivery completed; independent mathematical review is separate and pending.",
+  "state": "TERMINAL",
   "identities": {
-    "protected_base_sha": "823265684d0057e74fca267ce6b51cf1c12d191b",
-    "candidate_head_sha": "0cfdb07cd3a63809f77653f4fd6095e032bd006f",
+    "protected_base_sha": "c742733fa68a45ced78652cd36b3fff678549a58",
+    "candidate_head_sha": "28880421d324516ca0fc401c3dfe04995c6532ef",
     "issue_number": 877,
-    "pr_number": null,
-    "branch": "docs/type-theory-vol-iv-full-composition-001",
+    "pr_number": 4354,
+    "branch": null,
     "workflow_runs": []
   },
   "terminal_condition": "The exact Volume IV RC passes the applicable Gate 7 composition checks and rendered inspection, its release evidence is recorded, the exact RC is admitted through Gate 7A protected controls and read back from protected state, and the Gate 8 reviewer-delivery surface is prepared without claiming independent review or publication authority.",
-  "permitted_next_actions": [
-    {
-      "id": "reconcile_gate7_resume_state",
-      "description": "Reconcile the candidate WORKSET_STATE.json to exact head 0cfdb07cd3a63809f77653f4fd6095e032bd006f and the actual Gate 7 position, then record exact replay as the deterministic next action without changing mathematical or publication claims."
-    }
-  ],
-  "next_action": {
-    "id": "reconcile_gate7_resume_state",
-    "description": "Reconcile the stale Volume IV workset resume record at the exact candidate head before the final Gate 7 replay.",
-    "evidence_targets": [
-      "grandchallenge/MATH-PROGRAMME#877",
-      "branch docs/type-theory-vol-iv-full-composition-001 head 0cfdb07cd3a63809f77653f4fd6095e032bd006f",
-      "monographs/type-theory/volume-iv-protocol/WORKSET_STATE.json",
-      "docs/monographs/type-theory-series/QUALITY_GATES.md"
-    ]
-  },
+  "permitted_next_actions": [],
+  "next_action": null,
   "external_evidence": {
     "waiting": false,
     "objects": []
   },
   "blocking_boundary": null,
   "last_transition": {
-    "action": "classify TYPE-THEORY-VOL-IV-001 as a long-horizon governed workset requiring durable continuity",
-    "result": "The workset is now bound to exact branch head 0cfdb07cd3a63809f77653f4fd6095e032bd006f with a deterministic resume action. No Gate 7, Gate 7A, Gate 8, certification, or publication claim is created by this checkpoint.",
+    "action": "Rebind stale composition checkpoint to protected reviewer delivery",
+    "result": "Terminal condition satisfied. Historical RC identity preserved. No Gate 8 qualification, certification or publication authority.",
     "evidence_refs": [
-      "grandchallenge/MATH-PROGRAMME#877",
-      "docs/type-theory-vol-iv-full-composition-001@0cfdb07cd3a63809f77653f4fd6095e032bd006f",
-      "docs/governance/EXECUTION_RECOVERY_OPERATING_GUIDE.md"
+      "https://github.com/grandchallenge/MATH-PROGRAMME/pull/896",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/issues/877#issuecomment-5577503947",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4354",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/49421770470",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/blob/b06e1e30810a2268e7ad9665b2dc79fd8aa570ee/monographs/type-theory/volume-iv-protocol/reviews/RC1/README.md",
+      "Protected reviewer merge b06e1e30810a2268e7ad9665b2dc79fd8aa570ee; candidate 28880421d324516ca0fc401c3dfe04995c6532ef; exact reviewer tree ff1f59831281d7ba61912e82096cbee59d126b95 unchanged at c742733fa68a45ced78652cd36b3fff678549a58.",
+      "All 12 delivery blobs verified; bundle SHA256 cf598c76ec752d466728e27fd8f0760887a6075f90960ecd3ec95674b562030e; manifest SHA256 0f491e3dcaf46be7a6f119bbe14bd7d61ec218708201ebcd375e517c0fd16797."
     ]
   },
   "freshness": {
     "required_before_transition": true,
     "verification_command": "python ci/validate_bounded_operation_continuity.py --verify-live governance/bounded_operation_checkpoints/TYPE-THEORY-VOL-IV-001.json",
     "on_mismatch": "REBIND_BEFORE_MUTATION",
-    "observed_at": "2026-09-07T14:15:00Z"
+    "observed_at": "2026-12-15T07:21:00Z"
   },
   "resume": {
     "fresh_session_safe": true,
@@ -71,11 +61,20 @@
       "docs/monographs/type-theory-series/QUALITY_GATES.md",
       "monographs/type-theory/volume-iv-protocol/WORKSET_STATE.json",
       "docs/governance/EXECUTION_RECOVERY_OPERATING_GUIDE.md",
-      "AGENTS.md"
+      "AGENTS.md",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/blob/b06e1e30810a2268e7ad9665b2dc79fd8aa570ee/monographs/type-theory/volume-iv-protocol/reviews/RC1/README.md"
     ],
-    "instructions": "Run the recorded live verification command before mutation. Continue from the exact branch head and issue state, not from chat history. First reconcile the stale workset resume record. Thereafter update this checkpoint whenever the candidate head, phase, external-evidence state, next action, or a genuine blocking boundary changes. Do not infer Gate 7 completion, durable admission, independent review, certification, or publication authority from this checkpoint."
+    "instructions": "This composition/delivery operation is terminal. Do not reopen the deleted composition branch. Independent mathematical review under #877 is separate; use the protected reviewer landing page and exact admitted source, not this checkpoint as authority."
   },
-  "terminal_evidence": [],
+  "terminal_evidence": [
+    "https://github.com/grandchallenge/MATH-PROGRAMME/pull/896",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/issues/877#issuecomment-5577503947",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4354",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/49421770470",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/blob/b06e1e30810a2268e7ad9665b2dc79fd8aa570ee/monographs/type-theory/volume-iv-protocol/reviews/RC1/README.md",
+    "Protected reviewer merge b06e1e30810a2268e7ad9665b2dc79fd8aa570ee; candidate 28880421d324516ca0fc401c3dfe04995c6532ef; exact reviewer tree ff1f59831281d7ba61912e82096cbee59d126b95 unchanged at c742733fa68a45ced78652cd36b3fff678549a58.",
+    "All 12 delivery blobs verified; bundle SHA256 cf598c76ec752d466728e27fd8f0760887a6075f90960ecd3ec95674b562030e; manifest SHA256 0f491e3dcaf46be7a6f119bbe14bd7d61ec218708201ebcd375e517c0fd16797."
+  ],
   "claim_boundaries": {
     "mathematical_claim_authorized": false,
     "certification_claim_authorized": false,

@@ -105,3 +105,7 @@ Active estate migration comes first. Historical material is migrated when touche
 ## Authority boundary
 
 This contract changes research-state, documentation, and consistency governance only. It grants no mathematical, certification, publication, source-semantic, security, release, or protected-bypass authority.
+
+## Shared editorial frontier
+
+The homepage, Current Work, Results and dispatch digest render the same protected editorial record, [public research frontier](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/docs/assets/public_research_frontier.json). Each row has a review date (shared by the edition), exact source identities, an evidence link and a nonclaim. The build computes deterministic content digests over the declared source paths, including matching new successors. A changed source displays an explicit freshness notice and logs the campaign identifier; it does not automatically rewrite mathematics or block unrelated publication. Update the affected row and source digest after checking the new material. The source selection is bounded and is not an assertion of exhaustive live-tracker coverage.

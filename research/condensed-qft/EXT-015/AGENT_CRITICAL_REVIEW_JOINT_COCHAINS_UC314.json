@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "work_class": "substantive",
+  "effects": [
+    "material_result"
+  ],
+  "reviewer_system_id": "Codex",
+  "logical_pass_id": "REACH-UC313-REFEREE-01",
+  "role": "Referee",
+  "mode": "non_authoring_read_only",
+  "subject": {
+    "repository": "grandchallenge/MATH-PROGRAMME",
+    "commit": "b2f2e0779cefa9c208ab3b593cdbc852607f1b36",
+    "tree": "e63cbf394e98cbe73c78008dd3b9e98ca88bd971",
+    "base_commit": "54454d8220eac14268293ed21098035dbca32b10",
+    "dependency_closure_sha256": "54148745eddff22c1bc9eb13ced315bc48a075cc7b5b83fc77353511f0d25dfa",
+    "material_evidence_sha256": "e319068db98d272d09f5028a1fcdfa8f344059affc81a72fbe7852875226f73e"
+  },
+  "criteria": [
+    "Verify frozen subject and material bindings",
+    "Check the full underived liquid tensor factorization and local rapid lift",
+    "Test earlier real admission, cone estimates and scalar stage bounds",
+    "Challenge recurrence, rapidness and the quantum boundary",
+    "Verify the finite recurrent lift on the profinite coefficient axis"
+  ],
+  "finding": "approved",
+  "evidence": [
+    "Verified sole proof blob cf380ec648fc86a668f20d864fe40c0aa7c4e184, 30 repository bindings at both commits, 20 mathematical rows and both cross-repository staffing bindings.",
+    "UC313 lines 30–36 use UC301 §1 and 126.6 to bound physical order across regulator derivatives. Right exactness and sheafification in UC105 §2 give factorization through L. Singleton evaluation supplies the actual local representative and rapid comparison.",
+    "Lines 65–86 satisfy the evaluated-jet convention of 138 §5. The fixed cone excludes partition conormals, negative order k absorbs the frequency loss, and off-cone decay absorbs each prescribed derivative. Separated patches keep tangential derivatives at one scalar weight under 105 §8.",
+    "Lines 90–109 permit choosing a recurrent h after fixing s, k and A. A decay power exceeding h(t−k) controls the fixed rapid jet. Order k+1 suffices on escaping powers. Joint rapidness of the two affine moments admits the UC310 §2 primitive.",
+    "Lines 111–123 give a continuous scalar plot in one moderate stage and a stationary full-cone H^-1 plot. Each fixed parameter jet is uniformly rapid on the coefficient plot. Finite clopen quotient q-masses are bounded by the sum of 2^(-mq) for any 0<q<p. By 091 §2, 096 §2 and 099 §2 the weighted product in the complete prequotient stage computes the image by naturality."
+  ],
+  "unresolved_obligations": [],
+  "reserved_authority_ref": null,
+  "authority_claims": {
+    "human_authorized": false,
+    "mathcert_certified": false
+  }
+}

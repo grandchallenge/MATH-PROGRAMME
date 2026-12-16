@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "review_target": {
+    "source_archive_sha256": "48e2d1f32b1cbf8349ddd3a0f5a807781c6e75b50a411fba8a8f8f038302508e",
+    "protected_admission_commit": "f9a017327a7df5b34e110fa00ce5e21e33742cd0",
+    "protected_admission_release_tree_sha": "7247ac97fe85ff4eff17daf8e76a7b648e63dffd",
+    "built_source_commit": "9e7d817daf388e020ceb2b4d83bb7543d8c57f12",
+    "tracking_issue": 877
+  },
+  "primary_review_surface": "assets/01_PROTOCOL_RC1.pdf",
+  "tex_compilation_required_for_gate8": false,
+  "rendering_provenance": {
+    "classification": "EXACT_SOURCE_RECOVERED_REVIEWER_RENDERINGS",
+    "historical_pdf_byte_identity_claimed": false,
+    "workflow_run_id": 49421770470,
+    "workflow_head_sha": "c3f1cbb703647fd555395bf3f9c59ae8235182ca",
+    "artifact_id": 16823848061,
+    "artifact_sha256": "0faf4334ca43b7da3430f09ea54cbff984432977a73c3951695ded2a6da156f7",
+    "rebuilt_source_zip_sha256": "3e8aa9e24a8954fcb4ddc7c5cbbf2c71486e6b99652800d1a73755158fdb30dd",
+    "source_member_comparison": {
+      "member_count": 104,
+      "byte_content_equal": true
+    },
+    "preflight": {
+      "canonical_rc_validator": "PASS",
+      "laboratories": 14,
+      "fatal_diagnostics": "PASS",
+      "references_citations": "PASS",
+      "duplicate_labels": "PASS",
+      "missing_glyphs": "PASS",
+      "overfull_boxes": "PASS",
+      "index_entries": 58,
+      "rendered_pages": 121,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_INSPECTION",
+      "layout_warning_lines": 25
+    }
+  },
+  "reviewer_bundle": {
+    "path": "assets/GCL_Type_Theory_Volume_IV_PROTOCOL_RC1_Reviewer_Bundle.zip",
+    "size_bytes": 542900,
+    "sha256": "cf598c76ec752d466728e27fd8f0760887a6075f90960ecd3ec95674b562030e"
+  },
+  "assets": [
+    {
+      "path": "assets/01_PROTOCOL_RC1.pdf",
+      "size_bytes": 290941,
+      "sha256": "5d179b7f854ea2b7cab1cef1e56a788bd25c17792991edaa3f61c2362170871e",
+      "pages": 77
+    },
+    {
+      "path": "assets/02_SOLUTIONS_COMPANION_RC1.pdf",
+      "size_bytes": 87579,
+      "sha256": "3f2a5c9da0705be980149fbcc4cc497d55fe2017a884c3e19e6b20a8a5c8cfdd",
+      "pages": 34
+    },
+    {
+      "path": "assets/03_PLATE_FOLIO_RC1.pdf",
+      "size_bytes": 65995,
+      "sha256": "1a5ad584e63606211e0635e138c9256e50203584659af4cd31257ff658cf147c",
+      "pages": 10
+    },
+    {
+      "path": "assets/04_PROTOCOL_RC1_Source.zip",
+      "size_bytes": 123466,
+      "sha256": "48e2d1f32b1cbf8349ddd3a0f5a807781c6e75b50a411fba8a8f8f038302508e"
+    }
+  ],
+  "documents": [
+    {
+      "path": "README.md",
+      "size_bytes": 1362,
+      "sha256": "df2b3b94072ae9153b9bfcddb2408cac34d685ff668ac84035ee840f11b79280"
+    },
+    {
+      "path": "REVIEWER_START_HERE.md",
+      "size_bytes": 2004,
+      "sha256": "ff92fd6fff961d36399aa7bd01a322e69c0363d848d64f792da3d19cdb4cc6ce"
+    },
+    {
+      "path": "GATE8_REVIEW_PACKET.md",
+      "size_bytes": 3388,
+      "sha256": "111a1da7d1c5b4b56edb4e0703c4e1753159440f78f52fb85d8674c2483f34ab"
+    },
+    {
+      "path": "THEOREM_REVIEW_MATRIX.json",
+      "size_bytes": 11785,
+      "sha256": "c83be45e1a63d0af175133ec956c5977dce56a407c22ca42cc6016a209647aa2"
+    },
+    {
+      "path": "REVIEW_RECORD_TEMPLATE.yaml",
+      "size_bytes": 2999,
+      "sha256": "4af4dd3b8148e258d4f18910830058f412bfe858b0e231970c2080dabe9ec9b5"
+    },
+    {
+      "path": "BUILD.md",
+      "size_bytes": 1098,
+      "sha256": "2433c783b3773ec6ed2a1299b4a875d01ded59a8b21c36981fc5ad19a5ae12b9"
+    }
+  ],
+  "boundary": {
+    "independent_review": "PENDING_EXTERNAL_MATHEMATICAL_REVIEW",
+    "gate8_qualification_claimed": false,
+    "publication_authority": "NOT_GRANTED"
+  }
+}

@@ -899,3 +899,962 @@ def neutral_component_path_oracle(A,holes=(),width=2,size=6):
     assert lhs<=size*A**(4*width)*path_energy
     assert raw<=2*(1+A**8)*physical
     return steps,lhs,path_energy,physical
+
+
+def collective_charge_oracle(A, cutoff):
+    """Exact 2x2 physical block: support/sign factorization and path descent.
+
+    The frozen exterior is neutral, with h=1. This is a finite fixture
+    for the identities and comparisons, not a thermodynamic experiment.
+    """
+    from collections import defaultdict
+    from itertools import combinations
+
+    if type(cutoff) is not int or cutoff < 1:
+        raise ValueError("positive component cutoff required")
+    sites, states, pi, rates = finite_conditional_block(
+        A, 2, 4, lambda r,c,l: int(l == 0))
+    edges = [(i,j) for i,j in combinations(range(4),2)
+             if sum(abs(a-b) for a,b in zip(divmod(i,2),divmod(j,2))) == 1]
+
+    def components(S):
+        rem = set(S)
+        result = []
+        while rem:
+            C = {min(rem)}
+            rem -= C
+            while True:
+                grow = {j for i in C for j in rem
+                        if (min(i,j),max(i,j)) in edges}
+                if not grow:
+                    break
+                C |= grow
+                rem -= grow
+            result.append(tuple(sorted(C)))
+        return tuple(result)
+
+    def fields(x):
+        u = [(x >> (2*i)) & 1 for i in range(4)]
+        v = [(x >> (2*i+1)) & 1 for i in range(4)]
+        return tuple(a+b-1 for a,b in zip(u,v)), tuple(a-b for a,b in zip(u,v))
+
+    q, h, S, Cs, B, H = {}, {}, {}, {}, {}, {}
+    pS, pq, ph = defaultdict(F), defaultdict(F), defaultdict(F)
+    qsets = defaultdict(set)
+    for x in states:
+        q[x],h[x] = fields(x)
+        assert sum(q[x]) == 0
+        S[x] = tuple(i for i in range(4) if q[x][i])
+        Cs[x] = components(S[x])
+        B[x] = (S[x],tuple(sum(q[x][i] for i in C) for C in Cs[x]),
+                tuple(tuple(q[x][i] for i in C) for C in Cs[x]
+                      if len(C) > cutoff))
+        H[x] = (B[x], h[x])
+        pS[S[x]] += pi[x]
+        pq[(S[x],q[x])] += pi[x]
+        ph[(S[x],h[x])] += pi[x]
+        qsets[S[x]].add(q[x])
+    for x in states:
+        assert pi[x]*pS[S[x]] == pq[(S[x],q[x])]*ph[(S[x],h[x])]
+
+    # All f values and conditional means are exact rationals.
+    f = {x:F(sum((i+1)*q[x][i] for i in range(4))
+             +sum((i+j+1)*(q[x][i]*q[x][j]+q[x][i]*h[x][j])
+                  for i,j in combinations(range(4),2))) for x in states}
+    def project(values, keys):
+        mass, weighted = defaultdict(F), defaultdict(F)
+        for x in states:
+            mass[keys[x]] += pi[x]
+            weighted[keys[x]] += pi[x]*values[x]
+        return {x:weighted[keys[x]]/mass[keys[x]] for x in states}
+    fH, fB, fq = project(f,H), project(f,B), project(f,q)
+    assert project(fH,q) == fB == project(fq,H)
+    var = sum(pi[x]*(f[x]-fH[x])**2 for x in states)
+    joint = sum(pi[x]*(f[x]-fB[x])**2 for x in states)
+    neutral = sum(pi[x]*(f[x]-fq[x])**2 for x in states)
+    assert joint <= neutral+var
+
+    J = F(0)
+    seen = set()
+    for x in states:
+        for i,j in edges:
+            if q[x][i]*q[x][j] != -1:
+                continue
+            C = next(C for C in Cs[x] if i in C)
+            assert j in C
+            if len(C) > cutoff:
+                continue
+            mid = x ^ (1 << (2*i)) ^ (1 << (2*j))
+            end = mid ^ (1 << (2*i+1)) ^ (1 << (2*j+1))
+            assert (x,mid) in rates and (mid,end) in rates
+            assert rates[x,mid] >= F(1,1+A**6)
+            assert rates[mid,end] >= F(1,1+A**6)
+            assert pi[x] <= A**6*pi[mid]
+            assert q[mid][i] == q[mid][j] == 0
+            assert q[end][i] == q[x][j] and q[end][j] == q[x][i]
+            assert H[end] == H[x]
+            assert (i,j,mid) not in seen
+            seen.add((i,j,mid))
+            J += pi[x]*(f[x]-f[end])**2
+    physical = sum(pi[x]*c*(f[x]-f[y])**2
+                   for (x,y),c in rates.items())/2
+    assert J <= 4*A**6*(1+A**6)*physical
+    assert var <= 2*cutoff**4*A**(4*cutoff)*J
+
+    # Each canonical pair orbit is the feasible weighted balance slice,
+    # not the full cube of component labels. Check all subsets.
+    valid, forbidden, locked = 0, 0, 0
+    for support, signs in qsets.items():
+        for u in signs:
+            for v in signs:
+                D = tuple(i for i in support if u[i] != v[i])
+                ds = components(D)
+                imbalances = tuple(sum(u[i] for i in C) for C in ds)
+                assert sum(imbalances) == 0
+                for mask in range(1 << len(ds)):
+                    flips = {i for j,C in enumerate(ds) if mask >> j & 1 for i in C}
+                    a = tuple(v[i] if i in flips else u[i] for i in range(4))
+                    b = tuple(u[i] if i in flips else v[i] for i in range(4))
+                    balance = sum((-1 if mask >> j & 1 else 1)*p
+                                  for j,p in enumerate(imbalances))
+                    assert sum(a) == balance and sum(b) == -balance
+                    if balance == 0:
+                        assert a in signs and b in signs
+                        assert pq[(support,u)]*pq[(support,v)] == pq[(support,a)]*pq[(support,b)]
+                        valid += 1
+                    else:
+                        assert a not in signs and b not in signs
+                        forbidden += 1
+                if len(ds) == 2 and all(len(C) == 1 for C in ds):
+                    assert abs(imbalances[0]) == abs(imbalances[1]) == 1
+                    locked += 1
+    return len(states),len(seen),var,J,physical,valid,forbidden,locked
+
+
+def binary_relay(word):
+    """Geometry-fixed, oriented 1-to-0 endpoint relay.
+
+    Return (p,r,j,before,after) for every actual adjacent exchange.
+    """
+    word=tuple(word)
+    if len(word)<2 or any(x not in (0,1) for x in word) or word[0]!=1 or word[-1]!=0:
+        raise ValueError("oriented opposite binary endpoints required")
+    x=list(word);p=0;steps=[]
+    for r in range(1,len(word)):
+        if word[r]:continue
+        for j in range(r-1,p-1,-1):
+            before=tuple(x)
+            assert (x[j],x[j+1])==(1,0)
+            x[j],x[j+1]=x[j+1],x[j]
+            steps.append((p,r,j,before,tuple(x)))
+        p=r
+    return steps
+
+
+def binary_relay_oracle(max_length=10):
+    """Exhaustive reconstruction, distortion, and run-dependent congestion."""
+    from itertools import product
+    count=0;maximum=0
+    for length in range(1,max_length+1):
+        seen=set()
+        for middle in product((0,1),repeat=length-1):
+            word=(1,)+middle+(0,)
+            steps=binary_relay(word)
+            assert len(steps)==length
+            assert sorted(step[2] for step in steps)==list(range(length))
+            assert steps[-1][-1]==(0,)+middle+(1,)
+            run=max(r-p for p,r,_,_,_ in steps)
+            for p,r,j,before,after in steps:
+                diff=({0,p} if p else set()) ^ ({r,j+1} if r!=j+1 else set())
+                assert tuple(x ^ (i in diff) for i,x in enumerate(before))==word
+                assert r-p<=run and p<=j<r
+                key=(p,r,j,before)
+                assert key not in seen
+                seen.add(key)
+                maximum=max(maximum,sum(a!=b for a,b in zip(word,before)),
+                            sum(a!=b for a,b in zip(word,after)))
+            count+=1
+    return count,maximum
+
+
+def distant_charge_relay_oracle(A,cells=(0,1,3)):
+    """Exact finite physical path comparison on opposite corners of 2x2.
+
+    Two layers, fixed halo, actual conservative heat-bath rates.
+    """
+    sites,states,pi,rates=finite_conditional_block(A,2,4,lambda r,c,l:(r+c+l)%2)
+    if len(cells)<2 or len(set(cells))!=len(cells) or any(i not in range(4) for i in cells) or any(sum(abs(a-b) for a,b in zip(divmod(i,2),divmod(j,2)))!=1 for i,j in zip(cells,cells[1:])):
+        raise ValueError("simple physical cell path required")
+    def flip_edge(x,i,j,layer):
+        return x ^ (1<<(2*i+layer)) ^ (1<<(2*j+layer))
+    def word(x,path,layer):
+        return tuple((x>>(2*i+layer))&1 for i in path)
+    def f(x):
+        return F(sum((i+1)*((x>>i)&1) for i in range(8))**2)
+    lhs=F(0);checked=0;seen=set();maxbits=0
+    l=len(cells)-1
+    for initial in states:
+        a,b=cells[0],cells[-1]
+        qa=sum((initial>>(2*a+k))&1 for k in (0,1))-1
+        qb=sum((initial>>(2*b+k))&1 for k in (0,1))-1
+        if qa*qb!=-1:continue
+        path=cells if qa==1 else cells[::-1]
+        x=initial
+        for layer in (0,1):
+            steps=binary_relay(word(initial,path,layer))
+            for p,r,j,before,after in steps:
+                assert word(x,path,layer)==before
+                key=(layer,path,p,r,j,x)
+                assert key not in seen
+                seen.add(key)
+                y=flip_edge(x,path[j],path[j+1],layer)
+                assert (x,y) in rates and rates[x,y]>=F(1,1+A**6)
+                assert pi[initial]<=A**24*pi[x]
+                assert word(y,path,layer)==after
+                maxbits=max(maxbits,(initial^x).bit_count(),(initial^y).bit_count())
+                x=y;checked+=1
+        expected=initial ^ (3<<(2*a)) ^ (3<<(2*b))
+        assert x==expected
+        lhs+=pi[initial]*(f(x)-f(initial))**2
+    bonds={frozenset((2*i+s,2*j+s)) for i,j in zip(cells,cells[1:]) for s in (0,1)}
+    rhs=F(0)
+    for (x,y),rate in rates.items():
+        changed=frozenset(i for i in range(8) if (x^y)>>i&1)
+        if changed in bonds:rhs+=pi[x]*rate*(f(x)-f(y))**2
+    assert lhs<=4*l*(l+1)**2*A**24*(1+A**6)*rhs
+    return checked,maxbits,lhs,rhs
+
+
+def binary_slice_oracle(max_sites=8):
+    """Check the elementary slice comparison on basis and mixed functions."""
+    from itertools import combinations
+    count=0
+    for m in range(1,max_sites+1):
+        for k in range(m+1):
+            states=[sum(1<<i for i in c) for c in combinations(range(m),k)]
+            for f in (lambda x:F(x),lambda x:F((x*x+3*x)%17)):
+                mean=sum(f(x) for x in states)/len(states)
+                var=sum((f(x)-mean)**2 for x in states)/len(states)
+                energy=F(0)
+                for x in states:
+                    for i,j in combinations(range(m),2):
+                        if ((x>>i)^(x>>j))&1:
+                            y=x^(1<<i)^(1<<j)
+                            energy+=(f(x)-f(y))**2
+                assert var<=energy/(m*len(states))
+                count+=1
+    return count
+
+
+def weighted_slice_coupling_oracle(weights):
+    """Exact adjacent-state coupling and gap certificate for all slices."""
+    from itertools import combinations
+    from collections import defaultdict
+    weights=tuple(F(w) for w in weights)
+    N=len(weights)
+    if N<2 or min(weights)<=0:raise ValueError("positive weights required")
+    pairs=list(combinations(range(N),2))
+    r=min(weights)/(min(weights)+max(weights))
+    checks=0;gap=None
+    def exchange(x,i,j):
+        return x^((1<<i)|(1<<j)) if ((x>>i)^(x>>j))&1 else x
+    def prob(x,i,j):
+        if x>>i&1 and not x>>j&1:return weights[j]/(weights[i]+weights[j])
+        if x>>j&1 and not x>>i&1:return weights[i]/(weights[i]+weights[j])
+        return F(0)
+    for k in range(1,N):
+        states=[sum(1<<i for i in c) for c in combinations(range(N),k)]
+        for x in states:
+            for a,b in pairs:
+                y=exchange(x,a,b)
+                if x==y:continue
+                def perm(i):return b if i==a else a if i==b else i
+                mx,my=defaultdict(F),defaultdict(F)
+                coalesce=F(0)
+                for i,j in pairs:
+                    u,v=exchange(x,i,j),exchange(y,perm(i),perm(j))
+                    p,q=prob(x,i,j),prob(y,perm(i),perm(j))
+                    if (i,j)==(a,b):
+                        outcomes=[(x,x,1-p),(y,y,p)]
+                    else:
+                        both=min(p,q)
+                        outcomes=[(u,v,both),(u,y,p-both),
+                                  (x,v,q-both),(x,y,1-max(p,q))]
+                    for s,t,mass in outcomes:
+                        if not mass:continue
+                        assert mass>0 and (s^t).bit_count()<=2
+                        mx[s]+=mass;my[t]+=mass
+                        if s==t:coalesce+=mass
+                for start,marg in ((x,mx),(y,my)):
+                    expected=defaultdict(F)
+                    for i,j in pairs:
+                        p=prob(start,i,j)
+                        expected[exchange(start,i,j)]+=p
+                        expected[start]+=1-p
+                    assert marg==expected
+                assert coalesce>=1+(N-2)*r>=N*r
+                gap=coalesce if gap is None else min(gap,coalesce)
+                checks+=1
+    return checks,gap
+
+
+def checkerboard_reservoir_oracle(A):
+    """Exact frozen 2x2 bilayer, all free-bit transpositions and split flux."""
+    from collections import defaultdict
+    from itertools import combinations
+    sites,states,pi,rates=finite_conditional_block(A,2,4,lambda r,c,l:(r+c+l)%2)
+    free=(0,1,6,7)  # both physical bits on opposite corners
+    frozen_mask=sum(1<<i for i in (2,3,4,5))
+    groups=defaultdict(list)
+    def f(x):return F(sum((i+1)*((x>>i)&1) for i in range(8))**2)
+    def swap(x,i,j):
+        return x^((1<<i)|(1<<j)) if ((x>>i)^(x>>j))&1 else x
+    for x in states:groups[x&frozen_mask].append(x)
+    steps=0;maxbits=0;support_changes=0;seen=set()
+    def support(x):
+        return tuple(((x>>(2*i))&1)+((x>>(2*i+1))&1)!=1 for i in range(4))
+    for i,j in combinations(free,2):
+        for initial in states:
+            end=swap(initial,i,j)
+            if initial==end:continue
+            a,layer=divmod(i,2);b,other=divmod(j,2)
+            x=initial
+            def physical_swap(u,v,tag):
+                nonlocal x,steps,maxbits
+                y=swap(x,u,v)
+                if x==y:return
+                assert (x,y) in rates and rates[x,y]>=F(1,1+A**8)
+                assert pi[initial]<=A**24*pi[x]
+                key=(i,j,tag,x)
+                assert key not in seen
+                seen.add(key)
+                maxbits=max(maxbits,(initial^x).bit_count(),(initial^y).bit_count())
+                x=y;steps+=1
+            if a==b:
+                physical_swap(i,j,"rung")
+            else:
+                if layer!=other:physical_swap(2*b,2*b+1,"prefix")
+                path=(a,1,b)
+                if not (x>>(2*a+layer))&1:path=path[::-1]
+                word=tuple((x>>(2*v+layer))&1 for v in path)
+                base=x
+                for p,r,t,before,after in binary_relay(word):
+                    assert tuple((x>>(2*v+layer))&1 for v in path)==before
+                    diff=({0,p} if p else set())^({r,t+1} if r!=t+1 else set())
+                    restored=x
+                    for d in diff:restored^=1<<(2*path[d]+layer)
+                    assert restored==base
+                    assert (swap(restored,2*b,2*b+1) if layer!=other else restored)==initial
+                    physical_swap(2*path[t]+layer,2*path[t+1]+layer,(path,p,r,t))
+                if layer!=other:physical_swap(2*b,2*b+1,"suffix")
+            assert x==end
+            support_changes+=support(initial)!=support(end)
+    split_edges=0;nonconstant=0
+    for frozen,group in groups.items():
+        w=[]
+        for i in free:
+            rr,cc,l=sites[i];n1=0
+            for r,c in ((rr-1,cc),(rr+1,cc),(rr,cc-1),(rr,cc+1)):
+                if 0<=r<2 and 0<=c<2:
+                    n1+=(frozen>>(2*(2*r+c)+l))&1
+                else:n1+=(r+c+l)%2
+            w.append(F(A)**(2*n1-4))
+        mass=sum(pi[x] for x in group);mu={x:pi[x]/mass for x in group}
+        def wt(x):
+            out=F(1)
+            for i,v in zip(free,w):
+                if x>>i&1:out*=v
+            return out
+        norm=sum(wt(x) for x in group)
+        assert all(mu[x]==wt(x)/norm for x in group)
+        k=(group[0]&sum(1<<i for i in free)).bit_count()
+        mean=sum(mu[x]*f(x) for x in group)
+        var=sum(mu[x]*(f(x)-mean)**2 for x in group)
+        raw=F(0);flux=defaultdict(F);split=defaultdict(F);coeff=defaultdict(F)
+        for x in group:
+            j=(x&3).bit_count()
+            split[j]+=mu[x];coeff[j]+=wt(x)
+            for p,q in combinations(range(4),2):
+                y=swap(x,free[p],free[q])
+                if y==x:continue
+                raw+=mu[x]*(f(x)-f(y))**2
+                prob=w[q]/(w[p]+w[q]) if x>>free[p]&1 else w[p]/(w[p]+w[q])
+                jp=(y&3).bit_count()
+                if j!=jp:flux[j,jp]+=mu[x]*prob
+        assert var<=raw*F(1+A**8,8)
+        if var:nonconstant+=1
+        for j in sorted(split):
+            if j+1 not in split:continue
+            assert flux[j,j+1]==flux[j+1,j]>0
+            u=flux[j,j+1]/split[j];d=flux[j+1,j]/split[j+1]
+            assert u/d==coeff[j+1]/coeff[j]
+            assert u>=F((k-j)*(2-j),1+A**8)
+            assert d>=F((j+1)*(2-(k-j-1)),1+A**8)
+            split_edges+=1
+    return len(groups),nonconstant,steps,maxbits,support_changes,split_edges
+
+
+def physical_force_flow_oracle(A):
+    """Exact finite physical force and conditional Poisson-flow descent.
+
+    The 70-state frozen bilayer is an algebraic fixture, not a macroscopic
+    transport measurement. The density is left unnormalized so all
+    calculations, including the flow energy, remain rational.
+    """
+    from collections import defaultdict
+    from itertools import combinations
+    sites,states,pi,rates=finite_conditional_block(A,2,4,lambda r,c,l:(r+c+l)%2)
+    free=(0,1,6,7)
+    frozen_mask=sum(1<<i for i in (2,3,4,5))
+    groups=defaultdict(list)
+    def swap(x,i,j):
+        return x^((1<<i)|(1<<j)) if ((x>>i)^(x>>j))&1 else x
+    def density(x):
+        return F(sum((1 if c==0 else -1)*((x>>i)&1)
+                     for i,(r,c,l) in enumerate(sites)))
+    def solve(matrix, rhs):
+        n=len(rhs);a=[list(row)+[v] for row,v in zip(matrix,rhs)]
+        for i in range(n):
+            pivot=next(j for j in range(i,n) if a[j][i])
+            a[i],a[pivot]=a[pivot],a[i]
+            d=a[i][i];a[i]=[v/d for v in a[i]]
+            for j in range(n):
+                if i==j or not a[j][i]:continue
+                d=a[j][i];a[j]=[v-d*w for v,w in zip(a[j],a[i])]
+        return [row[-1] for row in a]
+    for x in states:groups[x&frozen_mask].append(x)
+    U={};phi={};flow=defaultdict(F);grad_checks=0
+    max_gradient=F(0);maxbits=0;steps=0
+    for group in groups.values():
+        mass=sum(pi[x] for x in group)
+        mu={x:pi[x]/mass for x in group}
+        mean=sum(mu[x]*density(x) for x in group)
+        U.update({x:density(x)-mean for x in group})
+        if len(group)==1:
+            phi[group[0]]=F(0);continue
+        idx={x:i for i,x in enumerate(group)}
+        m=len(group);matrix=[[F(0) for _ in group] for _ in group]
+        comp={}
+        for x in group:
+            for i,j in combinations(free,2):
+                y=swap(x,i,j)
+                if x==y:continue
+                p=pi[y]/(pi[x]+pi[y]);comp[x,i,j]=p
+                matrix[idx[x]][idx[x]]+=p
+                matrix[idx[x]][idx[y]]-=p
+        rhs=[U[x] for x in group]
+        matrix[-1]=[mu[x] for x in group];rhs[-1]=F(0)
+        values=solve(matrix,rhs)
+        phi.update(zip(group,values))
+        assert sum(mu[x]*phi[x] for x in group)==0
+        for x in group:
+            assert U[x]==sum(p*(phi[x]-phi[swap(x,i,j)])
+                             for (u,i,j),p in comp.items() if u==x)
+        # The adjacent difference of the unnormalized density is <= 2.
+        bound=F(2*(1+A**8),len(free))
+        for (initial,i,j),p in comp.items():
+            end=swap(initial,i,j)
+            grad=phi[end]-phi[initial]
+            assert abs(grad)<=bound
+            max_gradient=max(max_gradient,abs(grad));grad_checks+=1
+            coefficient=pi[initial]*p*grad/2
+            a,layer=divmod(i,2);b,other=divmod(j,2);x=initial
+            def step(u,v):
+                nonlocal x,steps,maxbits
+                y=swap(x,u,v)
+                if x==y:return
+                assert (x,y) in rates
+                flow[x,y]+=coefficient
+                maxbits=max(maxbits,(initial^x).bit_count(),(initial^y).bit_count())
+                assert pi[initial]<=A**24*pi[x]
+                x=y;steps+=1
+            if a==b:
+                step(i,j)
+            else:
+                if layer!=other:step(2*b,2*b+1)
+                path=(a,1,b)
+                if not (x>>(2*a+layer))&1:path=path[::-1]
+                word=tuple((x>>(2*v+layer))&1 for v in path)
+                for _,_,t,before,after in binary_relay(word):
+                    assert tuple((x>>(2*v+layer))&1 for v in path)==before
+                    step(2*path[t]+layer,2*path[t+1]+layer)
+                    assert tuple((x>>(2*v+layer))&1 for v in path)==after
+                if layer!=other:step(2*b,2*b+1)
+            assert x==end
+    div=defaultdict(F)
+    for (x,y),value in flow.items():
+        div[x]-=value;div[y]+=value
+    assert all(div[x]==pi[x]*U[x] for x in states)
+    var=sum(pi[x]*U[x]**2 for x in states)
+    assert var>0 and sum(pi[x]*U[x]*density(x) for x in states)==var
+    C2=2*sum(v*v/(pi[x]*rates[x,y]) for (x,y),v in flow.items())
+    # The full, unnormalized density variational response at z=1.
+    # Replay the lower bound by solving the exact physical resolvent.
+    # Use only modest A for the dense rational solve.
+    if A<=2:
+        idx={x:i for i,x in enumerate(states)}
+        m=len(states);matrix=[[F(i==j) for j in range(m)] for i in range(m)]
+        mean=sum(pi[x]*density(x) for x in states)
+        Z={x:density(x)-mean for x in states}
+        chi=sum(pi[x]*Z[x]**2 for x in states)
+        for (x,y),p in rates.items():
+            matrix[idx[x]][idx[x]]+=p
+            matrix[idx[x]][idx[y]]-=p
+        f=solve(matrix,[Z[x] for x in states])
+        chat=sum(pi[x]*Z[x]*f[idx[x]] for x in states)/chi
+        D=1/chat-1
+        sigma=var/chi
+        assert D>=sigma**2/(C2/chi+sigma)>0
+    # Independently check exact actual-current tilt identity on every
+    # physical bond, using nonuniform rational fugacities.
+    fug=[F(i+2,i+1) for i in range(8)]
+    tilts={}
+    for x in states:
+        t=F(1)
+        for i in range(8):
+            if x>>i&1:t*=fug[i]
+        tilts[x]=pi[x]*t
+    total=sum(tilts.values())
+    tilted={x:w/total for x,w in tilts.items()}
+    currents,activities=defaultdict(F),defaultdict(F)
+    for (x,y),p in rates.items():
+        a,b=tuple(i for i in range(8) if (x^y)>>i&1)
+        currents[a,b]+=tilted[x]*p*(1 if x>>a&1 else -1)
+        activities[a,b]+=tilted[x]*p
+    for (a,b),v in currents.items():
+        assert v==activities[a,b]*(fug[a]-fug[b])/(fug[a]+fug[b])
+    return grad_checks,steps,len(flow),maxbits,len(currents),var,C2
+
+
+def finite_type_moving_particle_oracle(weights):
+    """Exact recursive type certificate on all binary slices of a short line.
+
+    Checks the permutations, Gibbs ratios and weighted telescoping lengths
+    used by the induction, not just a numerical value of its large bound.
+    """
+    from itertools import combinations
+    weights=tuple(map(F,weights))
+    if len(weights)<2 or min(weights)<=0:
+        raise ValueError("positive weights on a line of length >=2 required")
+    R=max(weights)/min(weights)
+    checks=0;intervals=0
+    def swap(x,a,b):
+        return x^((1<<a)|(1<<b)) if ((x>>a)^(x>>b))&1 else x
+    def verify(w):
+        nonlocal checks,intervals
+        N=len(w)-1
+        if N==1:return
+        chosen=w[1]
+        subseq=[0]+[i for i in range(1,N) if w[i]==chosen]+[N]
+        edges=list(zip(subseq,subseq[1:]))
+        seq=edges+edges[-2::-1]
+        assert sum(b-a for a,b in seq)<=2*N
+        assert all(sum(a<=j<b for a,b in seq)<=2 for j in range(N))
+        types=len(set(w[1:-1]))
+        for a,b in edges:
+            assert len(set(w[a+1:b]))<types
+            verify(w[a:b+1]);intervals+=1
+        for k in range(N+2):
+            states=[sum(1<<i for i in c) for c in combinations(range(N+1),k)]
+            def wt(x):
+                out=F(1)
+                for i,v in enumerate(w):
+                    if x>>i&1:out*=v
+                return out
+            mu={x:wt(x) for x in states}
+            images=list(states)
+            for a,b in seq:
+                assert len(set(images))==len(states)
+                for x,y in zip(states,images):
+                    assert mu[x]<=R**2*mu[y] and mu[y]<=R**2*mu[x]
+                    checks+=1
+                images=[swap(x,a,b) for x in images]
+            assert images==[swap(x,0,N) for x in states]
+            # Verify the resulting quadratic inequality for two independent
+            # deterministic nonconstant test functions, in exact arithmetic.
+            for test in (lambda x:F(x),lambda x:F((x*x+3*x)%19)):
+                lhs=sum(mu[x]*(test(swap(x,0,N))-test(x))**2 for x in states)
+                rhs=sum(mu[x]*(test(swap(x,j,j+1))-test(x))**2
+                        for x in states for j in range(N))
+                assert lhs<=(4*R**2)**types*N*rhs
+    verify(weights)
+    return checks,intervals
+
+
+def joint_physical_exchange_oracle(A):
+    """All-color/all-layer endpoint swaps on the 70-state physical fixture.
+
+    Checks the conjugation identity, count bridge, path-weight comparisons,
+    and exact reversible all-pair comparison energy. No phase gap asserted.
+    """
+    from itertools import combinations
+    from collections import defaultdict
+    sites,states,pi,rates=finite_conditional_block(A,2,4,lambda r,c,l:(r+c+l)%2)
+    def swap(x,i,j):
+        return x^((1<<i)|(1<<j)) if ((x>>i)^(x>>j))&1 else x
+    def color(i):
+        r,c,l=sites[i];return (r+c)%2
+    def count0(x):
+        return sum(x>>i&1 for i in range(8) if color(i)==0)
+    def f(x):
+        return F((x*x+3*x)%29)
+    bridge=0;checks=0;crosslayer=0;energy=F(0)
+    graph=defaultdict(set);same=defaultdict(set)
+    for i,j in combinations(range(8),2):
+        a,s=divmod(i,2);b,t=divmod(j,2)
+        ar,ac=divmod(a,2);br,bc=divmod(b,2)
+        # Deterministic horizontal-then-vertical cell path.
+        cells=[a]
+        if ac!=bc:cells.append(2*ar+bc)
+        if ar!=br:cells.append(b)
+        assert cells[-1]==b
+        if a==b:seq=[(i,j)]
+        else:
+            path_edges=[(2*u+s,2*v+s) for u,v in zip(cells,cells[1:])]
+            seq=path_edges+path_edges[-2::-1]
+            if s!=t:seq=[(2*b,2*b+1)]+seq+[(2*b,2*b+1)]
+        assert len(seq)<=5
+        loads=defaultdict(F)
+        lhs=F(0)
+        for x in states:
+            y=swap(x,i,j)
+            if x==y:continue
+            graph[x].add(y)
+            if color(i)==color(j):
+                same[x].add(y)
+                assert count0(x)==count0(y)
+            else:
+                assert abs(count0(x)-count0(y))==1
+                bridge+=1
+            if s!=t:crosslayer+=1
+            rate=pi[y]/(pi[x]+pi[y])
+            assert pi[x]*rate==pi[y]*pi[x]/(pi[y]+pi[x])
+            energy+=pi[x]*rate*(f(x)-f(y))**2/16
+            lhs+=pi[x]*(f(x)-f(y))**2
+            u=x
+            for p,q in seq:
+                v=swap(u,p,q)
+                if u!=v:
+                    assert (u,v) in rates
+                    assert pi[x]<=A**16*pi[u]
+                    loads[u,v]+=pi[x]*len(seq)
+                    checks+=1
+                u=v
+            assert u==y
+        rhs=F(0)
+        for (u,v),weight in loads.items():
+            assert weight<=len(seq)**2*A**16*(1+A**8)*pi[u]*rates[u,v]
+            rhs+=weight*(f(u)-f(v))**2
+        assert lhs<=rhs
+    def reach(adj,start):
+        seen={start};stack=[start]
+        while stack:
+            for y in adj[stack.pop()]:
+                if y not in seen:seen.add(y);stack.append(y)
+        return seen
+    assert len(reach(graph,states[0]))==len(states)
+    for x in states:
+        assert reach(same,x)=={y for y in states if count0(x)==count0(y)}
+    assert bridge>0 and energy>0
+    return len(states),checks,bridge,crosslayer,energy
+
+
+def corrected_current_closed_form_oracle(A):
+    """Exact finite physical checks for the current-field argument.
+
+    A frozen 2x2 bilayer with two particles, not a thermodynamic
+    approximation. Normalize inner products by the rational density variance
+    rather than introduce irrational square roots into the exact solve.
+    """
+    sites,states,pi,rates=finite_conditional_block(
+        A,2,2,lambda r,c,l:int(r<0 and l==0))
+    N=len(states);idx={x:i for i,x in enumerate(states)}
+    p=[pi[x] for x in states]
+    def add(u,v):return [a+b for a,b in zip(u,v)]
+    def scale(t,u):return [t*a for a in u]
+    def sub(u,v):return add(u,scale(-1,v))
+    def dot(u,v):return sum(a*b*w for a,b,w in zip(u,v,p))
+    def center(u):return [a-sum(b*w for b,w in zip(u,p)) for a in u]
+    def L(u):
+        out=[F(0)]*N
+        for (x,y),c in rates.items():
+            i,j=idx[x],idx[y];out[i]+=4*c*(u[i]-u[j])
+        return out
+    def solve(M,b):
+        a=[list(row)+[v] for row,v in zip(M,b)]
+        for i in range(N):
+            j=next(j for j in range(i,N) if a[j][i])
+            a[i],a[j]=a[j],a[i];d=a[i][i]
+            a[i]=[v/d for v in a[i]]
+            for j in range(N):
+                if j==i or not a[j][i]:continue
+                t=a[j][i];a[j]=[v-t*w for v,w in zip(a[j],a[i])]
+        return [r[-1] for r in a]
+    density=center([F(sum((1 if c==0 else -1)*((x>>i)&1)
+                          for i,(r,c,l) in enumerate(sites))) for x in states])
+    chi=dot(density,density);assert chi>0
+    def ip(u,v):return dot(u,v)/chi
+    def energy(u,v):return ip(u,L(v))
+    def project(u):
+        u=center(u);return sub(u,scale(ip(density,u),density))
+    # The projected physical current is a concrete current-sum lift. Its
+    # coefficient is nonzero whenever the finite density is not an eigenmode.
+    raw_h=project(L(density))
+    raw_E=energy(raw_h,raw_h)
+    if raw_E:
+        assert energy(density,raw_h)==ip(raw_h,raw_h)>0
+        h=scale(-energy(density,raw_h)/raw_E,raw_h)
+    else:
+        assert all(a==0 for a in raw_h)
+        h=[F(0)]*N
+    corrected=add(density,h);J=energy(corrected,corrected)
+    assert energy(corrected,raw_h)==0
+    # Nonzero auxiliary potential for the product rule even at A=1.
+    probe=project([F(((x>>0)&1)*((x>>3)&1)-((x>>4)&1)*((x>>7)&1))
+                   for x in states])
+    assert energy(probe,probe)>0
+    def normalized_optimizer(z):
+        matrix=[[F(i==j)*z for j in range(N)] for i in range(N)]
+        for (x,y),c in rates.items():
+            i,j=idx[x],idx[y];matrix[i][i]+=4*c;matrix[i][j]-=4*c
+        v=solve(matrix,density);chat=ip(density,v)
+        return scale(1/chat,v),1/chat-z
+    # Rational high-probe lift: same affine variational calibration as
+    # the forward trial, tested on the actual finite physical generator.
+    w=F(32);W,Dw=normalized_optimizer(w);gw=sub(W,density)
+    Ew=energy(W,W);massw=ip(gw,gw);a=energy(density,density)
+    assert ip(density,gw)==0
+    assert Ew+w*massw==Dw<=a
+    assert massw<=a/(4*w)
+    if raw_E:
+        assert massw>0
+    response=[];fields=[density,h,probe]
+    for z in (F(1,2),F(2)):
+        v,D=normalized_optimizer(z);chat=1/(D+z)
+        g=sub(v,density);D=1/chat-z;m=ip(g,g);Lv=L(v)
+        assert ip(density,v)==1 and ip(density,g)==0
+        assert add(Lv,scale(z,v))==scale(D+z,density)
+        assert energy(v,v)==D-z*m and energy(density,v)==D
+        assert energy(h,v)==-z*ip(h,v)
+        # Exact prelimit Cauchy-Schwarz, including the finite mass error
+        # which vanishes only for the growing-volume small-norm local lift.
+        assert (D+energy(h,v))**2<=J*(D-z*m)
+        assert energy(corrected,corrected)+z*ip(h,h)-D==energy(sub(h,g),sub(h,g))+z*ip(sub(h,g),sub(h,g))
+        # Fast-relaxed lift versus finite-probe optimizer; retain the
+        # finite norm term rather than silently invoking a limit.
+        diff=sub(W,v)
+        assert Ew+z*massw-D==energy(diff,diff)+z*ip(diff,diff)
+        assert energy(W,v)==D-z*ip(gw,g)
+        assert energy(W,v)**2<=Ew*(D-z*m)
+        assert Ew>=D-z*massw
+        # Slowly modulated gradient identity and cancellation error.
+        H=[F(1,2)+F((x.bit_count()+x)%5,10) for x in states]
+        lift=h if raw_E else probe
+        hH=[u*t for u,t in zip(lift,H)]
+        field=F(0);leibniz=F(0);errnorm=F(0)
+        for (x,y),c in rates.items():
+            i,j=idx[x],idx[y];w=2*pi[x]*c/chi
+            dh=lift[j]-lift[i];dH=H[j]-H[i];dv=v[j]-v[i]
+            assert hH[j]-hH[i]==H[i]*dh+lift[j]*dH
+            field+=w*H[i]*dh*dv
+            leibniz+=w*lift[j]*dH*dv
+            errnorm+=w*(lift[j]*dH)**2
+        assert field+leibniz==ip(hH,Lv)
+        assert errnorm>0 and leibniz**2<=errnorm*energy(v,v)
+        fields.extend((v,g,hH))
+        response.append((D,m,J,abs(energy(h,v)),energy(v,v)))
+    assert response[1][0]>=response[0][0]
+    # Closedness on all elementary commuting and braid exchange loops:
+    # inactive swaps are identity moves, and active swaps use true rates.
+    from itertools import combinations
+    bonds=[]
+    for i,j in combinations(range(len(sites)),2):
+        if sum(abs(a-b) for a,b in zip(sites[i],sites[j]))==1:bonds.append((i,j))
+    loops=0
+    def swap(x,i,j):
+        return x^((1<<i)|(1<<j)) if ((x>>i)^(x>>j))&1 else x
+    for a,b in combinations(bonds,2):
+        seq=(a,b)* (2 if not set(a)&set(b) else 3)
+        for x in states:
+            u=x;total=[F(0)]*len(fields)
+            for i,j in seq:
+                v=swap(u,i,j)
+                if v!=u:assert (u,v) in rates
+                for a,field in enumerate(fields):
+                    total[a]+=field[idx[v]]-field[idx[u]]
+                u=v
+            assert u==x and all(a==0 for a in total)
+            loops+=1
+    return N,loops,response
+
+
+def canonical_local_fourier_oracle(A):
+    """Exact count-conditioned two-layer convolution on a 2x2 square.
+
+    Four real Fourier characters, including the exceptional zero mode.
+    This verifies conditional Fourier algebra, not the asymptotic moments.
+    """
+    from itertools import product
+    if type(A) is not int or A<1:
+        raise ValueError("positive integer aligned weight required")
+    sites=tuple(product(range(2),repeat=2))
+    chars=sites
+    edges=((0,1),(0,2),(1,3),(2,3))
+    states=list(product((0,1),repeat=4))
+    weight={x:F(A**sum(x[i]==x[j] for i,j in edges)) for x in states}
+    total=sum(weight.values())
+    groups={j:[x for x in states if sum(x)==j] for j in range(5)}
+    count_weight={j:sum(weight[x] for x in group) for j,group in groups.items()}
+    p={j:w/total for j,w in count_weight.items()}
+    collision=sum(w*w for w in p.values())
+    def trans(x,t):
+        return tuple(x[2*((r+t[0])%2)+(c+t[1])%2] for r,c in sites)
+    def a(x):return F(x[0]+2*x[0]*x[1])
+    def b(x):return F(2*x[0]-x[0]*x[2]+x[3])
+    def char(k,t):return (-1)**sum(u*v for u,v in zip(k,t))
+    def plus(k,p):return tuple((u+v)%2 for u,v in zip(k,p))
+    def T(vals,k):return sum(char(k,t)*v for t,v in zip(sites,vals))/2
+    checks=0;second={k:F(0) for k in chars[1:]}
+    fourth_a={k:sum(weight[x]/total*T([a(trans(x,t)) for t in sites],k)**4
+                    for x in states) for k in chars[1:]}
+    fourth_b={k:sum(weight[x]/total*T([b(trans(x,t)) for t in sites],k)**4
+                    for x in states) for k in chars[1:]}
+    average_square_a={k:F(0) for k in chars[1:]}
+    average_square_b={k:F(0) for k in chars[1:]}
+    for j,group in groups.items():
+        nu={x:weight[x]/count_weight[j] for x in group}
+        ma=sum(nu[x]*a(x) for x in group);mb=sum(nu[x]*b(x) for x in group)
+        av={x:[a(trans(x,t))-ma for t in sites] for x in group}
+        bv={x:[b(trans(x,t))-mb for t in sites] for x in group}
+        sa={k:sum(nu[x]*T(av[x],k)**2 for x in group) for k in chars}
+        sb={k:sum(nu[x]*T(bv[x],k)**2 for x in group) for k in chars}
+        for k in chars:
+            direct=sum(nu[x]*nu[y]*T([u*v for u,v in zip(av[x],bv[y])],k)**2
+                       for x in group for y in group)
+            convolution=sum(sa[t]*sb[plus(k,t)] for t in chars)/4
+            assert direct==convolution
+            checks+=1
+            if k!=(0,0):
+                # Three mutually orthogonal terms of the product expansion.
+                full=sum(nu[x]*nu[y]*T([a(trans(x,t))*b(trans(y,t))
+                                        for t in sites],k)**2
+                         for x in group for y in group)
+                assert full==direct+ma**2*sb[k]+mb**2*sa[k]
+                second[k]+=p[j]**2/collision*full
+                average_square_a[k]+=p[j]*sa[k]**2
+                average_square_b[k]+=p[j]*sb[k]**2
+    for k in chars[1:]:
+        assert average_square_a[k]<=fourth_a[k]
+        assert average_square_b[k]<=fourth_b[k]
+        direct=sum(weight[x]*weight[y]/total**2/collision*
+                   T([a(trans(x,t))*b(trans(y,t)) for t in sites],k)**2
+                   for x in states for y in states if sum(x)==sum(y))
+        assert direct==second[k] and direct>0
+    return checks,tuple(second.values())
+
+
+def microscopic_memory_split_oracle(n,finite_mass=F(1,8)):
+    """Rational four-scale spectral fixture, not a material simulation.
+
+    Its fixed positive microscopic mass is 1/4, its additional intermediate
+    renormalization is 1/8, and its finite-rate mass is configurable.
+    """
+    if type(n) is not int or n<2 or not 0<=finite_mass<=F(1,4):
+        raise ValueError("invalid spectral fixture")
+    n=F(n);a=F(1)
+    rates=(1/n**2,F(1),n,n**2)
+    mass=(F(1,16),F(finite_mass),F(1,8),F(1,4))
+    assert sum(mass)<=a
+    kappa=a-mass[-1];gamma=mass[-2]
+    def D(z):
+        return a-sum(w*l/(l+z) for l,w in zip(rates,mass))
+    def limit(z):
+        return kappa-gamma-mass[1]/(1+z)
+    # The exact gap separates the four nonnegative contributions.
+    z1,z2=F(1),F(2)
+    gap=D(z2)-D(z1)
+    assert gap==sum(w*l*(z2-z1)/((l+z1)*(l+z2))
+                    for l,w in zip(rates,mass))
+    assert abs(D(z1)-limit(z1))<=mass[0]/n**2+mass[2]/n+mass[3]/n**2
+    # Only the fixed finite positive diffusive rate survives in the gap.
+    assert limit(z2)-limit(z1)==mass[1]/6
+    assert kappa-gamma<kappa
+    # The microscopic cutoff separates the n^2 rate from the others.
+    cutoff=(n+n**2)/2
+    mic_mass=sum(w for l,w in zip(rates,mass) if l>=cutoff)
+    assert mic_mass==a-kappa
+    return gap,limit(z2)-limit(z1),kappa,gamma
+
+
+def fast_plateau_rational_oracle(n,finite_mass=F(1,8)):
+    """Exact rational five-rate Schur fixture, not a physical measurement.
+
+    A high-probe variational filter is used for exact rational checking.
+    The paper's forward exponential filter has a separate analytical proof.
+    Two finite rates allow strict as well as saturated endpoint bounds.
+    """
+    if type(n) is not int or n<4 or isqrt(n)**2!=n or not 0<=finite_mass<=F(1,4):
+        raise ValueError("square n>=4 and finite mass in [0,1/4] required")
+    n=F(n);a=F(1);w=F(isqrt(int(n)))
+    rates=(1/n**2,F(1),F(3),n,n**2)
+    mass=(F(1,16),F(finite_mass)/2,F(finite_mass)/2,F(1,8),F(1,4))
+    assert sum(mass)<=a
+    def D(z):
+        return a-sum(m*l/(l+z) for l,m in zip(rates,mass))
+    def derivative(z):
+        return sum(m*l/(l+z)**2 for l,m in zip(rates,mass))
+    p=tuple(l/(l+w) for l in rates)
+    norm2=sum(m*t*t/l for l,m,t in zip(rates,mass,p))
+    E=a-sum(m*(2*t-t*t) for m,t in zip(mass,p))
+    cross=a-sum(m*t for m,t in zip(mass,p))
+    rho=tuple(m*(1-t)**2 for m,t in zip(mass,p))
+    assert E+w*norm2==D(w)==cross
+    assert norm2==derivative(w)<=a/(4*w)
+    K=a-mass[-2]-mass[-1]
+    d0=K-finite_mass
+    checks=[]
+    for z in (F(1,2),F(1),F(2),F(5)):
+        residual=sum(m*l/(l+z)*((w-z)/(l+w))**2
+                     for l,m in zip(rates,mass))
+        assert residual==E+z*norm2-D(z)>=0
+        assert residual==(w-z)**2*sum(m*l/((l+z)*(l+w)**2)
+                                     for l,m in zip(rates,mass))
+        # Endpoint inequality in the limiting finite-rate measure only.
+        I=sum(m*l/(l+z) for l,m in zip(rates[1:3],mass[1:3]))
+        d=K-I
+        slope=sum(m*l/(l+z)**2 for l,m in zip(rates[1:3],mass[1:3]))
+        assert 0<=z*slope<=d*(1-d/K)
+        if finite_mass:
+            assert z*slope < (K-d)*(d-d0)/(K-d0)
+            assert residual>=0 and K-d>0
+        else:
+            assert K==d==d0 and slope==0
+        # The finite-probe limit ignores both escaping rate scales.
+        assert abs(D(z)-d)<=mass[0]/(n*n*z)+mass[3]*z/n+mass[4]*z/n**2
+        # Calibrated rational residual at finite n can be compared with
+        # the true memory deficit, without conflating finite-size errors.
+        err=abs(E-K)+z*norm2+abs(D(z)-d)
+        assert abs(residual-(K-d))<=err
+        checks.append((residual,K-d,err))
+    # Both high rate windows are suppressed; the finite ones are retained.
+    assert rho[3]+rho[4]<=mass[3]/n+mass[4]/n**3
+    assert sum(mass[1:3])-sum(rho[1:3])<=6*finite_mass/w
+    return K,E,norm2,rho,tuple(checks)
+
+
+def block_count_projection_oracle(N,p):
+    """Independent Bernoulli pairs; exact count-regression algebra, not physical mixing."""
+    from math import comb
+    p=F(p)
+    if N<2 or N%2 or not 0<p<1:
+        raise ValueError("positive even number of sites and nondegenerate p required")
+    mean=F(N,2)*p*p
+    weights=[comb(N,j)*p**j*(1-p)**(N-j) for j in range(N+1)]
+    raw=[F(j*(j-1),2*(N-1))-mean for j in range(N+1)]
+    centered=[v-p*(j-N*p) for j,v in enumerate(raw)]
+    assert sum(weights)==1
+    assert sum(w*v for w,v in zip(weights,centered))==0
+    assert sum(w*v*(j-N*p) for j,(w,v) in enumerate(zip(weights,centered)))==0
+    rawvar=sum(w*v*v for w,v in zip(weights,raw))/N
+    corrected=sum(w*v*v for w,v in zip(weights,centered))/N
+    return rawvar,corrected

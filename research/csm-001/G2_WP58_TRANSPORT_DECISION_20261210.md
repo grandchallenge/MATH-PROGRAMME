@@ -744,3 +744,1199 @@ $$
 $$
 
 This is a concrete observable-specific dynamical descent: the entire initial neutral configuration, including its boundary signs, can be forgotten when predicting the linear density observable. It does not establish a charge-only Markov generator on arbitrary charge functions, a zero-probe effective Schur complement, a scalar autonomous density mode, or a Gaussian dynamical limit. In particular a nonzero fixed-positive-probe response gap can still arise from the collective charge field itself. The original A>=1024 range below the stronger threshold remains open for full neutral elimination. The threshold is enormous and is an existence bound of this elementary counting proof, not a proposed physically realistic operating temperature. The result is an internal analytical candidate, not independently certified.
+
+
+## 11. Collective charge descent: cluster polarization and the conservation bridge
+
+Internal analytical candidate. Protected base 5ca327f09a8a3256287fd37619339fb4f074380a; Section 10 admitted by PR #4290, merge abc04e683f245a1f36cc52acac452a211a80674c. The SPS instrument is the exact support/sign factorization and the conservation constraint on replica exchanges. We isolate a class of charge correlations that cannot generate finite-rate memory independently of the reduced charge variables, and identify the balance relation which prevents the neutral component-flip argument from closing collective transport. All bounds in Sections 11.1–11.4 hold for each fixed A>=1024, with no assumption of global dilution. Joint elimination of neutral signs uses the stronger Section 10 threshold.
+
+### 11.1 Exact conditional charge graph
+
+Write the physical bits as x,y and set q=x+y-1, h=x-y. The map is a bijection between the four cell states and the four possibilities (q,h)=(1,0),(-1,0),(0,1),(0,-1). The aligned-bond exponent is exactly $1+q_iq_j+h_ih_j$ on each cell edge. The physical count constraint is $\sum_i q_i=0$. If S is the support of q, the equilibrium law conditional on S is a product of the charge Ising law on the induced graph S with total sign sum zero, and the unrestricted neutral Ising law on the complementary induced graph. Indeed the interactions across the cut between S and its complement vanish, and the count constraint depends only on q. This is an exact conditional factorization, not independence of S and the signs.
+
+Let C range over the connected components of S, and define the component charge $Q_C=\sum_{i\in C}q_i$. Conditional on S and all Q_C, the charge sign laws on the different components are independent; each has weight proportional to $A^{\sum_{\{i,j\}\subset C}q_iq_j}$ in the sector with its prescribed sign sum. The remaining condition on their totals is $\sum_C Q_C=0$; feasible individual totals have the parity of |C| and magnitude at most |C|.
+
+For an integer b>=1, let $\mathcal B_b$ retain S, all component charges, and the exact charge signs of components with more than b sites. Let $\mathcal H_b$ also retain the entire neutral field h. Write $K_b,K_b^h,K_q$ for conditional expectations onto these respective information spaces (the last onto the full q). Then the exact conditional factorization gives
+
+$$
+K_qK_b^h=K_b^hK_q=K_b.
+$$
+
+For fixed S and retained component data, averaging h and the remaining charge sign arrangements are integrations in two independent variables. In particular, for every f,
+
+$$
+\|(1-K_b)f\|^2\le \|(1-K_q)f\|^2+\|(1-K_b^h)f\|^2.
+$$
+
+This commutation supplies the compatibility needed for joint descent. Neither the fraction of the discarded sites nor separate approximation estimates alone would imply it for arbitrary information spaces.
+
+### 11.2 Physical elimination of small-cluster charge polarization
+
+On a connected charge component with k sites, the variance in its fixed-sign-count uniform measure is bounded by $2k^4$ times the sum of the expected squared differences under adjacent sign exchanges. For proof, apply an independent uniform random permutation to the configuration. The initial and permuted configurations are independent uniform sign arrangements. Resolve each permutation deterministically into at most k transpositions, and each transposition into at most $2k-3$ adjacent transpositions on a fixed tree path (the trivial k=1 sector has zero variance). The total path length is at most $2k^2$. For a fixed permutation each intermediate arrangement is uniform. Telescoping Cauchy-Schwarz in the half mean-square difference of the independent endpoints gives the stated bound. The ratio of the maximal and minimal Gibbs densities relative to this uniform measure is at most $A^{2|E(C)|}\le A^{4k}$, since the induced square-lattice graph has degree at most four. Comparing both the variance (minimize over constants) and the exchange energy yields a conditional Gibbs variance bound with coefficient $2k^4 A^{4k}$. Singleton sign sectors and sectors with all signs equal contribute zero.
+
+A sign exchange across an edge with two opposite charges is implemented by exactly two actual physical exchanges on that cell edge: first swap the upper bits, then the lower bits. The intermediate cells are neutral with opposite h signs; the endpoint has the two charge signs interchanged and the original support and neutral field restored. Each physical step preserves total particle count and changes at most six alignment bonds; its active heat-bath rate is at least $1/(1+A^6)$, and the initial-to-intermediate Gibbs probability ratio is at most $A^6$. For a specified edge the intermediate map (upper swap) is an involution, so it is injective on the selected initial configurations.
+
+Let $J_b(f)$ be the sum over unoriented cell edges of the equilibrium squared endpoint differences of these two-exchange paths, restricted to opposite-charge edges of components of size at most b. Cauchy-Schwarz on the two steps, the rate lower bound, and the injective first-step map imply
+
+$$
+J_b(f)\le
+\frac{4A^6(1+A^6)}{n^2}\langle f,Lf\rangle .
+$$
+
+Indeed the first steps use only upper bonds, the second only lower bonds. After the probability comparison, both sums are bounded by the full physical Dirichlet form with its factor one half over configurations and unoriented physical bonds. Dropping the other restrictions can only increase the bound. No condition on h is imposed on the intermediate configuration. The two-exchange path is a comparison device, not an extra physical clock.
+
+Tensorize the conditional variance on the independent small charge components, holding $\mathcal H_b$ fixed, then integrate. The preceding bounds give the uniform estimate
+
+$$
+\boxed{
+\|(1-K_b^h)f\|^2\le
+\epsilon_{n,b}\langle f,Lf\rangle,\qquad
+\epsilon_{n,b}=\frac{8b^4 A^{4b+6}(1+A^6)}{n^2}.
+}
+$$
+
+This applies to every real observable, without a fourth-moment restriction, any number of components, and all charge/neutral configurations. Set $b_n=\max(1,\lfloor\log n/(4\log A)\rfloor)$ for fixed A>=1024. Then b_n tends to infinity and $\epsilon_{n,b_n}=O_A((1+\log n)^4/n)$. In particular the actual density prediction $e^{-tL}Z$ has bounded energy at all t>=0, so its dependence on small-component internal charge arrangements, given the retained support, charges and h, tends to zero uniformly in time. The estimate does not eliminate exact signs on the larger components, and does not suppress collisions, pair creation or annihilation in the actual dynamics.
+
+### 11.3 Rooted charge-component moments and the initial density
+
+The preceding theorem retains exact signs on large components without demanding a high-probability absence of every large component in the material. Here we control their expected occupied fraction and the initial density's sensitivity to internal polarization, using the actual canonical contour probabilities.
+
+For a charged site i let $R_i=\max_{j\in C_i}\mathrm{dist}(i,j)$, where dist is ambient periodic lattice distance and C_i its charge component; set R_i=0 for neutral sites. On the good-bilayer event of Section 9.2 (complement probability p_*), the transformed layers have the same exterior orientation. Each charged site is a minority site in exactly one transformed layer. A nearest-neighbor path in S from i to a site at distance at least d can therefore be covered by a chain of short contour fills tagged by the two transformed layers. Take a simple chain of distinct tagged occurrences from a fill covering i to a fill covering the endpoint, consecutive fills intersecting or being adjacent. Its total length T is at least 2d, by the fill diameter bound of Section 9.4. The rooted tilted count in that section, with the two tags now the two physical transformed layers rather than replicas, bounds the sum of $8^{-T}$ over all such chains by the same finite constant. No union over all root sites is necessary.
+
+The local canonical inclusion bound in Section 10.2 gives probability at most $C_A A^{-T}$ for each specified tagged family with T<=n, and $C_A n A^{-T}$ for larger T. These estimates apply without independence of the two transformed layers after conditioning. Thus for integers d>=1,
+
+$$
+\Pr(R_i\ge d)\le
+p_*+C_A(8/A)^{2d}+C_A n(8/A)^n.
+$$
+
+The last term uses the same tilted count and T>n. The ambient radius is at most n, and p_* decays faster than every inverse power of n. Summing tails proves $\sup_{n,i}\mathbb E(1+R_i)^k<\infty$ for every fixed finite k (absorb the finite initial sizes into the constant). Since $|C_i|\le(2R_i+1)^2$, the expected fraction of all cells lying in components with size greater than b_n tends to zero; explicitly it is bounded by $C_A e^{-c_A\sqrt{b_n}}+p_*+C_A n(8/A)^n$ with adjusted constants. At fixed A, this does not assert that no such components occur anywhere.
+
+Let $\mathcal B_\infty$ retain just S and all Q_C, without any exact individual sign data, and denote its conditional expectation by $K_\infty$. The initial density Z itself admits a stronger static bound
+
+$$
+\|(1-K_\infty)Z\|^2\le C_A/n^2.
+$$
+
+To prove it, use conditional independence of the component sign laws. On C subtract the constant Fourier weight at any deterministic site of C times Q_C from its weighted charge sum. The remaining absolute value is bounded by $C|C|d_C/n^2$, where d_C is the ambient diameter, because the Fourier weights in Section 1 have nearest-neighbor difference bounded by $C/n^2$. The conditional variance is at most its squared bound. Sum over C and average, using $d_C\le 2R_i$ and $|C|\le(2R_i+1)^2$ for every i in C. The sum of $|C|^2d_C^2$ is bounded by $C\sum_i(1+R_i)^4$, with expectation $O_A(n^2)$. Divide by the WP57 positive susceptibility floor. This proves the static claim even for the large clusters; it does not prove the analogous bound after applying the physical semigroup. In particular the vanishing fraction of sites in large clusters cannot simply be discarded from a dynamical sufficiency argument.
+
+### 11.4 A probe-independent energy for polarization elimination
+
+There is also a direct variational descent for the physical Laplace response, without a general Markov closure. Let K=$K_b^h$, $\epsilon=\epsilon_{n,b}$, and define the effective nonnegative quadratic form on its retained range by
+
+$$
+\mathcal E_K(u)=\min_{Kg=0}\langle u+g,L(u+g)\rangle.
+$$
+
+The minimum exists uniquely since Section 11.2 bounds L below by $1/\epsilon$ on the discarded range. Its minimizing lift satisfies $\|g\|^2\le\epsilon\mathcal E_K(u)$. Let $T_K$ be the self-adjoint operator of this quadratic form in the retained Hilbert space. Write $Z_K=KZ$. For z>0 define $c_K(z)=\langle Z_K,(T_K+z)^{-1}Z_K\rangle$ and $c_L^K(z)=\langle Z_K,(L+z)^{-1}Z_K\rangle$. The variational formula for the inverse quadratic form, orthogonality of the retained and discarded vectors, and the bound on the minimizing lift show
+
+$$
+\frac{c_K(z)}{1+z\epsilon}\le c_L^K(z)\le c_K(z).
+$$
+
+The upper bound drops the discarded mass term; for the lower bound restrict to the minimizing lift of u and bound its energy-plus-mass by $(1+z\epsilon)(\mathcal E_K(u)+z\|u\|^2)$, then optimize over u. In particular $0\le c_K-c_L^K\le\epsilon\|Z_K\|^2$. The source difference satisfies $|\widehat c-c_L^K|\le 2\|(1-K)Z\|/z\le 2\sqrt{\epsilon a_0}/z$, where $a_0$ bounds the bare density energy. With b=b_n, the effective response after normalizing its projected source (when nonzero) thus agrees with D_n(z) up to $O_{A,z}(\sqrt{\epsilon_{n,b_n}}+\epsilon_{n,b_n})$. This follows by the lower bound $\widehat c\ge1/(a_0+z)$, $\|Z_K\|^2\to1$, and inversion on a fixed compact positive probe interval. The effective quadratic form does not depend on z. Thus small-cluster internal polarization can be eliminated at this level with vanishing frequency-dependent error at every fixed A>=1024. The remaining effective response can still depend on z, and $T_K$ is not asserted to generate a charge-cluster Markov process.
+
+### 11.5 Collective memory is carried by the remaining charge variables
+
+For fixed $A\ge2^{320}$ combine Sections 10.5 and 11.2 using the commuting projection relation of Section 11.1. For any sequence of layer-even observables of bounded diffusive energy and bounded fourth moment,
+
+$$
+\|(1-K_{b_n})f_n\|^2\le
+C_A\big[(1+\log n)^4(n^{-1/25}+n^{-1})\langle f_n,Lf_n\rangle
++n^{-29/1000}\|f_n\|_4^2\big].
+$$
+
+For the actual density orbit this tends to zero uniformly over t>=0 by energy and Markov contraction. All neutral signs and the internal sign arrangements of the small charged components may be omitted jointly for this prediction; support, component net charges, and the exact signs of large components remain.
+
+There is an exact observable-specific memory identity that makes this reduction actionable. Define the normalized variational optimizer $v_n(z)=(L+z)^{-1}Z/\widehat c(z)$ and $g_n(z)=v_n(z)-Z$. Differentiating the full physical Laplace response and using $\langle v_n,Z\rangle=1$ gives
+
+$$
+D_n'(z)=\|v_n(z)\|^2-1=\|g_n(z)\|^2.
+$$
+
+No limit or derivative interchange is needed. The energy and fourth norm of g_n are bounded uniformly on any compact positive probe interval: the optimizer has $(L+z)$ energy $1/\widehat c(z)\le a_0+z$, and its fourth norm is at most $(a_0+z)\|Z\|_4/z$ by Markov contraction and the susceptibility and moment bounds. It is layer-even, as are Z and the full physical generator. Therefore
+
+$$
+\boxed{
+D_n(z_2)-D_n(z_1)=
+\int_{z_1}^{z_2}\|K_{b_n}g_n(z)\|^2\,dz+o(1)
+\qquad (0<z_1<z_2,\ A\ge2^{320}).
+}
+$$
+
+The error is bounded by the integrated squared norm of the discarded correction, hence tends to zero by the preceding quantitative estimate. At every fixed A>=1024 the same identity with vanishing error holds with $K_{b_n}^h$ instead, by Section 11.2 alone. Thus a surviving finite-rate memory witness in the stronger ordered regime must be realized by a function of the retained charge-cluster variables, not by independent microscopic neutral or small-cluster polarization information. Equivalently the remaining integral must vanish to close that memory criterion. This is a reduction of the *actual full response*, not a claim that the remaining integral vanishes.
+
+### 11.6 The collective obstruction: replica component labels are constrained by charge balance
+
+Fix a support S of positive equilibrium probability and draw two independent charge configurations q,q' from the conditional canonical charge law on S. Let D be their disagreement set, decomposed into connected components on S. On each such component the two signs are opposite. The same product-Gibbs edge cancellation as in Section 9.2 shows that exchanging whole disagreement components preserves the unconstrained pair weight. However the pair has to remain in the canonical sector. Because both initial totals are zero, the sum of signs on agreement sites is zero and the sum of q signs over D is zero.
+
+Choose one reference sign assignment on each disagreement component and let $a_C$ be its sum on C. In the component-swap orbit the possible first-replica disagreement signs have labels $\ell_C$ in {-1,1}. The canonical pair law, conditional on the orbit, is exactly uniform on the feasible labels
+
+$$
+\boxed{\sum_C a_C\ell_C=0.}
+$$
+
+The second replica automatically satisfies the same charge constraint. If the component totals Q_C of the original support are also fixed identically in both replicas, the condition holds separately inside every original support component. The edge cancellation is unchanged. A disagreement component of zero imbalance can be flipped independently; a nonzero imbalance in general cannot. For an explicit adverse case, take two nonadjacent charged sites with q=(1,-1), q'=(-1,1). The two singleton disagreement components have reference imbalances 1,1; exactly the two opposite label assignments are feasible. Their label covariance is -1, not zero, irrespective of A. This configuration illustrates the conservation constraint, not a macroscopic finite-rate witness.
+
+This is the precise structural difference from the neutral-state descent: geometric disconnectedness does not imply independent component transformations. The allowed exchanges form a weighted balance slice of the component-label cube, rather than the full product cube. A physical implementation of a simultaneous compensating flip between distant components must transport conserved charge, and its conductance is not controlled by the local two-exchange polarization paths. The remaining collective target is to bound those compensating transfers, including support changes, splitting and merging of clusters, in the full physical generator. The net charge is the necessary jointly conserved information; neither a local-gap argument nor a product-orbit variance argument can simply discard it. The example does not establish slow propagation; it identifies exactly where a new transport estimate is required.
+
+No scalar autonomous density law, arbitrary charge-cluster Markov closure, fixed-A memory decision or independent certification is claimed. The stronger ordering threshold for joint neutral elimination has not been improved. The present advance proves a uniform physical polarization replacement on the entire original ordered range, a probe-independent energy comparison, and a charge-cluster localization of the remaining memory witness in the stronger regime.
+
+
+## 12. Compensating charge transport: bounded-disturbance relays and mesoscopic reservoirs
+
+Internal analytical candidate. Protected starting revision 88e1841cc97faf6ef5c5c9d73884b17f6dbdb98f. Section 11 admitted by #4319, merge 2aebdfa570c726a06ae2c806baf92782d211884e. All limits below fix A>=1024 first. SPS instrument: replace a distant compensating transformation by a relay that transports a discrepancy while restoring the intervening material. A bounded physical energy barrier, by itself, does not establish conductance; the proof also controls the multiplicity of the relay encoding. The resulting estimate eliminates the relative signs of isolated charges within almost-macroscopic blocks, conditional on their block net charges and the remaining data. It does not decide transport between the blocks.
+
+### 12.1 Binary relay lemma
+
+Consider a simple nearest-neighbor cell path with vertices indexed 0 through l, with distinct endpoint bits in one physical layer. Orient the path so the initial bit at 0 is 1 and that at l is 0. List all initial zero positions in increasing order, ending at l. Start with p=0. For each next zero position r, apply adjacent exchanges in the order r-1,r-2,...,p, where index j exchanges vertices j and j+1. Set p=r and continue.
+
+At the beginning of a segment, the current word agrees with the original word except that the endpoint 0 and the previously reached zero p have interchanged their bits (no change if p=0). The segment moves a vacancy left through an interval of ones and finally transfers the excess from p to r. Each step is an active exchange 10 to 01. Thus each path edge is used exactly once, the final word interchanges just its endpoint bits, and all intermediate words differ from the original at at most four sites. More explicitly, immediately before processing j in [p,r-1], the disagreement set with the original word is the symmetric difference of the pairs {0,p} and {r,j+1}, treating a coincident pair as empty. This proves the assertion also at the segment boundaries. Equal endpoints require no operation.
+
+In particular the map from an original word to its intermediate word, at a fixed directed edge and fixed indices p,r, is injective: invert the indicated bit flips. It is important to retain this encoding; bounded disturbance alone does not bound the number of paths through a physical transition.
+
+### 12.2 Physical compensating exchange of distant opposite charges
+
+Use the binary relay first in the upper layer, then in the lower layer, between two cells a,b with opposite charges. Both layers initially have the same endpoint bits, so their relay orientation agrees. The endpoint configuration has the two whole cell states interchanged, all other bits restored, and the neutral field unchanged. Every intermediate state is in the actual physical count sector. There are exactly 2l active exchanges. At any stage at most six physical bits differ from the initial configuration (two from the completed upper relay and at most four in the lower relay). Consequently the initial-to-intermediate equilibrium weight ratio is at most A^24, since each changed bit meets at most four intralayer bonds. The actual heat-bath exchange rate is at least 1/(1+A^6).
+
+For any fixed simple cell path of length l, let T_ab be the interchange of the two whole endpoint cell states. At a fixed path edge, layer and orientation, the initial configuration is determined by the intermediate configuration and p,r, by Section 12.1 and the known completed upper interchange in the lower stage. Thus the multiplicity is at most 2(l+1)^2 including both orientations. Telescoping Cauchy-Schwarz and this injection give, for every real f,
+
+$$
+\mathbb E[\mathbf1_{\{q_aq_b=-1\}}(f(T_{ab}X)-f(X))^2]
+\le 4l(l+1)^2 A^{24}(1+A^6)
+\sum_{e\in\mathrm{path},\,s=1,2}\mathbb E[c_{e,s}(\Delta_{e,s}f)^2].
+$$
+
+The terms on the right are physical rates and physical exchanges in the full equilibrium, not a new effective dynamics. In particular the energy factor is independent of separation. This comparison by itself has a cubic path-length overhead; it is not a sharp diffusive moving-particle bound.
+
+### 12.3 Equilibrium anchors reduce relay congestion
+
+Fix R and define G_R to be the event that every cyclic straight interval of R cells in either coordinate direction contains a neutral cell with h=+1 and a neutral cell with h=-1. Take R<=n. The event depends only on the full neutral field h and is invariant under exchanges of the signs of charged endpoints. On this event every straight segment of R cells contains both bit values in both physical layers.
+
+Let c=(1+A^4)^(-1). In the unconditioned physical product of the two Ising layers each physical bit, conditional on all other bits, has each value with probability at least c. Specifying any two bits at one cell therefore has conditional probability at least c^2 given the rest of the cells. Sequential conditioning along an interval bounds the probability of missing a specified neutral orientation by (1-c^2)^R. A union bound over the two orientations and the 2n^2 cyclic intervals, followed by division by the count-collision probability (at least c_A/n by WP57), gives
+
+$$
+\pi_n(G_R^c)\le C_A n^3 e^{-c^2 R}.
+$$
+
+This proof is in the unconditioned product before count conditioning; it does not assume uniform canonical single-cell conditional probabilities.
+
+For a Manhattan path with one turn and no repeated vertices, on G_R a run of identical initial bits in either layer has length at most 2R (split the run at the turn). For every relay segment above, r-p<=2R+1. Thus the p,r possibilities at a fixed edge are bounded by (2R+2)^2. Restricting only the initial configurations to G_R, and using the same injection into unrestricted physical intermediate states, improves the preceding estimate to
+
+$$
+\mathbb E[\mathbf1_{G_R}\mathbf1_{\{q_aq_b=-1\}}(f(T_{ab}X)-f(X))^2]
+\le 4l(2R+2)^2 A^{24}(1+A^6)
+\sum_{e\in\mathrm{path},\,s=1,2}\mathbb E[c_{e,s}(\Delta_{e,s}f)^2].
+$$
+
+The upper relay changes only upper-layer bits, so the original lower-layer anchor pattern remains valid at the beginning of the lower relay. No anchor condition is imposed on intermediate states. This is the equilibrium-weighted congestion improvement: the path length still appears through Cauchy-Schwarz, but its possible reconstruction indices are controlled by R rather than by the full separation.
+
+### 12.4 Isolated charge reservoirs
+
+Partition the torus into disjoint rectangles with both side lengths between b and 2b, for b<=n/2. For example partition each cyclic coordinate into floor(n/b) intervals, distributing the remainder among them. Let I_B be the charged cells in block B whose four neighbors are neutral (global singleton charge components). Their positions are determined by charge support S. Let M_B=|I_B|, and retain their signed net charge J_B=sum_{i in I_B} q_i. Define information H_iso to consist of S, h, every nonisolated charge sign, and all J_B. Let K_iso be its conditional expectation.
+
+By the exact conditional factorization in Section 11.1, given H_iso the signs on I_B are independent between blocks, and in each block are uniform on the binary slice with that prescribed sign sum. This holds even if an isolated site is near a block boundary because it has no charge interaction edges anywhere. It does not assume an independently sampled charge support.
+
+For a uniform binary slice on M sites (M>=1), the following elementary complete-graph inequality suffices:
+
+$$
+\mathrm{Var}(F)\le M^{-1}\sum_{i<j}\mathbb E[(F\circ T_{ij}-F)^2].
+$$
+
+Here T_ij exchanges two bits. For M=1 or a constant-count singleton sector the variance is zero. For induction average the conditional variance decomposition over a uniformly chosen site i. The conditional variance contribution, using the (M-1)-site inequality, is bounded by (M-2)/(M(M-1)) times the full pair sum. If the fraction of ones is p=k/M with 0<k<M, couple the two conditional laws at i by taking a uniform configuration with bit i equal to one and swapping i with a uniformly chosen zero. The result is uniform conditional on bit i equal to zero, by counting preimages. Jensen gives the variance of the two conditional means bounded by p(1-p) times the coupled squared difference, or (1/(2M)) times the sum of the unconditional squared swap differences over partners j. The factor one half follows by exchange symmetry of the uniform law. Averaging over i bounds this second contribution by 1/M^2 times the full pair sum. The sum of the two coefficients is at most 1/M. This proves the claimed inequality, without a spectral-gap assumption.
+
+We also need a lower bound on M_B holding simultaneously in all blocks with high equilibrium probability. In the interior of each block choose disjoint crosses of five cells, centered on sites spaced three apart in each coordinate. For all sufficiently large b the number N_B of crosses is at least b^2/100. Prescribe on a cross one positively charged central cell and neutral h=+1 on all four neighbors. Under the unconditioned product, every such event has conditional probability at least p_A=c^10 given all exterior bits, by finite energy applied to its ten specified physical bits. The success indicators need not be independent: iterating the conditional exponential-moment bound gives
+
+$$
+\Pr\left(\sum_{j=1}^{N_B}Y_j<p_A N_B/2\right)
+\le e^{-p_A N_B/8}.
+$$
+
+Indeed use Markov on the exponential with parameter -1, and 1-e^(-1)-1/2>1/8. Each success certifies a distinct isolated charged cell. Applying the canonical count division and the union bound over blocks gives
+
+$$
+\pi_n(G_{\rm res}^c)\le C_A n^3\exp(-p_A b^2/800),\qquad
+G_{\rm res}=\{\text{all }M_B\ge p_A b^2/200\}.
+$$
+
+Both G_res and G_R are H_iso measurable. These extraordinarily conservative finite-energy constants suffice asymptotically at each fixed A; they are not useful onset estimates for practical sample sizes.
+
+### 12.5 Mesoscopic compensation theorem
+
+Write G=G_R intersect G_res and delta=pi_n(G^c). On G, apply the slice inequality and tensorize over blocks conditionally on H_iso. Only opposite-charge endpoint swaps matter. For an ordered pair of cells in a block, route horizontally in the start row and then vertically in the destination column. Choose an arbitrary deterministic ordering of endpoints for unordered pairs. Paths stay in the block, have length <=4b, and any fixed horizontal or vertical edge occurs in at most (2b)^3 of these paths: for a horizontal edge the start row is fixed and the two columns and destination row vary, and the vertical case has fixed destination column. This counts all ordered cell pairs, hence bounds the restricted pairs as well.
+
+Integrate the conditional variance inequality on G, use M_B>=p_A b^2/200, drop the reservoir and isolated-endpoint restrictions after applying the relay comparison, and sum over disjoint blocks. On G^c the integrated conditional variance is at most E[1_{G^c}f^2] because G is retained. The full physical Dirichlet energy is n^2/2 times the sum of rate-weighted squared physical jumps, including rungs. We conclude that for all real f,
+
+$$
+\boxed{
+\|(1-K_{\rm iso})f\|^2
+\le C_A\frac{b^2(R+1)^2}{n^2}\langle f,Lf\rangle
++\|f\|_4^2\sqrt{\delta},
+}
+$$
+
+where delta is bounded by the sum of the two preceding exceptional probabilities. The constant is independent of n,b,R at fixed A. This controls compensating rearrangements between disconnected singleton components using actual physical exchanges that may transiently change charge support and neutral signs. It is not a restriction of the full material to configurations with isolated defects only.
+
+Take R_n=ceil((log n)^2) and b_n=floor(n/(log n)^3) for sufficiently large n. Then R_n<=n, b_n grows, and delta decays faster than every inverse power of n. The energy coefficient is O_A((log n)^(-2)). Thus every bounded-energy, bounded-fourth-moment family has vanishing discarded variance, and in particular the actual density semigroup orbit and each compact-positive-probe normalized resolvent correction have this property, uniformly over the indicated times or probes. The block count is O((log n)^6), although the remaining support and nonisolated signs are still extensive. The initial signs of isolated charges within each block, even when separated by distances of order n/(log n)^3, need not be retained individually for this prediction.
+
+### 12.6 Compatibility and remaining material boundary
+
+Combine K_iso with Section 11's polarization projection retaining S,h, all component net charges and exact signs in larger components. They commute: conditional on S,h, the nonisolated component signs given their totals are independent of isolated signs given their block totals. Their joint projection retains S,h, nonisolated component totals, larger nonisolated component signs, and isolated block totals. At the stronger fixed A>=2^320, K_q also commutes with both, by the neutral/charge conditional factorization. Let P_res be the joint projection without h in this stronger regime. The squared error for commuting projections is at most the sum of their squared errors. Applying the estimates to g_n(z) of Section 11.5 gives
+
+$$
+D_n(z_2)-D_n(z_1)
+=\int_{z_1}^{z_2}\|P_{\rm res}g_n(z)\|^2\,dz+o(1)
+$$
+
+for fixed positive probes. At every fixed A>=1024 the analogous conclusion retains h. These reductions concern the full material and do not assert a Markov process on the retained variables.
+
+The new bound establishes that disconnected isolated charges can realize their required compensations with no distance-growing activation barrier, and can equilibrate relative signs throughout almost-macroscopic reservoirs on a vanishing diffusive timescale in the bounded-energy/variance sense. It does not establish scale-sharp conductance on macroscopic blocks: for b proportional to n the factor (R+1)^2 does not vanish, nor should the conserved density itself be eliminated by a fast-relaxation estimate at that scale. More importantly, the estimate holds conditional on the support and other charge information. It does not establish the replacement of charge-support motion, nonisolated component totals, or transfer between reservoir totals by a single constitutive coefficient. To decide finite-rate memory, the next step must control the current that changes those retained data, rather than further count isolated signs. No fixed-A transport closure, quantitative physically accessible onset, novelty adjudication or independent certification is claimed.
+
+
+## 13. Support-changing two-reservoir transport by weighted checkerboard slices
+
+Internal analytical candidate. Section 12 admitted via #4336, merge 8ac5a4b6ebdc109dd29e7af58527329198fac7be; protected starting revision 4a0a75c7c0ee3fded5106992a99cac74e3b4b76a. Fix A>=1024 before n tends to infinity. The SPS enrichment is to retain one entire checkerboard class temporarily, rather than freeze the charge support. The complementary class then has an exact weighted binary-slice law. We obtain a physical two-reservoir comparison that includes support-changing reactions and relative charge transfers, not just isolated-sign compensation. The new conditional estimates do not yet constitute the constitutive law for the full charge field.
+
+### 13.1 Conditional weighted slice and a uniform comparison
+
+For either checkerboard color iota on the even torus, freeze all bits on the other color. There are no intralayer interactions between sites of the free color and no vertical Gibbs interaction. Conditional on the frozen bits and the total number of particles on the free color, the free physical bits have law proportional to
+
+$$
+\prod_{j=1}^{N} w_j^{x_j}\ \mathbf1_{\{\sum_j x_j=k\}},
+\qquad A^{-4}\le w_j\le A^4.
+$$
+
+Here w_j is A raised to the difference in aligned neighbor bonds for bit values one and zero. The same formula applies on any selected region of the free color when its exterior bits are fixed. The particle count k fixes the total charge on the selected cells but does not fix their support, number of charged cells, or neutral states.
+
+Consider a comparison chain on the k-slice that at rate one for each unordered pair of distinct indices refreshes their occupations conditional on their sum. For active pairs the probability to transfer from occupied j to empty l is w_l/(w_j+w_l). Let r=(1+A^8)^(-1). This chain has spectral gap at least Nr in microscopic time, uniformly in the weight vector and k (singleton sectors require no gap).
+
+Proof: for two configurations at exchange distance one, let a,b be the two discrepant indices. Match pair clocks by the permutation interchanging a,b. Common pairs outside a,b update identically. For a common empty index j, match the possible transfers from a to j and from b to j; for a common occupied index j, match transfers from j into the respective vacant discrepant index. The other matched pair clocks are inactive in both chains. At each of the N-2 active matched clocks use the same uniform random number to decide the two transfers, so both succeed with probability at least r, making the configurations coincide. A single success leaves distance one. For the pair a,b couple its conditional heat baths identically, yielding equality at rate one. The instantaneous coupling of adjacent states therefore never increases distance and coalesces at rate at least 1+(N-2)r. To infer the gap directly, take a nonconstant eigenfunction of the positive generator, and select adjacent states whose signed difference equals its maximum absolute adjacent difference d>0. Each coupled jump leaves the difference at most d, or zero at coalescence. The eigenvalue equation for this difference gives eigenvalue times d at least [1+(N-2)r]d. All nonconstant eigenfunctions are covered since the slice graph is connected, and 1+(N-2)r>=Nr. Reversibility with the displayed weighted law follows by the pair heat bath. Consequently
+
+$$
+\mathrm{Var}(f)\le\frac{1}{2Nr}\sum_{j<l}\mathbb E[(f(T_{jl}X)-f(X))^2].
+$$
+
+T_jl is an ordinary bit transposition. We used the upper bound one on the active comparison rates. In contrast to Section 12.4 this slice can move individual bits between cells and between layers. No isolated charge assumption, reservoir density lower bound or contour rarity is used here.
+
+### 13.2 Physical realizations of cross-layer transfers
+
+For two physical bits on distinct free cells a,b in the same layer, Section 12.1 gives a relay along a Manhattan path between them. Equal bits require no move. For different layers, use the conjugation identity: first interchange the two bits at cell b by a physical rung; then relay the endpoint transposition in the layer of a; finally interchange the two bits at b by a rung again. As a permutation this exchanges exactly the requested bits and restores every other bit, including the other bit at b. All operations preserve the full count, and an inactive exchange is omitted. If a=b use a single rung. For path length l there are at most l+2 active exchanges, and at most six bits differ from the initial configuration throughout: at most two from the first rung and four from the relay. The Gibbs comparison factor is at most A^24, as in Section 12.2. Each elementary active exchange has heat-bath probability at least r. Before a rung step the current state is a fixed permutation of the initial state, so reconstruction has no ambiguity. Before a relay step the initial state is recovered from the current state, the direction and p,r indices of Section 12.1 (where r in that section denotes an index, not the rate bound), and the fixed first rung permutation if present.
+
+Define G_iota(R) by requiring that every cyclic straight interval of R cells contains among its frozen-color sites both bit values in each of the two layers. This condition is measurable in the frozen data. For the unconditioned physical two-layer product, finite energy gives probability at least c=(1+A^4)^(-1) of each value at a bit given all other bits. Iteration over the at least floor(R/2) frozen sites of an interval, a union bound over intervals, layers and values, and the canonical collision division of WP57 yield
+
+$$
+\pi_n(G_\iota(R)^c)\le C_A n^3\exp[-c\lfloor R/2\rfloor].
+$$
+
+The optional first rung only modifies the free endpoint b and hence never changes any anchor. On G_iota(R) the initial word for the relay has runs of identical bits of length at most 2R (the path has at most one turn). Its reconstruction indices have at most (2R+2)^2 possibilities per orientation at each path edge. As in Section 12.3 we restrict the initial configuration only; no condition is imposed on intermediate states. The path comparison, including the two possible endpoint rung steps, gives
+
+$$
+\mathbb E[\mathbf1_{G_\iota(R)}(f(T_{jl}X)-f(X))^2]
+\le C_A(l+2)(R+1)^2
+\sum_{e\in\mathcal P(j,l)}\mathbb E[c_e(\Delta_e f)^2].
+$$
+
+In this formula the path length l in the prefactor is the number of cell edges, independent of the bit-index notation. The set of physical bonds in the sum consists of the path in the layer of j and, for different layers, the rung at the destination cell. The bound uses telescoping Cauchy-Schwarz, the injective reconstruction just proved and the rate lower bound; at the destination rung count both possible visits. It also covers a same-cell transposition. Constants absorb the two orientations, two rung visits and the fixed A^24/r. No instantaneous rate of a fictitious distant exchange is asserted for the physical process.
+
+### 13.3 One- and two-reservoir comparisons
+
+Partition each cyclic coordinate into intervals of lengths between b and 2b, as in Section 12.4, with 2<=b<=n/8. A box U will be either a single block or the union of two adjacent blocks. These are rectangles of side lengths between b and 4b in periodic coordinates; choose a lift for paths within each rectangle. Write F_iota,U for the information consisting of every physical bit outside the free-color sites of U and the total number of particles in those free sites. Let K_iota,U denote conditional expectation onto this information. This retains the full total charge in U but not the separate totals on its constituent blocks, nor the local charge support on its free color.
+
+The number N of free physical bits in U is at least b^2-1. Apply the weighted-slice inequality to its conditional law. Integrate over the anchor event (which is retained by this projection). Compare each transposition by the relay estimate. Use a deterministic horizontal-then-vertical path for an ordered pair of endpoint cells, so length is at most 8b. Each cell edge in U occurs in O(b^3) of these ordered paths: one endpoint's row or column is fixed and at most three coordinates vary. Each rung can be used in O(b^2) paths, since its destination cell is fixed. Including the two layer labels at each endpoint changes these counts by at most a factor four. The factor 1/N of the slice inequality and these path counts give
+
+$$
+\mathbb E[\mathbf1_{G_\iota(R)}\mathrm{Var}(f\mid F_{\iota,U})]
+\le C_A b^2(R+1)^2
+\sum_{e\ \mathrm{inside}\ U}\mathbb E[c_e(\Delta_e f)^2].
+$$
+
+The sum includes physical rungs. On the bad event, retained measurability bounds the integrated conditional variance by E[1_bad f^2], at most the fourth norm squared times the square root of its probability. Adjacent-box unions in the partition overlap with bounded multiplicity: each block belongs to at most four adjacent pairs. Therefore with the full diffusive Dirichlet form,
+
+$$
+\boxed{
+\sum_{B\sim B'}\|(1-K_{\iota,B\cup B'})f\|^2
+\le C_A\frac{b^2(R+1)^2}{n^2}\langle f,Lf\rangle
++C(n/b)^2\|f\|_4^2\sqrt{\pi_n(G_\iota(R)^c)}.
+}
+$$
+
+The sum is over unordered adjacent block pairs. The same estimate holds with single blocks in place of pairs. For a single color, given its frozen complement and each block's free count, the conditional laws on different blocks are independent. Tensorization of the single-box estimate proves the corresponding bound for the squared error of the joint one-color projection, without requiring that adjacent-box projections commute.
+
+Take R=ceil(24 c^(-1) log n), b=floor(n/(log n)^2), for all sufficiently large n at fixed A. The bad probability is O_A(n^(-9)), and the energy coefficient is O_A((log n)^(-2)); the block count is O((log n)^4). The total error on the right tends to zero for bounded diffusive energy and fourth moment. More generally b=floor(n/(log n)^(1+alpha)) for any fixed alpha>0 gives an energy coefficient O_A((log n)^(-2alpha)). These are asymptotic existence scales, not practical onset estimates; the constant in R can be extremely large.
+
+This is a two-reservoir transport estimate rather than just independent sign compensation. It changes the charge support on the free checkerboard, including creating and annihilating charged cells and transferring their net charge between neighboring reservoirs. For example a bit transferred from a neutral cell to another neutral cell changes their charges to -1,+1; the conjugated relay realizes this by physical moves even when the two bits lie in different layers. The comparison does not freeze the intervening material along a path; it restores it only at the endpoint. It preserves the combined reservoir count, not each separate count.
+
+### 13.4 Exact conditional thermodynamic force and the remaining transport problem
+
+For two adjacent boxes, conditional on their exterior and frozen bits, let
+
+$$
+Z_B(j)=[t^j]\prod_{a\in B\ {\rm free}}(1+w_a t)
+$$
+
+where the product is over physical bits. Conditional on the combined free count k, the split count j has probability proportional to Z_B(j) Z_B'(k-j), where the prime on the block name denotes the neighboring block, not a derivative. These coefficient sequences are strictly positive on their feasible ranges. For the comparison complete-graph exchange process in the union, define the cross-box transition rates on the split count by conditional averaging of its actual pair heat-bath rates at each j. Call the rates u(j) for j to j+1 and d(j+1) for the reverse transfer. They obey exactly
+
+$$
+\frac{u(j)}{d(j+1)}
+=\frac{Z_B(j+1)Z_{B'}(k-j-1)}{Z_B(j)Z_{B'}(k-j)}
+$$
+
+on every feasible neighboring pair, by detailed balance. This identifies the discrete chemical-potential difference for the comparison transfer. Moreover u(j) is at least r times the number of occupied bits in B' times the number of vacant bits in B, since these counts are fixed on the split sector. Analogously the reverse rate is bounded below by r times the corresponding reverse count product. These are explicit conditional conductances of the comparison chain; the physical energy controls this chain through Section 13.3. We have not identified these rates with the actual averaged physical interface flux or asserted that the physical dynamics is Markov on the split count.
+
+The two-reservoir estimate applies uniformly to the full physical density semigroup orbit and normalized resolvent correction g_n(z) of Section 11.5 for z in a fixed compact positive interval. Their bounded energy and fourth moment are already established. Thus each such predictor is asymptotically insensitive, in aggregate squared conditional variance over adjacent pairs, to all support/sign/neutral rearrangements on either single checkerboard color of each adjacent union at fixed combined free count. This is a constraint on possible collective memory witnesses, now covering changes of support and exchanges of reservoir counts, not just isolated signs. It holds throughout A>=1024 and does not require Section 10's stronger neutral threshold.
+
+The projections for the two complementary colors do not in general commute. The weighted law is a product only conditional on the frozen color, and even after fixing the full combined reservoir charge the two sets of frozen bits can carry shared information. Separate vanishing conditional errors do not imply vanishing error for their intersection uniformly in n. Also the diffusive constitutive coefficient requires an energy-controlled constitutive replacement, not just the conditional variance estimates for the predictor. At macroscopic b the comparison has a logarithmic loss, and the retained block charge itself must not be discarded by an instantaneous mixing assumption. The next concrete obligation is a quantitative overlap comparison on the two colors, restricted to the phase-even charge sector, or a direct two-color constitutive replacement for the actual interface current with no such assumption. No complete collective transport decision, independent certification, or identification of the physical coefficient is claimed.
+
+
+## 14. Physical thermodynamic force and nondegenerate diffusive response without logarithmic loss
+
+Internal analytical candidate. Section 13 admitted by #4348 (eed437a0c3e89cae7ce35a6f05398cb0c55e3ed5); protected starting revision b0797efafa9e6e8aae8d182a4a354289ee081f63. Fix A>=1024 before n tends to infinity. This section targets the actual physical response, not a new comparison-process constitutive coefficient. The SPS move is to descend a conditional Poisson solution as a flow, rather than transfer a worst-case Poincare inequality. This removes the logarithmic relay-congestion loss for a density source and proves strictly positive physical response at every fixed positive probe, and nonvanishing density spectral probability in a compact interval of finite positive diffusive rates. It does NOT prove that the physical response is independent of probe frequency.
+
+### 14.1 Exact physical force under a spatial chemical-potential tilt
+
+Write x_a for the physical bit at site a (including its layer). On an oriented physical bond a to b, let T_e be its exchange, c_e(X) the actual heat-bath exchange probability (take the active rate only), and J_e(X)=c_e(X)(x_a-x_b) the physical current. Set arbitrary positive fugacities t_a and tilt the equilibrium by the factor $\prod_a t_a^{x_a}$. Denote tilted expectations by E_t. Detailed balance of the original equilibrium pairs X and T_e X. For an active pair the ratio of their tilt factors, in the direction with x_a=1 and x_b=0, is exactly t_a/t_b. The equilibrium weights times their physical rates agree. Pairing their contributions therefore gives
+
+$$
+\boxed{
+\mathbb E_t J_e
+=\frac{t_a-t_b}{t_a+t_b}
+\mathbb E_t[c_e\mathbf1_{\{x_a\ne x_b\}}].
+}
+$$
+
+This is an exact instantaneous identity for the full physical generator in a tilted equilibrium initial distribution, including every defect interaction. It does not alter the physical transition rates. For t_a=exp(theta v_a), differentiation at theta=0 gives
+
+$$
+\left.\frac{d}{d\theta}\mathbb E_t J_e\right|_{\theta=0}
+=\tfrac12(v_a-v_b)\mathbb E_\pi[c_e\mathbf1_{\{x_a\ne x_b\}}].
+$$
+
+For a cell chemical potential, v is the same on both layers, so rungs carry no mean charge force. The identity establishes the actual instantaneous force-mobility relation, not merely the comparison-chain detailed balance of Section 13.4. It gives neither the renormalized transport coefficient nor its persistence after the state evolves away from the tilted family. In particular its initial mobility is the bare jump activity; the previously proved positive microscopic current spectral mass shows why it cannot automatically be substituted for the relaxed mobility.
+
+### 14.2 A conditional source of macroscopic density variance
+
+Let K_iota now be the conditional expectation given the entire frozen checkerboard color (the free count is determined by the global physical count). This projection is global, not mesoscopic. Write
+
+$$
+U_n=(1-K_\iota)Z_n,\qquad \sigma_n=\|U_n\|^2 .
+$$
+
+We have $\langle U_n,Z_n\rangle=\sigma_n$ and $\sigma_n\le1$. Moreover $\sigma_n\ge s_A>0$ uniformly for sufficiently large even n. Here is a direct proof not using a conditional susceptibility limit. In one free layer, choose disjoint pairs of free cells with columns in the first twelfth of the period and their translates by an even integer nearest n/2. For sufficiently large n there are at least a constant times n^2 pairs, and their normalized cosine weights differ by at least c_A/n (use the WP57 upper susceptibility bound). Condition on the frozen data, all other free bits, and the sum of the bits of each chosen pair. The weighted slice then factors into independent two-bit conditional laws. On an active pair its variance contribution to Z is at least $r(1-r)$ times the squared weight difference, where $r=(1+A^8)^{-1}$.
+
+For completeness the unconditional canonical probability of activity of any specified physical pair is at least $A^{-16}/2$. For any other ordered distinct pair of physical sites, a permutation using at most two transpositions maps that pair to the specified one. It changes at most four bits and at most sixteen aligned-bond indicators, is bijective on the exact physical count sector, and changes the Gibbs weight by at most A^16. Averaging the comparison over all ordered distinct pairs uses the deterministic half-count fraction of active pairs, $m/(2m-1)\ge1/2$. The conditional total variance inequality over the independent pair updates now proves the uniform lower bound on sigma. No conditional independence of the original unfrozen charge field is claimed.
+
+### 14.3 Conditional Poisson solution with a uniform exchange-gradient bound
+
+Given the frozen color, consider the weighted-slice complete-graph heat bath of Section 13.1 with rate one per unordered pair. Let M be its positive microscopic generator. The number of free physical bits is N=n^2. Its conditional equilibrium is the actual physical conditional law. On each slice solve the centered Poisson equation
+
+$$
+M\phi=U_n .
+$$
+
+For a singleton slice set phi=0. For all other slices the gap and irreducibility in Section 13.1 give a unique centered solution. The key estimate is not just its L2 norm. At two adjacent slice states, the absolute difference of U is at most C_A/n, since the conditional mean is constant on the slice and only two weights of Z change. The maximum-gradient argument from the explicit adjacent-state coupling of Section 13.1 applies also to this Poisson equation: choose adjacent states attaining the maximum signed difference d of phi. Matched jumps never increase the difference beyond d and coalesce at rate at least Nr. Subtract the two Poisson equations. The right side is at least Nrd, while the left side is at most C_A/n. Thus uniformly over all frozen data, counts and free endpoint swaps,
+
+$$
+|\phi(T_{ab}X)-\phi(X)|\le C_A/(nN).
+$$
+
+The constant absorbs 1/r and the susceptibility floor. In the actual full equilibrium the conditional integration by parts gives, for every real test f,
+
+$$
+\langle U_n,f\rangle
+=\tfrac12\sum_{a<b}\mathbb E_\pi[c^*_{ab}(X)\Delta_{ab}\phi(X)\Delta_{ab}f(X)] ,
+$$
+
+where the pair ranges over free physical bits and c* is the weighted-slice heat-bath rate, at most one. This is a representation of a density source as the divergence of a comparison flow with uniformly small edge coefficients.
+
+### 14.4 Equilibrium-averaged relay multiplicity
+
+Route each active comparison swap along the actual physical path of Section 13.2: a deterministic shortest horizontal-then-vertical cell path (length at most n), reversed if required to orient the occupied endpoint first, with the two endpoint rungs for distinct layers. Equal cell endpoints use one rung. No global anchor event is needed in the present proof.
+
+For fixed endpoint pair and a fixed physical bond e on its route, let m_e(X) be the number of possible starting configurations and relay step visits whose pre-step configuration is X. For a rung this is at most two, since the pre-step configuration is a fixed permutation of the original for each visit. For an intralayer bond, fix one of the two orientations and its position j in the path. A reconstruction is uniquely specified by the relay indices p<=j<r as in Section 12.1, including inversion of the optional first rung. The relay base word has all ones on the strictly intermediate positions p+1 through r-1. The pre-step word differs from that base word at no more than four positions. In particular, if a given reconstruction with r-p=t exists, the pre-step configuration has at most six zeros on a specified set of t-1 distinct bits of that physical layer. Using six rather than four only weakens the bound.
+
+We record the local canonical transfer needed for this event. For any event depending on at most 2n+10 specified physical bits, its canonical probability is at most C_A times its unconditioned two-layer probability, uniformly for sufficiently large n. Condition in the unconditioned product on the whole second transformed layer, one checkerboard class of the first, and the specified bits of the first. The event is measurable and at least n^2/4 first-layer free bits remain independent with probabilities in the interval [c,1-c], c=(1+A^4)^(-1). The WP57 checkerboard Fourier atom bound gives conditional count collision probability at most C_A/n, whereas its unconditional probability is at least c_A/n. Division proves the assertion. This extends Section 10.2's local inclusion argument to arbitrary events on the specified bits, without requiring a contour description.
+
+In the unconditioned product the probability of at most six zeros among t-1 prescribed bits is at most
+
+$$
+7(t+1)^6(1-c)^{\max(0,t-7)} .
+$$
+
+Indeed select the exceptional zeros and bound the probability that the rest are ones by sequential finite-energy conditioning. Thus the same estimate times C_A holds for the reconstruction event in the actual canonical law. At fixed j there are at most t index pairs of separation t. By the triangle inequality in L2,
+
+$$
+\|m_e\|_2\le
+C_A\sum_{t\ge1}t(t+1)^3(1-c)^{\max(0,t-7)/2}
+\le C'_A<\infty .
+$$
+
+This uniform bound is for each fixed endpoint pair and bond, not a pointwise bound on all relay paths. Rare long runs are paid for by equilibrium probability. This is the source of the removal of the logarithmic loss; it cannot be used to remove that loss from an arbitrary quadratic Dirichlet comparison where the test gradient is itself correlated with the reconstruction multiplicity.
+
+### 14.5 Descent of the conditional density flow
+
+Telescope each endpoint difference of f in the conditional Poisson identity along its physical route. Collect the pre-step terms into coefficients H_e(X) with the physical jump difference $\Delta_e f=f(T_eX)-f(X)$. More precisely each initial pair contribution to H is its coefficient $\tfrac12 c^*_{ab}\Delta_{ab}\phi$ times the original-to-pre-step Gibbs probability ratio. The latter is bounded by A^24 by Section 13.2, since every intermediate differs at at most six bits. Inactive physical moves are omitted. The exact finite identity is
+
+$$
+\langle U_n,f\rangle=\sum_e\mathbb E_\pi[H_e\Delta_e f].
+$$
+
+An intralayer bond lies on at most C n^3 deterministic endpoint-pair routes, by the same row/column count as in Section 13.3, including both possible layer labels and reversal of the route. A rung is on at most C n^2 such routes because the destination cell is fixed. The gradient bound of Section 14.3, the bounded Gibbs ratio and the mean-square multiplicity bound of Section 14.4, followed by the triangle inequality in L2 over pairs, imply
+
+$$
+\sup_e\|H_e\|_2\le C_A n^3/(nN)=C_A .
+$$
+
+On active physical exchanges c_e>=r, and H vanishes when the move is inactive. There are 5n^2 physical bonds. Cauchy-Schwarz with the actual reversible Dirichlet form therefore yields
+
+$$
+\boxed{
+|\langle U_n,f\rangle|
+\le C_A\langle f,L_nf\rangle^{1/2}
+}
+$$
+
+for every real test f, with a constant independent of n. Equivalently $\|L_n^{-1/2}U_n\|\le C_A$ on the positive spectrum; the inequality itself implies orthogonality to the kernel. This is a full physical inverse-energy estimate, at diffusive scaling, not an estimate for a collision-deleted generator. The construction accounts for support-changing paths and rungs. It needs no strong-temperature threshold beyond the existing A>=1024 setting. The bounds can be very pessimistic in A.
+
+### 14.6 Consequence: nonzero physical response and genuine finite diffusive-rate density activity
+
+Let $v_n(z)=(L_n+z)^{-1}Z_n/\widehat c_n(z)$ be the normalized variational optimizer for a fixed z>0. It satisfies $\langle Z_n,v_n\rangle=1$, and its actual energy identity is
+
+$$
+D_n(z)=\langle v_n,L_nv_n\rangle+z\|v_n-Z_n\|^2 .
+$$
+
+By the descended flow inequality and the definition of sigma,
+
+$$
+\sigma_n=\langle U_n,Z_n\rangle
+\le C_A\langle v_n,L_nv_n\rangle^{1/2}
++\sqrt{\sigma_n}\|v_n-Z_n\| .
+$$
+
+A two-term weighted Cauchy-Schwarz estimate gives
+
+$$
+\boxed{
+D_n(z)\ge\frac{\sigma_n^2}{C_A^2+\sigma_n/z}
+\ge\frac{s_A^2}{C_A^2+1/z}>0 .
+}
+$$
+
+The upper bound $D_n(z)\le a_0$ is the bare-energy trial bound. Thus for every fixed positive probe the physical response remains nondegenerate as n grows. This conclusion is stronger than a positive initial jump activity: microscopic fast spectral mass alone could provide that activity while the normalized density became frozen on diffusive time.
+
+To express the stronger content directly, let $\nu_n(I)=\|E_{L_n}(I)Z_n\|^2$ be the spectral probability of the normalized physical density. This is NOT the compressed inverse-energy current measure eta used in the memory criterion. The density has first moment at most a_0. For fixed 0<delta<M, the two endpoint parts of its pairing with U satisfy
+
+$$
+|\langle U_n,E_{L_n}([0,\delta])Z_n\rangle|\le C_A\sqrt{\delta},
+\qquad
+|\langle U_n,E_{L_n}([M,\infty))Z_n\rangle|
+\le\sqrt{a_0/M}.
+$$
+
+The first uses the full inverse-energy estimate (including kernel orthogonality); the second uses $\|U_n\|\le1$ and the bare-energy tail. Choose delta small and M large, independently of n at fixed A, so both bounds are at most s_A/4. Then Cauchy-Schwarz on the remaining interval proves
+
+$$
+\boxed{\nu_n((\delta,M))\ge s_A^2/4.}
+$$
+
+There is therefore a uniform nonzero amount of actual normalized density variance evolving at finite positive diffusive rates. Neither a completely frozen density nor a density response carried only by arbitrarily fast modes can explain the material. Any autonomous limiting single-rate density law, if established, must have a strictly positive rate.
+
+### 14.7 What remains for the autonomous constitutive law
+
+The instantaneous physical thermodynamic-force identity in Section 14.1 and the nondegenerate response theorem in Section 14.6 are complementary. The former identifies the physical force and bare activity exactly, and the latter proves that the full interacting dynamics realizes nonzero transport on diffusive time. They do not identify the frequency dependence of the renormalized response. In particular the existence of a positive compact interval of density spectral probability is compatible with a single rate OR a distribution of finite rates. The remaining objective is still
+
+$$
+D_n(z_2)-D_n(z_1)\longrightarrow0
+$$
+
+for fixed positive probes, or an actual surviving finite-rate compressed-current witness. A uniform zero-probe lower bound is not proved here; the displayed lower bound degenerates as z tends to zero. The conditional density source U is not the whole Z, so no full density inverse-energy bound follows simply by dropping its conditional mean.
+
+There is also a structural distinction in composing the preceding checkerboard updates. For a region with exterior fixed, the two ranges in Section 13 intersect in the information consisting of the exterior and BOTH checkerboard counts: at fixed counts each pair of color configurations has positive weight, and any function simultaneously measurable in each complementary color and the other count is constant on this product fiber. In particular the two update families preserve these two counts separately, even though a physical intralayer exchange transfers particles between colors. A uniform overlap-angle estimate alone would therefore not yield the full combined-count projection. The missing channel must be accounted for by cross-color physical transfers. The present Poisson-flow descent avoids an unjustified angle assumption and captures a nontrivial physical transport source, but does not prove that this source spans the entire charge-coupled slow sector. This is the precise residual boundary. No fixed-temperature scalar autonomy, unique limiting coefficient, hydrodynamic process limit, novelty or independent certification is claimed.
+
+
+## 15. Sharp physical moving-particle comparison and the joint two-block replacement
+
+Internal analytical candidate. Section 14 admitted by #4356 (254cb5b38d4673a7bff3768aed93584ef27d39a9), protected base 2b50a6dbb069cd25bcf01417881e171d10da5b85. Fix A>=1024, independently of n. The preceding relay argument has a logarithmic loss for arbitrary tests and a sharp diffusive estimate only for its particular Poisson source. Here we remove the loss for arbitrary tests and explicitly bridge the two checkerboard counts. The SPS move is to group the free-color sites by their finitely many conditional energy types. This adapts the finite-type moving-particle proof of Varadhan and Yau, *Diffusive limit of lattice gas with mixing conditions*, Asian J. Math. 1 (1997), section 6 (https://www.intlpress.com/site/pub/files/_fulltext/journals/ajm/1997/0001/0004/AJM-1997-0001-0004-a001.pdf). Their moving-particle construction, not their hydrodynamic theorem or its mixing assumptions, is used here. The original low-temperature canonical phase problem does not satisfy their arbitrary-boundary uniform mixing hypotheses by anything established in WP57–58.
+
+### 15.1 Finite energy types, not rare anchors
+
+Let a line of N+1 binary sites have probability proportional to the product of positive weights to the occupation bits, conditional on a specified total count. Let R be the ratio of maximal to minimal weight. Suppose there are at most r distinct weights among the interior sites (endpoints can have arbitrary weights in the same range). For any function f of the bits, write T_ij for a transposition. We establish
+
+$$
+\mathbb E[(f\circ T_{0N}-f)^2]
+\le (4R^2)^r N \sum_{j=0}^{N-1}
+\mathbb E[(f\circ T_{j,j+1}-f)^2].
+$$
+
+The r=0 case has N=1. For the induction select one interior weight type, and form the subsequence consisting of the endpoints and every interior site of that type. Exchange its endpoints by the usual sequence of consecutive subsequence transpositions, moving forward along the subsequence and back excluding the final edge. Each interval between consecutive subsequence sites has length d_i and is traversed at most twice. At each intermediate permutation of the subsequence the probability ratio relative to the initial state is at most R^2: only the two endpoint weights differ from the common interior weight and the total occupation on the subsequence is preserved. The permutations are fixed by the weights, not by the bit values, and are bijective on the slice. Apply weighted Cauchy-Schwarz along the sequence, using each interval length d_i as its weight. The sum of those lengths, with multiplicities, is at most 2N. After changing measure by the preceding ratio, apply the induction hypothesis to each interval, conditional on all its exterior bits. Its interior has at most r-1 distinct types. The interval-length factor in the induction bound cancels the inverse d_i in weighted Cauchy-Schwarz, and each original neighboring edge is used at most twice across the intervals. This gives the displayed coefficient by induction. There is no probability estimate on the occurrence or maximum spacing of any weight type, and no restriction to typical configurations.
+
+### 15.2 Real physical paths, including cross-color and cross-layer exchange
+
+Take a deterministic simple horizontal-then-vertical shortest cell path of length d on the even torus. For two endpoints in the same checkerboard class and the same physical layer, retain every other site of this path (including both endpoints). Freeze every other physical bit. Conditional on the count on these retained path sites, their weights are in the five-element set
+
+$$
+\{A^{-4},A^{-2},1,A^2,A^4\}.
+$$
+
+They do not interact directly because they are all of the same color. Apply section 15.1 and integrate the conditional estimate. A consecutive transposition on this subsequence exchanges sites at physical path distance two. Realize it by the three adjacent transpositions on the corresponding two-edge segment (forward, next, first). Each intermediate is a fixed permutation supported on at most three physical bits; the equilibrium weight ratio is at most A^12 and its map is bijective. Each active physical exchange has rate at least r_A=(1+A^8)^(-1). Cauchy-Schwarz over three steps and change of measure therefore bound the subsequence transposition by 6A^12/r_A times the sum of actual rate-weighted squared jumps on its two-edge segment. The segments are disjoint in edges. Thus the endpoint inequality has a constant depending only on A times d, not d times a logarithm.
+
+If the endpoints have opposite colors and d>1, conjugate the same-color transposition from the start to the penultimate cell by the last adjacent physical transposition. The first and last conjugating swaps, and the change of measure in the middle term, cost only a fixed constant: the first permutation involves two bits and the prefix before the last swap is a permutation of at most three bits. For d=1 use the physical exchange directly. If the endpoints lie in different layers, conjugate by the destination rung, as in section 13.2. For the final rung's change of measure the prefix again permutes at most three bits. A same-cell cross-layer transposition uses just its rung. Each application of the conjugation bound uses the inequality for a *fixed transposition of endpoint bits*, not the probability ratio of an arbitrarily long sequence. All changes of measure preserve the full physical count.
+
+Consequently there is a finite C_A independent of n, of the endpoints, and of f such that
+
+$$
+\boxed{
+\mathbb E_\pi[(f\circ T_{ab}-f)^2]
+\le C_A(d+1)\sum_{e\in\mathcal P(a,b)}
+\mathbb E_\pi[c_e(\Delta_e f)^2].
+}
+$$
+
+The set of physical bonds on the right is the chosen cell path in the starting layer and, when needed, the destination rung. This applies to *all* physical bit transpositions, regardless of support, color or charge signs, and to every square-integrable test. The proof works at any fixed A>=1; the ordered-regime hypotheses are needed for the earlier WP58 asymptotic statements, not this comparison. There is no exceptional event, fourth-moment assumption, or comparison with an independent physical process. This is a scale-sharp diffusive moving-particle estimate, in the sense of its path-length dependence. It is not a sharp numerical bound on the temperature-dependent transport coefficient.
+
+### 15.3 A full joint exchange energy, without a checkerboard conservation defect
+
+For a rectangle U of side lengths between b and 4b, define an auxiliary complete-graph heat bath on its N_U=2|U| physical bits at fixed exterior and total particle count. Each unordered pair has clock rate 1/N_U and is refreshed at its exact conditional Gibbs heat-bath probability c*_ab in the full interacting law. Its averaged microscopic energy is
+
+$$
+\mathcal D_U^*(f)=\frac{1}{2N_U}
+\sum_{a<b\ \mathrm{in}\ U}
+\mathbb E_\pi[c^*_{ab}(\Delta_{ab}f)^2].
+$$
+
+This is a reversible comparison form on the actual conditional interacting ensemble, NOT a weighted product slice. It includes all cross-color and cross-layer transfers. The only common invariant of its pair exchanges inside U is the total count (and exterior), because any two configurations with that count are related by transpositions. Thus the separate checkerboard counts identified in section 14.7 are no longer an artificial invariant.
+
+Choose horizontal-then-vertical paths inside U. A horizontal cell edge has fixed start row, a vertical edge fixed destination column, so at most Cb^3 endpoint-pair routes use it. A destination rung has at most Cb^2 routes. The path-length factor is O(b); N_U is at least 2b^2. Summing the preceding bound with c*<=1 gives
+
+$$
+\boxed{
+\mathcal D_U^*(f)
+\le C_A b^2\sum_{e\ \mathrm{inside}\ U}
+\mathbb E_\pi[c_e(\Delta_e f)^2].
+}
+$$
+
+For a collection of single boxes or adjacent unions in a partition with bounded overlap this proves
+
+$$
+\sum_U\mathcal D_U^*(f)
+\le C_A(b/n)^2\langle f,L_nf\rangle.
+$$
+
+This comparison holds for arbitrary f without the anchor logarithm or exceptional term of section 13.3. In particular for the normalized physical resolvent correction g_n(z), with z in any compact positive interval, the total joint comparison energy tends to zero for *any* b_n=o(n). Unlike the separate-color comparison, the comparison energy measures actual changes in both counts, charge support, and internal neutral information simultaneously.
+
+It would be invalid to infer a uniform conditional variance bound on this joint interacting chain merely from the uniform weighted-slice gap of section 13.1. Its equilibrium is not a product, and ordered phases with rare interfaces can give small eigenvalues. The above comparison by itself establishes no uniform gap for the full complete-graph interacting heat bath.
+
+### 15.4 A true two-block estimate at fixed local volume and growing separation
+
+We can nevertheless obtain a combined-count variance estimate, without any overlap-angle or phase-gap assumption, for two fixed-size boxes separated by a growing distance. Let Q be an l by l square, with l fixed. At a translation x, use the union U_x=(x+Q) union (x+y+Q), with disjoint boxes, and let K_x be conditional expectation given every exterior physical bit and the combined count in U_x. Write d for the shortest torus graph distance of y from zero. There are N_U=4l^2 bits in U_x. At fixed exterior and count, the probability ratio of maximal to minimal Gibbs weight on this union is at most A^{4N_U}: at most four intralayer bond indicators per included bit can depend on it. Compare the conditional variance and squared transposition energy to those of the uniform binary slice using this ratio and section 12.4's slice inequality. Integrate the result:
+
+$$
+\|(1-K_x)f\|^2\le
+\frac{A^{4N_U}}{N_U}
+\sum_{a<b\ \mathrm{in}\ U_x}\mathbb E_\pi[(\Delta_{ab}f)^2].
+$$
+
+Apply section 15.2 to deterministic translated routes, now allowing their middle portions to cross the intervening material. For each fixed pair of endpoint offsets there are at most C(d+l+1) bonds on the base route. Sum over every x on the torus. Each fixed bond type appears with multiplicity at most C(d+l+1) under these translations. The factor from path length is also at most C(d+l+1); the number of offset pairs is at most N_U^2. Thus
+
+$$
+\boxed{
+\sum_x\|(1-K_x)f\|^2
+\le C_{A,l}\frac{(d+l+1)^2}{n^2}\langle f,L_nf\rangle.
+}
+$$
+
+This is an aggregate two-block conditional variance comparison for the full interacting material. It retains only the combined count of the two boxes, not their separate counts or their checkerboard occupations. It covers growing separation d=o(n) at fixed l with vanishing aggregate error, and separation at most epsilon n with aggregate error O_{A,l}(epsilon^2) in the iterated limit n to infinity then epsilon to zero. It imposes no arbitrary-boundary uniform mixing assumption. The constant is not uniform in l, which must be fixed before taking these limits. The estimate is distinct from assuming the two separated boxes statistically independent after conditioning.
+
+### 15.5 A direct inverse-energy current-replacement consequence, with its scaling boundary
+
+For bounded translated cylinder functions F_x supported on one of the boxes or their union, define the centered local source Y_x=F_x-K_x F_x. Let a_x be deterministic weights bounded by C/n (the normalization of a two-dimensional density fluctuation wave). By conditional centering, Cauchy-Schwarz over x and the preceding aggregate variance inequality,
+
+$$
+\begin{aligned}
+|\langle \sum_x a_xY_x,f\rangle|
+&=|\sum_x a_x\langle Y_x,(1-K_x)f\rangle|\\
+&\le C_{A,l,F}\frac{d+l+1}{n}\langle f,L_nf\rangle^{1/2}.
+\end{aligned}
+$$
+
+The constant uses the uniform bound on F_x and sum_x |a_x|^2<=C^2. This is a direct physical inverse-energy bound for these two-block-centered sources, not merely a variance estimate on test functions. It applies to projections off the retained density modes as well when testing in their orthogonal complement. In particular it controls such centered pieces of density-normalized local gradient potentials in the binary-interaction current of section 7, at fixed local size and submacroscopic separation. No assertion is made that the remaining conditional expectation of the binary potential is a linear function of the charge.
+
+The scale distinction for the nongradient source is essential. The actual continuity equation in section 7 multiplies the higher-order current Fourier sum by a coefficient of order n. The displayed bound alone cannot make that entire current vanish: its error is multiplied by n, so even at fixed d,l it is only O(1). That is exactly the scale at which the local microscopic renormalization is known to occur. One still needs a cancellation from the physical local corrector, and a uniform large-block or current-closure argument to control its remaining collective part. Merely transferring the density-normalized estimate to the current-normalized source would be an incorrect proof of autonomy.
+
+### 15.6 Implication for the autonomy decision
+
+The no-log moving-particle comparison closes the mechanical conductance bottleneck across both colors, and the fixed-local-volume two-block inequality gives a direct physical inverse-energy replacement, on its stated source class. The unresolved obligation is not the possibility of a conserved transformation or the separate checkerboard counts. It is the phase-appropriate joint conditional current replacement at current normalization, after subtracting the optimized microscopic corrector. In particular we have not shown that the conditional slow components of the corrected current are exhausted by the conserved density gradient, with an inverse-energy error tending to zero. Neither the comparison form bound nor the iterated two-block estimate proves that fact.
+
+The classical Varadhan–Yau hydrodynamic theorem assumes a stronger mixing condition uniformly in boundary conditions and chemical potential (section 2, Assumption A) and uses finite-volume diffusive gap estimates in its current replacement and closed-form argument. The fixed ordered bilayer has two orientations; its existing phase-conditioned static decay is not that uniform hypothesis. We therefore do not invoke the theorem to conclude closure. The desired frequency-independence at fixed A, unique limiting coefficient, and independent certification remain open. No new WP or artificial phase-conditioned rate has been introduced.
+
+
+## 16. Corrected-current cancellation at diffusive normalization and closed-form localization of the remaining memory
+
+Internal analytical candidate. Section 15 admitted via #4364 (f73e95e4a0af768e0f773fb35dda65dc253ab7d1), protected starting revision 2ba390dee4db524bc292c1bafa9331060c721473. Continue the current replacement itself, not another mechanical transport comparison. Fix A>=1024 first. The SPS enrichment is to work in the physical jump-field Hilbert space, rather than try to approximate arbitrary slow observables by local functions. We prove uniform current-level annihilation of local potential gradients against the actual finite-rate spectral sector, including slowly modulated potentials, and show that a surviving memory gap requires a closed, locally coclosed limiting physical jump field. We obtain a sharper cell-energy upper bound on the possible memory derivative. The final charge calibration of the harmonic component is not proved.
+
+### 16.1 Physical scaled jump fields and uniform cancellation
+
+Work in the complex first axial translation sector of WP58 Section 9, conjugate-first inner product, $k=2\pi/n$, $Z=T_kq/\sqrt{\chi_n}$. The cosine and sine problems have the same scalar response by translation and reflection. For a function f in this sector and a representative physical bond e of each of the five types (including the rung), define
+
+$$
+\mathcal F_{n,e}(f)=n^2(f(X^e)-f(X)).
+$$
+
+Define the representative-bond norm and inner product by
+
+$$
+\|F\|_{\mathrm{edge},n}^2=\frac12\sum_e\mathbb E_{\pi_n}[c_e|F_e|^2].
+$$
+
+All fields below are set to zero on inactive bonds. Translation covariance gives the EXACT identity
+
+$$
+\langle f,L_ng\rangle=\langle\mathcal F_n(f),\mathcal F_n(g)\rangle_{\mathrm{edge},n}.
+$$
+
+Here the n^2 from diffusive time and the n^2 translates of each bond cancel the two factors n^-2 in the jump differences. For a fixed cylinder function phi let
+
+$$
+h_{n,\phi}=T_k\phi/n,\qquad
+\mathcal F_n(h_{n,\phi})=D_k\phi ,
+$$
+
+with the finite derivative sum $D_k$ of WP58 Section 9. That section proves $\|h_{n,\phi}\|\le C_{A,\phi}n^{-1/2}$; no bounded-energy approximation of f by h is assumed. Consequently, for every f in this sector with $\|L_nf\|\le C$,
+
+$$
+\boxed{
+|\langle D_k\phi,\mathcal F_n(f)\rangle_{\mathrm{edge},n}|
+=|\langle h_{n,\phi},L_nf\rangle|
+\le C_{A,\phi} C n^{-1/2}.
+}
+$$
+
+This estimate is at current normalization (the scaled jump field), not density normalization. In particular let f range over the norm-unit spectral subspace of the compressed B with spectrum in [0,M] in the axial sector. Since $P$ is the projection onto Z there,
+
+$$
+L_nf=Bf+Z\langle R,f\rangle,\qquad
+|\langle R,f\rangle|=|\langle L_n^{1/2}Z,L_n^{1/2}f\rangle|
+\le\sqrt{a_0 M}.
+$$
+
+Thus $\|L_nf\|\le M+\sqrt{a_0M}$ uniformly over the full spectral subspace, however nonlocal f is. Also $D_k\phi-D_0\phi=O_\phi(n^{-1})$ pointwise. The cancellation therefore holds uniformly for all these finite-rate tests and for the local zero-wavevector potential gradients themselves. This is stronger than exclusion of fixed-range additive observables as witnesses: the tests here need not be additive or local. It does not say that the whole corrected displacement field lies in the annihilated space.
+
+The same bound holds for the actual normalized optimizer $v_n(z)=(L_n+z)^{-1}Z/\widehat c_n(z)$, uniformly for z in any compact positive interval. Its defining equation implies $\|L_nv_n(z)\|\le a_0+z+z\|v_n(z)\|$, and $\|v_n(z)\|\le(a_0+z)/z$. These follow from $\widehat c_n(z)\ge1/(a_0+z)$ and the resolvent norm. The difference of two such optimizers also has bounded generator image. We do not apply this ordinary-generator-norm bound to $g_n(z)=v_n(z)-Z$ individually; $L_nZ$ has a growing microscopic contribution.
+
+### 16.2 Cancellation even with slowly varying collective coefficients
+
+There is a useful extension that rules out a class of nonlinear mixed microscopic/collective potential contributions. Let H_n be any bounded function of the full physical configuration with $\|H_n\|_\infty\le C_H$ and $\sup_{X,e}n^2|\Delta_eH_n(X)|\le C_H$ for all physical bonds. For example any fixed bounded smooth function with bounded derivatives of a fixed finite collection of normalized macroscopic density waves has this property, by their susceptibility floors and Fourier jump bounds. There is no assumption that H_n and the local field are independent.
+
+Use the all-bond norm $\|F\|_{\mathrm{all},n}^2=(2n^2)^{-1}\sum_{x,e}\mathbb E_{\pi_n}c_{e+x}|F_{e+x}|^2$, which gives the same energy identity for arbitrary functions with scaled jumps. The product difference has the exact decomposition
+
+$$
+n^2\Delta(h_{n,\phi}H_n)
+=H_n n^2\Delta h_{n,\phi}
++h_{n,\phi}(X^e)n^2\Delta H_n .
+$$
+
+Detailed balance implies $\mathbb E c_e|h_{n,\phi}(X^e)|^2=\mathbb E c_e|h_{n,\phi}(X)|^2\le\|h_{n,\phi}\|^2$. The second field in the decomposition has all-bond norm at most $\sqrt{5/2}C_H\|h_{n,\phi}\|$. The first field therefore satisfies, for any f,
+
+$$
+\boxed{
+|\langle H_n n^2\Delta h_{n,\phi},n^2\Delta f\rangle_{\mathrm{all},n}|
+\le C_H\|h_{n,\phi}\|
+\big(\|L_nf\|+\sqrt{5/2}\langle f,L_nf\rangle^{1/2}\big).
+}
+$$
+
+In particular it tends to zero uniformly for the finite-rate tests of Section 16.1, including normalized resolvent optimizers, and for all H_n with the stated common bounds. This is a direct cancellation of local-potential jump fields with macroscopic state-dependent coefficients. It is not a closure assumption for all nonlinear slow functions or all possible current fields.
+
+### 16.3 A surviving finite-rate witness yields an actual closed limiting jump field
+
+Take any subsequence with local equilibrium convergence $\pi_n\to\pi_*$ and $\chi_n\to\chi_*>0$, obtainable by compactness and the susceptibility bounds. No uniqueness of either limit is assumed. The finite-pattern probability bound of WP58 Section 3, applied to an arbitrary fixed set of bits, gives full cylinder support of $\pi_*$. Under any fixed finite permutation of physical bits the exact finite Gibbs probability ratio is a bounded positive cylinder function independent of n once the support lifts without wrap. Passing the change-of-measure identity on cylinders to the limit shows that the same ratio is the Radon-Nikodym derivative for the corresponding permutation of $\pi_*$. This is sufficient for all local change-of-variable operations below.
+
+Take arbitrary axial-sector f_n with bounded diffusive energy. The edge norm of $\mathcal F_n(f_n)$ is bounded; the rates are bounded below by $r_A=(1+A^8)^{-1}$ on active bonds. On a further subsequence the pairings of these five fields with every cylinder test converge (take a countable dense system of rational cylinder tests). By Cauchy-Schwarz, local equilibrium convergence, and the Riesz representation theorem, the limit is represented by an edge field F in the rate-weighted L2 space of $\pi_*$, with
+
+$$
+\|F\|_{\mathrm{edge},*}^2\le\liminf_n\langle f_n,L_nf_n\rangle .
+$$
+
+To attain the stated liminf choose a subsequence along it before taking the diagonal extraction, or use the finite-test dual norm formula directly along the convergent pairing subsequence. The field vanishes on inactive bonds. Extend it to all bonds by lattice translation. This is justified by the exact translation law $\mathcal F_{n,e+x}(f_n)(X)=e^{ikx_1}\mathcal F_{n,e}(f_n)(\tau_xX)$; the phase tends to one for fixed x. Antisymmetry under reversal of a physical exchange follows from the exact involution identity for each finite jump and the local change-of-measure identity.
+
+The limiting field is closed: for every finite sequence of actual allowed exchanges which returns the configuration to itself, the sum of its edge values evaluated at successive configurations is zero almost surely on that loop event. Indeed the finite scaled jump sum telescopes to zero pointwise. Multiply by a cylinder test and the indicator of the local loop event, change variables in each term by the preceding finite permutation, then pass to the pairing limits. All change-of-measure factors are bounded cylinder functions, and an unweighted active-field test can be represented as a weighted one using $1/c_e\le1/r_A$ on active bonds. Density of cylinder tests gives the loop identity almost surely. There are only countably many finite exchange sequences, so all these identities hold on a common full-measure set. This is genuine physical configuration-space closedness, not the assumption that the weak limit has finite support.
+
+Let $\mathscr G_*$ be the closed edge-norm span of all $D_0\phi$ with phi a cylinder potential. The preceding cancellation proves that if f_n also has bounded generator image, then $F\perp\mathscr G_*$. In particular every finite-rate compressed spectral witness yields a closed limiting field locally orthogonal to all potential gradients. The displacement field for the normalized density has the explicit local limit
+
+$$
+\xi_e=\lim_n\mathcal F_{n,e}(Z)
+=\begin{cases}
+(2\pi i/\sqrt{\chi_*})(x_a-x_b), & e=(a,b)\text{ in the positive first axis in either layer},\\
+0, & \text{transverse bonds and rungs}.
+\end{cases}
+$$
+
+The sign follows by expanding $n(1-e^{ik})(x_b-x_a)/\sqrt{\chi_n}$. If a compact compressed spectral interval [epsilon,M] has inverse-energy current mass at least delta>0 along a subsequence, choose $f_n=E_B([\epsilon,M])R/\|E_B([\epsilon,M])R\|$. Then f_n has norm one, energy at most M, and bounded generator image as above. The exact current pairing and local limit give
+
+$$
+\boxed{
+\langle \xi,F\rangle_{\mathrm{edge},*}
+=\lim_n\langle R,f_n\rangle\ge\sqrt{\epsilon\delta}>0 .
+}
+$$
+
+The scalar pairing is real nonnegative by this choice of f. This proves that a surviving memory contribution cannot be an exact local-potential component, even when arising from a collective or nonlocal observable. It must have a nonzero displacement pairing in the locally coclosed closed-form sector.
+
+### 16.4 Uniformly local cohomology of the physical bilayer
+
+For the purely geometric finite-range subclass, we can characterize the closed forms exactly. Use Bannai, Kametani and Sasada, *Topological structures of large-scale interacting systems via uniform functions and forms*, Forum of Mathematics, Sigma 12 (2024), e107, Theorem 5.17 and Corollary 5.19 (https://doi.org/10.1017/fms.2024.61). Their uniform cohomology theorem identifies the quotient of translation-invariant closed uniform forms by gradients of translation-invariant uniform potentials with the group of homomorphisms from translations into the vector space of conserved quantities. We use this algebraic theorem only, not an L2 closed-form theorem for a Gibbs equilibrium.
+
+Its hypotheses apply to the physical infinite graph $\mathbb Z^2\times\{0,1\}$ with horizontal, vertical and rung edges. The binary swap interaction has exactly one conserved singleton direction, the total bit count. On any finite connected induced graph adjacent swaps generate all permutations and hence connect every equal-count fiber. The graph has one infinite connected complement of every graph ball: in each layer the removed vertices form a lattice diamond (radii differing by one, with the empty layer allowed for radius zero), each planar complement is connected, and outside the larger diamond the two complements join by rungs. Thus it is strongly transferable and hence transferable in the sense of the theorem. The spatial translation group $\mathbb Z^2$ acts freely, with two vertices in its fundamental domain.
+
+If a limiting F from Section 16.3 is uniformly local (each representative depends on a fixed finite set of bits), its almost-sure closed identities extend to all configurations, because every finite cylinder pattern has positive $\pi_*$ probability. It therefore defines a uniform closed form on finite-support configurations. The theorem gives, after complexification,
+
+$$
+F=D_0\phi+\alpha_1\zeta_1+\alpha_2\zeta_2 ,
+$$
+
+where $\zeta_j$ is the exchange derivative of the formal total particle position in axis j: the signed occupation difference on positive bonds of that axis, zero on other bonds. The exact uniform potential is representable by one cylinder translation sum: its bounded-diameter square-free monomial coefficients are translation invariant, with finitely many support shapes up to spatial translation. Choosing one representative per shape expresses its exchange derivative as $D_0\phi$. The layer labels remain part of the support shapes. The transverse reflection symmetry of the first axial sector, inherited by the spectral witness and the actual optimizer, excludes the transverse coefficient. Rungs do not introduce a third independent displacement, since the layer coordinate has only two values and its difference is a local potential gradient. Equivalently the quotient is two-dimensional before selecting an axis and one-dimensional in the longitudinal reflection sector.
+
+Thus there is no independent finite-range cohomology class of microscopic rearrangements beyond spatial transport of the one conserved count. In the longitudinal sector, if F is uniformly local and $F\perp\mathscr G_*$, it must be a scalar multiple of the orthogonal projection of $\xi$ onto $\mathscr G_*^\perp$. More generally this conclusion holds if F lies in the edge-norm closure of the uniformly local closed forms in that symmetry sector: the sum of a closed subspace and a finite-dimensional space is closed.
+
+This statement does NOT establish that every rate-weighted L2 closed form in the actual low-temperature Gibbs law is such a limit of uniform forms. The L2 decomposition literature includes Bannai and Sasada, arXiv:2111.08934, where product equilibrium and an appropriate mean-field gap are assumptions; the physical bilayer equilibrium here is not product. Neither the uniform theorem nor the sharp moving-particle comparison of Section 15 justifies importing the L2 conclusion. Moreover, even an L2 decomposition would leave a longitudinal harmonic amplitude to be calibrated by the macroscopic density. A single allowed cohomology direction can still carry a frequency-dependent amplitude.
+
+### 16.5 Optimized local current and a sharper bound on the memory derivative
+
+Along the local-equilibrium subsequence of Section 16.3 define the actual equilibrium cell value
+
+$$
+\kappa_*=\inf_{\phi\ \mathrm{cylinder}}\|\xi+D_0\phi\|_{\mathrm{edge},*}^2
+=\|\Pi_{\mathscr G_*^\perp}\xi\|_{\mathrm{edge},*}^2.
+$$
+
+This includes horizontal, transverse and rung energy. It is not the bare rate and is not yet identified as the limiting diffusion rate. A fixed local cell trial $Z+Qh_{n,\phi}$ has energy tending to the displayed cell objective: the scaled jumps converge locally and the retained subtraction is negligible by the norm bound on h and the bare energy bound. Its mass correction tends to zero. Consequently any limit d(z) of $D_n(z)$ satisfies $0<d(z)\le\kappa_*\le a_0$, where strict positivity at fixed z follows from Section 14.6. In particular $\kappa_*>0$.
+
+A new quantitative relation follows from the uniform cancellation of Section 16.1, without assuming any L2 closed-form classification. Extract limits along a subsequence where $D_n(z)\to d(z)$ and $\|v_n(z)-Z\|^2\to m(z)$. The normalized physical optimizer has energy
+
+$$
+\langle v_n(z),L_nv_n(z)\rangle=D_n(z)-z\|v_n(z)-Z\|^2 .
+$$
+
+Its full physical current pairing is $\langle L_nZ,v_n(z)\rangle=D_n(z)$, by its defining equation. Adding any fixed local potential $h_{n,\phi}$ to Z changes this pairing by o(1), by Section 16.1. Cauchy-Schwarz in the physical energy, followed by the local convergence and the infimum over phi, now gives
+
+$$
+d(z)^2\le\kappa_*[d(z)-zm(z)].
+$$
+
+Since $D_n'(z)=\|v_n(z)-Z\|^2$, the conclusion is the strengthened defect bound
+
+$$
+\boxed{
+0\le z m(z)\le d(z)\big(1-d(z)/\kappa_*\big).
+}
+$$
+
+Compared with the usual energy trial error bound $\kappa_*-d(z)$, this gains the factor $d(z)/\kappa_*$. It directly constrains the finite-rate memory derivative by how close the full response is to the optimized local cell value. No assertion that the right side vanishes is made.
+
+In particular equality $d(z_0)=\kappa_*$ at ONE fixed positive probe on such a subsequence would imply $D_n'(z_0)\to0$ there. The exact compressed spectral formula $D_n'(z)=\int \lambda/(\lambda+z)^2\,\eta_n(d\lambda)$ then proves that the inverse-energy mass on every compact positive rate interval vanishes on that subsequence. Since the total mass of eta is uniformly bounded, the exact response-gap kernel (which vanishes at zero and infinity) proves frequency independence at all fixed positive probes on the subsequence. This is a one-probe sufficient criterion, not an assertion of equality or uniqueness of the cell limit.
+
+### 16.6 The precise current-level debt
+
+The proof has canceled every fixed local potential gradient, even with uniformly slowly varying collective coefficients, against the entire physical finite-rate spectral test class. A surviving current is represented by an actual closed limiting L2 jump field with nonzero longitudinal displacement pairing and orthogonality to local exact gradients. The uniform finite-range cohomology has no additional charge-transport direction. But two analytic obligations remain: establish the appropriate L2 closure for the phase-even Gibbs jump fields, or bypass it by a direct estimate of their displacement pairing; and prove that the longitudinal transport amplitude for the density-orthogonal bounded-rate witnesses is zero (charge calibration). Cohomological uniqueness alone does not imply this amplitude is zero. An alternative sufficient target is equality between the actual response and the optimized local cell value at a fixed positive probe. Neither has been established here.
+
+The current cancellation is at diffusive jump normalization and is a statement about the full actual generator including rungs; it is not another comparison of transport paths. No complete fixed-A memoryless law, unique coefficient, or independent certification is claimed.
+
+
+## 17. Microscopic cell completeness and an exact separation of the remaining memory
+
+Internal analytical candidate extending the Section 16 PR #4367, exact previous candidate 20dee004361ddd9fc91b6fe360dca919961cf32d. Its pre-queue routing check failed on a protected-base identity race (run 49536174818, job 152512920636); scientific replay and policy checks passed. Current protected base b0beda1d869693f8c50bbc0bf614ff0e94f542de. The following is a substantive extension, not a synchronization-only commit. Fix A>=1024 independently of n. The objective is to calibrate the optimized local cell energy against the entire actual microscopic-rate spectral correction. We establish equality at that scale, without invoking a Gibbs L2 closed-form theorem. This separates the unresolved longitudinal amplitude into genuinely finite-rate memory and a possible additional frequency-independent intermediate-scale renormalization. It does not prove the former vanishes.
+
+### 17.1 Uniform canonical Fourier moments for local potentials
+
+Let m=n^2, let p_j be the one-layer periodic transformed Ising count probabilities, c_n=sum_j p_j^2, and write E_j for expectation under that layer conditioned on count j. The exact bilayer law draws j with probability p_j^2/c_n, then draws its two transformed layers independently with that conditional count. WP57 and Section 7.3 give a uniform-in-n bound on max_j p_j/c_n at fixed A. Use the full discrete torus Fourier transform $T_p a=n^{-1}\sum_x e^{ip\cdot x}a_x$.
+
+For any fixed bounded one-layer cylinder observable a and every nonzero torus character p, uniformly in n,p,
+
+$$
+\mathbb E_{\mu_n}|T_p a|^4\le C_{A,a}.
+$$
+
+Here is the extension of WP57 Sections 3–4 from single bits to a fixed support. In the short contour gas conditional on either exterior sign, center a by its sign-conditioned mean; the Fourier sum is unchanged because p is nonzero. In the fourth-moment expansion choose the position with largest nearest-neighbor distance r among the four labelled translates (repeats allowed). Its fixed support is separated from the union of the three other supports by at least r minus a fixed support diameter constant. Apply WP57 Section 3's covariance bound to this centered factor and the product of the other three (conjugate factors are allowed). The absolute expectation is at most C_a q^r for q=19/20, with the constant absorbing overlapping supports and their diameter. The number of quadruples with largest nearest-neighbor distance at most r is at most 19 m^2(2r+1)^6 by the pair-or-spanning-tree argument of WP57 Section 4. The four Fourier weights have product m^-2, so summation gives a finite constant. On the exponentially rare long-contour event bound the fourth power by m^2 times the fourth power of the cylinder supremum. This proves the estimate for the original one-layer mixture and all nonzero characters; it makes no claim of decay of uncentered zero-wavevector phase fluctuations.
+
+Define the conditional centered structure factors
+
+$$
+s_{a,j}(p)=\mathbb E_j|T_p(a-\mathbb E_j a)|^2 .
+$$
+
+At nonzero p, Jensen and the preceding fourth moment show $\sum_j p_j s_{a,j}(p)^2\le C_{A,a}$. At zero p use the deterministic bound $s_{a,j}(0)\le4m\|a\|_\infty^2$. In particular for the bilayer count weight we have
+
+$$
+\sum_j\frac{p_j^2}{c_n}s_{a,j}(p)^2\le C_{A,a}\qquad(p\ne0).
+$$
+
+Now take a product cylinder $a_x(u)b_x(v)$ of observables from the two transformed layers. Any bounded bilayer cylinder is a finite linear combination of such products, by expansion on its finite Boolean support. Given j, write both factors as their conditional means plus centered functions. The constant term vanishes at nonzero k, and the two linear terms have uniformly bounded averaged second moments by the preceding estimates. The remaining centered product has the exact conditional identity
+
+$$
+\mathbb E\!\left[|T_k((a-\mathbb E_j a)(b-\mathbb E_j b))|^2\mid j\right]
+=\frac1m\sum_p s_{a,j}(p)s_{b,j}(k-p).
+$$
+
+This is Parseval applied to the product of the two conditional covariance functions, using conditional independence, not independence of the canonical bilayer without conditioning. For p different from 0 and k, Cauchy-Schwarz in the count weights and the fourth-moment estimates bound the average of each summand by a constant independent of p. The terms p=0 and p=k have one potentially large zero-mode factor, bounded by C_a m or C_b m; the other factor has bounded averaged first moment. The factor 1/m cancels that loss. Since there are m characters, we conclude
+
+$$
+\boxed{\sup_{n,\ k\ne0}\mathbb E_{\pi_n}|T_k\phi|^2\le C_{A,\phi}}
+$$
+
+for every fixed bounded physical bilayer cylinder phi. Constants depend on its support and A. This improves the earlier crude O(n) bound of WP58 Section 9, without assuming canonical uniform spatial mixing. In particular the local cell lift $h_{n,\phi}=T_k\phi/n$ has norm O(1/n). All cancellation estimates of Section 16.1–2 for fixed potentials consequently improve to O(1/n), uniformly over the stated bounded-generator-image tests and slowly varying bounded multipliers.
+
+### 17.2 Two rate scales and the actual cell energy
+
+Use the scalar axial sector and exact current measure of WP58, with $a_n=\langle Z,L_nZ\rangle$, $R=QL_nZ$, $B=QL_nQ$, and $\eta_n(d\lambda)=\lambda^{-1}\langle R,E_B(d\lambda)R\rangle$. Its mass is at most a_0. Its microscopic rescaling is the pushforward measure $\mu_n^{\rm mic}$ under $s=\lambda/n^2$. Along any subsequence with local equilibrium limit, positive susceptibility limit and weak compactified microscopic measure limit $\mu^{\rm mic}$, write a_* for the bare energy limit (which exists on this subsequence by the representative local jump formula), xi for the normalized displacement field and $\kappa_*=\inf_\phi\|\xi+D_0\phi\|_{\mathrm{edge},*}^2$ as in Section 16.5.
+
+The moment bound $\|R\|^2/n^2\le C_A$ from WP58 Sections 3–4 shows there is no atom of $\mu^{\rm mic}$ at infinity. We establish the exact sum rule
+
+$$
+\boxed{
+a_*-\kappa_*=\mu^{\rm mic}((0,\infty)).
+}
+$$
+
+It is an equality for the actual compressed physical generator. In particular no local-potential cell gain remains unaccounted for at rates small relative to n^2, and no inverse-energy current mass at strictly positive microscopic rates is missed by the optimized local cell problem.
+
+### 17.3 Local trials cannot extract a hidden submicroscopic gain
+
+For a fixed cylinder take g=Qh_{n,\phi}. Section 17.1 and contraction imply $\|g\|\le C_\phi/n$. Its zero-probe variational gain is
+
+$$
+J_n(g)=-2\mathrm{Re}\langle R,g\rangle-\langle g,Bg\rangle .
+$$
+
+Split at $\lambda=\delta n^2$. The gain from the lower spectral range is bounded above by $2\|g\|\|E_B([0,\delta n^2))R\|\le2C_\phi\sqrt{\delta a_0}$, since $\|E_B([0,\delta n^2))R\|^2\le\delta n^2 a_0$. On the upper range completing the square gives the upper bound $\eta_n([\delta n^2,\infty))$. This argument does not require a uniform spectral gap. Hence
+
+$$
+J_n(g)\le 2C_\phi\sqrt{\delta a_0}+\mu_n^{\rm mic}([\delta,\infty]).
+$$
+
+For fixed phi its energy limit exists by local convergence, and the retained projection subtraction is negligible by its O(1/n) norm and bounded bare energy. Pass to the limit (use the closed-set bound for [delta,infinity]) and then send delta to zero. Every fixed cell gain is at most the limiting strictly positive microscopic-rate mass. Taking the supremum over phi proves $a_*-\kappa_*\le\mu^{\rm mic}((0,\infty))$.
+
+The improved canonical local Fourier bound is essential here: an O(n^-1/2) norm for the cell lift would not control its pairing with the spectral source at cutoff delta n^2.
+
+### 17.4 Physical finite-time correctors are approximable in edge energy by fixed local potentials
+
+For fixed microscopic time T, use the actual forward corrector $g_n(T)=Qe^{-TH}Z$ of WP58 Section 8. Compare it with $g_n^0(T)=-(1-e^{-TB/n^2})B^{-1}R$. The exact projected Duhamel identity there yields
+
+$$
+\|B^{1/2}(g_n(T)-g_n^0(T))\|\le a_0^{3/2}T/n^2 .
+$$
+
+Its zero-probe gain therefore differs by o(1) from the exact compressed gain
+
+$$
+J_n(g_n^0(T))=\int(1-e^{-2Ts})\mu_n^{\rm mic}(ds).
+$$
+
+For example use $J_n(g)=-2\mathrm{Re}\langle B^{-1/2}R,B^{1/2}g\rangle-\|B^{1/2}g\|^2$, the bound $\|B^{-1/2}R\|\le\sqrt{a_0}$ and the bounded energies of both trials.
+
+We need a fixed-local-support approximation in the EDGE energy, not just a supremum error whose factor n could defeat a fixed truncation. Write the physical continuity equation in the complex axial sector as $HZ=(1-e^{ik})T_k j/\sqrt{\chi_n}$ with the appropriately oriented sum j of the two physical horizontal currents (the sign convention is fixed by this identity). Translation covariance gives
+
+$$
+g_n(T)=Q\,T_k\phi_{n,T}/n,\qquad
+\phi_{n,T}=-\frac{n(1-e^{ik})}{\sqrt{\chi_n}}\int_0^T e^{-tH}j\,dt .
+$$
+
+For radius l truncate the physical clock process around the fixed support of j, retaining only clocks whose full read supports lie in the ball. Let $\phi_{n,T,l}$ use that truncated evolution. At fixed T,l its only n-dependent coefficient is the displayed bounded Fourier factor, which converges along the subsequence. Denote the corresponding limiting cylinder by $\phi_{T,l}$.
+
+To control its edge error use the graphical backward-chain estimate of WP58 Section 8. Uniformly up to T the supremum error of truncation is bounded by a constant times
+
+$$
+u_T(l)=\sum_{r\ge\max(0,\lfloor(l-C)/3\rfloor)}(DT)^r/r!,
+$$
+
+with fixed constants C,D accounting for the read-support size. Moreover if a physical bond at distance d from the current support is swapped in the initial configuration, the resulting change in its full time-evolved expected current is bounded by C u_T(d), by coupling both initial configurations to the same physical clocks and marks. A nonzero difference requires a backward chain reaching the swapped bits. Both estimates hold uniformly in the initial configuration, and with periodic distances on the torus.
+
+In the finite derivative sum $D_k(\phi_{n,T}-\phi_{n,T,l})$ at a fixed representative bond, the translates within distance l+C contribute at most $C_{A,T}(1+l)^2u_T(l)$ by the uniform truncation error. Farther translates have zero truncated derivative; sum their full influence bound over distance shells, at most $C_{A,T}\sum_{d>l-C}(1+d)^2u_T(d)$. Both bounds tend to zero as l tends to infinity for fixed T, by factorial tails, uniformly over sufficiently large n. The all-bond norm of the scaled field error therefore tends to zero. Removing the retained direction also costs a vanishing error: the unprojected ordinary norm error is bounded by the uniform truncation error, since $T_k/n$ is a weighted average of n^2 translates; the retained energy is bounded by a_0 times its squared norm. Replacing the limiting Fourier coefficient by its finite-n value for fixed l makes a further o(1) energy error. Thus
+
+$$
+\lim_{l\to\infty}\limsup_n
+\|B^{1/2}(g_n(T)-Qh_{n,\phi_{T,l}})\|=0 .
+$$
+
+This proof works in the actual fixed-count chain, with rungs included and no artificial phase fixing. The bounded-time truncation is a proof approximation, not a modified equilibrium dynamics. In particular T is fixed before the limit in l; we do not claim the same estimate uniformly over growing T at fixed support.
+
+The exact gain functional is Lipschitz on bounded energy balls in the energy norm, by the same inverse-energy source bound used above. For each fixed T the preceding approximation implies
+
+$$
+\int(1-e^{-2Ts})\mu^{\rm mic}(ds)\le a_*-\kappa_* .
+$$
+
+The integral limit follows from weak compactified convergence; its integrand is continuous with value one at infinity. Increase T to infinity and apply monotone convergence. Together with Section 17.3 and the absence of mass at infinity this proves the sum rule. It also gives the physically constructive equality
+
+$$
+\lim_{T\to\infty}\lim_n
+\langle Z+g_n(T),L_n(Z+g_n(T))\rangle=\kappa_* .
+$$
+
+The inner limit is along the specified equilibrium/microscopic spectral subsequence. Thus physical forward evolution on microscopic time exhausts exactly the optimized cell correction, not merely a fixed fraction of it.
+
+### 17.5 What the material can still remember: exact scale separation
+
+Extract also the compactified diffusive spectral limit $\eta$ of $\eta_n$ along the same subsequence. Since every fixed positive microscopic cutoff corresponds to diverging diffusive rates, $\eta(\{\infty\})\ge\mu^{\rm mic}((0,\infty))$. More explicitly for continuity points delta>0 of the microscopic measure and any finite M, the closed compactified interval [M,infinity] contains the microscopic window [delta n^2,infinity] for all sufficiently large n. Pass to the limits and then increase M and decrease delta. Define
+
+$$
+\gamma_*=\eta(\{\infty\})-\mu^{\rm mic}((0,\infty))\ge0 .
+$$
+
+This is a possible additional inverse-energy mass at rates diverging on diffusive time but vanishing relative to microscopic n^2. The terminology denotes the difference of the two weak-limit masses; it does not assume a particular intermediate time scale or a separate physical mode.
+
+For fixed z>0 the response kernel $\lambda/(\lambda+z)$ extends continuously to the compactified half-line, with values zero and one at the endpoints. The exact physical response and the microscopic sum rule give
+
+$$
+\boxed{
+d(z)=\kappa_*-\gamma_*-
+\int_{(0,\infty)}\frac{\lambda}{\lambda+z}\,\eta(d\lambda).
+}
+$$
+
+The three terms have different meanings. The first is the calibrated, fully exhausted microscopic cell value. The second is a frequency-independent additional renormalization which could escape below every fixed positive microscopic cutoff. The third is the only possible frequency-dependent correction. In particular
+
+$$
+\lim_{z\to\infty}d(z)=\kappa_*-\gamma_*,
+\qquad
+d'(z)=\int_{(0,\infty)}\frac{\lambda}{(\lambda+z)^2}\,\eta(d\lambda).
+$$
+
+Differentiation is of this limiting integral on compact positive probe intervals, justified by the bounded continuous derivative kernel and finite mass. No interchange with an uncontrolled derivative at zero is needed. Consequently frequency independence is equivalent to the vanishing of the restriction of eta to (0,infinity); it is NOT equivalent to equality with the local cell value, because gamma_* might be positive even when no finite-rate memory survives. Section 16.5's one-probe equality remains sufficient but need not be necessary.
+
+The exact remaining longitudinal calibration target can now be stated without mixing these two effects: for every finite-rate density-orthogonal compressed spectral witness of Section 16.3, its limiting displacement pairing must vanish. Equivalently the difference between the physical response at two fixed positive probes must tend to zero. Proving that the microscopic cell correction exhausts the positive microscopic-scale mass does not bound the part of the spectrum collapsing to zero on that scale. In particular our new sum rule cannot be used to assert the sought autonomy merely by sending microscopic T to infinity after n. This is the order-of-limits obstruction, not an identified surviving memory mechanism. No finite-rate witness for the actual growing material, full Gibbs L2 calibration, unique limiting coefficient or independent certification is claimed.
+
+
+## 18. Physical fast-plateau corrector and exact finite-rate calibration
+
+Internal analytical candidate continuing Section 17, admitted in PR #4367 at protected merge df5b5df4c847af74c5cff5358e1f0322cb1fc39e. Fix A>=1024 and a common subsequence as in Section 17. The objective is to remove ALL diverging diffusive-rate current contributions, without requiring them to be microscopic. No change of physical generator, new work package, or mathematical certification is made.
+
+### 18.1 The smallest energy accessible with vanishing observable displacement
+
+Write $K_*=\kappa_*-\gamma_*=\lim_{z\to\infty}d(z)=a_*-\eta(\{\infty\})$. Section 14.6 implies $K_*\ge d(1)>0$. For any sequence $u_n\in Q$ of ordinary norm tending to zero, the exact physical resolvent variational formula gives
+
+$$
+\langle Z+u_n,L_n(Z+u_n)\rangle\ge D_n(z)-z\|u_n\|^2 .
+$$
+
+Take the liminf at fixed z, then the supremum over z>0. Thus every such trial has limiting lower energy at least K_*, regardless of support, spatial localization or intermediate time scale.
+
+This lower bound is attained by a forward physical corrector. For fixed diffusive time t>0 the functions $1-e^{-t\lambda}$ and $(1-e^{-t\lambda})^2$ are continuous on the compactified rate axis, with value one at infinity and zero at zero. After the thermodynamic limit, sending t down to zero leaves exactly the atom at infinity. A slow diagonal choice $\tau_n\downarrow0$ therefore gives, for j=1,2,
+
+$$
+\int(1-e^{-\tau_n\lambda})^j\,\eta_n(d\lambda)\longrightarrow\eta(\{\infty\}).
+$$
+
+Explicitly take t=1/l on successive sufficiently late subsequence intervals so that both integral errors at this fixed t are at most 1/l, and choose each onset n>=l^2. This also ensures $n^2\tau_n\to\infty$. No prescribed power of n is justified for these onset indices.
+
+Put
+
+$$
+g_n=Qe^{-\tau_n L_n}Z,\qquad
+g_n^0=-(1-e^{-\tau_n B})B^{-1}R,\qquad W_n=Z+g_n .
+$$
+
+Use the actual physical projected Duhamel estimate of WP58 Section 8 in diffusive time: $\|g_n\|^2\le a_0\tau_n$ and $\|B^{1/2}(g_n-g_n^0)\|\le a_0^{3/2}\tau_n$. The first and second filter integrals respectively equal $-\langle R,g_n^0\rangle$ and $\|B^{1/2}g_n^0\|^2$. The uniform inverse-energy source bound transfers both limits to g_n. Consequently
+
+$$
+\langle Z,L_nW_n\rangle\to K_*,
+\qquad
+\langle W_n,L_nW_n\rangle\to K_* .
+$$
+
+This proves the exact variational calibration
+
+$$
+\boxed{K_*=\inf_{\substack{u_n\in Q\\\|u_n\|\to0}}\liminf_n
+\langle Z+u_n,L_n(Z+u_n)\rangle.}
+$$
+
+Unlike the local cell infimum, the minimizing class includes all intermediate renormalization. The recovery sequence is forward evolution by the full physical heat bath (including rungs), not an assumed coarse evolution. The diagonal window is an existence construction along the specified subsequence, not a uniform implementable stopping time or a fixed-support localization result.
+
+### 18.2 All vanishing-norm rearrangements are calibrated
+
+Let $h_n\in Q$ have norm tending to zero and bounded physical energy. Then
+
+$$
+\langle h_n,L_nW_n\rangle\longrightarrow0 .
+$$
+
+For proof, if the absolute pairing stays above delta along a further subsequence, multiply h_n by a unit complex phase so the real part is positive and subtract a fixed small multiple of that rotated field from W_n. The new affine correction still has norm tending to zero. Its energy is at most the energy of W_n minus twice that multiple times delta plus the squared multiple times the common energy bound. Choose the multiple small enough for a strictly positive gain. This contradicts the lower bound of Section 18.1 on that subsequence. The argument gives uniformity for any family with a common vanishing norm bound and common energy bound, by selecting a violating sequence.
+
+In particular the locally weak jump field of W_n (Section 16.3) is closed, orthogonal to every fixed cylinder gradient, and its displacement pairing is K_*. The last statement follows from the local convergence of the displacement field and the exact energy pairing with Z. It is not asserted that the locally weak field has squared norm K_*: nonlocal energy can be lost by weak convergence. This calibration does not use an L2 closed-form classification.
+
+### 18.3 The fast-corrected current has no escaping high-rate mass
+
+Let $S_n=R+Bg_n=QL_nW_n$ and define its inverse-energy spectral measure
+
+$$
+\rho_n(d\lambda)=\lambda^{-1}\langle S_n,E_B(d\lambda)S_n\rangle .
+$$
+
+In the inverse-energy Hilbert space,
+
+$$
+\|B^{-1/2}S_n-e^{-\tau_n B}B^{-1/2}R\|
+\le a_0^{3/2}\tau_n .
+$$
+
+For bounded vectors x,y the difference of their scalar spectral measures tested against any function bounded by one is at most $\|x-y\|(\|x\|+\|y\|)$, by expanding the two quadratic pairings. Thus rho_n differs in total variation by o(1) from $e^{-2\tau_n\lambda}\eta_n(d\lambda)$. On every compact finite-rate interval the filter tends uniformly to one. Its total mass tends to $\eta([0,\infty))$, since the integral of $1-e^{-2\tau_n\lambda}$ is twice the first filter integral minus the second. For any continuous test on the compactified half-line, subtract its value at infinity and approximate the remaining function by finite-support continuous tests; the mass bound makes the approximation uniform in n. We conclude
+
+$$
+\rho_n\ \Longrightarrow\ \eta|_{[0,\infty)} .
+$$
+
+The right side is regarded as a compactified measure with zero infinity atom. In particular this single physical corrector removes precisely the diverging-rate contribution while preserving every finite-rate current component, including possible mass at zero. It cannot conceal genuine finite-positive-rate memory by a choice of intermediate relaxation window.
+
+### 18.4 A necessary and sufficient one-probe energy comparison
+
+For every fixed z>0 use the actual normalized optimizer v_n(z) of Section 16.1. The exact affine energy identity gives
+
+$$
+\begin{aligned}
+\|(L_n+z)^{1/2}(W_n-v_n(z))\|^2
+&=\langle W_n,L_n W_n\rangle+z\|g_n\|^2-D_n(z)\\
+&\longrightarrow K_*-d(z)\\
+&=\int_{(0,\infty)}\frac{\lambda}{\lambda+z}\,\eta(d\lambda).
+\end{aligned}
+$$
+
+Equivalently the left side is the squared compressed inverse-energy residual of $R+(B+z)g_n$. Thus matching the calibrated fast plateau at ONE fixed positive probe is now both necessary and sufficient for eliminating finite-rate memory. It no longer asks for microscopic completeness at diffusive scales. For 0<epsilon<M, the mass on [epsilon,M] is bounded by $(\epsilon+z)(K_*-d(z))/\epsilon$. The zero atom plays no role.
+
+Cauchy-Schwarz applied to the actual physical energies gives a sharper derivative bound than Section 16.5. Indeed $L_nv_n=D_n(z)Z-z(v_n-Z)$, and the norm of g_n tends to zero, so $\langle W_n,L_nv_n\rangle\to d(z)$. Taking limits gives
+
+$$
+0\le z d'(z)\le d(z)(1-d(z)/K_*).
+$$
+
+There is also a two-endpoint refinement. Let $d_0=\lim_{z\downarrow0}d(z)\ge0$. With $p=\lambda/(\lambda+z)$ on the finite positive spectrum, the mass there is $K_*-d_0$, its p-integral is $K_*-d(z)$, and its p(1-p)-integral is $zd'(z)$. Cauchy-Schwarz proves, if K_*>d_0,
+
+$$
+zd'(z)\le\frac{(K_*-d(z))(d(z)-d_0)}{K_*-d_0}.
+$$
+
+If K_*=d_0 the finite-rate measure is already zero. No positivity of d_0 is needed or established by this refinement.
+
+The exact remaining physical estimate is $d(z)=K_*$ at one fixed z>0 along every common subsequence, or the equivalent vanishing residual after the plateau calibration. We have constructed the minimum-energy small-norm physical lift and removed the ambiguity from its escaping current mass. We have NOT proved equality with the finite-probe optimizer: this requires a charge-calibration or equivalent physical replacement estimate for density-orthogonal finite-rate witnesses. Neither the diagonal construction nor finite algebra fixtures establish that estimate. No unique coefficient, full fixed-A autonomy, or independent certification is claimed.
+
+## 19. Density-normalized binary-gradient replacement
+
+Internal analytical candidate. Fix A>=1024. We now remove the binary-gradient term R_2 of Section 7.4 from every bounded positive-rate spectral window of the actual compressed generator. The proof uses averaged conditional count replacement, not a gap estimate uniform over boundary conditions or growing boxes. The higher-order nongradient term R_3 remains the current-normalized obstruction.
+
+### 19.1 Oriented limiting Gibbs law
+
+Along any subsequence extract a further subsequence on which the oriented minority short-gas law converges locally to a translation-invariant law nu. WP57 Section 3 gives the exponential support-mixing bound with q=19/20 for arbitrary separated finite supports; it passes to nu and extends to bounded exterior-measurable functions by cylinder approximation. Fixed local cylinder sums have variance bounded by a constant times their squared weight norm, and centered sums over B sites have fourth moment O(B^2) by the isolated-point argument of WP57 Section 4 (for cylinders subtract their fixed support diameter in the distance estimate).
+
+The oriented plus up-bit mean is at least 3/4, by the fill counting in WP58 Section 10. Thus the probability that the actual majority count selects the wrong orientation on the short event is O_A(n^-4), by the centered fourth moment of the count. The long event has probability at most 3n^2 2^-n. The oriented plus law is consequently asymptotically equal in total variation to the full one-layer periodic Gibbs law conditioned on majority plus. For a fixed box, the majority event is measurable outside the box except when the total count is within the box volume of half filling, also an event of probability tending to zero by the same estimates. The finite periodic Gibbs conditional identity therefore passes to the local limit of the oriented plus law, by testing it against bounded exterior cylinders. Complementing gives the Gibbs conditional identity for nu (the minority law). No finite-volume uniform mixing in fixed boundary data is inferred.
+
+For a real fixed bounded local cylinder V write t_i for the minority bit, p=E_nu t_0, and define the summable covariances
+
+$$
+s=\sum_h\mathrm{Cov}_\nu(t_0,t_h),\qquad
+c=\frac{\sum_h\mathrm{Cov}_\nu(V_0,t_h)}{s}.
+$$
+
+Here s>0: the variance of the count in a square of side b, divided by b^2, tends to s by summability. Conditioning outside one checkerboard class of the square leaves independent Bernoulli variables whose probabilities are in [r,1-r], where r=(1+A^4)^-1, giving a uniform positive lower bound on that normalized variance.
+
+### 19.2 Averaged block-count projection lemma
+
+Set F_i=V_i-E_nu V_0-c(t_i-p), let B be a square of side b, and let B' be the anchors whose fixed supports fit within B. Let N_B be its count, H_B the sigma algebra generated by the exterior and N_B, and
+
+$$
+U_b=b^{-1}\sum_{i\in B'} F_i,\qquad X_b=b^{-1}(N_B-E_\nu N_B).
+$$
+
+We claim that
+
+$$
+\|E_\nu[U_b\mid H_B]\|_2\longrightarrow0.
+$$
+
+The covariance row bound gives uniformly bounded second moments and the fourth-moment argument above gives uniformly bounded fourth moments. The joint central limit theorem for (U_b,X_b) follows directly from the exponential support-mixing bound: partition into squares of side floor(b^(1/3)) separated by strips of width K log b for a sufficiently large constant K. The omitted fraction tends to zero, so the normalized omitted sums tend to zero in L2 by the row bound. The characteristic function of the retained block sums differs from the product of their characteristic functions by at most a polynomial in b times q^(K log b minus the fixed support margin), by successive covariance estimates between one block and the union of the preceding blocks. The variance of independent block copies tends to the covariance-sum variance of the original normalized sum (cross-block covariances vanish by separation and summability). Each normalized centered block sum is uniformly O(b^-1/3); Taylor expansion of the independent factors gives the Gaussian characteristic function for each linear combination. By the definition of c the limiting cross covariance is zero. Degenerate U variance is permitted. Uniform second moments then imply E_nu[U_b exp(i u X_b)] tends to zero for each fixed real u.
+
+This convergence is uniform when the integrand is multiplied by any exterior-measurable G with absolute value at most one. Indeed remove a boundary strip of width K log b from both centered sums, incurring L2 errors O(sqrt(b log b)/b). Cauchy-Schwarz and the Lipschitz bound for the exponential control the error in the product at fixed u. The remaining integrand has supremum O(b), support size O(b^2), and distance at least K log b minus a fixed margin from the exterior. Its covariance with G is o(1), uniformly, by the same mixing bound.
+
+There is also an integrable envelope, uniform in G and b large, for |u|<=pi b. Split U_b into sums with anchors in the two halves of B. For either partial sum, condition on all sites except a checkerboard subset of the opposite half, separated from its supports by the fixed cylinder diameter. This subset has at least a constant times b^2 sites. The partial sum and G are measurable under the conditioning. The Gibbs conditional law on the subset is independent Bernoulli with probabilities in [r,1-r]. The product of their characteristic-function moduli at u/b is bounded by exp(-a_A u^2), with a_A>0, using sin^2(u/(2b)) >= u^2/(pi^2 b^2) on the stated interval. The row bound controls the L1 norms of the partial sums. Hence
+
+$$
+\sup_{|G|\le1,\ G\ {\rm exterior}}
+|E_\nu[U_b e^{iuX_b}G]|\le C_A e^{-a_A u^2}.
+$$
+
+For a bounded H_B-measurable test H of absolute value at most one write H=G_j(exterior) on N_B=j. Restrict first to |j-E_nu N_B|<=R b. The tail pairing costs at most C_A/R by Chebyshev and Cauchy-Schwarz. For each retained count, integer Fourier inversion and the variable u=b theta bound the absolute pairing by
+
+$$
+\frac1{2\pi b}\int_{-\pi b}^{\pi b}
+\sup_{|G|\le1,\ G\ {\rm exterior}}|E_\nu[U_b e^{iu X_b}G]|\,du.
+$$
+
+There are O(R b+1) retained counts. Dominated convergence gives o(1) at fixed R, then R tends to infinity. Taking H to be the sign of the conditional expectation proves L1 convergence; Jensen gives uniform L4 bounds and interpolation gives the claimed L2 convergence. This argument is an averaged conditional projection estimate under nu, NOT a uniform equivalence of ensembles for arbitrary boundary data.
+
+### 19.3 Physical finite-rate annihilation
+
+Return to the canonical bilayer along the subsequence defining nu. In each layer use the count-based sign sigma and minority bits t (ties may be fixed deterministically), so that u=(1-sigma)/2+sigma t. The sign is invariant under intralayer exchanges. For a signed density-normalized Fourier sum the L2 error from replacing the contour sign and bits by these count-based versions is o(1): the squared supremum is O(n^2), the one-layer exceptional probability is O_A(n^-4)+3n^2 2^-n, and the marginal transfer ratio p_N/c_n is uniformly bounded at fixed A.
+
+Use the centered cylinder $F_i^{(n)}=V_i-c t_i-\beta_n$, where beta_n is the oriented short-gas expectation of V_0-c t_0. This centers the observable exactly in the finite short gas and beta_n tends to E_nu V_0-c p. The signed Fourier sum of V differs from c times the transformed up-bit Fourier sum by exactly the signed Fourier sum of F^(n), because the weights sum to zero.
+
+Tile by disjoint squares of fixed side b, with a one-cell corridor and leftover boundary strips of width at most b+1. Retain only anchors whose cylinder supports fit inside a square. Omitted anchors have fraction O(1/b+b/n), with constants depending on the fixed support. In the oriented short gas the row bound gives an L2 error at most a constant times the square root of that fraction. Replacing the weight within a block by its center weight a_B costs O(b/n) in L2 by the same row bound. The marginal transfer and exceptional-event estimate give these bounds in the actual signed canonical layer, up to o(1) at fixed b.
+
+For each block define $G_B=\sigma\sum_{i\in B'}F_i^{(n)}$. Let K_B condition on everything outside that one-layer block (including the other layer) and its own count. The Gibbs conditional law is the one-layer finite Gibbs weight with its given boundary and count, since the global equal-count constraint is then exhausted. The count-based sign is measurable under K_B. Write $K_B G_B=\sigma h_{B,n}(t)$: h depends only on the block count and its neighboring boundary bits through this finite conditional law, and has supremum O(b^2).
+
+For arbitrary bilayer f the fixed-box comparison gives
+
+$$
+\sum_B\|(1-K_B)f\|_2^2
+\le \frac{C_{A,b}}{n^2}\langle f,L_nf\rangle .
+$$
+
+Indeed the finite count sector in one connected square is connected by nearest-neighbor exchanges, singleton sectors require no estimate, all active rates have a fixed positive lower bound, and there are only finitely many boundary configurations and counts at fixed b. Compare to the uniform count sector by finite weight ratios, or take the maximum of these finitely many inverse gaps. Sum conditional forms over disjoint intralayer bond sets and use the full physical Dirichlet form. No bound on C_{A,b} as b grows is needed. Conditional centering and Cauchy-Schwarz give
+
+$$
+|\langle\sum_B a_B(G_B-K_BG_B),f\rangle|
+\le C'_{A,b}n^{-1}\langle f,L_nf\rangle^{1/2}.
+$$
+
+It remains to control the conditional means, not just the centered pieces. In the oriented short-gas law the local h_{B,n} converges at fixed b in moments to the conditional mean of the unnormalized centered block sum under nu, by local convergence and the finite Gibbs conditional identity from Section 19.1. In particular its limiting mean is zero, and its limiting variance divided by b^2 tends to zero as b tends to infinity by Section 19.2. For the centered block variables, pairs of blocks with neighboring grid indices (including periodic neighbors) have covariance bounded by their common variance. There are only boundedly many such blocks. Other pairs have support distance at least b minus a fixed constant, and the support-mixing estimate bounds their absolute covariances by C b^6 q^distance. The sum of these distant bounds in each row is at most a polynomial in b times q^b, using the two-dimensional ball count. Thus the squared norm of the weighted centered block sum is at most
+
+$$
+\frac{C}{b^2}\big(\mathrm{Var}_{\rm short}(h_{B,n})
++\mathrm{poly}(b)q^b\big).
+$$
+
+The factor b^-2 is from the number of blocks and |a_B|<=1/n. The mean contribution tends to zero for each fixed b: the center weights form a geometric sum in the axial coordinate, whose absolute sum in that coordinate before the 1/n normalization is bounded uniformly in n at fixed b (the uncovered remainder is less than b+1); multiplication by the number of transverse blocks and 1/n is bounded. The block mean itself tends to zero. Therefore the signed conditional-mean sum tends to zero in L2 in the iterated limit n then b. To transfer to the physical canonical layer use the one-layer marginal ratio and the short-gas representation with uniform global sign; on the exceptional event the entire sum has supremum O(n), giving negligible squared error as above.
+
+Combining all these estimates first at fixed b and then increasing b proves, on this subsequence, for each finite M,
+
+$$
+\sup_{\|f\|\le1,\ \langle f,L_nf\rangle\le M}
+|\langle T_k(\sigma_u V^u-\sigma_v V^v)-c T_k(u-v),f\rangle|
+\longrightarrow0 .
+$$
+
+The same coefficient c applies to both layers. For V the actual polynomial in Section 7.1, the first term is T_k Phi with the original contour convention. When f is in Q the density term is zero. The bounded prefactors in R_2 and the positive susceptibility floor therefore imply
+
+$$
+\boxed{\|E_B([0,M])R_2\|\longrightarrow0.}
+$$
+
+Here E_B is the spectral projection of the compressed physical generator (B now denotes that generator, not a spatial block). Every unit vector in its indicated range has full physical energy at most M. The conclusion holds on the full sequence: otherwise a violating subsequence admits an oriented local limit and the preceding argument yields a contradiction. Uniqueness of the susceptibility, of the oriented local limit, or of c is not required for the projected statement.
+
+For I=[epsilon,M] with epsilon>0, the reverse triangle inequality now gives
+
+$$
+\left|\sqrt{\eta_n(I)}-\|B^{-1/2}E_B(I)R_3\|\right|
+\le\epsilon^{-1/2}\|E_B([0,M])R_2\|\longrightarrow0 .
+$$
+
+The remaining finite-rate memory is entirely determined by the higher-order algebraic current remainder. This is not a proof that it vanishes. In particular, the replacement lemma acts on density-normalized local sums; R_3 multiplies such a sum by a coefficient of order n. Neither the fixed-box estimate nor the iterated-limit count projection controls that multiplication. The direct reversible collision mask in Section 7.5 is also not identical to R_3. The remaining task is a current-normalized cancellation for R_3 after fast relaxation, or a persistent finite-rate witness for it. No independent certification or fixed-A autonomy is claimed.
+
+### 19.4 Exact regression fixture and evidence boundary
+
+An independent Bernoulli fixture tests the algebra of the count regression, not the low-temperature Gibbs replacement theorem. For N even, put V equal to the number of occupied disjoint pairs and let J be the total count of independent Bernoulli(p) sites. Then E[V|J=j]=j(j-1)/(2(N-1)), and the density regression coefficient of V on J is p. The exact binomial sum gives
+
+$$
+N^{-1}\mathrm{Var}(E[V-pJ\mid J])
+=\frac{p^2(1-p)^2}{2(N-1)}.
+$$
+
+Without subtracting pJ the variance divided by N is larger by p^3(1-p), which does not vanish. The fixture tests both formulas at three densities and four sizes. The physical interacting limit rests on Sections 19.1-19.3, not on this independent fixture.

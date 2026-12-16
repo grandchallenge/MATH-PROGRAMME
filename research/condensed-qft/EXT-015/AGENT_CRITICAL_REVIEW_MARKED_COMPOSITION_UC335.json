@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "work_class": "substantive",
+  "effects": [
+    "material_result"
+  ],
+  "reviewer_system_id": "Codex",
+  "logical_pass_id": "REACH-UC334-REFEREE-01",
+  "role": "Referee",
+  "mode": "non_authoring_read_only",
+  "subject": {
+    "repository": "grandchallenge/MATH-PROGRAMME",
+    "commit": "9288e28032bf3f59d0343daeeb6a4efbc6f33c9e",
+    "tree": "af272ad0c461cad21180734172256c6b489bcdfa",
+    "base_commit": "d881faff83c83af54a61cc88f2003c161fbfbf3e",
+    "dependency_closure_sha256": "aa2a8f32d0cc5cbfc66e221b48be04f004587ece3d6a6b7b13f0e0cd50cbd422",
+    "material_evidence_sha256": "a46142903148cd55ff18e26837eff14ddc5d42ad59236466d75350b81f0fb991"
+  },
+  "criteria": [
+    "Verify the immutable proof and dependencies on both trees and the adopted review standard.",
+    "Test forgetful maps and narrowing only part of the heat observation in varying negative orders.",
+    "Check partial pairing, joint necessity with moving partners, Wick edges and unused variables.",
+    "Test both directions of the labelled diagram criterion including mixed cycles and self-pairs.",
+    "Check liquid image descent, sign conventions, scope and authority."
+  ],
+  "finding": "approved",
+  "evidence": [
+    "Verified the commit, tree and sole added proof blob 05410f0fc4e7c0cdebedc9d73cf0288bd22901ec, both SHA-256 manifests, all 49 repository bindings at both revisions including the 39 proof-table sources, both standards bindings at 94e94ddf2d4158494c084d0acaff04009971c16c and the raw standard digest in the adoption record.",
+    "UC334 lines 34–56 correctly remove a subset of heat factors in a weaker joint order using UC331.4. For variance halving the geometric-mean bound absorbs the polynomial width loss above inverse square root width. Below that threshold the multiplier ratio differs from one by at most a constant times the width. Only finitely many orders enter each requested estimate.",
+    "UC334 lines 60–97 preserve unused marks. Fixing the partner order t first and then choosing s for the required y derivatives avoids circular dependence. The test norm of order s+t controls simultaneous derivatives. Linear Wick growth is absorbed by separated tails. A complementary moving point or an even second derivative of a point recovers the joint response because the second derivative of the propagator is the Gaussian. Separate single-slot tests would be insufficient.",
+    "UC334 lines 97–105 handle doubly marked self-pairs using the two half-variance kernels. Ordering vertices by forced arrows permits all incoming pairs to be taken together. Reversing two odd deletions transports the sign as required by 111. A supplementary check of 13,824 three-vertex configurations, including loops and opposing arrows, found zero discrepancies between the cycle test and admissible ordering. The proof for arbitrary finite diagrams follows by predecessor removal.",
+    "UC334 lines 109–148 give admissible witnesses under UC304.1. The factor epsilon^(1/q) kills every required mixed row. Differentiating each outgoing Wick kernel twice reduces it to a Gaussian. The cycle integral contributes the integral of rho^q divided by the square root of 2 pi q, including q=1. Independent bumps preserve a nonzero endpoint on extra edges and unused slots. The symmetrized even self-pair retains the same value.",
+    "The liquid argument uses the represented closed rows of UC331 section 4 and the actual operations of UC307 section 4. Each finite request admits a common weaker order, and the estimates descend on covers with the original rapid equality. No global representative or arbitrary profinite projectivity is needed. The finding is limited to finite labelled diagrams with independent entries."
+  ],
+  "unresolved_obligations": [],
+  "reserved_authority_ref": null,
+  "authority_claims": {
+    "human_authorized": false,
+    "mathcert_certified": false
+  }
+}

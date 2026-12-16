@@ -2,7 +2,6 @@
 
 Alternate mathematical reading editions, source manifests, edition records and manuscript-production specifications.
 
-[Return to Reference Library](../REFERENCE_LIBRARY.md).
 
 These are supporting records, not necessarily current research instructions or certified claims. Their original URLs and source qualifications are preserved.
 
@@ -23,6 +22,10 @@ The following machine-readable records remain public even though they are not si
 - [P versus NP](../documentaries/github_math/p_vs_np.md)
 - [Union-Closed Sets](../documentaries/github_math/union_closed.md)
 - [Yang–Mills](../documentaries/github_math/yang_mills.md)
+
+## Illustrated mathematical essays
+
+- [The Geometry of Information](../oai26/geometry_of_information.md) — source-audited exposition, exact Wolfram plates and a restricted Boolean transfer obstruction.
 
 ## Source records and edition metadata
 
@@ -60,3 +63,5 @@ The illustrated web recreations are retained for provenance and rebuilding, not 
 - [The Music of the Primes (archived web edition)](../documentaries/riemann.md)
 - [The Element in Half the Worlds (archived web edition)](../documentaries/union_closed.md)
 - [Measure, Common Measure, and the Road to gcd (archived web edition)](../documentaries/euclid_book_vii_micro.md)
+
+- [From the geometry of information to the arithmetic of relations](../oai26/arithmetic_tensor_geometry.md) — source-pinned exposition and reproducible finite examples.

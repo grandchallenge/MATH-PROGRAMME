@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schemas/identifiability_preflight.schema.json",
+  "schema_version": "1.0.0",
+  "record_type": "GCL_IDENTIFIABILITY_PREFLIGHT",
+  "identifier": "EXT-015-REACH-UC307-ID-001",
+  "work_package": "EXT-015 REACH R4, UC307",
+  "status": "COMPLETE",
+  "standard": "GCL-ID-00",
+  "standard_version": "0.1.0",
+  "programme_adoption": "governance/GCL-ID-00-ADOPTION.json",
+  "level": "ID-PREFLIGHT-LITE",
+  "recovery_target": {
+    "description": "Determine which scalar family information is forced by independent composition of earlier ordinary parameter families with completed point inputs. Distinguish a joint scalar class from its values at fixed parameters.",
+    "representative_level_claim": false
+  },
+  "observation_contract": {
+    "solver_observations": [
+      "The actual whole moderate ordinary family with uniform mixed-jet errors, independent exterior product, the Gaussian contraction and the Wick contraction.",
+      "The original scalar and source stage restrictions on the earlier rule and the point object of the completed model."
+    ],
+    "side_information": [
+      "The UC301 common power estimate on completed scalar families and the Gaussian identity P''=kappa.",
+      "Old source membership of parameter derivatives at a point and the fixed-order transpose bounds for compact supports."
+    ],
+    "training_or_fixture_information_not_available_to_solver": [
+      "No uniform bound on unevaluated earlier source coefficients is assumed.",
+      "Point evaluations alone cannot detect joint classes."
+    ]
+  },
+  "observational_equivalence": {
+    "known_transformations": [
+      "Whole actual equality before quotienting and joint uniform rapid changes of representative.",
+      "The exact point evaluation and derivative tests in the liquid heart at a fixed parameter."
+    ],
+    "status": "UNRESOLVED"
+  },
+  "recoverable_object": {
+    "strongest_justified_object": "The actual family modulo the joint rapid ideal. It remains to test whether completed scalar families suffice as outputs.",
+    "classification": "UNRESOLVED"
+  },
+  "symmetry_breaking": {
+    "extra_information_or_normalization_for_stronger_recovery": [
+      "A preferred presentation would need extra data beyond whole actual evaluation and uniform rapid equivalence."
+    ]
+  },
+  "solver_gate": {
+    "target_after_preflight": "Test the necessity of changing the joint scalar domain with a separated hidden vertex and a contact probe. Test sufficiency of preserving every individual parameter jet in the point object.",
+    "full_representative_recovery_claim_permitted": false,
+    "reason": "The proposed obstruction and extension concern classes. There is no recovery claim for raw coefficient presentations."
+  },
+  "failure_classification": [
+    "UNRESOLVED"
+  ],
+  "evidence_refs": [
+    "grandchallenge/MATH-PROGRAMME@88e88dbf26ab47f44d0207e1998357112f47765d",
+    "research/condensed-qft/EXT-015/REGULATOR_DERIVATIVE_FAMILY_OBSTRUCTION_UC301.md",
+    "research/condensed-qft/EXT-015/FACTORIZED_WHOLE_HISTORY_QUANTUM_ALGEBRA_UC285.md",
+    "research/condensed-qft/EXT-015/RETAINED_FAMILY_DIFFERENTIABLE_LIQUID_AUDIT_123.md"
+  ],
+  "unresolved_assumptions": [
+    "Whether a stationary singular input forces scalar families outside the completed scalar image.",
+    "Whether one can keep the entire liquid point object while allowing the required joint families."
+  ],
+  "claim_boundaries": {
+    "mathematical_certification": false,
+    "scientific_claim_promotion": false,
+    "publication": false,
+    "production_activation": false,
+    "commercial_claim": false
+  }
+}

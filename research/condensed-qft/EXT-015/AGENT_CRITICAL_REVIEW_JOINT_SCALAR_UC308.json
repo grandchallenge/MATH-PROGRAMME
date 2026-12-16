@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "work_class": "substantive",
+  "effects": [
+    "material_result"
+  ],
+  "reviewer_system_id": "Codex",
+  "logical_pass_id": "REACH-UC307-REFEREE-01",
+  "role": "Referee",
+  "mode": "non_authoring_read_only",
+  "subject": {
+    "repository": "grandchallenge/MATH-PROGRAMME",
+    "commit": "8573965be0d5f9d7e253defbc26748871be7c108",
+    "tree": "dd84593c608ffa20058c28c445d2c15a1b28bdbd",
+    "base_commit": "88e88dbf26ab47f44d0207e1998357112f47765d",
+    "dependency_closure_sha256": "b0093db3e7d735383d2adeb48a8e1482ced4624afadef242dc4b3297f43bd537",
+    "material_evidence_sha256": "c80af93261084fd9e5c0062f9d9bedb559c929656de490b7c4ffdc86f48ad8db"
+  },
+  "criteria": [
+    "Verify frozen material, dependency identities and effective staffing scope.",
+    "Test the actual 123 admission rule, including uniform estimates before projection and for bounded fixed scalar multipliers.",
+    "Check both contractions, the obstruction modulo uniform rapid corrections and the quantum cohomology distinction.",
+    "Check parameter sheafification, liquid coefficients, faithful comparisons, differential maximality and quantum closure."
+  ],
+  "finding": "approved",
+  "evidence": [
+    "Git show verified the exact parent, tree and sole added proof research/condensed-qft/EXT-015/JOINT_SCALAR_EXTENSION_UC307.md at blob 251691e28df25f728aae17e5216985af94c31af2. Both supplied SHA256 digests matched. I recomputed all 25 repository and 2 adopted Git blob identities, matched the 15 mathematical entries to the proof table and checked the adopted staffing digest against version 1.0.0 at 94e94ddf2d4158494c084d0acaff04009971c16c.",
+    "UC307 lines 23–42 meet 108 §8, 117 §7 and 123 §2 as distinguished from continuous whole-source lifts in 126 §2 and 138 §5. The hidden scalar is flat in every fixed derivative. On its support the two lambda factors cancel, and all evaluated jet costs are polynomial. The unbounded bare witnesses are permitted here.",
+    "By 105 §§7–8 the separated x,z support misses the sole proper two-vertex collision centre. Every x derivative is tangential with a common lower weight on a bounded scalar stage. After any fixed mixed jet, N integrations by parts therefore give a bound of order r_m to the power N minus a fixed loss independent of N. The hidden density has unit integral. This works before and after projection. The Gaussian in 105.12 is a mixed output requiring an extra singular coefficient, outside the fixed smooth scalar multiplier test.",
+    "UC307 lines 46–72 give the same signed-up-to-convention scalar by the Gaussian contraction and by the second distributional derivative of the Wick edge. The cutoff error and its fixed jets are rapidly small. At the pulse centre the normalized kth derivative is r_m^(-k) times exp(-1/2) plus a relative O_k(r_m) correction. Taking k above the single exponent in UC301.2 contradicts every completed local scalar representative. Fixed-order rapid errors remain negligible under each fixed Gaussian jet. All parameter point jets still vanish.",
+    "UC307 line 74 correctly separates the scalar class from the full product. Arity-zero projection after inverse Wick transport kills Q-boundaries and takes completed inputs to completed scalars. The full product is Q applied to the Wick product of u with the odd delta, whereas the isolated hbar c cannot be represented by a completed cochain modulo a boundary.",
+    "UC307 lines 78–92 define the intersection in the liquid heart. Local jet maps descend through the uniform rapid ideal and parameter sheafification. Chain and Leibniz rules give chart independence, pullback, ordinary smooth module stability and the flat connection. At the parameter point the order-zero map is the identity. Any differential subfamily stable under point pullback with this same point subobject factors through every kernel. This proves maximality in the stated category.",
+    "The 126 compatible rows give the completed inclusion. The earlier 123 comparison is on the coefficient singleton with the same locally uniform rapid kernel. Splitting a nonempty cover of that singleton and the sheafification argument of 126 §6 suffice. No inference uses detection of liquid morphisms by ordinary points or simultaneous lifts of all point jets.",
+    "UC307 lines 94–102 preserve the joint error rule by the independent tensor estimate, finite transposition losses and finite Leibniz sums. UC285 §2 supplies closure on the point subobject, so the identities and operations restrict to the kernel intersection. The weight completion is finite in each output weight. General scalar finite evaluation, physical derived gluing for E, an intrinsic source-history description and original R3 remain outside the conclusion."
+  ],
+  "unresolved_obligations": [],
+  "reserved_authority_ref": null,
+  "authority_claims": {
+    "human_authorized": false,
+    "mathcert_certified": false
+  }
+}

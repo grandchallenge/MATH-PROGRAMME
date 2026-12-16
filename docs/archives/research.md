@@ -2,23 +2,17 @@
 
 Past projects, supplementary research guides and original campaign descriptions. These records may predate subsequent advances or project closures.
 
-[Return to Reference Library](../REFERENCE_LIBRARY.md).
 
 These are supporting records, not necessarily current research instructions or certified claims. Their original URLs and source qualifications are preserved.
 
 ## Foundations of inquiry
 
-- [The Architecture of Impossibility — foundational GCL essay on necessary structure and constrained capacity](../research/architecture_of_impossibility.md)
 
 - [Three tests of necessity — three-track research continuation, exact mechanisms and boundaries](../research/three_tests_of_necessity.md)
 
 ## Projects and campaigns
 
-- [Mathematical developments — November 2026](../MATHEMATICAL_DEVELOPMENTS.md)
-- [Structural Capacity Calculus — illustrated active research chapter](../scc.md)
-- [Distributed Update Geometry — full illustrated executive research exposition](../dug/index.md)
 
-- [CSM-001 — Categorical Statistical Mechanics (active programme)](../campaigns/CSM_001.md)
 
 - [Prime Information Transition Problem](../PRIME_INFORMATION_TRANSITION.md)
 - [ERDOS Open Triage](../campaigns/ERDOS_OPEN_TRIAGE.md)
@@ -39,9 +33,6 @@ These are supporting records, not necessarily current research instructions or c
 - [Erdős #677 — ratio 12 Jacobian rank at least ten and affine Chabauty boundary (unadjudicated handoff)](../handoffs/ERDOS-677-RATIO-TWELVE-RANK-TEN-001.md)
 - [Erdős #677 — ratio 12 local radical descent saturation and full Jacobian torsion (unadjudicated handoff)](../handoffs/ERDOS-677-RATIO-TWELVE-RADICAL-SATURATION-001.md)
 - [Erdős #677 — ratio 12 joint integer diagonal separation (unadjudicated handoff)](../handoffs/ERDOS-677-RATIO-TWELVE-JOINT-DIAGONAL-001.md)
-- [OpenMath 2026 Participant Trial](../campaigns/OPENMATH_2026_PARTICIPANT_TRIAL.md)
-- [OpenMath 2026 Campaign Charter](../campaigns/OPENMATH_2026_CHARTER.md)
-- [OpenMath 2026 Sprint Profile](../campaigns/OPENMATH_2026_SPRINT_PROFILE.md)
 - [VGSE Mechanical Semantics Mandate](../VGSE_MECHANICAL_SEMANTICS_MANDATE.md)
 - [OZ-001 Research Guide](../campaigns/OZ_001_RESEARCH_GUIDE.md)
 - [VGSE-001 Research Guide](../campaigns/VGSE_001_RESEARCH_GUIDE.md)
@@ -68,7 +59,21 @@ These are supporting records, not necessarily current research instructions or c
 
 ## Research dispatches
 
-- [Research Dispatches](../dispatches/index.md)
 - [Dispatch 001 · From ordinary to derived solidity](../dispatches/001-derived-solidity.md)
 - [Derived mathematics for the perplexed](../dispatches/derived-mathematics-for-the-perplexed.md)
 - [Dispatch 001 · Evidence and verification](../dispatches/001-evidence.md)
+
+## Further reading and retained records
+
+- [Erdős Problem 3](../campaigns/GCL_ERDOS3.md)
+- [Geometric Mechanisms](../campaigns/VGSE_001_STATUS.md)
+- [Odd Zeta Values](../campaigns/OZ_001_STATUS.md)
+- [Figurate Diophantine Tuples](../campaigns/FIGURATE_PILOT_001.md)
+- [Reader's Primer](../pnp_above/primer.md)
+- [Technical Spine](../pnp_above/technical.md)
+- [Evidence and Status](../pnp_above/evidence.md)
+- [Research Preprint](../pnp_above/preprint.md)
+- [Prime Information](../PRIME_INFORMATION_GEOMETRY.md)
+- [FIGURATE Sources and Novelty](../campaigns/FIGURATE_SOURCES.md)
+- [FIGURATE Bounded Census](../campaigns/FIGURATE_CENSUS.md)
+- [FIGURATE Research Preprint](../campaigns/FIGURATE_PREPRINT.md)

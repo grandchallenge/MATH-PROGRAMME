@@ -79,6 +79,26 @@ Use a voice that is:
 Avoid marketing, mysticism, vague difficulty claims, and victory language
 before certification.
 
+### Give the reader a reason to care
+
+Public exposition should convey the intellectual adventure of the actual
+research, not merely summarize the work package. Open with a concrete question,
+phenomenon, obstruction, or surprising relationship whose significance is
+intelligible to the intended audience. Explain why it matters, why the present
+investigation is worth pursuing, and what answering it could enable. Place
+historical or contemporary context where it genuinely illuminates the inquiry;
+verify it against sources. Carry a coherent thread through examples and
+illustrations to the supported result and the next open question.
+
+Do not substitute promotional language, speculative impact, or artificial
+urgency for genuine significance. A title and opening should invite attention
+without misleading; a conclusion should make the remaining mystery and its
+stakes clear. For technical records, preserve the compact status box and full
+evidence structure. For public reading pages, keep status visible early while
+allowing the narrative to establish motivation before specialist machinery.
+This complements the existing three-level exposition requirement and does not
+add a review gate or fixed template.
+
 ## Start with status
 
 Every serious artifact begins with a compact result-status box:

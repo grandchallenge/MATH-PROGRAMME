@@ -2,12 +2,14 @@
 
 <p class="page-deck">Why do some immense collections of logical relationships yield to a handful of operations, while others resist every known shortcut?</p>
 
-<div class="scc-status"><strong>Research edition 29 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
+<div class="scc-status"><strong>Research edition 33 · December 2026.</strong> Author-derived algebraic results and bounded exact regression; protected research records are not mathematical certification. No unrestricted superpolynomial lower bound or resolution of P versus NP is claimed.</div>
 
 <figure class="scc-plate">
   <a href="../assets/scc/01-compression.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/01-compression.svg" alt="Two exact eight by eight coefficient matrices: the all-ones matrix has 64 nonzero coefficients and costs one multiplication; the identity matrix has eight nonzero coefficients and costs eight multiplications."></a>
   <figcaption><strong>Plate I.</strong> Exact coefficient matrices over the two-element field. Dark squares denote coefficients equal to one, not simultaneous truth values of the switches.</figcaption>
 </figure>
+
+**Current constructive research:** [The geometry of acquisition](#the-geometry-of-acquisition-what-the-outside-must-know) — exact joint responses and local live-state elimination retain only relationships still needed by the future. The earlier lower-bound research remains below as supporting work.
 
 ## I. The weight of a relationship
 
@@ -43,6 +45,8 @@ A successful law would identify an independently measurable structural obligatio
 [The Architecture of Impossibility](research/architecture_of_impossibility.md) develops the broader methodological thesis, including exact finite counterexamples, compositional step bounds and the distinction between discovery and certification.
 
 A complementary methodological case study appears in [Beyond the critical line](domains/rh_beyond_zero_location.md#4-a-common-language-geometry-coverage-and-capacity): the submitted RH-A26 proof compares independently justified arithmetic capacity with the necessary derivative growth of a hypothetical off-line zero. Its frame-rank estimate illustrates both the power and the limits of dimension-based obstruction. This is a proposed source of proof mechanisms, not a computational lower bound or a transfer theorem.
+
+[The geometry of information](oai26/geometry_of_information.md) develops a complementary spectral-price perspective and proves a precise obstruction to using unrestricted two-party response-tensor monotones as Boolean acquisition costs.
 
 ## II. Why this is relevant to P versus NP
 
@@ -2735,6 +2739,271 @@ The [protected research proof](https://github.com/grandchallenge/MATHSOLVE/blob/
 
 **Reader's reconstruction:** why does zeroing a product preserve the gate-mask coordinates? Why do the two independent earlier feedback directions prevent earlier-edge row amplification?
 
+## VII-AI. A spectral pair loss forces a forbidden primal factor
+
+The preceding section left one possible rank-three sector with the zero flag and one coordinate unit flag. Its spectral conditions required deletion loss one at a distinguished pair. We now exclude that case by transporting the deletion loss back to the actual computation.
+
+### The normal form of the same history
+
+Let $V=V_0\oplus\langle e_j\rangle$ be the common feedback image, where $V_0$ is the plane of operand feedback masks at gate $j$ and is supported strictly before it. Let $W$ be the span of all operand feedback masks outside pair $j$. Deletion loss one means $\dim W=2$. Its intersection with $V_0$ is a line; call its corresponding gate combination $q$. Choose the other combination $h$ in $W$ with coefficient one at gate $j$.
+
+All gates before $j$ use at most $q$ as feedback, and $q$ itself is quadratic because gates through its latest supported index cannot yet use it. The two independent masks of pair $j$ can be expressed in a basis consisting of this line and one complementary earlier direction. Using Boolean idempotence to account for the actual operand basis change, the distinguished feature and output have the exact forms
+
+$$
+\begin{aligned}
+h&=(q+a)(r+b+Lq)+R+Cq,\\
+F&=P+Aq+(B+\epsilon q)h.
+\end{aligned}
+$$
+
+Here $q,r,R,P$ have degree at most two; $a,b,L,C,A,B$ are affine and $\epsilon$ is a bit. The formula is derived from the shared feedback masks of the actual history, with arbitrary reuse. It is not a candidate representation selected independently of its spectrum.
+
+### An affine control makes the quartic factor
+
+If $\epsilon=0$, specialize $B$ to a constant (or keep the original space if it is already constant). The output is then a polynomial of degree at most three plus $q$ times a polynomial of degree at most two. For $\epsilon=1$, specialize the affine form $B+a$ to a bit $c$. Boolean idempotence gives
+
+$$
+(B+q)(q+a)=(1+c)(q+a).
+$$
+
+The same degree decomposition follows. On the chosen affine hyperplane, or globally if the form was constant, the degree-four symbol is thus zero or a product of two exterior quadratics. The hereditary quartic theorem from the preceding section prohibits either possibility.
+
+Deletion loss two is also impossible: all gates before the pair would be affine-input, and the single later feedback combination would be a product of two quadratic polynomials plus a quadratic. Fixing its affine output coefficient, or retaining a constant coefficient, again forces a vanishing or factorizable quartic.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/46-spectral-primal-factor.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/46-spectral-primal-factor.svg" alt="Spectral mass forces deletion loss one at the distinguished unit flag. The remaining masks span a plane with a shared earlier line. Its chronological Boolean normal form forces a quadratic divisor of the quartic on an affine hyperplane, which the target forbids."></a>
+  <figcaption><strong>Plate XLVI.</strong> The spectral requirement and the primal target impose incompatible conditions on the same operand masks.</figcaption>
+</figure>
+
+Thus a rank-three unit flag requires deletion loss zero by primal rigidity, but the zero-present spectral sector requires deletion loss one. This excludes the entire zero-present unit sector, including the previously surviving aligned-phase case. No separate assumption on the alignment of signs is needed for the new contradiction.
+
+The [protected normal-form proof](https://github.com/grandchallenge/MATHSOLVE/blob/d9bcb7b0dc1041396f4e2c0742532849b58d893c/research/SCC-001/SPECTRAL_PRIMAL_NORMAL_FORM.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/d9bcb7b0dc1041396f4e2c0742532849b58d893c/research/SCC-001/spectral_primal_normal_form_replay.py) verify the chronological algebra with 360 actual triangular histories, 1,440 outputs and 2,348 restriction/global comparisons, including 1,135 nonzero quartic cases. The universal implication is symbolic, not inferred from sample failures. This is author-derived research, not independent mathematical certification.
+
+Rank three with zero absent or with zero present but no unit flag remains open, as do ranks four and five. The numerical gate interval remains $10\leq C_\times(F)\leq16$.
+
+**Reader's reconstruction:** why do the two remaining feedback masks restrict the entire post-pair history, despite arbitrary reuse? Why is specializing an affine coefficient different from conditioning on the nonlinear feature $q$?
+
+## VII-AJ. The remaining zero-present rank-three flag space is a four-vertex clique
+
+The previous section excluded unit flags when zero is present at rank three. Regard each weight-two flag as an edge between its two gate positions. Linearity closes every triangle: adding the flags on two adjacent edges yields the flag joining their other endpoints. The resulting graph is a disjoint union of cliques. Their edge span has dimension equal to the sum of their sizes minus the number of cliques.
+
+At rank three there are only six nonempty possibilities. The proof now excludes all but a single four-vertex clique, and requires a common kernel of dimension two or three. This is a restriction on the actual feedback image, not merely the number of packets.
+
+### The common operand spans must make their flags attainable
+
+Let $P_i$ be the span of the operand feedback columns at vertex $i$, and $W$ the aggregate span of all other columns. In chronological order, the edge directions available to each pair must lie in the span of edges on earlier vertices, with any directions outside the edge span relaxed to be freely available. Every pair contributes at most two dimensions. Deletion of a pair of rank at most one cannot reduce feedback rank, by hereditary quartic nondivisibility.
+
+For each edge $I$, remove its two operand pairs and compute the span of the remaining columns. The flag itself must belong to this span, since the four inactive raw coordinates must be zero. A packet with pair deletion loss $d_I$ has raw mass at most $2^{d_I}$ in the common integer normalization. Its contribution vanishes modulo eight unless the common kernel projects injectively onto those two pairs.
+
+The common polar equations further constrain these same spans. Let $A$ be the selected dual subspace corresponding to common kernel directions in the symplectic annihilator of the feedback kernel. Every such direction is obtained by applying the pair symplectic form to a feedback row. Thus $A$ must annihilate one shared alternating Gram map, the sum of the exterior wedges of the two columns at each pair. For a contributing edge, no nonzero member of $A$ may vanish on both its operand spans. At common kernel dimension one, the all-active packet must disappear by parity and its kernel direction belongs to this dual subspace. At dimensions two and three, the common quadratic phase gives upper bounds on all-active mass. The proof sums these bounds in every cell of one common quotient, not separately chosen cells.
+
+### Two gates consuming one earlier plane
+
+Suppose removing the operand pairs of an edge leaves exactly the feedback line generated by that edge. All other gates can then depend only on the sum of the two endpoint outputs, which is unavailable until both are computed. If the endpoint masks span the same earlier plane, or if the edge spans an isolated component of the full edge space, its two plane features are quadratic or lower. Both endpoint products have quartic symbols equal to a bit times the same exterior quadratic product. All later gates depend only on the single sum of these products. The output is quadratic plus an affine coefficient times that sum plus a bit times one endpoint product. Fixing the affine coefficient forces a vanishing or factorizable quartic, contradicting the target.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/47-rank-three-cliques.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/47-rank-three-cliques.svg" alt="Six clique patterns at rank three. Five patterns are excluded by shared spectral and primal constraints. A single K4 remains with common kernel dimension two or three."></a>
+  <figcaption><strong>Plate XLVII.</strong> The remaining feedback image is the even-parity space on four gate positions.</figcaption>
+</figure>
+
+The exact census checks 17,411 span profiles. Of 533 extensions surviving the common spectral bounds, 365 violate the paired-plane primal obstruction. All 168 remaining extensions belong to the four-vertex clique: 122 with kernel dimension two and 46 with dimension three. These are necessary envelopes, not circuits, and are not a realization claim. No one-dimensional kernel extension survives even before the paired-plane test.
+
+The [protected proof](https://github.com/grandchallenge/MATHSOLVE/blob/102b5186c827cda2172cfc43a8605d48a0d8cb5e/research/SCC-001/RANK_THREE_CLIQUE_GEOMETRY.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/102b5186c827cda2172cfc43a8605d48a0d8cb5e/research/SCC-001/rank_three_clique_replay.py) record the coverage of the finite relaxation and the symbolic obstruction. The remaining zero-absent rank-three case and ranks four and five are open. The interval remains $10\leq C_\times(F)\leq16$. Author-derived research, without independent certification or novelty assessment.
+
+**Reader's reconstruction:** why must the flag of an inactive edge be generated by columns outside that edge? Why does the remaining feedback line become available only after both endpoint gates?
+
+## VII-AK. Shared feedback support limits essential dimension
+
+The remaining four-vertex clique can be excluded without a further spectral census. Its obstruction is the dimension of the common input space.
+
+Let $J$ be the set of gate positions supporting the feedback image $V$, let $r=|J|$, and let $\kappa=\dim V$. Every operand feedback mask is supported on $J$. By chronology, the gates in $J$ depend only on their own $2r$ raw affine controls. All feedback features $h_j$ for a basis of $V$ therefore depend on the common span $S$ of the slopes of those controls, with $\dim S\leq 2r$.
+
+Every gate is quadratic or lower in the formal independent variables consisting of the original inputs and those shared features. Summing the actual readout and using Boolean idempotence gives
+
+$$
+f=P(x)+\sum_j A_j(x)h_j(x)+\sum_{j<l}c_{jl}h_j(x)h_l(x).
+$$
+
+Here $P$ is quadratic or lower, each $A_j$ is affine, and the $c_{jl}$ are bits. Arbitrary reuse does not increase the number of independent affine coefficients beyond $\kappa$. All terms other than $P$ depend only on the common input space $T$ spanned by $S$ and the slopes of the $A_j$. Thus $\dim T\leq 2r+\kappa$.
+
+For an output of degree $d\geq3$, its leading exterior symbol belongs to the exterior power of $T$. Equivalently,
+
+$$
+\mathrm{essdim}([f]_d)\leq 2r+\kappa.
+$$
+
+The essential dimension is the rank of the contraction map of the symbol. For the switched-bent target, contracting each block's quartic $s_i(X_i+Y_i)$ with the seven relevant coordinate duals gives seven independent cubic forms. The two blocks have disjoint support. Thus its essential dimension is fourteen, also verified by the exact transform of all 65,536 literal target values.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/48-feedback-support-dimension.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/48-feedback-support-dimension.svg" alt="Four feedback gates supply at most eight raw affine controls; three shared features introduce at most three more. The common high-degree input space has dimension at most eleven, below the target's fourteen."></a>
+  <figcaption><strong>Plate XLVIII.</strong> The entire four-gate clique has insufficient common input dimension, regardless of repeated reuse.</figcaption>
+</figure>
+
+For the remaining clique, $r=4$ and $\kappa=3$. Eleven cannot supply fourteen. This excludes all 168 necessary envelopes from the previous section and closes the entire rank-three zero-present sector. More generally any rank-three realization of this target requires at least six feedback-support positions. At ranks four and five at least five positions are necessary.
+
+The [protected proof](https://github.com/grandchallenge/MATHSOLVE/blob/078eea75898e5509e0148bedc9178572e214ac58/research/SCC-001/FEEDBACK_SUPPORT_DIMENSION.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/078eea75898e5509e0148bedc9178572e214ac58/research/SCC-001/feedback_support_dimension_replay.py) record 288 histories, 576 output reconstructions and 517 leading-symbol checks, including 48 four-vertex feedback histories. The argument is symbolic; the regression is not a circuit census. The rank-three zero-absent sector and ranks four and five remain open. The gate interval remains $10\leq C_\times(F)\leq16$. Author-derived research, not independent certification.
+
+**Reader's reconstruction:** why can repeated use of the same feedback feature not add a separate affine coefficient to the final readout? Why does the quadratic remainder not affect the quartic essential dimension?
+
+## VII-AL. Extensive support limits low-weight spectral flags
+
+At rank three, the switched-bent target requires at least six feedback-support positions. Its eight affine flag labels are distinct, and each varying coordinate is one on exactly four labels. If six labels had weight at most two, the sum of their weights would be at most twelve. Each varying coordinate contributes at least two ones to those six, so the sum is at least twelve. Equality would force both omitted labels to be one on every varying position, making them identical. This is impossible.
+
+Thus at most five flags contribute modulo eight. The common frequency quotient has $2^{k-1}$ cells when the feedback rank is three and the common kernel dimension is $k$. At $k=4$, five packets cannot cover eight cells.
+
+### The three-dimensional common kernel
+
+At $k=3$ each of four cells needs two units of residue mass. The exact census first keeps affine flag families with at least six varying positions, using three independent row coordinates and a common column information set. The latest nonzero feedback row forces at least one selected column coordinate to lie outside the feedback support. These constraints leave 7,916 cell-mass extensions, reducing to 85 retained incidence patterns.
+
+For each pattern enumerate a common column span at every low-flag endpoint and an aggregate span outside those endpoints. The actual endpoint dependency graph must be acyclic. A rank-one pair cannot lose feedback rank when deleted, by the hereditary quartic obstruction. Each flag must be attainable from the column span outside its inactive pairs; this condition uses one common affine offset.
+
+For a singleton the deletion loss may be zero or one. A two-dimensional fibre can have a nondegenerate polar phase and contribute modulo eight, so it must not be omitted. For a contributing edge, the common kernel must project injectively onto its four raw coordinates. Its deletion loss is at most one.
+
+Of 135,894 common span tuples, 1,056 extensions survive. All require two singleton and two edge packets, one saturated packet per cell.
+
+### Two incompatible demands on the same history
+
+In 864 extensions the four flags are two singletons and the edges joining their respective positions to a common third position. Their difference gives a unit flag at that third position. The predecessor primal theorem requires rank two there and deletion loss zero. Every extension violates at least one of those requirements.
+
+In the remaining 192 extensions, the two singleton positions have zero feedback-column spans and their packets must fill their cells. Each singleton then has a one-dimensional projection fibre, and phase agreement implies that its kernel generator is symplectically dual to a row of the same feedback matrix. Both generators vanish on both singleton positions; they must coincide. Subtracting the two agreement equations shows that the common row annihilates the difference of the singleton flags.
+
+But one required edge has both operand-column spans contained in that very line. The shared kernel generator vanishes on both of its pairs, so the edge sums an even number of signs per fibre and disappears modulo eight. Its cell cannot receive its required mass.
+
+<figure class="scc-plate">
+  <a href="../assets/scc/49-affine-support-polar-conflict.svg" aria-label="Open full-size mathematical plate"><img src="../assets/scc/49-affine-support-polar-conflict.svg" alt="At least six varying coordinates permit at most five low flags. Four kernel dimensions need eight cells, so fail. At three kernel dimensions, two saturated singleton packets force a common polar direction which makes a required edge vanish."></a>
+  <figcaption><strong>Plate XLIX.</strong> Saturation of two spectral cells destroys the required contribution in another.</figcaption>
+</figure>
+
+Together with the preceding zero-present exclusion, rank three at ten gates now requires zero absent, six to nine feedback-support positions, and common kernel dimension one or two. Ranks four and five remain open. The numerical interval remains $10\leq C_\times(F)\leq16$.
+
+The [protected proof](https://github.com/grandchallenge/MATHSOLVE/blob/9b36fac2103276f4df64503efe53492e69b556f7/research/SCC-001/RANK_THREE_AFFINE_SUPPORT.md) and [exact replay](https://github.com/grandchallenge/MATHSOLVE/blob/9b36fac2103276f4df64503efe53492e69b556f7/research/SCC-001/rank_three_affine_support_replay.cpp) record the full census and its symbolic exclusions. These are necessary envelopes, not circuit counts, and the result is author-derived rather than independently certified.
+
+**Reader's reconstruction:** why does the six-label equality case identify the two omitted labels? Why do the two singleton phase equations refer to one common kernel direction rather than two freely chosen directions?
+
+## The geometry of acquisition: what the outside must know
+
+**Current constructive advance.** The exact joint quadratic-response algorithm has passed protected admission and author-side replay. It provides a deterministic count and witness for a specified class of computational regions. It is not a general fixed-c linear-AND SAT speedup, a new determinant lower bound, or independent certification. [Proof, executable method and replay](https://github.com/grandchallenge/MATHSOLVE/blob/c4e0f75802bdfef9920f2d5eb4fa3b0b7e5358d8/research/SCC-001/QUADRATIC_REGION_SAT.md).
+
+Imagine two machines which each report two bits. Both report a one in each position on four of their sixteen possible inputs. Would knowing those two frequencies suffice to predict what a third machine, which ANDs the reports, will see?
+
+No. For the outputs $(xy,xz)$ the reports are simultaneously one twice. For $(xy,zw)$ they are simultaneously one only once. The individual frequencies are identical. Their joint distributions are different.
+
+<figure class="f379-plate">
+<div class="plate-number">Acquisition plate I · The missing relationship</div>
+<img src="../assets/oai26/acquisition/01-joint-counts.svg" alt="Two exact joint response histograms on sixteen inputs. Shared operand counts 10,2,2,2; independent operands 9,3,3,1. Both output marginals are four ones." />
+<figcaption>Exact exhaustive counts, reproduced in Wolfram. Labels on the horizontal axis are the two output bits; the heights count assignments. Marginal information alone cannot determine the response to a new joint constraint.</figcaption>
+</figure>
+
+The lesson is not that we must retain every internal configuration. It is that we must retain precisely the joint relationship required by the continuation. We can do so without enumerating all of the inputs in a quadratic region.
+
+### A calculation with shadows
+
+Let a region contain actual AND gates none of which directly uses another gate in the region. Outside constraints remain intact. Each gate is a product of two affine forms on the external coordinates. The independent linear operand forms span a space of dimension $u$; the region's gate outputs are uniquely determined by their values.
+
+The outside interacts with the region through a common linear boundary of dimension $b$: the intersection of the spans of the actual inside and outside constraint forms. Substitute the internal products into its basis forms. We obtain a vector $Q(x)$ of $b$ quadratic Boolean polynomials on $u$ independent bits. Our task is to find every joint count
+
+$$
+T(\beta)=|\{x\in\mathbb F_2^u:Q(x)=\beta\}|.
+$$
+
+Instead of listing the $2^u$ inputs, take the signed shadows of the distribution:
+
+$$
+S(\lambda)=\sum_x(-1)^{\lambda\cdot Q(x)}.
+$$
+
+Every exponent is quadratic, however large the region. In the two-report example the four shadows are $(16,8,8,8)$ and $(16,8,8,4)$. Only the final shadow differs; it is the missing joint relationship. Orthogonality reconstructs the full histogram:
+
+$$
+T(\beta)=2^{-b}\sum_{\lambda\in\mathbb F_2^b}
+(-1)^{\lambda\cdot\beta}S(\lambda).
+$$
+
+There is a short exact elimination law behind each signed sum. If the quadratic exponent contains a product $xy$, write it as $xy+xa+yb+r$, where $a,b$ are affine in the remaining variables and $r$ is quadratic. Summing over the two bits gives
+
+$$
+\sum_{x,y\in\mathbb F_2}(-1)^{xy+xa+yb+r}
+=2(-1)^{r+ab}.
+$$
+
+Summing over $y$ annihilates the term unless $x=b$. The surviving expression is again quadratic. Each step removes two variables. An affine residual either cancels completely or contributes a signed power of two. This is the reason that the shadow is cheap to calculate; it is not an approximation or a claim that a general Boolean circuit is easy.
+
+The exact distribution therefore costs polynomial work per character, plus one fast inverse Walsh transform: time and space $O^*(2^b)$, with polynomial factors in the circuit size suppressed. To recover a witness for a selected positive entry, fix one input bit at a time and use the same conditional count to choose a positive branch. We reconstruct only the witness actually required.
+
+<figure class="f379-plate">
+<div class="plate-number">Acquisition plate II · Replace the region, retain the relationship</div>
+<img src="../assets/oai26/acquisition/02-region-reduction.svg" alt="Four eight-by-eight quadratic grid regions, each reduced to one parity response, feeding a three-gate outer tree. 256 inputs,451 gates, reduced width three." />
+<figcaption>Literal benchmark construction in its independent coordinate basis; the tested circuit uses a dense invertible input-basis change. Each grid has 64 inputs and 112 actual AND gates. The ochre nodes are the three outer gates. The response counts are glued on actual common boundary forms. Discovery and Gaussian arithmetic also incur polynomial work; the displayed operation counts are not elapsed time.</figcaption>
+</figure>
+
+### What has been established
+
+The new algorithm preserves exact counts and one original-circuit witness under the predecessor's relational gluing rule. For a supplied valid partition and reduced factor tree, maximum boundary dimension $k$ and maximum join dimension $j$ give time $O^*(2^{\max(k,j)})$ and space $O^*(2^k)$. Automatic grouping uses intersection of raw-affine operand subspaces, not a guessed coordinate ordering. It is sound but need not find the cheapest grouping.
+
+On independent connected quadratic graph banks followed by a read-once AND/OR tree, the reduced width is bounded by three using a suitable tree. Fixed-width discovery uses the previously imported subspace branch-decomposition theorem. The implemented greedy method attained width three in all eight tested dense-basis grid-bank cases, including the 256-input, 451-AND circuit. At that size it used 32 count Gauss sums, 38 joins, and 560 further Gauss sums for one witness. The independent bipartite matrix counting formula agreed exactly. The original large contraction was not run.
+
+For a constant-degree expander bank, the original factor tree necessarily has a linear-size separator in the bank size. Thus this is a proved separation from unchanged explicit relational contraction on that class, not an inference from finite grid tests. Direct algebraic methods may also exploit the special structure; no lower bound against all algorithms follows.
+
+### Try the mathematical mechanism
+
+[Wolfram companion](assets/wolfram/scc_joint_boundary.wl) checks the two sixteen-input joint histograms and their signed shadows and inverse transforms. Expected results are $(10,2,2,2)$ and $(9,3,3,1)$, and PASS: exact joint response exhibits. The [plate renderer](assets/oai26/acquisition/render.py) recomputes the finite counts independently. The [full Python replay](https://github.com/grandchallenge/MATHSOLVE/blob/c4e0f75802bdfef9920f2d5eb4fa3b0b7e5358d8/research/SCC-001/quadratic_region_sat_replay.py) checks 280 quadratic fixtures, 1,639 boundary witnesses, 280 whole circuits against raw enumeration and the predecessor, and eight scaled cases.
+
+### When may a computation forget?
+
+**Further constructive result, 14 December 2026.** The [conditional layer method](https://github.com/grandchallenge/MATHSOLVE/blob/c20fc1e4c1ccd8a5c577e636b55d1ee85fc9392d/research/SCC-001/CONDITIONAL_LAYER_SAT.md) permits quadratic banks to depend on earlier nonlinear summaries. The [local live-boundary theorem](https://github.com/grandchallenge/MATHSOLVE/blob/955a07972f36435a7a497ee63aa3b474ce3fb346/research/SCC-001/LOCAL_LIVE_BOUNDARY_SAT.md) removes global shared-direction enumeration and permits dependencies that skip layers. Both are protected author-derived research, not independent certification or a general SAT speedup.
+
+Imagine a chain of computational regions. Each passes a little information onwards, perhaps retaining an older result too. We need not enumerate every bit that might ever be shared. We can retain the relationships that cross the current boundary, and acquire fresh independent directions when they become relevant.
+
+<figure class="f379-plate">
+<div class="plate-number">Acquisition plate III · Exact forgetting</div>
+<img src="../assets/oai26/acquisition/03-local-live-boundary.svg" alt="Six consecutive regions retain one shared raw bit and two earlier gate summaries at a cut. In the 32-layer adjacent-only example, global shared rank is 31 but local combined rank is two." />
+<figcaption>The upper diagram is schematic; the lower comparison uses exact ranks of the adjacent-only control. Global conditions and maximum simultaneous local state keys are different work units. Character compilation, transitions and witness reconstruction are charged separately.</figcaption>
+</figure>
+
+Two past assignments with identical joint live states give identical remaining computations for each assignment to the as-yet unacquired independent directions. Add their multiplicities. Keep one positive predecessor pointer if a witness must later be reconstructed.
+
+#### Why forgetting is exact
+
+Partition an actual AND/XOR history into depth layers, including the affine output as a final stage. Let $P_i$ be the span of the raw linear forms at stage $i$. Define
+
+$$
+A_i=\sum_{k\leq i}P_k,\qquad C_i=\sum_{k>i}P_k,
+\qquad B_i=A_i\cap C_i.
+$$
+
+The shared raw directions are exactly $B_i$. Pairwise disjointness alone cannot establish joint independence. Select new independent forms $H_i$ from $P_i$ to complement $B_{i-1}$ in $B_{i-1}+P_i$. The identity
+
+$$
+P_i\cap A_{i-1}=P_i\cap B_{i-1}
+$$
+
+proves that these fresh directions are independent of all prior raw acquisitions. Also $B_i$ is contained in $B_{i-1}+P_i$: write a shared vector $z=a+p$; then $a=z+p$ is shared at the previous cut.
+
+For nonlinear gates, project each future operand's gate mask onto the set of already computed gates. Let $U_i$ be the span of those projections. Its basis retains the syntactically required combinations, including older gate references. The past part of every next summary lies in the preceding $U_{i-1}$.
+
+Conditioned on the previous joint state, the new products are quadratic in the fresh bits. The signed-character method gives the exact next-state histogram; multiply counts only over these independent fresh assignments. No independence of gate outputs is assumed. Positive pointers and conditional witness reconstruction give an original satisfying assignment.
+
+With combined boundary ranks $w_i$, including the one-bit final output, set $w=\max_i w_i$ and $j=\max_i(w_{i-1}+w_i)$. Time is $O^*(2^j)$ and space $O^*(2^w)$, including polynomial preprocessing, exact arithmetic and witness recovery. This is a bound on the actual depth decomposition, not a universal small-width guarantee.
+
+#### Executed consequences
+
+| Actual circuit | Inputs | ANDs | Local width | Counting characters | Transitions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Adjacent-only chain, 32 layers | 321 | 416 | 2 | 128 | 496 |
+| Skip-reference chain, 32 layers | 323 | 416 | 3 | 248 | 1912 |
+| Skip-reference chain, 24 larger banks | 411 | 600 | 3 | 184 | 1400 |
+
+Dense invertible raw-basis changes conceal the construction coordinates. All counts agree with an independent recurrence in the original basis and witnesses satisfy the original circuits. The largest case also needed 3098 witness-character compilations. No large predecessor runtime comparison was performed.
+
+The adjacent-only example has global shared rank 31 but only one raw direction and one gate summary live at a time. The prior global method enumerates every shared assignment. An expander-bank construction also proves a separation from unchanged explicit dependent factor contraction. These families have other efficient semantic solutions; no claim against all SAT algorithms follows.
+
+The [Wolfram rank exhibit](assets/wolfram/scc_local_boundary.wl) checks all 31 raw cuts and the global shared rank in the abstract path model; the [diagram source](assets/oai26/acquisition/render_local_boundary.py) renders the quantities. The [protected Python replay](https://github.com/grandchallenge/MATHSOLVE/blob/955a07972f36435a7a497ee63aa3b474ce3fb346/research/SCC-001/local_live_boundary_sat_replay.py) checks 168 small histories, 146 witnesses, 30 hybrid comparisons and eight scaled chains. The first broader random test exceeded its time cap; the bounded suite and exact-head replay passed.
+
+The next decisive question is whether we can discover a costed decomposition beyond depth scheduling that preserves actual live obligations while avoiding unnecessarily wide cuts. Discovery, conditioning and reconstruction costs must all be included. Require a class-wide saving or a precise scalable falsifier, not merely another representation.
+
+This is the constructive side of our necessity question: when we can prove that an external continuation needs only a particular relation, the information that we do not acquire may be as consequential as the information that we do.
+
+
 ## Research ledger
 
 | Result | Support | Boundary |
@@ -2778,6 +3047,12 @@ The [protected research proof](https://github.com/grandchallenge/MATHSOLVE/blob/
 | Signed kernel and common-row saturation | Author proof; exact envelope exclusion | Two slack, feedback rank six forces common kernel dimension at most one |
 | Exact flag graph and common polar parity | Author proof; exact envelope exclusion | Sixteen inputs, ten gates, bent output: feedback rank at most five |
 | Hereditary quartic and spectral feedback rigidity | Author proof; exact exterior certificates | All hyperplanes preserve quartic nondivisibility; rank-three one-unit case forces aligned touched kernel |
+| Spectral pair loss and primal normal form | Author proof; exact regression | Rank-three zero-present unit sector excluded by hereditary quartic factor |
+| Rank-three shared flag cliques | Author proof; exact envelope census | Zero present requires a four-vertex even-parity space and kernel dimension two or three |
+| Shared feedback support dimension | Author proof; exact regression | Rank-three zero-present sector excluded; leading essential dimension at most twice support plus rank |
+| Affine support and common singleton polar conflict | Author proof; exact envelope census | Rank three at ten gates requires zero absent, support at least six, kernel dimension one or two |
+| Exact joint quadratic boundary response | Author proof; protected executable replay | Class-wide hybrid saving for specified quadratic banks; general linear-AND SAT remains open |
+| Local live-boundary elimination | Author proof; protected executable replay | Exact count and witness under local depth cuts; general SAT remains open |
 | Explicit unrestricted single-target acquisition law | Open | Requires target-forced constraints on interacting feedback |
 
 The first [exact regression](https://github.com/grandchallenge/MATHSOLVE/blob/e8096b79099f410aed7d2096c9e5367208b21823/research/SCC-001/replay.js) passed 720 transitions, 3,168 grade checks, 71,640 target checks and 720 capacity checks. The successor [syzygy replay](https://github.com/grandchallenge/MATHSOLVE/blob/ba8f4e6b587ab1ca4f01f0b63037d77ef09476f9/research/SCC-001/syzygy_replay.js) passed 722 transitions, 3,899 grade checks, 6,332 cross-relations, 70,836 module-linearity checks and 6,332 square-zero checks.

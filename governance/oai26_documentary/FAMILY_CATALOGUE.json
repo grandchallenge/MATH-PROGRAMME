@@ -7,8 +7,8 @@
   "source_catalogue_path": "sources/OPENAI-MATH-2026/MANUSCRIPT_INDEX.json",
   "source_catalogue_git_blob": "7a0b00eb9bfdeb59b157a98ee6522fc685580152",
   "scope": "BIBLIOGRAPHIC_INDEX_ONLY_NO_THEOREM_VALIDATION",
-  "expected_families": 375,
-  "expected_manuscript_paths": 730,
+  "expected_families": 379,
+  "expected_manuscript_paths": 748,
   "families": [
     {
       "family_id": "001",
@@ -5209,9 +5209,177 @@
           "git_blob": "c5d6c73a124e26b37863cabb9544671b5cc88349"
         }
       ]
+    },
+    {
+      "family_id": "381",
+      "headline": "Exotic four-spheres and the smooth Poincaré conjecture.",
+      "manuscripts": [
+        {
+          "title": "Exotic four-spheres detected by Khovanov homology",
+          "pdf_path": "preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+          "source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+          "git_blob": "a034a58af9c6fb7cf5ef050df60a3037b49ac85c",
+          "sha256": "fc2b9ce0c5a479ce7c5f6106cace0d3c5aa79b10eb64e9ee08b169982358961a",
+          "bytes": 1365676
+        },
+        {
+          "title": "Gluing, sweep operators and skein width in dimension four",
+          "pdf_path": "preprints/Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026/paper.pdf",
+          "source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+          "git_blob": "2dab3133877991780e3b116c027013fd14532d73",
+          "sha256": "8a0118b503dfd1490c1103d7bca1566686357d0958749cd2297e4d5024e5bcd7",
+          "bytes": 871950
+        },
+        {
+          "title": "A smoothly knotted two-sphere with infinite cyclic knot group",
+          "pdf_path": "preprints/A-smoothly-knotted-two-sphere-with-infinite-cyclic-knot-group-December-4-2026/paper.pdf",
+          "source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+          "git_blob": "3b50280f9d06eef5df9fe17d6bf63264b928801c",
+          "sha256": "1e5cf1290c73babb77b5d00e92198ead15c60aae8443f20260fffe1059da57f9",
+          "bytes": 673739
+        },
+        {
+          "title": "Polynomial monopole degrees and infinitely many exotic four-spheres",
+          "pdf_path": "preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026/paper.pdf",
+          "source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+          "git_blob": "2ba106feb83db4301abb8e757a0935e48233c289",
+          "sha256": "849f57b6c0224f7ef8532260edb41f5473f7e36f34e6e74edcfe1d9b01cadebc",
+          "bytes": 633037
+        },
+        {
+          "title": "The exact Yamabe invariant of an exotic four-sphere",
+          "pdf_path": "preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/paper.pdf",
+          "source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+          "git_blob": "5e4d23db4d59c68317effa485bc8d35bb680552a",
+          "sha256": "bf9023c8ef251774d71dd938545a05baf6e1807330e59e8bdca7cd46ce58d3b4",
+          "bytes": 713958
+        },
+        {
+          "title": "The connected-sum monoid of smooth homotopy four-spheres",
+          "pdf_path": "preprints/The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026/paper.pdf",
+          "source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+          "git_blob": "18e01d24b76ced608610a2ac45f42363bab4c78b",
+          "sha256": "4d678f600db20f4923c3ebb0958100068c4159d9c495f9cc93565a7c7938cb93",
+          "bytes": 585317
+        }
+      ]
+    },
+    {
+      "family_id": "382",
+      "headline": "Transcendence.",
+      "manuscripts": [
+        {
+          "title": "Arithmetic tensor geometry",
+          "pdf_path": "preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "cb65493f4f15f8bfd72137a14c37a96dae2e2c3e",
+          "sha256": "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68",
+          "bytes": 1113805
+        },
+        {
+          "title": "Adelic comparison for tensors and Hodge filtrations",
+          "pdf_path": "preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "f0c06d5cc92f3feba11e4b48a36d86a559be1d62",
+          "sha256": "aba24566c27884a0f6a8759927da9ba260f192465ff43f74e4b3d2bd9ab4b7d9",
+          "bytes": 2118817
+        },
+        {
+          "title": "Monodromy and algebraic relations among periods",
+          "pdf_path": "preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "221fd091045ef90564e4c8cc7cfeab0bc0b1dc01",
+          "sha256": "8c873b401b704751da9df4a5edc7367231c7da4816bf3593f349388534adb1e2",
+          "bytes": 1386612
+        },
+        {
+          "title": "Schanuel’s conjecture",
+          "pdf_path": "preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "fa235ab411144211a23aed11ae7a8d73bdbd022d",
+          "sha256": "4b5ca366769736b4180acd575dfda50019d01c17b34af0d052d5cb83a38d7da9",
+          "bytes": 517870
+        },
+        {
+          "title": "The Mumford–Tate conjecture for abelian varieties",
+          "pdf_path": "preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "884704616c2fe0bfd232caa25b292294b2410d19",
+          "sha256": "24be87a6a5de81a63fafb20089330c01ff1f7961879c168e9fc1f858b6138f5c",
+          "bytes": 524211
+        },
+        {
+          "title": "Algebraic independence of odd zeta values",
+          "pdf_path": "preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "c46fd7d0d2f00eec9c2579710d078951db836236",
+          "sha256": "e9dd4b40c7996143f8303fb8ae00963e3746b4a8c145d9a01494a437bb737d3f",
+          "bytes": 548851
+        },
+        {
+          "title": "The conjectures of Leopoldt and Gross–Kuz’min",
+          "pdf_path": "preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "126b91ccde0ea4d023ae98cb94029d3ab106939a",
+          "sha256": "01113843367e510fdae19f705d1236bc8b427ff62c4947778062b66af6ef00e6",
+          "bytes": 1010900
+        },
+        {
+          "title": "The p-adic Schanuel conjecture",
+          "pdf_path": "preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "380ec1fd46698beacea111b9f546f23268619d61",
+          "sha256": "4e83f1733cf4768616c16be38f14f172983edf5efe8c749de114d2353dea0694",
+          "bytes": 1538086
+        }
+      ]
+    },
+    {
+      "family_id": "383",
+      "headline": "Diophantine problems.",
+      "manuscripts": [
+        {
+          "title": "The abc conjecture",
+          "pdf_path": "preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "9fbc934a8af2529c1290aea23c8103e26763cafd",
+          "sha256": "6397398788d164cf8f11348445afe31452e764741f75aa04069867f339f36dbf",
+          "bytes": 1020947
+        },
+        {
+          "title": "Vojta’s conjecture and strong Bombieri–Lang",
+          "pdf_path": "preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "3cf4777b06cca5057dc087efd1c4cd64b55be1a0",
+          "sha256": "b99aba8023154463ba36b3dbecee71ec1e15b29153bfe9ed57015be5e3622e7a",
+          "bytes": 1160615
+        },
+        {
+          "title": "Effective Zilber–Pink for mixed Shimura varieties",
+          "pdf_path": "preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "85835a90a21422d601e163620b4c662e0ff64b80",
+          "sha256": "a9b4fe50e2b1a5df9e4fd5f8b6bad495c21e7a83c908f1be6da1cd116227d53a",
+          "bytes": 1308120
+        }
+      ]
+    },
+    {
+      "family_id": "384",
+      "headline": "The extended Riemann hypothesis for Dedekind zeta functions.",
+      "manuscripts": [
+        {
+          "title": "The extended Riemann hypothesis for Dedekind zeta functions",
+          "pdf_path": "preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "6d405a2fb3399f6a47c2b7ce703a712a78b405cd",
+          "sha256": "95af7eae4661b66b4a4b2e21ca84f96dcb7558a5cde6b7ef7611898bea903ac1",
+          "bytes": 1280080
+        }
+      ]
     }
   ],
-  "latest_source_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
-  "latest_contents_git_blob": "7d4a8770643439016a70f23a4524d0ebacc78900",
+  "latest_source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "latest_contents_git_blob": "e8bb2694a12b67458f60f2f4fe7b039e113f2893",
   "expected_historical_additions": 1
 }

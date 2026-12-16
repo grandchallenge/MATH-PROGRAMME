@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "work_class": "substantive",
+  "effects": [
+    "material_result"
+  ],
+  "reviewer_system_id": "Codex",
+  "logical_pass_id": "REACH-UC310-REFEREE-01",
+  "role": "Referee",
+  "mode": "non_authoring_read_only",
+  "subject": {
+    "repository": "grandchallenge/MATH-PROGRAMME",
+    "commit": "85e46d40c597e70e8c802bff67b28896a87cb943",
+    "tree": "b67206ce5485c93de8254c7d24e16840ab8bea27",
+    "base_commit": "7c0991c5a6fdf52409edcbb5d3a8b21eb6bb4344",
+    "dependency_closure_sha256": "96574dda353b312afa8c8b73603b29c6c6fcfab345253563e8d70a77d65f102f",
+    "material_evidence_sha256": "20fa890f57934e29d569d01c562338cfebecd8a868c8ebe37a0a51a7fceb5989"
+  },
+  "criteria": [
+    "Verify the frozen mathematical cut, effective policy and all source identities.",
+    "Check the two parameter axes, compact Green operators and localization on the actual intersection of liquid jet kernels.",
+    "Test scalar extension, the relative Wick pushout, ordinary algebra descent and the linear Weiss assertion.",
+    "Check the based old collision comparison, physical gluing of its cosimplicial levels and sharp finite-weight recovery."
+  ],
+  "finding": "approved",
+  "evidence": [
+    "Verified subject 85e46d40c597e70e8c802bff67b28896a87cb943, its parent and tree, sole new proof blob b7439adce0151c99fe808dd8930afd52e420e9be, both review digests, all 29 local bindings at subject and parent, both adopted standards bindings and all 19 mathematical entries.",
+    "126 sections 5 to 7 and UC291 section 1 justify the separate test axes. Actual homotopies and local finite subsums suffice on a fixed coefficient test.",
+    "Dual moment subtraction kills both tails. The truncated compact convolution has a bounded multiplier at each fixed Sobolev order, with finite test loss independent of decay. UC294 and UC298 give the identical point operation. Commutation with the jets requires no simultaneous lifts. Graded averaging preserves the telescope.",
+    "The inclusion-compatible moment models use free modules over their respective scalar algebras. Bump inverses are objectwise choices. Derived scalar change follows by freeness without assuming scalar flatness.",
+    "Interval incidence and generator colimits give arbitrary physical algebra descent. For nonempty linear Weiss covers choose the permutation-averaged cutoffs of 135 section 5, line 162, preserving each tuple open and local finiteness.",
+    "UC288.3 and UC291 supply the normalized based arrow. The diagram levels are star colimits and commute with physical colimits. The triangular relation coordinates give the Koszul exterior classes. The fiber at truncation q starts at weight 2(q+1). A repeated pair difference maps to its nonzero polynomial power, with the claimed empty cases. No exchange of colimits or tensor with an infinite limit is required."
+  ],
+  "unresolved_obligations": [],
+  "reserved_authority_ref": null,
+  "authority_claims": {
+    "human_authorized": false,
+    "mathcert_certified": false
+  }
+}

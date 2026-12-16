@@ -114,6 +114,18 @@ The change of slope at a corner is standard mathematics. The research result con
 
 Begin with the next section if you want to see what two position variables mean in a local calculation. Then follow [a second contraction that recovers a vanished signal](#can-a-second-contraction-recover-a-vanished-signal) or [the theorem for overlapping regions](#can-calculations-on-overlapping-regions-be-combined). The longer guide contains the exact source links and the [limits of the completed model](#does-the-completed-model-cover-every-earlier-parameter-family).
 
+If you have the result of an earlier calculation and want to use it in another one, [how can you tell whether it contains enough information?](#which-earlier-calculations-can-we-reuse) For a case where discarding an entry would lose a contribution, try [following a moving signal](#can-a-signal-disappear-at-every-setting-and-still-matter). Then see [how two regions can share one answer](#when-can-two-regions-share-one-answer).
+
+The [three ripple patterns](#can-we-rebuild-every-intermediate-entry) show why a shortcut that works for the final answer can miss a step you still need.
+The [two adjustable dials](#was-the-smoothing-width-to-blame) let us find out which change defeats the shortcut.
+The [moving probe](#can-we-keep-the-probe-still) asks how much of a calculation we can reuse when we change where we measure.
+The [growing list of waves](#can-a-finite-list-follow-a-moving-probe) shows how we can pass the entire calculation on, and what that costs.
+For [later scalar readings](#what-if-we-only-need-the-later-readings) we can send a much shorter list.
+The [two approaching probes](#can-we-keep-just-one-number) show when a final number can lose the answer.
+See [what the probes record together](#where-did-the-pair-land), then [what happens when two fading inputs meet](#two-fading-signals-meet).
+The [two triangles](#can-we-close-the-loop) show when three colleagues can combine their final answers.
+See [what the three should send](#what-should-the-three-send) when their final numbers lose the answer. Then try [the shortcut that removes a corner](#can-we-square-away-the-corner). Finally, [test whether you can trust a shortcut](#can-i-trust-your-shortcut).
+
 ## What happens when two slots meet?
 
 A **slot** is one position variable in the calculation. The bars below give the possible positions for two slots on the same ruler. The top pair of bars keeps the slots apart. The bottom pair allows two choices at 0, so the separation can be 0.
@@ -705,6 +717,350 @@ A single source stage puts a uniform limit on how fast a calculation can change 
 
 The earlier rules allow a family with pulses of width on the order of the regulator squared. At ever smaller regulator values its higher derivatives exceed the limit from any fixed source stage. The proof rules out recovery even if we change the representation and discard uniformly negligible errors. The result leaves the quantum composition rule in force on the completed source families. [Proof of the parameter-family obstruction](https://github.com/grandchallenge/MATH-PROGRAMME/blob/cde9557bb2ec640229a2e9dbda3f45b3f7e28a43/research/condensed-qft/EXT-015/REGULATOR_DERIVATIVE_FAMILY_OBSTRUCTION_UC301.md)
 
+
+### Which earlier calculations can we reuse?
+
+Suppose a calculation has been saved, but the steps that produced it have been lost. Can we tell from the saved result whether the next quantum operation can use it? A single final number gave us too little information at the start of this guide. Here we have more. We can see how the whole result changes as the smoothing width shrinks.
+
+There are two things to vary. The smoothing width belongs to the calculation. The finest spatial detail we inspect is a separate choice. Think of a wave with 4,096 ripples per unit length. At a smoothing width of one eighth, a first inspection keeps waves with up to 8 ripples per unit length. A second goes up to 64, a third to 512. All three miss our wave. Halve the width. Which inspection now catches it?
+
+| Width | Frequency limits |
+| --- | --- |
+| 1/4 | 4, then 16, then 64 |
+| 1/8 | 8, then 64, then 512 |
+| 1/16 | 16, then 256, then **4,096** |
+
+The third inspection now catches it. In each row the three limits are the inverse width, its square and its cube. Continuing the pattern gives a test for every positive integer power.
+
+At each resolution, ask how quickly the result changes when we vary the smoothing width by a fraction of itself. Then ask how quickly that rate changes, and continue. For a fixed number of derivatives in the outside parameters, we must be able to use one way of measuring the size of the result and **one power of the inverse width** to bound all those rates at all resolutions. The multiplying constants may differ. The narrow pulses above eventually break every proposed bound.
+
+Take a coefficient that oscillates like the sine of the logarithm of the width. Halve the width and you advance a fixed distance along the wave. Its successive rates of change with respect to the logarithm cycle through sines and cosines with either sign. All stay between −1 and 1. **It passes, even though it never settles to a final number.**
+
+The surprise is that passing this test is enough. The proof builds a new input for the quantum rules. As the width shrinks it retains more and more spatial detail, so that everything left out together counts as a single negligible error under the original rule. The next allowed operation gives the same answer whichever valid reconstruction we use.
+
+This is a mathematical criterion for the completed model. Any finite list of resolutions can miss a failure. What if the test fails and we still need to use the result? [The construction and its limits](https://github.com/grandchallenge/MATH-PROGRAMME/blob/aae539b8ac615c936f62b2867e3aaf620e129166/research/condensed-qft/EXT-015/POLYNOMIAL_BAND_HISTORY_CRITERION_UC304.md)
+
+### Can a signal disappear at every setting and still matter?
+
+A colleague sends you a calculation with an entry crossed out. She has a good reason. She held the source setting fixed and averaged the field over a smaller and smaller window around the origin. Eventually the entry gave exactly zero. She tried a different setting. Zero again. She even proved it for **every** fixed setting.
+
+But you need to change the setting as you narrow the window. Does her argument still work? In our example the field contribution has fine ripples near the origin. At each of a sequence of settings the ripples switch on for a very short range of widths. A Gaussian average gives most weight to the middle of the window. When its width matches the scale of the ripple, the positive part at the centre wins. The average is close to **0.607**.
+
+<table class="reach-probe" style="width:100%;table-layout:fixed;text-align:center;font-size:0.88em;font-variant-numeric:tabular-nums;border-spacing:0.15em">
+  <thead>
+    <tr><th scope="col">Width</th><th scope="col">Setting A</th><th scope="col">Setting B</th><th scope="col">Setting C</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">First</th><td style="background:#126359;color:white"><strong>0.607</strong></td><td>0</td><td>0</td></tr>
+    <tr><th scope="row">Finer</th><td>0</td><td style="background:#126359;color:white"><strong>0.607</strong></td><td>0</td></tr>
+    <tr><th scope="row">Finer still</th><td>0</td><td>0</td><td style="background:#126359;color:white"><strong>0.607</strong></td></tr>
+  </tbody>
+</table>
+
+Read **down one column**. Once the window is narrow enough, the signal stays off. Now **follow the diagonal**. The pattern continues to arbitrarily fine widths, with a new setting each time. The highlighted readings approach the same nonzero value. The table shows three late steps rounded to three decimals. The proof constructs the entire sequence.
+
+The number comes from the field calculation. A cosine with value 1 at the origin, averaged against a Gaussian whose standard deviation equals the inverse angular frequency, gives $e^{-1/2}$. Cutting off the ripple far from the origin changes less and less as the window narrows. This is the same Gaussian that appeared when we rounded the corner at the start of the guide. It supplies the weight of an actual quantum contraction. The same number appears in the Wick calculation if the other input takes the second derivative at the origin.
+
+This settles a practical choice about what to save. We can keep the existing rules at each fixed setting. To compose the earlier families we must enlarge the collection of **scalar answers that vary with the setting and the width together**. The construction checks that each setting and its rates of change are individually allowed. It keeps the whole family for the next operation, discarding an error only if it is negligible across nearby settings together.
+
+The number is a contribution to a calculation in the model. In the full Wick product a second term cancels its effect when we pass to cohomology, where answers that differ by a quantum boundary count as equivalent. Taking the scalar term alone would miss that cancellation. [The point probe and the larger family model](https://github.com/grandchallenge/MATH-PROGRAMME/blob/8573965be0d5f9d7e253defbc26748871be7c108/research/condensed-qft/EXT-015/JOINT_SCALAR_EXTENSION_UC307.md)
+
+### When can two regions share one answer?
+
+You and a colleague are calculating the same contribution in the strip where your regions overlap. The contribution is linear in the field. You put one unit of weight at each of two positions, half a unit to either side of the origin. Your colleague puts both units at the origin. Should the combined calculation treat these as two different entries?
+
+A curved test profile can tell the weights apart. The profile $x^2$, for example, gives $1/4 + 1/4 = 1/2$ for your weights and zero for your colleague’s. Yet both entries have total weight 2 and the same balance about the origin. Multiply each weight by its position and add. Both sums are zero.
+
+[![Two intervals share the shaded strip. Inside it a tent rises from minus one half to a peak at zero and falls to plus one half. The slope changes are plus one, minus two and plus one.](../assets/reach/joint-overlap-primitive.png)](../assets/reach/joint-overlap-primitive.png)
+
+*The two bars mark the regions. The tent lies in their overlap. Read its slope from left to right and compare the changes with the difference between the two entries.*
+
+The slope starts at zero, rises to 1, drops to −1 and returns to zero. The changes are **+1, −2, +1**. Those are exactly your two units with your colleague’s double unit subtracted. The second derivative of the tent records those changes at the three corners. In this one-slot calculation the field equation counts such a second derivative as a boundary. So the entries give the **same quantum class**. The entire reason for identifying them fits inside the overlap.
+
+Now multiply each entry by the moving signal from the previous example. The same tent, multiplied by the same signal, still explains their difference. But the total weight has become twice that signal. If you had replaced it by zero at every fixed setting, you would have lost a contribution before joining the regions.
+
+The proof extends this calculation to every allowed number of slots. Each connected interval supplies two basic quantities, total weight and the position-weighted sum. Their products and sums describe the quantum classes, with coefficients that can vary jointly with the setting and the smoothing width. The local calculations combine over their shared regions, even if the line is split into infinitely many intervals.
+
+There is a cost to using only that answer. It can forget whether several entries originally met at the same point. To recover the older collision information we keep the comparison with the earlier model. The proof shows that those comparisons also fit together across regions. [The gluing proof and the collision comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/85e46d40c597e70e8c802bff67b28896a87cb943/research/condensed-qft/EXT-015/JOINT_SCALAR_BASE_CHANGE_AND_GLUING_UC310.md)
+
+### Can we rebuild every intermediate entry?
+
+The tent gave us an answer after we used the field equation. But suppose a colleague needs your entry **before** that step. Can you make it from the completed model just by supplying the new scalar coefficients? That would let us reuse the same building blocks throughout a calculation.
+
+Try following the ripples in the point-probe example as the window narrows. At each step a ripple switches on briefly. We can choose both its spacing and how briefly it lasts. In this experiment we tie them together. A finer ripple gets a shorter turn. The number in each box tells us how to set its angular frequency. If the width at a step is one tenth, a 1 means 10, a 2 means 100, and a 3 means 1,000. The width changes at the next step.
+
+[![Three lists of powers as the width shrinks. The first alternates one and two. The second increases by one each step. The third begins one, two, one, three, one, two, one, four.](../assets/reach/recurring-spatial-powers.png)](../assets/reach/recurring-spatial-powers.png)
+
+*Read each row from left to right. A repeated number means that the same rule for choosing the frequency has returned. The actual frequency has changed.*
+
+Which row makes the hardest entry to rebuild? It is tempting to pick the middle one. But the answer turns on **which numbers keep coming back**.
+
+- **Alternating.** Only 1 and 2 recur. The signal survives. The completed model with the new coefficients can rebuild it by combining an infinite collection of ripples using the liquid tensor product.
+- **Climbing.** No number recurs. The waves become so fine that their positive and negative parts cancel to every required accuracy under the original uniform error rule. In this example the whole entry counts as a negligible error.
+- **Returning.** Every number recurs. The 1s occupy the odd steps. Put 2s on every other remaining step, then 3s on every other step still empty, and continue. This entry survives, but even the full liquid tensor product with the new coefficients cannot rebuild it.
+
+Why does the last row defeat the construction? The completed building blocks have a fixed limit on how many spatial derivatives of a test they need, however many times we differentiate in the smoothing width. Changing scalar coefficients can change the size of the answer, but leaves that spatial limit in place. Here each change in the width brings out a higher power of the ripple frequency. A sufficiently high recurring power defeats any proposed limit. Because it **recurs**, a test tuned to that power can expose the failure at arbitrarily small widths.
+
+The larger family model already accepts this entry. And after we use the field equation, the entry counts as a boundary. This is why the gluing result in the preceding example remains true, and why it is worth asking what can be built before that final step. [The obstruction and the three cases](https://github.com/grandchallenge/MATH-PROGRAMME/blob/b2f2e0779cefa9c208ab3b593cdbc852607f1b36/research/condensed-qft/EXT-015/JOINT_COCHAIN_SCALAR_IMAGE_OBSTRUCTION_UC313.md)
+
+### Was the smoothing width to blame?
+
+In the last experiment we made the ripples finer and also made them switch off sooner as the window narrowed. We changed two things together. Which one caused the problem?
+
+Imagine a display with two dials. One sets the source that produces the ripple. The other sets the width of the averaging window. To see a ripple you must tune **both** into a small range. We can now choose separately how precise each adjustment has to be.
+
+Keep the returning sequence of powers. The same rules for choosing finer and finer ripples keep coming back. At each step let the smoothing width be a small number $r$. On each dial we can require ordinary precision, on the scale of $r$, or much finer precision, on the scale of $r^h$ for a ripple with power $h$. For the width dial this is a *fraction* of its current width. For the source dial it is a distance from zero in our chosen units.
+
+For example, take a width of one tenth and a power of three. The two scales are one tenth and one thousandth. Switching a dial to fine precision makes the range a hundred times narrower. The table gives the result when we follow each rule through the whole returning sequence.
+
+<table class="reach-two-rates" style="width:100%;table-layout:fixed;text-align:center;font-size:0.9em;border-spacing:0.2em">
+  <thead>
+    <tr><th scope="col">Source dial</th><th scope="col">Width dial</th><th scope="col">Can we rebuild it?</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Ordinary</td><td>Ordinary</td><td style="background:#126359;color:white"><strong>Yes</strong></td></tr>
+    <tr><td>Ordinary</td><td>Fine</td><td style="background:#f9e8d7;color:#723414"><strong>No</strong></td></tr>
+    <tr><td>Fine</td><td>Ordinary</td><td style="background:#f9e8d7;color:#723414"><strong>No</strong></td></tr>
+  </tbody>
+</table>
+
+Imagine handing the calculation over to a colleague who has the completed building blocks and the new scalar coefficients. Can they reproduce the entry? **Look at the last row.** The entry passes the preceding test for the spatial detail needed when we change the smoothing width. Yet the entry still cannot be rebuilt that way.
+
+How can we pick out a pulse? Try three readings at equally spaced widths. Subtract each reading from the next, then repeat the subtraction.
+
+<table class="reach-pulse-differences" style="width:100%;table-layout:fixed;text-align:center;font-size:0.85em;border-spacing:0.2em">
+  <thead>
+    <tr><th scope="col">Example</th><th scope="col">Readings</th><th scope="col">Changes</th><th scope="col">Change again</th></tr>
+  </thead>
+  <tbody>
+    <tr style="background:#f0f5f9;color:#162f42"><td>Steady rise</td><td>9, 10, 11</td><td>1, 1</td><td><strong>0</strong></td></tr>
+    <tr style="background:#ecf5f3;color:#123f37"><td>Pulse at start</td><td>10, 10, 11</td><td>0, 1</td><td><strong>1</strong></td></tr>
+  </tbody>
+</table>
+
+The steady rise disappears. The extra unit in the first reading survives. The proof uses more readings to suppress a curved background, too. It uses the scalar coefficients and their successive rates of change at source setting zero to bound what those coefficients can add. With sufficiently fine source tuning, the surviving pulse is too large for that bound.
+
+In this family, making either dial demand the full precision of the ripple scale can defeat reconstruction. The larger joint model keeps all three cases and still combines them across regions. [The two-rate criterion and its limits](https://github.com/grandchallenge/MATH-PROGRAMME/blob/f36cd63dfbfbdd0974a74a435a6ad2f0a3e04ead/research/condensed-qft/EXT-015/TWO_RATE_COCHAIN_SCALAR_CRITERION_UC316.md)
+
+### Can we keep the probe still?
+
+Suppose you and a colleague divide up a calculation. You work out what happens when two probes meet. Your colleague wants to reuse your work for a thousand different settings. Could you agree on a library of fixed probes and let your colleague change only the numbers multiplying them?
+
+Think back to the ringing string. Before trying a complicated vibration, test a probe on two simple waves. The orange dots mark the same position. Read the height at each dot, then imagine sliding the probe a tiny distance to the right.
+
+[![Two waves over the same distance. Both have height one at the centre. The tangent to the four-cycle wave there is four times as steep as the tangent to the one-cycle wave.](../assets/reach/fourier-moving-probe.png)](../assets/reach/fourier-moving-probe.png)
+
+*The orange lines show how quickly the reading changes with position. Both panels use the same scales.*
+
+Turn up the gain on the stationary probe by one percent. Both readings go from 1 to 1.01. Now leave the gain alone and slide the probe instead. At the starting point, the second reading changes **four times as fast**. Measure how fast that rate changes and the factor grows to sixteen. At the next step it is sixty-four.
+
+For these waves, each extra question about motion brings in another factor of the frequency. We chose the waves $\cos(nx)+\sin(nx)$, with $n=1$ and $n=4$, so you can check the numbers at $x=0$. In the proof these are smooth tests of a point source. We can put a cutoff around the measurement without changing any of the readings near the centre.
+
+**Why does this matter for a library of probes?** One could list a separate probe for every position. Our question is harder. Can we give a single mathematical recipe for the whole family, including how it changes as we adjust the settings, and still use it inside the next calculation?
+
+We proved an exact test for this in our free field. Break the spatial dependence into waves, as in Fourier analysis. Allow the smoothing window to shrink and test increasingly fine waves. One fixed allowance for growth with frequency must cover **all** the rates of change we might ask for. The allowance for growth as the window shrinks can vary with the question. The proof specifies the ranges of frequencies to test and shows that every permitted negligible error leaves the verdict unchanged.
+
+When the test passes, a single controlled sum rebuilds the entry from stationary spatial patterns and varying coefficients. You can combine such entries, including through the model’s collision rules, and the result passes again. The construction keeps everything needed for the final quantum classes in this model.
+
+The moving point fails this test. Each further derivative eventually demands a higher power than any fixed allowance. The larger model handles that motion by letting the spatial input itself move. We still need a general test for what can be rebuilt with that freedom. [The Fourier reconstruction theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/015a8ac9031c52c45a244d50af5c9d4802139acd/research/condensed-qft/EXT-015/FOURIER_RECONSTRUCTION_JOINT_COCHAINS_UC319.md)
+
+### Can a finite list follow a moving probe?
+
+Imagine that you have to send the calculation to a colleague. A moving probe has defeated our plan to keep one common bound on the spatial detail needed at every rate of change. What if the two of you agree on a different rule? At each smoothing width you send a finite list of wave readings. As you narrow the window, you make room for more waves.
+
+How fast must that list grow? Start with one spatial coordinate. Number the waves in a Fourier series by their number of cycles across the box, adding one so that the constant wave gets index 1. Keep the sine and cosine readings. For the illustration, put the centre of a signal at an index equal to the **cube** of the inverse width.
+
+[![The ordinary list stops at the square of the inverse width. A signal near the cube stays above it. A growing power catches the signal at step three and leaves room beyond it at step four.](../assets/reach/growing-wave-list.png)](../assets/reach/growing-wave-list.png)
+
+*Read across each row. The figures are indices. They give the last wave allowed on each list and the location of the example signal. Green means that the list reaches at least the centre of the signal.*
+
+At a width of one sixteenth, the square rule stops at 256. Our signal is near 4,096. If the rule always squares, it will keep falling further behind. Choosing the fourth power would catch this signal. Someone could then give you one near the fifth power.
+
+**Let the power grow.** Start at a width of one half. Every time the width halves, increase the power by one. At step four this rule reaches 65,536. Eventually it overtakes every fixed power. We proved that this growth property is exactly what our way of recording the waves requires for all the inputs in the joint model. Slower schedules than the one in the picture can also have this property.
+
+Here is the part that matters for a collision. You can rebuild the input from the list, carry out one of our Gaussian or Wick operations and make a fresh list of the result. Your colleague can repeat the process. Through any finite calculation the result agrees with keeping the whole input, up to the same errors we were already allowed to discard.
+
+There is a trap. Pick one wave number and wait. A signal moving to finer scales can leave that wave behind forever. Repeat the argument separately for every number and you might erase the signal completely. The test for discarding an error must cover **all the readings together** as the list changes.
+
+This also explains why an ordinary short list can be risky. Recall the ringing string. Even a wave with zero average has a square with a positive average. Discard that wave before multiplying, and you can lose a contribution to the simplest reading of all. The proof controls the discarded part before each of the operations allowed in the model.
+
+This works for the whole joint free-field model, including the moving point and the returning ripples that defeated the earlier shortcut. It is an information guarantee. The list can grow very large, and the rule requires knowing how the readings vary with the width. One snapshot cannot supply that history. [The finite-list theorem and its limits](https://github.com/grandchallenge/MATH-PROGRAMME/blob/b5ec62a585608c929fd202f55cc9df366ead5319/research/condensed-qft/EXT-015/MOVING_FINITE_FOURIER_PRESENTATION_UC322.md)
+
+### What if we only need the later readings?
+
+Imagine opening your colleague’s file and finding thirty-three million wave indices for just one coordinate. Before asking for a bigger computer, you might ask what you plan to do with the file.
+
+Suppose you want to carry on with the same field calculation. You might add another probe, calculate a collision, then move the probe and repeat. At the end you want a *scalar*, a number that may still depend on the settings and the averaging width. Is there any way a wave you leave out today could affect such a number tomorrow?
+
+**There is a way to find out.** Bring a movable point probe up to each remaining field slot. Use the model’s Gaussian pairing and keep the readings as all the probes move. If two entries differ in these readings, you already have a calculation that tells them apart. If they agree, the rules we proved for combining entries guarantee that they will agree after any finite sequence of the allowed operations. Agreement uses the same rule for negligible errors as before.
+
+Think of the two waves we used to test the sliding probe. One reading at the centre gave us the same height twice. Following the probe revealed a difference. Here we follow every probe together and keep track of the averaging width too.
+
+That observation lets us shorten the list. Here are two possible ways to choose its last index, starting with step one at width one half.
+
+[![At width one eighth the last indices are 512 and 24. At one sixteenth they are 65,536 and 64. At one thirty-second they are 33,554,432 and 160.](../assets/reach/future-scalar-readings.png)](../assets/reach/future-scalar-readings.png)
+
+*The middle column uses the preceding rule for recovering the entire entry. The right column preserves all later scalar readings with the original Gaussian and Wick rules. Both columns show examples of growth rules over a whole history. Individual rows give no error guarantee at that one width.*
+
+After five halvings the inverse width is 32. The middle column raises 32 to the fifth power. The right column multiplies 32 by five. The numbers are indices for one coordinate. They say nothing by themselves about the time needed for a calculation.
+
+Why can the right column be so much shorter? Picture the averaging window covering many crests and troughs. Their contributions nearly cancel. A Gaussian suppresses fine waves so strongly that we can prove a precise cutoff rule. Take the inverse width and multiply it by the square root of the number of halvings. **The last index must eventually outgrow every fixed multiple of that quantity.** Multiplying by the number of halvings itself does the job.
+
+A fixed multiple can fail. We constructed a signal that leaves only negligible traces on such a list, yet one Gaussian pairing at the centre still sees it. The surviving reading gets smaller as the window narrows. It fades slowly enough that the original error rule requires us to keep it.
+
+The shorter list is appropriate only if the later calculations use the original averaging rule. Give your colleague a finer probe than the rules allow and an omitted difference may show up. If they need the intermediate field itself, send the fuller record. [The scalar observation theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/6abdb535f3ee7558a62dad552b17efe0bee8e62c/research/condensed-qft/EXT-015/SHARP_GAUSSIAN_SCALAR_OBSERVATION_UC325.md)
+
+### Can we keep just one number?
+
+Your colleague has sent the shorter list. You can reproduce every reading. She asks how close two probes must be for the signal to reach about 60 per cent of its peak.
+
+In the field calculation, a bell-shaped curve tells us how strongly two point probes register together. Set its peak to one. Slide one probe away from the other and the signal fades. Narrow the bell and try again.
+
+[![Three curves start at one when the probes touch. At a gap of half a unit, widths of one, a half and a quarter give readings of 0.88, 0.61 and 0.14.](../assets/reach/shrinking-window.png)](../assets/reach/shrinking-window.png)
+
+*Follow the dashed line down. The probes stay half a unit apart while the bell narrows. Now follow each curve to the left, where the probes touch.*
+
+Try to save space by keeping only the final reading at each gap. Hold any positive gap fixed and narrow the bell indefinitely. The signal tends to zero. Let the tips touch and the signal stays at one. Every setting gives you a perfectly good final number. Where in your table will you find 60 per cent?
+
+**Move both controls together.** Start with the middle dot. Halve the gap and the width together. The reading stays near 0.61, however many times you repeat this. Your colleague has her answer. Bring the probes to within one width of each other. The table lost exactly the distance she needed.
+
+Could some cleverer rule give us a continuous final answer? At each fixed positive gap the signal fades so fast that our rule for negligible errors treats it as zero. At contact it is exactly one. Any rule that respects those two values and works the same way before and after fixing the gap must jump. We proved that this problem occurs even if you try just a sequence of settings approaching contact.
+
+**When is it safe to stop?** One sufficient test is that the readings and all their rates of change with the settings settle uniformly. For any accuracy you request and any particular rate of change, one small enough width must work across the whole range you are studying and at every finer width.
+
+Here is a case where it works. Spread one probe smoothly over a small region. This time use the bell to take an average, so its total area is one. The reading approaches the density of that spread at the other probe. A bound on how sharply the density bends gives an error bound. Halving the width cuts that bound to a quarter.
+
+Take that last step when the calculation is finished. A later collision can still amplify a small term you discarded. [The scalar readout theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/0aa1880e102e9c36fb4870af41ae2ebbe1191ba2/research/condensed-qft/EXT-015/SCALAR_READOUT_AND_UNIFORM_LIMITS_UC328.md)
+
+### Where did the pair land?
+
+Two probes scan a line. For each probe, half the signal comes from the left and half from the right. How often do the two probes register on the same side?
+
+You might guess half the time. Here are two records that agree with everything you have been told.
+
+[![Two grids of joint readings. In the first the left-left and right-right squares have half the weight each. In the second all the weight is in the left-right and right-left squares.](../assets/reach/averaging-probe-pairs.png)](../assets/reach/averaging-probe-pairs.png)
+
+*Read the upper left square of each grid. It tells you how much of the signal has both probes on the left. Add either row or column and you get one half in both records.*
+
+In the first record the probes always agree. In the second they never do. A colleague who saved only the totals for each probe has lost the answer.
+
+**What should we save instead?** In our field calculation each probe has a sensitivity profile. You can make a probe sensitive on the left and taper its sensitivity smoothly to zero on the right. Give both probes such a profile. Record the answer for the pair. Then vary the two profiles independently.
+
+Imagine being able to do that with every choice of profiles. Could you work out the answer for a detector that responds strongly whenever the two positions are close together, wherever they happen to be?
+
+**Yes.** If every such joint reading settles as the blur shrinks, so does the reading for any smooth detector of the pair with a finite range. As before, we require uniform control of the readings and their rates of change as the settings vary. This works for any fixed number of probes.
+
+The collection of answers is what mathematicians call a *distribution*. It can describe a signal concentrated at a single point or along the line where two positions coincide. The proof gives a way to check for that distribution using every combination of profiles. A finite collection of readings alone cannot do the job.
+
+So we know what the averages will say. Can we use that answer in the next collision? [The joint averaging theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/2b44819f4898b136cc4b5d4bb34495dee6b6ce40/research/condensed-qft/EXT-015/AVERAGED_PROBES_AND_TERMINAL_DISTRIBUTIONS_UC331.md)
+
+### Two fading signals meet
+
+Place two point inputs at the same spot. Each time you narrow the blur to a quarter of its width, halve the strength of each input. Every fixed smooth average of either input fades to zero.
+
+Now let the two inputs meet. The averaging bell keeps the same area as it narrows. Make it four times narrower and the peak rises fourfold. At contact the calculation uses exactly that peak.
+
+[![At widths one quarter, one sixteenth and one sixty-fourth the two strengths are respectively one half, one quarter and one eighth each. Multiplying the two strengths by the contact factor of four, sixteen or sixty-four always gives one.](../assets/reach/two-fading-inputs.png)](../assets/reach/two-fading-inputs.png)
+
+*We measure the contact factor and the result in units of the peak at width one. In the first row, two halves give a quarter. The contact factor of four brings us back to one.*
+
+Every row gives one. If we had replaced each input by its final zero before bringing them together, we would have predicted zero. That is a real change in the answer to the field calculation.
+
+**A test for safe reuse.** Suppose you need to pass your result to a colleague who can pair it with any input that passed the averaging test above. You have no advance knowledge of where her input might be concentrated.
+
+Move a point probe across each position in your input. As the blur shrinks, follow the whole response, its slopes, its curvature and all higher rates of change. Do they settle uniformly across each closed range inside the allowed settings?
+
+If so, your colleague can use the smooth final response when pairing the two inputs. If the test fails, the moving probes themselves supply a partner that exposes the failure. A particular pair may still work.
+
+When every input passes the stronger test, the quantum rules themselves work on the smooth final answers. We checked that doing the calculation first and taking the final answers last then gives the same result as carrying out those rules directly on the final answers. This includes combining calculations from separated regions of the line. [The test for safe reuse](https://github.com/grandchallenge/MATH-PROGRAMME/blob/2b44819f4898b136cc4b5d4bb34495dee6b6ce40/research/condensed-qft/EXT-015/AVERAGED_PROBES_AND_TERMINAL_DISTRIBUTIONS_UC331.md)
+
+### Can we close the loop?
+
+Three colleagues each send you the final answer to one piece of a field calculation. All three pieces have to be joined. Can you finish the calculation without asking for their original records?
+
+The last test required smooth behaviour in every position of one input. Here we can be more selective. One position might be safe to use while the others still carry sharp concentrations. Think of a point that follows a moving probe. Its position changes smoothly even though the signal is concentrated at a single spot.
+
+**Mark the positions that pass the moving probe test.** Test them together, keeping the other positions available for smooth averages. A mark means that the response and its rates of change settle uniformly as the marked probes move. We still keep the joint readings in all the other positions.
+
+Each connection in the calculation needs at least one marked end for a general guarantee. When only one end has a mark, draw an arrow from that end towards the other. It tells you which piece supplies the smooth response. If both ends have marks, either direction is available.
+
+[![Two triangles joining A, B and C. The first has arrows from A to B, B to C and A to C. In the second, the last arrow is reversed so that A leads to B, B to C and C back to A.](../assets/reach/chain-or-loop.png)](../assets/reach/chain-or-loop.png)
+
+*Each circle represents one piece. Each connection here has exactly one marked end. On the right the connection between A and C has its mark at C instead of A.*
+
+On the left, begin with A. Add B. The combined result keeps the information needed to meet C at two places. Attach C to both at once. The final answers your colleagues sent are sufficient.
+
+On the right, every piece needs a response from another piece before you can start. Could a cleverer ordering solve the problem?
+
+**There is information missing.** In one example each piece passes along a signal concentrated where its two positions agree. As the blur narrows, the three signals fade. Their product falls in proportion to the width. When the third connection brings the signal back to its starting point, the concentration at contact contributes a factor that grows as the inverse width. The joined answer stays nonzero.
+
+If your colleagues had all sent identically zero inputs, the final record for each individual piece would look exactly the same. Joining the pieces would now give zero. No reordering can tell those cases apart from the final records alone.
+
+We proved a rule for any finite diagram of the specified pairings in our free scalar model. **The final answers always suffice exactly when every connection has a marked end and the forced arrows never lead back to their starting point.** This includes diagrams with loops like the triangle on the left. A particular calculation can still work when the guarantee fails, for example if terms cancel. In that case keep the width records until you have checked the calculation. [The composition theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/9288e28032bf3f59d0343daeeb6a4efbc6f33c9e/research/condensed-qft/EXT-015/MARKED_TERMINAL_COMPOSITION_AND_CYCLES_UC334.md)
+
+### What should the three send?
+
+Return to the three colleagues with the loop. Each sent you a zero. Before they throw away their working notes, ask each of them for a curve.
+
+Start at one position on the line. The first piece may pass the signal a little to the right, the next a little to the left. To get back to your starting point, the three shifts must add up to zero. A shift of two units to the right, then three to the left, then one to the right would do it. So would countless other combinations.
+
+**How do we see such small shifts?** Use the shrinking blur width as the unit on the ruler. A move that spans one width still measures one on that ruler, however narrow the blur gets. Record how much each signal fades and the shape that remains after allowing for the fading. Keep track of where on the line the signal started, too.
+
+Give each colleague a bell-shaped response with a standard deviation of one blur width. Then repeat the calculation with all three bells about 41 per cent wider. Use the same total weight in each example. The three individual final answers are still zero in both cases.
+
+[![Combined bell curves for two loops. At zero net shift the narrower curve has height 0.230 and the wider curve 0.163. The two curves have equal total area.](../assets/reach/loop-displacements.png)](../assets/reach/loop-displacements.png)
+
+*For each total shift, add the contributions of all the ways of making it. This operation is called convolution. To close the loop, follow the dashed line at zero shift.*
+
+**The same three zeros can give 0.230 or 0.163.** The wider curve spreads the same weight over a larger range of shifts. Less weight is concentrated near the starting point. The curves distinguish the two answers.
+
+For readers who want to check the numbers, the squared standard deviations of these bells add. The first set gives three times one, the second gives three times two. A bell with total area one and variance three has height about 0.230 at its centre. With variance six the height falls to about 0.163.
+
+We proved that the colleagues can combine two pieces first, pass the resulting curve to the third colleague and then close the loop. Changing the starting point around the loop gives the same answer. Within this class, any difference in the recorded shape can be detected by a suitably chosen partner.
+
+**How far does this work?** Here the fading just balances the concentration at contact. The rule also handles branching diagrams in our free scalar model when the pieces have controlled shapes on a common shrinking scale. When concentration wins, we may also need to record how the shape changes as the width shrinks. We found an example where a small change of position supplies the entire finite answer. The general case of several different collision scales remains open. [The loop reading theorem](https://github.com/grandchallenge/MATH-PROGRAMME/blob/2bf514d83be220eb3a3de2ed59e879583e213b37/research/condensed-qft/EXT-015/NORMAL_PROFILE_COMPOSITION_AND_LOOP_READINGS_UC337.md)
+
+### Can we square away the corner?
+
+Return to [the V-shaped graph](#the-change-of-slope-at-a-corner) at the start. Suppose two parts of a calculation are connected twice, at the same separation. Each connection carries half the distance. So we square that weight. The corner disappears. We have a smooth parabola.
+
+That looks like a welcome shortcut. Why spend any more time on collisions if the answer has no sharp corner left?
+
+The catch is the order of the instructions. Our field calculation asks us to round each V with the same small blur **before** multiplying. At zero separation the sharp V has height zero. The rounded V samples both sides of the corner, where the heights are positive. Squaring it still leaves something positive. Slide the second point away from the first and the difference soon becomes hard to see.
+
+[![The excess of the squared rounded weight over the parabola is largest at zero separation. With the blur width halved the peak is one quarter as high and the curve half as wide.](../assets/reach/wick-extra-area.png)](../assets/reach/wick-extra-area.png)
+
+*Subtract the parabola from the squared rounded curve. The area under each remaining bump measures the extra contribution across all separations. The orange bump has one eighth of the full teal area. Both curves continue beyond the frame.*
+
+**Would you cross out that shrinking area?** Halve the width and the bump is half as wide and a quarter as tall. Its area falls by a factor of eight. If another factor in the calculation grows eightfold at each halving, the two changes balance exactly.
+
+Try this at each end of the pair. Sample three equally spaced patches with the same shape. Add the two outer readings and subtract twice the middle one. On a parabola this gives a constant wherever you start. Take the numbers 1, 4 and 9. The result is 1 + 9 − 8 = 2. Move along to 4, 9 and 16. You get 4 + 16 − 18 = 2 again. Now repeat the test at the other end of the pair. The constant disappears. The shortcut gives zero.
+
+Keep the rounding instead. With the eightfold growth at each halving and the weights normalized as in our example, the answer approaches **0.376**. The tiny bump supplies the entire answer. In a different example the two regions stay apart. There the ordinary parabola supplies the whole limiting answer.
+
+The two examples tell us what colleagues need to exchange. Keep the positions of the pieces, so the distance between them is still available. Pass on the response curves measured in blur widths as well. In our one-dimensional model we can order the positions and check every combination of small and large gaps. This lets us assemble these calculations in different orders, even when several gaps shrink together. The rule requires controlled responses at one common scale and enough terms for the final reading. [The proof for Wick connections](https://github.com/grandchallenge/MATH-PROGRAMME/blob/87ffd3b09d6e6a3234033d95562d4cebe868e531/research/condensed-qft/EXT-015/COMPOSITION_WITH_UNDIFFERENTIATED_WICK_LINKS_UC340.md)
+
+### Can I trust your shortcut?
+
+You find a simpler way to do part of my calculation. We get the same answer on every example we try. Can I safely replace my version with yours, even in a calculation neither of us has thought of yet?
+
+Imagine two dials numbered 1 to 5. A lamp lights whenever the numbers agree. First try every pair of settings once. Then link the dials so they turn together and go round once more. Each dial still spends a fifth of its time at each number. How much of the time does the lamp stay on?
+
+[![The rows and columns show two settings from 1 to 5. Five of the 25 independent pairs agree. When the dials turn together, all five possible pairs agree.](../assets/reach/paired-probes.png)](../assets/reach/paired-probes.png)
+
+*Each circle is a possible pair. Filled circles light the lamp. The individual dials behave the same way in both experiments. What changes is how they move together.*
+
+Now give each dial a hundred settings. Independent choices agree just once in a hundred. The linked dials agree every time. Adding more settings makes the difference easier to miss if you only try the first experiment.
+
+**What does this have to do with a quantum field?** Replace the dials by two positions on the line. The two versions of a calculation can differ appreciably only when the positions are within a few blur widths of one another. As the blur shrinks, two independent samples from fixed regions rarely come that close. A joint probe can follow the two positions together, keeping their separation on the scale of the blur.
+
+We constructed two pieces in our model that spread a connection over slightly different distances. Every separate probe gives the same result through the first four terms we check, counting from the prescribed starting power of the blur width. A joint probe sees a difference in the fourth term. With the same scaling of that probe, the limiting answers are **0.977 and 1.197** in our units. The five-setting picture explains where to look. The numbers come from integrating the field’s actual joining weights.
+
+**How many kinds of test do we need?** With three positions we can try them separately, move any two together while the third moves independently, or move all three together. That makes five ways of grouping them. We also have to check any allowed connections made inside the unfinished piece itself.
+
+We proved a rule for any finite number of positions in this controlled model on a line. After each possible set of internal connections, try every grouping of the remaining positions. Use one simple probe for each group and vary where the group sits and how far apart its members are, in units of the common blur width. If the tests agree to the chosen order as the blur shrinks, every allowed way of finishing the calculation agrees to that order too.
+
+The list of patterns is finite. The range of positions and offsets still matters. A few numerical samples can expose an unsafe substitution. They cannot by themselves prove that a substitution is safe. [The test for reusing a calculation](https://github.com/grandchallenge/MATH-PROGRAMME/blob/5fc8a5769c0ff442b6dc5b2005cbec146fe8b969/research/condensed-qft/EXT-015/TWO_SLOT_WICK_CONTINUATION_TEST_UC343.md)
 
 ### How can every column agree while the whole comparison fails?
 

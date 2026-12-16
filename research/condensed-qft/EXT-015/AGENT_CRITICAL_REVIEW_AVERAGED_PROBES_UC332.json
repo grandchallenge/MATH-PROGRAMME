@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "work_class": "substantive",
+  "effects": [
+    "material_result"
+  ],
+  "reviewer_system_id": "Codex",
+  "logical_pass_id": "REACH-UC331-REFEREE-01",
+  "role": "Referee",
+  "mode": "non_authoring_read_only",
+  "subject": {
+    "repository": "grandchallenge/MATH-PROGRAMME",
+    "commit": "2b44819f4898b136cc4b5d4bb34495dee6b6ce40",
+    "tree": "1319fb5a6b07d0493f7df4e930b31c23a77228b5",
+    "base_commit": "428e4c73e9813364dde5080309b53c37b897cf8f",
+    "dependency_closure_sha256": "8a17b05cc13287dd242326f22d0ce4b2c6a20a4e4f091401fe4d7221ebf2d974",
+    "material_evidence_sha256": "a4260eb0a8c3a9560b9c264fb71ed5e93aa36dabf21f140c6f297885ce9d5595"
+  },
+  "criteria": [
+    "Verify the frozen proof and material bindings against both Git trees and the adopted staffing policy.",
+    "Test product-profile sufficiency, uniformity, removal of heat smoothing and admissibility of the scalar experiments.",
+    "Check smooth replacement, the two distinct equivalences, represented stages, liquid descent and tensor maps.",
+    "Check both directions of the cross-matching criterion, the graded experiments and singular-domain controls.",
+    "Check the quantum signs, internal contractions, weight completion, disjoint composition and claim limits."
+  ],
+  "finding": "approved",
+  "evidence": [
+    "The sole addition is research/condensed-qft/EXT-015/AVERAGED_PROBES_AND_TERMINAL_DISTRIBUTIONS_UC331.md, blob 122f9c9b0101e392d6225faff210b68d814afe0e. The subject and closure digests match. All 47 repository bindings match both trees, including the 37 frozen scientific rows. Both cross-repository blobs match gcl-standards commit 94e94ddf2d4158494c084d0acaff04009971c16c. The standard SHA-256 matches the effective adoption record. The local review schema has equivalent normalized content with different line endings. Git diff --check passed.",
+    "UC331 lines 36–81. The transposed heat kernel has bounded L1 norms at every fixed normalized regulator derivative. For the completed point condition, the proof uses an actual local completed lift separately at each point jet as required by UC304 section 2 and UC307.4. Product-profile positivity reduces by finite multilinearity. Uniform Cauchy estimates for each profile transfer to the chosen lift before Baire is applied to the full family. Alternating corner sums and rescaling give a joint finite test order. Summability requires and receives s greater than nq plus n/2. Separated Gaussian tails control the exterior region. The inverse heat remainder follows from integrating exp(-x) x^(N-1)/(N-1)!, and 2N greater than A absorbs the unsmoothed loss. This also verifies convergence uniformly on bounded joint tests, without requiring a uniform convergence rate for the original entries.",
+    "UC331 lines 83–110. On the low-frequency support the inverse heat multiplier is bounded by exp(2 epsilon), and the differentiated cutoff remains inside the UC304 polynomial band for small width. Fixed-cutoff multiplication preserves the unprojected negative Sobolev estimates after band restriction. Compact response bounds and separated Gaussian tails give uniform Schwartz bounds. The omitted Fourier tail and off-support localization error are rapid in observed values. Log-width finite differences with polynomially moderate second derivatives recover every normalized regulator derivative by induction. The conclusion uses observed equality only, so it makes no assertion that the replacement agrees in the original rapid quotient.",
+    "UC331 lines 112–118. The added continuous rows form closed graphs by comparison on positive compact width intervals. Density gives uniqueness at zero and the next jet gives ordinary differentiation in a common weaker order. Local comparison of lifts kills the rapid kernel. Compact projectives detect subobject equality as in 126 sections 5–7 and UC099 section 1. The estimates work on each pair of fixed stages before taking the images. For the replacement error, UC222 sections 2–3 and UC228 section 2 control the observed output by finite moderate and rapid seminorms. UC331.4 then uses a fixed truncation depth for each output stage. The resulting bilinear maps descend by right exactness and restrict to the intersection with E via UC307.4. This requires neither a tensor identification of section spaces nor projectivity of arbitrary profinites.",
+    "UC331 lines 120–149. Distinct coordinates allow independent partners to be grouped using the exterior Sobolev inequality. Moving derivatives onto the smooth side gives local convergence of all paired kernels, with only polynomial growth from the Wick factors. An auxiliary cutoff on partner support and sufficiently many test derivatives give an H^s bound for the transposed test, hence convergence in a fixed weaker order for each remaining row. No singular restriction of the partner is needed. Conversely the stipulated iterated one-leg experiment retains independent centre parameters. The r odd probes each pass the existing s odd slots with a common sign, and odd-variable alternation compensates the deletion signs for the s even probes. The surviving factor has magnitude r!s! under UC325 section 1. This argument needs the expressly included one-leg tests and does not replace them by powers of the summed odd contraction.",
+    "UC331 lines 151–173. Internal pairing of a smooth kernel uses unit Jacobian in difference and base coordinates. The Gaussian gives the diagonal integral and the Lipschitz bound gives locally uniform Wick convergence. In the convention of 111 sections 3–4, integration by parts twice gives [B,d] = Delta with positive sign, disjoint odd deletions cancel in opposite orders, and Wick conjugation has the stated orientation. Constant-width lifts cover the entire stated smooth endpoint target, so the identities and disjoint diagrams descend. Each weight is finite. Unscaled complementary coincident points give a scalar proportional to epsilon^-1 outside R, while the two square-root-scaled points in line 168 give a nonzero constant from zero endpoints. The derivative control in line 170 excludes mere convergence of values. The proof leaves unrestricted continuation, singular pair classification, endpoint descent and the degree-two comparison outside its claim."
+  ],
+  "unresolved_obligations": [],
+  "reserved_authority_ref": null,
+  "authority_claims": {
+    "human_authorized": false,
+    "mathcert_certified": false
+  }
+}
