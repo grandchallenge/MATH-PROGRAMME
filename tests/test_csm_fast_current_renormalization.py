@@ -545,3 +545,11 @@ class FastCurrentTests(unittest.TestCase):
             self.assertGreater(costs[0],0)
             self.assertGreater(costs[-1],0)
             self.assertLessEqual(costs[-1],costs[0])
+
+
+    def test_rate_stencil_rigidity(self):
+        s=load("stationary_stencil_obstruction")
+        self.assertEqual(s.numeric_rank(1),(890,512,487))
+        for A in (2,1024):
+            self.assertEqual(s.numeric_rank(A),(1261,512,512))
+        self.assertEqual(s.verify_translation_encoding(1024),10)
