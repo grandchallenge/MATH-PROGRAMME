@@ -2091,3 +2091,149 @@ def winding_detour_oracle(A):
     for (x,y),val in residual.items():div[x]-=val;div[y]+=val
     assert all(div[x]==target[x] for x in states)
     return len(states),tuple(costs)
+
+
+def stationary_orbit_decomposition(poly):
+    """Exact finite Boolean polynomial spatial-divergence decomposition.
+
+    Keys are square-free tuples of (axial, transverse, physical layer).
+    The zero-orbit condition is necessary for a stationary current source;
+    this algebra does not assert that every such polynomial is a current.
+    """
+    from collections import defaultdict
+    def shift(m,v):
+        return tuple(sorted((x+v[0],y+v[1],l) for x,y,l in m))
+    groups=defaultdict(list)
+    for m,t in poly.items():
+        if not t:continue
+        if not m:raise ValueError("nonzero constant")
+        v=min(x for x,y,l in m),min(y for x,y,l in m)
+        groups[shift(m,(-v[0],-v[1]))].append((v,t))
+    V,W=defaultdict(F),defaultdict(F)
+    for m,entries in groups.items():
+        if sum(t for v,t in entries):
+            raise ValueError("nonzero translation orbit sum")
+        for (x,y),t in entries:
+            for j in range(min(0,x),max(0,x)):
+                V[shift(m,(j,0))]+=t if x>0 else -t
+            for j in range(min(0,y),max(0,y)):
+                W[shift(m,(x,j))]+=t if y>0 else -t
+    out=defaultdict(F)
+    for potential,e in ((V,(1,0)),(W,(0,1))):
+        for m,t in potential.items():
+            out[shift(m,e)]+=t
+            out[m]-=t
+    assert {m:t for m,t in out.items() if t}=={m:t for m,t in poly.items() if t}
+    return tuple({m:t for m,t in p.items() if t} for p in (V,W))
+
+
+def stationary_orbit_modulation_oracle():
+    """Mixed-layer finite polynomial algebra; not a physical Gibbs theorem."""
+    from collections import defaultdict
+    from itertools import combinations
+    import random
+    def shift(m,v):
+        return tuple(sorted((x+v[0],y+v[1],l) for x,y,l in m))
+    def sym(poly):
+        # Odd under simultaneous complement, even under layer interchange.
+        out=defaultdict(F)
+        for m,t in poly.items():
+            for flipped in (0,1):
+                m1=tuple(sorted((x,y,l^flipped) for x,y,l in m))
+                out[m1]+=F(t,4)
+                for k in range(len(m1)+1):
+                    for s in combinations(m1,k):
+                        out[s]-=F(t*(-1)**k,4)
+        return {m:t for m,t in out.items() if t}
+    a=defaultdict(F)
+    shapes=(((0,0,0),(0,1,1),(1,0,0)),((0,0,0),(0,0,1)),
+            ((0,0,1),))
+    for j,m in enumerate(shapes,1):
+        a[shift(m,(-2,1))]+=j
+        a[shift(m,(1,-2))]-=2*j
+        a[shift(m,(3,2))]+=j
+    a=sym(a)
+    V,W=stationary_orbit_decomposition(a)
+    V,W=sym(V),sym(W)
+    assert a and V and any(len(m)>1 and len({l for x,y,l in m})==2 for m in V)
+    n=8
+    rng=random.Random(58023)
+    def local(poly,X,x,y):
+        return sum(t for m,t in poly.items() if all(
+            X[((x+i)%n,(y+j)%n,l)] for i,j,l in m))
+    def fourier(poly,X):
+        # Axial character i^x, exact real/imaginary rational components.
+        phases=((1,0),(0,1),(-1,0),(0,-1))
+        re=im=F(0)
+        for x in range(n):
+            u,v=phases[x%4]
+            for y in range(n):
+                w=local(poly,X,x,y);re+=u*w;im+=v*w
+        return re,im
+    nonzero=0
+    for _ in range(16):
+        X={(x,y,l):rng.randrange(2) for x in range(n) for y in range(n) for l in (0,1)}
+        complement={s:1-v for s,v in X.items()}
+        swapped={(x,y,l):X[x,y,l^1] for x,y,l in X}
+        for x in range(n):
+            for y in range(n):
+                assert local(a,X,x,y)==(local(V,X,x+1,y)-local(V,X,x,y)
+                    +local(W,X,x,y+1)-local(W,X,x,y))
+                for p in (V,W):
+                    assert local(p,X,x,y)==-local(p,complement,x,y)
+                    assert local(p,X,x,y)==local(p,swapped,x,y)
+        ar,ai=fourier(a,X);vr,vi=fourier(V,X)
+        assert (-ar,-ai)==(vr-vi,vr+vi)
+        nonzero+=bool(ar or ai)
+    assert nonzero>0
+    return nonzero
+
+
+def regional_count_transfer_oracle(A):
+    """Exact 2x2 frozen-halo Gibbs product, conditioned on physical half count.
+
+    Two free outside sites in one checkerboard class provide an exact
+    Poisson-binomial reservoir. Checks the conditioning algebra, not the
+    volume-uniform asymptotic bound.
+    """
+    from collections import defaultdict
+    from itertools import product
+    sites=tuple((r,c,l) for r in range(2) for c in range(2) for l in (0,1))
+    ix={s:i for i,s in enumerate(sites)}
+    bonds=[];halo=[]
+    for i,(r,c,l) in enumerate(sites):
+        for s in ((r+1,c,l),(r-1,c,l),(r,c+1,l),(r,c-1,l)):
+            if s in ix:
+                if i<ix[s]:bonds.append((i,ix[s]))
+            else:halo.append((i,(sum(s)%2)))
+    def bit(x,i):return x>>i&1
+    mass={x:F(A)**(sum(bit(x,i)==bit(x,j) for i,j in bonds)
+            +sum(bit(x,i)==v for i,v in halo)) for x in range(256)}
+    Z=sum(mass.values())
+    reservoir=tuple(ix[s] for s in sites if s[2]==0 and (s[0]+s[1])%2==1)
+    mask=sum(1<<i for i in reservoir)
+    region=sum(1<<ix[s] for s in sites if (s[0]+s[1])%2==0)
+    groups=defaultdict(list);local=defaultdict(F);match=defaultdict(F)
+    for x,w in mass.items():
+        groups[x&~mask].append(x)
+        local[x&region]+=w/Z
+        if x.bit_count()==4:match[x&region]+=w/Z
+    max_point=F(0);max_match=F(0)
+    for frozen,g in groups.items():
+        assert len(g)==4
+        norm=sum(mass[x] for x in g)
+        ps=[sum(mass[x] for x in g if bit(x,i))/norm for i in reservoir]
+        counts=defaultdict(F)
+        for x in g:
+            q=F(1)
+            for i,p in zip(reservoir,ps):q*=p if bit(x,i) else 1-p
+            assert q==mass[x]/norm
+            counts[(x&mask).bit_count()]+=q
+        max_point=max(max_point,max(counts.values()))
+        prob=sum(mass[x] for x in g if x.bit_count()==4)/norm
+        assert prob==counts[4-frozen.bit_count()]
+        max_match=max(max_match,prob)
+    c=sum(match.values());assert c>0 and max_match<=max_point<=1
+    ratio=max(match[x]/(c*p) for x,p in local.items())
+    assert 1<=ratio<=max_match/c
+    return len(groups),len(local),c,ratio,max_match/c

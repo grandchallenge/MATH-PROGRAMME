@@ -553,3 +553,17 @@ class FastCurrentTests(unittest.TestCase):
         for A in (2,1024):
             self.assertEqual(s.numeric_rank(A),(1261,512,512))
         self.assertEqual(s.verify_translation_encoding(1024),10)
+
+
+    def test_stationary_orbit_modulation(self):
+        self.assertGreater(z.stationary_orbit_modulation_oracle(),0)
+        with self.assertRaises(ValueError):
+            z.stationary_orbit_decomposition({((0,0,0),):F(1)})
+
+    def test_regional_count_transfer(self):
+        for A in (1,2,1024):
+            groups,patterns,c,ratio,upper=z.regional_count_transfer_oracle(A)
+            self.assertEqual((groups,patterns),(64,16))
+            self.assertGreater(c,0)
+            self.assertGreaterEqual(ratio,1)
+            self.assertLessEqual(ratio,upper)

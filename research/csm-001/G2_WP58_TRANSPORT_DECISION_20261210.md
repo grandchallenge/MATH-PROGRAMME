@@ -2406,3 +2406,162 @@ $$
 $$
 
 The same lower bound applies to calibrated raw winding flows with uniformly bounded source norms, and to their iterated local cycle optimizations, since local cycles are orthogonal to the plateau gradient. If $\|F\|^2<K_*$, the loss of plateau energy under local weak convergence is a strictly positive sharpness gap for every such local route construction. This does not prove that such loss occurs; it explains why a local Gram hierarchy must not be presumed complete. Neither microscopic nor intermediate-scale renormalization is identified with finite-rate memory here. The next decisive investigation must either establish sufficient full-edge approximation of the plateau field, including any nonlocal energy, or construct a persistent finite-rate witness. No fixed-A autonomy, unique coefficient, or independent certification is claimed.
+
+
+## 23. Joint bilayer replacement and calibration of arbitrary local stationary currents
+
+Internal analytical candidate continuing Section 22, admitted via PR #4381 at bd6fb57e0ffd990dd829e4541f6462d60f8a2040. Fix A>=1024 and the common subsequence used in Sections 17-22. The key new estimate is regional domination of the equal-count conditioning at constant cost, rather than its global O(n) probability penalty. We use it to extend the density-normalized replacement from one-layer cylinders to genuinely joint physical bilayer cylinders. In turn this calibrates every fixed finite-support stationary physical current in the target symmetry class, not just selected winding routes.
+
+### 23.1 Regional transfer without the global collision penalty
+
+Let mu_n be the full unconditioned one-layer periodic transformed Gibbs law, and use mu_n tensor mu_n before count matching. Let C be the event that their counts coincide. As in Section 17, its probability c_n is at least c_*/n. Let D be a deterministic region of cells such that its complement contains at least delta n^2 sites of one checkerboard color, with delta>0 fixed. Let H>=0 be any function of the two layers restricted to D. Freeze every bit except those chosen outside sites in the first transformed layer. The remaining sites are independent Bernoulli variables with probabilities in [r,1-r], r=(1+A^4)^-1, since they do not share a bond. Given the frozen data C asks their sum to equal a specified integer. Uniformly in that integer and the frozen data its probability is at most C_(A,delta)/n: integer Fourier inversion of the independent Bernoulli product gives an upper bound by the integral of exp(-2 r(1-r) delta n^2 sin^2(t/2)) over [-pi,pi], divided by 2pi. Therefore
+
+$$
+\boxed{\mathbb E_{\pi_n}H\le C'_{A,\delta}\mathbb E_{\mu_n\otimes\mu_n}H.}
+$$
+
+This is domination for the regional marginal, not for the whole configuration. It also applies to a different region for each member of a bounded collection of tests. No assertion of conditional independence of the two canonical layers is made.
+
+For application to centered local sums we must still remove the two-phase contribution. Use two minority configurations t,t' with the same orientation in transformed variables, so in one physical phase the bits are (t,1-t'); simultaneous physical complement gives the other. The two same-orientation short-gas product laws are each products of the one-layer oriented short gas. The exceptional event of a long contour or the short-gas sign differing from the count majority in either layer has canonical probability O_A(n^-4)+O_A(n^2 2^-n), by Section 19.1 and the one-layer marginal transfer of Section 7.3. Outside this event the two transformed orientations agree exactly, by equality of their counts. No dynamical phase conservation is required.
+
+Partition the torus into four deterministic axial strips of width n/4 up to rounding. A sum over translates of a fixed cylinder, or of fixed block functions of side b, is split according to the anchors in these strips. Each partial sum is measurable in a strip enlarged by its fixed support margin. For all sufficiently large n this enlarged region has both area at least n^2/5 and complement containing a positive fraction of either color. Use the transformed count majority within the enlarged region as a local estimator of the phase separately for each layer. Under either short-gas orientation the probability of a wrong regional majority is O_A(n^-4), by the oriented mean separation in Section 19.1 and the fourth moment of a centered sum over the region. The same error bound for canonical layers follows from the one-layer marginal ratio; long events are negligible. When bounding a partial sum under regional domination, multiply its square by the regional event of matching estimated orientations, which is measurable in D. In the unconditioned product law this excludes opposite true orientations except for the O_A(n^-4) misclassification probability. Conversely in the canonical law it excludes only the same small exceptional probability. For all fixed supports and bounded local terms used below the whole weighted sum has supremum O_b(n), so these errors cost o(1) in its squared norm. The constants need not be uniform in b at this step.
+
+We record the resulting transfer rule. For a fixed bounded local function or fixed block function that has zero mean in EACH same-orientation short-gas product law, and a weighted sum of its translates with coefficients bounded by C/n, its canonical squared norm is at most a fixed constant times the sum of its oriented-product partial-sum squared norms plus o(1). The constant can be chosen independent of fixed support b when n is sent to infinity first: the strip fractions and Bernoulli reservoir fraction can be held uniform. The exact symmetry-centeredness in this rule avoids any rate requirement on convergence of product means. This regional transfer avoids multiplying the squared fluctuation error by n.
+
+### 23.2 Joint block-count projection in the ordered material
+
+In the physical variables let $q_x=x_{x,0}+x_{x,1}-1$. Consider any fixed real or complex bounded bilayer cylinder V, even under interchange of the physical layers and odd under simultaneous physical complement. In the same-orientation product limit the physical bits can be represented as (t,1-t') with t,t' independent with law nu from Section 19.1. Denote this product law of physical bits by mu_*. Interchanging t and t' is physical layer interchange followed by complement. Thus both V and q have zero mean in this product law and in each finite same-orientation short-gas product law. The other physical phase is the simultaneous complement of this law.
+
+The two independent nu fields have summable support-mixing covariances. The product law has the same exponential support-mixing bound up to a fixed factor, by conditioning successively on the two layers and applying the one-layer bound. Define
+
+$$
+c_V=\frac{\sum_y\mathbb E_{\mu_*}[\overline{q_y} V_0]}{2s},
+\qquad F_x=V_x-c_Vq_x .
+$$
+
+The denominator is the covariance sum of the physical charge q, since q=t-t'. It is strictly positive by Section 19.1. The covariance sum of F against q is zero. The other physical phase gives the same coefficient, since both q and V change sign.
+
+For a square B of side b in both layers put $U_b=b^{-1}\sum_{x\in B'}F_x$, retaining only anchors with full support in B, and $X_b=b^{-1}\sum_{x\in B}q_x$. Condition on both-layer exterior bits and the single total physical count inside B; equivalently condition on the exterior and b X_b. Then in mu_*,
+
+$$
+\|\mathbb E_{\mu_*}[U_b\mid{\rm exterior},X_b]\|_2\longrightarrow0 .
+$$
+
+For completeness the proof of Section 19.2 extends as follows. The separated-block characteristic-function proof applies to the joint real and imaginary parts of U_b and X_b in the product law, with limiting covariance of U_b with X_b zero by construction. Consequently $\mathbb E[U_b\exp(iu X_b)]\to0$ for each real u; the second-moment bounds and truncation of U justify taking its expectation. Removing a strip of width K log b at the boundary gives the same convergence uniformly after multiplying by any exterior-measurable G of modulus at most one. The two-layer support-mixing estimate gives the requisite uniform covariance bound on the trimmed interior. For the integrable high-frequency envelope, split U_b into sums with anchors in the two halves of B. For each partial sum condition on all sites except a checkerboard subset of one physical layer in the opposite half, outside its cylinder supports. The subset has at least a constant times b^2 sites and the remaining bits have their independent Gibbs Bernoulli probabilities in [r,1-r]. They each enter b X_b with coefficient one, or equivalently coefficient minus one in the complemented layer; either sign has the same characteristic modulus bound. Thus the expectation with G is bounded by C_A exp(-a_A u^2) on |u|<=pi b, using the bounded first moments of the partial sums. Integer Fourier inversion, restriction to O(Rb) typical counts, and the same L1-to-L2 interpolation using bounded fourth moments as in Section 19.2 prove the displayed conditional projection. This averages over exterior data in the actual pure product Gibbs law; it is not a uniform conditional gap or equivalence of ensembles.
+
+### 23.3 Uniform replacement against all bounded-energy physical tests
+
+Return to the finite canonical bilayer. Tile by squares of fixed side b with a one-cell corridor and a leftover strip as in Section 19.3. Use both layers in each block and its total physical count. Retain interior anchors B' and replace the Fourier weight by its block-center value a_B of modulus 1/n. The regional transfer of Section 23.1 and product covariance row bounds give squared errors O_A(1/b+b/n) for omitted anchors and O_A(b^2/n^2) for the within-block weight replacement (with constants depending on the fixed original cylinder). Here the centeredness of F in each same-orientation product law is exact, even though the coefficient c_V is a subsequential limit.
+
+Write G_B for the sum of F over B', and K_B for actual equilibrium conditioning on the exterior and the single total physical count in B. The conditional law within B is its physical Gibbs weight on that count sector. All actual intralayer and rung exchanges within this connected block are available, so the finite fixed-boundary count-sector comparison gives
+
+$$
+\sum_B\|(1-K_B)f\|^2\le C_{A,b}n^{-2}\langle f,L_nf\rangle.
+$$
+
+All constants are finite at fixed b by the active-rate lower bound, finite weight ratios and count-sector connectivity, and no growth estimate is asserted. By conditional centering and Cauchy-Schwarz, the pairing of $\sum_B a_B(G_B-K_BG_B)$ against any f has modulus at most $C'_{A,b}n^{-1}\langle f,L_nf\rangle^{1/2}$.
+
+The remaining h_B=K_BG_B is a fixed bounded local cylinder of the block count and its nearest exterior boundary bits, of supremum O(b^2). Its finite conditional Gibbs formula is also the one for the infinite pure physical product law: conditioning on the single count is just conditioning the Gibbs distribution further. The formula inherits the layer interchange and physical complement symmetries of G_B (complement changes the conditioning count to its complement). It therefore has mean zero in EACH finite same-orientation short-gas product law, by their invariance under layer interchange followed by complement. This is true even though the finite short-gas law is not itself the finite Gibbs conditional law. At fixed b, its second moment in that short product law converges by local convergence to its second moment under mu_*. Section 23.2 gives $\mathbb E_{\mu_*}|h_B|^2/b^2\to0$ as b increases.
+
+To bound the norm of the sum of these block conditional means, use regional transfer at fixed b, splitting into the four strips. In the same-orientation short product laws, pairs of neighboring grid blocks have covariance bounded by their common second moment. More distant block pairs have support distance at least b minus a fixed constant and are bounded by C b^6 q^distance by support mixing. Their summed distant covariance per block is bounded by a polynomial in b times q^b. The block weights have squared sum O(b^-2). Thus the oriented partial-sum second moments are bounded by C/b^2 times the common block second moment plus a polynomial in b times q^b. Apply regional transfer with constants uniform for each fixed b as n grows. This step cannot be replaced by simply dividing a global product variance by c_n, which would introduce an uncontrolled factor n. The centered block means now have canonical norm tending to zero in the iterated limit n then b.
+
+Combining the estimates proves the joint bilayer replacement on the common subsequence:
+
+$$
+\boxed{
+\sup_{\|f\|\le1,\ \langle f,L_nf\rangle\le H}
+|\langle T_k V-c_V T_kq,f\rangle|\to0
+}
+$$
+
+for every fixed finite H. The statement uses physical symmetry-even-under-layer-swap, complement-odd cylinders, not only sums of separate layer functions. Both the projection lemma and the comparison use the SINGLE conserved physical count, rather than two separately conserved layer counts. It is density-normalized; applying it directly to an arbitrary current-normalized higher-order source would still lose a factor n.
+
+### 23.4 Stationarity supplies the missing factor of the wave number
+
+Let S_loc be the vector space of all finite-support physical representative edge fields J in the longitudinal symmetry sector, with arbitrary finite supports (not merely the rate stencils). Require zero value on inactive bonds, antisymmetry under exchange reversal, even parity under layer interchange, odd parity under simultaneous physical complement, and the first axial transverse reflection symmetry. Require local coclosedness, i.e. zero weighted pairing with all $D_0\phi$ for fixed local potentials.
+
+The proof of Section 22.2 that local coclosedness forces the orbit condition applies verbatim to arbitrary finite support: the covariance vanishes exactly when the translated test avoids the endpoints, the fixed-pattern variance lower bound uses a collar wider than the support, and the monomial argument needs only that a vanish on empty and filled configurations. It is independent of the rank calculation in Section 22.1. Thus $a=\sum_e c_e J_e$ has zero total coefficient in each translation orbit of its finite square-free polynomial.
+
+This orbit identity has an explicit finite-support consequence. For each orbit select one representative monomial m. Write its contribution as $\sum_v t_v(\tau_v m-m)$, using $\sum_v t_v=0$. Telescope each displacement v into unit axial and transverse steps, including negative steps. Summing over the finitely many monomials constructs local cylinders V and W with
+
+$$
+a=(\tau_{e_1}-I)V+(\tau_{e_2}-I)W.
+$$
+
+Here $\tau_v$ shifts the anchor of the observable by v. Average V and W under layer interchange and simultaneous complement with the same parities as a, which commute with translations. The resulting decomposition still holds and V is in the class of Section 23.2. All constructions are finite Boolean polynomial operations, without solving a physical Poisson equation.
+
+On the torus modulate each representative edge field by $\omega_x=\exp(ikx_1)$ at its anchor x, with k=2pi/n, obtaining J_n. This preserves exchange antisymmetry. The weighted physical gradient is $\nabla_n=n^2\Delta$, and the all-bond norm of Section 16.2 includes the factor $1/(2n^2)$. Exact detailed balance then gives
+
+$$
+\nabla_n^*J_n=-\sum_x\omega_x a_x
+=n(1-e^{-ik})T_k V.
+$$
+
+In particular the transverse divergence cancels EXACTLY at the axial character. The factor $n(1-e^{-ik})$ tends to $2\pi i$; there is no growing factor n left over. Section 17.1 bounds the source in ordinary norm for fixed J. By Section 23.3, for $Z=T_k q/\sqrt{\chi_n}$, and $\chi_n\to2s$ as in WP58 Section 10,
+
+$$
+\boxed{
+\sup_{\|f\|\le1,\ \langle f,L_nf\rangle\le H}
+|\langle \nabla_n^*J_n-\beta_J Z,f\rangle|\to0,
+\qquad \beta_J=2\pi i c_V\sqrt{2s}.}
+$$
+
+Our convention for the Hilbert inner product is conjugate-linear in its first argument; equivalently the coefficient is $\beta_J=\langle\xi,J\rangle_{\mathrm{edge},*}$, by pairing Z against the source and using the local convergence of the displacement field $\nabla_n Z$ to xi. This also proves independence of the polynomial decomposition chosen to compute the coefficient. J may be complex; multiplying J by a scalar multiplies beta_J by that scalar. No arbitrary local higher-order source has been asserted to have the orbit identity: it was established here for locally coclosed fields. This is exactly why the joint replacement now applies at the required current normalization.
+
+For any nonzero beta_J the forward edge contraction of Section 21.5, followed by division by beta_J, gives an admissible physical charge flow of limiting upper squared cost $\|J\|_{\mathrm{edge},*}^2/|\beta_J|^2$. The diagonal smoothing uses the actual generator; it may enlarge the support. Exact stationarity at zero wavevector alone is not the charge-flow statement: the joint regression proves the needed calibration at the nonzero diffusive character.
+
+### 23.5 All bounded-rate witnesses are orthogonal to local stationary currents
+
+Let H_cal be the closed complex linear span in the limiting edge Hilbert space of S_loc and the limiting three winding basis fields of Section 21, projected onto the target physical symmetry sector. The winding fields are included separately: their exponential localizability does not by itself make every finite cutoff exactly stationary. Each of these generators is in the orthogonal complement of G, the closed local potential-gradient space of Section 16. The finite local cycle library of Section 22 is contained in S_loc after symmetry projection. The winding basis fields have bounded ordinary sources with the calibration already established in Section 21; the same holds for all fixed S_loc generators by Section 23.4. Hence every finite linear combination is calibrated, and its norm and pairings converge to those of the limiting field. In particular, defining
+
+$$
+D_{\rm cal}=\|P_{H_{\rm cal}}\xi\|_{\mathrm{edge},*}^2,
+$$
+
+the Hilbert-space Rayleigh quotient and forward smoothing give
+
+$$
+0<D_{\rm wind}\le b^{\mathsf T}\widetilde G^+b
+\le D_{\rm cal}\le d_0\le K_*.
+$$
+
+Indeed finite combinations provide the supremum of squared displacement pairing divided by squared norm, equal to the projection norm. The optimized cycle corrections from Section 22 are included by closure. No assertion that a finite support or a finite number of generators attains this supremum is required.
+
+Now let f_n be any density-orthogonal sequence in the actual compressed spectral subspace $E_B([\epsilon,M])$, with uniformly bounded physical energy, norm, and generator image. Let F be a local weak limit of its scaled physical jump fields along a further subsequence. As in Section 16 it is closed and locally coclosed. For every J in S_loc,
+
+$$
+\langle J,F\rangle_{\mathrm{edge},*}
+=\lim_n\langle \nabla_n^*J_n,f_n\rangle=0.
+$$
+
+The first equality uses fixed support and local weak convergence (and the representative-bond modulation convention), while the second uses the calibration against all bounded-energy tests and density orthogonality. The same equality holds for winding fields by the uniform edge-norm truncation estimate of Section 21.3. It extends by continuity to H_cal. In particular if F itself is a fixed finite-support field then its local coclosedness puts it in S_loc, so F=0. The same conclusion holds if F belongs to H_cal. Thus a nonzero displacement pairing of a bounded-rate witness is impossible even for an arbitrary uniformly local closed and locally coclosed field, not just a rate-stencil field. The algebraic cohomology statement alone in Section 16 did not give this amplitude cancellation.
+
+A quantitative version takes, for I=[epsilon,M] with positive inverse-energy mass, $f_n=B^{-1}E_B(I)R/\sqrt{\eta_n(I)}$ in the compressed subspace. Its physical energy is one, norm is at most epsilon^(-1/2), and full generator image is uniformly bounded by the spectral window and the bare energy bound. Its pairing with the bare density gradient is $\sqrt{\eta_n(I)}$. After passage to a subsequence realizing the limsup of that mass, its local weak field F has norm at most one, belongs to the orthogonal complement of both G and H_cal, and has this limiting displacement pairing. It follows that
+
+$$
+\limsup_n\eta_n(I)\le
+\|P_{(G+H_{\rm cal})^\perp}\xi\|_{\mathrm{edge},*}^2
+=\kappa_*-D_{\rm cal}.
+$$
+
+Here G and H_cal are orthogonal closed spaces and the cell value of Section 17 is the squared norm of the projection of xi onto the orthogonal complement of G. Exhaust finite positive rate windows, using continuity endpoints, to get the same bound for the limiting finite-positive-rate mass. The sharper bound $K_*-D_{\rm cal}$ follows from the response lower endpoint. The witness result, unlike the scalar bound, identifies the surviving geometric direction: it must lie outside the closure of all finite stationary fields and calibrated windings, despite satisfying every finite-loop identity. The proof does not say that such directions exist.
+
+### 23.6 Separate the two outstanding sharpness losses
+
+For a local weak plateau field F_* from $\nabla_n W_n$, all calibrated generators pair against it exactly as against xi. Indeed their bounded ordinary sources and $\|W_n-Z\|\to0$ imply this by local convergence, with the same truncation for the windings. Therefore
+
+$$
+P_{H_{\rm cal}}F_*=P_{H_{\rm cal}}\xi,\qquad
+K_*-D_{\rm cal}
+=(K_*-\|F_*\|_{\mathrm{edge},*}^2)
++\|(I-P_{H_{\rm cal}})F_*\|_{\mathrm{edge},*}^2.
+$$
+
+Both terms are nonnegative. The first is loss of physical edge energy in the local weak limit; the second is the portion of its local weak field not approximable by calibrated generators. Neither is established to be positive or zero. This separates the two demands of a local route proof at the target price. More directly, it is sufficient for autonomy that every possible bounded-rate witness field has its displacement component in the calibrated space: it is already orthogonal to that space. This does not require proving absence of intermediate-scale renormalization. In particular a proof of density of stationary local fields for the relevant closed locally coclosed WITNESS fields is enough, without a strong plateau-locality theorem. No classification of Gibbs L2 closed forms, saturation of K_*, positive finite-rate counterexample, unique coefficient or independent certification is asserted.
+
+
+### 23.7 Exact finite checks and evidence boundary
+
+The regional-transfer oracle enumerates a full 256-state product Gibbs weight on the frozen 2 by 2 physical bilayer, before conditioning on half count. It freezes all except two same-color sites in one layer, checks their exact conditional independent Bernoulli weights on all 64 frozen patterns, checks the required count probability against the independent Poisson-binomial coefficient, and compares every one of the 16 regional pattern probabilities before and after count matching. Tests at A=1,2,1024 verify the exact domination by the reservoir point-probability bound divided by the count-collision probability. The finite fixture does not prove a volume-uniform bound; that is the independent Bernoulli Fourier estimate in Section 23.1.
+
+The finite polynomial oracle accepts arbitrary zero-orbit rational coefficient polynomials on the physical bilayer, constructs both spatial potentials by signed unit-step telescoping and verifies the exact coefficient identity, rejecting a nonzero orbit sum. A mixed-layer cubic fixture with negative and positive translation offsets is projected onto the complement-odd, layer-even class. On sixteen deterministic finite torus patterns the pointwise identity, both symmetries, and the exact Fourier modulation identity at axial character i^x are checked using rational real and imaginary components. This checks the decomposition and the nonzero-character factor, not existence or completeness of all stationary currents. The analytical replacement and witness conclusions rely on Sections 23.1-23.6.
