@@ -567,3 +567,41 @@ class FastCurrentTests(unittest.TestCase):
             self.assertGreater(c,0)
             self.assertGreaterEqual(ratio,1)
             self.assertLessEqual(ratio,upper)
+
+
+    def test_bilayer_block_count_projection(self):
+        for p in (F(1,16),F(1,3),F(1,2)):
+            for N in (2,8,32,64):
+                raw,corrected=z.bilayer_block_count_projection_oracle(N,p)
+                self.assertEqual(corrected,4*p**3*(1-p)**2*(N*p-p+1)/(N*(N-1)))
+                self.assertEqual(raw-corrected,2*p**5*(1-p))
+        with self.assertRaises(ValueError):
+            z.bilayer_block_count_projection_oracle(3,F(1,2))
+
+
+    def test_collective_winding_row(self):
+        for A in (1,2,1024):
+            states,checks,base,cost=z.collective_winding_row_oracle(A)
+            self.assertEqual(states,924)
+            self.assertGreater(checks,0)
+            self.assertGreater(cost,0)
+            self.assertLessEqual(cost,base)
+
+
+    def test_stationary_weak_saturation_accounting(self):
+        # Rational Hilbert fixtures: saturation is consistent with a strict
+        # difference between the microscopic and fast-plateau energies.
+        kappa=F(5);D=F(1)
+        for t in (F(0),F(1,4),F(1),F(2)):
+            K=1+2*t
+            norm2=1+t*t
+            delta=K-D;r2=t*t;loss=K-norm2
+            self.assertEqual(delta,r2+loss)
+            self.assertLessEqual(delta*delta,(kappa-D)*r2)
+            self.assertLessEqual(r2,delta)
+            self.assertGreaterEqual(loss,0)
+            self.assertLessEqual(loss,delta*(kappa-K)/(kappa-D))
+            if t==0:
+                self.assertEqual(K,D)
+                self.assertEqual(loss,0)
+                self.assertGreater(kappa,K)

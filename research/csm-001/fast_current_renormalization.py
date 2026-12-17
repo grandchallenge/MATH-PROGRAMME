@@ -2237,3 +2237,152 @@ def regional_count_transfer_oracle(A):
     ratio=max(match[x]/(c*p) for x,p in local.items())
     assert 1<=ratio<=max_match/c
     return len(groups),len(local),c,ratio,max_match/c
+
+
+def bilayer_block_count_projection_oracle(N,p):
+    """Exact two-count regression for an antisymmetric mixed-layer cylinder.
+
+    Independent Bernoulli pairs test the conditional-count algebra, not
+    interacting Gibbs mixing or its thermodynamic limit.
+    """
+    from math import comb
+    p=F(p)
+    if N<2 or N%2 or not 0<p<1:
+        raise ValueError("positive even block size and nondegenerate p required")
+    w=[comb(N,j)*p**j*(1-p)**(N-j) for j in range(N+1)]
+    raw=F(0);corrected=F(0);mean=F(0);cross1=F(0);cross2=F(0)
+    for j in range(N+1):
+        for l in range(N+1):
+            weight=w[j]*w[l]
+            # Sum over disjoint pairs: t_i t_j(v_i+v_j)-v_i v_j(t_i+t_j).
+            v=F(j*l*(j-l),N*(N-1))
+            q=v-p*p*(j-l)
+            mean+=weight*v
+            cross1+=weight*q*(j-N*p)
+            cross2+=weight*q*(l-N*p)
+            raw+=weight*v*v/N
+            corrected+=weight*q*q/N
+    assert mean==cross1==cross2==0
+    expected=4*p**3*(1-p)**2*(N*p-p+1)/(N*(N-1))
+    assert corrected==expected
+    assert raw-corrected==2*p**5*(1-p)
+    return raw,corrected
+
+
+def collective_winding_row_oracle(A):
+    """Exact half-count two-layer periodic row with frozen vertical halo.
+
+    Simultaneous equal-type cell exchanges are descended into actual
+    elementary horizontal swaps. Both linear and genuinely mixed-layer
+    conditional innovations are checked. This is a finite routing fixture,
+    not an infinite-volume Gram estimate.
+    """
+    from collections import defaultdict
+    from itertools import combinations
+    n=6
+    def bit(x,c,l):return x>>(2*(c%n)+l)&1
+    def aligned(x):
+        return 2*n+sum(bit(x,c,l)==bit(x,c+1,l) for c in range(n) for l in (0,1))
+    def prob(x,c,l):
+        odds=F(A)**(2*(bit(x,c-1,l)+bit(x,c+1,l))-2)
+        return odds/(1+odds)
+    def typ(x,c):return (prob(x,c,0),prob(x,c,1))
+    def swap(x,a,b,l):
+        a%=n;b%=n
+        return x^((1<<(2*a+l))|(1<<(2*b+l))) if bit(x,a,l)!=bit(x,b,l) else x
+    def state_swap(x,a,b):
+        return swap(swap(x,a,b,0),a,b,1)
+    states=[sum(1<<i for i in ids) for ids in combinations(range(2*n),n)]
+    mass={x:A**aligned(x) for x in states}
+    total=sum(mass.values());pi={x:F(v,total) for x,v in mass.items()}
+    def value(x,c,mode):
+        p,q=typ(x,c)
+        u=bit(x,c,0)-p;v=bit(x,c,1)-q
+        return u+v if mode==0 else (p+q-1)*u*v
+    def path(a,b,T):
+        if b-a==2:
+            return [(u,v,l) for l in (0,1) for u,v in ((a,a+1),(a+1,b),(a,a+1))]
+        inner=list(range(a+2,b,2))
+        t=min(T(i) for i in inner)
+        anchors=[a]+[i for i in inner if T(i)==t]+[b]
+        spans=list(zip(anchors,anchors[1:]))
+        return [edge for u,v in spans+spans[-2::-1] for edge in path(u,v,T)]
+    def run(w,mode):
+        flow=defaultdict(F);source=defaultdict(F);wind=F(0);checks=0
+        for x in states:
+            for color in (0,1):
+                groups=defaultdict(list)
+                for c in range(color,n,2):groups[typ(x,c)].append(c)
+                for group in groups.values():
+                    if len(group)<2:continue
+                    for a,b in zip(group,group[1:]+[group[0]+n]):
+                        y=state_swap(x,a,b)
+                        assert pi[y]==pi[x]
+                        diff=value(x,a,mode)-value(x,b,mode)
+                        assert value(y,a,mode)-value(y,b,mode)==-diff
+                        source[x]+=w[a]*diff
+                        if not diff:continue
+                        coef=-pi[x]*w[a]*diff/2
+                        u=x;disp=0
+                        for i,j,l in path(a,b,lambda c:typ(x,c)):
+                            assert j-i==1
+                            v=swap(u,i,j,l)
+                            if v!=u:
+                                flow[u,v]+=coef
+                                disp+=bit(u,i,l)-bit(u,j,l)
+                                checks+=1
+                            u=v
+                        assert u==y
+                        assert disp==(b-a)*sum(bit(x,a,l)-bit(x,b,l) for l in (0,1))
+                        wind+=coef*disp
+        div=defaultdict(F)
+        for (x,y),val in flow.items():
+            div[x]-=val;div[y]+=val
+        assert all(div[x]==pi[x]*source[x] for x in states)
+        assert sum(pi[x]*source[x] for x in states)==0
+        return flow,source,wind,checks
+    def pair(f,g):
+        edges=set(f)|set(g)|{(y,x) for x,y in set(f)|set(g)}
+        return sum((f[x,y]-f[y,x])*(g[x,y]-g[y,x])/
+                   (2*pi[x]*F(mass[y],mass[x]+mass[y])) for x,y in edges)
+    one=(F(1),)*n;mod=tuple(map(F,(2,1,-1,-2,-1,1)))
+    f0,s0,b0,c0=run(one,0)
+    f1,s1,b1,c1=run(one,1)
+    _,sm0,_,cm0=run(mod,0)
+    _,sm1,_,cm1=run(mod,1)
+    assert all(v==0 for v in s0.values()) and all(v==0 for v in s1.values())
+    assert any(sm0.values()) and b0<0 and c0>0 and cm0>0
+    if A>1:
+        assert c1>0 and cm1>0 and any(sm1.values())
+    # Optimize at the same EXACT finite winding displacement, not the
+    # thermodynamic calibration: project along a zero-winding direction.
+    residual=defaultdict(F,{e:f1[e]-b1/b0*f0[e] for e in set(f0)|set(f1)})
+    base=pair(f0,f0);denom=pair(residual,residual);cross=pair(f0,residual)
+    coef=cross/denom if denom else F(0)
+    cost=base-cross*coef
+    assert 0<cost<=base
+    opt=defaultdict(F,{e:f0[e]-coef*residual[e] for e in set(f0)|set(f1)})
+    assert pair(opt,opt)==cost
+    if denom:
+        assert pair(opt,residual)==0
+    div=defaultdict(F)
+    actual_wind=F(0)
+    for (x,y),v in opt.items():
+        div[x]-=v;div[y]+=v
+        matches=[(c,l) for c in range(n) for l in (0,1)
+                 if swap(x,c,c+1,l)==y and x!=y]
+        assert len(matches)==1
+        c,l=matches[0]
+        actual_wind+=v*(bit(x,c,l)-bit(x,c+1,l))
+    assert all(v==0 for v in div.values())
+    assert actual_wind==b0
+    # In the unconditional local product law the mixed innovation has
+    # exactly zero charge covariance for every realizable probability pair.
+    probs=[F(A)**d/(1+F(A)**d) for d in (-2,0,2)]
+    for p in probs:
+        for q in probs:
+            mu=[(p if x else 1-p)*(q if y else 1-q) for x,y in ((0,0),(0,1),(1,0),(1,1))]
+            v=[(p+q-1)*(x-p)*(y-q) for x,y in ((0,0),(0,1),(1,0),(1,1))]
+            assert sum(m*z for m,z in zip(mu,v))==0
+            assert sum(m*z*(x+y) for m,z,(x,y) in zip(mu,v,((0,0),(0,1),(1,0),(1,1))))==0
+    return len(states),c0+c1+cm0+cm1,base,cost
