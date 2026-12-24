@@ -1,0 +1,34 @@
+{
+  "record_type": "ERDOS_PV_EXTERNAL_REPLAY_EVIDENCE/1",
+  "problem_id": 1201,
+  "provider_commit": "c1c94d8ad5cf4b2b9718d0fc8488249825257322",
+  "archive_sha256": "80bcfc7a87be9e771ae3619b109e2d1d17159e269112870b57cbecd6a6b7aa6c",
+  "solution_sha256": "bb1f0cad179b30509760ce9ba6937b3602cb7fb95e5a429a0cb9c24ac1e63d9a",
+  "manifest_sha256": "53a86cb6b6576d3d21e0cdb2b1bbbf1416fd88d49784eb65b039273d99fae763",
+  "lean_version": "v4.35.0-rc2",
+  "comparator_exit": 0,
+  "kernels": [
+    "Lean",
+    "NanoDa",
+    "con-ron"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "theorems": [
+    "Erdos1201.erdos_1201",
+    "Erdos1201.erdos_1201.variants.epsilon_half"
+  ],
+  "log_sha256": "deefe80ce2d67d11268452746c617c7ac7e60b3180393e667160f1a44444a9d5",
+  "evidence_comment": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3224#issuecomment-8034476912",
+  "captures": [
+    "802625d84a274c00ac3c94cb6d1fe507",
+    "ff07e5d30d324108a969b94dba589e3b"
+  ],
+  "scope": "EXACT_EXTERNAL_LOWER_DENSITY_FORMAL_PROPOSITION_ONLY",
+  "independent_execution_attested": false,
+  "mathcert_certified": false,
+  "ordinary_density_existence_claimed": false
+}

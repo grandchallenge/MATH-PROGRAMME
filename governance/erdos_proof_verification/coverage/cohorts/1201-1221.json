@@ -41,12 +41,14 @@
         "number theory",
         "primes"
       ],
-      "source_issue_live_state": "NOT_RECONCILED",
-      "literature_status_current": "UNKNOWN_AWAITING_SOURCE_CHECK",
+      "source_issue_live_state": "OPEN",
+      "literature_status_current": "EXTERNAL_FORMAL_REPLAY_PASS__RESEARCH_STATUS_UNCERTIFIED",
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
-      "triage_decision": "PENDING",
+      "triage_decision": "REUSED_EXISTING_VERIFICATION",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3224#issuecomment-8034476912"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-1201-A",
@@ -113,10 +115,12 @@
           "blocker": null
         }
       },
-      "closure_status": "NOT_STARTED",
+      "closure_status": "IN_PROGRESS",
       "mathcert_status": "NOT_SUBMITTED",
       "certification_ref": null,
-      "closure_evidence_refs": []
+      "closure_evidence_refs": [
+        "governance/erdos_proof_verification/evidence/1201/REPLAY_001.json"
+      ]
     },
     {
       "problem_id": 1202,
