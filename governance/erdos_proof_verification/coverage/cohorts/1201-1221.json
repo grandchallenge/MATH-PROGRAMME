@@ -133,12 +133,15 @@
         "number theory",
         "primes"
       ],
-      "source_issue_live_state": "NOT_RECONCILED",
-      "literature_status_current": "UNKNOWN_AWAITING_SOURCE_CHECK",
+      "source_issue_live_state": "OPEN",
+      "literature_status_current": "EXTERNAL_FORMAL_CANDIDATE_UNREPLAYED",
       "scope": "SOURCE_PROOF_OR_BOUNDED_RESULT",
-      "triage_decision": "PENDING",
+      "triage_decision": "SOURCE_CONFLICT_REPAIR_REQUIRED",
       "existing_proof_issue": null,
-      "prior_work_to_reconcile": [],
+      "prior_work_to_reconcile": [
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3224#issuecomment-8050018221",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3224#issuecomment-8057532308"
+      ],
       "stage_work_items": {
         "A": {
           "task_id": "ERDOS-PV-1202-A",
@@ -147,7 +150,10 @@
           "cohort_issue_number": 3224,
           "work_status": "UNEXECUTED",
           "review_status": "NOT_REVIEWED",
-          "evidence_refs": [],
+          "evidence_refs": [
+            "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3224#issuecomment-8050018221",
+            "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3224#issuecomment-8057532308"
+          ],
           "source_lock_receipt": null,
           "semantic_equivalence_receipt": null,
           "formal_replay_receipt": null,
@@ -205,7 +211,7 @@
           "blocker": null
         }
       },
-      "closure_status": "NOT_STARTED",
+      "closure_status": "IN_PROGRESS",
       "mathcert_status": "NOT_SUBMITTED",
       "certification_ref": null,
       "closure_evidence_refs": []
