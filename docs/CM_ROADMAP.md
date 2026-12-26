@@ -4,7 +4,7 @@
 
 [Council approved this strategy within existing CM authority on 26 December 2026](https://github.com/grandchallenge/MATH-PROGRAMME/issues/4384#issuecomment-8087823834). The [review findings](https://github.com/grandchallenge/MATH-PROGRAMME/issues/4384#issuecomment-8087819898) specify the tests for each research route.
 
-**State baseline:** 26 December 2026, protected [4d167072](https://github.com/grandchallenge/MATH-PROGRAMME/commit/4d1670721fa0360a018669dce64886cb3273ae2d). The [machine-readable milestone ledger](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_MILESTONES.json) records exact evidence and pending transitions; it is a dated snapshot, not live CI.
+**State baseline:** 26 December 2026, protected [08d8f643](https://github.com/grandchallenge/MATH-PROGRAMME/commit/08d8f64362723b7c8d847e175a1ef581b3c3ea1e). The [machine-readable milestone ledger](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_MILESTONES.json) records exact evidence and pending transitions; it is a dated snapshot, not live CI.
 
 ## Mission and boundaries
 
@@ -38,10 +38,10 @@ CM0–CM3 and C05 supply the governed definitions, discrete/underlying adjunctio
 | CM-019 | Connective reflection and exact fully faithful inclusion | Protected |
 | CM-020 | Intrinsic connective image: solid homology; exact internal Hom out of projectives | Protected, PR #4373 |
 | CM-021 | Derived tensor–Hom for degree-zero projective sources | Protected, PR #4375 |
-| CM-022 | General connective monoidal closedness by right adjoints and homotopy descent | Local replay, exact candidate |
-| CM-023 | Mixed ambient-to-solid mapping law | Local replay, exact candidate |
+| CM-022 | General connective monoidal closedness by right adjoints and homotopy descent | Protected, [PR #4394](https://github.com/grandchallenge/MATH-PROGRAMME/pull/4394) |
+| CM-023 | Mixed ambient-to-solid mapping law | Local replay, [PR #4396](https://github.com/grandchallenge/MATH-PROGRAMME/pull/4396) submitted |
 
-CM-022 and CM-023 are not on protected main at this snapshot. Recent results are bounded formal reconstruction, not independent certification. Connective means homological degrees at least zero, equivalently cohomological degrees at most zero; arbitrary amplitude in that direction is permitted.
+At this baseline CM-022 is protected and CM-023 awaits admission. Independent certification remains separate. Connective means homological degrees at least zero, equivalently cohomological degrees at most zero; arbitrary amplitude in that direction is permitted.
 
 ## U — remove the homological bound
 
@@ -85,7 +85,7 @@ The authoritative task surface remains issue #3924 and the existing GCL queue. T
 
 On each material completion or change of proof route, update the affected ledger entries and this roadmap's summary if needed, in the existing protected transaction or a bounded reconciliation PR. Record exact source and candidate identities, formal endpoints, scope, evidence, remaining dependencies, and next executable action. Verify against protected main and the actual task/PR state. Mark stale or disputed evidence explicitly; do not advance status merely because a branch exists or an unrelated workflow is green.
 
-CM-021 merged in PR #4375 at a7e0274955756a671e11e0d8d3045c144461bc6e. All five Lean files and the report matched the candidate on protected readback. Verify inherited inputs before submitting CM-022 (4164159a3f96864920abc7fa8d8adf4030dfbd1c), then CM-023 (fcfea7053f0d7044980b7a02011b0d236427e13d). On each merge, compare all admitted blobs and inherited successor identities with protected main; submit the next exact candidate using normal protected checks. If a head changes, rebind evidence. A new main commit alone is not grounds for rebase. This is a continuation record, not merge authority.
+CM-022 extends CM-021 from degree-zero projective sources to all connective solid objects. All six Lean modules and the report matched protected main after [PR #4394](https://github.com/grandchallenge/MATH-PROGRAMME/pull/4394). The 456 inherited inputs for CM-023 also matched. Check [PR #4396](https://github.com/grandchallenge/MATH-PROGRAMME/pull/4396) at fcfea7053f0d7044980b7a02011b0d236427e13d and compare its module and report with protected main after merge. Recheck any changed inputs before advancing the ledger.
 
 Mathematical priority: CM-024's telescope reconstruction and L-02/L-03's quantitative prerequisites are independent ready research directions subject to exact input qualification and normal task custody. Reuse the existing project, pinned source, SPS methodology, protected review rules and public exposition. Retain C04/C05, independent source adjudication and reserved certification boundaries. No arbitrary scope expansion or additional persistent service.
 
