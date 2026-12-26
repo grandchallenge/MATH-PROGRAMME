@@ -521,6 +521,17 @@ $$
 
 The tensor here is the derived solid tensor. The left side describes maps with two inputs. The right side treats the second input as a parameter for maps out of the first. CM-021 handled degree-zero projective sources. CM-022 removes that restriction. Extending the comparison to complexes unbounded in both directions remains a separate [research objective](CM_ROADMAP.md).
 
+### When only the target is solid
+
+What if $A$ and $B$ are arbitrary connective condensed objects, while $C$ is solid? Write $L$ for derived solidification and $I$ for the inclusion of solid objects. [CM-023](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_MIXED_DERIVED_MAPPING_023.md) gives the natural bijection
+
+$$
+\mathrm{Hom}(A\otimes^{\mathbf L}B,IC)
+\cong \mathrm{Hom}(B,I[LA,C]).
+$$
+
+Here the tensor on the left is taken in the ambient condensed category. We can solidify $A$ once, form the mapping object in the solid category, and then use it for every choice of $B$. The resulting object has solid homology in every degree. This leaves open the corresponding question for a general ambient target.
+
 ## 8. From solid to liquid: why analysis needs estimates
 
 The ordinary extension property does not yet address higher homological obstructions. GCL's subsequent [derived reconstruction](dispatches/derived-mathematics-for-the-perplexed.md) treats a particular family of higher mapping comparisons.
