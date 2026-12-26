@@ -2,7 +2,7 @@
   "record": "CM-MILESTONES-001",
   "version": "1.0",
   "snapshot_date": "2026-12-26",
-  "protected_baseline": "08d8f64362723b7c8d847e175a1ef581b3c3ea1e",
+  "protected_baseline": "97d17214b57a07fcf28d4da12115526a4ef1e3f0",
   "roadmap": "docs/CM_ROADMAP.md",
   "authority": {
     "live_tracker": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3924",
@@ -518,7 +518,7 @@
       "endpoints": [
         "CM.connectiveSolidClosed"
       ],
-      "next_action": "Retain the connective right adjoint for S-023, S-029 and S-030.",
+      "next_action": "Retain the connective right adjoint for S-029 and S-030.",
       "candidate_head": "4164159a3f96864920abc7fa8d8adf4030dfbd1c",
       "pr": 4394,
       "replay_capture": "dc278ed541a54538adaab94083e76919",
@@ -531,14 +531,19 @@
       "planning_prerequisites": [
         "S-022"
       ],
-      "mathematical_state": "local_lean_verified",
-      "admission_state": "pr_open_auto_merge",
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected",
       "certification_state": "not_asserted",
       "evidence": [
         {
           "path": "research/cm/CM_MIXED_DERIVED_MAPPING_023.md",
-          "commit": "fcfea7053f0d7044980b7a02011b0d236427e13d",
+          "commit": "97d17214b57a07fcf28d4da12115526a4ef1e3f0",
           "blob": "d1d8e2b84aa58dffe9bea977c725e9bee3761bad"
+        },
+        {
+          "path": "fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM4P3CMMixedDerivedMapping.lean",
+          "commit": "97d17214b57a07fcf28d4da12115526a4ef1e3f0",
+          "blob": "c76e4b34ae7b36f0aa64961e1a5494afb7e28432"
         }
       ],
       "endpoints": [
@@ -546,10 +551,11 @@
         "CM.mixedDerivedMappingEquiv",
         "CM.mixedDerivedMapping_solidHomology"
       ],
-      "next_action": "Check PR #4396 at the recorded candidate head. After merge compare the Lean module and report against protected main and update the ledger.",
+      "next_action": "Use the mixed mapping law in the connective comparison for CM-030.",
       "candidate_head": "fcfea7053f0d7044980b7a02011b0d236427e13d",
       "pr": 4396,
-      "replay_capture": "d8a7e4fb35f841318a745018adff1e40"
+      "replay_capture": "d8a7e4fb35f841318a745018adff1e40",
+      "protected_merge": "97d17214b57a07fcf28d4da12115526a4ef1e3f0"
     },
     {
       "id": "S-024",
@@ -563,7 +569,7 @@
       "certification_state": "not_asserted",
       "evidence": [],
       "endpoints": [],
-      "next_action": "Define exact statement and verify dependencies; prove or characterize obstruction.",
+      "next_action": "Verify exact countable coproducts and their preservation by inclusion before constructing the truncation telescope.",
       "packet": "CM-024"
     },
     {
@@ -702,7 +708,7 @@
       "certification_state": "not_asserted",
       "evidence": [],
       "endpoints": [],
-      "next_action": "Define exact statement and verify dependencies; prove or characterize obstruction."
+      "next_action": "Prove bounded pushforward commutes with radius inclusions on finite quotients, then transport the diagrams to the profinite limit."
     },
     {
       "id": "L-03",
