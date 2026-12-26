@@ -1,8 +1,8 @@
 {
   "record": "CM-MILESTONES-001",
   "version": "1.0",
-  "snapshot_date": "2026-12-16",
-  "protected_baseline": "5e676b57a155aad87c0e27820e52912ae8bcb368",
+  "snapshot_date": "2026-12-26",
+  "protected_baseline": "4d1670721fa0360a018669dce64886cb3273ae2d",
   "roadmap": "docs/CM_ROADMAP.md",
   "authority": {
     "live_tracker": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3924",
@@ -12,7 +12,8 @@
       "blob": "ede60d26617bbff806972cfac510e5d7f869f9d8"
     },
     "source_intake": "https://github.com/grandchallenge/MATHFORGE/issues/657",
-    "certification": "https://github.com/grandchallenge/MATHCERT/issues/375"
+    "certification": "https://github.com/grandchallenge/MATHCERT/issues/375",
+    "council_disposition": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/4384#issuecomment-8087823834"
   },
   "pins": {
     "lean": "4.33.0-rc1",
@@ -478,23 +479,24 @@
       "planning_prerequisites": [
         "S-020"
       ],
-      "mathematical_state": "local_lean_verified",
-      "admission_state": "pr_open_auto_merge",
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected",
       "certification_state": "not_asserted",
       "evidence": [
         {
           "path": "research/cm/CM_INTRINSIC_PROJECTIVE_MAPPING_021.md",
-          "commit": "9d2443a3b77d0b0421640a294553cf5eaafae9d3",
+          "commit": "a7e0274955756a671e11e0d8d3045c144461bc6e",
           "blob": "a502806c18767bcf18da9aefdd37fea42b4eb000"
         }
       ],
       "endpoints": [
         "CM.intrinsicProjectiveTensorHomAdjunction"
       ],
-      "next_action": "Read exact PR checks and merge/readback candidate blobs.",
+      "next_action": "Verify CM-022 inherited sources against protected main before submission.",
       "candidate_head": "9d2443a3b77d0b0421640a294553cf5eaafae9d3",
       "pr": 4375,
-      "replay_capture": "713eb491a32044c787411e4552f69174"
+      "replay_capture": "713eb491a32044c787411e4552f69174",
+      "protected_merge": "a7e0274955756a671e11e0d8d3045c144461bc6e"
     },
     {
       "id": "S-022",
