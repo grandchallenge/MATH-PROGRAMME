@@ -2,7 +2,7 @@
   "record": "CM-MILESTONES-001",
   "version": "1.0",
   "snapshot_date": "2026-12-26",
-  "protected_baseline": "4d1670721fa0360a018669dce64886cb3273ae2d",
+  "protected_baseline": "08d8f64362723b7c8d847e175a1ef581b3c3ea1e",
   "roadmap": "docs/CM_ROADMAP.md",
   "authority": {
     "live_tracker": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3924",
@@ -492,7 +492,7 @@
       "endpoints": [
         "CM.intrinsicProjectiveTensorHomAdjunction"
       ],
-      "next_action": "Verify CM-022 inherited sources against protected main before submission.",
+      "next_action": "Retain the degree-zero projective comparison for CM-030.",
       "candidate_head": "9d2443a3b77d0b0421640a294553cf5eaafae9d3",
       "pr": 4375,
       "replay_capture": "713eb491a32044c787411e4552f69174",
@@ -505,23 +505,24 @@
       "planning_prerequisites": [
         "S-021"
       ],
-      "mathematical_state": "local_lean_verified",
-      "admission_state": "exact_remote_candidate",
+      "mathematical_state": "protected_formal_record",
+      "admission_state": "protected",
       "certification_state": "not_asserted",
       "evidence": [
         {
           "path": "research/cm/CM_CONNECTIVE_DERIVED_CLOSED_022.md",
-          "commit": "4164159a3f96864920abc7fa8d8adf4030dfbd1c",
+          "commit": "08d8f64362723b7c8d847e175a1ef581b3c3ea1e",
           "blob": "3d2b51180474410ae86c538fda9c16c2a62e2aa1"
         }
       ],
       "endpoints": [
         "CM.connectiveSolidClosed"
       ],
-      "next_action": "After predecessor admission verify inherited identities on protected main; submit exact head and run protected checks.",
+      "next_action": "Retain the connective right adjoint for S-023, S-029 and S-030.",
       "candidate_head": "4164159a3f96864920abc7fa8d8adf4030dfbd1c",
-      "pr": null,
-      "replay_capture": "dc278ed541a54538adaab94083e76919"
+      "pr": 4394,
+      "replay_capture": "dc278ed541a54538adaab94083e76919",
+      "protected_merge": "08d8f64362723b7c8d847e175a1ef581b3c3ea1e"
     },
     {
       "id": "S-023",
@@ -531,7 +532,7 @@
         "S-022"
       ],
       "mathematical_state": "local_lean_verified",
-      "admission_state": "exact_remote_candidate",
+      "admission_state": "pr_open_auto_merge",
       "certification_state": "not_asserted",
       "evidence": [
         {
@@ -542,11 +543,12 @@
       ],
       "endpoints": [
         "CM.mixedDerivedTensorHomAdjunction",
-        "CM.mixedDerivedMappingEquiv"
+        "CM.mixedDerivedMappingEquiv",
+        "CM.mixedDerivedMapping_solidHomology"
       ],
-      "next_action": "After predecessor admission verify inherited identities on protected main; submit exact head and run protected checks.",
+      "next_action": "Check PR #4396 at the recorded candidate head. After merge compare the Lean module and report against protected main and update the ledger.",
       "candidate_head": "fcfea7053f0d7044980b7a02011b0d236427e13d",
-      "pr": null,
+      "pr": 4396,
       "replay_capture": "d8a7e4fb35f841318a745018adff1e40"
     },
     {

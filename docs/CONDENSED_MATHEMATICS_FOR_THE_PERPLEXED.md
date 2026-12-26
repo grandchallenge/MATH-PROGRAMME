@@ -468,15 +468,15 @@ $$
 \longrightarrow (\mathbb R/\mathbb Z)^I\longrightarrow 0.
 $$
 
-The **sole remaining sufficient degree-bounded criterion** for ordinary abelian closure is now
+The proof of abelian closure reduced to the following degree-three calculation
 
 $$
 \mathrm{Ext}^3(F_T,\ker d)=\mathrm{Ext}^3(G_T,\ker d)=0
 $$
 
-for every map $d$ between generator sums. The earlier presentation and dimension-shift arguments then establish the ambient cokernel and extension closures. This last kernel calculation is not yet proved: vanishing for the terms alone does not imply vanishing for an arbitrary unbounded complex.
+for every map $d$ between generator sums. The difficulty lies in keeping the relations imposed by $d$ intact while lifting a family of elements. Lifting each coordinate separately can destroy those relations.
 
-See the [new formal record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_GENERATOR_SUM_ACYCLIC_003.md), the [preceding exact-closure record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_SOLID_EXACT_CLOSURE_002.md), and [Clausen and Scholze, Lectures on Condensed Mathematics, Theorem 5.8, Lemma 5.10 and Lecture VI](https://people.mpim-bonn.mpg.de/scholze/Condensed.pdf).
+See the [generator-sum calculation](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_GENERATOR_SUM_ACYCLIC_003.md), the [preceding exact-closure record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_SOLID_EXACT_CLOSURE_002.md), and [Clausen and Scholze, Lectures on Condensed Mathematics, Theorem 5.8, Lemma 5.10 and Lecture VI](https://people.mpim-bonn.mpg.de/scholze/Condensed.pdf).
 
 ### What the analytic kernels look like
 
@@ -500,7 +500,26 @@ $$
 
 is left exact. It is not necessarily short exact: take multiplication by two on a single coordinate. The real and integer kernels are zero, whereas the circle kernel contains the class of $1/2$. The difference is essential for the next homological calculation.
 
-The remaining work is to establish the required cohomological bounds for the analytic kernels, extend the finite-subsum calculation to arbitrary generator sums, and justify the passage to connective complexes. These geometric identifications do not by themselves imply the outstanding degree-three Ext vanishing. See the [formal kernel geometry record](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_KERNEL_GEOMETRY_004.md).
+### How the kernel obstruction was resolved
+
+Suppose three coordinates satisfy $x+y=z$. If we choose lifts of the three coordinates independently, their lifts may fail the same equation. An additive lifting map $s$ preserves it automatically, since $s(x)+s(y)=s(z)$. The same argument works for every finite integer linear relation at once.
+
+In the [abelian closure proof](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_SOLID_ABELIAN_CLOSURE_009.md), the relevant scalar cocycles form a subgroup of a free abelian group. They are therefore free. Choosing lifts of a basis gives the additive section needed in the scalar calculation. Together with the finite-rectangle and resolution arguments, this settles the degree-three obstruction. Cokernels and extensions of solid objects remain solid in the ambient category.
+
+The [Ext comparison](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_SOLID_DERIVED_EXT_010.md) goes further. For solid objects, the inclusion into condensed abelian groups induces an isomorphism on Ext in every nonnegative degree.
+
+### What changes for complexes?
+
+A connective complex can have nonzero homology in arbitrarily high homological degrees, but none below zero. [CM-020](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_CONNECTIVE_SOLID_IMAGE_020.md) gives a practical test. Such an ambient derived object comes from the solid category exactly when every homology object is solid.
+
+Now fix a connective solid object $A$. Can one object collect all the ways to map $A$ into another connective solid object $C$? [CM-022](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/research/cm/CM_CONNECTIVE_DERIVED_CLOSED_022.md) supplies the internal mapping object $[A,C]$. For every connective solid parameter object $B$, there is a natural bijection
+
+$$
+\mathrm{Hom}(A\otimes^{\mathbf L} B,C)
+\cong \mathrm{Hom}(B,[A,C]).
+$$
+
+The tensor here is the derived solid tensor. The left side describes maps with two inputs. The right side treats the second input as a parameter for maps out of the first. CM-021 handled degree-zero projective sources. CM-022 removes that restriction. Extending the comparison to complexes unbounded in both directions remains a separate [research objective](CM_ROADMAP.md).
 
 ## 8. From solid to liquid: why analysis needs estimates
 
