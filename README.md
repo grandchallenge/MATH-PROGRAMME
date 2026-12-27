@@ -43,6 +43,10 @@ The distinction is operational:
 - **MATHSOLVE asks:** Which obligations must close before the claim can advance?
 - **MATHCERT asks:** Which exact claim survived the applicable checks?
 
+## Research methods
+
+[GCL-BASIS](docs/research/gcl_basis.md) tests how few reasoning operations transfer across domains at bounded cost. The record includes evidence limits and the next experiment.
+
 ## Current programme fronts
 
 This table shows selected material programme work that is active now. It is deliberately not exhaustive. Row order reflects current programme attention within this public view; it does not rank theorem importance or claim strength.
