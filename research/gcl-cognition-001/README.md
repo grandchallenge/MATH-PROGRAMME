@@ -12,7 +12,7 @@ This is a research harness. AETHER owns production semantics, CONTROL owns execu
 
 ## Initial work and acceptance ledger
 
-[Subsequent findings and limitations](FINDINGS.md) supersede the initial status below. [Live trial design](LIVE.md) records the remaining experiment.
+[Live results](RESULT.md) and [subsequent findings and limitations](FINDINGS.md) supersede the initial status below. [Live trial design](LIVE.md) records the remaining experiment.
 
 | Work | Current evidence | Remaining acceptance |
 |---|---|---|
