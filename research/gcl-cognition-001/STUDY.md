@@ -1,0 +1,15 @@
+# What would count as a collective gain?
+
+## A testable mechanism
+
+Consider two necessary subgoals. Two workers each return a subset of {A,B} at fixed cost. The baseline chooses a complete answer from either worker. A join can also combine complementary partial answers, provided their scopes agree and verification is sound. Assume the join retains every complete baseline success and has no extra cost. Let F be the event that neither worker is complete and their compatible union is complete. The gain in completion probability is exactly P(F), by disjoint union. Independence is unnecessary. If under equal total cost the join loses baseline wins L and gains new wins G, the difference is P(G) − P(L). Incompatible evidence and verifier overhead can reverse the sign.
+
+A conventional DAG implementing the same join on the same proposals has the same acceptance set. No representational advantage is possible there. Gains must come from changed search, recovery, information allocation or reduced implementation errors. The replay in this package tests parity, not superiority. The cubic experiment illustrates explicit replacement of a failed premise. It does not measure the frequency of complementary discoveries.
+
+## Proposed paired trial, before any paid model run
+
+1. Freeze held-out GCL tasks with checkable outcomes, admissible assumptions and immutable inputs. Include both recombinable and tightly coupled problems. Keep the current 389 examples for development only. Split related tasks by family.
+2. Compare a conventional checkpointed DAG with the same validators and ability to merge partials, current GCL orchestration, and this runtime with adaptive reassignment. Include a single-executor reference. Match model versions, tools, context access, total cost ceilings, concurrency and deadlines. Charge retries, verifier work, context assembly and failed calls. Randomize order within task. No cross-arm memory.
+3. First replay identical proposal streams. Then run live paired searches. Separately randomize no fault, lost worker, stale premise and duplicate delivery. Ablate adaptive scheduling and dependency-aware recovery separately. Preserve all failures and timeouts.
+4. Primary endpoint is independently accepted complete tasks within budget, scored blind. Record paired wins, losses, ties, false acceptance, work repeated, cost, latency and interventions. Report clean and faulted strata separately. Estimate uncertainty by resampling task families, keeping repeated seeds together. Select the strongest baseline on development data and freeze it. Determine family count from a separate pilot and a preregistered minimum useful gain.
+5. Advance a superiority claim only if the lower 95% bound on paired improvement exceeds the prespecified useful gain and integrity meets a prespecified noninferiority margin. Investigate every incorrect acceptance. If a conventional library matches the result, retain the simpler implementation. No models or paid resources have been used for these experiments.
