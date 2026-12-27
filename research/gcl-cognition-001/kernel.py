@@ -1,5 +1,6 @@
 """Single-host reference semantics. Only trusted host code calls this API."""
-import sqlite3, json, hashlib
+from functools import lru_cache
+import sqlite3, json, hashlib, inspect
 from contextlib import closing
 from graphlib import TopologicalSorter
 
@@ -13,7 +14,7 @@ def need(b,msg):
     if not b: raise ValueError(msg)
 
 class Run:
-    def __init__(self,path,parents,gold,grants,budget,scope,checks=None):
+    def __init__(self,path,parents,gold,grants,budget,scope,checks=None,*,memo=False):
         need(type(budget) is int and budget>=0,'budget')
         need(set(parents)==set(gold) and all(set(ps)<=set(gold) for ps in parents.values()),'graph')
         need('@host' not in grants and all(type(k) is str and k for k in gold),'names')
@@ -27,7 +28,13 @@ class Run:
         self.checks=dict(checks or {})
         need(set(self.checks)<=set(gold),'unknown verifier')
         if self.checks:
-            self.key=digest([self.key, sorted(self.checks)])
+            # Include Python function text. The host still versions helper dependencies.
+            sources={name:inspect.getsource(fn) for name,fn in self.checks.items()}
+            self.key=digest(['source-v2',self.key,sources])
+        def verify(k,v,premises):
+            return self.checks[k](json.loads(v),[json.loads(p) for p in premises]) is True
+        # Per-contract process-local cache only. Never cache support or authorization.
+        self.verify=lru_cache(maxsize=256)(verify) if memo else verify
         self.path=path
         with closing(sqlite3.connect(path)) as db, db:
             db.execute('CREATE TABLE IF NOT EXISTS log(n INTEGER PRIMARY KEY, event TEXT)')
@@ -49,7 +56,7 @@ class Run:
             if r in dead or not all(p in live for p in ps):
                 continue
             if k in self.checks:
-                valid=self.checks[k](json.loads(v),[json.loads(results[p]) for p in ps])
+                valid=self.verify(k,v,tuple(results[p] for p in ps))
             else:
                 valid=v==self.gold[k]
             if valid is True:
@@ -68,6 +75,7 @@ class Run:
             need(type(r) is str and r,'receipt')
             if action=='start':
                 need(node in self.grants.get(actor,()),'authority')
+                parents=tuple(parents)
                 data=[actor,node,list(parents)]
                 if r in ts:
                     need(ts[r]==data,'ticket collision')
