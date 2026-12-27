@@ -1,0 +1,107 @@
+[
+  {
+    "request_id": "cognition-001-v1-1",
+    "model": "gpt-6-luna",
+    "input_bound": 277,
+    "output_bound": 8192,
+    "reserved": 8469,
+    "actual_input": 277,
+    "actual_output": 3416,
+    "seconds": 29.448078085988527,
+    "status": "completed",
+    "answer": "[\"Aa\",\"ACEa\",\"ACBa\",\"ABa\",\"Aa|A\",\"|ABCDFa\"]",
+    "answer_digest": "1daa7de035a97dae1055158288239e95e5d4bf3cb1c5785f8801a31fd3f2e6f9",
+    "passed": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "request_id": "cognition-001-v1-2",
+    "model": "gpt-6-luna",
+    "input_bound": 277,
+    "output_bound": 8192,
+    "reserved": 8469,
+    "actual_input": 277,
+    "actual_output": 3086,
+    "seconds": 27.071678858992527,
+    "status": "completed",
+    "answer": "[\"Aa\",\"ACEa\",\"ABCa\",\"ABa\",\"Aa|\",\"ABCDE|b\"]",
+    "answer_digest": "f35c6fb0005e563d4b4575115e19c7fb23733937b628432044e081a3397164b5",
+    "passed": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "request_id": "cognition-001-v1-3",
+    "model": "gpt-6-luna",
+    "input_bound": 277,
+    "output_bound": 8192,
+    "reserved": 8469,
+    "actual_input": 277,
+    "actual_output": 3569,
+    "seconds": 29.300840746000176,
+    "status": "completed",
+    "answer": "[\"ACa\",\"ACEa\",\"ABCa\",\"ABb\",\"Aa|\",\"ABCDFa|\"]",
+    "answer_digest": "29ce2b06feeea80c0607d14ef1542aff699c7d58b0783c76e8b090b12cb4ce51",
+    "passed": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "request_id": "cognition-001-v1-4",
+    "model": "gpt-6-luna",
+    "input_bound": 277,
+    "output_bound": 8192,
+    "reserved": 8469,
+    "actual_input": 277,
+    "actual_output": 2660,
+    "seconds": 22.480316560991923,
+    "status": "completed",
+    "answer": "[\"ACEa\",\"ACEa\",\"ABCa\",\"ABa\",\"Aa|\",\"ABCDFa|\"]",
+    "answer_digest": "bbdef98518e35ba0556fedc2abfcf508883db047ca0f0d4b1c1435f0c60531ed",
+    "passed": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "request_id": "cognition-001-v1-5",
+    "model": "gpt-6-luna",
+    "input_bound": 277,
+    "output_bound": 8192,
+    "reserved": 8469,
+    "actual_input": 277,
+    "actual_output": 2570,
+    "seconds": 20.844840960999136,
+    "status": "completed",
+    "answer": "[\"Aa\",\"ACEa\",\"ABCa\",\"ABa\",\"Aa|\",\"ABCDFa|\"]",
+    "answer_digest": "a06585cb94573da46b77f3dafc87e899862a97e46b88dc0ff31e9ebde1876d86",
+    "passed": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  }
+]

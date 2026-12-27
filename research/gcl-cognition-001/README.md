@@ -10,7 +10,9 @@ The initiating problem was repeated context reconstruction, lost obligations aft
 
 This is a research harness. AETHER owns production semantics, CONTROL owns execution, MATHCERT owns mathematical certification. [GCL-BASIS](../../docs/research/gcl_basis.md) studies the transferable operations. Here we study how investigators combine them. Keep its fixtures separate from confirmatory data. Test the value of an intermediate abstraction by subsequent verified progress, without changing the scoring rule after observing outcomes.
 
-## Work and acceptance ledger
+## Initial work and acceptance ledger
+
+[Live results](RESULT.md) and [subsequent findings and limitations](FINDINGS.md) supersede the initial status below. [Live trial design](LIVE.md) records the remaining experiment.
 
 | Work | Current evidence | Remaining acceptance |
 |---|---|---|
@@ -25,7 +27,7 @@ This is a research harness. AETHER owns production semantics, CONTROL owns execu
 
 ## Initial evidence and reproduction
 
-Run python3 -m unittest -v and python3 cubic.py here. The 389 polynomial admits a no-root witness modulo 5 and another modulo 7. The unique root modulo 3 survives withdrawal of the first witness. Replacement requires a new conclusion receipt. The initial four-task arithmetic comparison covered 1,339 blocks and matched every reference endpoint on both arms. Final timings were 35.145 seconds for the conventional DAG and 33.230 for the calculus. Two earlier pairs favored the DAG. No timing inference, independent analytic validation or BSD claim follows. The original GCL-COGNITION-001-v0.1.zip in Steward custody retains the separate numerical regression, raw outputs and checksums. Its verify389.py digest is 4f482c6c0e0e3b66cea243ba3259641cadd25a2c25b6058f3a933dc6ae804b1d.
+Run python3 -m unittest -v and python3 cubic.py here. Run python3 discriminator.py for the new development oracle. The 389 polynomial admits a no-root witness modulo 5 and another modulo 7. The unique root modulo 3 survives withdrawal of the first witness. Replacement requires a new conclusion receipt. The initial four-task arithmetic comparison covered 1,339 blocks and matched every reference endpoint on both arms. Final timings were 35.145 seconds for the conventional DAG and 33.230 for the calculus. Two earlier pairs favored the DAG. No timing inference, independent analytic validation or BSD claim follows. The original GCL-COGNITION-001-v0.1.zip in Steward custody retains the separate numerical regression, raw outputs and checksums. Its verify389.py digest is 4f482c6c0e0e3b66cea243ba3259641cadd25a2c25b6058f3a933dc6ae804b1d.
 
 ## Operational boundaries
 

@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/bounded_operation_checkpoint.schema.json",
   "schema_version": "1.0.0",
-  "checkpoint_id": "GCL-COGNITION-001.CP001",
+  "checkpoint_id": "GCL-COGNITION-001.CP002",
   "governed_work_id": "GCL-COGNITION-001",
   "repository": "grandchallenge/MATH-PROGRAMME",
   "admission": {
@@ -15,29 +15,29 @@
     "programme_adoption_ref": "grandchallenge/gcl-standards:programme-adoption/MATH-PROGRAMME.yaml",
     "governing_issue": "grandchallenge/MATH-PROGRAMME#4400"
   },
-  "phase": "Initial calculus preserved. WP06 scoped assurance next.",
+  "phase": "WP06 scoped checks and WP07 live difficulty pilot finished. WP08 read-only probe passed. Cross-family trial open.",
   "state": "AUTHORIZED_READY",
   "identities": {
-    "protected_base_sha": "9dc770139a96d5cfc573339d932620dc900660d0",
-    "candidate_head_sha": "c966ebe73583baf262d94e75c3b06ff3cf1b5217",
+    "protected_base_sha": "879fc251a807d5eb5a1e86c5df8fd6653bb5219c",
+    "candidate_head_sha": "b430f4995a113804205094095e819a41de800964",
     "issue_number": 4400,
     "pr_number": null,
-    "branch": "research/cognition-source-001",
+    "branch": "research/cognition-results-001",
     "workflow_runs": []
   },
   "terminal_condition": "All eight rows resolved with evidence, matched comparison or documented negative disposition, integration assessment, protected decision and tracker reconciliation.",
   "permitted_next_actions": [
     {
-      "id": "wp06.check",
-      "description": "Check the finite ticket budget and support withdrawal model in Lean on the governed SSD workspace and record exact evidence plus refinement limits."
+      "id": "wp07.transfer",
+      "description": "Select a fresh unresolved GCL family and freeze an equal-cost adaptive comparator, hidden adjudication and power design before any new dispatch."
     }
   ],
   "next_action": {
-    "id": "wp06.check",
-    "description": "Check the finite ticket budget and support withdrawal model in Lean on the governed SSD workspace and record exact evidence plus refinement limits.",
+    "id": "wp07.transfer",
+    "description": "Select a fresh unresolved GCL family and freeze an equal-cost adaptive comparator, hidden adjudication and power design before any new dispatch.",
     "evidence_targets": [
-      "Lean source and compiler output",
-      "Refinement limits"
+      "Frozen transfer protocol and corpus custody",
+      "Separately authorized budget before paid execution"
     ]
   },
   "external_evidence": {
@@ -46,18 +46,19 @@
   },
   "blocking_boundary": null,
   "last_transition": {
-    "action": "Captured the initial source and research contract",
-    "result": "Initial controls passed. No superiority inference.",
+    "action": "Executed abstract Lean checks, development controls, CONTROL probe and live difficulty pilot.",
+    "result": "Five settled calls. Pooling 9/10 versus selection 7/10, tied with conventional merger. Retire benchmark from confirmation.",
     "evidence_refs": [
-      "c966ebe73583baf262d94e75c3b06ff3cf1b5217",
-      "https://github.com/grandchallenge/MATH-PROGRAMME/issues/4400"
+      "b430f4995a113804205094095e819a41de800964",
+      "a864477903e1046770406df7b15e6ec94d18aa82",
+      "research/gcl-cognition-001/RESULT.md"
     ]
   },
   "freshness": {
     "required_before_transition": true,
     "verification_command": "python ci/validate_bounded_operation_continuity.py --verify-live governance/bounded_operation_checkpoints/GCL-COGNITION-001.json",
     "on_mismatch": "REBIND_BEFORE_MUTATION",
-    "observed_at": "2026-12-27T12:01:56Z"
+    "observed_at": "2026-12-27T12:17:14Z"
   },
   "resume": {
     "fresh_session_safe": true,
@@ -65,9 +66,11 @@
     "authoritative_sources": [
       "https://github.com/grandchallenge/MATH-PROGRAMME/issues/4400",
       "research/gcl-cognition-001/README.md",
-      "research/gcl-cognition-001/STUDY.md"
+      "research/gcl-cognition-001/STUDY.md",
+      "research/gcl-cognition-001/RESULT.md",
+      "research/gcl-cognition-001/FINDINGS.md"
     ],
-    "instructions": "Check the pinned source branch and open issue. Use the work ledger, retain negative results and advance via ordinary protected PR. Rebind on any change."
+    "instructions": "Verify identity, inspect issue #4400 and RESULT.md, replay offline only. Pilot allocation closed. No new paid calls or deployment. Do not treat overlapping pairs as independent or promote a language advantage."
   },
   "terminal_evidence": [],
   "claim_boundaries": {
