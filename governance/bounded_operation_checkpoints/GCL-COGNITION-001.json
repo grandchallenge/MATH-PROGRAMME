@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schemas/bounded_operation_checkpoint.schema.json",
+  "schema_version": "1.0.0",
+  "checkpoint_id": "GCL-COGNITION-001.CP001",
+  "governed_work_id": "GCL-COGNITION-001",
+  "repository": "grandchallenge/MATH-PROGRAMME",
+  "admission": {
+    "topology": "MULTI_SESSION_RESUMABLE",
+    "admission_ref": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/4400",
+    "routine_work_excluded": true
+  },
+  "authority": {
+    "ghos_standard": "GCL-GHOS-00",
+    "ghos_version": "0.2.0",
+    "programme_adoption_ref": "grandchallenge/gcl-standards:programme-adoption/MATH-PROGRAMME.yaml",
+    "governing_issue": "grandchallenge/MATH-PROGRAMME#4400"
+  },
+  "phase": "Initial calculus preserved. WP06 scoped assurance next.",
+  "state": "AUTHORIZED_READY",
+  "identities": {
+    "protected_base_sha": "9dc770139a96d5cfc573339d932620dc900660d0",
+    "candidate_head_sha": "c966ebe73583baf262d94e75c3b06ff3cf1b5217",
+    "issue_number": 4400,
+    "pr_number": null,
+    "branch": "research/cognition-source-001",
+    "workflow_runs": []
+  },
+  "terminal_condition": "All eight rows resolved with evidence, matched comparison or documented negative disposition, integration assessment, protected decision and tracker reconciliation.",
+  "permitted_next_actions": [
+    {
+      "id": "wp06.check",
+      "description": "Check the finite ticket budget and support withdrawal model in Lean on the governed SSD workspace and record exact evidence plus refinement limits."
+    }
+  ],
+  "next_action": {
+    "id": "wp06.check",
+    "description": "Check the finite ticket budget and support withdrawal model in Lean on the governed SSD workspace and record exact evidence plus refinement limits.",
+    "evidence_targets": [
+      "Lean source and compiler output",
+      "Refinement limits"
+    ]
+  },
+  "external_evidence": {
+    "waiting": false,
+    "objects": []
+  },
+  "blocking_boundary": null,
+  "last_transition": {
+    "action": "Captured the initial source and research contract",
+    "result": "Initial controls passed. No superiority inference.",
+    "evidence_refs": [
+      "c966ebe73583baf262d94e75c3b06ff3cf1b5217",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/issues/4400"
+    ]
+  },
+  "freshness": {
+    "required_before_transition": true,
+    "verification_command": "python ci/validate_bounded_operation_continuity.py --verify-live governance/bounded_operation_checkpoints/GCL-COGNITION-001.json",
+    "on_mismatch": "REBIND_BEFORE_MUTATION",
+    "observed_at": "2026-12-27T12:01:56Z"
+  },
+  "resume": {
+    "fresh_session_safe": true,
+    "requires_chat_history": false,
+    "authoritative_sources": [
+      "https://github.com/grandchallenge/MATH-PROGRAMME/issues/4400",
+      "research/gcl-cognition-001/README.md",
+      "research/gcl-cognition-001/STUDY.md"
+    ],
+    "instructions": "Check the pinned source branch and open issue. Use the work ledger, retain negative results and advance via ordinary protected PR. Rebind on any change."
+  },
+  "terminal_evidence": [],
+  "claim_boundaries": {
+    "mathematical_claim_authorized": false,
+    "certification_claim_authorized": false,
+    "merge_authorized": false,
+    "publication_authorized": false,
+    "protected_bypass_authorized": false
+  }
+}

@@ -45,6 +45,8 @@ The distinction is operational:
 
 ## Research methods
 
+[GCL-COGNITION-001](research/gcl-cognition-001/README.md) tests when combining partial investigations improves verified completion under a fixed budget.
+
 [GCL-BASIS](docs/research/gcl_basis.md) tests how few reasoning operations transfer across domains at bounded cost. The record includes evidence limits and the next experiment.
 
 ## Current programme fronts
