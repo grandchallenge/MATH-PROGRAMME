@@ -1,11 +1,15 @@
 # CMDG-CM4 — Free Solid Abelian Groups on Profinite Spaces
 
-**Subsequent research (28 November 2026):** [CM5-R0 canonical derived comparison](dispatches/001-derived-solidity.md) has been formally proved and protected-integrated. It is a separate theorem; independent review remains pending. [Read the mathematical exposition](dispatches/derived-mathematics-for-the-perplexed.md).
+<p class="page-deck">If you know the weight of every clopen piece of a space, do you know the measure? And if you know how a map acts on the points of that space, can you extend it to all those measures?</p>
 
-<p class="page-deck">A human-facing account of GCL's protected CM4 result: what was proved, why the inherited route was difficult, how the Point-functional bypass works, what remains open, and where to follow the live external-review and mathlib-upstream work.</p>
+For a finite set, write down one integer per point. The weight of a subset is the sum of the integers on it. For an infinite profinite space the first question still has a short answer. The second requires a theorem. CM4 proves the required extension property for the integer measure objects themselves.
+
+**First test.** Give three points weights $2,-3,1$. Merge the first two. Can you recover the three weights from the resulting pair? Section 4 explains why the information lost in one such observation matters.
+
+The [derived comparison](dispatches/001-derived-solidity.md) asks what survives in higher degrees. The [roadmap](CM_ROADMAP.md) connects both results to the current research.
 
 !!! info "Research surface authority"
-    **Canonical campaign tracker:** [https://github.com/grandchallenge/MATH-PROGRAMME/issues/355](https://github.com/grandchallenge/MATH-PROGRAMME/issues/355)  
+    **Closed CM4 record:** [https://github.com/grandchallenge/MATH-PROGRAMME/issues/355](https://github.com/grandchallenge/MATH-PROGRAMME/issues/355)  
     **Protected mathematical claims** on this page are projections of protected repository records.  
     **Live external-review status** is tracked in [MATH-PROGRAMME #1222](https://github.com/grandchallenge/MATH-PROGRAMME/issues/1222).  
     **Live mathlib-upstream status** is tracked in [MATH-PROGRAMME #1223](https://github.com/grandchallenge/MATH-PROGRAMME/issues/1223).  
@@ -29,10 +33,11 @@ No external expert-review conclusion or upstream mathlib acceptance is implied b
 | Field | Current meaning |
 | --- | --- |
 | Result status | **Protected formal proof** |
-| Strongest supported claim | For every profinite space (S), the governed integer-coefficient free solid abelian group is solid at the module level. |
+| Strongest supported claim | For every profinite space $S$, the governed integer-coefficient free solid abelian group is solid at the module level. |
 | Formal target | `CMDG.CondensedCM4.cm4Target_via_pointFunctional : CM4Target` |
-| Support route | Formal proof |
-| Certification state | Formally checked, independently reviewed, protected on `main` |
+| Support route | Formal proof in Lean. The finite example tests only the detection mechanism. |
+| Foundations | Classical (F3). The terminal axiom audit lists `propext`, `Classical.choice` and `Quot.sound`. The proof uses an integral basis without an algorithm for computing it. |
+| Certification state | Lean checked, reviewed within GCL and protected. External mathematical review is open under #1222. |
 | P3 disposition | `PROTECTED_CLOSED_BY_UNDERIVED_BYPASS` |
 | P4–P6 | Unproved source-route auxiliaries; nonblocking for the selected proof |
 | Not claimed | Derived/complex source theorem, arbitrary-ring generalization, C06, CM5, graph/global CMDG completion |
@@ -42,9 +47,9 @@ Protected terminal merge: `28aa80edc08833b9945380a848552cd5fb1da363`.
 
 ## 2. Plain object
 
-Start with a profinite space (S): a compact, totally disconnected topological space, such as an inverse limit of finite sets.
+Start with a profinite space $S$: a compact, Hausdorff, totally disconnected topological space, such as an inverse limit of finite sets.
 
-Condensed mathematics provides a way to form a free condensed abelian group on (S). Solid mathematics then asks for a stronger object, usually written informally as
+Condensed mathematics provides a way to form a free condensed abelian group on $S$. Solid mathematics then asks for a stronger object, usually written informally as
 
 $$
 \mathbb Z[S]^{\square}.
@@ -52,37 +57,30 @@ $$
 
 The CM4 target asks whether this free solid object is actually **solid** in the precise sense encoded by mathlib's `CondensedMod.IsSolid` predicate.
 
-For a lay reader: this is a load-bearing interface check. We construct an object intended to live in the solid world, and CM4 proves that it really does.
+Write $F_T$ for the free condensed abelian group on a profinite space $T$ and $G_T$ for the integer measure object constructed from finite quotients. The map $\eta_T:F_T\to G_T$ sends each point to its unit mass. To prove that $G_S$ is solid, we must show that for every $T$ the following map is bijective in condensed abelian groups.
+
+$$
+\mathrm{Hom}(G_T,G_S)\longrightarrow\mathrm{Hom}(F_T,G_S),
+\qquad u\longmapsto u\circ\eta_T.
+$$
+
+Surjectivity gives existence of an extension. Injectivity gives uniqueness. Calling the object free solid before proving this property can obscure how much work the name asks us to do.
 
 ## 3. Exact obstruction
 
-Current mathlib still describes the corresponding theorem as a hard TODO:
+For finite $T$, its point masses form a basis. A homomorphism is forced by its values on that basis. For infinite $T$, even an integer measure of total mass zero can lie outside the span of the point masses. The [convergent sequence example](CONDENSED_MATHEMATICS_FOR_THE_PERPLEXED.md#an-infinite-measure-that-is-not-a-finite-sum-of-points) exhibits one.
 
-```text
-TODO (hard): prove that ((profiniteSolid ℤ).obj S).IsSolid for S : Profinite.
-```
-
-The inherited source route passes through derived and cohomological machinery. In GCL's dependency decomposition, that created a difficult P3 profinite Ext/cohomology bridge and downstream source-route obligations P4–P6.
-
-The key question became:
-
-> Are those obligations necessary for the exact module-level theorem, or only for that particular proof architecture?
-
-Our result answers: **they are not necessary for the selected module-level target.**
+So the finite argument has a specific gap. Why should two condensed morphisms agreeing on every point mass agree on that measure as well?
 
 ## 4. Working model
 
-The successful route replaces the difficult global derived obstruction with a detection problem at a single Point fibre.
+The weights $2,-3,1$ give $-1,1$ after the merge. So do $0,-1,1$. The difference $2,-2,0$ is invisible on that quotient. The indicator of the first singleton detects it immediately.
 
-Very roughly:
+For a profinite space, the parts of a finite clopen partition play the role of the singletons. Integrating the indicator of any part gives its weight. If the functional vanishes on all locally constant integer functions, every such weight vanishes. A compatible measure with all projections zero is zero.
 
-1. represent a candidate morphism by the scalar information it induces on locally constant integer-valued functions;
-2. express that information in an integral basis supplied by Nöbeling-type freeness;
-3. reconstruct arbitrary Point-level measure data from weighted finite Boolean probes;
-4. prove that if the scalar functional vanishes, the original morphism vanishes;
-5. use that faithfulness to obtain the required solidity statement.
+**Why can we use a point here?** In the [introduction](CONDENSED_MATHEMATICS_FOR_THE_PERPLEXED.md), looking at points alone missed a whole family. Here a *single section of the measure object* over the one-point test already contains weights on **every** finite quotient of $S$. The argument above recovers that section. It does not establish that evaluation at one point detects arbitrary condensed morphisms.
 
-The intuition is analogous to proving that a complicated linear object is zero by finding a family of coordinates that detects every nonzero element.
+The proof must still pass from sections to morphisms. It uses an integral basis of locally constant functions, reconstructs sections from finite Boolean data and proves that the resulting scalar test detects the relevant coefficient morphisms. The [mathematical note](CMDG_CM4_MATHEMATICAL_NOTE.md) separates this uniqueness argument from the construction of extensions.
 
 ## 5. Restricted claim
 
