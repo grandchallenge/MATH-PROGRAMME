@@ -19,8 +19,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  public-readback:
-    name: Verify published #7 MathJax in Chromium
+  actual-pages-deployment:
+    name: Require an actual successful Pages deployment
     if: >-
       github.event_name == 'workflow_run' &&
       github.repository == 'grandchallenge/MATH-PROGRAMME' &&
@@ -28,6 +28,42 @@ jobs:
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_branch == 'main' &&
       github.event.workflow_run.repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      actions: read
+    outputs:
+      deployed: ${{ steps.actual.outputs.deployed }}
+    steps:
+      - name: Inspect authenticated exact-attempt Pages job conclusions
+        id: actual
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
+          SOURCE_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$SOURCE_RUN_ATTEMPT" =~ ^[1-9][0-9]*$ ]]
+          jobs="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/attempts/$SOURCE_RUN_ATTEMPT/jobs?per_page=100")"
+          result="$(jq -er '
+            if .total_count != (.jobs|length) or
+               ([.jobs[]|select(.name=="build" and .status=="completed" and .conclusion=="success")]|length)!=1 or
+               ([.jobs[]|select(.name=="deploy" and .status=="completed")]|length)!=1
+            then error("missing or ambiguous Pages job evidence")
+            else [.jobs[]|select(.name=="deploy")][0].conclusion
+            end' <<< "$jobs")"
+          case "$result" in
+            success) echo "deployed=true" >> "$GITHUB_OUTPUT" ;;
+            skipped) echo "deployed=false" >> "$GITHUB_OUTPUT"; echo "No actual Pages deployment; no public readback triggered." ;;
+            *) echo "Unexpected Pages deploy conclusion: $result" >&2; exit 1 ;;
+          esac
+
+  public-readback:
+    name: Verify published #7 MathJax in Chromium
+    needs: actual-pages-deployment
+    if: needs.actual-pages-deployment.outputs.deployed == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: release-trust
@@ -156,13 +192,8 @@ jobs:
 
   accepted-parity-auto:
     name: Automatically verify and preserve changed accepted articles
-    if: >-
-      github.event_name == 'workflow_run' &&
-      github.repository == 'grandchallenge/MATH-PROGRAMME' &&
-      github.event.workflow_run.event == 'workflow_run' &&
-      github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.head_branch == 'main' &&
-      github.event.workflow_run.repository.full_name == github.repository
+    needs: actual-pages-deployment
+    if: needs.actual-pages-deployment.outputs.deployed == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     environment: release-trust
