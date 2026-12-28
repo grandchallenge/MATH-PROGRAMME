@@ -10,6 +10,16 @@ class IntegrationTests(unittest.TestCase):
   self.assertIn('  workflow_run:',self.s);self.assertIn('    workflows: ["Deploy documentation site"]',self.s)
   self.assertIn('  accepted-parity-auto:',self.s)
   self.assertIn("github.event.workflow_run.conclusion == 'success'",self.s)
+ def test_only_actual_deploy_triggers_live_readbacks(self):
+  self.assertIn('  actual-pages-deployment:',self.s)
+  self.assertNotIn('actions: read',self.s)
+  self.assertIn('https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/',self.s)
+  self.assertIn('attempts/$SOURCE_RUN_ATTEMPT/jobs?per_page=100',self.s)
+  self.assertIn('success) echo "deployed=true"',self.s)
+  self.assertIn('skipped) echo "deployed=false"',self.s)
+  self.assertEqual(self.s.count("needs: actual-pages-deployment"),2)
+  self.assertEqual(self.s.count("if: needs.actual-pages-deployment.outputs.deployed == 'true'"),2)
+  self.assertIn("missing or ambiguous Pages job evidence",self.s)
  def test_exact_source_and_real_browser(self):
   self.assertIn('ref: ${{ github.event.workflow_run.head_sha }}',self.s)
   self.assertIn('python ci/erdos_parity_auto.py --mode check',self.s)
