@@ -22,6 +22,8 @@ SITE_FILES = frozenset({
     'ci/public_frontier_hook.py', 'docs/assets/public_research_frontier.json',
     'mkdocs.yml', 'requirements/docs.txt', 'requirements/policy.txt',
     'governance/erdos_catalogue/REGISTRY.json',
+    'governance/erdos_compendium/crossrepo/PUBLIC_EVIDENCE_UPDATES_20261124.json',
+    'governance/erdos_compendium/crossrepo/RECONCILIATION_20261124.json',
     'governance/oai26_documentary/FAMILY_CATALOGUE.json',
     'governance/oai26_documentary/EDITORIAL_ADMISSIONS.json',
     'ci/erdos_compendium.py', 'ci/erdos_compendium_hook.py',

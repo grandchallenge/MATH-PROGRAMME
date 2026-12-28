@@ -25,6 +25,8 @@ class GateTests(unittest.TestCase):
         for path in ['docs/index.md', 'overrides/partials/tabs.html', 'mkdocs.yml', 'requirements/docs.txt',
                      'governance/erdos_catalogue/REGISTRY.json',
                      'governance/erdos_compendium/EDITORIAL_ADMISSIONS.json',
+                     'governance/erdos_compendium/crossrepo/PUBLIC_EVIDENCE_UPDATES_20261124.json',
+                     'governance/erdos_compendium/crossrepo/RECONCILIATION_20261124.json',
                      'governance/oai26_documentary/editorial/001.md',
                      'ci/erdos_compendium_hook.py', 'ci/oai26_compendium.py']:
             with self.subTest(path=path):

@@ -54,7 +54,7 @@ def verify_live(problem_id: int,root:Path)->dict:
  statuses=_api('repos/'+REPOSITORY+'/deployments/'+str(deps[0]['id'])+'/statuses?per_page=2')
  if not statuses or statuses[0]['state']!='success':raise ValueError('PAGES_DEPLOYMENT_NOT_SUCCESSFUL')
  sys.path.insert(0,str(root/'ci'))
- from erdos_compendium import load_batch_admissions,manuscript
+ from erdos_compendium import load_batch_admissions,manuscript,load_evidence_addenda,evidence_addendum
  admission=load_batch_admissions().get(problem_id)
  source=manuscript(problem_id)
  if admission is None or source is None:raise ValueError('ARTICLE_NOT_ACCEPTED')
@@ -66,8 +66,12 @@ def verify_live(problem_id: int,root:Path)->dict:
    raise ValueError('PUBLIC_URL_REDIRECT_OR_ERROR')
   page=resp.read(2_500_001)
  if len(page)>2_500_000:raise ValueError('PUBLIC_HTML_TOO_LARGE')
+ addenda,heads=load_evidence_addenda(root/'governance/erdos_compendium/crossrepo')
+ expected_addendum=(evidence_addendum(addenda[problem_id],heads,root/'governance/erdos_compendium/editorial'/f'{problem_id:04d}.md') if problem_id in addenda else '')
  record=compare_accepted_article(problem_id=problem_id,source=source,admission=admission,
-     public_html=page,public_url=url,source_commit=source_commit,deploy_commit=deployed_sha,site_equivalence=site_equivalence)
+     public_html=page,public_url=url,source_commit=source_commit,deploy_commit=deployed_sha,site_equivalence=site_equivalence,expected_addendum=expected_addendum)
+ if expected_addendum:
+  record['verified_evidence_addendum_sha256']=hashlib.sha256(expected_addendum.encode()).hexdigest()
  from playwright.sync_api import sync_playwright
  with sync_playwright() as pw:
   browser=pw.chromium.launch(headless=True)

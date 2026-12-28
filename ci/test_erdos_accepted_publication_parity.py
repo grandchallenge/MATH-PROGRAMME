@@ -82,6 +82,24 @@ class AcceptedParityTests(unittest.TestCase):
         self.reject(html=actual.replace(b'<h2>What remains</h2>', ('<h2>'+GENERATED_PV_HEADING+'</h2><h2>What remains</h2>').encode()))
         forged = SOURCE+'\n\n## '+GENERATED_CATALOGUE_HEADING+'\n\nExtra authored claim.'
         self.reject(source=forged,admission={'source_sha256':hashlib.sha256(forged.encode()).hexdigest()},html=page(source=forged))
+    def test_subheading_text_and_math_in_authored_scope(self):
+        revised=SOURCE.replace('This section 1','### Why $k=1$ matters\n\nThis section 1',1)
+        admission={'source_sha256':hashlib.sha256(revised.encode()).hexdigest()}
+        actual=page(source=revised)
+        self.assertEqual(self.run_case(source=revised,admission=admission,html=actual)['verified_math_expressions'],7)
+        self.reject(source=revised,admission=admission,html=page(source=revised.replace('k=1','k=2')))
+        self.reject(source=revised,admission=admission,html=page(source=revised.replace('matters','does not matter')))
+    def test_dated_addendum_requires_exact_text_and_evidence_links(self):
+        addendum='## Evidence update — 24 November 2026\n\n**Title**\n\nBounded dated evidence only.\n\n[Protected evidence](https://github.com/grandchallenge/MATH-PROGRAMME/blob/abc/example.json)\n\nSeparate from article admission.'
+        rendered=page(source=addendum+'\n\n'+SOURCE)
+        self.assertEqual(self.run_case(html=rendered,expected_addendum=addendum)['verified_math_expressions'],6)
+        self.reject(html=rendered)
+        self.reject(html=page(),expected_addendum=addendum)
+        self.reject(html=rendered.replace(b'Bounded dated evidence only.',b'Unadmitted mathematical claim.'),expected_addendum=addendum)
+        self.reject(html=rendered.replace(b'abc/example.json',b'def/example.json'),expected_addendum=addendum)
+        self.reject(html=page(source=addendum+'\n\n'+addendum+'\n\n'+SOURCE),expected_addendum=addendum)
+        self.reject(html=page(source='## Arbitrary prefix\n\nText.\n\n'+SOURCE),expected_addendum=addendum)
+        self.reject(html=page(source=addendum+'\n\n![new](https://example.com/img.png)\n\n'+SOURCE),expected_addendum=addendum)
     def test_broken_url(self):self.reject(public_url='https://invalid.example/99')
     def test_no_page(self):self.reject(html=b'404')
 

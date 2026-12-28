@@ -23,8 +23,39 @@ def _math(tex):
     tex=re.sub(r'\\+\]$','',tex)
     return re.sub(r'\s+','',tex)
 
-def _sections(soup, *, allow_generated=False):
+EVIDENCE_ADDENDUM_HEADING = 'Evidence update — 24 November 2026'
+
+def _addendum_signature(heading):
+    # The dated evidence addendum is generated from a protected, blob-bound
+    # manifest. Its text, paragraph sequence and absolute evidence links are
+    # verified separately, never silently included in or omitted from source.
+    blocks=[]
+    for node in heading.next_siblings:
+        if getattr(node,'name',None)=='h2':break
+        if not getattr(node,'name',None):
+            if str(node).strip():_fail('ADDENDUM_UNEXPECTED_CONTENT')
+            continue
+        if node.name!='p' or node.select('.arithmatex'):_fail('ADDENDUM_UNEXPECTED_CONTENT')
+        tags=[]
+        for child in node.find_all(True):
+            if child.name not in ('strong','em','a','code'):_fail('ADDENDUM_UNEXPECTED_CONTENT')
+            tags.append((child.name,child.get('href') if child.name=='a' else None))
+        blocks.append((' '.join(node.get_text(' ',strip=True).split()),tags))
+    if not blocks:_fail('ADDENDUM_EMPTY')
+    return blocks
+
+def _sections(soup, *, allow_generated=False, expected_addendum=''):
     headings=soup.find_all('h2')
+    if expected_addendum:
+        if not allow_generated:_fail('ADDENDUM_AUTHORITY')
+        expected=BeautifulSoup(markdown.markdown(expected_addendum,extensions=['pymdownx.arithmatex','extra']),'html.parser')
+        expected_headings=expected.find_all('h2')
+        if (len(expected_headings)!=1 or expected_headings[0].get_text(' ',strip=True)!=EVIDENCE_ADDENDUM_HEADING
+                or not headings or headings[0].get_text(' ',strip=True)!=EVIDENCE_ADDENDUM_HEADING):
+            _fail('ADDENDUM_HEADING')
+        if _addendum_signature(expected_headings[0])!=_addendum_signature(headings[0]):
+            _fail('ADDENDUM_CHANGED')
+        headings=headings[1:]
     found=[h.get_text(' ',strip=True) for h in headings]
     # The source must contain exactly the six authored sections. The generator
     # appends catalogue provenance, then optional recorded verification evidence.
@@ -40,7 +71,7 @@ def _sections(soup, *, allow_generated=False):
         blocks=[]
         for node in h.next_siblings:
             if getattr(node,'name',None)=='h2':break
-            if getattr(node,'name',None) not in ('p','ul','ol','pre','blockquote','table','div'):continue
+            if getattr(node,'name',None) not in ('p','ul','ol','pre','blockquote','table','div','h3','h4','h5','h6'):continue
             if node.name=='div' and 'arithmatex' not in node.get('class',[]):continue
             frag=BeautifulSoup(str(node),'html.parser')
             for elem in frag.select('.arithmatex'):
@@ -58,7 +89,8 @@ def _sections(soup, *, allow_generated=False):
 
 def compare_accepted_article(*,problem_id:int,source:str,admission:dict,
                              public_html:bytes,public_url:str,
-                             source_commit:str,deploy_commit:str,site_equivalence:dict|None=None)->dict:
+                             source_commit:str,deploy_commit:str,site_equivalence:dict|None=None,
+                             expected_addendum:str='')->dict:
     if type(problem_id) is not int or problem_id<1 or problem_id>1221:_fail('PROBLEM_ID')
     if not isinstance(source,str) or not source.strip():_fail('SOURCE')
     if not isinstance(admission,dict) or admission.get('source_sha256')!=hashlib.sha256(source.strip().encode()).hexdigest():_fail('SOURCE_HASH')
@@ -88,7 +120,7 @@ def compare_accepted_article(*,problem_id:int,source:str,admission:dict,
             or 'NOT received separate GCL editorial acceptance' in status):_fail('ACCEPTED_STATUS')
     expected_html=markdown.markdown(source,extensions=['pymdownx.arithmatex','extra'])
     expected_sections,expected_math=_sections(BeautifulSoup(expected_html,'html.parser'))
-    rendered_sections,rendered_math=_sections(main, allow_generated=True)
+    rendered_sections,rendered_math=_sections(main, allow_generated=True, expected_addendum=expected_addendum)
     if expected_sections!=rendered_sections:_fail('SUBSTANTIVE_TEXT_CHANGED')
     if expected_math!=rendered_math:_fail('MATH_CHANGED_OR_NOT_RENDERED')
     return {'record_type':'ERDOS_ACCEPTED_PUBLICATION_SOURCE_PARITY/1',
