@@ -12,7 +12,8 @@ class IntegrationTests(unittest.TestCase):
   self.assertIn("github.event.workflow_run.conclusion == 'success'",self.s)
  def test_only_actual_deploy_triggers_live_readbacks(self):
   self.assertIn('  actual-pages-deployment:',self.s)
-  self.assertIn('actions: read',self.s)
+  self.assertNotIn('actions: read',self.s)
+  self.assertIn('https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/',self.s)
   self.assertIn('attempts/$SOURCE_RUN_ATTEMPT/jobs?per_page=100',self.s)
   self.assertIn('success) echo "deployed=true"',self.s)
   self.assertIn('skipped) echo "deployed=false"',self.s)
