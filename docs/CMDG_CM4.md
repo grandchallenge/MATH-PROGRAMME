@@ -74,6 +74,10 @@ So the finite argument has a specific gap. Why should two condensed morphisms ag
 
 ## 4. Working model
 
+[![The triples (2, −3, 1) and (0, −1, 1) both become (−1, 1) when the first two cells merge.](assets/cm/merge.png)](assets/cm/merge.png)
+
+**Can you run the arrows backward?** Cover the left side. How much weight could you move from $b$ to $a$ without changing either number on the right?
+
 The weights $2,-3,1$ give $-1,1$ after the merge. So do $0,-1,1$. The difference $2,-2,0$ is invisible on that quotient. The indicator of the first singleton detects it immediately.
 
 For a profinite space, the parts of a finite clopen partition play the role of the singletons. Integrating the indicator of any part gives its weight. If the functional vanishes on all locally constant integer functions, every such weight vanishes. A compatible measure with all projections zero is zero.

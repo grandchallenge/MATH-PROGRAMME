@@ -72,6 +72,10 @@ CM-021 through CM-023 are protected. Independent certification remains separate.
 | CM-029 | Construct unrestricted derived internal Hom and natural tensor–Hom adjunction; justify actual representability or signed product totalization and infinite-degree conditions. |
 | CM-030 | Compare with CM-018–023, including connective truncation of unrestricted mapping objects. Audit endpoints, scope, source concordance and regressions. |
 
+[![In degree two the first two truncations have zero cohomology. From the third row on they retain the cohomology of X in degree two.](assets/cm/truncations.png)](assets/cm/truncations.png)
+
+**Follow a single degree.** The arrows are the canonical maps between successive good truncations. A dot in column $j$ stands for $H^j(X)$, which may itself be zero. A printed zero marks a degree removed by truncation. In the shaded column, the maps preserve $H^2(X)$ from $\tau_{\leq 2}X$ onward. Every fixed column eventually stabilizes. No single row need retain every degree. Recovering $X$ from the entire diagram still requires the proposed homotopy colimit argument.
+
 CM-024–025 and the resolution route CM-026 may proceed in parallel where inputs permit. The telescope goal is recovery as the homotopy colimit of good bounded-above cohomological truncations, not inverse Postnikov completeness. It is a proposed proof mechanism. Do not assume arbitrary products exact. On failure, preserve the first genuine obstruction and consider injective or accessible localization constructions.
 
 ## L — liquid mathematics, independent quantitative lane

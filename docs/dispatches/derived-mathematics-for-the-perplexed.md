@@ -21,6 +21,10 @@ The quotient records parity. Knowing the kernel and quotient does not tell us wh
 
 Now keep both endpoints and replace the middle group with $\mathbb Z\oplus\mathbb Z/2\mathbb Z$. Include the first factor and project onto the second. The element $(0,\overline{1})$ has order two and maps to $\overline{1}$. Sending $\overline{1}$ to this element gives a section. We have changed exactly what the endpoints could not tell us.
 
+[![Adding one twice in the integers ends at two. Adding the indicated lift twice in the direct sum returns to the origin.](../assets/cm/parity.png)](../assets/cm/parity.png)
+
+**Why must the second step bring us home?** In the quotient, $\overline{1}+\overline{1}=\overline{0}$. A section must preserve that equation. The upper path fails for the lift $1$. Could a different lift work? Every lift is an odd integer $2k+1$, and twice that integer is never zero. The lower loop exhibits a lift that works in the direct sum.
+
 The group $\mathrm{Ext}^1(A,B)$ records extensions of $A$ by $B$; the zero class is a split extension. Higher Ext groups record higher obstructions. In a derived category $D$, with the usual cohomological convention,
 
 $$
