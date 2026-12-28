@@ -61,6 +61,10 @@ $$
 
 Test $L$ on the constant function one. The answer is zero. Test it on the indicator of $\{a,b\}$ and the answer is $-1$. If those are our only tests, the weights $0,-1,1$ give the same answers.
 
+[![The three nested tests select all points, then a and b, then a alone. Their sums are zero, minus one and two.](assets/cm/recover.png)](assets/cm/recover.png)
+
+**Read only the sums.** A filled circle means the test includes that point. An empty circle leaves it out. Which point disappears between the first two rows? Subtract the second sum from the first to find its weight.
+
 **Recover the weights.** Add the indicator of $\{a\}$ as a third test. Its value is $2$. Subtraction gives $-1-2=-3$ at $b$ and $0-(-1)=1$ at $c$. These three tests now determine $L$ on every function. Which subtraction would fail if you removed the third test?
 
 ### Example 2 — why a finite test can suffice each time

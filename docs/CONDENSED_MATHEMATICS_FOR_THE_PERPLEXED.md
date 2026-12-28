@@ -84,6 +84,10 @@ Now compare the two real lines:
 
 For example, the assignment $f(1/n)=1/n$ and $f(0)=0$ is continuous into $\mathbb R_{\mathrm{usual}}$, but **not** into $\mathbb R_{\mathrm{disc}}$.
 
+[![The usual interval around zero contains the terms from one fifth onward. The discrete singleton contains none of them.](assets/cm/neighbourhoods.png)](assets/cm/neighbourhoods.png)
+
+**When does the sequence enter and stay?** Both lines show zero and the first forty terms. Above, $1/4$ lies on the excluded boundary, so $1/5$ is the first term inside. Make the interval as small as you please. For any radius $\varepsilon>0$, every $n>1/\varepsilon$ works. Below, the ring marks the single point $0$. No term ever reaches it.
+
 The two real lines have exactly the same points:
 
 $$
@@ -325,6 +329,10 @@ Look at the finite quotient $E_N$ with $N$ isolated points and one remaining clo
 | $E_3$ | $1,1,1$ | $-3$ | $0$ |
 
 Each refinement divides the old tail into a new weight-one point and a tail whose weight has decreased by one. Adding those two weights recovers the old tail. These are exactly the compatibility conditions in the inverse limit.
+
+[![From E1 to E4 each tail splits into a point of weight one and a new tail of weight one less.](assets/cm/refinement.png)](assets/cm/refinement.png)
+
+**Read the branches upward.** Cover the third row. Can you recover its tail from the fourth? The two branches meet at $1+(-4)=-3$. Every other weight passes straight through. The boxes show which points belong together. Their widths carry no numerical meaning.
 
 A finite integer linear combination of point masses cannot give this functional: the indicator of each singleton $\{1/n\}$ has value one under $\mu$, so infinitely many isolated points would have to appear in its support.
 
@@ -575,6 +583,10 @@ Read the [original Lean challenge and proof](https://github.com/leanprover-commu
 Return to the weights from Section 6. After $N$ isolated points have been separated from the tail, the weights are $1,\ldots,1,-N$. Their sum is zero at every stage. How large is this measure?
 
 If we charge for each unit of mass before cancellation, the answer changes. The sum of absolute values is $N+N=2N$. No single bound works for all the finite quotients. Yet every locally constant integer observation still gives a well-defined answer.
+
+[![Equal lengths on opposite sides give total zero. Adding the lengths gives costs two, four, six and eight.](assets/cm/cost.png)](assets/cm/cost.png)
+
+**What grows when the total stays zero?** Here length counts units of mass. Moving down one row adds a unit on each side. The two units cancel in the signed sum and contribute two to the cost. Predict the cost in the tenth row before using the formula.
 
 | Isolated points | Tail weight | Total | Sum of absolute weights |
 | --- | --- | --- | --- |
