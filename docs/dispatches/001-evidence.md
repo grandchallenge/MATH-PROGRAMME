@@ -2,6 +2,12 @@
 
 <p class="page-deck">An exact record of what has been checked, what the check supports, and what remains to be adjudicated.</p>
 
+## What to verify
+
+Take two profinite spaces $S$ and $T$. The test is whether restriction along the canonical map from the free object on $T$ to its solidification gives a bijection on maps into the free solid object on $S$, for every integer shift. An abstract bijection of the two sets would leave this question unanswered.
+
+**First check.** In the [mathematical explanation](derived-mathematics-for-the-perplexed.md#2-the-actual-canonical-map), set the shift to zero. In the source below, follow the [definition of `comparisonAtShift`](https://github.com/grandchallenge/MATH-PROGRAMME/blob/054a6fe7a4604f8d468cf9a3c82415505d487228/fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM4P3DerivedCM5R0Comparison.lean) and identify precomposition with the same canonical map. This checks the direction of the comparison before inspecting the higher-degree proof.
+
 ## Formal statement
 
 In the pinned integer-coefficient condensed-module category, the following declarations are unconditional:
@@ -48,6 +54,6 @@ Read the versioned mathematical reconstructions in the [protected research recor
 
 The non-required delegated-review shadow check [46143876066](https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/46143876066) failed because the candidate specialist class was unresolved or mixed (Lean changes with research Markdown). The formal lane passed; no independent approval is inferred from merge. No protection change or review bypass is claimed.
 
-Not claimed: a new theorem of condensed mathematics, general solid-complex characterization, a separately formalized internal derived biduality equivalence, arbitrary coefficients, upstream acceptance, Liquid Tensor completion or production semantic graph certification.
+This dispatch alone does not establish a new theorem of condensed mathematics, general solid-complex characterization, a separately formalized internal derived biduality equivalence, arbitrary coefficients, upstream acceptance, Liquid Tensor completion or production semantic graph certification.
 
 [The story](001-derived-solidity.md) · [The mathematics](derived-mathematics-for-the-perplexed.md) · [Dispatch index](index.md)

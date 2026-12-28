@@ -1,5 +1,22 @@
 # Condensed Mathematics — research roadmap
 
+A sequence can have total weight zero at every finite stage and still cost more than any fixed budget. Give $N$ points weight one each and put weight $-N$ on the remaining tail. The total is zero. The sum of absolute weights is $2N$.
+
+This example separates two questions that guide the research. **Which constructions preserve the algebraic relations?** And **can we preserve those relations at a cost that stays bounded as we refine the observations?**
+
+| Start here | What to look for |
+| --- | --- |
+| [The convergent sequence](CONDENSED_MATHEMATICS_FOR_THE_PERPLEXED.md) | How the same dots distinguish topologies and carry a measure |
+| [The CM4 theorem](CMDG_CM4.md) | Why values on point masses determine the relevant maps even for an infinite space |
+| [The derived comparison](dispatches/derived-mathematics-for-the-perplexed.md) | Why knowing ordinary maps leaves a question about extensions |
+| [The proof guide](CMDG_CM4_RESEARCH_GUIDE.md) | Recover three weights by hand and follow the argument into Lean |
+
+**Established here.** GCL has formal proofs for the integer CM4 theorem and the connective comparisons through CM-023 under the recorded size conventions. These use classical mathematics. The finite calculation above only tests the cost of one family.
+
+**Open here.** The unrestricted comparison and quantitative liquid estimates require separate arguments. The historical Liquid Tensor Experiment has a community formalization. Reconstructing its statement in this project and proving the broader analytic-ring theorem are distinct goals.
+
+## How to read the record
+
 **Record:** CM-ROADMAP-001, version 1.0. **Status:** maintained execution plan under existing CM authority; not a new charter, proof certificate, or expansion of programme authority.
 
 [Council approved this strategy within existing CM authority on 26 December 2026](https://github.com/grandchallenge/MATH-PROGRAMME/issues/4384#issuecomment-8087823834). The [review findings](https://github.com/grandchallenge/MATH-PROGRAMME/issues/4384#issuecomment-8087819898) specify the tests for each research route.
@@ -87,7 +104,10 @@ On each material completion or change of proof route, update the affected ledger
 
 CM-022 extends CM-021 from degree-zero projective sources to all connective solid objects. All six Lean modules and the report matched protected main after [PR #4394](https://github.com/grandchallenge/MATH-PROGRAMME/pull/4394). All 456 inherited inputs for CM-023 matched before submission. The Lean module and report matched protected main after [PR #4396](https://github.com/grandchallenge/MATH-PROGRAMME/pull/4396). This comparison requires a solid target and connective objects throughout.
 
-Mathematical priority: CM-024's telescope reconstruction and L-02/L-03's quantitative prerequisites are independent ready research directions subject to exact input qualification and normal task custody. Reuse the existing project, pinned source, SPS methodology, protected review rules and public exposition. Retain C04/C05, independent source adjudication and reserved certification boundaries. No arbitrary scope expansion or additional persistent service.
+### Two tests to run next
+
+- **CM-024.** Start with a countable family of short exact sequences of solid objects. Prove that their coproduct stays exact and that the inclusion carries it to the ambient coproduct. This supplies the sums needed to build the telescope.
+- **L-02.** Merge two cells of a finite partition. Enlarge the allowed budget before or after the merge. Prove the two resulting coefficient families agree, then check compatibility on every finite quotient. The triangle inequality supplies the bound. L-03 will require a uniform splitting estimate.
 
 ## Completion
 

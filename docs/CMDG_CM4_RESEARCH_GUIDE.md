@@ -13,7 +13,7 @@ For an introductory path that does not assume condensed mathematics, first read 
 
 | Field | Value |
 | --- | --- |
-| Status | Certified/protected module-level theorem; external review and upstream port active |
+| Status | Protected integer module theorem. External review and upstream acceptance are separate. |
 | Audience | Graduate reader, condensed-math specialist, Lean/mathlib contributor, agentic assistant |
 | Support route | Formal proof |
 | First runnable artifact | `CMDGCondensedCM4P3GPointFunctional.lean` |
@@ -21,9 +21,9 @@ For an introductory path that does not assume condensed mathematics, first read 
 
 ## Plain object
 
-For a profinite space (S), mathlib defines `Condensed.profiniteSolid R`, intended to produce the solid analogue of the free condensed (R)-module on (S).
+A profinite space $S$ is compact, Hausdorff and totally disconnected. Its finite clopen partitions give finite observations of $S$. On each partition put an integer on each part. When parts merge, add their weights. A compatible family gives a section of the measure object over a point.
 
-The theorem asks, for integer coefficients: is the resulting object actually solid?
+The question is whether every condensed map from a profinite space into this object extends uniquely and linearly to the corresponding measure object. The [CM4 statement](CMDG_CM4.md#2-plain-object) makes the two spaces explicit.
 
 ## Prerequisites
 
@@ -51,21 +51,29 @@ The bridge does not assume the terminal theorem. Its purpose is precisely to rep
 
 ## First examples by hand
 
-### Example 1 — finite profinite space
+### Example 1 — what a merged pair forgets
 
-If (S) is finite, locally constant integer-valued functions on (S) are simply functions (S \to \mathbb Z). The coordinate functions form an obvious finite basis.
+Let $S=\{a,b,c\}$ be discrete. Take the functional
 
-A linear functional is therefore determined by finitely many integer weights.
+$$
+L(f)=2f(a)-3f(b)+f(c).
+$$
 
-This is the finite model for the later coefficient-functional argument.
+Test $L$ on the constant function one. The answer is zero. Test it on the indicator of $\{a,b\}$ and the answer is $-1$. If those are our only tests, the weights $0,-1,1$ give the same answers.
 
-### Example 2 — infinite profinite space
+**Recover the weights.** Add the indicator of $\{a\}$ as a third test. Its value is $2$. Subtraction gives $-1-2=-3$ at $b$ and $0-(-1)=1$ at $c$. These three tests now determine $L$ on every function. Which subtraction would fail if you removed the third test?
 
-For a general profinite (S), a locally constant integer-valued function still factors through some finite quotient of (S).
+### Example 2 — why a finite test can suffice each time
 
-The point is not that (S) is finite. The point is that each locally constant observable only sees finite information.
+Let $S$ now be any profinite space. A continuous map $f:S\to\mathbb Z$ into the discrete integers has compact image, hence finite image. Its nonempty fibres form a finite clopen partition. Write $w(U)$ for the weight of a clopen set $U$. Then
 
-Nöbeling-type freeness and the finite-quotient structure let the proof organize those finite observations globally.
+$$
+L(f)=\sum_{k\in f(S)} k\,w(f^{-1}(\{k\})).
+$$
+
+Refining the partition leaves the answer unchanged because the weights add. The partition can depend on $f$. On an infinite profinite space no single finite partition can serve every $f$, since clopen sets separate points.
+
+This calculation uses finite arithmetic once the partition is given (F0). Passing to a basis for the entire group of locally constant functions uses classical mathematics (F3). The [proof note](CMDG_CM4_MATHEMATICAL_NOTE.md) records the Lean axioms and the further argument needed for condensed morphisms.
 
 ## First fixture
 
@@ -94,7 +102,7 @@ This is the local prototype of the whole proof: a simpler observable detects the
 
 | Stage | Task |
 | --- | --- |
-| Exercise | Prove that a linear functional on (mathbb Z^n) is determined by its values on the standard basis. |
+| Exercise | Prove that a linear functional on $\mathbb Z^n$ is determined by its values on the standard basis. |
 | Exercise | Explain why a locally constant map from a profinite space to a discrete finite set factors through a finite quotient. |
 | Fixture | Trace `measurePointFunctional_zero_reflects` and list every nontrivial dependency. |
 | Restricted claim | Re-express `kernelProductFunctional_eq_zero_of_solidification_kernel` in ordinary mathematical prose. |

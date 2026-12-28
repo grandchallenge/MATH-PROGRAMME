@@ -52,7 +52,7 @@ The value of such a reconstruction is not simply a green compiler run. It is the
 
 The precise comparison is now unconditional in Lean. Its concordance with the published derived-solidity criterion is under separate specialist review; independent certification has not been issued. The general theorem characterizing solid complexes, a separate internal derived biduality equivalence and the Liquid Tensor-class capstone are not claimed.
 
-The next capstone requires a separately pinned theorem and dependency inventory. The formal reconstruction here supplies a substantial foundation, not a claim that Liquid Tensor has been completed.
+**Later work.** The [biduality argument](https://github.com/grandchallenge/MATH-PROGRAMME/blob/054a6fe7a4604f8d468cf9a3c82415505d487228/research/cmdg/CM5_R0_CANONICAL_DERIVED_BIDUALITY_047.md) addresses specific objects. The [research roadmap](../CM_ROADMAP.md) records the subsequent connective results, the historical Liquid Tensor Experiment and the proposed analytic-ring capstone. These later steps have their own evidence.
 
 **Continue reading:** [Derived mathematics for the perplexed](derived-mathematics-for-the-perplexed.md) develops the argument from ordinary maps to all-degree Ext. [Evidence and verification](001-evidence.md) identifies the exact theorem, source, proof environment and reviews.
 

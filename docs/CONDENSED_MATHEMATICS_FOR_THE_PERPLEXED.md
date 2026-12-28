@@ -5,22 +5,24 @@ hide:
 
 # Condensed Mathematics for the Perplexed
 
-<p class="page-deck">How can one do algebra with spaces without losing their topology? A guided journey from convergent sequences and finite observations to condensed sets, solid abelian groups, derived duality, and the analytic problem behind the Liquid Tensor theorem.</p>
+<p class="page-deck">Can a group have only the zero element when we look at its points, yet contain a nonzero convergent family? We will construct one.</p>
 
-!!! info "What this chapter is — and is not"
-    **Status:** introductory mathematical exposition, not a new theorem or certification.
-    **Audience:** mathematically curious reader; basic functions, groups, and convergence suffice for the first five sections.
-    **Support:** elementary examples can be checked by hand; foundational results are attributed to Clausen–Scholze; the specific GCL result is linked to its protected Lean proof.
-    **Boundary:** GCL has *not* formalized all of condensed mathematics, the full derived theory, arbitrary-ring solidity, or the Liquid Tensor theorem. Selected derived and liquid-measure constructions are described in Section 8.
-    **First exercise:** compare continuous maps from a convergent sequence into the usual and discrete real lines (Section 2).
+Put a dot at zero. Put another at each of $1,1/2,1/3,\ldots$. Choose a new position for each dot. Which choices preserve convergence to the new position of zero?
 
-For the maintained research plan, mathematical milestones and current admission boundaries, see the [CM research roadmap](CM_ROADMAP.md).
+You can move any one isolated dot freely. Move all the isolated dots to one and leave zero fixed, and convergence fails. Much of condensed mathematics grows out of the decision to keep track of what whole families can do.
 
-## The one-sentence idea
+!!! info "What you can check here"
+    Sections 1–5 need only functions, groups and convergence. You can verify the example by hand. Section 6 returns to the same dots and gives them integer weights. Watch what happens to those weights in Section 8.
 
-**Instead of asking only which points a space contains, ask what continuous maps into it are possible from every profinite test space.** Package those answers so that compatible local observations glue. This produces *condensed sets*. When the answers carry addition, one gets *condensed abelian groups*, an algebraically much better-behaved environment for studying topology and analysis.
+    **What has been proved?** The opening example follows from the sheaf definition below. For the deeper result, GCL reconstructed in Lean the solidity of the integer measure object on every profinite space in the specified universe.
 
-The name sounds like a process of squeezing information out. That is misleading: the aim is to **retain** topological information while gaining good algebraic machinery.
+    **What was checked?** The [CM4 proof and axiom record](CMDG_CM4_MATHEMATICAL_NOTE.md) concern the integer module theorem. Sections 7 and 8 distinguish the later connective results from the analytic estimates.
+
+    **What remains open here?** The unrestricted derived comparison and the full liquid target remain on the [research roadmap](CM_ROADMAP.md). [External review of CM4](https://github.com/grandchallenge/MATH-PROGRAMME/issues/1222) and acceptance into mathlib have separate records.
+
+### What does a family tell us?
+
+For each profinite test space $S$, ask which continuous maps from $S$ into a space $X$ are possible. Keep track of how the answers change when we change the test. Section 4 explains the gluing rule that turns these answers into a condensed set.
 
 ### A route through the chapter
 
@@ -568,6 +570,21 @@ The strict inequality $p'<p$ is part of the theorem. The result requires analyti
 
 Read the [original Lean challenge and proof](https://github.com/leanprover-community/lean-liquid/blob/ee4795874a99ea5f9d85bd0b364425f07b932377/src/challenge.lean). That historical achievement belongs to the Lean community and the original mathematics to Clausen and Scholze. GCL has not independently completed this theorem or the broader analytic-ring theorem.
 
+### A measure whose total is always zero
+
+Return to the weights from Section 6. After $N$ isolated points have been separated from the tail, the weights are $1,\ldots,1,-N$. Their sum is zero at every stage. How large is this measure?
+
+If we charge for each unit of mass before cancellation, the answer changes. The sum of absolute values is $N+N=2N$. No single bound works for all the finite quotients. Yet every locally constant integer observation still gives a well-defined answer.
+
+| Isolated points | Tail weight | Total | Sum of absolute weights |
+| --- | --- | --- | --- |
+| 1 | −1 | 0 | 2 |
+| 2 | −2 | 0 | 4 |
+| 4 | −4 | 0 | 8 |
+| 100 | −100 | 0 | 200 |
+
+Now try the budget in the next example. Put these weights in coefficient degree zero and set every higher coefficient to zero. For a fixed radius $r>0$, the cost is $2Nr$. Given any budget $c$, taking $N>c/(2r)$ breaks it. This calculation isolates a difficulty in passing from compatible data to bounded data. It says nothing by itself about vanishing of Ext.
+
 ### A worked example from GCL's liquid-measure reconstruction
 
 GCL has formally constructed an ingredient of a route toward the analytic theory: bounded positive-power integer coefficient families. For a finite set $S$, write $a_{n,s}$ for integer coefficients with $n\geq0$ and $s\in S$. Given $r>0$ and $c\geq0$, define a ball by
@@ -651,4 +668,8 @@ The **first reproducible action** for a newcomer is not a large Lean build: prov
 
 ### The picture to keep
 
-A topological space answers “what are its points and which families converge?”. A condensed set answers the richer, algebraically manageable question “for **every profinite probe**, what compatible observations can we make?”. Condensed abelian groups inherit the advantages of an abelian category. Solid abelian groups add a useful universal extension condition for analysis. CM4 checks one substantial place where these layers fit together.
+We used the same sequence three times. Its limit distinguished two topologies. Its isolated points let us build a measure with infinitely many nonzero weights. Its shrinking tail showed how a total of zero can hide an arbitrarily large cost.
+
+**Try one last calculation.** Give the first $N$ isolated points alternating weights $1,-1,1,-1,\ldots$ and choose the tail weight to make the total zero. Does this cure the problem? Work out the cost for even and odd $N$ before reading on.
+
+For even $N$ the tail weighs zero. For odd $N$ it weighs $-1$. The sum of absolute values is therefore $N$ or $N+1$. Even a tail of bounded weight cannot control the cost of the whole family.

@@ -4,6 +4,10 @@
 
 This chapter continues [Condensed Mathematics for the Perplexed](../CONDENSED_MATHEMATICS_FOR_THE_PERPLEXED.md). It explains the architecture of the protected CM5-R0 theorem, not every proof in its 327-module closure. The underlying theory is due to Clausen and Scholze; GCL's contribution is the formal reconstruction.
 
+**The question.** If two objects give the same answers to questions about maps, will they also give the same answers to questions about extensions? The first example explains why this deserves a proof.
+
+**The result.** For the particular map and targets in Section 2, the comparison is bijective in every shift. Lean checked that statement in the pinned integer model, using classical choice. The [evidence record](001-evidence.md) distinguishes the formal proof from the pending independent assessment of its correspondence with the source.
+
 ## 1. An extension is more than its endpoints
 
 Consider the exact sequence of abelian groups
@@ -14,6 +18,8 @@ $$
 $$
 
 The quotient records parity. Knowing the kernel and quotient does not tell us whether they assemble into a direct sum. Here they do not: any homomorphism from the order-two quotient to the middle group is zero, because the middle group has no nonzero element of order two. There is no splitting.
+
+Now keep both endpoints and replace the middle group with $\mathbb Z\oplus\mathbb Z/2\mathbb Z$. Include the first factor and project onto the second. The element $(0,\overline{1})$ has order two and maps to $\overline{1}$. Sending $\overline{1}$ to this element gives a section. We have changed exactly what the endpoints could not tell us.
 
 The group $\mathrm{Ext}^1(A,B)$ records extensions of $A$ by $B$; the zero class is a split extension. Higher Ext groups record higher obstructions. In a derived category $D$, with the usual cohomological convention,
 
@@ -26,7 +32,21 @@ $$
 
 Write $F_T$ for the free condensed group on a profinite space $T$, and $G_T$ for its genuine free solid counterpart. The solidification arrow is $\eta_T:F_T\to G_T$.
 
-For a genuine solid target $G_S$, ordinary solidity establishes a bijection by precomposition with $\eta_T$. The derived question asks the same thing after every shift. In positive Ext degrees it is enough to prove that both groups vanish; in degree zero the ordinary mapping property identifies the actual comparison. The other shifts vanish by the standard derived t-structure for degree-zero objects.
+Fix a second profinite space $S$. Regard the three groups as complexes concentrated in degree zero. The theorem says that for every integer $n$, precomposition gives a bijection
+
+$$
+\mathrm{Hom}_D(G_T[n],G_S)
+\longrightarrow
+\mathrm{Hom}_D(F_T[n],G_S),
+\qquad u\longmapsto u\circ\eta_T[n].
+$$
+
+Here $D$ is the ambient derived category of condensed abelian groups in the chosen universe. Read the arrow from left to right. We know how to map *out of measures* and restrict to the original generators. The theorem lets us recover the map uniquely from its restriction.
+
+- At $n=0$, CM4 gives the extension property.
+- At $n=-1$, both sides classify extensions. Unlike the parity example, every extension on either side splits. Proving this on just one side would leave the comparison unsettled.
+- At $n=-q$ with $q>1$, both positive Ext groups vanish by the arguments below.
+- At $n>0$, the usual t-structure gives vanishing because the objects started in degree zero.
 
 The result concerns maps into this target, not an assertion that $F_T$ and $G_T$ are isomorphic.
 
@@ -81,11 +101,11 @@ A natural finite-type resolution in every degree requires much more. GCL reconst
 
 The coherence step uses Schanuel comparison: for two projective presentations of $X$, with kernels $K,K'$ and projective terms $P,P'$, one has $K\oplus P'\cong K'\oplus P$. Thus the required finiteness properties survive changing the chosen cover. Recursively choosing a cover of each kernel produces a single infinite exact complex. Normalization, universe transport and all-module extension produce the exact universal package. The choices are classical, not a complexity-bounded algorithm.
 
-## 6. Convergence
+## 6. Why the comparison is bijective
 
 ![Conceptual proof architecture](../assets/dispatches/cm5-spine.svg)
 
-Both free-source and solid-source higher Ext vanish. Ordinary solidity gives the degree-zero map. Together these establish the canonical shifted comparison for all profinite sources and targets, without an assumed Breen–Deligne package.
+Both free-source and solid-source higher Ext vanish. Ordinary solidity gives the degree-zero map. Together these establish the canonical shifted comparison for the specified free and free solid objects attached to any profinite spaces, without an assumed Breen–Deligne package.
 
 ## 7. Try the mathematics
 
@@ -97,5 +117,9 @@ Both free-source and solid-source higher Ext vanish. Ordinary solidity gives the
 ## 8. Where the result stops
 
 The exact Lean theorem does not establish general derived solidity for arbitrary complexes, internal derived biduality, arbitrary-ring coefficients or Liquid Tensor completion. Concordance with the precise source criterion in Scholze's Proposition 5.7 remains under independent review.
+
+A [later proof of biduality](https://github.com/grandchallenge/MATH-PROGRAMME/blob/054a6fe7a4604f8d468cf9a3c82415505d487228/research/cmdg/CM5_R0_CANONICAL_DERIVED_BIDUALITY_047.md) treats specific objects. The [roadmap](../CM_ROADMAP.md) identifies the separate connective and unbounded questions.
+
+**Check the first shift.** Set $n=-1$ in Section 2. Write the two short exact sequences with kernel $G_S$ and respective quotients $G_T$ and $F_T$. Pull the first back along $\eta_T$. Check that a section of the first induces a section of the pullback. The converse for these objects uses the vanishing theorem.
 
 [Public story](001-derived-solidity.md) · [Exact evidence](001-evidence.md) · [Original CM4 introduction](../CONDENSED_MATHEMATICS_FOR_THE_PERPLEXED.md)
