@@ -27,10 +27,10 @@ hide:
 <div class="home-research-grid">
 <article class="home-research-card">
 <p class="home-kicker">25–29 December · Arithmetic geometry</p>
-<h3>Full Birch and Swinnerton-Dyer formula</h3>
+<h3><a href="oai26/synthetic_arithmetic_cohomology/">Full Birch and Swinnerton-Dyer formula</a></h3>
 <p class="home-research-status">88 of 88 external checks pass; nine challenges patched</p>
 <p>Eight manuscripts claim the central Taylor coefficient for all abelian varieties over number fields, developing synthetic arithmetic cohomology, periods, heights and regulators. Formal and manuscript correspondence remains separate.</p>
-<p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-2529-the-full-birch-and-swinnerton-dyer-formula">Read the analysis</a> · <a href="oai26/families/387/">Family 387</a></p>
+<p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-2529-the-full-birch-and-swinnerton-dyer-formula">Read the analysis</a> · <a href="oai26/synthetic_arithmetic_cohomology/">Illustrated exposition</a> · <a href="oai26/families/387/">Family 387</a></p>
 </article>
 <article class="home-research-card">
 <p class="home-kicker">27–29 December · Arithmetic and analysis</p>
