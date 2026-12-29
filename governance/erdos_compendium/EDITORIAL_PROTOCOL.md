@@ -159,6 +159,16 @@ expression against the published HTML, and verifies real MathJax-rendered
 nodes in Chromium. It uploads a bounded result with the protected source SHA,
 public HTML SHA, public URL, article identity and observed rendering count.
 
+The expected source projection uses the same pinned Markdown release as the
+actual site build and the exact MkDocs Markdown extension configuration
+(default table, fenced-code and table-of-contents extensions, plus configured
+admonition and generic Arithmatex). It must not use a different Markdown
+extension bundle: a legacy literal inequality or iterated-log notation can
+otherwise be interpreted as markup and give a false source mismatch. The
+exact protected manuscript hash, six-section prose comparison, mathematical
+expression comparison and actual rendered MathJax count remain mandatory,
+including genuine startup with a zero expression count on an Erdős article.
+
 If site deployment is stale, the accepted/draft state differs, prose or maths
 differs, or browser rendering fails, the job FAILS CLOSED. Retry only after
 protected source and public deployment agree. Do not promote an unverified
