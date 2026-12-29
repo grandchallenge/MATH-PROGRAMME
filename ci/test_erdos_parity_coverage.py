@@ -32,6 +32,13 @@ class CoverageTests(unittest.TestCase):
  def test_missing_mathjax_rejected(self):
   a=article(99);a['visible_math_count']=0
   with self.assertRaises(ValueError):apply_receipt(base(),report(a))
+ def test_zero_math_receipt_requires_actual_startup(self):
+  a=article(99);a['visible_math_count']=0;a['verified_math_expressions']=0
+  ledger=apply_receipt(base(),report(a));self.assertIn('99',ledger['covered'])
+  a['mathjax_startup_complete']=False
+  with self.assertRaises(ValueError):apply_receipt(base(),report(a))
+  a['mathjax_startup_complete']=True;a['visible_math_count']=1
+  with self.assertRaises(ValueError):apply_receipt(base(),report(a))
  def test_duplicate_article_rejected(self):
   with self.assertRaises(ValueError):apply_receipt(base(),report(article(99),article(99)))
  def test_mutated_coverage_refuses_silent_success(self):
