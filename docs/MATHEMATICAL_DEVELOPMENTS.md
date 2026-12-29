@@ -6,6 +6,8 @@
 
 ## December 25–29: the full Birch and Swinnerton-Dyer formula
 
+[**How much is left when the zeros cancel?**](oai26/synthetic_arithmetic_cohomology.md) Follow one rank-two curve from counting points to the proposed cohomological comparison in five illustrations.
+
 [Family 387](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/387/) publishes eight manuscripts, including four on synthetic arithmetic cohomology, a strong BSD formula for elliptic curves over the rationals, a general formula for abelian varieties over number fields, and an equivariant extension for Artin twists. The [pinned release](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/history.md#december-25-2026) claims both the order and the leading coefficient of the analytic function at its central point.
 
 **What is being compared?** An elliptic curve is a cubic curve with a group law on its rational points. Its rank counts the independent infinite-order generators. An L-function packages local arithmetic information from reductions at primes into an analytic function. BSD says that the order of its zero at the central point equals that rank. The strong formula additionally predicts the exact leading coefficient.
