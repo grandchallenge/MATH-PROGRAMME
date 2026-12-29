@@ -65,3 +65,4 @@ The illustrated web recreations are retained for provenance and rebuilding, not 
 - [Measure, Common Measure, and the Road to gcd (archived web edition)](../documentaries/euclid_book_vii_micro.md)
 
 - [From the geometry of information to the arithmetic of relations](../oai26/arithmetic_tensor_geometry.md) — source-pinned exposition and reproducible finite examples.
+- [How much is left when the zeros cancel?](../oai26/synthetic_arithmetic_cohomology.md) — synthetic arithmetic cohomology and the Birch–Swinnerton-Dyer formula through five illustrations.
