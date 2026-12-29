@@ -14,6 +14,18 @@ from erdos_compendium import GENERATED_CATALOGUE_HEADING, GENERATED_PV_HEADING
 HEADINGS=('The question in plain language','A small example','What is known',
           "GCL's current state",'What remains','Sources and claim boundaries')
 
+# MkDocs 1.6.1 supplies toc, tables and fenced_code by default; the
+# protected mkdocs.yml adds admonition and generic arithmatex. Do not use
+# the "extra" umbrella: its md_in_html extension can misparse raw
+# mathematical inequalities such as 1<C1<n_{i+1}/n_i<C2 as HTML and
+# reorder authored prose. The comparison remains exact to the deployed
+# renderer, including all authored sections and TeX.
+def _source_markdown(source: str) -> str:
+    return markdown.markdown(
+        source, extensions=['toc','tables','fenced_code','admonition','pymdownx.arithmatex'],
+        extension_configs={'pymdownx.arithmatex': {'generic': True}},
+    )
+
 def _fail(msg): raise ValueError('ACCEPTED_PUBLICATION_PARITY_'+msg)
 def _math(tex):
     tex=tex.strip()
@@ -48,7 +60,7 @@ def _sections(soup, *, allow_generated=False, expected_addendum=''):
     headings=soup.find_all('h2')
     if expected_addendum:
         if not allow_generated:_fail('ADDENDUM_AUTHORITY')
-        expected=BeautifulSoup(markdown.markdown(expected_addendum,extensions=['pymdownx.arithmatex','extra']),'html.parser')
+        expected=BeautifulSoup(_source_markdown(expected_addendum),'html.parser')
         expected_headings=expected.find_all('h2')
         if (len(expected_headings)!=1 or expected_headings[0].get_text(' ',strip=True)!=EVIDENCE_ADDENDUM_HEADING
                 or not headings or headings[0].get_text(' ',strip=True)!=EVIDENCE_ADDENDUM_HEADING):
@@ -118,7 +130,7 @@ def compare_accepted_article(*,problem_id:int,source:str,admission:dict,
     if ('Reviewed explanatory article — evidence qualified' not in status
             or 'UNACCEPTED DRAFT' in status
             or 'NOT received separate GCL editorial acceptance' in status):_fail('ACCEPTED_STATUS')
-    expected_html=markdown.markdown(source,extensions=['pymdownx.arithmatex','extra'])
+    expected_html=_source_markdown(source)
     expected_sections,expected_math=_sections(BeautifulSoup(expected_html,'html.parser'))
     # The generator places the dated addendum before the manuscript, including
     # any source-bound introductory paragraphs before its first authored H2.

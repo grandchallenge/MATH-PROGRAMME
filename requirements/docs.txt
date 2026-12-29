@@ -1,4 +1,6 @@
 mkdocs==1.6.1
 mkdocs-material==9.7.7
+# Keep source projection and the published renderer on the same Markdown release.
+Markdown==3.11.5
 pymdown-extensions==11.0.1
 PyYAML==6.0.3

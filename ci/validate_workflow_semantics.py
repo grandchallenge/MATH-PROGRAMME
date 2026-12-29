@@ -25,6 +25,7 @@ POLICY_REQUIREMENTS = ("jsonschema==4.26.0", "PyYAML==6.0.3")
 DOCS_REQUIREMENTS = (
     "mkdocs==1.6.1",
     "mkdocs-material==9.7.7",
+    "Markdown==3.11.5",
     "pymdown-extensions==11.0.1",
     "PyYAML==6.0.3",
 )

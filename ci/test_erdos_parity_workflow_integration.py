@@ -83,4 +83,10 @@ for (const [pathname,hasMath,alreadyLoaded,expected] of [
 """
   result=subprocess.run(['node','-e',script,str(loader)],capture_output=True,text=True)
   self.assertEqual(result.returncode,0,result.stderr)
+ def test_site_and_readback_markdown_pins_match(self):
+  docs=(ROOT/'requirements/docs.txt').read_text().splitlines()
+  readback=(ROOT/'requirements/compendium_public_html.txt').read_text().splitlines()
+  pins=lambda lines: [line for line in lines if line.startswith('Markdown==')]
+  self.assertEqual(len(pins(docs)),1)
+  self.assertEqual(pins(docs),pins(readback))
 if __name__=='__main__':unittest.main()
