@@ -100,6 +100,20 @@ class AcceptedParityTests(unittest.TestCase):
         self.reject(html=page(source=addendum+'\n\n'+addendum+'\n\n'+SOURCE),expected_addendum=addendum)
         self.reject(html=page(source='## Arbitrary prefix\n\nText.\n\n'+SOURCE),expected_addendum=addendum)
         self.reject(html=page(source=addendum+'\n\n![new](https://example.com/img.png)\n\n'+SOURCE),expected_addendum=addendum)
+    def test_dated_addendum_with_exact_authored_preamble(self):
+        addendum='## Evidence update — 24 November 2026\n\n**Title**\n\nDated source evidence.\n\n[Protected evidence](https://github.com/grandchallenge/MATH-PROGRAMME/blob/abc/evidence.json)'
+        prefix='**Documentary explanation.** Admission is not mathematical certification.\n\n[Original source](https://example.org/pinned)\n\n'
+        source=prefix+SOURCE
+        admission={'source_sha256':hashlib.sha256(source.encode()).hexdigest()}
+        actual=page(source=addendum+'\n\n'+source)
+        opts=dict(source=source,admission=admission,expected_addendum=addendum)
+        self.assertEqual(self.run_case(html=actual,**opts)['verified_math_expressions'],6)
+        self.reject(html=page(source=addendum+'\n\n'+SOURCE),**opts)
+        self.reject(html=actual.replace(b'Admission is not',b'Admission is'),**opts)
+        self.reject(html=actual.replace(b'example.org/pinned',b'example.org/changed'),**opts)
+        self.reject(html=actual.replace(b'abc/evidence.json',b'def/evidence.json'),**opts)
+        self.reject(html=page(source=addendum+'\n\n'+prefix+'Injected assertion.\n\n'+SOURCE),**opts)
+        self.reject(html=page(source=addendum+'\n\n'+prefix+'$$x=2$$\n\n'+SOURCE),**opts)
     def test_broken_url(self):self.reject(public_url='https://invalid.example/99')
     def test_no_page(self):self.reject(html=b'404')
 
