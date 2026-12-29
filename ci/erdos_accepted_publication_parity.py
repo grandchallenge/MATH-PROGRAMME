@@ -120,7 +120,17 @@ def compare_accepted_article(*,problem_id:int,source:str,admission:dict,
             or 'NOT received separate GCL editorial acceptance' in status):_fail('ACCEPTED_STATUS')
     expected_html=markdown.markdown(source,extensions=['pymdownx.arithmatex','extra'])
     expected_sections,expected_math=_sections(BeautifulSoup(expected_html,'html.parser'))
-    rendered_sections,rendered_math=_sections(main, allow_generated=True, expected_addendum=expected_addendum)
+    # The generator places the dated addendum before the manuscript, including
+    # any source-bound introductory paragraphs before its first authored H2.
+    # Verify those paragraphs together with the addendum rather than mistaking
+    # them for unauthorized evidence. The combined signature remains exact;
+    # unexpected blocks, changed text/links, and math in this prefix fail closed.
+    combined_addendum=expected_addendum
+    if expected_addendum:
+        authored_prefix=re.split(r'(?m)^## ',source,maxsplit=1)[0]
+        if authored_prefix.strip():
+            combined_addendum=expected_addendum.rstrip()+'\n\n'+authored_prefix
+    rendered_sections,rendered_math=_sections(main, allow_generated=True, expected_addendum=combined_addendum)
     if expected_sections!=rendered_sections:_fail('SUBSTANTIVE_TEXT_CHANGED')
     if expected_math!=rendered_math:_fail('MATH_CHANGED_OR_NOT_RENDERED')
     return {'record_type':'ERDOS_ACCEPTED_PUBLICATION_SOURCE_PARITY/1',
