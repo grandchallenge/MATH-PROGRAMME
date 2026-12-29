@@ -20,10 +20,10 @@ class DocumentaryCatalogueTest(unittest.TestCase):
 
     def test_exact_source_coverage_and_noncontiguous_ids(self):
         f = self.catalogue["families"]
-        self.assertEqual(len(f), 379)
-        self.assertEqual(sum(len(x["manuscripts"]) for x in f), 748)
+        self.assertEqual(len(f), 382)
+        self.assertEqual(sum(len(x["manuscripts"]) for x in f), 764)
         new = [m for row in f for m in row["manuscripts"] if m.get("source_revision") == c.LATEST_PIN]
-        self.assertEqual(len(new), 12)
+        self.assertEqual(len(new), 16)
         for m in new:
             self.assertRegex(m["sha256"], r"^[0-9a-f]{64}$")
             self.assertGreater(m["bytes"], 0)
@@ -33,22 +33,29 @@ class DocumentaryCatalogueTest(unittest.TestCase):
         self.assertIn("VP-and-VNP-are-different-November-23", history[0]["pdf_path"])
         ids = {x["family_id"] for x in f}
         self.assertEqual(f[0]["family_id"], "001")
-        self.assertEqual(f[-1]["family_id"], "384")
-        self.assertEqual({f"{n:03d}" for n in range(1, 385)} - ids,
+        self.assertEqual(f[-1]["family_id"], "387")
+        self.assertEqual({f"{n:03d}" for n in range(1, 388)} - ids,
                          {"045", "061", "070", "123", "163"})
 
     def test_december_release_identity_and_prior_pins(self):
         families = self.catalogue["families"]
-        self.assertEqual([len(f["manuscripts"]) for f in families[-3:]], [8, 3, 1])
+        self.assertEqual([len(f["manuscripts"]) for f in families[-6:]], [8, 3, 1, 4, 4, 8])
         self.assertEqual(sum(m.get("source_revision") == c.DECEMBER_04_PIN
                              for f in families for m in f["manuscripts"]), 6)
         delta = json.loads((ROOT / "governance/oai26_documentary/DECEMBER_12_SOURCE_DELTA.json").read_text())
         self.assertEqual(delta["previous_revision"], c.DECEMBER_04_PIN)
-        self.assertEqual(delta["new_revision"], c.LATEST_PIN)
+        self.assertEqual(delta["new_revision"], c.DECEMBER_12_PIN)
         self.assertEqual(delta["pdf_delta"], {"added": 12, "changed": 0, "removed": 0})
         self.assertEqual(len(delta["auxiliary_pdf_additions"]), 9)
-        self.assertEqual(delta["added_manuscripts"], [m for f in families[-3:] for m in f["manuscripts"]])
+        self.assertEqual(delta["added_manuscripts"], [m for f in families[-6:-3] for m in f["manuscripts"]])
         self.assertEqual(delta["current_index"]["pdf_paths"], 748)
+        late = json.loads((ROOT / "governance/oai26_documentary/DECEMBER_27_SOURCE_DELTA.json").read_text())
+        self.assertEqual(late["previous_revision"], c.DECEMBER_12_PIN)
+        self.assertEqual(late["new_revision"], c.LATEST_PIN)
+        self.assertEqual(late["pdf_delta"], {"added": 16, "changed": 0, "removed": 0})
+        self.assertEqual(late["auxiliary_pdf_additions"], [])
+        self.assertEqual(late["added_manuscripts"], [m for f in families[-3:] for m in f["manuscripts"]])
+        self.assertEqual(late["current_index"]["pdf_paths"], 764)
 
     def test_source_lock_stale_rejected(self):
         j = copy.deepcopy(self.catalogue)
@@ -126,18 +133,18 @@ class DocumentaryCatalogueTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "oai26"
             stats = c.build(output_dir=out)
-            self.assertEqual(stats, dict(families=379, manuscript_paths=748,
+            self.assertEqual(stats, dict(families=382, manuscript_paths=764,
                                          editorial_drafts=53, editorially_admitted=40,
-                                         reference_only=286, generated_pages=380))
-            self.assertEqual(len(list((out / "families").glob("*.md"))), 379)
+                                         reference_only=289, generated_pages=383))
+            self.assertEqual(len(list((out / "families").glob("*.md"))), 382)
             self.assertTrue((out / "families/377.md").exists())
             new_page = (out / "families/381.md").read_text()
             self.assertIn("REFERENCE_ONLY", new_page)
             self.assertIn("NO_CERTIFICATION", new_page)
             self.assertIn(c.DECEMBER_04_PIN, new_page)
-            for n in ("382", "383", "384"):
+            for n in ("382", "383", "384", "385", "386", "387"):
                 added = (out / "families" / (n + ".md")).read_text()
-                self.assertIn(c.LATEST_PIN, added)
+                self.assertIn(c.DECEMBER_12_PIN if int(n) <= 384 else c.LATEST_PIN, added)
                 self.assertIn("REFERENCE_ONLY", added)
                 self.assertIn("NO_CERTIFICATION", added)
             admitted_page = (out / "families/001.md").read_text(encoding="utf-8")

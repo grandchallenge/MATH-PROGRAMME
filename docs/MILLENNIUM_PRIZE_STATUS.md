@@ -1,8 +1,8 @@
-# Millennium Prize Problems: Status in November 2026
+# Millennium Prize Problems: Status in December 2026
 
-<p class="page-deck">Where the seven famous problems stand, including the September Navier–Stokes announcement and November Riemann Hypothesis verification. Last checked against primary sources: 26 November 2026.</p>
+<p class="page-deck">Where the seven famous problems stand, including the September Navier–Stokes announcement November Riemann Hypothesis verification, and December Birch–Swinnerton-Dyer developments. Last checked against primary sources: 29 December 2026.</p>
 
-In 2000, the Clay Mathematics Institute (CMI) named seven mathematical problems, each carrying a one million US dollars prize. One, the **Poincaré conjecture**, is officially solved. Clay now lists Navier–Stokes and the Riemann Hypothesis as **Active**, rather than Solved. Four problems remain listed as Unsolved.
+In 2000, the Clay Mathematics Institute (CMI) named seven mathematical problems, each carrying a one million US dollars prize. One, the **Poincaré conjecture**, is officially solved. Clay now lists Navier–Stokes, the Riemann Hypothesis and Birch–Swinnerton-Dyer as **Active**, rather than Solved. Three problems remain listed as Unsolved.
 
 These are **Clay's problem statuses**, not assessments of who deserves prize credit, and not labels for GCL's separate research projects.
 
@@ -14,7 +14,7 @@ These are **Clay's problem statuses**, not assessments of who deserves prize cre
 | **Poincaré conjecture** | **Solved** | Grigori Perelman's work in 2002–03 established the theorem; Clay awarded its prize in 2010. GCL's material is a reconstruction of that known proof, not a new solution. | [Poincaré archive](domains/poincare_reconstruction.md) |
 | **Riemann Hypothesis** | **Active** | On **20 November 2026**, Levent Alpöge released a Lean proof. The [21 November joint Lean FRO/Mathlib statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) reports independent comparison to the vetted Mathlib statement, reproducible compilation and multiple proof-checker acceptance. Clay's classification and prize disposition remain separate. | [Riemann research](domains/riemann_hypothesis.md) · [GCL arithmetic reconstruction](domains/rh_a26_audit_explained.md) |
 | **Hodge conjecture** | **Unsolved** | The **6 October** collection includes a manuscript claiming the rational Hodge conjecture for **complex abelian varieties with complex multiplication**. This is a special family, not the full conjecture for every smooth projective complex variety; the manuscript must be assessed on its actual hypotheses and supporting proof. | [Hodge research](domains/hodge.md) |
-| **Birch–Swinnerton-Dyer conjecture** | **Unsolved** | Many important special-case and conditional results are known; no general proof is recognized by Clay. | [Elliptic curves](domains/birch_swinnerton_dyer.md) |
+| **Birch–Swinnerton-Dyer conjecture** | **Active** | The 19 December rank release and 25 December full formula release have substantial external formal evidence. Clay’s 23 December statement acknowledges the former; mathematical understanding, semantic comparison and prize disposition remain separate. | [Elliptic curves](domains/birch_swinnerton_dyer.md) |
 | **Yang–Mills existence and mass gap** | **Unsolved** | Work on restricted settings and continuum constructions does not yet establish both parts of the complete four-dimensional problem. | [Yang–Mills research](domains/yang_mills.md) |
 | **P versus NP** | **Unsolved** | Advances in computational complexity and related conjectures do not settle the full equality-or-separation question. | [Complexity research](domains/p_vs_np.md) |
 
@@ -38,6 +38,12 @@ The [joint Lean FRO and Mathlib Initiative statement](https://leanprover-communi
 
 GCL's separate [arithmetic reconstruction](domains/rh_a26_audit_explained.md) studies the proof's human-readable mathematical mechanisms. Its open internal obligations do not negate the external verification. No GCL certification is implied.
 
+## The December Birch and Swinnerton-Dyer developments
+
+The [19 December source release](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/history.md#december-19-2026) claims the rank equality for all elliptic curves over the rationals. The [25 December release](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/history.md#december-25-2026) claims the strong formula for all abelian varieties over number fields. Sutherland reports [48 of 48 checks](https://math.mit.edu/~drew/openai-bsd/) for the first release and [88 of 88 checks](https://math.mit.edu/~drew/full-bsd/) for the second (nine of eleven challenges use author-supplied patches). These reports check specified formal declarations, not paper-wide mathematical correspondence.
+
+Clay’s [23 December statement](https://www.claymath.org/news/millennium-prize-problems-update-2/) addresses the 19 December release and emphasizes rigorous mathematical understanding as part of evaluation. The [current official list](https://www.claymath.org/millennium-problems/) now places BSD among Active problems. This does not imply that the prize has been awarded, or that GCL's separate BSD investigation has closed. See the [mathematical development dossier](MATHEMATICAL_DEVELOPMENTS.md).
+
 ## Historical October results for Hodge and Riemann
 
 On [6 October 2026](https://openai.com/index/sharing-ai-progress-in-mathematics/), OpenAI published a large collection of mathematics manuscripts, with formal Lean proofs for some results but not all. The [public repository](https://github.com/openai/math) itself cautions that some unformalized results may require corrections.
@@ -55,4 +61,4 @@ A mathematical **claim**, a machine-checked **formal statement**, an independent
 
 For example, a complete and accepted proof of a restricted case of Hodge might be a substantial advance without solving the general conjecture. Similarly, a computer verification of a zero-free region beyond 7/8 is not proof of the critical-line requirement of the Riemann Hypothesis.
 
-The status table is dated **26 November 2026**. It is not a live feed; the [Clay Mathematics Institute](https://www.claymath.org/Millennium%20Problems/) remains authoritative for its own classifications. GCL's domain records separately govern what GCL has actually proved, checked or left unresolved.
+The status table is dated **29 December 2026**. It is not a live feed; the [Clay Mathematics Institute](https://www.claymath.org/Millennium%20Problems/) remains authoritative for its own classifications. GCL's domain records separately govern what GCL has actually proved, checked or left unresolved.
