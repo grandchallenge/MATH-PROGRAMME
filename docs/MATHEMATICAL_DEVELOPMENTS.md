@@ -35,6 +35,20 @@ As of 29 December, 06:34 UTC, Sutherland reports four of eight checks passing, t
 
 [The 24 December verification report](https://math.mit.edu/~drew/openai-bsd/) records 48 of 48 checks passing across six challenges, five supplied and one extracted by the verifier. The formal Tate-divisor targets cover smooth projective schemes of dimension at most two over finite fields; the publisher's wider manuscript claims are not thereby independently compared in full. [Clay's 23 December statement](https://www.claymath.org/news/millennium-prize-problems-update-2/) acknowledges the significance of the 19 December development and emphasizes mathematical understanding and evaluation.
 
+## December 18: Cogentic, learning and combinatorial structure
+
+[Google Research’s 18 December account](https://research.google/blog/mathematical-proof-discovery-with-gemini/) brings together mathematical results attributed to Cogentic and its collaborators. Some were released earlier, including the factoring, log-rank and class-group papers discussed below. The broader account also identifies advances in learning theory, game theory and combinatorics.
+
+| Reported result | Mathematical significance |
+| --- | --- |
+| Sample compression for VC classes | A near-quadratic bound in the VC dimension, rather than an exponential bound, would provide a polynomial-size description of the information necessary to reconstruct a consistent predictor. It does not establish the sharper linear conjecture. |
+| Erdős–Hajnal for forbidden induced paths | A polynomial-sized clique or independent set when a fixed induced path is excluded; Google credits Tung H. Nguyen’s parallel prior result and describes independent rediscovery and additional graph families. |
+| Edge reconstruction | A sufficiently dense graph is determined by its edge-deleted cards; the reported linear edge-count threshold does not settle the unrestricted reconstruction conjecture. |
+| Approximate Nash equilibrium | A polynomial-time approximation guarantee of one fifth for normalized bimatrix games. This is an approximation statement, not efficient computation of an exact equilibrium. |
+| Fictitious play | A convergence-rate obstruction that worsens with game size, with separately credited concurrent work. |
+
+The provider reports human expert verification or formal Lean checks for its results. This summary does not identify each proof with a specific external replay or establish a GCL verdict. Read the [source paper collection](https://github.com/google-research/google-research/tree/master/cogentic_research_papers) and the announcement’s individual citations. For GCL, sample compression is especially relevant to the question of which information is sufficient for reconstruction. The combinatorial structure, representation of information, and meaning of a compression guarantee must be kept distinct from general-purpose computational capacity.
+
 ## December 14–15: arithmetic tensor geometry and perfect powers
 
 [Family 385](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/385/) develops four manuscripts on Beal's conjecture, powerful progressions, simultaneous adelic comparison and absolute spectral height inequalities. A powerful integer is one in which every prime divisor occurs at least twice. For example 8 and 9 are powerful; 10 is not. The claimed result rules out three powerful integers in arithmetic progression with step one or two.

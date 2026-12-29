@@ -47,6 +47,13 @@ hide:
 <p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-19-rank-tateshafarevich-finiteness-and-function-fields">Read the analysis</a> · <a href="oai26/families/386/">Family 386</a></p>
 </article>
 <article class="home-research-card">
+<p class="home-kicker">18 December · Learning and combinatorics</p>
+<h3>Cogentic: compression, reconstruction and games</h3>
+<p class="home-research-status">Provider results; independent GCL replay not established</p>
+<p>Google’s synthesis includes polynomial VC sample compression, graph edge reconstruction and a one-fifth approximate Nash equilibrium guarantee, with source-specific attribution.</p>
+<p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-18-cogentic-learning-and-combinatorial-structure">Read the analysis</a> · <a href="https://research.google/blog/mathematical-proof-discovery-with-gemini/">Source announcement</a></p>
+</article>
+<article class="home-research-card">
 <p class="home-kicker">14–15 December · Diophantine equations</p>
 <h3>Beal’s conjecture and powerful progressions</h3>
 <p class="home-research-status">Beal and Fermat formal challenges pass</p>
