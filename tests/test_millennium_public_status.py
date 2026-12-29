@@ -9,7 +9,7 @@ DOMAINS = {
     "poincare_reconstruction": "Solved",
     "riemann_hypothesis": "Active",
     "hodge": "Unsolved",
-    "birch_swinnerton_dyer": "Unsolved",
+    "birch_swinnerton_dyer": "Active",
     "p_vs_np": "Unsolved",
     "yang_mills": "Unsolved",
 }
@@ -18,7 +18,7 @@ DOMAINS = {
 class MillenniumPublicStatusTests(unittest.TestCase):
     def test_all_seven_have_attributed_dated_classifications(self):
         page = (DOCS / "MILLENNIUM_PRIZE_STATUS.md").read_text()
-        self.assertIn("Last checked against primary sources: 26 November 2026", page)
+        self.assertIn("Last checked against primary sources: 29 December 2026", page)
         for name, status in DOMAINS.items():
             with self.subTest(domain=name):
                 self.assertIn(f"(domains/{name}.md)", page)

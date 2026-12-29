@@ -1,6 +1,6 @@
 # Domain 04 · Birch–Swinnerton-Dyer
 
-**Millennium status, 20 October 2026:** Clay still lists the general Birch–Swinnerton-Dyer conjecture as **Unsolved**. Verified special cases, conditional arguments and GCL’s bounded research do not establish its universal claim. [Full comparison](../MILLENNIUM_PRIZE_STATUS.md).
+**Millennium status, 29 December 2026:** Clay lists Birch–Swinnerton-Dyer as **Active**, not Solved. The December rank and full-formula releases have external formal verification reports; manuscript semantics, mathematical understanding and prize disposition remain separate. GCL’s own bounded research is unchanged by these external reports. [Full comparison](../MILLENNIUM_PRIZE_STATUS.md).
 
 ## The question in everyday language
 

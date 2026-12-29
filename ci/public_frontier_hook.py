@@ -91,7 +91,7 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
     if page.file.src_uri == "index.md":
         if markdown.count(DATE) != 1:
             raise ValueError("frontier date marker missing or repeated")
-        markdown = markdown.replace(DATE, "Editorial review · " + data["reviewed"])
+        markdown = markdown.replace(DATE, "GCL research reviewed · " + data["reviewed"])
         # Only three editorially selected GCL developments on the homepage.
         rows = {row["id"]: row for row in data["campaigns"]}
         data = {**data, "campaigns": [rows[cid] for cid in FEATURED_IDS]}

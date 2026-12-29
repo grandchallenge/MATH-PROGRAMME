@@ -2,7 +2,46 @@
 
 <p class="page-deck">An account of consequential mathematical results, the ideas connecting them, and the distinction between a released proof, a checked formal theorem and an independently understood argument.</p>
 
-**Editorial review:** 14 December 2026. Original observation: 26 November; December supplements: 11 and 14 December. This is a source-linked editorial synthesis, not independent certification of the releases.
+**Editorial review:** 29 December 2026. Original observation: 26 November; December supplements: 11, 14 and 29 December. This is a source-linked editorial synthesis, not independent certification of the releases.
+
+## December 25–29: the full Birch and Swinnerton-Dyer formula
+
+[Family 387](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/387/) publishes eight manuscripts, including four on synthetic arithmetic cohomology, a strong BSD formula for elliptic curves over the rationals, a general formula for abelian varieties over number fields, and an equivariant extension for Artin twists. The [pinned release](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/history.md#december-25-2026) claims both the order and the leading coefficient of the analytic function at its central point.
+
+**What is being compared?** An elliptic curve is a cubic curve with a group law on its rational points. Its rank counts the independent infinite-order generators. An L-function packages local arithmetic information from reductions at primes into an analytic function. BSD says that the order of its zero at the central point equals that rank. The strong formula additionally predicts the exact leading coefficient.
+
+| Arithmetic side | Analytic side |
+| --- | --- |
+| Rank zero: no independent infinite-order generator | Nonzero central value |
+| Rank one: one independent infinite-order generator | Simple central zero |
+| Rank two: two independent infinite-order generators | Double central zero |
+| Regulator, periods, local factors, torsion and Tate–Shafarevich group | Leading coefficient in the central Taylor expansion |
+
+The first three rows illustrate the proposed rank equality, not computations on particular curves. The fourth explains why the strong formula is more demanding: knowing that a zero is simple, for example, does not determine its slope. The release proposes to construct an arithmetic volume using synthetic cohomology, periods, heights and an integral Selmer complex; comparison with the Euler product determines its absolute value, and control of Frobenius trace cancellation addresses its sign. The underlying comparisons and integral normalizations, rather than the analogy with a volume alone, are the substantive mathematical work.
+
+[Andrew Sutherland’s 29 December report](https://math.mit.edu/~drew/full-bsd/) records all 88 checks passing across eleven challenges. Two challenges were checked on the published commit; nine, including the full number-field BSD and strong elliptic-curve statements, were checked with two author-supplied patches applied after the original exports exceeded memory limits. The targets also include Sato–Tate equidistribution, connected monodromy independence, equivariant rank, and a specified Kato main conjecture away from primes containing 2. The precise statement and definition correspondence with each manuscript is a distinct obligation; the report does not establish it.
+
+For GCL, this is an external mathematical development, not a promotion of our [BSD research](domains/birch_swinnerton_dyer.md). The proposed cohomological construction and volume comparison deserve careful study, including the arithmetic consequences of integral normalization and local-to-global compatibility. See [Clay's current classification](MILLENNIUM_PRIZE_STATUS.md).
+
+## December 27–29: Langlands reciprocity and related results
+
+An independent [verification report](https://math.mit.edu/~drew/gln/) on the library [constantterm/gln](https://github.com/constantterm/gln) describes a broad collection of formal statements on reciprocity for general linear groups, functoriality, automorphic and Galois representations, generalized Riemann hypotheses and related geometric questions. Reciprocity provides a proposed dictionary between arithmetic symmetries and analytic objects; an assertion of that dictionary must specify the objects on each side and the exact correspondence.
+
+As of 29 December, 06:34 UTC, Sutherland reports four of eight checks passing, two running and two without a verdict because a checker could not handle the export's size. Nothing has been rejected in that report, but completion is not established. The author-defined challenge introduces extensive definitions above Mathlib, and the adequacy of those definitions for the standard mathematical conjectures is a separate semantic question. Do not infer a completed general Langlands theorem from the partial verification.
+
+## December 19: rank, Tate–Shafarevich finiteness and function fields
+
+[Family 386](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/386/) claims the rank equality for all elliptic curves over the rationals, RH for their L-functions and symmetric powers, finiteness of Tate–Shafarevich groups for all abelian varieties over number fields, and the Tate conjecture for divisors in positive characteristic. Over global function fields it claims the full BSD formula. Rank alone did not determine the general leading coefficient over number fields; the 25 December release addresses that further question. The [publisher’s 25 December correction](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/history.md#december-25-2026) changes a generator count in the finiteness argument, without changing its stated theorem.
+
+[The 24 December verification report](https://math.mit.edu/~drew/openai-bsd/) records 48 of 48 checks passing across six challenges, five supplied and one extracted by the verifier. The formal Tate-divisor targets cover smooth projective schemes of dimension at most two over finite fields; the publisher's wider manuscript claims are not thereby independently compared in full. [Clay's 23 December statement](https://www.claymath.org/news/millennium-prize-problems-update-2/) acknowledges the significance of the 19 December development and emphasizes mathematical understanding and evaluation.
+
+## December 14–15: arithmetic tensor geometry and perfect powers
+
+[Family 385](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/385/) develops four manuscripts on Beal's conjecture, powerful progressions, simultaneous adelic comparison and absolute spectral height inequalities. A powerful integer is one in which every prime divisor occurs at least twice. For example 8 and 9 are powerful; 10 is not. The claimed result rules out three powerful integers in arithmetic progression with step one or two.
+
+Beal's conjecture says that if positive integer powers satisfy an additive relation with every exponent at least three, their bases share a prime factor. Setting the three exponents equal and reducing to coprime bases would imply Fermat's Last Theorem. [The 15 December verification report](https://math.mit.edu/~drew/beal/) records all checks passing for both named challenges; the formal Beal proof differs from the accompanying paper's argument. The height and powerful-progression claims are not individually established by those two checks.
+
+For GCL's interests, the [pinned collection](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/history.md#december-14-2026) is a second example of the move from geometric cost comparisons to arithmetic results. Read the [illustrated tensor geometry exposition](oai26/arithmetic_tensor_geometry.md) alongside the new comparison and height manuscripts. The full transfer mechanism still requires mathematical exposition and semantic comparison.
 
 ## December 12: arithmetic tensor geometry and transcendence
 
@@ -12,7 +51,7 @@ OpenAI released [twelve manuscripts in three families](https://github.com/openai
 
 Schanuel's conjecture asks whether rationally independent complex numbers and their exponentials together contain at least as many algebraically independent quantities as there are inputs. For example, the claimed result implies the algebraic independence of the circle constant and the base of the natural logarithm. The odd-zeta manuscript claims algebraic independence of the circle constant together with all positive odd zeta values beyond one. This would be a much stronger conclusion than irrationality of zeta at three.
 
-[MIT's complex-transcendence checks](https://math.mit.edu/~drew/schanuel/) report all nine listed challenges passing the listed statement and proof checks; a whole-closure fresh Lean replay is still marked running on the 12 December report. The [p-adic and zeta report](https://math.mit.edu/~drew/leopoldt/) likewise lists eight challenges passing, including the named zeta-value and p-adic targets, while full fresh replays are still marked running. These reports bind to the publisher's challenge declarations, not every assertion in the eight manuscripts. In particular, the full arithmetic tensor comparison and Mumford–Tate manuscript semantics are not inferred from these passes.
+[MIT's complex-transcendence checks](https://math.mit.edu/~drew/schanuel/) (19 December) report every challenge passing; one supplementary whole-build Lean kernel replay exhausted memory, while the corresponding lean4lean replay passed. The [p-adic and zeta report](https://math.mit.edu/~drew/leopoldt/) (14 December) reports all checks passing. These reports bind to the publisher's challenge declarations, not every assertion in the eight manuscripts. The full arithmetic tensor comparison and Mumford–Tate manuscript semantics are not inferred from these passes.
 
 For GCL, the key scientific question is what is gained by imposing arithmetic compatibility jointly across embeddings and places. Our [Structural Capacity Calculus](scc.md), [geometry of information](oai26/geometry_of_information.md) and [odd zeta programme](campaigns/OZ_001_STATUS.md) can examine this proposed mechanism without assuming that the proof of transcendence or a Boolean complexity transfer follows from an analogy.
 
@@ -22,13 +61,15 @@ On 7 December Levent Alpöge announced results obtained with a colleague and Cla
 
 The three OpenAI papers in [Family 383](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/383/) claim explicit abc bounds, effective truncated Vojta inequalities for bounded-degree points with consequences for strong Bombieri–Lang, and effective Zilber–Pink in mixed Shimura varieties. The radical in abc counts each prime factor once, whereas the integer itself counts multiplicities. The claimed inequalities limit how far those two kinds of arithmetic information can diverge in a coprime additive triple. The wider results address the distribution of rational points and exceptional subvarieties.
 
-| External check | Reported result |
+| External check (revised source commit d8a83e95f278) | Reported result |
 | --- | --- |
-| [abc](https://math.mit.edu/~drew/abc/) | Three of four challenges pass all checks; MinimalFourTermException fails two Comparator variants, with other checks passing. |
-| [Vojta](https://math.mit.edu/~drew/vojta/) | All three challenges fail the v4.36 Comparator; eight other listed checks pass for each. |
-| [Zilber–Pink](https://math.mit.edu/~drew/zilber-pink/) | One challenge fails Comparator, five listed checks pass, three did not complete as of 13 December. |
+| [abc](https://math.mit.edu/~drew/abc/) | All four challenges pass (15 December). |
+| [Vojta](https://math.mit.edu/~drew/vojta/) | All three challenges pass (15 December). |
+| [Zilber–Pink](https://math.mit.edu/~drew/zilber-pink/) | Challenge passes all checks (19 December); supplementary single-process Lean replay interrupted, lean4lean replay passes. |
 
-The reported mismatch concerns different proof terms for generated auxiliary propositions with matching statements. That diagnosis is not a completed repair or proof of full equivalence; neither a blanket PASS nor a mathematical refutation is justified. These are external observations, not GCL replay receipts.
+The earlier December 12–13 comparator discrepancies and incomplete runs are historical, not current verdicts. The revised checks are on the identified source commit; neither blanket manuscript equivalence nor GCL replay is implied.
+
+Separately, [Sutherland’s 16 December report](https://math.mit.edu/~drew/alpoge-anon-claude/) records verification of all 41 Alpöge–Anonymous–Claude published statements in the readable edition, including 448 proof-file checks and 50 whole-closure replays. [Sernau’s shorter reconstruction](https://math.mit.edu/~drew/abc-lean/) is reported to pass every check of 287 author-defined statements, with Lean bridges to 40 AAC statements; standard-definition correspondence remains separate.
 
 ## December 12: the extended Riemann hypothesis
 
@@ -48,7 +89,7 @@ The [upstream release](https://github.com/openai/math/tree/231fff3d84657fd4e3628
 
 ## December 2: invariant subspaces and class groups
 
-[Anthropic's Hilbert-space release](https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces) gives a paper and Lean development for a bounded operator on complex square-summable sequences with no nontrivial closed invariant subspace. This is a counterexample claim to the Hilbert-space invariant subspace problem, not merely a finite-dimensional construction. The exact statement and proof dependencies remain separate from publisher attribution; no GCL acceptance is claimed.
+[Anthropic's Hilbert-space release](https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces) gives a paper and Lean development for a bounded operator on complex square-summable sequences with no nontrivial closed invariant subspace. This is a counterexample claim to the Hilbert-space invariant subspace problem, not merely a finite-dimensional construction. [Terence Tao’s 15 December motivated exposition](https://terrytao.wordpress.com/2026/12/) reconstructs the argument as a sequence of choices, beginning with finite-dimensional shifts and moving toward an infinite-dimensional counterexample. It is valuable because it explains why the proof takes its particular route, rather than simply compressing the proof. No GCL acceptance is claimed.
 
 [Cogentic's December 2 listing](https://github.com/google-research/google-research/tree/master/cogentic_research_papers) adds manuscripts on average 5-torsion in imaginary quadratic class groups and bounded second moments of 3-torsion in quadratic class groups. These concern the statistical structure of arithmetic ideal classes. The source claims are not new GCL replay or certification.
 

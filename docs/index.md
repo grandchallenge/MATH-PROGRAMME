@@ -15,6 +15,7 @@ hide:
       <a class="home-action" href="CURRENT_WORK/">Explore current research</a>
       <a class="home-action" href="domains/">Mathematical library</a>
     </div>
+    <p class="home-edition">Mathematical developments reviewed · 2026-12-29</p>
     <p class="home-edition"><!-- GCL_PUBLIC_FRONTIER_DATE --></p>
   </div>
 </div>
@@ -25,16 +26,44 @@ hide:
 
 <div class="home-research-grid">
 <article class="home-research-card">
+<p class="home-kicker">25–29 December · Arithmetic geometry</p>
+<h3>Full Birch and Swinnerton-Dyer formula</h3>
+<p class="home-research-status">88 of 88 external checks pass; nine challenges patched</p>
+<p>Eight manuscripts claim the central Taylor coefficient for all abelian varieties over number fields, developing synthetic arithmetic cohomology, periods, heights and regulators. Formal and manuscript correspondence remains separate.</p>
+<p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-2529-the-full-birch-and-swinnerton-dyer-formula">Read the analysis</a> · <a href="oai26/families/387/">Family 387</a></p>
+</article>
+<article class="home-research-card">
+<p class="home-kicker">27–29 December · Arithmetic and analysis</p>
+<h3>Langlands reciprocity</h3>
+<p class="home-research-status">Partial external check; no completed verdict</p>
+<p>Four of eight checks pass, two run, and two exceed a checker’s capacity. The extensive author-defined challenge includes reciprocity and functoriality; standard-definition correspondence needs review.</p>
+<p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-2729-langlands-reciprocity-and-related-results">Read the analysis</a> · <a href="https://math.mit.edu/~drew/gln/">Verification report</a></p>
+</article>
+<article class="home-research-card">
+<p class="home-kicker">19 December · Arithmetic geometry</p>
+<h3>BSD rank, Tate–Shafarevich and function fields</h3>
+<p class="home-research-status">48 of 48 external checks pass; Clay status Active</p>
+<p>Claims on rank equality, finiteness, elliptic L-functions and Tate divisors. Formal targets and wider manuscript claims must be distinguished.</p>
+<p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-19-rank-tateshafarevich-finiteness-and-function-fields">Read the analysis</a> · <a href="oai26/families/386/">Family 386</a></p>
+</article>
+<article class="home-research-card">
+<p class="home-kicker">14–15 December · Diophantine equations</p>
+<h3>Beal’s conjecture and powerful progressions</h3>
+<p class="home-research-status">Beal and Fermat formal challenges pass</p>
+<p>Arithmetic tensor geometry is developed through simultaneous adelic comparison and height inequalities. The published Beal argument differs from its formal proof.</p>
+<p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-1415-arithmetic-tensor-geometry-and-perfect-powers">Read the analysis</a> · <a href="oai26/families/385/">Family 385</a></p>
+</article>
+<article class="home-research-card">
 <p class="home-kicker">12 December · Transcendence</p>
 <h3><a href="oai26/arithmetic_tensor_geometry/">Schanuel and arithmetic tensor geometry</a></h3>
-<p class="home-research-status">Selected external formal checks passed; closure replay incomplete</p>
+<p class="home-research-status">Selected external formal checks pass; whole-build limit documented</p>
 <p>Eight manuscripts connect tensor geometry, periods and exponential values, including claims on Schanuel, odd zeta values and p-adic transcendence. The wider manuscript claims still require semantic comparison.</p>
 <p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-12-arithmetic-tensor-geometry-and-transcendence">Read the analysis</a> · <a href="oai26/families/382/">Family 382</a></p>
 </article>
 <article class="home-research-card">
 <p class="home-kicker">7–12 December · Diophantine geometry</p>
 <h3>abc, Vojta and Zilber–Pink</h3>
-<p class="home-research-status">External checks: mixed results</p>
+<p class="home-research-status">Revised external challenge checks pass</p>
 <p>Two announcements address the constraints on rational points and arithmetic heights. Three abc challenges passed; Vojta and Zilber–Pink have unresolved Comparator exceptions.</p>
 <p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-712-diophantine-geometry">Read the analysis</a> · <a href="oai26/families/383/">Family 383</a></p>
 </article>
@@ -62,8 +91,8 @@ hide:
 <article class="home-research-card">
 <p class="home-kicker">2 December · Operator theory</p>
 <h3>Invariant subspaces</h3>
-<p class="home-research-status">Publisher paper and Lean proof</p>
-<p>Anthropic reports a bounded operator on complex square-summable sequences with no nontrivial closed invariant subspace.</p>
+<p class="home-research-status">Publisher proof; motivated exposition by Tao</p>
+<p>Anthropic reports a bounded operator on complex square-summable sequences with no nontrivial closed invariant subspace; Terence Tao’s 15 December exposition explores the choices behind the proof.</p>
 <p class="home-card-links"><a href="MATHEMATICAL_DEVELOPMENTS/#december-2-invariant-subspaces-and-class-groups">Read the analysis</a> · <a href="https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces">Source release</a></p>
 </article>
 <article class="home-research-card">

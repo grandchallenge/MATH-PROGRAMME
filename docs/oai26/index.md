@@ -1,12 +1,12 @@
 # OpenAI Mathematics 2026 — documentary compendium
 
-<p class="page-deck">A source-linked guide to 379 mathematical problem families in OpenAI's 2026 collection. Read the questions, examine the original manuscripts, and distinguish what formal tools have replayed from what the mathematics actually establishes.</p>
+<p class="page-deck">A source-linked guide to 382 mathematical problem families in OpenAI's 2026 collection. Read the questions, examine the original manuscripts, and distinguish what formal tools have replayed from what the mathematics actually establishes.</p>
 
-[**Browse all 379 families**](https://grandchallenge.github.io/MATH-PROGRAMME/oai26/catalogue/)
+[**Browse all 382 families**](https://grandchallenge.github.io/MATH-PROGRAMME/oai26/catalogue/)
 
 ## What this collection contains
 
-The pinned [OpenAI mathematics source collection](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a) originally listed **372 numbered families** and **719 distinct manuscript PDF paths**. The [November 24 source revision](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6) listed **375 families and 730 current indexed manuscript paths**. A further superseded November 23 VP versus VNP manuscript is preserved in Family 379. All twelve new PDF blobs were matched against the complete preprint tree and hashed. The [December 4 release](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68) adds Family 381 and six exact-byte-matched manuscripts, bringing that edition to **376 families and 736 indexed manuscript paths**. The [December 12 release](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1) adds Families 382–384 and twelve byte-verified manuscripts, bringing the current index to **379 families and 748 manuscript paths**. Nine auxiliary figure PDFs are not counted as manuscripts. The original 200-declaration verification corpus and its receipts remain bound to the earlier snapshot.
+The pinned [OpenAI mathematics source collection](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a) originally listed **372 numbered families** and **719 distinct manuscript PDF paths**. The [November 24 source revision](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6) listed **375 families and 730 current indexed manuscript paths**. A further superseded November 23 VP versus VNP manuscript is preserved in Family 379. All twelve new PDF blobs were matched against the complete preprint tree and hashed. The [December 4 release](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68) adds Family 381 and six exact-byte-matched manuscripts, bringing that edition to **376 families and 736 indexed manuscript paths**. The [December 12 release](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1) adds Families 382–384 and twelve byte-verified manuscripts, bringing that index to **379 families and 748 manuscript paths**. The [27 December source revision](https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15) includes three further releases, Families 385–387, and 16 byte-verified manuscripts. The current index contains **382 families and 764 manuscript paths**; earlier pins and the historical manuscript remain intact. Nine auxiliary figure PDFs are not counted as manuscripts. The original 200-declaration verification corpus and its receipts remain bound to the earlier snapshot.
 
 Every numbered family has a bibliographic reference page with links to its exact original manuscript paths. Some families also have longer six-section explanatory drafts; those remain visibly marked until editorially accepted. A catalogue entry is **not** an independently verified theorem.
 
@@ -21,8 +21,12 @@ Four distinctions matter:
 - **Proposition or semantic concordance:** the statement, assumptions, definitions and source edition must actually correspond, rather than merely sharing a title.
 - **Mathematical assessment and certification:** independent mathematical criticism and any subsequent MATHCERT process are separate gates.
 
-## Latest OpenAI releases: October 26 to December 12, 2026
+## Latest OpenAI releases: October 26 to December 25, 2026
 
+- [Family 387 — Full BSD for abelian varieties over number fields](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/387/): synthetic arithmetic cohomology, leading coefficients, Artin twists and associated analytic results.
+- [Family 386 — BSD rank and Tate–Shafarevich groups](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/386/): rank, finiteness, elliptic L-functions and Tate divisors.
+- [Family 385 — Beal and powerful progressions](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/385/): simultaneous adelic comparison, spectral heights and perfect powers.
+- [December 27 source delta](https://github.com/grandchallenge/MATH-PROGRAMME/blob/main/governance/oai26_documentary/DECEMBER_27_SOURCE_DELTA.json): exact manuscript identities; no new GCL proof verdict.
 - [Family 382 — Transcendence](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/382/): eight manuscripts on arithmetic tensor geometry, periods, Schanuel, Mumford–Tate and odd zeta values, Leopoldt and Gross–Kuz’min, and p-adic transcendence.
 - [Family 383 — Diophantine problems](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/383/): abc, Vojta and strong Bombieri–Lang, and effective Zilber–Pink.
 - [Family 384 — Extended Riemann Hypothesis](https://grandchallenge.ai/MATH-PROGRAMME/oai26/families/384/): Dedekind zeta functions for every number field. External replay reports and outstanding challenges are discussed in [Mathematical Developments](../MATHEMATICAL_DEVELOPMENTS.md).
