@@ -60,6 +60,13 @@ class AcceptedParityTests(unittest.TestCase):
         self.reject(source=revised,admission=admission,html=page(source=changed))
         missing=revised.replace('$$\na^2+b^2=c^2\n$$','')
         self.reject(source=revised,admission=admission,html=page(source=missing))
+    def test_zero_math_authored_page_is_exactly_zero(self):
+        revised=SOURCE.replace('$n\\ge2$', 'n is at least two')
+        admission={'source_sha256':hashlib.sha256(revised.encode()).hexdigest()}
+        result=self.run_case(source=revised,admission=admission,html=page(source=revised))
+        self.assertEqual((result['verified_editorial_sections'],result['verified_math_expressions']),(6,0))
+        self.reject(source=revised,admission=admission,html=page(source=revised.replace('n is at least two','$n\\ge2$',1)))
+        self.reject(source=revised,admission=admission,html=page(source=revised.replace('retains its source meaning','changes its source meaning',1)))
     def test_math_changed(self):self.reject(html=page(source=SOURCE.replace('n\\ge2','n\\ge3',1)))
     def test_math_removed(self):self.reject(html=page(source=SOURCE.replace('$n\\ge2$', 'n is at least 2',1)))
     def test_prose_changed(self):self.reject(html=page(source=SOURCE.replace('retains its source meaning','alters its meaning',1)))

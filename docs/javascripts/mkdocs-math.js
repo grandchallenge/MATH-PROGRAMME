@@ -1,7 +1,10 @@
-// Load MathJax only on MkDocs pages with Arithmatex-generated math.
+// Load MathJax on MkDocs pages with Arithmatex-generated math and on the
+// exact Erdős article routes, including articles with zero TeX expressions.
+// Accepted-publication parity requires actual startup even for a zero count.
 // Documentary pages already include their own pinned MathJax loader.
 (() => {
-  if (!document.querySelector(".arithmatex")) return;
+  const erdosArticle = /(?:^|\/)erdos\/problems\/[0-9]{4}\/(?:index\.html)?$/.test(window.location.pathname);
+  if (!erdosArticle && !document.querySelector(".arithmatex")) return;
   if (document.querySelector('script[src*="tex-mml-chtml.js"]')) return;
 
   window.MathJax = {
