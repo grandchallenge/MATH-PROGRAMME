@@ -1,0 +1,98 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0536-A",
+  "problem_id": 536,
+  "parent_cohort_issue": 3217,
+  "source_audit_issue": 1807,
+  "claim_sha": "d35ce927ae652e1d14c847addc30734dad932b8d",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "7e86ac4f11c01c7b6a2958d958960752b1e051a8ecdb0c4116177cee76a4b7a2",
+  "source_audit_issue_live_state": "CLOSED",
+  "historical_catalogue_status": "open",
+  "historical_catalogue_pin": "teorth/erdosproblems@536408716724a2402bdfa7c1d764bf83d64a8c89:data/problems.yaml",
+  "historical_catalogue_blob": "4e60263a80af6207aca494d2e1388e44fa372889",
+  "prior_source_returns_reused": [
+    {
+      "id": 6227941976,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1807#issuecomment-6227941976",
+      "sha256": "4325ef2052445cb975cd01b53ed058f7018cb2c6ae6b4162eaa528a4d4b0dcbf"
+    },
+    {
+      "id": 6244720424,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1807#issuecomment-6244720424",
+      "sha256": "4e813aa35121c8112282f17ab0e0d4f71df1cc2101129aca6bc11408c35d4abd"
+    },
+    {
+      "id": 8180997020,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1807#issuecomment-8180997020",
+      "sha256": "0b8e9a06ffe55f1b6262ce5b51b613660d9c1840178fe8a6a241bfebfe8977a6"
+    },
+    {
+      "id": 8234747676,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1807#issuecomment-8234747676",
+      "sha256": "16936b12dfa118f5df2fcb6123e651b9608991d3692c686f0b5e363614e937f1"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "stage": "38d9a0d18a93a04e236f9eec9ad20732995e07a7",
+    "n": 536,
+    "blob": "731012d428a98b59a6bda6c3caa76437e5384309",
+    "norm": "5a5ebf93b63d0f2577e317c3a893e3c5d3825c9362b1dbef85839ea785dd2a5a",
+    "maths": 10,
+    "path": "governance/erdos_compendium/editorial/0536.md",
+    "proposed_disposition": "SOURCE-BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW",
+    "not_published": true
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY role-scoped statement checks, not independent human/theorem review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false
+  },
+  "next_action": "Protected Phase A source-scope review with separate scoped explanatory editorial judgment; preserve all Phase B/C/D, source locks and certification. No duplicate proving.",
+  "literature_status_current": "SOURCE_CONFLICT__WANG_PROPOSED_FULL_DENSITY_THEOREM__NO_FORMAL_OR_GCL_PROOF_REVIEW",
+  "source_files": {
+    "original_1964_p646": {
+      "file": "0536-Er64.pdf",
+      "sha256": "31401cc1f359d3bf611837c693068b3449f416ab7b7c7f82e65c3663cb4564a7",
+      "bytes": 344380
+    },
+    "current_catalogue": {
+      "file": "0536-site.html",
+      "sha256": "99a21abf78eaf811eecf89e5794aee8b2b251f2a762b58b20c440c6a81d6fdc4",
+      "bytes": 29828
+    },
+    "locked_FC": {
+      "file": "0536-locked.lean",
+      "sha256": "866bd8bf8993bde2785cabd1cf03128209ac4b5cb2d52791aa46bcd7c6703cf1",
+      "bytes": 1430
+    },
+    "current_FC": {
+      "file": "0536-current.lean",
+      "sha256": "25a6d04c5acbb465851ccbb1d0acdb0882f32d93026ebc1a73aaef4cd095a49b",
+      "bytes": 1458
+    },
+    "Wang_primary": {
+      "file": "0536-Wang.pdf",
+      "sha256": "88bd40ff6d34627bf274e7036c214c48614cab275f1b4ef62e70df59a5ea661f",
+      "bytes": 509226
+    }
+  },
+  "source_lock": {
+    "original": "https://users.renyi.hu/~p_erdos/1964-10.pdf printed p646; 1973 p124 direct prior source audit, current retry incomplete",
+    "locked_FC": "google-deepmind/formal-conjectures@85f863718beeec7b58a3a1926ee92e3472bc2020:FormalConjectures/ErdosProblems/536.lean",
+    "current_FC": "google-deepmind/formal-conjectures@384a0d0e79b08027ae992a3feda8fa75c794806a:FormalConjectures/ErdosProblems/536.lean",
+    "new_claim": "ShouqiaoW/erdos@b43def81f902a087cc0f27cd8a270986a84aa0f5:536/paper.pdf Theorem1.1"
+  },
+  "semantic_comparison": {
+    "original": "For each fixed positive density, sufficiently large bounded integer sets have three distinct elements with equal pairwise LCM.",
+    "current": "Dense-set theorem with explicit cardinality three and positive epsilon quantifiers, local sorry.",
+    "new_claim": "Wang theorem f(N)=o(N), exactly equivalent. Weighted finite-prime envelope, squarefree pair-product cube model and cap-set upper bound; analytic prime-band flattening is substantive unreviewed proof step.",
+    "negative_control": "Pairwise-LCM equality iff primewise maximum occurs at least twice. Divide common gcd, pair-product form with pairwise coprime factors. Four-element and prime-multiple variants distinct; finite controls not proof of density."
+  }
+}

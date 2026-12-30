@@ -1,0 +1,89 @@
+{
+  "record_type": "ERDOS_PV_0561_SOURCE_STATUS_SUPPLEMENT/1",
+  "problem_id": 561,
+  "source_audit_issue": 1832,
+  "cohort_issue": 3217,
+  "historical_bounded_scope": "ADMITTED_BOUNDED_COMPLETE; conditional factor gate and eleven arithmetic lemmas, original graph proof and certification not established",
+  "source_issue_comment": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1832#issuecomment-8234421136",
+  "cohort_comment": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3217#issuecomment-8234462186",
+  "source_lock": {
+    "original": {
+      "url": "https://users.renyi.hu/~p_erdos/1978-38.pdf",
+      "pages": "187,194",
+      "sha256": "b7af965c7eefa6ad427043cebe1c17d6a30a6c72e53ec3862814459df7ed9229",
+      "bytes": 797122
+    },
+    "GySc02": "publisher open archive HTTP403; direct 2025 Theorem1.4 and separate page-image card agree strict >, no direct 2002 page lock",
+    "Davoodi2025": {
+      "sha256": "83f57a698cdcbc43ad49ee95c8f5c820937da4ffe8171d1107f1849472ddf61d",
+      "bytes": 289016
+    },
+    "You2026": {
+      "sha256": "2ec8aebcc738c66a0cdc36ba181bbf1f64326d6e814641072f525b482b8efc3a",
+      "bytes": 337985
+    },
+    "current_catalogue": {
+      "sha256": "7ee76b83f18decb0f292ee6083caac9b47812f7606b9efa853bdca92b5fc4837",
+      "bytes": 29976
+    },
+    "current_FC": {
+      "commit": "384a0d0e79b08027ae992a3feda8fa75c794806a",
+      "sha256": "9ad99a297689fd837f03aeec867a892b1dcc2f08989501a9f1c3e15060a13dce",
+      "bytes": 3819
+    },
+    "external_report": {
+      "sha256": "1ed233bbebd30a704e772a69a7ff41b8b0b1aeef27e7003d696022ecb9b0590b",
+      "bytes": 65845
+    },
+    "Leshner": {
+      "commit": "e295aeb88d59b15a0eeb2036712ea7d074a001fc",
+      "repository": "rleshner/erdos-561",
+      "theorem": "Erdos561.erdos_561",
+      "sha256": "19810bec364b1cc3f959b8c6402e744c039562672ac24c8c9b1cac83daaf4596",
+      "bytes": 7349
+    },
+    "Liu": {
+      "commit": "811107919a52ba9bbc6f06b3984209d4d31d5eac",
+      "repository": "shuaoo-create/jsp-000452-lean",
+      "theorem": "JSP452Audit.StarHost.erdos_561",
+      "sha256": "f258cb2a945d35189427c16dc6db31788179a1a9030594d3fe07f6f82bc1a4da",
+      "bytes": 1612
+    },
+    "external_replay_repository": "pw/erdosproblemaday-verification@c9b8367c8544221587659ceb9caa834354de9f6b:561/star-forests-lean-proofs-checked",
+    "Leshner_compare": {
+      "sha256": "d3037d9ef9d5f4e3a87eb06d0ae0a24247c1c758655ab014599fd822975ab253",
+      "bytes": 1700
+    },
+    "Liu_compare": {
+      "sha256": "851d933c94d400328efc0334a97e9b39f226120ff8282210ce95524fff442a0e",
+      "bytes": 216
+    },
+    "Leshner_replay": {
+      "sha256": "92b062652c470ddd6a11bd008a102ae89570a348dc5270211ef48ab7bb900fab",
+      "bytes": 294
+    },
+    "Liu_replay": {
+      "sha256": "54ad9c7481d206cca175c36c1f8add058fb6dd88415156141a803e1aa2994a83",
+      "bytes": 696
+    }
+  },
+  "semantic_scope": "Exact external full conjecture statements and native reported rebuild/replay receipts. Ordinary noninduced red/blue asymmetric targets, vertex-disjoint stars, positive sorted leaf sizes, one-based diagonals, exact sum and minus-one offset. No theorem proof replay by GCL.",
+  "current_discrepancy": "Original conjecture historical lock and current FC placeholder distinct from December external full-formula claims; user-prioritized source review. Keep previous protected row and validator immutable; no B/C/D reopening or new proving dispatch.",
+  "editorial_candidate": {
+    "stage": "da5868a9e4218fd78ff8567f51c20fe540009770",
+    "blob": "7d1ccc0b60ac953b35af21c5cf789bf3ce3bc7e6",
+    "normalized_sha256": "b62334e3f4c1039cbdaa90784baa97280defc63fb7567148492c30baf529bf55",
+    "sections": 6,
+    "math_expressions": 5,
+    "not_published": true,
+    "proposed_disposition": "SOURCE-BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "nonclaims": {
+    "independent_gcl_replay": false,
+    "mathcert_certified": false,
+    "original_conjecture_status_promoted": false,
+    "prior_bounded_proof_closure_reopened": false,
+    "new_proving_dispatch": false,
+    "independent_human_referee": false
+  }
+}

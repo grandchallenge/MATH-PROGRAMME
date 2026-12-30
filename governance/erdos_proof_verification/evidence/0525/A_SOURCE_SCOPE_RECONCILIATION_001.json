@@ -1,0 +1,126 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0525-A",
+  "problem_id": 525,
+  "parent_cohort_issue": 3217,
+  "source_audit_issue": 1796,
+  "claim_sha": "f288db355bfa0a9c108491f706bb20dd44cf86db",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "b67811e51f3df5e59ff4dbe36aa5de213c739aed41064aeb693980698f789b3a",
+  "source_audit_issue_live_state": "CLOSED",
+  "historical_catalogue_status": "proved",
+  "historical_catalogue_pin": "teorth/erdosproblems@536408716724a2402bdfa7c1d764bf83d64a8c89:data/problems.yaml",
+  "historical_catalogue_blob": "4e60263a80af6207aca494d2e1388e44fa372889",
+  "prior_source_returns_reused": [
+    {
+      "id": 6225865927,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1796#issuecomment-6225865927",
+      "sha256": "1392ca02ad66ab3083bd916526e96be21304f8decb9ca54fdad3b28b613c7e5b"
+    },
+    {
+      "id": 6245960974,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1796#issuecomment-6245960974",
+      "sha256": "d9bd86d8b603baad276a9897713412b0bfb555d606e8656e6e1049eab1d03092"
+    },
+    {
+      "id": 8169770886,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1796#issuecomment-8169770886",
+      "sha256": "636f74f90ed330a277b594e43e39258c44ec2189b7fe35f3437e28844ec38a92"
+    },
+    {
+      "id": 8218560896,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1796#issuecomment-8218560896",
+      "sha256": "55fb520ea1a5b7e24e3cd01f39c11c823fbc4d54ebcfa821750226f0cbcf0682"
+    },
+    {
+      "id": 8218565906,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1796#issuecomment-8218565906",
+      "sha256": "9e69d0460d61e8620e7f40bc92d7711a19b516e53611c6533c390ec695b6ea60"
+    },
+    {
+      "id": 8218624556,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1796#issuecomment-8218624556",
+      "sha256": "6b29daa4fcd9f9c66cc3ad6a1e74f668747acfcd878cfc380783bc10eddae6a4"
+    },
+    {
+      "id": 8221743054,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1796#issuecomment-8221743054",
+      "sha256": "b96bc8d7519c936da747087b489b249d708723534608b637dc219dece373ff65"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "stage": "4af61de417e02d5c8e308b9204bbf12b8012f8a0",
+    "n": 525,
+    "blob": "ccb2e7acfcf130d4d20bbadf18d897705b5b7dc7",
+    "norm": "791470770331b6765af742f13d7632d3b288397044a841e5f5cf6533540c9250",
+    "maths": 27,
+    "path": "governance/erdos_compendium/editorial/0525.md",
+    "proposed_disposition": "SOURCE-BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW",
+    "not_published": true
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY role-scoped statement checks, not independent human/theorem review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false
+  },
+  "next_action": "Protected Phase A source-scope review with separate scoped explanatory editorial judgment; preserve all Phase B/C/D, source locks and certification. No duplicate proving.",
+  "literature_status_current": "QUALITATIVE_PROVED__NUMERIC_RATE_SOURCE_CONFLICT__INDEPENDENT_ADJUDICATION_REQUIRED",
+  "source_files": {
+    "CN_2021": {
+      "file": "0525-CN21.pdf",
+      "sha256": "e8f5e9b962202a1a75a04d2c31e1bc38bd29b92d4159faa35eeb4c48e8446fd7",
+      "bytes": 543836
+    },
+    "YZ_2020_preprint": {
+      "file": "0525-YZ21.pdf",
+      "sha256": "9009b0510ef11d036b2debf48efcf63e244554f6f8089382b1aae91871cc27ab",
+      "bytes": 272053
+    },
+    "current_catalogue": {
+      "file": "0525-site.html",
+      "sha256": "8bd0618a113e979f542997099829591fd20feefed0921981730ec1ead21ac490",
+      "bytes": 29692
+    },
+    "current_FC": {
+      "file": "0525-current.lean",
+      "sha256": "ab6972251ec846c4d736e33b7c81fde6cc10b8b362e0383b89c03d6b547a9263",
+      "bytes": 5076
+    },
+    "external_Core": {
+      "file": "0525-Core.lean",
+      "sha256": "5a6e6f19eaac7249809f15f7df457cc030d42e81ddeb20777a6b85e0df0ed703",
+      "bytes": 1244271
+    },
+    "external_EvenLaw": {
+      "file": "0525-EvenLaw.lean",
+      "sha256": "dd8226dd1b5cf5eecb41aa0d6d251539ccff0cc2deaa2887cf362b265e4e837a",
+      "bytes": 8253
+    },
+    "external_OddLaw": {
+      "file": "0525-OddLaw.lean",
+      "sha256": "5ef03750598450e2e9f441c19a7b014921b62901b7436eab486157b4df29b3f7",
+      "bytes": 11858
+    }
+  },
+  "source_lock": {
+    "original": "Erd\u0151s 1961 printed p253 V.3.6 exact prior primary review #1796/6225865927; no new primary-page visual replay",
+    "CN21": "arXiv2101.07203v3 Eq1.4, Theorems1.1/1.2 and Corollary1.5",
+    "YZ21": "arXiv2006.08943v2 real Gaussian Section4, not journal subscription edition",
+    "current_FC": "google-deepmind/formal-conjectures@384a0d0e79b08027ae992a3feda8fa75c794806a:FormalConjectures/ErdosProblems/525.lean",
+    "external": "plby/lean-proofs@8822f7ddef30fadbd92e1c6ab4ed897af356af5e, exact Core/EvenLaw/OddLaw previously retrieved, no local kernel replay",
+    "original_locked_FC": "525.lean absent at 85f863718beeec7b58a3a1926ee92e3472bc2020, confirmed 404"
+  },
+  "semantic_comparison": {
+    "original": "Typical degree-n finite sign polynomial has minimum modulus <1 with probability tending to one, not almost-sure eventual behavior under arbitrary coupling. Historical qualitative solution retained.",
+    "current": "Current FC part ii exact real-sign degree-based rate sqrt(pi/12), local sorry and external formal proof pointer; CN21 printed centered normalized rate 2sqrt(pi/3) would transfer to sqrt(pi/3) under even-degree factor ~2. Same real-sign law, incompatible numerical rates.",
+    "new_claim": "Prior independent source diagnostics #1796/8218560896/8218565906 show real-Gaussian half-circle first-moment upper bound tau sqrt(pi/3), inconsistent with larger printed centered rate. #1796/8221743054 documents symmetry duplicate atoms and mixture-of-Poisson issue explicitly for YZ v2 preprint; exact smaller rate not proved by first-moment bound. Actual external Core half-grid factorial moment and Even/Odd law declarations use different route; exact files retained, no GCL kernel replay.",
+    "negative_control": "Conjugate symmetry means half-circle, not independent full circle. Degree scaling alone does not fix discrepancy. Distinguish printed preprint/journal claims, qualitative solved result, exact smaller external rate, and GCL diagnostic; require independent numerical adjudication. A finite polynomial example or first-moment upper bound cannot prove exact exponential rate."
+  },
+  "editorial_limit": "The held manuscript deliberately preserves qualitative solution, scale and both conflicting rates with diagnostic; it asserts neither sharp rate as GCL verified. Independent numerical adjudication remains required; no self-clear or ordinary proof admission."
+}
