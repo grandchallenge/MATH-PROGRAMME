@@ -652,14 +652,7 @@
     "99": "57fd760962cfa7f4f97cc3f5f54f9de07d1af489601e0bf1216fcc97a5ed32e1"
   },
   "baseline_protected_sha": "48d0c65e6b9a4aabea1ec99c5d6b094faacdecca",
-  "bootstrap_ids": [
-    848,
-    849,
-    850,
-    851,
-    1052,
-    1112
-  ],
+  "bootstrap_ids": [],
   "covered": {
     "1": {
       "editorial_sections": 6,
@@ -1020,6 +1013,15 @@
       "run_id": 52595502748,
       "source_sha256": "f4a2c879a763b9073eb056ab6b0efb817a5b1cbfcd40053f7c390fb14156100c",
       "verified_deployment_sha": "0bc842ba7ebf01a2b8c9ebf9db6f8620bafceb43"
+    },
+    "1052": {
+      "editorial_sections": 6,
+      "public_html_sha256": "4ca4c124661f494b1e237b5b06db4ca62b67a34e413838b917f3babd74989648",
+      "receipt_sha256": "bb9c3b472041ef3652d51d00605cb7e7b9b0429273e02dcc08f07355f0ed5b2b",
+      "rendered_equations": 14,
+      "run_id": 52680952824,
+      "source_sha256": "0195dd701adea8b65c7021932b7ba5521eaa4189113186133115dacc0a846761",
+      "verified_deployment_sha": "327f82af08b804a24fc7e734133a57951a6e53d2"
     },
     "1053": {
       "editorial_sections": 6,
@@ -1542,6 +1544,15 @@
       "run_id": 52618462121,
       "source_sha256": "5bfe46507d39af4110c7514748c74c4f8168de27ecc22d1fdf5443b8553ccdcb",
       "verified_deployment_sha": "e2bf6edb435546c3a9a65b76a6f2ea3579024fe4"
+    },
+    "1112": {
+      "editorial_sections": 6,
+      "public_html_sha256": "d4450bdbb074a8868618df0cf3bfca4569e0eab3733662bb5a0de846707cfc05",
+      "receipt_sha256": "9995368bc2f63307f14076c1e1b26b9678f1f3a9d507769bcd812129b00581cf",
+      "rendered_equations": 19,
+      "run_id": 52680952824,
+      "source_sha256": "ebc24af91d0c1e49101fbcef6371c188ecbbe0b4b3205f92f629944d0222beed",
+      "verified_deployment_sha": "327f82af08b804a24fc7e734133a57951a6e53d2"
     },
     "1113": {
       "editorial_sections": 6,
@@ -8797,6 +8808,24 @@
       "source_sha256": "1811496290c50b6f462d011480bc499f6b4feddf3beb67b466201972bcf29bdc",
       "verified_deployment_sha": "84acf43918a5285298d926587f442c252447dc64"
     },
+    "848": {
+      "editorial_sections": 6,
+      "public_html_sha256": "1a38fb404994c4adfb3e891920796851e610094ff37aeab007445ed8460017b0",
+      "receipt_sha256": "a3a95e47712d358b75cc161ea6c518e5b6e8d163297a7427e81d9c70d3e367f6",
+      "rendered_equations": 1,
+      "run_id": 52680952824,
+      "source_sha256": "f6b5baae5b59cc3802ce1896dbe0b55732b9a07f30f1df3907ae4925056ef68e",
+      "verified_deployment_sha": "327f82af08b804a24fc7e734133a57951a6e53d2"
+    },
+    "849": {
+      "editorial_sections": 6,
+      "public_html_sha256": "4178c9ac6bbbd5702689674bd3bdb06741f11278dd51876412e64ee9dd68b1ac",
+      "receipt_sha256": "495668f526543511a84b66a4498673a2a717ddc746aa2fdb29bb7d6ddf72f56f",
+      "rendered_equations": 9,
+      "run_id": 52680952824,
+      "source_sha256": "cd5d5f02ef9c13d1a696493d47ad12d3562402a63003606a31885d333b99d419",
+      "verified_deployment_sha": "327f82af08b804a24fc7e734133a57951a6e53d2"
+    },
     "85": {
       "editorial_sections": 6,
       "public_html_sha256": "c34e59af4b094ae0fef4f8393cc3a3086a09671b389803b534b67cb0980b0825",
@@ -8805,6 +8834,24 @@
       "run_id": 52475354822,
       "source_sha256": "f8e4e242fd0289ffc80c02665e3eb4f1bd85c2b84d0d636cfc7c59a61f85c1fd",
       "verified_deployment_sha": "c69fd6348b31ebd0147676215f9ddfa0808adb6a"
+    },
+    "850": {
+      "editorial_sections": 6,
+      "public_html_sha256": "9503d8bbbd699f6e1ff84ce0d74bb2c07f3e6a1875324765600463f8942dd04c",
+      "receipt_sha256": "d85324fa82b2eab0521d90d2eb3386db8a9059e82aa8e33981f045247b7f6dd9",
+      "rendered_equations": 4,
+      "run_id": 52680952824,
+      "source_sha256": "fdd9fe033bd886880e1c9a2a338e58ebd115c8ea369dd41ca0450e1c1438fe93",
+      "verified_deployment_sha": "327f82af08b804a24fc7e734133a57951a6e53d2"
+    },
+    "851": {
+      "editorial_sections": 6,
+      "public_html_sha256": "9de0b4910741360df6ca4c2bd037dc49a687861d5fed495bdd1c1ddce89e6b30",
+      "receipt_sha256": "ddd16163f66460558dc3dde81fe3e469ed6ebd5e1dd1bbc887d5ffc97cbdec87",
+      "rendered_equations": 0,
+      "run_id": 52680952824,
+      "source_sha256": "5533b91c01521ba23456e260906d48d0ef11824e3e1da83a7c3385a737843f0f",
+      "verified_deployment_sha": "327f82af08b804a24fc7e734133a57951a6e53d2"
     },
     "857": {
       "editorial_sections": 6,
