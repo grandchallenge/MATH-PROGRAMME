@@ -1,0 +1,82 @@
+{
+  "record_type": "ERDOS_PV_0564_SOURCE_STATUS_SUPPLEMENT/1",
+  "problem_id": 564,
+  "source_audit_issue": 1835,
+  "cohort_issue": 3217,
+  "historical_bounded_scope": {
+    "phase_A": {
+      "task_id": "ERDOS-PV-0564-A",
+      "kind": "SOURCE_SCOPE_RECONCILIATION",
+      "issue_number": 3217,
+      "cohort_issue_number": 3217,
+      "work_status": "EVIDENCE_BLOCKED",
+      "review_status": "BLOCKER_CONFIRMED",
+      "evidence_refs": [
+        "governance/erdos_proof_verification/triage/0560-0564.json",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1835#issuecomment-6932748559"
+      ],
+      "source_lock_receipt": "governance/erdos_proof_verification/triage/0560-0564.json",
+      "semantic_equivalence_receipt": null,
+      "formal_replay_receipt": null,
+      "axiom_report_receipt": null,
+      "adversarial_review_receipt": null,
+      "protected_admission_ref": null,
+      "blocker": "Finite four-colour merger obstruction does not establish the missing two-colour double-exponential r=3 lower bound; 1984 full construction and new mechanism absent."
+    },
+    "triage_decision": "PENDING",
+    "scope": "OPEN_BOUNDED_LEMMA_ONLY",
+    "source_issue_body_sha256": "e109d6b99493c380780b91af06bf165ad7fac2b7ccf22bb03b21bb60b4654e4c",
+    "protected_cohort_blob": "592187849d89ce52750f5fd6eaaf3224719abd7f",
+    "protected_cohort_merge": "49a15f90e96c086b1059585e23a6ab5636de5e91",
+    "immutable": true
+  },
+  "source_issue_comment": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1835#issuecomment-8236151514",
+  "cohort_comment": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3217#issuecomment-8236202341",
+  "source_lock": {
+    "original": "EHR65 \u00a716 pp139\u2013140, historical attribution and prior #1835 indexed source audit; current author scan timeout 1,031,942/12,052,939 bytes, mirror HTTP403, no new original page image or hash claim",
+    "modern_CFS": {
+      "url": "https://arxiv.org/pdf/1501.02474v3",
+      "scope": "\u00a72.2 Thm2.5, Conj2.6, Thm2.7, stepping-up and two-vs-four colors",
+      "file": "ramsey-CFS15.pdf",
+      "sha256": "2b0c0f113f4306379d18b233ca079a62d4b3530f8609e21cb963097e1bb030b7",
+      "bytes": 534059
+    },
+    "current_catalogue": {
+      "file": "0564-site.html",
+      "sha256": "eeb8f406a97840ae93ca8a26d71bfde407ec29b1ab11bd5a34f3ef8ae4cd43b4",
+      "bytes": 29991
+    },
+    "current_FC": {
+      "commit": "384a0d0e79b08027ae992a3feda8fa75c794806a",
+      "file": "0564-current.lean",
+      "sha256": "c57e04e4f4348d1bf5ca83dedf063dafca6e411d6622b52e8ae9541d425f3d33",
+      "bytes": 1286
+    },
+    "Alweiss_december": {
+      "url": "https://hexagonmath.org/pdf/2612.02598v2",
+      "scope": "Thm1.1, Splitting Lemma1.2, refinement \u00a71.2, explicit not independently reviewed or proof-assistant verified",
+      "file": "ramsey-Alweiss.pdf",
+      "sha256": "ff9340166e620552f9de9c4b18eea982d7989cc3715a655ab377e3dc8fa5651f",
+      "bytes": 739584
+    }
+  },
+  "semantic_scope": "Exact eventual two-color diagonal triple double-exponential lower bound, not off-diagonal or four-color. Proposed upper log log R3(n)<=C(log n)^3 would refute it if verified. Known reservoir upper bound and finite palette odd-cycle merger obstruction retained.",
+  "current_discrepancy": "Maintained catalogue attributes unendorsed new proposed proof, current formal main still open/sorry. Preserve exact protected historical row and prior proof/certification scope; original EHR65 scan not newly directly verified. No new RESULT/1 or reopening.",
+  "editorial_candidate": {
+    "stage": "ac0344318255d95caab0cc28ce3db801fe570d86",
+    "blob": "fce2d991e03bdf1ca9b810bc53ac2ae3f7b5d174",
+    "normalized_sha256": "33a64f6d5505e76a99c84a1978c3232b6b7aa17a47d4ea82adc7fe6040878e6b",
+    "sections": 6,
+    "math_expressions": 22,
+    "not_published": true,
+    "proposed_disposition": "SOURCE-BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "nonclaims": {
+    "independent_gcl_replay": false,
+    "mathcert_certified": false,
+    "original_conjecture_status_promoted": false,
+    "prior_bounded_proof_closure_reopened": false,
+    "new_proving_dispatch": false,
+    "independent_human_referee": false
+  }
+}
