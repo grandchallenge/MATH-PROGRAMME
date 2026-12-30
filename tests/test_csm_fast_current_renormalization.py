@@ -605,3 +605,43 @@ class FastCurrentTests(unittest.TestCase):
                 self.assertEqual(K,D)
                 self.assertEqual(loss,0)
                 self.assertGreater(kappa,K)
+    def test_forward_price_halving(self):
+        # Rational values of exp(-t x / 2**depth) on two spectral atoms.
+        for a,b in [(F(1,2),F(1,2)),(F(2,3),F(1,5))]:
+            def c(k):
+                return (a**k+2*b**k)/3
+            total=0
+            for j in range(5):
+                m=2**j
+                h=16//m
+                u,v=c(2*h),c(h)**2
+                self.assertGreaterEqual(u,v)
+                total+=(u-v)*sum(u**(m-1-i)*v**i for i in range(m))
+                self.assertEqual(total,c(32)-c(h)**(2*m))
+            self.assertEqual(total==0,a==b)
+
+    def test_physical_zero_wave_nonzero_drift(self):
+        # Upper adjacent particles, lower separated holes, all at column 0.
+        # Both quadratures vanish. Factor out 1-cos(pi/4) from real L.
+        sites=[(l,r,c) for l in range(2) for r in range(8) for c in range(8)]
+        bonds=[((l,r,c),(l,(r+dr)%8,(c+dc)%8)) for l,r,c in sites
+               for dr,dc in ((1,0),(0,1))]
+        x={s:int(s[0]==1) for s in sites}
+        for s in [(0,0,0),(0,1,0),(1,0,0),(1,4,0)]:
+            x[s]=1-x[s]
+        self.assertEqual(sum(x.values()),64)
+        self.assertTrue(all(sum(x[l,r,c] for l in range(2)
+                                for r in range(8))==8 for c in range(8)))
+        def disagreements(y):
+            return sum(y[i]!=y[j] for i,j in bonds)
+        for A in (1,1024):
+            drift=0
+            for i,j in bonds:
+                if i[2]==j[2] or x[i]==x[j]:
+                    continue
+                self.assertIn(0,(i[2],j[2]))
+                y=x.copy()
+                y[i],y[j]=x[j],x[i]
+                delta=disagreements(y)-disagreements(x)
+                drift+=64*(x[i]-x[j])*(int(i[2]==0)-int(j[2]==0))/(1+F(A)**delta)
+            self.assertEqual(drift,256*(F(1,1+A*A)-F(1,2)))
