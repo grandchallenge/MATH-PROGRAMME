@@ -296,7 +296,7 @@ class EditorialGateTests(unittest.TestCase):
         second_ids = {n for n in range(42, 246) if n not in (99, 101, 138, 241)}
         third_ids = {n for n in range(246, 447) if n != 390}
         self.assertEqual(set(actual) - post_baseline_admission_ids(), expected_ids | second_ids | third_ids | set(range(670, 677)) | {1} | {656, 665, 669, 682, 684, 690, 692, 703, 704, 715, 721, 733, 735, 737, 744, 746, 752, 754, 757, 771, 717, 718, 722, 747, 748, 763, 776, 777, 678, 697, 720, 765, 772, 804, 809, 811, 828, 832, 834, 836, 780, 781, 794, 795, 797, 798, 799, 800, 801, 803, 806, 807, 808, 814, 816, 818, 823, 833, 841, 842, 843, 844, 845, 846, 847, 658, 659, 666, 677, 681, 686, 687, 688, 691, 693, 694, 695, 698, 699, 700, 701, 705, 706, 707, 709, 710, 711, 714, 716, 719, 723, 724, 726, 727, 729, 731, 734, 736, 738, 739, 740, 743, 751, 753, 755, 756, 758, 759, 760, 761, 762, 764, 766, 767, 768, 769, 773, 774, 778, 779, 782, 785, 787, 788, 790, 792, 802, 805, 810, 812, 813, 817, 819, 821, 824, 826, 827, 829, 830, 831, 837, 838, 840, 849, 850, 652, 653, 654, 655, 657, 660, 661, 662, 663, 664, 667, 668, 679, 680, 683, 685, 689, 696, 702, 708, 712, 713, 725, 728, 730, 732, 741, 742, 745, 749, 750, 770, 775, 783, 784, 786, 789, 791, 793, 796, 815, 820, 822, 825, 835, 839, 848, 851},
-                         "Only previously admitted cohorts plus the exact hash-pinned #1 legacy promotion may be accepted")
+                         "Only original cohorts plus the exact hash-pinned #1 legacy promotion belong to the historical baseline")
         row = copy.deepcopy(actual[7])
         for k in ("legacy25_typography_id", "legacy25_authority", "legacy25_browser_receipt"):
             self.assertIn(k, row)
@@ -934,7 +934,7 @@ class EditorialGateTests(unittest.TestCase):
         self.assertEqual(len(owners), 1221)
         admitted = load_batch_admissions(ACCEPTANCE)
         self.assertFalse(set(admitted) - universe)
-        self.assertEqual(set(admitted) & {1, 2, 3}, {1})  # #2/#3 remain unadmitted legacy exemplars
+        self.assertEqual(set(admitted) & {1, 2, 3}, {1, 2})  # #3 remains an unadmitted legacy exemplar
 
     def test_render_amendments_are_exact_and_historical_sources_preserved(self):
         """Typographical corrections cannot rewrite historical admission evidence."""
