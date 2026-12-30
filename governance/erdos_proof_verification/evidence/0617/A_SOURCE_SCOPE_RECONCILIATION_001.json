@@ -1,0 +1,155 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0617-A",
+  "problem_id": 617,
+  "parent_cohort_issue": 3218,
+  "source_audit_issue": 1888,
+  "claim_sha": "49a38ff1a90531fbaf837f960d736a172b9c4c0b",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "64f5cc6d623c16c5f0ccb5acf38b3bcc3a09a633ccb7e4081873a4f3d2139d55",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "historical_catalogue_status": "falsifiable",
+  "historical_catalogue_pin": "teorth/erdosproblems@536408716724a2402bdfa7c1d764bf83d64a8c89:data/problems.yaml",
+  "historical_catalogue_blob": "4e60263a80af6207aca494d2e1388e44fa372889",
+  "prior_source_returns_reused": [
+    {
+      "id": 7016694394,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1888#issuecomment-7016694394",
+      "sha256": "9208ca62ebdd95021029dab7f03f22fd4903a383b482316e1ea39441d0df4a5e"
+    },
+    {
+      "id": 7016701112,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1888#issuecomment-7016701112",
+      "sha256": "3b259e23eb39e9cb7e8049fa72f92c36d68a708820a5ca3b1d73a1c3e4ac8d53"
+    },
+    {
+      "id": 8210996693,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1888#issuecomment-8210996693",
+      "sha256": "73ab7a5480827a999d758dfc001295eb7a7c1a406a2ad97db6d5b017a5fd4876"
+    },
+    {
+      "id": 8237627663,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1888#issuecomment-8237627663",
+      "sha256": "306fe3f9b1f1cf99b0a764c8b313cbd57673a6098dfac96cdda0ab2d7595c400"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "stage": "a6451dd0adb8a38aab9bdca99a83cc6a1249e303",
+    "n": 617,
+    "blob": "00d66959000836d924b23d2ac5703b3311afc7f8",
+    "norm": "67b6cfee33bfcd2bd62367b3b6cc1c1ad346bcdc38123544d1a4b4792602630c",
+    "maths": 20,
+    "path": "governance/erdos_compendium/editorial/0617.md",
+    "proposed_disposition": "SOURCE-BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW",
+    "not_published": true
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY exact statement and actual externally reported compilation/kernel receipt checks; not independent human/theorem review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A source-scope review, separate scoped editorial decision; original issue OPEN_RETURNED, no status/triage/cert promotion. No duplicate proving or heavy replay.",
+  "literature_status_current": "SOURCE_CONFLICT__EXTERNALLY_REBUILT_FULL_LEAN_PROOF__CATALOGUE_FALSIFIABLE_OPEN",
+  "source_files": {
+    "current_catalogue": {
+      "file": "0617-site.html",
+      "sha256": "8c523741c2f47a732913af22b9f524a833118414b27c1cb46142485689621f84",
+      "bytes": 28938
+    },
+    "EG99_original": {
+      "file": "0617-EG99.pdf",
+      "sha256": "3b21b6238428b30e7ee7241d8e0d8989ed0a28c839745aac4289145c722660cd",
+      "bytes": 439212
+    },
+    "HHKK_primary": {
+      "file": "0617-HHKK.pdf",
+      "sha256": "05117b954f6b9a6dcf0c21ebb1a4a507eb6bb942fb5fb51ce86a6fa7c4a9b988",
+      "bytes": 1251825
+    },
+    "current_FC": {
+      "file": "0617-current.lean",
+      "sha256": "2ad3e38aa0af1f1e76879f4f8ff1d6b152cf8d48a1cb3c8120a86efb9512aca7",
+      "bytes": 2971
+    },
+    "author_Lean": {
+      "file": "0617-Er617.lean",
+      "sha256": "cf5648454c4e596c79dec0a5a0dce028e54094151d4843a7e79145d7ab737937",
+      "bytes": 10421
+    },
+    "external_rebuild_report": {
+      "file": "0617-rebuild.html",
+      "sha256": "6caf3cab9adf2010cf89fddc27795bdb1f6e8370e63740088f6e788f3bcb93ec",
+      "bytes": 66272
+    },
+    "rebuild_README": {
+      "file": "0617-rebuild-README.md",
+      "sha256": "23f978e4b85cf367f086b814857b1bd7859149c443c1b6a25a44b38ab79b0032",
+      "bytes": 4677
+    },
+    "build_log": {
+      "file": "0617-build.log",
+      "sha256": "20273b5af75a85e0d9d417cf515e4d47416ac5119515b2150c1f2f7b2381c9e6",
+      "bytes": 28830
+    },
+    "Check_log": {
+      "file": "0617-Check.log",
+      "sha256": "72b0c6bf352d4d4c0cf533a5e28b59a2c16cb1ecd2d2d428e30e20d0438dcaea",
+      "bytes": 2078
+    },
+    "fresh_kernel_log": {
+      "file": "0617-leanchecker_fresh.log",
+      "sha256": "3a041baea8a0b41f4a6d3ef9e3d855858349619ea0cda04643a89662110392a9",
+      "bytes": 784
+    },
+    "bridge_source": {
+      "file": "0617-Bridge.lean",
+      "sha256": "97f53581ade61f281e364fffb6b7d42afed02bb791823ae48867860158c2f580",
+      "bytes": 664
+    },
+    "bridge_log": {
+      "file": "0617-Bridge.log",
+      "sha256": "db8208ba8653502aacbf1cdc8b7492344b86adbfbf375c3b841f03d983fb36a5",
+      "bytes": 168
+    },
+    "tamper1": {
+      "file": "0617-Tamper1.log",
+      "sha256": "07c27f11fcea03320b8d860c9dca28b6acc5d01921972f4975ff2c8c240935b0",
+      "bytes": 431
+    },
+    "tamper2": {
+      "file": "0617-Tamper2.log",
+      "sha256": "a1ca1d5d8b675fc28e25269b16537d2c13dcaf4492ad5bc4db696838a1d31d16",
+      "bytes": 395
+    },
+    "tamper3": {
+      "file": "0617-Tamper3.log",
+      "sha256": "b2e2cb7c266eb0b23040d69481021befad0e9652a603c057dd24be282d147476",
+      "bytes": 517
+    }
+  },
+  "source_lock": {
+    "original": "Erd\u0151s\u2013Gy\u00e1rf\u00e1s 1999 author scan p80 Conjecture1, boundary affine plane and r3/r4; current primary direct.",
+    "written_new": "Hexagon2612.03219v1 Thm1 universal exact r\u22653, source paper 213 physical PDF pages, external README calls 214; no independent whole-paper audit.",
+    "author_Lean": "H0W4RD-dev/erdos-617-proof@609ef9b72d6d8bcdb7fa8d2207f61ee0ffe61cdf Lean/Erdos617.lean exact signature and nine ranges",
+    "current_FC": "google-deepmind/formal-conjectures@384a0d0e79b08027ae992a3feda8fa75c794806a:FormalConjectures/ErdosProblems/617.lean OPEN/sorry",
+    "external_verification": "pw/erdosproblemaday-verification@c9b8367c8544221587659ceb9caa834354de9f6b 617/howe-huffman-kohlmeyer-kruer-lean-rebuilt, actual 21 module build rc0, fresh kernel rc0, exact FC Bridge rc0, ordinary three axioms; three altered target logs rc1. Report uses pinned Mathlib caches, no human referee or GCL replay."
+  },
+  "semantic_comparison": {
+    "original": "For each r\u22653, every r-edge colouring of complete graph on r\u00b2+1 vertices has r+1 vertices with a missing colour; equivalently impossible balanced colouring.",
+    "current": "Catalogue FALSIFIABLE not false, new claim unendorsed; FC exact main open/sorry, fixed-case registry separate.",
+    "new_claim": "HHKK Thm1 exactly original universal, Lean theorem erdos_617 covers nine ranges all r\u22653. External actual source build rc0, fresh kernel rc0, exact statement bridge to provider, three ordinary axioms. No independent GCL replay.",
+    "negative_control": "Prior finite CNF and graph partition \u03b1(G_k)\u2264r equivalence. r2 K5 pentagon complementary coloring all10 triangles see both; r3 affine plane K9 merged directions all126 four-sets see all3 colors; finite boundary check not full proof. Tamper controls rejected changing r\u00b2+1, r\u22653 or r+1. No actual falsity or theorem promotion from FALSIFIABLE tag."
+  },
+  "finite_fixture": {
+    "control_capture": "f67e2ead97b2430d918101c5e82fb6d0",
+    "receipt_sha256": "beed01beab1c54d55140a03438d68e6d38109c4f3bb6af2ae04e3d847b50e56c",
+    "scope": "finite affine K9 and two-colour pentagon boundary examples"
+  }
+}
