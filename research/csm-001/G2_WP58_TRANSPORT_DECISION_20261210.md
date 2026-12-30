@@ -2749,3 +2749,101 @@ The unregressed variance divided by N is larger by $2p^5(1-p)$. This checks the 
 The collective winding oracle uses a 924-state physical half-count bilayer row of length six, with one occupied and one empty frozen vertical neighbor per site. It checks every same-type collective endpoint exchange and its actual horizontal swap route, exact configuration-space divergence for zero and nonzero Fourier-like rational modulation, and unwrapped winding displacement. A centered total charge and the nonlinear mixed-layer innovation of Section 24.4 are used as the two coefficient directions. Optimize the cost at the SAME EXACT finite winding displacement by projecting along the zero-winding linear combination of these fields; verify the optimized physical edge energy directly and its zero divergence and preserved displacement. In this finite fixture the ratio of optimized to original energy is 1 at A=1, approximately 0.9727215 at A=2, and approximately 2.88610e-10 at A=1024. These are finite row algebra results at fixed finite winding, not estimates of the thermodynamic response or evidence of a vanishing finite-rate measure. In particular the finite displacement constraint is not identical to the limiting density calibration; the latter is verified separately by exact conditional product moments and the analytical regression. The large strong-ordering improvement demonstrates why nonlinear joint coefficients are worth investigating, not why the hierarchy must saturate K_*.
 
 Rational Hilbert-space fixtures additionally check the weak-limit energy accounting of Section 24.3, including saturation with a strictly larger microscopic cell energy. They are not physical spectral measurements.
+
+## 25. Collective transport by forward physical histories
+
+This construction allows all physical exchange histories, with no fixed spatial support or prescribed cross-section. It attains the optimum of Section 20.5 by forward evolution alone. It also gives a positive decomposition of the excess price into observable prediction errors. We do not evaluate those errors in the thermodynamic material.
+
+### 25.1 Superpose first, then charge the physical edge cost
+
+Work on the common subsequence with the normalized complex wave (equivalently the two real quadratures). Set $S_n(t)=\exp(-tL_n)$ and $C_n(t)=\langle Z,S_n(t)Z\rangle$. For a horizon T take
+
+$$
+U_n(T)=\int_0^T S_n(s)Z\,ds,\qquad J_n(T)=\nabla_n U_n(T).
+$$
+
+The value at each configuration is obtained from the expected time integral of the density for the actual accelerated heat-bath process started there. Equivalently start signed mass $\pi Z$ (separate the quadratures). By reversibility its time-s density relative to equilibrium is $S_n(s)Z$. Across $X\to Y$ the time-integrated net outgoing mass is $-\pi(X)c(X,Y)J_n(T)(X,Y)$ with the Section 20.5 jump convention and microscopic exchange rate c. Parallel bonds can be kept separate. This uses only physical exchanges. Squaring individual trajectory costs before cancellation would give a different problem.
+
+The divergence is $Z-S_n(T)Z$. Every other flow with this divergence adds a field orthogonal to the gradient, so these routes already minimize over every circulation. Direct integration gives
+
+$$
+\|\nabla_n^*J_n(T)-Z\|^2=C_n(2T),\qquad
+\|J_n(T)\|^2=\int_0^T[C_n(s)-C_n(T+s)]\,ds.
+$$
+
+The density spectral laws are tight by the bare energy bound. Their limit $\nu$ is unique on the common subsequence by the resolvent transform $1/(z+d(z))$. Thus $C_n(t)\to C(t)=\int e^{-t x}\,d\nu(x)$. Monotone convergence at zero gives $\int x^{-1}d\nu=1/d_0$, excluding a zero atom. At infinity,
+
+$$
+\int x\,d\nu=\lim_{z\to\infty}z\int\frac{x}{z+x}\,d\nu
+=\lim_{z\to\infty}\frac{z d(z)}{z+d(z)}=K_*.
+$$
+
+In particular the mean here is taken AFTER the volume limit. Taking volume first and then T to infinity gives vanishing divergence error and squared cost $1/d_0$. A slow diagonal suffices. No inverse bound on the smallest finite-volume rate is used.
+
+For any bounded-cost charge flow $B_n$ the pairing with $J_n(T)$ tends at fixed T to $\int_0^T C(s)ds$, since $\|U_n(T)\|\le T$. Consequently every asymptotically optimal sequence agrees in norm with these forward routes in the iterated limit. Against the plateau lift of Section 18, every charge flow pairs with $\nabla_n W_n$ asymptotically to one. Hence along the optimal diagonal
+
+$$
+\lim_n\|J_n(T_n)-\nabla_n W_n/K_*\|^2
+=\frac1{d_0}-\frac1{K_*}
+=\frac{\eta((0,\infty))}{d_0 K_*}.
+$$
+
+### 25.2 Exact price by repeated halving of the observation time
+
+Put $R_n(t)=S_n(t)Z-C_n(t)Z$. Its squared norm tends to $V(t)=C(2t)-C(t)^2$. At each t this is the variance of $e^{-tx}$ under $\nu$. There is an exact positive accounting of the full cost. With $m_j=2^j$ and $s_j=t/(2m_j)$ it reads
+
+$$
+\boxed{
+\frac1{d_0}-\frac1{K_*}
+=\int_0^\infty\sum_{j\ge0}V(s_j)
+\sum_{i=0}^{m_j-1} C(2s_j)^{m_j-1-i}C(s_j)^{2i}\,dt .
+}
+$$
+
+Indeed the j-th term is the difference of successive powers $C(t/m_j)^{m_j}-C(t/(2m_j))^{2m_j}$. Their limit before differencing is $e^{-K_*t}$ by the first moment above. Nonnegativity permits summation under the integral. In particular the excess is at least $2\int_0^\infty V(s)ds$. Vanishing at even one fixed positive lag forces a point mass by strict injectivity, so suffices for the entire forward construction to attain the plateau. Strict positivity at one lag would refute that price. Finite-volume strict positivity alone does neither.
+
+One lag gives a quantitative lower bound too. Variance is at most the squared error about $e^{-tK_*}$. By integrating the exponential difference, its absolute value at x is bounded by $|x-K_*|\min(t,1/x)$. Since $\min(t,1/x)^2\le t/x$,
+
+$$
+V(t)\le t\int\frac{(x-K_*)^2}{x}\,d\nu(x)
+=tK_*^2\left(\frac1{d_0}-\frac1{K_*}\right).
+$$
+
+### 25.3 Two independent histories with only partial initial information shared
+
+Tile as in Section 23.3 with side b and one-cell corridors. Share only the corridor and leftover bits and one physical count per bilayer square. Write P for conditional expectation onto this information. Given it, the interiors are conditionally independent by nearest-neighbor factorization and the fixed counts. Tensorization of conditional variance and Section 23.3 give
+
+$$
+\|(I-P)R_n(t)\|^2\le 4a_0 C_{A,b}/n^2
+$$
+
+since both summands of the residual have energy at most $a_0$. Thus one may let b grow slowly, with $b/n\to0$, keeping the bound vanishing. The shared bits outside squares have vanishing fraction, but remain in the conditioning.
+
+Resample two independent interiors given the shared data, then run independent physical evolutions for time t. On copy a record $D_a=Z(X_t^a)-C_n(t)Z(X_0^a)$. Conditional independence gives
+
+$$
+0\le\|R_n(t)\|^2-\mathbb E[\overline{D_1}D_2]
+=\|(I-P)R_n(t)\|^2.
+$$
+
+Thus the entire price formula survives this initial randomization. Moreover the remaining prediction is exactly orthogonal to every polynomial of degree at most two in the shared counts and bits. Indeed such a polynomial lifts to degree at most two in centered physical spins. Complement kills even degrees. By translation and layer symmetry the projection of any linear polynomial onto the wave and layer sector is a multiple of Z, killed by the regression. This argument uses the symmetry of the unprojected residual and then conditional expectation, so the tiling need not be translation invariant.
+
+There is a further exclusion. For every fixed cylinder V the pairing of $R_n(t)$ with its normalized Fourier sum tends to zero by symmetry projection and Section 23.3, since the residual is density-orthogonal with bounded energy and norm. For the projected residual the same holds for cylinders with uniformly bounded Fourier norm by the displayed error estimate. These statements exclude individual fixed local tests. They give no uniform estimate over growing nonlinear families.
+
+For a spatial accounting, start with just the shared exterior and global count, then reveal the counts by recursively bisecting groups of squares down to single squares. Write $P_0,\ldots,P_r=P$ for these nested conditional expectations. In the replica formula the correlation is exactly
+
+$$
+\|P_0 R_n(t)\|^2+\sum_{j=1}^r\|(P_j-P_{j-1})R_n(t)\|^2 .
+$$
+
+This follows by orthogonal increments. Each partial sum is obtained by sharing only the data revealed so far and sampling the remaining variables from the joint conditional law. At coarser levels counts in the same group cannot be independently sampled. The initial exterior term must also be controlled. The unresolved material estimate is vanishing of this whole nonnegative sum at one fixed positive lag on every candidate subsequence. Controlling each fixed level separately would allow energy to escape into growing levels. This leaves microscopic and intermediate relaxation unrestricted.
+
+### 25.4 A physical finite-volume obstruction to exact linear prediction
+
+At n=8 start with the upper layer empty and the lower full. Put two particles in upper rows 0 and 1 of column zero, and two holes in lower rows 0 and 4 of the same column. Every column has its original total, so Z vanishes. For the unnormalized cosine sum of physical charge, its image under L at this state is
+
+$$
+256(1-\cos(\pi/4))\left(\frac1{1+A^2}-\frac12\right).
+$$
+
+The four upper horizontal moves each break a neighboring pair, adding two disagreements. The four lower moves preserve disagreement count. All other moves preserve the wave. Thus Z is not an eigenvector at this volume for A greater than one, and strict injectivity gives positive residual variance at every positive lag there. The test enumerates these physical moves exactly and separately checks the halving identity with rational two-atom values. Neither check bounds the limiting variance away from zero.
