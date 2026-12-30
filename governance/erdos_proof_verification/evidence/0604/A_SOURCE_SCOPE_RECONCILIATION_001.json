@@ -1,0 +1,156 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0604-A",
+  "problem_id": 604,
+  "parent_cohort_issue": 3218,
+  "source_audit_issue": 1875,
+  "claim_sha": "2d234b530f013e1d46a987c797e84b0d93c442ec",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "dce0c420adff1b2ade6d4145ef7ef511149808bcb2b0078d1556d2063cb61155",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "historical_catalogue_status": "open",
+  "historical_catalogue_pin": "teorth/erdosproblems@536408716724a2402bdfa7c1d764bf83d64a8c89:data/problems.yaml",
+  "historical_catalogue_blob": "4e60263a80af6207aca494d2e1388e44fa372889",
+  "prior_source_returns_reused": [
+    {
+      "id": 7007836455,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1875#issuecomment-7007836455",
+      "sha256": "5f8211fdc4ce07978039ae35a268b3aa987cf6085d39161e988aaf363f11f4d8"
+    },
+    {
+      "id": 7007847297,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1875#issuecomment-7007847297",
+      "sha256": "4ba4b5dc998fef721d4ef5a0a41f80311b4fe51d57687895cc8c7cbe8a8bd6e3"
+    },
+    {
+      "id": 8214439052,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1875#issuecomment-8214439052",
+      "sha256": "840b36dfce7153cb58ab15a605acd1628f056d6ad914da183d19e59e6604770e"
+    },
+    {
+      "id": 8237284240,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1875#issuecomment-8237284240",
+      "sha256": "c9092a2d541257e42271cdf45ea2d4af9dc4771287159ddd368070a144f30989"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "stage": "5040bbddbb8ad2566e88d0f1593a80f7271196d5",
+    "n": 604,
+    "blob": "dd3dead293a68c921b5ca34505a50e61c591b491",
+    "norm": "01ebf22b6e2f99e6800e0e65a24c96d73d4e8180f1ca944855717bcb56fa3c5c",
+    "maths": 29,
+    "path": "governance/erdos_compendium/editorial/0604.md",
+    "proposed_disposition": "SOURCE-BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW",
+    "not_published": true
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY exact statement, external compiler receipt and scope check; not independent human/theorem review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false,
+    "stronger_question_resolved": false
+  },
+  "next_action": "Protected Phase A source-scope review and separate editorial judgment; original OPEN_RETURNED source issue and scientific proof/cert/triage boundaries untouched, no duplicate solving.",
+  "literature_status_current": "SOURCE_CONFLICT__EXTERNAL_REPLAY_WEAK_PINNED_THEOREM__SHARP_AND_AVERAGE_OPEN",
+  "source_files": {
+    "current_catalogue": {
+      "file": "0604-site.html",
+      "sha256": "825e2c6ce79a91a8b0a3cb7fb0caa2e1b6c683adc826e1414ca916306409f83e",
+      "bytes": 31341
+    },
+    "Er75_primary": {
+      "file": "0604-Er75.pdf",
+      "sha256": "fc1b5966a19a3e0a0eebbc65ae277037f5d3f818e1b1c45f0fe525564a5d32cf",
+      "bytes": 1821105
+    },
+    "KaTa_primary": {
+      "file": "0604-KaTa04.pdf",
+      "sha256": "72290fbb985789df9023e166a96dd06110ed79d4c92ca6dbbc0c4060d0f79035",
+      "bytes": 207040
+    },
+    "OAI_primary": {
+      "file": "0604-OAI.pdf",
+      "sha256": "6350959db2b8310fdad1792ad04d4f8d64d6c030808cb6d00b29eb66513789f0",
+      "bytes": 495923
+    },
+    "OAI_Pins": {
+      "file": "0604-Pins.lean",
+      "sha256": "28f1d7024bb3f24db8393ff3eef1c0ce5da7cbc3d2f953827403dd939d39b468",
+      "bytes": 9864
+    },
+    "current_FC": {
+      "file": "0604-current.lean",
+      "sha256": "672fba034afaaa3a9af4f66cf5c9f3180f597a805e9fc75654f83f5d769dce8e",
+      "bytes": 6363
+    },
+    "external_application": {
+      "file": "0604-ExternalApplication.lean",
+      "sha256": "50792ee4f31f743419e988f8e3ecb3d067568b744b5130e56341a2bc377bf68e",
+      "bytes": 925
+    },
+    "verification_report": {
+      "file": "0604-VERIFICATION.md",
+      "sha256": "75acc9c9811dedc250e9faa8bd8e6efbca65b4850415d956238b88b2ea5d1cf6",
+      "bytes": 5535
+    },
+    "direct_receipt": {
+      "file": "0604-direct-receipt.json",
+      "sha256": "c45892bf53d0ab6211157ec5c53ac0acd97642973bc18c260c0395ac8ad1f707",
+      "bytes": 46603
+    },
+    "compiler_log": {
+      "file": "0604-direct-compiler.log",
+      "sha256": "6c55891d54f5653db7531f381cf353fd8dbbb5e33a705ee311cd9924f8afe992",
+      "bytes": 5846
+    },
+    "lake_receipt": {
+      "file": "0604-lake-receipt.json",
+      "sha256": "d8a77155fb544906899a8c6f900af5aa4da6aac1fa2f51ad3c7179444ed7f5e0",
+      "bytes": 8720
+    },
+    "lake_log": {
+      "file": "0604-lake-build.log",
+      "sha256": "6b31867f647477c3d1a2c3d3f3072a42d78eee1b99f707b5b673f0b927273b87",
+      "bytes": 8160
+    },
+    "bridge_source": {
+      "file": "0604-CurrentTargetBridge.lean.txt",
+      "sha256": "48266a4a8aa1d35c259c10d2a225f186661ff85158774ee1b7fc98adc2523337",
+      "bytes": 1136
+    },
+    "bridge_receipt": {
+      "file": "0604-current-target-bridge.json",
+      "sha256": "91ee29085a6efc8a36e7507cc04ddcd5ebbaf46cff1e23ebd2022e27cd4ae405",
+      "bytes": 1300
+    },
+    "bridge_log": {
+      "file": "0604-current-target-bridge.log",
+      "sha256": "fa82e36ab76a1b5c3c4da483f58582057061d32c80646a05327daf405276184f",
+      "bytes": 274
+    },
+    "old_FC_bridge": {
+      "file": "0604-bridge-fc.lean",
+      "sha256": "0f29c3237a8f282af9955bdbb0542866a2c388cd9235e2024c4350c6074722b5",
+      "bytes": 5838
+    }
+  },
+  "source_lock": {
+    "original": "Er75f https://static.renyi.hu/~p_erdos/1975-25.pdf printed p99\u2013100 distinction average vs maximum and total distances, prior exact source review.",
+    "Katz-Tardos": "https://old.renyi.hu/~tardos/katz.pdf Cor6 exponent (48\u221214e)/(55\u221216e)\u2212\u03b5, prior review.",
+    "OAI_primary": "openai/math@1581d4cbdd69a0faf34b2089614fe2a814316a6a preprints/The-weak-pinned-planar-distance-theorem-September-23-2026/paper.pdf Thm1.1 Cor1.2; Pins.lean@adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+    "current_FC": "google-deepmind/formal-conjectures@384a0d0e79b08027ae992a3feda8fa75c794806a exact weak solved metadata, sharp/average open; old actual bridge FC84cf7f8adfb0ea8d14c7d00bdf145cc9032bdf88 file diff only metadata/linter at weak main.",
+    "external_adapter": "MendozaLab/erdos-experiments@09f72c57ed2d98906b9cf03bff2091f6fe73807f proofs/erdos604 ExternalApplication.lean and exact compiler, Lake, bridge receipts; 58 module invocations rc0, compiled dependency caches reused, three ordinary axioms on exact target, no GCL execution"
+  },
+  "semantic_comparison": {
+    "original": "Uniform pinned distinct distances weak n^(1\u2212\u03b5) for each fixed \u03b5>0 and sharper n/\u221alog n. Average n\u00b2/\u221alog n distinct stronger; zero self-distance adds one.",
+    "current": "Direct FC weak theorem solved badge with external adapter link, actual upstream proof placeholder, sharper and average open. Current catalogue explicitly unendorsed weak proof claim.",
+    "new_claim": "OAI Theorem1.1 uniformly vanishing fraction of ordered distinct pairs in multiplicity fibers \u2265n^s for fixed s>0, Cor1.2 almost every pin has n^(1\u2212\u03b5) nonzero distances. Actual MendozaLab adapter/bridge external build log and rfl matching at old FC source, same current weak proposition and pinnedDist definition, three standard axioms reported. Not GCL kernel replay, no quantitative rate.",
+    "negative_control": "Regular polygon plus center: center one distance, not every pin. Cauchy\u2013Schwarz energy lemma prior exact finite, does not prove asymptotic. Fixed weak exponent loses more than sqrt log, so no sharp or average strong claim. No priority/prize or original issue closure."
+  }
+}

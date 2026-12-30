@@ -1,0 +1,120 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0588-A",
+  "problem_id": 588,
+  "parent_cohort_issue": 3217,
+  "source_audit_issue": 1859,
+  "claim_sha": "70269517e88406bfcd2190a183c7ed6ffa266190",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "ca2e2ecdee1af61b0b953785c6e59d8841ba3a82e39dbf293dae08869a74100a",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "historical_catalogue_status": "open",
+  "historical_catalogue_pin": "teorth/erdosproblems@536408716724a2402bdfa7c1d764bf83d64a8c89:data/problems.yaml",
+  "historical_catalogue_blob": "4e60263a80af6207aca494d2e1388e44fa372889",
+  "prior_source_returns_reused": [
+    {
+      "id": 6999677634,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1859#issuecomment-6999677634",
+      "sha256": "a1c3797b0880125b55a9915de2b70c9f8d3dc877fd15bc1140f00c5d7a82020b"
+    },
+    {
+      "id": 6999681851,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1859#issuecomment-6999681851",
+      "sha256": "0e2e593b143a731f2c73f28cbe710d68004aff26d8382964b21d6ed654b23ee4"
+    },
+    {
+      "id": 8213661834,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1859#issuecomment-8213661834",
+      "sha256": "9ee00d64ab2a47d178864f6c7652ca4e20a00c85f1e5297ef36a1ec9972c7241"
+    },
+    {
+      "id": 8213707234,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1859#issuecomment-8213707234",
+      "sha256": "4a589dbaf2f21237445e28158076a9131bbb9ed73c64f8519c35ab21702ed9df"
+    },
+    {
+      "id": 8237197005,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1859#issuecomment-8237197005",
+      "sha256": "08897ca71841cccb7c6e0db3177c0c90c3832d73137116ff43bbd7077f4cefcc"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "stage": "d04e26009d0a05202d9eceb3913c7d450b6925b6",
+    "n": 588,
+    "blob": "73fbe545d4f1681508c865c84d8f31577fac9987",
+    "norm": "43c3f858d4651252e3c9f0ac66f46553cf39e5c3e79f40313051d3a67ef89890",
+    "maths": 28,
+    "path": "governance/erdos_compendium/editorial/0588.md",
+    "proposed_disposition": "SOURCE-BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW",
+    "not_published": true
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY role-scoped source and exact statement checks, not independent human/theorem review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A source-scope review, separate editorial judgment; original OPEN_RETURNED issue retains older primary-source obligations. No source-lock, proof status or certification promotion, no duplicate proving.",
+  "literature_status_current": "SOURCE_CONFLICT__REGISTERED_EXTERNAL_MAIN_PROOF_AND_PRIMARY_MARKED_CUBIC_CLAIM__CATALOGUE_OPEN",
+  "source_files": {
+    "current_catalogue": {
+      "file": "0588-site.html",
+      "sha256": "2cb11b6dc8e414dc7e825c162fd31b70cd56c207addb34da028d304866f6e422",
+      "bytes": 30540
+    },
+    "Er84_primary": {
+      "file": "0588-Er84.pdf",
+      "sha256": "89f01b052cfb803ecf4d7e2bd6da3018478c5f1e77b42ad11047263ead2a69d6",
+      "bytes": 289076
+    },
+    "SoSt_primary": {
+      "file": "0588-SoSt.pdf",
+      "sha256": "d46c5ac417202f6379716841fd00272f9cce83afcd4130dc40e4229361ecbf02",
+      "bytes": 179348
+    },
+    "Thrubwell_primary": {
+      "file": "0588-Thrubwell.pdf",
+      "sha256": "d9257ee611556a18d31508a0096e2baabf15558dbb1dbc23025a1394d68e580b",
+      "bytes": 582605
+    },
+    "current_FC": {
+      "file": "0588-current.lean",
+      "sha256": "b2315e8315d30eb7c8c624bf0af7fb124c1d1499b063b26a0c957e3a92ba8fd4",
+      "bytes": 6813
+    },
+    "registry": {
+      "file": "0588-registry.json",
+      "sha256": "40f0400a244ae3ccaf6a0d582ed1df25ac0fc4f3794d0b787086b9aae0696e62",
+      "bytes": 12712
+    },
+    "registered_Challenge": {
+      "file": "0588-reg-Challenge.lean",
+      "sha256": "c00f845f3bcb89c47870275f54ef17dae6e659e95db33eb74a9c9e0ccb1d0ef9",
+      "bytes": 3382
+    },
+    "registered_solution": {
+      "file": "0588-reg-Official.lean",
+      "sha256": "6dcb8a78870c09442cf3c8d15aaa811abacdf213707ee2808cabce7f6e8fcddb",
+      "bytes": 1210
+    }
+  },
+  "source_lock": {
+    "original": "https://static.renyi.hu/~p_erdos/1984-18.pdf printed p101 Problem36 property P_k and f_k/n\u00b2\u21920. Text extraction of mathematical glyphs imperfect, corroborated by modern primary SoSt13 exact statement.",
+    "modern_lower": "arXiv:1107.0327v3 pp2\u20133 Theorem1, exact n^(2\u2212c/\u221alog n); earlier Ka63 Gr76 historical attribution only, originals not proof-checked.",
+    "current_FC": "google-deepmind/formal-conjectures@384a0d0e79b08027ae992a3feda8fa75c794806a:FormalConjectures/ErdosProblems/588.lean",
+    "marked_triple": "https://hexagonmath.org/pdf/2612.01655v1 marked-triple theorem and Cor1.1; arbitrary bounded concurrency quadruples o(n\u00b2), conditional on substantive new primary theorem.",
+    "registered_proof": "Palomar2026-12-18-000143-v1, tokengr1nder/Erdos588@aebd8ab627eee5789942ed4939baf9f8d441126b Challenge.lean and Submission/E101/Official.lean, native workflow49497514828 profile/verify SUCCESS"
+  },
+  "semantic_comparison": {
+    "original": "Fixed k\u22654, n distinct planar points with no k+1 collinear, maximal f_k of lines containing exactly k points; f_k(n)/n\u00b2\u21920. Exactly k equals at least k under cap.",
+    "current": "Current catalogue OPEN unendorsed new affirmative primary claim; FC main marked solved with registered external exact statement, local placeholder. Actual challenge/solution hashes match registry and external verify success.",
+    "new_claim": "Thrubwell arbitrary marked triples concentration on geometrically irreducible cubic; Cor1.1 o(n\u00b2) quadruples for fixed concurrency implies exact k-rich result. Separate registered external transport theorem yields official FC main. No GCL full replay or proof adjudication.",
+    "negative_control": "Pair-injection O(n\u00b2) alone too weak; n=k,k+1 maximal1. SoSt13 lower n^(2\u2212c/\u221alog n) compatible with little-o, not refutation. Two marked triple family applications and Bezout force common cubic, contradict four points on one line, conditional on substantive theorem. k=3 not included. No status, priority, certification or original issue closure."
+  }
+}
