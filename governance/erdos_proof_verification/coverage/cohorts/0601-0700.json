@@ -859,20 +859,21 @@
           "kind": "SOURCE_SCOPE_RECONCILIATION",
           "issue_number": 3218,
           "cohort_issue_number": 3218,
-          "work_status": "VERIFIED_BOUNDED",
+          "work_status": "PROTECTED_ADMITTED",
           "review_status": "ROLE_SCOPED_CRITICAL_PASS",
           "evidence_refs": [
             "governance/erdos_proof_verification/evidence/0610/A_SOURCE_SCOPE_RECONCILIATION_001.json",
             "governance/erdos_proof_verification/evidence/0610/A_SOURCE_AND_DRIFT_REVIEW_001.md",
             "governance/erdos_proof_verification/evidence/0610/A_RECONSTRUCTION_FIXTURE_001.txt",
-            "governance/erdos_proof_verification/evidence/0610/A_RETURN_BINDING_001.json"
+            "governance/erdos_proof_verification/evidence/0610/A_RETURN_BINDING_001.json",
+            "governance/erdos_proof_verification/evidence/0610/A_PROTECTED_CUSTODY_BINDING_001.json"
           ],
           "source_lock_receipt": "governance/erdos_proof_verification/evidence/0610/A_SOURCE_SCOPE_RECONCILIATION_001.json",
           "semantic_equivalence_receipt": "governance/erdos_proof_verification/evidence/0610/A_SOURCE_AND_DRIFT_REVIEW_001.md",
           "formal_replay_receipt": null,
           "axiom_report_receipt": null,
           "adversarial_review_receipt": "governance/erdos_proof_verification/evidence/0610/A_RECONSTRUCTION_FIXTURE_001.txt",
-          "protected_admission_ref": null,
+          "protected_admission_ref": "grandchallenge/MATH-PROGRAMME@63d68352a7b3fbb556a24bde20d9dd08e082ace0",
           "blocker": "SOURCE_CONFLICT_REPAIR_REQUIRED__JMRS21_LOG_DEPENDENCY_GAP__THEOREM_ADJUDICATION_REMAINS"
         },
         "B": {
@@ -939,8 +940,8 @@
       "topics": [
         "graph theory"
       ],
-      "source_issue_live_state": "NOT_RECONCILED",
-      "literature_status_current": "UNKNOWN_AWAITING_SOURCE_CHECK",
+      "source_issue_live_state": "OPEN_RETURNED",
+      "literature_status_current": "SOURCE_CONFLICT__REGISTERED_EXTERNAL_FULL_PART_I_NEGATIVE_AND_PART_II_LINEAR__PRIORITY_AND_HISTORICAL_SOURCE_HOLD",
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
@@ -951,16 +952,20 @@
           "kind": "SOURCE_SCOPE_RECONCILIATION",
           "issue_number": 3218,
           "cohort_issue_number": 3218,
-          "work_status": "UNEXECUTED",
-          "review_status": "NOT_REVIEWED",
-          "evidence_refs": [],
-          "source_lock_receipt": null,
-          "semantic_equivalence_receipt": null,
+          "work_status": "VERIFIED_BOUNDED",
+          "review_status": "ROLE_SCOPED_CRITICAL_PASS",
+          "evidence_refs": [
+            "governance/erdos_proof_verification/evidence/0611/A_SOURCE_SCOPE_RECONCILIATION_001.json",
+            "governance/erdos_proof_verification/evidence/0611/A_SOURCE_AND_DRIFT_REVIEW_001.md",
+            "governance/erdos_proof_verification/evidence/0611/A_RETURN_BINDING_001.json"
+          ],
+          "source_lock_receipt": "governance/erdos_proof_verification/evidence/0611/A_SOURCE_SCOPE_RECONCILIATION_001.json",
+          "semantic_equivalence_receipt": "governance/erdos_proof_verification/evidence/0611/A_SOURCE_AND_DRIFT_REVIEW_001.md",
           "formal_replay_receipt": null,
           "axiom_report_receipt": null,
-          "adversarial_review_receipt": null,
+          "adversarial_review_receipt": "governance/erdos_proof_verification/evidence/0611/A_SOURCE_AND_DRIFT_REVIEW_001.md",
           "protected_admission_ref": null,
-          "blocker": null
+          "blocker": "SOURCE_CONFLICT_REPAIR_REQUIRED__HISTORICAL_PRIMARY_SOURCE_AND_MATHEMATICAL_ADJUDICATION_REMAIN"
         },
         "B": {
           "task_id": "ERDOS-PV-0611-B",
@@ -1011,7 +1016,7 @@
           "blocker": null
         }
       },
-      "closure_status": "NOT_STARTED",
+      "closure_status": "IN_PROGRESS",
       "mathcert_status": "NOT_SUBMITTED",
       "certification_ref": null,
       "closure_evidence_refs": []
