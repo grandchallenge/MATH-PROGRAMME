@@ -1,0 +1,141 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0611-A",
+  "problem_id": 611,
+  "parent_cohort_issue": 3218,
+  "source_audit_issue": 1882,
+  "claim_sha": "e6e850bd18a10979b271f6568a1b8e609c1c604d",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "b62bebbd809f28397c3e53aa9f9012c760f41d32fca00be68af9024465e444e0",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "historical_catalogue_status": "open",
+  "historical_catalogue_pin": "teorth/erdosproblems@536408716724a2402bdfa7c1d764bf83d64a8c89:data/problems.yaml",
+  "historical_catalogue_blob": "4e60263a80af6207aca494d2e1388e44fa372889",
+  "prior_source_returns_reused": [
+    {
+      "id": 7009050834,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1882#issuecomment-7009050834",
+      "sha256": "2d32c5567de3ed33edf4328e3c434310a88208c16b25f3923614fa167fe64f4a"
+    },
+    {
+      "id": 7009055952,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1882#issuecomment-7009055952",
+      "sha256": "2f73e91f27edd8c587bd8dd6803f73071770cfa5685fd877d6cd6abe4ff75da7"
+    },
+    {
+      "id": 8211143565,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1882#issuecomment-8211143565",
+      "sha256": "69cae8348f1325b5d320b1ccad650e2eb839f71c9461ee31553f37535a00a23d"
+    },
+    {
+      "id": 8236596523,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1882#issuecomment-8236596523",
+      "sha256": "822b7b5cd1249ea031270b4926640dda44e1d00af53e105f0a06550f8caab58d"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "stage": "87d3437b81d3fd128257fecda3fc02a75a36b8f5",
+    "n": 611,
+    "blob": "dd130db657d27dc7aa9fcd920cb65a47ce1583c9",
+    "norm": "4b0c73ddbd1917eb4486d86235d6a1821b81c9de1c702c009f7518ced2c40624",
+    "maths": 25,
+    "path": "governance/erdos_compendium/editorial/0611.md",
+    "proposed_disposition": "SOURCE-BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW",
+    "not_published": true
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY role-scoped exact statement, native external verification and provenance check; not independent human/theorem review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "priority_adjudicated": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A source-scope review, separate editorial judgment; original OPEN_RETURNED issue remains held for historical source lock, no closure or status/triage/cert promotion. No duplicate proving.",
+  "literature_status_current": "SOURCE_CONFLICT__REGISTERED_EXTERNAL_FULL_PART_I_NEGATIVE_AND_PART_II_LINEAR__PRIORITY_AND_HISTORICAL_SOURCE_HOLD",
+  "source_files": {
+    "current_catalogue": {
+      "file": "0611-site.html",
+      "sha256": "3dbd36f94866cae13cd0f2c36a6f241e8111c2ac39707da2daa5a4027ec97cd2",
+      "bytes": 29874
+    },
+    "Davis_linear": {
+      "file": "0611-linear-transversals.html",
+      "sha256": "25e8ba60a81893dfd829456e694a9f3717f11fceb4a337c13ed7793afe1f5cde",
+      "bytes": 74072
+    },
+    "Davis_threshold": {
+      "file": "0611-threshold.html",
+      "sha256": "66ba63544c516189b536ea8825b725b14c1c13d4de93cfa465f76b9aa7c87db4",
+      "bytes": 43864
+    },
+    "Davis_review": {
+      "file": "0611-linear-review.html",
+      "sha256": "b32516857a033ddd4b2292ed6608c3f894171bd9555980ff083cfe00bfd87ea5",
+      "bytes": 35235
+    },
+    "current_FC": {
+      "file": "0611-current.lean",
+      "sha256": "2145e07edc51ae0ef7466b0e5635620240f11d51bd47af7f10a2beb56f6fe566",
+      "bytes": 4815
+    },
+    "Palomar_registry": {
+      "file": "0611-registry.json",
+      "sha256": "b145a106ee4bffde92ff733f23600047f393ce567a38e0e88393bbe183dd1aa3",
+      "bytes": 12909
+    },
+    "registered_Challenge": {
+      "file": "0611-reg-Challenge.lean",
+      "sha256": "baa37c83aa64a2d36378632e8bdd6c8ae35e533baed360937cb656fe87985ebd",
+      "bytes": 3587
+    },
+    "registered_Closure": {
+      "file": "0611-reg-R03_Closure.lean",
+      "sha256": "967bd07197f93531170865eba512f2cfd66433076d5f6ded8647ecab2e0da518",
+      "bytes": 2470
+    },
+    "registered_Targets": {
+      "file": "0611-reg-Targets.lean",
+      "sha256": "207f98da1c3e23647d3210e01fc0b96870e7574a391b9e283fca8c6390ce56d2",
+      "bytes": 1727
+    },
+    "all_cliques_wrapper": {
+      "file": "0611-Erdos611AllCliques.lean",
+      "sha256": "1dc4e63bdb78f2d63f6295d5010472e09677a5f3ee096459154c79b49124712e",
+      "bytes": 3282
+    },
+    "shared_receipt": {
+      "file": "0611-shared-receipt.md",
+      "sha256": "d3b6410d7c3e4e440dc872ff7666e6cb69e9694a9e9d51490a9e8a0021c1fd6e",
+      "bytes": 94132
+    },
+    "priority_review": {
+      "file": "0611-priority-review.md",
+      "sha256": "cc615a2d1df222ba3f36d6a7c5913c30ca7877158d54128bdebf9062f4a74498",
+      "bytes": 7508
+    },
+    "Henriksson_DataCite": {
+      "file": "0611-Henriksson-datacite.json",
+      "sha256": "63f592f5b70c64d1ff76ef623e6e148b67c936e9508ef654a8cfb5ff405d5a96",
+      "bytes": 6563
+    }
+  },
+  "source_lock": {
+    "original": "EGT92 DOI10.1016/0012-365X(92)90681-5 earlier full original facsimile inaccessible; source original issue OPEN_RETURNED, historical theorem-page obligation retained.",
+    "current_FC": "google-deepmind/formal-conjectures@384a0d0e79b08027ae992a3feda8fa75c794806a:FormalConjectures/ErdosProblems/611.lean",
+    "registered_full": "Palomar2026-12-19-000234-v1, dumbjack/erdos-611-lean@563c80cd4ec330899ac49ba37cbb9074377b61e9 src/JSP496/Challenge.lean and R03_Closure.lean, native workflow49958905383 profile/verify success",
+    "all_cliques": "1337isnot1337/solved-conjectures@e68cb248dd59feb96c6c278a80d44930f5b14be8:lean/Conjectures/Erdos611AllCliques.lean; reported 36-module port verification",
+    "priority": "DataCite10.5281/zenodo.24988604 registered Dec8 22:44:19, project Dec28 review credits earlier Henriksson claims; prior full PDFs inaccessible and no independent proof/priority adjudication"
+  },
+  "semantic_comparison": {
+    "original": "All maximal cliques size \u2265cn, uniform tau=o_c(n)? Strict least k_c forcing tau<(1\u2212c)n, 0<c<1. Complement connects maximal independent sets. Prior source design partial and original historical obligation open.",
+    "current": "FC exact universal part i and threshold value part ii sorry; registered external R01_neg/R01_strong and R02_theta exact proposition contract. Current catalogue unendorsed project claims both.",
+    "new_claim": "Exact native external Palomar registered full claims, matched current FC definition/target; strongest part i every fixed density 0<c<1 and every sufficiently large order has linear transversal, part ii \u0398(n) strict threshold. Shared port explicitly all-maximal-clique including singleton variant. Older dated author-side no-Lean review not current.",
+    "negative_control": "Prior elementary tau<=n\u2212s+1 does not imply o(n) for s=cn. Fixed positive linear lower bound at c does not automatically establish every saving fraction; separate threshold construction/registered target required. c\u22651 threshold vacuous/degenerate, c=1 first part complete graphs; historical primary exact pages not claimed. Earlier public deposit chronology not proof or private priority."
+  }
+}
