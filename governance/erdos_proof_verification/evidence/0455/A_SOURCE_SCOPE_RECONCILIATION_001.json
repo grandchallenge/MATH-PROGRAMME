@@ -1,0 +1,124 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0455-A",
+  "problem_id": 455,
+  "parent_cohort_issue": 3216,
+  "source_audit_issue": 1725,
+  "claim_sha": "a9928ca6ad46076477b8e7e02cce6bad4743ae50",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "3dd8f493b52b023473d956f62426e1921231182971fbd06ab68b58b3f53753bd",
+  "source_audit_issue_live_state": "CLOSED",
+  "historical_catalogue_status": "open",
+  "historical_catalogue_pin": "teorth/erdosproblems@536408716724a2402bdfa7c1d764bf83d64a8c89:data/problems.yaml",
+  "historical_catalogue_blob": "4e60263a80af6207aca494d2e1388e44fa372889",
+  "prior_source_returns_reused": [
+    {
+      "id": 6144265470,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1725#issuecomment-6144265470",
+      "sha256": "698dbd059e43931a4a8e30c97877098bfa727dfe8acccdd12583e9333e3c7c57"
+    },
+    {
+      "id": 6999368805,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1725#issuecomment-6999368805",
+      "sha256": "0fb383f3691f05e62d4f0d4dc4081cf7a85569b685710a25280bbfb2c2f5b0c3"
+    },
+    {
+      "id": 8208283743,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1725#issuecomment-8208283743",
+      "sha256": "83f37a85250692195c222ef9edfa462afad01d43eee942e7d0a3b20f0f535ec6"
+    },
+    {
+      "id": 8235960326,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1725#issuecomment-8235960326",
+      "sha256": "68a83ee012aa5ced24b4cdbff27a26d055043eca4ce58e66025aab414d8f9292"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "stage": "719fe6f0a299270197231a654633722fbf9dc184",
+    "n": 455,
+    "blob": "43bfaa1f435f41c77e8c4f2fe2de78e50fa744e1",
+    "norm": "7148ae07ab6325dc626ffc614161e04af67f83cf8291620d5be6b66a1266bbb5",
+    "maths": 30,
+    "path": "governance/erdos_compendium/editorial/0455.md",
+    "proposed_disposition": "SOURCE-BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW",
+    "not_published": true
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY role-scoped statement checks; not independent human/theorem review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false
+  },
+  "next_action": "Protected Phase A source-scope review with separate scoped explanatory editorial judgment; retain Phase B/C/D, historical source locks and certification. No duplicate proving.",
+  "literature_status_current": "SOURCE_CONFLICT__HHKK_FULL_GROWTH_DEPENDENT_CLAIM__REGISTERED_PARTIAL_LIMINF_VARIANT",
+  "source_files": {
+    "original_ErGr80_scan": {
+      "file": "0455-ErGr80.pdf",
+      "sha256": "0cbf0c32f0ab1e1c71db5121a88bac905bf976c4a6ab6bb6d7d9cf9ddd184ed3",
+      "bytes": 5253644
+    },
+    "Richter_official_scan": {
+      "file": "0455-Richter.pdf",
+      "sha256": "95a94187c123c77560c5cbce9c9161449c7b1d3f27d7f0101488375a06a492e4",
+      "bytes": 92906
+    },
+    "current_catalogue": {
+      "file": "0455-site.html",
+      "sha256": "8e76be0f0399989c1e72a24103e6f3c8a4e86226632363462d98c959038cc0c2",
+      "bytes": 28659
+    },
+    "current_FC": {
+      "file": "0455-current.lean",
+      "sha256": "719ea2de7724531df2562d4e3817edbdfad0eec1b11824ad78d5fe1736f95c09",
+      "bytes": 1886
+    },
+    "HHKK_primary": {
+      "file": "0455-HHKK.pdf",
+      "sha256": "0e0c38958e38e68f3c0cf6b899139bc58b910dabb6c5a9bb8479e57565bf1040",
+      "bytes": 390908
+    },
+    "Palomar_registry": {
+      "file": "0455-registry.json",
+      "sha256": "9cc3a9b47d6616e79ed08a154a52d25759dc1c3dad81163b3776814760a52673",
+      "bytes": 37033
+    },
+    "registered_Challenge": {
+      "file": "0455-reg-Challenge.lean",
+      "sha256": "a2315789dcafe60d6aa2ea40d2644fd42efe7c0f030d80de854632b34f35c50b",
+      "bytes": 19095
+    },
+    "registered_Solution": {
+      "file": "0455-reg-Solution.lean",
+      "sha256": "a8f7eb57d9564073de4ea3b81eafed9b819a96ce0a01a3c2aefd553c606ed7bf",
+      "bytes": 1257
+    },
+    "subSolution": {
+      "file": "0455-reg-subsolution.lean",
+      "sha256": "5fd89eea58d178f488cdb40516462db6c5363192f9c01486d45408c65a886518",
+      "bytes": 440
+    },
+    "actual_455_proof": {
+      "file": "0455-reg-proof.lean",
+      "sha256": "83cf9b49a5e73e3660b8d61ec3943895634988e19c0cb532b1e7a7f42286666b",
+      "bytes": 31532
+    }
+  },
+  "source_lock": {
+    "original": "ErGr80 pp90\u201391 earlier direct audit; freshly retrieved scan, no embedded text, no new page lock",
+    "Richter": "DOI10.4064/aa-30-3-225-227 official publisher scan, full primary text from https://bibliotekanauki.pl/articles/1393422.pdf#page=1; note OCR imperfections",
+    "current_FC": "google-deepmind/formal-conjectures@384a0d0e79b08027ae992a3feda8fa75c794806a:FormalConjectures/ErdosProblems/455.lean, blob50a55fe7f5709c16b156ba54a07af9309910dc0a",
+    "full_claim": "https://hexagonmath.org/pdf/2612.03252v1 Theorem1 and \u00a74.1 Lemma6",
+    "partial_formal": "Palomar2026-12-15-000015-v1 and pinned ChironTheCentaur/formal-conjectures-proofs@7d4eaab86231d7713825c2097e1280beb2075930:FormalConjecturesProofs/Erdos455ConvexPrimesFC.lean, external native workflow49017886405 profile/verify success"
+  },
+  "semantic_comparison": {
+    "original": "Infinite increasing sequence of primes, successive positive gaps nondecreasing, limit q_n/n\u00b2=+infinity. Selected, not all consecutive primes.",
+    "current": "Exact original quantified strict monotonicity/prime/nondecreasing natural gaps, real-atTop main sorry. Separate ENNReal liminf>0.352 variant linked registered external proof, actual proof gives eventual \u226543/100.",
+    "new_claim": "HHKK Thm1 uniform finite q_N>N\u00b2(loglog N)^(1/16) for q_0..q_N sufficient N, including equal gaps; implies exact original. Section4.1 Lemma6 uses OpenAI Sept30 zero-free Re(s)>7/8 for quadratic Dirichlet characters; current catalogue lists unendorsed claim.",
+    "negative_control": "Finite prime-chain fixture and limit equivalence q_n/n\u00b2\u2192\u221e iff d_n/n\u2192\u221e. Richter exact sum S11=113309961728/39896441585, ratio bound 37/648 via Bertrand, upper S<2146203985106032/755678500061485<125/44, implies >0.352. Fixed positive lower limit, even 43/100, cannot establish divergence. No GCL full proof or kernel replay."
+  }
+}
