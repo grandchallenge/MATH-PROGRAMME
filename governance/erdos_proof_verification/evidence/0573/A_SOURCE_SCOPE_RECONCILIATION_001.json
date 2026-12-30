@@ -1,0 +1,114 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0573-A",
+  "problem_id": 573,
+  "parent_cohort_issue": 3217,
+  "source_audit_issue": 1844,
+  "claim_sha": "15c6049220216347cfef8a7d260fd6fbd3071398",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "26e71934af6ef4d15743ff2610b2debc8e4098c4c8e627d95044725d3bcd597b",
+  "source_audit_issue_live_state": "CLOSED",
+  "historical_catalogue_status": "open",
+  "historical_catalogue_pin": "teorth/erdosproblems@536408716724a2402bdfa7c1d764bf83d64a8c89:data/problems.yaml",
+  "historical_catalogue_blob": "4e60263a80af6207aca494d2e1388e44fa372889",
+  "prior_source_returns_reused": [
+    {
+      "id": 6997027981,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1844#issuecomment-6997027981",
+      "sha256": "d673c885639860b31b71f8b7ecb7004b4b276d4bfa22faffa1399014da95841f"
+    },
+    {
+      "id": 7078875947,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1844#issuecomment-7078875947",
+      "sha256": "bcc7ddb076e642a070e36627826ca577b0f0f6be10809cd5f9dcbffb6e9b4707"
+    },
+    {
+      "id": 8210617348,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1844#issuecomment-8210617348",
+      "sha256": "beb4fcd9b0ad4914bb223cc40d730a5b296da1f1f243d9913bd4e4eb5ffd2b96"
+    },
+    {
+      "id": 8234748049,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1844#issuecomment-8234748049",
+      "sha256": "6591ea3a765a57ab99b14be415d552c5c22206cb0809a79c72c4cc7f1f18a26a"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "stage": "38d9a0d18a93a04e236f9eec9ad20732995e07a7",
+    "n": 573,
+    "blob": "eddde6b3065cd8aee025c34e9c83066f54ed67b2",
+    "norm": "aa5b409dea4eb36646cfa74a958e73bb967a42fb5f68dcd3e2cf21277353a4ef",
+    "maths": 16,
+    "path": "governance/erdos_compendium/editorial/0573.md",
+    "proposed_disposition": "SOURCE-BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW",
+    "not_published": true
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY role-scoped statement checks, not independent human/theorem review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false
+  },
+  "next_action": "Protected Phase A source-scope review with separate scoped explanatory editorial judgment; preserve all Phase B/C/D, source locks and certification. No duplicate proving.",
+  "literature_status_current": "SOURCE_CONFLICT__REGISTERED_EXTERNAL_NEGATIVE_ASYMPTOTIC_THEOREM__GCL_REPLAY_NOT_ESTABLISHED",
+  "source_files": {
+    "original_1971_p103": {
+      "file": "0573-Er71.pdf",
+      "sha256": "9ddaebbc97a9f5b34c155923656f7d68de2de20a56c52776eed416520f10f31e",
+      "bytes": 2842180
+    },
+    "current_catalogue": {
+      "file": "0573-site.html",
+      "sha256": "624e32c4b7955931e1aa21e1e95f7480404c704c4c5d053876f3b394ac45a118",
+      "bytes": 30124
+    },
+    "current_FC": {
+      "file": "0573-current.lean",
+      "sha256": "2a2ff27f95f9e451141b8d13b3a64c68aa15088a5a55e3cb5178f3447fceee7c",
+      "bytes": 4520
+    },
+    "MaYang_2025": {
+      "file": "0573-MaYang.pdf",
+      "sha256": "222c6c8bdc635df9fe28c21427e3bfc69f04a1caac53edad0a47cfe34bff308b",
+      "bytes": 236838
+    },
+    "HHKK_primary": {
+      "file": "0573-HHKK.pdf",
+      "sha256": "1285294a45fc5970526be2775a02d5542ef097eb0b43523117487fdc342565ac",
+      "bytes": 259921
+    },
+    "registered_record": {
+      "file": "0573-registry.json",
+      "sha256": "40b01bc55e35bb58530dc760fca50d58ff8a71e84da264a0de4ecbf818655a7c",
+      "bytes": 13608
+    },
+    "registered_challenge": {
+      "file": "0573-reg-Challenge.lean",
+      "sha256": "618b83dc7a78ed2390b13efeebe53d04b2de813d73b0225dbf996d7a5bebf56f",
+      "bytes": 2539
+    },
+    "registered_solution": {
+      "file": "0573-reg-Solution.lean",
+      "sha256": "f8fa7466ecee6d4ef677dbe4b872c100ec05ce76fa976bad006bed8d41bba0d9",
+      "bytes": 2121
+    }
+  },
+  "source_lock": {
+    "original": "https://www.renyi.hu/~p_erdos/1971-25.pdf p103 item15",
+    "published_2025": "https://doi.org/10.1017/fms.2025.10100 Theorem1.3 Corollary1.4",
+    "new_primary": "https://hexagonmath.org/pdf/2611.00749v1 Theorem1.1",
+    "registered": "PALOMAR-2026-12-08-000010-v1, miraleung/formal-conjectures-proofs@1c0bc1e398939d7f6bb512efbb0c844a60a33041/erdos-573, native run47851827879 success profile and verify",
+    "current_FC": "google-deepmind/formal-conjectures@384a0d0e79b08027ae992a3feda8fa75c794806a:FormalConjectures/ErdosProblems/573.lean"
+  },
+  "semantic_comparison": {
+    "original": "1971 proposed upper constant for graph with no triangle or rectangle; bipartite known lower yields modern limit.",
+    "current": "Ordinary simple graph cycle-free supremum; leading all-n limit, not finite equality.",
+    "new_claim": "Written construction subsequence gives L^2=1471470125000/1471337070937>1; registered external formal development exact negation, closely related field construction.",
+    "negative_control": "Second-order n^(5/4) gain is o(n^(3/2)) and does not refute leading conjecture; subsequence ratio>1 does. C4,C5 and all-odd-cycle variants separate; historical ErSi82 and exact finite table still unverified, not needed to identify current asymptotic theorem."
+  }
+}

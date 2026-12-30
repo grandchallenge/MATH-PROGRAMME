@@ -1,0 +1,124 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0887-A",
+  "problem_id": 887,
+  "parent_cohort_issue": 3220,
+  "source_audit_issue": 2158,
+  "claim_sha": "47642711a637d5457e897447502f1341df45c2d9",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "d62a6808f095b14220b0b5003948b0349542bf69cac1fd6ac8e61e3d5307a423",
+  "source_audit_issue_live_state": "CLOSED",
+  "historical_catalogue_status": "open",
+  "historical_catalogue_pin": "teorth/erdosproblems@536408716724a2402bdfa7c1d764bf83d64a8c89:data/problems.yaml",
+  "historical_catalogue_blob": "4e60263a80af6207aca494d2e1388e44fa372889",
+  "prior_source_returns_reused": [
+    {
+      "id": 7061251999,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2158#issuecomment-7061251999",
+      "sha256": "0f64214cc0728f160038ae3816fcfc17026ebef683de6438d5e20ac07b1029f0"
+    },
+    {
+      "id": 7061255734,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2158#issuecomment-7061255734",
+      "sha256": "9e5f3be2d34b542c0be5438dc6a782ddde70e6d3940788442c3392c65202f232"
+    },
+    {
+      "id": 8212156367,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2158#issuecomment-8212156367",
+      "sha256": "3119c9d964b8faad4c96969cac70eda2f3e8b90b85a3408bf1649114df42f29e"
+    },
+    {
+      "id": 8234655288,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2158#issuecomment-8234655288",
+      "sha256": "7408e828034598842b04206da3a0b18c05d376143234143c47c297429547b2fa"
+    },
+    {
+      "id": 8234748388,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2158#issuecomment-8234748388",
+      "sha256": "d2f44c01ef82b3e650a8c9dd108957c0e710adafc72f7364dedc44be4e346b97"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "stage": "38d9a0d18a93a04e236f9eec9ad20732995e07a7",
+    "n": 887,
+    "blob": "436213fae84266ad589690d7d235015a9a90dd0a",
+    "norm": "056c12ae00dcd888b1baf13a459ed0be8a486f14a36f955a09575a83f496d653",
+    "maths": 25,
+    "path": "governance/erdos_compendium/editorial/0887.md",
+    "proposed_disposition": "SOURCE-BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW",
+    "not_published": true
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY role-scoped statement checks, not independent human/theorem review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false
+  },
+  "next_action": "Protected Phase A source-scope review with separate scoped explanatory editorial judgment; preserve all Phase B/C/D, source locks and certification. No duplicate proving.",
+  "literature_status_current": "SOURCE_CONFLICT__REGISTERED_EXTERNAL_SHARP_FIVE_BOUND__FOUNDATIONAL_GCL_REPLAY_NOT_ESTABLISHED",
+  "source_files": {
+    "original_1997_p358": {
+      "file": "0887-ErRo97.pdf",
+      "sha256": "642f4b33a75f402c2c6a8150193540e5831f6daedb3f3130e84a7d5b6df5289f",
+      "bytes": 180779
+    },
+    "current_catalogue": {
+      "file": "0887-site.html",
+      "sha256": "e869cb5e60223b7cb30d3e4668f04884a666796e45bca933b86fed37807c3fd0",
+      "bytes": 29706
+    },
+    "locked_FC": {
+      "file": "0887-locked.lean",
+      "sha256": "c2225a17de2f5210dbdb010bf7e915940d6776daf4ba4220d59b3002856a429a",
+      "bytes": 2530
+    },
+    "current_FC": {
+      "file": "0887-current.lean",
+      "sha256": "33cf9be78668d924a090987cd3b1bd34716ba895432fc203b035cff441d81a0d",
+      "bytes": 3499
+    },
+    "Bowes_primary": {
+      "file": "0887-erdos887.pdf",
+      "sha256": "beabefe97d07e3d4fd589d76b4d60bbb2547a8f79e64ca512cb6fec2dfe6570b",
+      "bytes": 129514
+    },
+    "author_Lean": {
+      "file": "0887-Erdos887.lean",
+      "sha256": "413f45dccfbb105a3bc209000da9b49f55304acbcf75561f5f935999c19e8b78",
+      "bytes": 137766
+    },
+    "registered_record": {
+      "file": "0887-registry.json",
+      "sha256": "57bcada02b7a9830922e6023b20861c01b4906f24135d3f3bc700599577a594b",
+      "bytes": 12706
+    },
+    "registered_challenge": {
+      "file": "0887-reg-Challenge.lean",
+      "sha256": "15c077592abc0ee42a8175fc9cf6e15658da308956f825a59a752d3da25eee69",
+      "bytes": 998
+    },
+    "registered_solution": {
+      "file": "0887-reg-Solution.lean",
+      "sha256": "4b847d50397c3d372ce709d0a926c5745c160de7cc1d71265868282da8b6c45c",
+      "bytes": 2194
+    }
+  },
+  "source_lock": {
+    "original": "https://matwbn.icm.edu.pl/ksiazki/aa/aa79/aa7944.pdf p358",
+    "locked_FC": "google-deepmind/formal-conjectures@85f863718beeec7b58a3a1926ee92e3472bc2020:FormalConjectures/ErdosProblems/887.lean",
+    "current_FC": "google-deepmind/formal-conjectures@384a0d0e79b08027ae992a3feda8fa75c794806a:FormalConjectures/ErdosProblems/887.lean",
+    "author": "hyperchris8887/887@e5140fe1fecf4ae9a4574509bfa55745c9eed89f, PDF and Lean declarations",
+    "registered": "PALOMAR-2026-12-18-000167-v1, hyperchris8887/887@689062ee98787b58794919a1f8debb9df083c0ac, native run49535290519 success profile and verify"
+  },
+  "semantic_comparison": {
+    "original": "Absolute K before all fixed C>0; n threshold can depend on C, strictly above sqrt n and below sqrt n+C n^1/4.",
+    "current": "Main exists K/answer placeholder. Historical four-divisor variant now existential C; catalogue still erroneously uses C=1.",
+    "new_claim": "Bowes Theorem1 and registered sharp IsLeast K=5 match exact original including strict endpoints by FC window bridge; attainable arbitrarily large nonsquares for C>2sqrt3; depends on strong Bombieri\u2013Lang integral sections.",
+    "negative_control": "For d>sqrt n, strict 0<T-2sqrt n=(d-sqrt n)^2/d<C\u00b2. T increases strictly, so C=1 permits at most one. Fixed-C bound not uniform K, one example not infinite sharpness. External formal pass distinct from GCL verification of foundational theorem."
+  }
+}
