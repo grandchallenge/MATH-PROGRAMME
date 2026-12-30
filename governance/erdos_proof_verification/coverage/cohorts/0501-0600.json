@@ -6426,20 +6426,21 @@
           "kind": "SOURCE_SCOPE_RECONCILIATION",
           "issue_number": 3217,
           "cohort_issue_number": 3217,
-          "work_status": "VERIFIED_BOUNDED",
+          "work_status": "PROTECTED_ADMITTED",
           "review_status": "ROLE_SCOPED_CRITICAL_PASS",
           "evidence_refs": [
             "governance/erdos_proof_verification/evidence/0572/A_SOURCE_SCOPE_RECONCILIATION_001.json",
             "governance/erdos_proof_verification/evidence/0572/A_SOURCE_AND_DRIFT_REVIEW_001.md",
             "governance/erdos_proof_verification/evidence/0572/A_BENSON_FIXTURE_001.txt",
-            "governance/erdos_proof_verification/evidence/0572/A_RETURN_BINDING_001.json"
+            "governance/erdos_proof_verification/evidence/0572/A_RETURN_BINDING_001.json",
+            "governance/erdos_proof_verification/evidence/0572/A_PROTECTED_CUSTODY_BINDING_001.json"
           ],
           "source_lock_receipt": "governance/erdos_proof_verification/evidence/0572/A_SOURCE_SCOPE_RECONCILIATION_001.json",
           "semantic_equivalence_receipt": "governance/erdos_proof_verification/evidence/0572/A_SOURCE_AND_DRIFT_REVIEW_001.md",
           "formal_replay_receipt": null,
           "axiom_report_receipt": null,
           "adversarial_review_receipt": "governance/erdos_proof_verification/evidence/0572/A_BENSON_FIXTURE_001.txt",
-          "protected_admission_ref": null,
+          "protected_admission_ref": "grandchallenge/MATH-PROGRAMME@8621fb920b527c498c0d4e8af7c35c95c78dd935",
           "blocker": "SOURCE_CONFLICT_REPAIR_REQUIRED__PARTIAL_NEW_CLAIM_GENERAL_PROOF_ADJUDICATION_REMAINS"
         },
         "B": {
@@ -7894,7 +7895,8 @@
             "governance/erdos_proof_verification/evidence/0588/A_SOURCE_SCOPE_RECONCILIATION_001.json",
             "governance/erdos_proof_verification/evidence/0588/A_SOURCE_AND_DRIFT_REVIEW_001.md",
             "governance/erdos_proof_verification/evidence/0588/A_RETURN_BINDING_001.json",
-            "governance/erdos_proof_verification/evidence/0588/A_PROTECTED_CUSTODY_BINDING_001.json"
+            "governance/erdos_proof_verification/evidence/0588/A_PROTECTED_CUSTODY_BINDING_001.json",
+            "governance/erdos_proof_verification/evidence/0588/A_CLAIM_RELEASE_001.json"
           ],
           "source_lock_receipt": "governance/erdos_proof_verification/evidence/0588/A_SOURCE_SCOPE_RECONCILIATION_001.json",
           "semantic_equivalence_receipt": "governance/erdos_proof_verification/evidence/0588/A_SOURCE_AND_DRIFT_REVIEW_001.md",
