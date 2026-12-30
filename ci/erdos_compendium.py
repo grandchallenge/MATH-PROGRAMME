@@ -590,6 +590,55 @@ def load_batch_admissions(path: Path = ACCEPTANCE) -> dict[int, dict]:
                          "source_sha256": entry["corrected_sha256"],
                          "status_amendment_id": doc["revision_id"],
                          "status_amendment_review": doc["critical_review"]}
+    # Source-bound explanatory recovery; preserve the historical admission.
+    # This role-scoped mathematical review does not confer theorem certification.
+    amendment = ROOT / "governance/erdos_compendium/EDITORIAL_EXPOSITION_AMENDMENT_0567.json"
+    if Path(path).resolve() == ACCEPTANCE.resolve() and amendment.exists():
+        doc = json.loads(amendment.read_text(encoding="utf-8"))
+        required = {
+            "record_type", "revision_id", "scope", "source_issue",
+            "critical_review", "protected_patch", "recovered_source_sha256", "entry"
+        }
+        root_url = "https://github.com/grandchallenge/MATH-PROGRAMME/"
+        if (not isinstance(doc, dict) or set(doc) != required
+                or doc["record_type"] != "ERDOS_COMPENDIUM_EDITORIAL_EXPOSITION_AMENDMENT/1"
+                or doc["revision_id"] != "EC-567-HISTORICAL-SOURCE-20261230"
+                or doc["scope"] != "HISTORICAL_SOURCE_CITATION_ONLY_NO_THEOREM_CERTIFICATION"
+                or doc["source_issue"] != root_url + "issues/1838"
+                or doc["critical_review"] != root_url + "issues/2552#issuecomment-8215907640"
+                or doc["protected_patch"] != root_url + "pull/4620"
+                or doc["recovered_source_sha256"]
+                    != "a6a1da4c80ebb44a83bdc648c5b9a9b3391e0b1414a0921030f1347ba1b401dc"):
+            raise ValueError("Invalid #567 exposition amendment authority or provenance")
+        entry = doc["entry"]
+        entry_fields = {
+            "problem_id", "batch_id", "source_check",
+            "previous_sha256", "corrected_sha256"
+        }
+        old = accepted.get(567)
+        if (not isinstance(entry, dict) or set(entry) != entry_fields
+                or old is None
+                or entry["problem_id"] != 567
+                or entry["batch_id"] != "EC-RECOVERY-20261230-V"
+                or old["batch_id"] != entry["batch_id"]
+                or old["source_check"] != entry["source_check"]
+                or entry["source_check"] != root_url + "issues/1838#issuecomment-8210949737"
+                or entry["previous_sha256"] != "ed7afe25ac554833f7901e9eaa436139b618647a65b3d5e6cf11ae9a9b491a0a"
+                or entry["corrected_sha256"] != "975955c20ca7e5b8f32fb08223a40893781519f603eec8b78e9a0b68f763b1af"
+                or old["source_sha256"] != entry["previous_sha256"]
+                or not isinstance(entry["corrected_sha256"], str)
+                or not re.fullmatch(r"[0-9a-f]{64}", entry["corrected_sha256"])
+                or entry["previous_sha256"] == entry["corrected_sha256"]
+                or hashlib.sha256(manuscript(567).encode("utf-8")).hexdigest()
+                    != entry["corrected_sha256"]):
+            raise ValueError("Invalid or unreviewed #567 exposition correction")
+        accepted[567] = {
+            **old,
+            "source_sha256": entry["corrected_sha256"],
+            "exposition_amendment_id": doc["revision_id"],
+            "exposition_review_receipt": doc["critical_review"],
+            "exposition_protected_patch": doc["protected_patch"],
+        }
     return accepted
 
 
