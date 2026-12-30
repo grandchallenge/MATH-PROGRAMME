@@ -1,0 +1,44 @@
+from math import floor,log
+from itertools import combinations
+# Reproduce published-source-card run attributed to Ivan Melnyk.
+Delta=100; eps=.1; q=floor((1+eps)*Delta/log(Delta)); L=Delta**(eps/2)
+v=0;b=1;X=list(range(2,2+q));U=list(range(2+q,2+Delta));vertices=[v,b]+X+U
+N={i:set() for i in vertices}
+def edge(i,j):N[i].add(j);N[j].add(i)
+for x in X:
+ edge(b,x)
+ for u in U:edge(x,u)
+for u in U:edge(b,u);edge(v,u)
+assert max(map(len,N.values()))==Delta and len(U)>q>1 and L>1
+C=set(range(1,q+1)); blank=0
+def list_for(s,u,w=None):
+ neighbours=N[u] if w is None else N[u]-N[w]
+ return {blank}|(C-{s[x] for x in neighbours})
+def flaw(s,w):
+ Lw=list_for(s,w)
+ weight=sum(sum(s[u]==blank and c in list_for(s,u) for u in N[w]) for c in Lw-{blank})
+ return len(Lw)<L,weight>L*len(Lw)/10
+# Full maximal cliques explicitly enumerated via graph structure.
+max_cliques=[{b,u,x} for u in U for x in X]+[{v,u} for u in U]
+assert all(all(j in N[i] for i,j in combinations(K,2)) and not (set.intersection(*(N[i] for i in K))-K) for K in max_cliques)
+assert all(any(K<=J for J in max_cliques) for K in ({i,j} for i in vertices for j in N[i]))
+s0={x:blank for x in vertices};assert flaw(s0,b)[1] and not flaw(s0,b)[0]
+assert all(list_for(s0,u,b)==C|{blank} for u in N[b])
+def first(shift):
+ s=dict(s0)
+ for i,x in enumerate(X):s[x]=1+i
+ for i,u in enumerate(U):s[u]=1+(i+shift)%q
+ assert all(len({s[z] for z in K})>1 or {s[z] for z in K}=={blank} for K in max_cliques)
+ assert set(s[u] for u in U)==C and flaw(s,v)[0]
+ dist2=N[b]|{b}|set().union(*(N[x] for x in N[b]));Bs=[w for w in dist2 if flaw(s,w)[0]]
+ assert min(Bs)==v
+ assert all(list_for(s,u,v)=={blank} and s[u]!=blank for u in U)
+ t=dict(s);t.update({u:blank for u in U})
+ assert all(list_for(t,u,v)=={blank} for u in U)
+ assert flaw(t,v)==(False,False)
+ return s,t
+s1,t1=first(0);s2,t2=first(1)
+assert s1!=s2 and t1==t2
+print('Delta,q,L',Delta,q,L,'root Z_b',flaw(s0,b),'next B_v',flaw(s1,v),'after second',flaw(t1,v))
+print('all',len(U),'current lists at N(v) singleton Blank; erased colors nonblank; two distinct assignments same second coloring; flawed assignment set from current lists empty')
+print('This checks the specific log-domain failure; neither theorem falsification nor failed termination is inferred.')
