@@ -1,0 +1,119 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0572-A",
+  "problem_id": 572,
+  "parent_cohort_issue": 3217,
+  "source_audit_issue": 1843,
+  "claim_sha": "22d180ba51c274f8bc0f44316e3b77cee6ff11a7",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "9349e117706db73c0a05ee1f1e01a0f720d0118ac35a7f34f4dd57a56c7d1c5a",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "historical_catalogue_status": "open",
+  "historical_catalogue_pin": "teorth/erdosproblems@536408716724a2402bdfa7c1d764bf83d64a8c89:data/problems.yaml",
+  "historical_catalogue_blob": "4e60263a80af6207aca494d2e1388e44fa372889",
+  "prior_source_returns_reused": [
+    {
+      "id": 6996774917,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1843#issuecomment-6996774917",
+      "sha256": "061f2e4b6591ef6b3839da96cd11b09faeb2622b2e022439b3579bdc9dd9f350"
+    },
+    {
+      "id": 6996778086,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1843#issuecomment-6996778086",
+      "sha256": "6b1a1a908500d2d91031ab8716327503443cb0a2094794b65ff94a97a81113aa"
+    },
+    {
+      "id": 8210516041,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1843#issuecomment-8210516041",
+      "sha256": "9f91f2bd89227c8a1487af03c953f4af4b5381adaaa8ecd1131ccb0e2c4b8c3f"
+    },
+    {
+      "id": 8237463051,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1843#issuecomment-8237463051",
+      "sha256": "21cf971034fcacdf6e1afad4ba268ebab3ec49087814c430f5d56496a03dee91"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "stage": "971dd2094d67d6861ee4f073a4ad86f673e258d0",
+    "n": 572,
+    "blob": "16f411c6f1914cf77fc590d312b3fb96032df093",
+    "norm": "594c4a29c5aad7607f8140b68a228a57404d5e2fb2ad4d6f27c03379526e8239",
+    "maths": 34,
+    "path": "governance/erdos_compendium/editorial/0572.md",
+    "proposed_disposition": "SOURCE-BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW",
+    "not_published": true
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY role-scoped primary theorem-statement and finite fixture check, not independent human/theorem review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false,
+    "full_conjecture_resolved": false
+  },
+  "next_action": "Protected Phase A source-scope review, separate editorial judgment. Original issue OPEN_RETURNED; no theorem-status/triage/cert promotion, no duplicate solving.",
+  "literature_status_current": "OPEN__NEW_PARTIAL_KORSKY_LOWER_AND_UPPER_CLAIMS__HISTORICAL_PRIMARY_AND_FINITE_FIXTURE_RECONCILED",
+  "source_files": {
+    "current_catalogue": {
+      "file": "0572-site.html",
+      "sha256": "8a49194bc42069529a17adf11ea409128fcb31689e1c7a10b64395b9498769e2",
+      "bytes": 29875
+    },
+    "Er64_author_complete": {
+      "file": "0572-Er64-alt.pdf",
+      "sha256": "da94695e12fd0b426935d086af9218e2a7ffa155e0ff900fccf67a85ae9637d1",
+      "bytes": 1641190
+    },
+    "Benson_primary": {
+      "file": "0572-Benson.pdf",
+      "sha256": "48de47f0a13207e84b1f17a4b86e10f732351e207ddf5a5335cc0b7045f318b1",
+      "bytes": 307458
+    },
+    "LUW95_primary": {
+      "file": "0572-LUW95.pdf",
+      "sha256": "84a04554502a06bcc91dbf5f629ddb7af01cf6cd566eb38906f38b42fb4c2124",
+      "bytes": 132763
+    },
+    "Korsky_primary": {
+      "file": "0572-Korsky.pdf",
+      "sha256": "4f92004ed6819407e693819d83e3f242a31b398a4f44ec985c80fc66966f9a68",
+      "bytes": 313295
+    },
+    "current_FC": {
+      "file": "0572-current.lean",
+      "sha256": "25806dee6b9594e2f1bf416df6e693a09293a22f770fe372bc0f387c32f3b09a",
+      "bytes": 1649
+    },
+    "finite_fixture": {
+      "file": "0572-benson-fixtures.py",
+      "sha256": "438614e41e870c748ac81564c019c36d47c22dfc6fa315ca51f5bc552c90bfe0",
+      "bytes": 2170
+    }
+  },
+  "source_lock": {
+    "original": "Er64 https://users.renyi.hu/~p_erdos/1964-06.pdf printed p33 upper forcing statement; complete successful resumed transfer, glyphs corroborated by Bondy\u2013Simonovits.",
+    "Bondy_Simonovits": "https://www.renyi.hu/~miki/BondySimEven.pdf p98 Theorem1, Remark1 actual web PDF screenshot read, exponent plus in Remark1 despite OCR typo; direct raw fetch403 no new byte hash.",
+    "Benson": "DOI10.4153/CJM-1966-109-8 publisher PDF Theorems1\u20132, Q4 equation(1), minimal incidence graph girths8,12.",
+    "LUW": "arXiv math/9501231 odd parameter h, regular order \u22642q^(h\u2212floor((h+2)/4)+1), girth\u2265h+5",
+    "Korsky": "https://hexagonmath.org/pdf/2612.02113v1 Theorems1.1\u20131.2, proposed partial lower exponent and smaller upper coefficient",
+    "current_FC": "google-deepmind/formal-conjectures@384a0d0e79b08027ae992a3feda8fa75c794806a:FormalConjectures/ErdosProblems/572.lean exact fixed k\u22653 eventually \u2203positive constant target, sorry"
+  },
+  "semantic_comparison": {
+    "original": "Fixed k\u22653 general matching lower bound ex(n,C2k)\u2265c_k n^(1+1/k) eventually, ordinary non-induced cycle. Upper already stated Er64 and proved stronger BoSi74; lower conjecture actual p98 Remark1.",
+    "current": "Catalogue OPEN and FC exact open placeholder, k3,k5 Benson primary theorem constructions.",
+    "new_claim": "Korsky proposed q-regular bipartite order2q^d d=2floor(k/2)+floor(k/3), k\u22657, exponent 1+1/d\u22651+3/(4k) but below 1+1/k, allows selected shorter cycles; proposed Thm1.2 coefficient sqrt(k\u22121)/2 k\u226517. No GCL full proof.",
+    "negative_control": "Finite direct Benson quadric q2,q3 fixture exactly N30/e45 and N80/e160, girth8, polar and direct span tests. Source LUW order upper bound -> all n via powers-of-two q and disjoint copies plus padding, not sparse sequence assumption. Girth exclusion sufficient not necessary. Neither finite fixture nor proposed partial exponent resolves general lower bound."
+  },
+  "finite_replay": {
+    "source_fixture_sha256": "438614e41e870c748ac81564c019c36d47c22dfc6fa315ca51f5bc552c90bfe0",
+    "control_capture": "eef76b89bc1946e291ed94d3bad06221",
+    "receipt_sha256": "9ff05f354d72f7f09339e7da22190263073ac5f0d236627c0a5ecab8e8b51753",
+    "q2_adjacency_sha256": "cb6eea866fbfdef939be10b5ad1ffc2fd47a577b759047cc74ae323db80d91c1",
+    "q3_adjacency_sha256": "cf9e9513a85defae124d6ef35392b4bf2726afcffffe5460927872861d4612c1"
+  }
+}
