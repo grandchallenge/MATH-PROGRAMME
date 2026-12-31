@@ -53,12 +53,20 @@ status needs its own exact source-hash-bound, protected editorial admission:
   8214499456, critical review, successful strict MkDocs build and actual
   public HTML/math readback.
 
+- **Problem #3 only at the reviewed digest**
+  `f3310aeb74100c53e478046a5839d3112c2eea946f5c6a81be0a6698bf8a154d`,
+  following its separate source revision #4610, source check #1272/8214414607,
+  individual role-scoped critical review #3251/8260318139, successful strict
+  MkDocs build and public legacy six-section/26-expression readback. The
+  external source-status and proof-replay conflict remains open.
+
 The generator requires those precise digests **and** an explicit protected
 admission record with the required evidence fields. Neither exact pin is
 automatic acceptance. No new legacy identity or changed digest is authorized
 by inference; later manuscript edits fail closed pending separate review.
-Problem #3 remains a legacy, explicitly unaccepted exemplar; the historical
-grandfathering does not expand to any other problem. A reviewed explanatory
+Each individual legacy admission requires protected merge and permanent
+accepted-publication parity. Historical grandfathering does not expand to
+any other problem. A reviewed explanatory
 article is **not** a new proof, independent human review or MATHCERT certificate.
 At the initial gate cutover, #4 and #7 were both authored **visible drafts**.
 The protected `EDITORIAL_ADMISSIONS.json` is the current editorial authority,
