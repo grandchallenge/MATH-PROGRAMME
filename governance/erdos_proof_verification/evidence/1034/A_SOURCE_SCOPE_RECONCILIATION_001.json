@@ -1,0 +1,104 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1034-A",
+  "problem_id": 1034,
+  "parent_cohort_issue": 3222,
+  "source_audit_issue": 2305,
+  "claim_sha": "d67bdeada10172cd7a5d54d74a5f2a104fdb771e",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "6164cec2a8dfb40e64749d18b91bef50527cc7b61cbbd7aeda9a8ed25e14e6de",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6862921481,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2305#issuecomment-6862921481",
+      "sha256": "36db458ca5e6704e2c15aed3292cee0218e17ab60cfff543c1877175803bd008"
+    },
+    {
+      "id": 7265391583,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2305#issuecomment-7265391583",
+      "sha256": "3d27d5a646b365a9408ae69168c4636f7937d6dcfe96ca3d59cf44ee6eb29e2c"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1034,
+    "blob": "1be2044528b9f3949fb534d2b96dd37fb2d5ad06",
+    "path": "governance/erdos_compendium/editorial/1034.md",
+    "norm": "d4306c315fcdb136d55c81c8b95a16e89eedbbe6c1e0e876852280b1778007bd",
+    "maths": 17,
+    "stage": "8d6076c0925d9e292d0f8361178b8ab834ad7b1d",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": {
+    "comment_id": 7265391583,
+    "disposition": "PRESERVED_NOT_CLEARED"
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody; preserve source integrity and scoped editorial decision.",
+  "literature_status_current": "PUBLISHED_NOTE_COUNTEREXAMPLE__EXPLICIT_RATIONAL_SPECIALIZATION__SOURCE_INTEGRITY_HOLD",
+  "source_files": {
+    "1034-note.pdf": {
+      "file": "1034-note.pdf",
+      "sha256": "cfe3253f0cb6d0605963434b45734153492ec0a2c48716b4deaa3993e12583d1",
+      "bytes": 368697
+    },
+    "1034-catalogue.html": {
+      "file": "1034-catalogue.html",
+      "sha256": "53d3eefcd586032efaf7df60844dbde972c1b3450fe1c8a3c674f89080543ec7",
+      "bytes": 29580
+    },
+    "1034-forum.html": {
+      "file": "1034-forum.html",
+      "sha256": "454db492430d10465628afcf171fc0c5ed802353a11a14659ec78648366f08f4",
+      "bytes": 54475
+    },
+    "1034-FC.lean": {
+      "file": "1034-FC.lean",
+      "sha256": "4fd7082e6ed7b97120b5b72c959733902d1859776520c52027d7504c0c3c270d",
+      "bytes": 5049
+    },
+    "1034-external.lean": {
+      "file": "1034-external.lean",
+      "sha256": "05032364b5bf0c4f4fdaad5aee5931c932a7337b7e60de49264658f3b9eff934",
+      "bytes": 81732
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "d0d4e06d7cee7e7c72fc85eed59e1fb6b21b1656f9e502e8489e2f1ae476904e",
+      "bytes": 1908
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "6e5d9e3b4f51766c796272939b8ddea9e51c5c5c816d83d26649e3bac8fe4858",
+      "bytes": 278
+    }
+  },
+  "source_lock": {
+    "original": "Er93 p344 quoted in actual MaTang note Section3; publisher scan HTTP403. Original other vertices vs note includes T, subtract exactly 3. Both thresholds asymptotically identical.",
+    "current": "Maintained catalogue disproved, exact FC384a0d0e79b08027ae992a3feda8fa75c794806a JoinedToTwo includes triangle vertices; placeholder. Broader optimal h(n) remains open.",
+    "new_claim": "Actual MaTang 3-page primary note retrieved by author HTTP (HTTPS unreachable). Theorem2.1 closed-neighborhood count S+K(T). Eq2.3 strict inequality and displayed ceil limiting root insufficient by that bound alone, fixed perturbation cures. Explicit same-construction specialization n=350t, S=112t, B seven cliques of34t: e=30702t^2-119t >30625t^2 for all t>=2, inclusive Y=146t, 73/175 < 2-sqrt(5/2), squared gap (2-73/175)^2-5/2=333/61250. Arbitrary sufficiently large n round S=floor(8n/25), distribute B evenly, edge leading coefficient gap 77/122500, margin O(n), max Y\u2264(73/175)n+2. This is bounded explanatory construction, not priority claim. Author Oct27 K4-free variant distinct. External pinned Lean MaTang_main, not_erdos_1034 source inspected, not replayed."
+  },
+  "semantic_comparison": {
+    "original": "Er93 p344 quoted in actual MaTang note Section3; publisher scan HTTP403. Original other vertices vs note includes T, subtract exactly 3. Both thresholds asymptotically identical.",
+    "current": "Maintained catalogue disproved, exact FC384a0d0e79b08027ae992a3feda8fa75c794806a JoinedToTwo includes triangle vertices; placeholder. Broader optimal h(n) remains open.",
+    "new_claim": "Actual MaTang 3-page primary note retrieved by author HTTP (HTTPS unreachable). Theorem2.1 closed-neighborhood count S+K(T). Eq2.3 strict inequality and displayed ceil limiting root insufficient by that bound alone, fixed perturbation cures. Explicit same-construction specialization n=350t, S=112t, B seven cliques of34t: e=30702t^2-119t >30625t^2 for all t>=2, inclusive Y=146t, 73/175 < 2-sqrt(5/2), squared gap (2-73/175)^2-5/2=333/61250. Arbitrary sufficiently large n round S=floor(8n/25), distribute B evenly, edge leading coefficient gap 77/122500, margin O(n), max Y\u2264(73/175)n+2. This is bounded explanatory construction, not priority claim. Author Oct27 K4-free variant distinct. External pinned Lean MaTang_main, not_erdos_1034 source inspected, not replayed.",
+    "negative_control": "19301 rounded n checks, 999 exact multiple families, strict fraction and edge inequalities. No original issue clearance."
+  },
+  "finite_fixture": {
+    "control_capture": "1b72825ae8d84ba281e67a020b2f6e69",
+    "receipt_sha256": "cb6649391b2bff29d74f7f767c61b3a642aed1a7a1538795f000246bce3e8336",
+    "scope": "19301 rounded n checks, 999 exact multiple families, strict fraction and edge inequalities. No original issue clearance."
+  }
+}
