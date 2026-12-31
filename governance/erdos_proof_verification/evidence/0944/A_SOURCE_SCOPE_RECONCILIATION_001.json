@@ -1,0 +1,111 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0944-A",
+  "problem_id": 944,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2215,
+  "claim_sha": "b822812215150bd8b795a9b917f25e4f6f315c72",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "1b343d5bd8be3964f15ddcde83646d955a004578a570742d741a760760208de7",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6981618200,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2215#issuecomment-6981618200",
+      "sha256": "9a70f356ea4a3a17b6a63d197aed766bef0b293c5be027c7f94021be841a1527"
+    },
+    {
+      "id": 6981625332,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2215#issuecomment-6981625332",
+      "sha256": "9ed08df484030789af15981432ba4c814849dfa072a3f88fe1d1fcb166ddd383"
+    },
+    {
+      "id": 8186354840,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2215#issuecomment-8186354840",
+      "sha256": "678b6bcd8d1fd43f4f8891a38ea0bd383ca720f897d2f1b1ef3f6440c0d513d7"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 944,
+    "blob": "f65e53470a243721f5d784d65d53949b79730eee",
+    "path": "governance/erdos_compendium/editorial/0944.md",
+    "norm": "622c111aa4f6273cfd9f1d1b496e667e497601815709193a798f11cf3db95b29",
+    "maths": 12,
+    "stage": "dbc488658fce22b1384d494ce2023de7cb2261c7",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0944-primary.pdf": {
+      "file": "0944-primary.pdf",
+      "sha256": "aeff53a4bf44813078c0fdc6595b418b600606b8be23122863fe57c9ff67cedc",
+      "bytes": 347428
+    },
+    "0944-Solution.lean": {
+      "file": "0944-Solution.lean",
+      "sha256": "cd9e11a96a936066d2deeb2266622936979edeef2699d83570896cf661e6dc83",
+      "bytes": 1313
+    },
+    "0944-catalogue.html": {
+      "file": "0944-catalogue.html",
+      "sha256": "b3ffdb19d7e9a3b7908330bb28db2542c7f1caa86fb964cf152d1c5ab35f5ae7",
+      "bytes": 31000
+    },
+    "0944-Challenge.lean": {
+      "file": "0944-Challenge.lean",
+      "sha256": "3f80787b85f6ab89c3348aca1f77423638c6901f1da2793b883e9bc2b5208451",
+      "bytes": 2312
+    },
+    "0944-original.pdf": {
+      "file": "0944-original.pdf",
+      "sha256": "8f533914582f1c7101a679d85847383d5b736c2347c8bb84691875b11fa5987c",
+      "bytes": 786149
+    },
+    "0944-README.md": {
+      "file": "0944-README.md",
+      "sha256": "0adee2d577032869b9a7de0768b30a20e7661f6ea688bd5b4fa57b4720a93ce2",
+      "bytes": 1496
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "9bd5ef3dda3b7c305ecc0137646cc523c9512e579543f5a1d03dfd159b4e5490",
+      "bytes": 2315
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "3f53bd534628474378ace06bee213c3e0f422961c20132adf5447e0821941c51",
+      "bytes": 499
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2215#issuecomment-8186354840 reused in full. Original issue 2215 remains open. No independent specialist or certification claim.",
+    "current": "Source-status hold #944 original return6981618200. Actual Kruer\u2013Kohlmeyer Hexagon2611.00772v1 paper (dated Sep10 research manuscript), Theorem1.1 finite 4-vertex-critical graph for every positive r, retains chromatic number4 after deletion of \u2264r edges; Cor1.2 extends all k\u22654 using Skottov\u00e1\u2013Steiner; no practical order bound and not exact all-order quantitative result. Actual Palomar PALOMAR-2026-12-09-000057-v1 registry JSON SHA256 f9483b3af445fe002a74e0bd52d9772a85d63061ccef8bbe7c38c748416f94b9 source miraleung/formal-conjectures-proofs1c0bc1e398939d7f6bb512efbb0c844a60a33041 project erdos-944, external run48153962554. FC0aa5d58... solved main, but catalogue OPEN(Lean) Dec18 and additional unendorsed claims. Actual paper statement matches old missing k4 case, not quantitative f_k(n) all orders. No local kernel validation, hold source status before publishing stale draft.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript f65e53470a243721f5d784d65d53949b79730eee. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Recovered original 1989 p113, both existence and prescribed-order quantitative problem; actual Kruer-Kohlmeyer Theorem1.1 finite graph k=4 for each r, Corollary1.2 extends k>=5. Pinned Challenge/Solution splits k=4 vs k>=5. No assertion existence implies quantitative all-order limit."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2215#issuecomment-8186354840 reused in full. Original issue 2215 remains open. No independent specialist or certification claim.",
+    "current": "Source-status hold #944 original return6981618200. Actual Kruer\u2013Kohlmeyer Hexagon2611.00772v1 paper (dated Sep10 research manuscript), Theorem1.1 finite 4-vertex-critical graph for every positive r, retains chromatic number4 after deletion of \u2264r edges; Cor1.2 extends all k\u22654 using Skottov\u00e1\u2013Steiner; no practical order bound and not exact all-order quantitative result. Actual Palomar PALOMAR-2026-12-09-000057-v1 registry JSON SHA256 f9483b3af445fe002a74e0bd52d9772a85d63061ccef8bbe7c38c748416f94b9 source miraleung/formal-conjectures-proofs1c0bc1e398939d7f6bb512efbb0c844a60a33041 project erdos-944, external run48153962554. FC0aa5d58... solved main, but catalogue OPEN(Lean) Dec18 and additional unendorsed claims. Actual paper statement matches old missing k4 case, not quantitative f_k(n) all orders. No local kernel validation, hold source status before publishing stale draft.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript f65e53470a243721f5d784d65d53949b79730eee. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Recovered original 1989 p113, both existence and prescribed-order quantitative problem; actual Kruer-Kohlmeyer Theorem1.1 finite graph k=4 for each r, Corollary1.2 extends k>=5. Pinned Challenge/Solution splits k=4 vs k>=5. No assertion existence implies quantitative all-order limit.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "7449679a4094453fb9366022e9ae289d",
+    "receipt_sha256": "3e52efc350301e729da3b4c43184f83294b6bf02baeda8d45cf277ad7c75da13",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

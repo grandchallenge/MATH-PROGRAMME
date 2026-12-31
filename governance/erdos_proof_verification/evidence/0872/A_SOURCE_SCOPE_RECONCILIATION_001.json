@@ -1,0 +1,106 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0872-A",
+  "problem_id": 872,
+  "parent_cohort_issue": 3220,
+  "source_audit_issue": 2143,
+  "claim_sha": "5d3ee27b18681e670d3e7c9ee8075a6cd5f2c944",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "bbce05da0d52c8a6e159521973f924bec7b17a47b9f0016e05dcce443cb9df2d",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6160642934,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2143#issuecomment-6160642934",
+      "sha256": "4e8b7cee5e3ae2b7140502880cc2c7ee8c0f997cc2c3d2fab6143645d5624439"
+    },
+    {
+      "id": 8182063615,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2143#issuecomment-8182063615",
+      "sha256": "2efdd8c50b0b07cf2c0aad7f27bfeeb968e87b8056f88da3e7487607667cbb9d"
+    },
+    {
+      "id": 8182182966,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2143#issuecomment-8182182966",
+      "sha256": "aaa1ae1dd0048e6bc6833d302a3b075c739965c220257b0205482bd53aa5150d"
+    },
+    {
+      "id": 8182223573,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2143#issuecomment-8182223573",
+      "sha256": "ee7e700204fc710fa7a4febbd2622837a445af48bee84c7fb9b5ff4f4837e78f"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 872,
+    "blob": "e26671133ab9a5feed01f012febc8e9f65ad0d3e",
+    "path": "governance/erdos_compendium/editorial/0872.md",
+    "norm": "dd88687d4950885dab4d56c695f8f5f270c25dc2e546ac4a8a9a70cb27508636",
+    "maths": 10,
+    "stage": "dbc488658fce22b1384d494ce2023de7cb2261c7",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0872-Challenge.lean": {
+      "file": "0872-Challenge.lean",
+      "sha256": "59da90243d655e0d371b5de86f4f756155b34aeb924d1fba266761f2d4a28594",
+      "bytes": 7611
+    },
+    "0872-original.pdf": {
+      "file": "0872-original.pdf",
+      "sha256": "51faf4558eacab8e188efbcb028937f75dcb10d37865ab71ef1522df33361c72",
+      "bytes": 4630109
+    },
+    "0872-Solution.lean": {
+      "file": "0872-Solution.lean",
+      "sha256": "1e4dc54f8f3a183d05cced4812afa358d9507d06021e1ee269fe5174ffa13d75",
+      "bytes": 1467
+    },
+    "0872-catalogue.html": {
+      "file": "0872-catalogue.html",
+      "sha256": "c3d885c5efd990fbea3e80ceffa592fa097804f0ecaa79ac9117d8efa9ae937a",
+      "bytes": 30643
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "9bd5ef3dda3b7c305ecc0137646cc523c9512e579543f5a1d03dfd159b4e5490",
+      "bytes": 2315
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "3f53bd534628474378ace06bee213c3e0f422961c20132adf5447e0821941c51",
+      "bytes": 499
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2143#issuecomment-8182223573 reused in full. Original issue 2143 remains open. No independent specialist or certification claim.",
+    "current": "Exact formal comparison: Palomar registry workflow 49710385367, source Challenge.lean and Solution.lean pinned81a7c747c77d23c5fe6444d221736664a7d66bc7 read directly. IsPrimitive uses distinct divisibility in Icc 2 n; finite fuel pool cardinality and max/min alternating game exactly match original; shortFirst only toggles first move. Target both_log_bound/both_log_power are exact for both orders, not_eventually_linear/half implemented in Solution via L_log_power. Explicit lower target uses H=log log n and exp(log H*(log(log H)/log 2\u221210 or \u221212)). This establishes exact external declaration scope, not GCL kernel replay or endorsement. Catalogue OPEN (Lean) still requires source-status adjudication, unlike old purely open draft.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript e26671133ab9a5feed01f012febc8e9f65ad0d3e. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Recovered actual original 1992 journal p47, shared primitive-set game, no choice of initial player. Pinned registered Challenge/Solution defines distinct divisibility and full finite minimax, both starting orders. Source upper exponent 1/5000 and eventual constant-one exponent 1/10000, lower growing rank. Exact finite n=9 game verifies order matters. No proof replay."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2143#issuecomment-8182223573 reused in full. Original issue 2143 remains open. No independent specialist or certification claim.",
+    "current": "Exact formal comparison: Palomar registry workflow 49710385367, source Challenge.lean and Solution.lean pinned81a7c747c77d23c5fe6444d221736664a7d66bc7 read directly. IsPrimitive uses distinct divisibility in Icc 2 n; finite fuel pool cardinality and max/min alternating game exactly match original; shortFirst only toggles first move. Target both_log_bound/both_log_power are exact for both orders, not_eventually_linear/half implemented in Solution via L_log_power. Explicit lower target uses H=log log n and exp(log H*(log(log H)/log 2\u221210 or \u221212)). This establishes exact external declaration scope, not GCL kernel replay or endorsement. Catalogue OPEN (Lean) still requires source-status adjudication, unlike old purely open draft.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript e26671133ab9a5feed01f012febc8e9f65ad0d3e. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Recovered actual original 1992 journal p47, shared primitive-set game, no choice of initial player. Pinned registered Challenge/Solution defines distinct divisibility and full finite minimax, both starting orders. Source upper exponent 1/5000 and eventual constant-one exponent 1/10000, lower growing rank. Exact finite n=9 game verifies order matters. No proof replay.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "7449679a4094453fb9366022e9ae289d",
+    "receipt_sha256": "3e52efc350301e729da3b4c43184f83294b6bf02baeda8d45cf277ad7c75da13",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

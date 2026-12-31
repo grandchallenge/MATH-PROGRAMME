@@ -1,0 +1,111 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0959-A",
+  "problem_id": 959,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2230,
+  "claim_sha": "dcba846e207646cf8f64314270daf1bf00d59999",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "b1f465a363b956c1c87c19ccb9c4e40aa5626becdad76f8d469bef7c671a6a8e",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6966163986,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2230#issuecomment-6966163986",
+      "sha256": "160d27cd3d3319934ebaab9e1623bbbc2d1799607d678756e76544b516fd2a09"
+    },
+    {
+      "id": 6966169733,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2230#issuecomment-6966169733",
+      "sha256": "8e46d54aaab35692d654bbb16f42b543055730e85dd0a9098b6a1778e41227ec"
+    },
+    {
+      "id": 8187097126,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2230#issuecomment-8187097126",
+      "sha256": "3de89037e4a6732aae1011d512d5cfed9a7ce9b25966628e61d215cbd285b780"
+    },
+    {
+      "id": 8212294609,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2230#issuecomment-8212294609",
+      "sha256": "4d31865648dd575a82819da0b4936c29abd01ba0c35970dd9cf709b6e053f4dd"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 959,
+    "blob": "31101cbaa44197c32331a0115c5344cb42007925",
+    "path": "governance/erdos_compendium/editorial/0959.md",
+    "norm": "d2134ab571933ea42b220c26b89318befe7c90fbbf1f20748b06bd63ce2f58f2",
+    "maths": 8,
+    "stage": "dbc488658fce22b1384d494ce2023de7cb2261c7",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0959-original.pdf": {
+      "file": "0959-original.pdf",
+      "sha256": "1feb597eb425bdeb7b563ba66260ac9663863f86b9b09e917caf5ae23a913184",
+      "bytes": 3037380
+    },
+    "0959-primary.pdf": {
+      "file": "0959-primary.pdf",
+      "sha256": "d993acd48bebb09a418a0cecf7f38741796dd1cd85952f4d3535c6761b59d7dd",
+      "bytes": 394140
+    },
+    "0959-Basic.lean": {
+      "file": "0959-Basic.lean",
+      "sha256": "9f5f7c107d8b0184bc993b53bd7b44071ad90d4d24dbe5199ff0032db2ab6365",
+      "bytes": 3512
+    },
+    "0959-catalogue.html": {
+      "file": "0959-catalogue.html",
+      "sha256": "101e3c006d0c38818ea6b9305391ecd78d7a0b7582e9e4242f317caa1f3f6ec3",
+      "bytes": 28264
+    },
+    "0959-FinalLowerBound.lean": {
+      "file": "0959-FinalLowerBound.lean",
+      "sha256": "6b1c12ea2493eb4da51fbc8d4045cd8a07510431d5e2194aa8fa41016ea38696",
+      "bytes": 5068
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "9bd5ef3dda3b7c305ecc0137646cc523c9512e579543f5a1d03dfd159b4e5490",
+      "bytes": 2315
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "3f53bd534628474378ace06bee213c3e0f422961c20132adf5447e0821941c51",
+      "bytes": 499
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2230#issuecomment-8212294609 reused in full. Original issue 2230 remains open. No independent specialist or certification claim.",
+    "current": "SOURCE-CRITICAL REFRESH / Dec30 #959. Original Er84d ICM proceedings primary https://users.renyi.hu/~p_erdos/1984-06.pdf SHA2561feb597eb425bdeb7b563ba66260ac9663863f86b9b09e917caf5ae23a913184, p59 visually checked: historical wording f_2(n)\u2212a_2\u2192\u221e compares a global maximum with a configuration's unspecified second multiplicity, not explicitly the modern same-configuration maximum. Clemen\u2013Dumitrescu\u2013Liu arXiv2505.04283 actual PDF SHA256d993acd48bebb09a418a0cecf7f38741796dd1cd85952f4d3535c6761b59d7dd \u00a71.3 explicitly observes ambiguity and reformulates; Thm1.9 ranked gaps \u03a9(n log n/k) for sufficiently large n, 1\u2264k\u2264log n, Cor1.10 top-two \u03a9(n log n), Problem1.11 stronger exponent conjecture. Current directly fetched catalogue SHA256549431b484074038ae94782e744d0bcec7bcfaeb3696937b885f8f5a76655290 still lists strengthened lower as conjecture; current FC53841f2d... 959.lean SHA256d7dd99ede3fc5c50854366d0728bf274fd15a078b34b1bb5876cc18742560423 main open and lower annotated solved/local sorry. Actual external William Blair source pinned https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-959/Research/FinalLowerBound.lean SHA2566b1c12ea2493eb4da51fbc8d4045cd8a07510431d5e2194aa8fa41016ea38696 theorem erdos959_superlinear_lower_bound c=1/50000 all sufficiently large n, exact Basic.lean SHA2569f5f7c107d8b0184bc993b53bd7b44071ad90d4d24dbe5199ff0032db2ab6365 uses unordered i<j, squared distances, injective points and \u22652 distances, same extremal gap as modern FC since squaring is bijective on nonnegative distances. No independent full dependency/kernel replay. Main order remains open. Preserve original return6966163986; source drift material for lower bound, so don't publish stale conjecture-only manuscript; protected source reconciliation needed, no duplicate Solve/certification.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 31101cbaa44197c32331a0115c5344cb42007925. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual original 1984 p59 and modern Clemen-Dumitrescu-Liu Theorem1.9/Cor1.10 plus Problem1.11 distinguish global f2 and same-configuration gap. Actual Blair exact declaration superlinear lower and Basic definitions, squared distances preserve multiplicities; no upper-bound closure or GCL certificate."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2230#issuecomment-8212294609 reused in full. Original issue 2230 remains open. No independent specialist or certification claim.",
+    "current": "SOURCE-CRITICAL REFRESH / Dec30 #959. Original Er84d ICM proceedings primary https://users.renyi.hu/~p_erdos/1984-06.pdf SHA2561feb597eb425bdeb7b563ba66260ac9663863f86b9b09e917caf5ae23a913184, p59 visually checked: historical wording f_2(n)\u2212a_2\u2192\u221e compares a global maximum with a configuration's unspecified second multiplicity, not explicitly the modern same-configuration maximum. Clemen\u2013Dumitrescu\u2013Liu arXiv2505.04283 actual PDF SHA256d993acd48bebb09a418a0cecf7f38741796dd1cd85952f4d3535c6761b59d7dd \u00a71.3 explicitly observes ambiguity and reformulates; Thm1.9 ranked gaps \u03a9(n log n/k) for sufficiently large n, 1\u2264k\u2264log n, Cor1.10 top-two \u03a9(n log n), Problem1.11 stronger exponent conjecture. Current directly fetched catalogue SHA256549431b484074038ae94782e744d0bcec7bcfaeb3696937b885f8f5a76655290 still lists strengthened lower as conjecture; current FC53841f2d... 959.lean SHA256d7dd99ede3fc5c50854366d0728bf274fd15a078b34b1bb5876cc18742560423 main open and lower annotated solved/local sorry. Actual external William Blair source pinned https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-959/Research/FinalLowerBound.lean SHA2566b1c12ea2493eb4da51fbc8d4045cd8a07510431d5e2194aa8fa41016ea38696 theorem erdos959_superlinear_lower_bound c=1/50000 all sufficiently large n, exact Basic.lean SHA2569f5f7c107d8b0184bc993b53bd7b44071ad90d4d24dbe5199ff0032db2ab6365 uses unordered i<j, squared distances, injective points and \u22652 distances, same extremal gap as modern FC since squaring is bijective on nonnegative distances. No independent full dependency/kernel replay. Main order remains open. Preserve original return6966163986; source drift material for lower bound, so don't publish stale conjecture-only manuscript; protected source reconciliation needed, no duplicate Solve/certification.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 31101cbaa44197c32331a0115c5344cb42007925. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual original 1984 p59 and modern Clemen-Dumitrescu-Liu Theorem1.9/Cor1.10 plus Problem1.11 distinguish global f2 and same-configuration gap. Actual Blair exact declaration superlinear lower and Basic definitions, squared distances preserve multiplicities; no upper-bound closure or GCL certificate.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "7449679a4094453fb9366022e9ae289d",
+    "receipt_sha256": "3e52efc350301e729da3b4c43184f83294b6bf02baeda8d45cf277ad7c75da13",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}
