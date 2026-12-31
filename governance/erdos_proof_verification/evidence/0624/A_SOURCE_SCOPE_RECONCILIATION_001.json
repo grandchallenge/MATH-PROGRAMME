@@ -1,0 +1,111 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0624-A",
+  "problem_id": 624,
+  "parent_cohort_issue": 3218,
+  "source_audit_issue": 1895,
+  "claim_sha": "4d37aaf4c3cdabc39ad9390880c2ccc759b4e3b7",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "a9410e41703c7df0ec0022f3858a3802442bc0d860e46b49a60fbc8cbadf2ba9",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 7021420195,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1895#issuecomment-7021420195",
+      "sha256": "4884cf48a19fe2a619cefc2352a5b4a02b86b1f99dc78f430d7a0530275d8934"
+    },
+    {
+      "id": 7021427562,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1895#issuecomment-7021427562",
+      "sha256": "d19ea86fd93371269f15b6af57ba96755b3d9a85b9129b0f26c629c00e21dcc7"
+    },
+    {
+      "id": 8212430837,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1895#issuecomment-8212430837",
+      "sha256": "d7a7878bdecee70a5ec0b55472ad03de356eeeb9fff8ff66447c620c8033173e"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 624,
+    "blob": "ec347330389be0546eafe0e0f8188f41ef9b254e",
+    "path": "governance/erdos_compendium/editorial/0624.md",
+    "norm": "663a8e13bf464a5abe1c1a1f5caca04cea4b6e7bf22e36c9ff2c1dd19aec4e7e",
+    "maths": 19,
+    "stage": "e56640a1a7a8dc4b47981dcd0dd800f5f7ba705e",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0624-registry.json": {
+      "file": "0624-registry.json",
+      "sha256": "fbc4b47ba23109253f3d0a088a4ce06f174ea3909f4202f0874f56d2516a2a6e",
+      "bytes": 14036
+    },
+    "0624-Challenge.lean": {
+      "file": "0624-Challenge.lean",
+      "sha256": "886ce7155752e023823d0ee372212bb79ec6c6689d4cf0ef48d33adcbd818736",
+      "bytes": 2087
+    },
+    "0624-Solution.lean": {
+      "file": "0624-Solution.lean",
+      "sha256": "6489289ad0815a318f9d851fbd645c0b0b6b0fb5f897b029f5c82c5c15cd1841",
+      "bytes": 1804
+    },
+    "0624-original.pdf": {
+      "file": "0624-original.pdf",
+      "sha256": "6386d669721aa07bb3f5f3c710aeafa02690c2a1aa41cfe6e66ffbf17afa6d9f",
+      "bytes": 441096
+    },
+    "0624-catalogue.html": {
+      "file": "0624-catalogue.html",
+      "sha256": "e7edf743376ae6c449d277b92b941db8ded384ced264d77debc9a297ce3b813c",
+      "bytes": 30444
+    },
+    "0624-FC.lean": {
+      "file": "0624-FC.lean",
+      "sha256": "c48b557d8b8b373105b902409012f763de664a869bcf4ff48d7761ecb38e86d8",
+      "bytes": 2277
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "cd68550bd39c596c77e09c7e9b182c8e94b880acb1d8c25a416c5b77d5e4aa9a",
+      "bytes": 1548
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "cfc29c46b0e6460f399cc485f20aa2ca8d7ac43f16a76cea264e10688e402cee",
+      "bytes": 665
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1895#issuecomment-8212430837 reused in full. Original issue 1895 remains open. No independent specialist or certification claim.",
+    "current": "SOURCE-CRITICAL REFRESH / Dec30 #624. Original Erd\u0151s\u2013Hajnal 1968 https://users.renyi.hu/~p_erdos/1968-01.pdf SHA2566386d669721aa07bb3f5f3c710aeafa02690c2a1aa41cfe6e66ffbf17afa6d9f English summary p348 visually checked: outputs in S\u2212A, i.e. outside-input convention on proper subsets. Modern catalogue unrestricted powerset map, direct Dec30 edited Dec20 SHA256fa14da1c3b005c32a36d96acef36a279857406a8d78ef1a0ec2dfd4820405696 declares nonendorsed constant-gap claim. Current FC53841f2d... SHA256c48b557d8b8b373105b902409012f763de664a869bcf4ff48d7761ecb38e86d8 exact unrestricted H and negated divergence annotation/local sorry. Direct registered Palomar entry https://data.palomar-registry.org/entries/PALOMAR-2026-12-07-000016-v1.json SHA256fbc4b47ba23109253f3d0a088a4ce06f174ea3909f4202f0874f56d2516a2a6e external workflow47739338086 and two reported kernel verifiers. Source yingchen066/erdos-624-lean@01b50e4fd89b72f59d0fbd5755a04b02a225f564 Challenge/Solution exact SHA256886ce7155752e023823d0ee372212bb79ec6c6689d4cf0ef48d33adcbd818736 and6489289ad0815a318f9d851fbd645c0b0b6b0fb5f897b029f5c82c5c15cd1841: identical unrestricted definition, theorem negation Tendsto via Erdos624.not_erdos_624. Registration specifically reports H(2^(8k))\u22648k+31 for k\u226530; sufficient to refute divergence, not proof of uniform all-n O(1) from that formal theorem alone. Howe et al Nov12 paper and stronger constrained convention need own exact source check; don't silently transfer proof. Original 7021420195 preserved; source-status hold, no GCL replay or theorem certification, no duplicate dispatch.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript ec347330389be0546eafe0e0f8188f41ef9b254e. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1895#issuecomment-8212430837 reused in full. Original issue 1895 remains open. No independent specialist or certification claim.",
+    "current": "SOURCE-CRITICAL REFRESH / Dec30 #624. Original Erd\u0151s\u2013Hajnal 1968 https://users.renyi.hu/~p_erdos/1968-01.pdf SHA2566386d669721aa07bb3f5f3c710aeafa02690c2a1aa41cfe6e66ffbf17afa6d9f English summary p348 visually checked: outputs in S\u2212A, i.e. outside-input convention on proper subsets. Modern catalogue unrestricted powerset map, direct Dec30 edited Dec20 SHA256fa14da1c3b005c32a36d96acef36a279857406a8d78ef1a0ec2dfd4820405696 declares nonendorsed constant-gap claim. Current FC53841f2d... SHA256c48b557d8b8b373105b902409012f763de664a869bcf4ff48d7761ecb38e86d8 exact unrestricted H and negated divergence annotation/local sorry. Direct registered Palomar entry https://data.palomar-registry.org/entries/PALOMAR-2026-12-07-000016-v1.json SHA256fbc4b47ba23109253f3d0a088a4ce06f174ea3909f4202f0874f56d2516a2a6e external workflow47739338086 and two reported kernel verifiers. Source yingchen066/erdos-624-lean@01b50e4fd89b72f59d0fbd5755a04b02a225f564 Challenge/Solution exact SHA256886ce7155752e023823d0ee372212bb79ec6c6689d4cf0ef48d33adcbd818736 and6489289ad0815a318f9d851fbd645c0b0b6b0fb5f897b029f5c82c5c15cd1841: identical unrestricted definition, theorem negation Tendsto via Erdos624.not_erdos_624. Registration specifically reports H(2^(8k))\u22648k+31 for k\u226530; sufficient to refute divergence, not proof of uniform all-n O(1) from that formal theorem alone. Howe et al Nov12 paper and stronger constrained convention need own exact source check; don't silently transfer proof. Original 7021420195 preserved; source-status hold, no GCL replay or theorem certification, no duplicate dispatch.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript ec347330389be0546eafe0e0f8188f41ef9b254e. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "d9695832410244848f23cec96ed01fda",
+    "receipt_sha256": "e75d7aad2b0487feafe94e804f5e887d0a6a203066d8b77ef465ca0ad5180e05",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

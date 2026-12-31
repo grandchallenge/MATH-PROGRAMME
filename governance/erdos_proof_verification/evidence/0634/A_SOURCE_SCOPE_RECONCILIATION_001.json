@@ -1,0 +1,101 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0634-A",
+  "problem_id": 634,
+  "parent_cohort_issue": 3218,
+  "source_audit_issue": 1905,
+  "claim_sha": "1253431aaeb4ddbc4d6269d434c0693653544eac",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "56305ec4909f2f386b35970ae0bd5d8ef1ca022553fe7f28c13df8f7c5417bd5",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 7027420235,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1905#issuecomment-7027420235",
+      "sha256": "e2b3287e378ddd782b6fbab121b2d16b9d2ca98c9dd22a3a6f8bcb802737f16e"
+    },
+    {
+      "id": 7027422968,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1905#issuecomment-7027422968",
+      "sha256": "fcfd0237308c698cc20a5270ea080f8e1eb7a4d959c53e54d06406d25e1e573a"
+    },
+    {
+      "id": 8213046651,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1905#issuecomment-8213046651",
+      "sha256": "9570827e6d54a5dae02c1ba957478d3562def919ee801d6ad442b3ea928f608d"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 634,
+    "blob": "4f851e1808550d3cb97d350cdcdfad61d8af0f47",
+    "path": "governance/erdos_compendium/editorial/0634.md",
+    "norm": "49739eaf09254ea41c7e052dd533d821b4c07e23f65a5876d8a40e0809cb2f81",
+    "maths": 12,
+    "stage": "e56640a1a7a8dc4b47981dcd0dd800f5f7ba705e",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0634-catalogue.html": {
+      "file": "0634-catalogue.html",
+      "sha256": "88b208d9fef6a221350a427be7ca7fde2f9f3a3e9c97cab6c678651372f8275b",
+      "bytes": 30455
+    },
+    "0634-PrimeMain.lean": {
+      "file": "0634-PrimeMain.lean",
+      "sha256": "4f1fb25f8a33bb28103d3749546a0c946c82ebd0f3ebf57c4538fb3af9115239",
+      "bytes": 9492
+    },
+    "0634-primary.pdf": {
+      "file": "0634-primary.pdf",
+      "sha256": "3d26c03583828847ee862c83aaea184c01566888c8128e4e1f88e6cff1edebd2",
+      "bytes": 500256
+    },
+    "0634-FC.lean": {
+      "file": "0634-FC.lean",
+      "sha256": "6005832f85bf1c42ec9f7d743f0dd6a3d0961770002908ebbf88b1533d4b5c31",
+      "bytes": 2441
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "cd68550bd39c596c77e09c7e9b182c8e94b880acb1d8c25a416c5b77d5e4aa9a",
+      "bytes": 1548
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "cfc29c46b0e6460f399cc485f20aa2ca8d7ac43f16a76cea264e10688e402cee",
+      "bytes": 665
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1905#issuecomment-8213046651 reused in full. Original issue 1905 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-0634-SOURCE-RECONCILIATION/1 \u2014 2026-12-30 UTC\nOriginal RESULT/1 7027420235 and critical 7027422968 reused. Current catalogue #634 dated Dec30 2025 says 19 unknown, primes 3 mod4 conjecturally excluded. New PRIMARY Beeson\u2013Ro\u0219u arXiv:2607.23453v4 Nov10 2026 PDF SHA256 3d26c03583828847ee862c83aaea184c01566888c8128e4e1f88e6cff1edebd2, Thm42/Cor43: prime N tileable iff N=2,3 or N\u22611 mod4, stronger shape assertion for p>3. Authors explicitly retract earlier incorrect cases, replace with new proofs; scope prime counts, not all composite counts. Actual author formal source release v1.0 mjbeeson/TriangleTilingPrimeLean 7880520e81b39e48af61ebf59548ccccfe2d8371 TriangleTiling/Laczkovich/PrimeMain.lean SHA256 4f1fb25f8a33bb28103d3749546a0c946c82ebd0f3ebf57c4538fb3af9115239 exact prime634 and prime634cor proof bodies L142\u2013184, primeexistence uses sum-two-squares and explicit 2,3. No local kernel replay; author reports standard axioms/no sorry. Main FC 53841f2... remains open classification. 19 now excluded by this exact external claim; current catalogue still stale; do not publish unqualified open prime subclaim or assert all N solved. Historical Soifer full text not secured. HOLD material source reconciliation (prime subproblem only), no duplicate research.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 4f851e1808550d3cb97d350cdcdfad61d8af0f47. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1905#issuecomment-8213046651 reused in full. Original issue 1905 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-0634-SOURCE-RECONCILIATION/1 \u2014 2026-12-30 UTC\nOriginal RESULT/1 7027420235 and critical 7027422968 reused. Current catalogue #634 dated Dec30 2025 says 19 unknown, primes 3 mod4 conjecturally excluded. New PRIMARY Beeson\u2013Ro\u0219u arXiv:2607.23453v4 Nov10 2026 PDF SHA256 3d26c03583828847ee862c83aaea184c01566888c8128e4e1f88e6cff1edebd2, Thm42/Cor43: prime N tileable iff N=2,3 or N\u22611 mod4, stronger shape assertion for p>3. Authors explicitly retract earlier incorrect cases, replace with new proofs; scope prime counts, not all composite counts. Actual author formal source release v1.0 mjbeeson/TriangleTilingPrimeLean 7880520e81b39e48af61ebf59548ccccfe2d8371 TriangleTiling/Laczkovich/PrimeMain.lean SHA256 4f1fb25f8a33bb28103d3749546a0c946c82ebd0f3ebf57c4538fb3af9115239 exact prime634 and prime634cor proof bodies L142\u2013184, primeexistence uses sum-two-squares and explicit 2,3. No local kernel replay; author reports standard axioms/no sorry. Main FC 53841f2... remains open classification. 19 now excluded by this exact external claim; current catalogue still stale; do not publish unqualified open prime subclaim or assert all N solved. Historical Soifer full text not secured. HOLD material source reconciliation (prime subproblem only), no duplicate research.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 4f851e1808550d3cb97d350cdcdfad61d8af0f47. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "d9695832410244848f23cec96ed01fda",
+    "receipt_sha256": "e75d7aad2b0487feafe94e804f5e887d0a6a203066d8b77ef465ca0ad5180e05",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

@@ -1,0 +1,12 @@
+# Erdős 643: bounded source reconciliation
+
+**Original.** Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1914#issuecomment-8213063973 reused in full. Original issue 1914 remains open. No independent specialist or certification claim.
+
+**Current source-critical record.** GCL-ERDOS-0643-SOURCE-RECONCILIATION/1 — 2026-12-30 UTC
+Original RESULT/1 7032299822 and critical 7032304938 reused. Latest actual primary Huang–Ma–Yang arXiv:2609.37744v1 SHA256 25c59dd24c56c948461aa2bd04c1a8d6f8febdbbfeabe74c89e5a1d764421c43 Thm1.2 EXACT fixed r≥4 sufficiently large n, avoiding maximum M=choose(n−1,r−1)+floor((n−1)/r), extremal classification. Actual Zhang arXiv:2610.34038v1 SHA256 45c5cc8feb3a1a3654c86a5e9780ba1c19a4db9ebef0a837837865448dd8454e Thm1.4 avoiding M_3(n)≤choose(n,2) all n, equality at n≥5 ≡1,5 mod20, NOT exact maximum for every residue n. Monotonicity by adding isolated vertices to nearest preceding n'≡1 or5 mod20 gives M_3(n)≥choose(n',2) and n−n'≤15, hence M_3(n)∼choose(n,2). Forcing threshold = M+1, four DISTINCT edges and disjoint union; original catalogue conflates finite M and forcing threshold. Palomar Dec3 000039-v1 exact registered theorem part i, source miraleung/formal-conjectures-proofs e9d5fe02a609187db84fd7e2d27c0199b09d4fd0 erdos-643-parts-i/Solution.lean SHA256 a4ab8bdbd14f9ee7f5eeb2cd9c6b5e03fcedbad24b70fc15f151ff9e7716b5bb actual wrapper imports Erdos643PartsI; source body still to reconcile. FC current 53841f2d… parts i/ii solved flags and local sorry; Liu linked Theorem1, HMY/Zhang actual sources. Current catalogue Dec21 remains open with externally claimed solution; preserve HOLD source-status conflict until protected reconciliation, distinct no GCL certification. No duplicate assignment.
+
+**New source readback.** Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 6d7978b7464e1051013f403800c18f3b620791c4. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved.
+
+**Scope controls.** Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay.
+
+**Disposition.** Scientific and source-status holds are preserved. No source acceptance, GCL certification or publication.

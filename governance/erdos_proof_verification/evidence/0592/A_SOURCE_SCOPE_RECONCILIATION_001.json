@@ -1,0 +1,101 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0592-A",
+  "problem_id": 592,
+  "parent_cohort_issue": 3217,
+  "source_audit_issue": 1863,
+  "claim_sha": "196743e15ad528278c5812684522a4868c826adb",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "53813452a67b37a8ab90d06fdbc22da679acee0ecbf5577644a0d27c34dd2093",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 7002618432,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1863#issuecomment-7002618432",
+      "sha256": "ef1003166e6de3f1e2e20610b9d22ed82cd35f467d2f7d5a1b5388e5cb8f1f36"
+    },
+    {
+      "id": 7002621857,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1863#issuecomment-7002621857",
+      "sha256": "4d8df1f98c8011e133d784a0e1bb54783a52f0e9395f8bfe3ff1ce72593d7c5e"
+    },
+    {
+      "id": 8213654464,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1863#issuecomment-8213654464",
+      "sha256": "538d0c49dbb3bdc39fa79dd0447f8f6e077a143eb98fd60622ca16ad25268fb8"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 592,
+    "blob": "28d66560ae3e8870e2aba653a27105b8a8059b72",
+    "path": "governance/erdos_compendium/editorial/0592.md",
+    "norm": "76317c6aa898de19aed449dd53be8139d15f5ab47100a96957ee961180ab47af",
+    "maths": 13,
+    "stage": "e56640a1a7a8dc4b47981dcd0dd800f5f7ba705e",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0592-catalogue.html": {
+      "file": "0592-catalogue.html",
+      "sha256": "65ddc3672134acf7d24f2e441df5b4baf8df6de874d28978c7655d123423e265",
+      "bytes": 30977
+    },
+    "0592-primary.pdf": {
+      "file": "0592-primary.pdf",
+      "sha256": "ead8b336f21241fd058281ed1da645ee827075329f0d3922a6b6197ffece99b1",
+      "bytes": 281435
+    },
+    "0592-FC.lean": {
+      "file": "0592-FC.lean",
+      "sha256": "713a5619e213c5550ace29efae790dd64ec5cd72dc0f6484f21397f07d725e1e",
+      "bytes": 1323
+    },
+    "0592-bridge.lean": {
+      "file": "0592-bridge.lean",
+      "sha256": "37d1698f3f0da5be105b01aa9d58b955f3163e58f757a38218b7eef986ef8e3c",
+      "bytes": 1476
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "cd68550bd39c596c77e09c7e9b182c8e94b880acb1d8c25a416c5b77d5e4aa9a",
+      "bytes": 1548
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "cfc29c46b0e6460f399cc485f20aa2ca8d7ac43f16a76cea264e10688e402cee",
+      "bytes": 665
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1863#issuecomment-8213654464 reused in full. Original issue 1863 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-0592-SOURCE-RECONCILIATION/1 \u2014 2026-12-30. Prior RESULT/1 7002618432 and critical7002621857 reused. Current catalogue Dec21 2026 OPEN with project claiming complete classification. Direct JoaFoschiatti/erdos-592-lean b6c438f492801be37ade1e77672deb34932993a9 english/partition-ordinals.pdf SHA256 ead8b336f21241fd058281ed1da645ee827075329f0d3922a6b6197ffece99b1 Thm1.1 explicit \u03b2=0,1,2 or \u03b2=\u03c9^\u03b3 with expanded CNF \u03b3 one/two summands or three each 1/epsilon number (multiplicity expanded, \u03b3=0 corresponds \u03b2=1). Actual classification source SHA256 d96d3484d6a5541141696cd01589c31c80345f473be653e36ea9a40438a6807f conditional intermediate clasificacion takes HastaDos/Transferencia; external verifier pw/erdosproblemaday-verification c9b8367c8544221587659ceb9caa834354de9f6b 592/foschiatti-lean-rebuilt/lean/SeatBridge592.lean SHA256 37d1698f3f0da5be105b01aa9d58b955f3163e58f757a38218b7eef986ef8e3c exact FC predicate body rfl and seat_bridge unconditional refers to Erdos592.erdos_592; external verification page reports fresh kernel replay and second separate proof agreement, not human review. No GCL replay. This comparison confirms ordinal order-type (not cardinal clique) exact and external claimed conditional intermediate vs final bridge distinction. Main remaining third-summand classification has strong new external evidence; held for protected source-status reconciliation, no GCL certify or duplicate research.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 28d66560ae3e8870e2aba653a27105b8a8059b72. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1863#issuecomment-8213654464 reused in full. Original issue 1863 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-0592-SOURCE-RECONCILIATION/1 \u2014 2026-12-30. Prior RESULT/1 7002618432 and critical7002621857 reused. Current catalogue Dec21 2026 OPEN with project claiming complete classification. Direct JoaFoschiatti/erdos-592-lean b6c438f492801be37ade1e77672deb34932993a9 english/partition-ordinals.pdf SHA256 ead8b336f21241fd058281ed1da645ee827075329f0d3922a6b6197ffece99b1 Thm1.1 explicit \u03b2=0,1,2 or \u03b2=\u03c9^\u03b3 with expanded CNF \u03b3 one/two summands or three each 1/epsilon number (multiplicity expanded, \u03b3=0 corresponds \u03b2=1). Actual classification source SHA256 d96d3484d6a5541141696cd01589c31c80345f473be653e36ea9a40438a6807f conditional intermediate clasificacion takes HastaDos/Transferencia; external verifier pw/erdosproblemaday-verification c9b8367c8544221587659ceb9caa834354de9f6b 592/foschiatti-lean-rebuilt/lean/SeatBridge592.lean SHA256 37d1698f3f0da5be105b01aa9d58b955f3163e58f757a38218b7eef986ef8e3c exact FC predicate body rfl and seat_bridge unconditional refers to Erdos592.erdos_592; external verification page reports fresh kernel replay and second separate proof agreement, not human review. No GCL replay. This comparison confirms ordinal order-type (not cardinal clique) exact and external claimed conditional intermediate vs final bridge distinction. Main remaining third-summand classification has strong new external evidence; held for protected source-status reconciliation, no GCL certify or duplicate research.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 28d66560ae3e8870e2aba653a27105b8a8059b72. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "d9695832410244848f23cec96ed01fda",
+    "receipt_sha256": "e75d7aad2b0487feafe94e804f5e887d0a6a203066d8b77ef465ca0ad5180e05",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

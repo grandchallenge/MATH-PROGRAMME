@@ -1,0 +1,101 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0643-A",
+  "problem_id": 643,
+  "parent_cohort_issue": 3218,
+  "source_audit_issue": 1914,
+  "claim_sha": "3a97ecce694a50297980f076a55de35241492ad8",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "27779efec71ae544fb2d3bcf9e532db8365d96bb5addbe8feb46aba753e90ec6",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 7032299822,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1914#issuecomment-7032299822",
+      "sha256": "87724b4401eccfa94d1f544fdff8c93abc2030237888fd6337e70c89a9e0a9f9"
+    },
+    {
+      "id": 7032304938,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1914#issuecomment-7032304938",
+      "sha256": "175297f1fca099ca02d5d269c2ea1695b2ab01a4bb16a855065aaaf7a316df9e"
+    },
+    {
+      "id": 8213063973,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1914#issuecomment-8213063973",
+      "sha256": "54ebde882bc54836b4444767db7dea06db94613aaba072532221c8bee9ecb3a5"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 643,
+    "blob": "6d7978b7464e1051013f403800c18f3b620791c4",
+    "path": "governance/erdos_compendium/editorial/0643.md",
+    "norm": "7d52837da1f1153184719f21a367ff39ef426a8cdc61c17fb52dff8b8b9ee604",
+    "maths": 10,
+    "stage": "e56640a1a7a8dc4b47981dcd0dd800f5f7ba705e",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0643-Zhang.pdf": {
+      "file": "0643-Zhang.pdf",
+      "sha256": "45c5cc8feb3a1a3654c86a5e9780ba1c19a4db9ebef0a837837865448dd8454e",
+      "bytes": 476940
+    },
+    "0643-HMY.pdf": {
+      "file": "0643-HMY.pdf",
+      "sha256": "25c59dd24c56c948461aa2bd04c1a8d6f8febdbbfeabe74c89e5a1d764421c43",
+      "bytes": 614287
+    },
+    "0643-catalogue.html": {
+      "file": "0643-catalogue.html",
+      "sha256": "cad0abef8231192fdef5ad27adc66abff4cf81a0eafb2e52c99a9d2bb9653db9",
+      "bytes": 30771
+    },
+    "0643-FC.lean": {
+      "file": "0643-FC.lean",
+      "sha256": "0747ae4ad9fb18a44ff8b089cfb69ae55efd50797ff75b11cd3b25ba07e7cb61",
+      "bytes": 7773
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "cd68550bd39c596c77e09c7e9b182c8e94b880acb1d8c25a416c5b77d5e4aa9a",
+      "bytes": 1548
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "cfc29c46b0e6460f399cc485f20aa2ca8d7ac43f16a76cea264e10688e402cee",
+      "bytes": 665
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1914#issuecomment-8213063973 reused in full. Original issue 1914 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-0643-SOURCE-RECONCILIATION/1 \u2014 2026-12-30 UTC\nOriginal RESULT/1 7032299822 and critical 7032304938 reused. Latest actual primary Huang\u2013Ma\u2013Yang arXiv:2609.37744v1 SHA256 25c59dd24c56c948461aa2bd04c1a8d6f8febdbbfeabe74c89e5a1d764421c43 Thm1.2 EXACT fixed r\u22654 sufficiently large n, avoiding maximum M=choose(n\u22121,r\u22121)+floor((n\u22121)/r), extremal classification. Actual Zhang arXiv:2610.34038v1 SHA256 45c5cc8feb3a1a3654c86a5e9780ba1c19a4db9ebef0a837837865448dd8454e Thm1.4 avoiding M_3(n)\u2264choose(n,2) all n, equality at n\u22655 \u22611,5 mod20, NOT exact maximum for every residue n. Monotonicity by adding isolated vertices to nearest preceding n'\u22611 or5 mod20 gives M_3(n)\u2265choose(n',2) and n\u2212n'\u226415, hence M_3(n)\u223cchoose(n,2). Forcing threshold = M+1, four DISTINCT edges and disjoint union; original catalogue conflates finite M and forcing threshold. Palomar Dec3 000039-v1 exact registered theorem part i, source miraleung/formal-conjectures-proofs e9d5fe02a609187db84fd7e2d27c0199b09d4fd0 erdos-643-parts-i/Solution.lean SHA256 a4ab8bdbd14f9ee7f5eeb2cd9c6b5e03fcedbad24b70fc15f151ff9e7716b5bb actual wrapper imports Erdos643PartsI; source body still to reconcile. FC current 53841f2d\u2026 parts i/ii solved flags and local sorry; Liu linked Theorem1, HMY/Zhang actual sources. Current catalogue Dec21 remains open with externally claimed solution; preserve HOLD source-status conflict until protected reconciliation, distinct no GCL certification. No duplicate assignment.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 6d7978b7464e1051013f403800c18f3b620791c4. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1914#issuecomment-8213063973 reused in full. Original issue 1914 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-0643-SOURCE-RECONCILIATION/1 \u2014 2026-12-30 UTC\nOriginal RESULT/1 7032299822 and critical 7032304938 reused. Latest actual primary Huang\u2013Ma\u2013Yang arXiv:2609.37744v1 SHA256 25c59dd24c56c948461aa2bd04c1a8d6f8febdbbfeabe74c89e5a1d764421c43 Thm1.2 EXACT fixed r\u22654 sufficiently large n, avoiding maximum M=choose(n\u22121,r\u22121)+floor((n\u22121)/r), extremal classification. Actual Zhang arXiv:2610.34038v1 SHA256 45c5cc8feb3a1a3654c86a5e9780ba1c19a4db9ebef0a837837865448dd8454e Thm1.4 avoiding M_3(n)\u2264choose(n,2) all n, equality at n\u22655 \u22611,5 mod20, NOT exact maximum for every residue n. Monotonicity by adding isolated vertices to nearest preceding n'\u22611 or5 mod20 gives M_3(n)\u2265choose(n',2) and n\u2212n'\u226415, hence M_3(n)\u223cchoose(n,2). Forcing threshold = M+1, four DISTINCT edges and disjoint union; original catalogue conflates finite M and forcing threshold. Palomar Dec3 000039-v1 exact registered theorem part i, source miraleung/formal-conjectures-proofs e9d5fe02a609187db84fd7e2d27c0199b09d4fd0 erdos-643-parts-i/Solution.lean SHA256 a4ab8bdbd14f9ee7f5eeb2cd9c6b5e03fcedbad24b70fc15f151ff9e7716b5bb actual wrapper imports Erdos643PartsI; source body still to reconcile. FC current 53841f2d\u2026 parts i/ii solved flags and local sorry; Liu linked Theorem1, HMY/Zhang actual sources. Current catalogue Dec21 remains open with externally claimed solution; preserve HOLD source-status conflict until protected reconciliation, distinct no GCL certification. No duplicate assignment.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 6d7978b7464e1051013f403800c18f3b620791c4. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "d9695832410244848f23cec96ed01fda",
+    "receipt_sha256": "e75d7aad2b0487feafe94e804f5e887d0a6a203066d8b77ef465ca0ad5180e05",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}
