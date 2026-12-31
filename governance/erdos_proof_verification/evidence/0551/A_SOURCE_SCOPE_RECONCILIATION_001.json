@@ -1,0 +1,139 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0551-A",
+  "problem_id": 551,
+  "parent_cohort_issue": 3217,
+  "source_audit_issue": 1822,
+  "claim_sha": "a34baa0be2441d9431b51c65ebd0ae171b34574c",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "bd8ca5de58e4461f6b8f518d7fba58331b5057e773164382039633ad4db19351",
+  "source_audit_issue_live_state": "CLOSED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6287650521,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1822#issuecomment-6287650521",
+      "sha256": "a16408101e95e1f5a7b18d4692310f4b97c1e6537f832b8c90a7beb872445de3"
+    },
+    {
+      "id": 6289479839,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1822#issuecomment-6289479839",
+      "sha256": "7fc1775969ba7d5beccb60a18ba8cde89c41e872515246de2ec5561b3b9a570d"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 551,
+    "blob": "514b3d733007ce595bb84d1510fe9d63ead073d2",
+    "path": "governance/erdos_compendium/editorial/0551.md",
+    "norm": "995327c63ba40a5d9c553b8978cd7d0e518cabfe39265737095b9ef44d70a106",
+    "maths": 17,
+    "stage": "678f7057d52f2ec14ecb253da218c8a00c6112ac",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": {
+    "comment_id": 6289479839,
+    "disposition": "PRESERVED_NOT_CLEARED"
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody; preserve source integrity and scoped editorial decision.",
+  "literature_status_current": "NEW_FULL_RANGE_EXTERNAL_PROOF_CLAIM__FINITE_PATTERN_COVERAGE_CHECKED__SOURCE_INTEGRITY_HOLD",
+  "source_files": {
+    "0551-KLS.pdf": {
+      "file": "0551-KLS.pdf",
+      "sha256": "733a7671b0bbf693c63226716d0543350bc6b04a08728431cc4d145a6c7dd608",
+      "bytes": 326003
+    },
+    "0551-Cycle-clique-Ramsey-numbers-September-25-2026.pdf": {
+      "file": "0551-Cycle-clique-Ramsey-numbers-September-25-2026.pdf",
+      "sha256": "366fc1d94b08e498183f475b170db56c72c7c898a24f3d3f1106e637ef42209b",
+      "bytes": 611068
+    },
+    "0551-README.md": {
+      "file": "0551-README.md",
+      "sha256": "b467d75f5097fa5536071abc0305932cf78d5002216927b23040790ffd55535c",
+      "bytes": 1157
+    },
+    "0551-catalogue.html": {
+      "file": "0551-catalogue.html",
+      "sha256": "e6b9f8e297ce25fc5e13d5955ed727aa3724bcee032641f788514c9d13cff1a4",
+      "bytes": 29568
+    },
+    "0551-FC.lean": {
+      "file": "0551-FC.lean",
+      "sha256": "ce0ee02fd3358f372991bac47e6f08bdd1bc60f6b2942df38666069b851247b1",
+      "bytes": 2167
+    },
+    "0551-original_checker.py": {
+      "file": "0551-original_checker.py",
+      "sha256": "2511cb782e150c6bc449e16145a8303ddd072a6966483760e35ddeb5aa6d9cb9",
+      "bytes": 4760
+    },
+    "0551-independent_checker.py": {
+      "file": "0551-independent_checker.py",
+      "sha256": "1e792e47e388458989a9efbffa371d042042e78691394dda6b6270599802e796",
+      "bytes": 12983
+    },
+    "0551-verify.py": {
+      "file": "0551-verify.py",
+      "sha256": "a466814eb990e935e99be1998957013f4fefdb67964f6e9337d4ad6c95f2777e",
+      "bytes": 4263
+    },
+    "0551-certificates.jsonl": {
+      "file": "0551-certificates.jsonl",
+      "sha256": "a5646def0211a8b4393167d76aa09c30647fda73043756a362ede9773d3cab39",
+      "bytes": 4253650
+    },
+    "0551-summary.json": {
+      "file": "0551-summary.json",
+      "sha256": "d8da1cb27bfdf50a17cad752d9699a703e46f1a93bb9967dc5ac9da6f124a2b9",
+      "bytes": 7939
+    },
+    "0551-expected-output.txt": {
+      "file": "0551-expected-output.txt",
+      "sha256": "4cc194d9611dc742e09672bb9cd714ae0bb5005fdd52187d002f9db383ddb285",
+      "bytes": 130
+    },
+    "FC-pin.txt": {
+      "file": "FC-pin.txt",
+      "sha256": "3ebfca67d018cc08b4ea858b40016f9979b81d4954a5800c8d021ce17cf90c9e",
+      "bytes": 41
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "dddd287ada04dec7bcf34036990d21dcd3268cdc2d2e482a7f938fdaef0acf1f",
+      "bytes": 2140
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "eebabbf4f561d643645b1ab01acf4a9de0c03a926419ef691fa160ecbbe0fc8e",
+      "bytes": 480
+    }
+  },
+  "source_lock": {
+    "original": "Original Oct20 RESULT/1 6287650521 considered only finite decidability after KLS21 and old bounded MILP checks. Source issue closed; original unsafe header exception 6289479839 preserved. Primary KLS21 publisher-copy Theorem 1.1 cycle length >= C log(n)/loglog(n), asymptotic finite reduction, not complete explicit closure.",
+    "current": "Current Dec20 catalogue lists unendorsed affirmative proof claim, while exact FC384a0d0e79b08027ae992a3feda8fa75c794806a main open/sorry and sufficiently-large variant solved/sorry. Actual OpenAI pinned 0364b3e06d1c3b91010358658966a9ae79491f15 Sep25 paper Theorem1.1 matches exact all m>=n>=3 except (3,3), explicitly gives 6 there.",
+    "new_claim": "Paper sections 2-8 use minimal a, expansion and optimal path systems; Section9 reduces to 42 pairs 5<=k<=17, max(3,floor(k/2))<=t<=min(8,k). Actual independent and original checker files, wrapper and trace retrieved. Appendix A explains traces are not independently minimally validated proof objects. No full checker execution or structural proof adjudication; no full external proof accepted."
+  },
+  "semantic_comparison": {
+    "original": "Original Oct20 RESULT/1 6287650521 considered only finite decidability after KLS21 and old bounded MILP checks. Source issue closed; original unsafe header exception 6289479839 preserved. Primary KLS21 publisher-copy Theorem 1.1 cycle length >= C log(n)/loglog(n), asymptotic finite reduction, not complete explicit closure.",
+    "current": "Current Dec20 catalogue lists unendorsed affirmative proof claim, while exact FC384a0d0e79b08027ae992a3feda8fa75c794806a main open/sorry and sufficiently-large variant solved/sorry. Actual OpenAI pinned 0364b3e06d1c3b91010358658966a9ae79491f15 Sep25 paper Theorem1.1 matches exact all m>=n>=3 except (3,3), explicitly gives 6 there.",
+    "new_claim": "Paper sections 2-8 use minimal a, expansion and optimal path systems; Section9 reduces to 42 pairs 5<=k<=17, max(3,floor(k/2))<=t<=min(8,k). Actual independent and original checker files, wrapper and trace retrieved. Appendix A explains traces are not independently minimally validated proof objects. No full checker execution or structural proof adjudication; no full external proof accepted.",
+    "negative_control": "Independent generating-function count for each pair, trace canonical pattern uniqueness/domain, total3099, classes3049/50, all final weight sums >k and distinct bases; not check of inference premises or proof replay."
+  },
+  "finite_fixture": {
+    "control_capture": "9f76921ee06c4df9b9d168e2597d27ab",
+    "receipt_sha256": "8c3d36273d81076d2519314affa17416f26f89da18252d2fd000285477f9e7da",
+    "scope": "Independent generating-function count for each pair, trace canonical pattern uniqueness/domain, total3099, classes3049/50, all final weight sums >k and distinct bases; not check of inference premises or proof replay."
+  }
+}
