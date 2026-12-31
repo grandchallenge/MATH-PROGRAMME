@@ -1,0 +1,106 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0628-A",
+  "problem_id": 628,
+  "parent_cohort_issue": 3218,
+  "source_audit_issue": 1899,
+  "claim_sha": "658edaef598a6006748fcbe431e23c97704cafe8",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "55e6e1d691f6ce46db89008f0654b0f505cb11454b73645908e8c76335606548",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 7025227806,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1899#issuecomment-7025227806",
+      "sha256": "769277a03e21631d14ee3a7948361e2f13c67d7e0704c8c0cf119391eb0ce112"
+    },
+    {
+      "id": 7025231180,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1899#issuecomment-7025231180",
+      "sha256": "780f4a057a25e78872147da2f8dc63e275a30c1ad357d4e8590cd5cacc237c77"
+    },
+    {
+      "id": 8211188071,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1899#issuecomment-8211188071",
+      "sha256": "4912d8c6b96d256c40ad4dcb7a7d3f8f666447098243b2ba294a52d9ac2bdde8"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 628,
+    "blob": "eaa58dccbbce71ad324f90e7cab83b70e774cd7f",
+    "path": "governance/erdos_compendium/editorial/0628.md",
+    "norm": "b6e6227aa8ad18ec9d35f5859d7c35727993e563c78a8e362b930f2f2e30274e",
+    "maths": 12,
+    "stage": "c395dc6a8575dd5a53d27b9b0a79b9a6d29d06a9",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0628-Main.lean": {
+      "file": "0628-Main.lean",
+      "sha256": "cf046362fbe66d4315e43d9d57b29677f99a3be31cbda57f9e07cf1d36203f60",
+      "bytes": 734
+    },
+    "0628-FC.lean": {
+      "file": "0628-FC.lean",
+      "sha256": "651ae9692ab355ccf8573abf1f330c1cfc90fda90e26ede68982a50dc745de5f",
+      "bytes": 3939
+    },
+    "0628-primary.pdf": {
+      "file": "0628-primary.pdf",
+      "sha256": "d2af7f5cb9b12def1c3c7a0c3be3188672f4628985b543460916feebcc637e16",
+      "bytes": 408566
+    },
+    "0628-catalogue.html": {
+      "file": "0628-catalogue.html",
+      "sha256": "ceaed11b9b040c9ca099fd83fa7a3fa3a5bb5bd3016ce40529dba936d85432a3",
+      "bytes": 29000
+    },
+    "0628-Basic.lean": {
+      "file": "0628-Basic.lean",
+      "sha256": "87fcee56be6b41c0f528daa6c047721bae05b6b5320dcf47f439e4406be93b66",
+      "bytes": 8869
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "038d5ec927a1731e989dfeb38dd3d3c609bcaa6e7b178d106c2e1932178f4387",
+      "bytes": 1418
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "fbe0833d44c4e6e519a567084c3f1d9b13589adf92d87fe1cf883b4f29267262",
+      "bytes": 444
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1899#issuecomment-8211188071 reused in full. Original issue 1899 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-628-MATERIAL-SOURCE-STATUS-RECONCILIATION/1 \u2014 Dec30 editorial audit. Direct author primary Obinna Okechukwu, Hexagon2612.10134v1 (Dec28), https://hexagonmath.org/pdf/2612.10134v1 SHA256d2af7f5cb9b12def1c3c7a0c3be3188672f4628985b543460916feebcc637e16. p1 Theorem1.1 claims noncomplete connected double-critical k-chromatic graph for every k\u226510*2^100*3^95+1; p2 Section1.1 exact Tihany reduction: each vertex deletion saves one by restoring the endpoint of an adjacent edge, noncomplete vertex-critical excludes K_k, any two-colour side contains an edge so complement \u03c7\u2264k\u22122; hence claimed double-critical graph refutes (2,k\u22121). This implication checked as elementary, not an independent verification of construction. Exact source repository obinnaokechukwu/math-results@25bef282fb194241d77b24c1fa26aa758fcf7e1e, results/double-critical-conjecture/DoubleCritical/Basic.lean SHA25687fcee56be6b41c0f528daa6c047721bae05b6b5320dcf47f439e4406be93b66: IsDoubleCritical explicitly G.Connected and edge endpoint deletion +2=chi, CounterexampleAt existential Fin n noncomplete, kStar exact, MainCounterexampleClaim universal. Explicit96MainCounterexample.lean SHA256cf046362fbe66d4315e43d9d57b29677f99a3be31cbda57f9e07cf1d36203f60 supplies headline theorem in imports. README SHA25691971d28c0ed584718552881c22b43f1f04a9b16cba34c58c84b4d65ca6f173e reports exact-source Lean4.37.1 audit 31 names standard logical axioms, no fresh standalone Lake build or Palomar; named audit source SHA256c7c16245067d766cc8bb25dbbd626b7488fa00e1119ed9c9cd8220e6c3ae013f. No external code built by GCL, no certificate claim. Current FC d96632f39dce3959267c0bbcc6c1dabb7f9562f1 exact SHA256651ae9692ab355ccf8573abf1f330c1cfc90fda90e26ede68982a50dc745de5f main open/sorry; catalogue FALSIFIABLE unformalized. Material source-status discrepancy: preserve earlier source-blocked task, do not publish stale open description, assert disproval as independently verified, or dispatch duplicate research. Existing Phase A/verification route should adjudicate exact construction/import and theorem type.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript eaa58dccbbce71ad324f90e7cab83b70e774cd7f. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Read actual Theorem1.1 and dependent Lean Basic/Main source: connected, noncomplete and kStar exact, Tihany (2,k-1) follows by vertex-criticality and deletion of any edge endpoints. No construction/kernel verification."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1899#issuecomment-8211188071 reused in full. Original issue 1899 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-628-MATERIAL-SOURCE-STATUS-RECONCILIATION/1 \u2014 Dec30 editorial audit. Direct author primary Obinna Okechukwu, Hexagon2612.10134v1 (Dec28), https://hexagonmath.org/pdf/2612.10134v1 SHA256d2af7f5cb9b12def1c3c7a0c3be3188672f4628985b543460916feebcc637e16. p1 Theorem1.1 claims noncomplete connected double-critical k-chromatic graph for every k\u226510*2^100*3^95+1; p2 Section1.1 exact Tihany reduction: each vertex deletion saves one by restoring the endpoint of an adjacent edge, noncomplete vertex-critical excludes K_k, any two-colour side contains an edge so complement \u03c7\u2264k\u22122; hence claimed double-critical graph refutes (2,k\u22121). This implication checked as elementary, not an independent verification of construction. Exact source repository obinnaokechukwu/math-results@25bef282fb194241d77b24c1fa26aa758fcf7e1e, results/double-critical-conjecture/DoubleCritical/Basic.lean SHA25687fcee56be6b41c0f528daa6c047721bae05b6b5320dcf47f439e4406be93b66: IsDoubleCritical explicitly G.Connected and edge endpoint deletion +2=chi, CounterexampleAt existential Fin n noncomplete, kStar exact, MainCounterexampleClaim universal. Explicit96MainCounterexample.lean SHA256cf046362fbe66d4315e43d9d57b29677f99a3be31cbda57f9e07cf1d36203f60 supplies headline theorem in imports. README SHA25691971d28c0ed584718552881c22b43f1f04a9b16cba34c58c84b4d65ca6f173e reports exact-source Lean4.37.1 audit 31 names standard logical axioms, no fresh standalone Lake build or Palomar; named audit source SHA256c7c16245067d766cc8bb25dbbd626b7488fa00e1119ed9c9cd8220e6c3ae013f. No external code built by GCL, no certificate claim. Current FC d96632f39dce3959267c0bbcc6c1dabb7f9562f1 exact SHA256651ae9692ab355ccf8573abf1f330c1cfc90fda90e26ede68982a50dc745de5f main open/sorry; catalogue FALSIFIABLE unformalized. Material source-status discrepancy: preserve earlier source-blocked task, do not publish stale open description, assert disproval as independently verified, or dispatch duplicate research. Existing Phase A/verification route should adjudicate exact construction/import and theorem type.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript eaa58dccbbce71ad324f90e7cab83b70e774cd7f. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Read actual Theorem1.1 and dependent Lean Basic/Main source: connected, noncomplete and kStar exact, Tihany (2,k-1) follows by vertex-criticality and deletion of any edge endpoints. No construction/kernel verification.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "6e6e47a6a1164a828d8e7841e09039b6",
+    "receipt_sha256": "3822b87b31c576d91dcfea1101ffc7d6b621b932f12ce1200d638649309452d8",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

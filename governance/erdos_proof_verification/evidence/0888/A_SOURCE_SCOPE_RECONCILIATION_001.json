@@ -1,0 +1,96 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0888-A",
+  "problem_id": 888,
+  "parent_cohort_issue": 3220,
+  "source_audit_issue": 2159,
+  "claim_sha": "f03bee455ff1bf733f34e799e7e72b855dd684b1",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "c7efd1ea8e2626b11ca230004cf4db336576243446e3491ba8fe8abf84476d93",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6186847804,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2159#issuecomment-6186847804",
+      "sha256": "3e5ff7c9a009795545f90c2a30a487e43df40f659948eb17ff5edb716acc94ec"
+    },
+    {
+      "id": 8213886252,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2159#issuecomment-8213886252",
+      "sha256": "10675accf706709ea646179d477db8be8ddedd8c8ef145014eeb1af57ba2a979"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 888,
+    "blob": "52e08400774c50a1944c60af50f5489dea3f5d2e",
+    "path": "governance/erdos_compendium/editorial/0888.md",
+    "norm": "d0afe76f5b9211eb34c93b6ebc85b0c7e8b64ab00ebb58d72ac1f61c33a80a45",
+    "maths": 8,
+    "stage": "c395dc6a8575dd5a53d27b9b0a79b9a6d29d06a9",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0888-catalogue.html": {
+      "file": "0888-catalogue.html",
+      "sha256": "3f58cc0449ac2368242c09b2806388d027416672a85cb78384926758ccfd8c19",
+      "bytes": 29646
+    },
+    "0888-primary.pdf": {
+      "file": "0888-primary.pdf",
+      "sha256": "cd90dd7f6ba8d7f3f0073067c9ba9a80276c58f106d1d39961b0a7b33c8a785e",
+      "bytes": 270376
+    },
+    "0888-FC.lean": {
+      "file": "0888-FC.lean",
+      "sha256": "4b90b878040ad175e5234f1563446e75231b972d9791c83cc6b604953deab00a",
+      "bytes": 3289
+    },
+    "0888-Solution.lean": {
+      "file": "0888-Solution.lean",
+      "sha256": "f21f390e67a958197040eb9b0161fd4940b52bea1d3401b3fac3fcd40e405775",
+      "bytes": 1593
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "038d5ec927a1731e989dfeb38dd3d3c609bcaa6e7b178d106c2e1932178f4387",
+      "bytes": 1418
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "fbe0833d44c4e6e519a567084c3f1d9b13589adf92d87fe1cf883b4f29267262",
+      "bytes": 444
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2159#issuecomment-8213886252 reused in full. Original issue 2159 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 HOLD #888 source-status reconciliation, not a closure. Original authenticated return 6186847804 retained. Current Dec20 maintained page actually uses neutral status and unendorsed recent-developments listing (HTML SHA256 80b08e48bd01807d57d4e95d9e02cf574d9b286d488837a2918be53e4941ddaa); older staged article's May SOLVED characterization and incomplete-only formalization are out of date. Direct April24 draft A square-product rigidity problem, https://www.ulam.ai/research/erdos888.pdf (PDF SHA256 cd90dd7f6ba8d7f3f0073067c9ba9a80276c58f106d1d39961b0a7b33c8a785e), exact Thm1.1 order Theta(n loglog n/log n), Prop3.1 primes plus squarefree semiprimes, Lemma4.1 fibres with square part fixed, Lemma5.1 double-complete colored rectangle impossible. The latter uses four distinct endpoint primes not dividing either core; cpr,cqs,dps,dqr have square total product, but the three possible pairings force respectively c=d, p=q, or r=s, none permitted. This source-critical subargument matches the literal ordering/repetition predicate, not a GCL full proof. FC pinned 33c6437a25dacc7d4afd14e57c161ad1a862b030 declares exact repeated-input RequiredCondition over Ioc 0 n, research solved and formal_proof link; local declaration has sorry. Exact external https://github.com/plby/lean-proofs/blob/dfe2d78128b493c572cf525b1b8edf4897fb7664/src/latest/ErdosProblems/Erdos888.lean#L47 (SHA256 f21f390e67a958197040eb9b0161fd4940b52bea1d3401b3fac3fcd40e405775) wraps matching upper/lower theorems, credits Chojecki/GPT-5.5 Pro and Codex/GPT-5.6 Sol. No independent local kernel replay or whole proof adjudication. Er98 Eger 1998 p178 exact printed scan remains inaccessible (archive index 403); external proof status must be reconciled, no blanket promotion, no exact finite formula inferred. Preserve custody, no new Solve or Cert dispatch.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 52e08400774c50a1944c60af50f5489dea3f5d2e. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual April24 primary and external Lean wrapper, correct repeated-input square condition and theta growth, no exact constant. Exact cross-colour examples pass, no full theorem replay."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2159#issuecomment-8213886252 reused in full. Original issue 2159 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 HOLD #888 source-status reconciliation, not a closure. Original authenticated return 6186847804 retained. Current Dec20 maintained page actually uses neutral status and unendorsed recent-developments listing (HTML SHA256 80b08e48bd01807d57d4e95d9e02cf574d9b286d488837a2918be53e4941ddaa); older staged article's May SOLVED characterization and incomplete-only formalization are out of date. Direct April24 draft A square-product rigidity problem, https://www.ulam.ai/research/erdos888.pdf (PDF SHA256 cd90dd7f6ba8d7f3f0073067c9ba9a80276c58f106d1d39961b0a7b33c8a785e), exact Thm1.1 order Theta(n loglog n/log n), Prop3.1 primes plus squarefree semiprimes, Lemma4.1 fibres with square part fixed, Lemma5.1 double-complete colored rectangle impossible. The latter uses four distinct endpoint primes not dividing either core; cpr,cqs,dps,dqr have square total product, but the three possible pairings force respectively c=d, p=q, or r=s, none permitted. This source-critical subargument matches the literal ordering/repetition predicate, not a GCL full proof. FC pinned 33c6437a25dacc7d4afd14e57c161ad1a862b030 declares exact repeated-input RequiredCondition over Ioc 0 n, research solved and formal_proof link; local declaration has sorry. Exact external https://github.com/plby/lean-proofs/blob/dfe2d78128b493c572cf525b1b8edf4897fb7664/src/latest/ErdosProblems/Erdos888.lean#L47 (SHA256 f21f390e67a958197040eb9b0161fd4940b52bea1d3401b3fac3fcd40e405775) wraps matching upper/lower theorems, credits Chojecki/GPT-5.5 Pro and Codex/GPT-5.6 Sol. No independent local kernel replay or whole proof adjudication. Er98 Eger 1998 p178 exact printed scan remains inaccessible (archive index 403); external proof status must be reconciled, no blanket promotion, no exact finite formula inferred. Preserve custody, no new Solve or Cert dispatch.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 52e08400774c50a1944c60af50f5489dea3f5d2e. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual April24 primary and external Lean wrapper, correct repeated-input square condition and theta growth, no exact constant. Exact cross-colour examples pass, no full theorem replay.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "6e6e47a6a1164a828d8e7841e09039b6",
+    "receipt_sha256": "3822b87b31c576d91dcfea1101ffc7d6b621b932f12ce1200d638649309452d8",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}
