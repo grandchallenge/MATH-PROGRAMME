@@ -10,19 +10,19 @@
 
 Three new faces suggest 27 blocks. But 27 is the entire larger cube, and eight blocks are already there. Which blocks did we count more than once?
 
-**Look along the edges.** Each pair of new faces shares an edge. Subtract the three shared edges. The far corner has now been counted three times and removed three times, so put it back once. For integer side length \(k\ge1\), the new layer contains
+**Look along the edges.** Each pair of new faces shares an edge. Subtract the three shared edges. The far corner has now been counted three times and removed three times, so put it back once. For integer side length $k\ge1$, the new layer contains
 
 $$
 3k^2-3k+1=k^3-(k-1)^3
 $$
 
-blocks. At side three this gives \(27-9+1=19\), exactly the missing volume.
+blocks. At side three this gives $27-9+1=19$, exactly the missing volume.
 
-**A second way to see it.** Extend one direction at a time. The first slab has \((k-1)^2\) blocks, the second has \(k(k-1)\), and the third has \(k^2\). These slabs never overlap. Their sum gives the same law. A change in how we build the object has removed the need to correct for double counting.
+**A second way to see it.** Extend one direction at a time. The first slab has $(k-1)^2$ blocks, the second has $k(k-1)$, and the third has $k^2$. These slabs never overlap. Their sum gives the same law. A change in how we build the object has removed the need to correct for double counting.
 
-**Try a new question.** How many points in \(\{1,\ldots,n\}^d\) have largest coordinate exactly \(k\)? Assume positive integers \(d,n\) and \(1\le k\le n\).
+**Try a new question.** How many points in $\{1,\ldots,n\}^d$ have largest coordinate exactly $k$? Assume positive integers $d,n$ and $1\le k\le n$.
 
-**Check your reasoning.** There are \(k^d\) points with every coordinate at most \(k\). Remove the \((k-1)^d\) points whose coordinates are all smaller. Each point has a unique largest *value*, even when several coordinates attain it. Thus the layers partition the box and their sizes sum to \(n^d\).
+**Check your reasoning.** There are $k^d$ points with every coordinate at most $k$. Remove the $(k-1)^d$ points whose coordinates are all smaller. Each point has a unique largest *value*, even when several coordinates attain it. Thus the layers partition the box and their sizes sum to $n^d$.
 
 Now read the graph example below. In a sequence there is one forward route between indices. On a graph there may be many. What must hold for every route to give the same total change?
 

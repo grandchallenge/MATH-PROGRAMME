@@ -33,13 +33,13 @@ One tile makes a square. Add three tiles and you can make a larger one. Five mor
 
 **Discover the structure.** Keep the old square in the upper left. The new tiles form an L. What looked like a question about a sum has become a question about a boundary.
 
-**Establish the law.** To reach side length \(k\), add a row of \(k\) tiles and a column of \(k\) tiles. The corner belongs to both, so count it once. For every positive integer \(k\),
+**Establish the law.** To reach side length $k$, add a row of $k$ tiles and a column of $k$ tiles. The corner belongs to both, so count it once. For every positive integer $k$,
 
 $$
 k^2-(k-1)^2 = k+k-1 = 2k-1.
 $$
 
-**Prove the consequence.** Every tile arrives exactly once. For any positive integer \(n\), adding the layers counts the whole square. In symbols, the area added at one step becomes the old area subtracted at the next.
+**Prove the consequence.** Every tile arrives exactly once. For any positive integer $n$, adding the layers counts the whole square. In symbols, the area added at one step becomes the old area subtracted at the next.
 
 $$
 \sum_{k=1}^{n}(2k-1)
@@ -47,9 +47,9 @@ $$
 = n^2-0^2 = n^2.
 $$
 
-**Convey the understanding.** Imagine the first square you see is already five tiles wide. How many tiles must you add to reach side eight? You can count three layers, \(11+13+15\), or subtract two areas, \(64-25\). Both give 39. The starting square matters.
+**Convey the understanding.** Imagine the first square you see is already five tiles wide. How many tiles must you add to reach side eight? You can count three layers, $11+13+15$, or subtract two areas, $64-25$. Both give 39. The starting square matters.
 
-This is the fundamental theorem of discrete calculus in miniature. For any real sequence \(F\) and integers \(0\le m\le n\) in its indexing interval,
+This is the fundamental theorem of discrete calculus in miniature. For any real sequence $F$ and integers $0\le m\le n$ in its indexing interval,
 
 $$
 \sum_{k=m+1}^{n}\bigl(F(k)-F(k-1)\bigr)=F(n)-F(m).
