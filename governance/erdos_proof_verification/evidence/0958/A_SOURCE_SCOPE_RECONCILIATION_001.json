@@ -1,0 +1,144 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0958-A",
+  "problem_id": 958,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2229,
+  "claim_sha": "9f0460cb059fb852d5877db4739e28ad5980be38",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "e78ec0b67c6c2bb712765497fb1419a5db9780a9b9d6b69e322c272bc5a40304",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6327777285,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2229#issuecomment-6327777285",
+      "sha256": "72eff16537c9d6977e828e64567451dc8f23db5bb2282d79b4477a26cc901548"
+    },
+    {
+      "id": 6333860569,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2229#issuecomment-6333860569",
+      "sha256": "13463bee75eea2b48af6a76bf39131799a91ae49e121e5aff850223fbf324229"
+    },
+    {
+      "id": 6528364472,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2229#issuecomment-6528364472",
+      "sha256": "47947ad9c91290b8ca36d37eca070f0e882b3118f19e680db60e6de01819604e"
+    },
+    {
+      "id": 6531729065,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2229#issuecomment-6531729065",
+      "sha256": "1bb72c147a8a212336e1b4f3992ed1fed4083b2013cb475f4efc467be7ab60f8"
+    },
+    {
+      "id": 6534966044,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2229#issuecomment-6534966044",
+      "sha256": "7356e55314ec0cce6cf2aacac2feddd69222a798c21da39a5478ac2ccf99e8a7"
+    },
+    {
+      "id": 6534999804,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2229#issuecomment-6534999804",
+      "sha256": "2bb845a7fadce7ac1898b944a0301093525523145f8515c1f42090b0039e64fd"
+    },
+    {
+      "id": 7265385500,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2229#issuecomment-7265385500",
+      "sha256": "97e2fdbcdf7802f47b902241c4e73a05b316170938144c6618366d7a4a64ecaa"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 958,
+    "blob": "373013c153f616c5a3bec4831f24d92ce96431de",
+    "path": "governance/erdos_compendium/editorial/0958.md",
+    "norm": "e055f35ef21d4663b85c66fbf14b5cbb0897aa71644aa206c5e558ea45e87445",
+    "maths": 19,
+    "stage": "6366e88886434fbb67c94b72890a0489b312a752",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": {
+    "comment_id": 7265385500,
+    "disposition": "PRESERVED_NOT_CLEARED"
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody; preserve source integrity and scoped editorial decision.",
+  "literature_status_current": "SOURCE_FORMULATION_CONFLICT__PRIMARY_BYTES_LOCKED__REVERSE_IMPLICATION_ALSO_FALSE__SOURCE_INTEGRITY_HOLD",
+  "source_files": {
+    "0958-Erdos.pdf": {
+      "file": "0958-Erdos.pdf",
+      "sha256": "9189dda32dc4642c7a6ad9871835b34a758d2a4753bd675b37e721d2a5d250be",
+      "bytes": 788896
+    },
+    "0958-Clemen.pdf": {
+      "file": "0958-Clemen.pdf",
+      "sha256": "de287ce49208871cbab256ea0bd9eaa3030d4990b57bf756710b236ac3b03c9f",
+      "bytes": 492244
+    },
+    "0958-catalogue.html": {
+      "file": "0958-catalogue.html",
+      "sha256": "002d6ee04809c2e8bedacf2824bf57a398fffe1c8708760ebedb8777c53de3bb",
+      "bytes": 28162
+    },
+    "0958-FC.lean": {
+      "file": "0958-FC.lean",
+      "sha256": "e7be3b8ac5ec41095c89513e8379f770cc450a52649b133a5903453556bd3121",
+      "bytes": 3422
+    },
+    "0958-external.lean": {
+      "file": "0958-external.lean",
+      "sha256": "2121d80e9e1577f0e12f5a63b630862f662608b602675f6c92d0cd2b496f4f0b",
+      "bytes": 4820
+    },
+    "Multiplicity958.lean": {
+      "file": "Multiplicity958.lean",
+      "sha256": "e2dc483ea2e7773ae69af5de00e186f675da9a1563e479ea88f44346e366e999",
+      "bytes": 17970
+    },
+    "Obstruction958.lean": {
+      "file": "Obstruction958.lean",
+      "sha256": "e7ad99d35fd8f3f5d7c3dcb02c5994109daf27f834b172fa676cb3dc9fde36da",
+      "bytes": 14792
+    },
+    "comparator.json": {
+      "file": "comparator.json",
+      "sha256": "6381a5fe3430be0d0e209526135f607c89d3a31fc8417370958f616d19733df7",
+      "bytes": 441
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "d817960d6361469065bb8e06134648ae9a17cc580ec04e9e7ffd4551bd106413",
+      "bytes": 879
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "6081317466c2475e13e69ce8eaf226bf8add93e59fd6d90beaab12d85e4d4f98",
+      "bytes": 133
+    }
+  },
+  "source_lock": {
+    "original": "Direct Er84c p135 visually checked: sum of multiplicities binomial(n,2), n>4 with Pomerance n5 and Berkes n6 exceptions; sufficiently large n residual. One-way implication; p135 expressly notes regular odd polygons have only k distances each multiplicity 2k+1.",
+    "current": "Maintained current catalogue literal ordered pairs with undoubled {1,...,n-1} and iff; positive d ordered count exactly twice unordered, impossible target for n>=2. Even after correcting ordered to unordered, reverse implication fails for regular odd polygons n=2k+1>=3, despite equidistant circular geometry. Current FC exact one-way sufficient-large negation uses unordered multiplicity.",
+    "new_claim": "Actual retrieved Clemen-Dumitrescu-Liu publisher PDF p2 and Observation5.1 p12: n>=4, n-1 equal-angle points on unit circle arc span<pi/3, chord j has n-1-j pairs and unique distance <1, centre yields n-1 unit pairs; at least 3 arc points determine unique unit circle excluding centre. Exact source pin linrock/math-proofs@08152671ab394392fd941b18654daba734c26518 Solution.lean, Multiplicity958, Obstruction958, comparator inspected. Unordered count offDiag/2, exact all-n>=4 counterexample and large-n negation; circular positive endpoint is existential (not all equally spaced circular sets), collinear positive endpoint universal. No kernel replay or exact native external verification log claimed. Current FC source placeholders."
+  },
+  "semantic_comparison": {
+    "original": "Direct Er84c p135 visually checked: sum of multiplicities binomial(n,2), n>4 with Pomerance n5 and Berkes n6 exceptions; sufficiently large n residual. One-way implication; p135 expressly notes regular odd polygons have only k distances each multiplicity 2k+1.",
+    "current": "Maintained current catalogue literal ordered pairs with undoubled {1,...,n-1} and iff; positive d ordered count exactly twice unordered, impossible target for n>=2. Even after correcting ordered to unordered, reverse implication fails for regular odd polygons n=2k+1>=3, despite equidistant circular geometry. Current FC exact one-way sufficient-large negation uses unordered multiplicity.",
+    "new_claim": "Actual retrieved Clemen-Dumitrescu-Liu publisher PDF p2 and Observation5.1 p12: n>=4, n-1 equal-angle points on unit circle arc span<pi/3, chord j has n-1-j pairs and unique distance <1, centre yields n-1 unit pairs; at least 3 arc points determine unique unit circle excluding centre. Exact source pin linrock/math-proofs@08152671ab394392fd941b18654daba734c26518 Solution.lean, Multiplicity958, Obstruction958, comparator inspected. Unordered count offDiag/2, exact all-n>=4 counterexample and large-n negation; circular positive endpoint is existential (not all equally spaced circular sets), collinear positive endpoint universal. No kernel replay or exact native external verification log claimed. Current FC source placeholders.",
+    "negative_control": "Arc combinatorial classes n4..300, unordered/ordered count and regular odd polygon reverse controls PASS. This is an explanation of prior art, not novelty."
+  },
+  "finite_fixture": {
+    "control_capture": "b3db802f7f284a399fdc316c62615c34",
+    "receipt_sha256": "e8b71ab63473792a896b2a072685c2dd38162172f040f4a80cc459eb78d71efe",
+    "scope": "Arc combinatorial classes n4..300, unordered/ordered count and regular odd polygon reverse controls PASS. This is an explanation of prior art, not novelty."
+  }
+}
