@@ -934,7 +934,7 @@ class EditorialGateTests(unittest.TestCase):
         self.assertEqual(len(owners), 1221)
         admitted = load_batch_admissions(ACCEPTANCE)
         self.assertFalse(set(admitted) - universe)
-        self.assertEqual(set(admitted) & {1, 2, 3}, {1, 2})  # #3 remains an unadmitted legacy exemplar
+        self.assertEqual(set(admitted) & {1, 2, 3}, {1, 2, 3})  # each individually reviewed exact pinned source
 
     def test_render_amendments_are_exact_and_historical_sources_preserved(self):
         """Typographical corrections cannot rewrite historical admission evidence."""

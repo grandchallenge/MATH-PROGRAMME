@@ -30,13 +30,14 @@ LEGACY_EXEMPLARS = frozenset({1, 2, 3})
 # An originally grandfathered article may leave legacy status ONLY after a
 # separate, exact-manuscript protected editorial admission and public readback.
 # Each permitted legacy promotion is individually hash-pinned. This does
-# not admit #3 or any future edit.
+# not admit any other identity or future edit.
 LEGACY_PROMOTION_SHA256 = {
     1: "64026cab37a6ba0bbe18d154ad64b38fe311d933dd0804e2c1a3414a9802cf78",
     2: "5ba086f3883660dd00f3c7d08337f359c0246c3150afc4b1c47fcd051236fe3a",
+    3: "f3310aeb74100c53e478046a5839d3112c2eea946f5c6a81be0a6698bf8a154d",
 }
 # Older #4 also predates cross-renderer delimiter enforcement; remediate separately.
-MATH_DELIMITER_LEGACY = frozenset({1, 3, 4})
+MATH_DELIMITER_LEGACY = frozenset({1, 4})
 GENERATED = ROOT / "docs/erdos"
 EXPECTED_COUNT = 1221
 GENERATED_CATALOGUE_HEADING = "Catalogue and evidence provenance"
