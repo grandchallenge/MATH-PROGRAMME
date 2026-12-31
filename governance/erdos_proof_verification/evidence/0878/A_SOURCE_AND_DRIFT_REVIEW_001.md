@@ -1,0 +1,11 @@
+# Erdős 878: bounded source reconciliation
+
+**Original.** Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2149#issuecomment-8259198000 reused in full. Original issue 2149 remains open. No independent specialist or certification claim.
+
+**Current source-critical record.** Dec31 source recovery: actual original Er84e complete 1984-16.pdf acquired (printed pp113–121, questions2/5/6, theorem1/2/3/4/6/7), actual current FC384a0d0e... nontrivial summands exclude 1. Exact all n≤210 support-mask optimization gives f(210)=383,F(210)=442, both level maxima, witness 128+125+189. Actual exact KitaKen1 FixedLoss, TrackBEndpointParameters, SharpFirstAsymptotic read at d4a8eecf...; actual Pauzner b7742e7... arbitrary-threshold strict inequality; three registered Palomar exact Challenge/Solution sources (000050 at6ae55c74..., 000035 at38d51640..., 000034 at4c47e6de...) separately checked for finite disproof, cofactor-integral count and weighted sum. Current catalogue still open; vi quadruple-log upper and infinitely-often equality distinct. New six-section candidate stage DM gate PASS. No GCL replay, proof promotion, source acceptance or duplicate dispatch.
+
+**New source readback.** Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 2f186eaa002a28877086c59ccc0cc616ba3371e5. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Original 1984 paper and actual current FC exclude 1 from nontrivial summands. Exact support mask finite checks n<=210, f=383 F=442 and witness 189+128+125. Actual Kitamura and Pauzner statement scope, three registered Palomar Challenge/Solution sources; threshold and infinitely-often claims distinct, not proof promotion.
+
+**Scope controls.** Exact source identity and six sections verified; finite fixtures only for #878/#1075/#1162/#1163/#1172/#1177. Earlier source reviews and actual historical/modern materials reused. No theorem proof or full kernel replay.
+
+**Disposition.** Scientific and source-status holds are preserved. No source acceptance, GCL certification or publication.

@@ -1,0 +1,164 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0994-A",
+  "problem_id": 994,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2265,
+  "claim_sha": "9202bf8dd843a934d93a45093972527546bd3667",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "d4b178d91d92017bd948500664ff0c1ade673b46f1cc20abf2fa78b04705f57b",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6915290666,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2265#issuecomment-6915290666",
+      "sha256": "125e04d07e6a65f12c761cc2dbde8a5c50522fed6fabd8de29539c663b5e789e"
+    },
+    {
+      "id": 6915297971,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2265#issuecomment-6915297971",
+      "sha256": "83e7eb251c1204660d1e7717ed4d6e410073d528eb5abd701983f56976cad27e"
+    },
+    {
+      "id": 8190612155,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2265#issuecomment-8190612155",
+      "sha256": "58dac962dad8c9842fed3ecb56aee1f0e1cdd549b40fb4720087919688c1f710"
+    },
+    {
+      "id": 8258970576,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2265#issuecomment-8258970576",
+      "sha256": "63a113cb91f1529fbc07b1c5b2bce4e9cc0f923bdda7df5426a07ed5ba93c27b"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 994,
+    "blob": "ddd0508b2179959cb1f8f47ba2e4fd4525d182bd",
+    "path": "governance/erdos_compendium/editorial/0994.md",
+    "norm": "42dfa6b3f635ce61b5ff9550a50cfc05fdefac89717b4ff284cd7b3253c92764",
+    "maths": 27,
+    "stage": "3f48d6f05cb3bc277a0ae813d54f1dcbcc3d2dff",
+    "batch": "DJ",
+    "cohort": 3221,
+    "cohort_key": "0901-1000",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0994-Ren-Challenge.lean": {
+      "file": "0994-Ren-Challenge.lean",
+      "sha256": "c2fd0de21d77688352a0f58304461920aa1a83f8ee2d5dd4fc53ee1af7b4be0b",
+      "bytes": 1424
+    },
+    "0994-claim.html": {
+      "file": "0994-claim.html",
+      "sha256": "9a947a510d91c585d6720c9467ef2d2bacbd0f2a5d35625425f04b38a8addcd5",
+      "bytes": 111035
+    },
+    "0994-Er1964.pdf": {
+      "file": "0994-Er1964.pdf",
+      "sha256": "31727bb7ef68a536ee7fc68ef3a793e8b6a78f66af6f6fc5aab9c733731e78cd",
+      "bytes": 1568391
+    },
+    "0994-Ren-verification.txt": {
+      "file": "0994-Ren-verification.txt",
+      "sha256": "b422488f5d7df037e2db5227df49048d0e22b7982f663430d56dc2428d4e09bd",
+      "bytes": 1639
+    },
+    "0994-catalogue.html": {
+      "file": "0994-catalogue.html",
+      "sha256": "ab070aa4c24da39cdc90b25fa794b3b755ceafa6fed9e5ac22d48871eedd7430",
+      "bytes": 27946
+    },
+    "0994-Challenge.lean": {
+      "file": "0994-Challenge.lean",
+      "sha256": "b0a0af00835d6575f6a08dd27c66caba4cdd42e1225a004c6acb02998d29066a",
+      "bytes": 570
+    },
+    "0994-README.md": {
+      "file": "0994-README.md",
+      "sha256": "10ed4c0123ae193a3b1de91b7ebed43bd6c8d2a9ae028a3de299a379ded4847f",
+      "bytes": 1386
+    },
+    "0994-Ren-Root.lean": {
+      "file": "0994-Ren-Root.lean",
+      "sha256": "53a47197884c4b6fe43d80e367d1460ae126493a73838a48c7cd73c22ad298b1",
+      "bytes": 940
+    },
+    "0994-Erdos994.lean": {
+      "file": "0994-Erdos994.lean",
+      "sha256": "c7e792281d170f7001491f79a275a30c85e6b8f971ecf195bd61169bcb6805d9",
+      "bytes": 6621
+    },
+    "0994-RenREADME.md": {
+      "file": "0994-RenREADME.md",
+      "sha256": "864b87f58ea4cf1cf0a1ac3592acf21a18689cb1474bb602d6cfafa10b553156",
+      "bytes": 7317
+    },
+    "0994-Ren-Statement.lean": {
+      "file": "0994-Ren-Statement.lean",
+      "sha256": "a7590abee1d0176b510c0749841e5f87594bce2e1d0cb93d11ada8fb0df6dfab",
+      "bytes": 2634
+    },
+    "0994-tree.txt": {
+      "file": "0994-tree.txt",
+      "sha256": "b5624dafddc49923f158ff1b392e895ea1cef1078f083315cd8c68d2d72c28cc",
+      "bytes": 172
+    },
+    "0994-Submission.lean": {
+      "file": "0994-Submission.lean",
+      "sha256": "ad98962223ff6655d0c68cdd257b100e7156425bd30b4a3631a9a9f9849fd179",
+      "bytes": 224
+    },
+    "0994-Er1975.pdf": {
+      "file": "0994-Er1975.pdf",
+      "sha256": "a5c88db61911ae00d7127d8563cab7a855651c95ac4e680cb486d8ea2398af0f",
+      "bytes": 1029329
+    },
+    "0994-Ren-Main.lean": {
+      "file": "0994-Ren-Main.lean",
+      "sha256": "e31067487bce63e8ae23db8e0f10dc311bc052ec022cc104f5cadd771f297eca",
+      "bytes": 26215
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "fe9ec9d787ea5f832e1e86685225b399feefde2655b1bcccc1c0d87b32720f25",
+      "bytes": 1219
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "b7ddf815004a113e51c2441dd7bc3094a66af4af7e07d60e2185758aee99fab3",
+      "bytes": 459
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2265#issuecomment-8258970576 reused in full. Original issue 2265 remains open. No independent specialist or certification claim.",
+    "current": "Dec31 bounded source reconciliation supplement: the actual cited Collin Yuanjie Ren package 0e9e601721e330405a477dc7b33965349da9ffe4 was recovered, actual Jsp827/Statement.lean SHA a7590abee1d0176b510c0749841e5f87594bce2e1d0cb93d11ada8fb0df6dfab, Root SHA 53a47197884c4b6fe43d80e367d1460ae126493a73838a48c7cd73c22ad298b1, Main SHA e31067487bce63e8ae23db8e0f10dc311bc052ec022cc104f5cadd771f297eca. Root negates fixed-set order and exhibits one Borel E failing almost everywhere; actual circle theorem measure \u22641/8 and arbitrarily large dyadic 2^j with \u22652^(j\u22121) visits. Distinguish actual other JSP package Drag0ndddd1118 pin1adc3ec6... which only refutes simultaneous order. Original 1964 p57 and 1975 p92 PDFs re-retrieved at exact previous hashes; publisher Beck et al introduction explicitly describes an OPEN set of measure<1 and limsup1. Complete 1970 proof unavailable: keep that historical-source concordance hold; no GCL replay, source acceptance or certification. Revised exact six-section bounded manuscript staged independently of current DI transaction; evidence enables source-bound exposition after protected adjudication, not a historical proof claim or duplicate work.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript ddd0508b2179959cb1f8f47ba2e4fd4525d182bd. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Original 1964 and 1975 historical texts and actual Beck et al publisher text. Literal closed-set extreme impossible by Weyl; open and Borel distinct. Actual Ren fixed-set Main/Statement/Root contrast Dragon simultaneous-only result. Original complete 1970 source not accessible; exact historical-concordance obligation retained; no claim its proof read."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2265#issuecomment-8258970576 reused in full. Original issue 2265 remains open. No independent specialist or certification claim.",
+    "current": "Dec31 bounded source reconciliation supplement: the actual cited Collin Yuanjie Ren package 0e9e601721e330405a477dc7b33965349da9ffe4 was recovered, actual Jsp827/Statement.lean SHA a7590abee1d0176b510c0749841e5f87594bce2e1d0cb93d11ada8fb0df6dfab, Root SHA 53a47197884c4b6fe43d80e367d1460ae126493a73838a48c7cd73c22ad298b1, Main SHA e31067487bce63e8ae23db8e0f10dc311bc052ec022cc104f5cadd771f297eca. Root negates fixed-set order and exhibits one Borel E failing almost everywhere; actual circle theorem measure \u22641/8 and arbitrarily large dyadic 2^j with \u22652^(j\u22121) visits. Distinguish actual other JSP package Drag0ndddd1118 pin1adc3ec6... which only refutes simultaneous order. Original 1964 p57 and 1975 p92 PDFs re-retrieved at exact previous hashes; publisher Beck et al introduction explicitly describes an OPEN set of measure<1 and limsup1. Complete 1970 proof unavailable: keep that historical-source concordance hold; no GCL replay, source acceptance or certification. Revised exact six-section bounded manuscript staged independently of current DI transaction; evidence enables source-bound exposition after protected adjudication, not a historical proof claim or duplicate work.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript ddd0508b2179959cb1f8f47ba2e4fd4525d182bd. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Original 1964 and 1975 historical texts and actual Beck et al publisher text. Literal closed-set extreme impossible by Weyl; open and Borel distinct. Actual Ren fixed-set Main/Statement/Root contrast Dragon simultaneous-only result. Original complete 1970 source not accessible; exact historical-concordance obligation retained; no claim its proof read.",
+    "negative_control": "Exact source identity and six sections verified; finite fixtures only for #878/#1075/#1162/#1163/#1172/#1177. Earlier source reviews and actual historical/modern materials reused. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "ce9624f3f202415a98d954dff95d251f",
+    "receipt_sha256": "1add3d6301f04006d28525454d8f396ef0f1df7444e8e6f9d9690a94551fdce8",
+    "scope": "Exact source identity and six sections verified; finite fixtures only for #878/#1075/#1162/#1163/#1172/#1177. Earlier source reviews and actual historical/modern materials reused. No theorem proof or full kernel replay."
+  }
+}

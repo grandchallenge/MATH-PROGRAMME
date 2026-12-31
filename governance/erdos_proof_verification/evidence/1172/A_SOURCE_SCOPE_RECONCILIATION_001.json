@@ -1,0 +1,119 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1172-A",
+  "problem_id": 1172,
+  "parent_cohort_issue": 3223,
+  "source_audit_issue": 2443,
+  "claim_sha": "37c0f833b66220a65185c40f9e2b003cde60c2bb",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "875ab8df077b933a688067cbf0f50545fa75d3a6c209274855824a3a7f44c9fa",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6185315677,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2443#issuecomment-6185315677",
+      "sha256": "04d749af158465dd6e8a46586704e3d2fa114bc2c10a34058187b37e9fd2aad9"
+    },
+    {
+      "id": 8203570650,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2443#issuecomment-8203570650",
+      "sha256": "fdaaea15ef11d184957598b1884cbe97f883412434e7c609623416da88d598fb"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1172,
+    "blob": "9e01f284bd916ec7d4959ce1b827887f98469ee3",
+    "path": "governance/erdos_compendium/editorial/1172.md",
+    "norm": "cb4281831c96f9ccc55ad08e1b4fd4c7358cf5642ddc95b1466e89c8f457727d",
+    "maths": 22,
+    "stage": "6ba0b9c2dcada67b66bf1ccf671f025ccfa088be",
+    "batch": "CZ",
+    "cohort": 3223,
+    "cohort_key": "1101-1200",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "1172-catalogue.html": {
+      "file": "1172-catalogue.html",
+      "sha256": "42bbee958eeb2a07e9fa4c65cc05bb8cc7234a5ba5c6b2ed97fdd029cfabad1c",
+      "bytes": 28361
+    },
+    "1172-Solution.lean": {
+      "file": "1172-Solution.lean",
+      "sha256": "dbb205ec3bec26c49923139b81894987cc06e14a6fa3bd45c492ca1d6ad11fcb",
+      "bytes": 11133
+    },
+    "1172-BHT.pdf": {
+      "file": "1172-BHT.pdf",
+      "sha256": "46a2f9b524e7d1944de6a79124d5e5a7108fbac24c0a096bce3eb7901fe6c84f",
+      "bytes": 174292
+    },
+    "1172-Challenge.lean": {
+      "file": "1172-Challenge.lean",
+      "sha256": "86ba059dba12089ccd6137dfe69877cb6abb9d5921aea1b7241aecd5bef42635",
+      "bytes": 41587
+    },
+    "1172-ErRa.pdf": {
+      "file": "1172-ErRa.pdf",
+      "sha256": "d618bd0a1654baf34b77d93580d12bd6a0e2472db06178abaeca1b774521e9de",
+      "bytes": 7735563
+    },
+    "1172-EH.pdf": {
+      "file": "1172-EH.pdf",
+      "sha256": "5fe543a67751902b388e352996b13e979199ab243bcd4f52409589da30c19778",
+      "bytes": 2768753
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "fe9ec9d787ea5f832e1e86685225b399feefde2655b1bcccc1c0d87b32720f25",
+      "bytes": 1219
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "b7ddf815004a113e51c2441dd7bc3094a66af4af7e07d60e2185758aee99fab3",
+      "bytes": 459
+    },
+    "Vardi1999.pdf": {
+      "file": "Vardi1999.pdf",
+      "sha256": "31a119a87c1300b8acca67686dfd0a1623d0f7748214054b2b6823d4d581ddcd",
+      "bytes": 1812865
+    },
+    "1162-RoTr.pdf": {
+      "file": "1162-RoTr.pdf",
+      "sha256": "be1ef1a8cb92e0830dce74c7a9629c0f96f83a2f8f55f70b2c129f55948f2501",
+      "bytes": 504755
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2443#issuecomment-8203570650 reused in full. Original issue 2443 remains open. No independent specialist or certification claim.",
+    "current": "MATERIAL SOURCE/FORMULATION HOLD #1172. Protected old ef619d268b7be9ecbb1a8fde1313182edc03c1e3; staging 962d0a0b898ae6867a81534ec5410e78def96f74, blob 1d414e552f9776935e74d616547b892521435c77, norm 6ce6bcdbc6d4d1aab8309a6f02ed165e4847887248b58e94139c7486a18d0ff7, six sections22 math gate PASS. Actual Vardi booklet SHA31a119a87c1300b8acca67686dfd0a1623d0f7748214054b2b6823d4d581ddcd rendered p8 item7.87 first RHS cropped after omega2. Actual BHT93 arXiv:math/9311207v1 PDF SHA46a2f9b524e7d1944de6a79124d5e5a7108fbac24c0a096bce3eb7901fe6c84f p2 explicitly prints original first omega3\u2192(omega2+2)^2_omega under GCH, then exact second and third matching catalogue. Thm2.1 actual p4 (2^{<kappa})+\u2192(kappa+1)^2_mu mu<kappa regular; take kappa=aleph2 GCH, mu=2 and monotonicity gives displayed catalogue binary first, correcting prior false limitation. Does not settle historical countable-color +2. Thm4.1 ordinal exponent target kappa^(omega+2)+1, not +2. Actual ErRa1956 PDF SHAd618bd0a1654baf34b77d93580d12bd6a0e2472db06178abaeca1b774521e9de Thm39. Actual EH1974 PDF SHA5fe543a67751902b388e352996b13e979199ab243bcd4f52409589da30c19778 rendered p272 explicitly both consistency forms and negative square-bracket relative consistency; coarsen color0/rest to negative binary. New actual Tokengr1nder/Erdos1172 source commit7f82f613ec0489ed3e73282f3bfe75edddb037aa Challengec3cfc11c6d09e642e89727d14469dcb9ff4ad841 exact GCH, complementary-graph ordinal clique, declarations ii/iii and iv with huge target plus tail GCH. Solutiona76f64a5ede2adc583ed8f7d934c1d7dfb872a47 endpoint bodies part2_of_gch, part3_of_gch, gchPart4Theory_is_consistent_of_hugeWithTarget. PALOMAR a36d8d2dd058aa012fa71d8cd11b93fe976182a8 reports agent-supported multi-kernel proof comparison not independent human review; no GCL replay, no certainty formalized consistency definition fidelity. Exact actual external new claims ii,iii,iv only, original countable-color first and stronger all-target GCH consistency explicitly not claimed. Catalogue remains OPEN/UNFORMALIZED; current actual FC b42a5... all three open placeholders notwithstanding older source. Explain exact scope and hold until reconciliation of current external proof claim/formulation; no duplicate math or proof certification. Finite illustration exact 4 triples/6 pairs in K4.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 9e01f284bd916ec7d4959ce1b827887f98469ee3. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual historical BHT93 p2 countable-colour first question differs from catalogue binary; Thm2.1 yields binary directly, not historical statement. Actual EH1974 consistency distinction and Tokengrinder exact pinned declarations; exact first-order consistency definition fidelity not accepted. No stronger all-target or proof-status promotion."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2443#issuecomment-8203570650 reused in full. Original issue 2443 remains open. No independent specialist or certification claim.",
+    "current": "MATERIAL SOURCE/FORMULATION HOLD #1172. Protected old ef619d268b7be9ecbb1a8fde1313182edc03c1e3; staging 962d0a0b898ae6867a81534ec5410e78def96f74, blob 1d414e552f9776935e74d616547b892521435c77, norm 6ce6bcdbc6d4d1aab8309a6f02ed165e4847887248b58e94139c7486a18d0ff7, six sections22 math gate PASS. Actual Vardi booklet SHA31a119a87c1300b8acca67686dfd0a1623d0f7748214054b2b6823d4d581ddcd rendered p8 item7.87 first RHS cropped after omega2. Actual BHT93 arXiv:math/9311207v1 PDF SHA46a2f9b524e7d1944de6a79124d5e5a7108fbac24c0a096bce3eb7901fe6c84f p2 explicitly prints original first omega3\u2192(omega2+2)^2_omega under GCH, then exact second and third matching catalogue. Thm2.1 actual p4 (2^{<kappa})+\u2192(kappa+1)^2_mu mu<kappa regular; take kappa=aleph2 GCH, mu=2 and monotonicity gives displayed catalogue binary first, correcting prior false limitation. Does not settle historical countable-color +2. Thm4.1 ordinal exponent target kappa^(omega+2)+1, not +2. Actual ErRa1956 PDF SHAd618bd0a1654baf34b77d93580d12bd6a0e2472db06178abaeca1b774521e9de Thm39. Actual EH1974 PDF SHA5fe543a67751902b388e352996b13e979199ab243bcd4f52409589da30c19778 rendered p272 explicitly both consistency forms and negative square-bracket relative consistency; coarsen color0/rest to negative binary. New actual Tokengr1nder/Erdos1172 source commit7f82f613ec0489ed3e73282f3bfe75edddb037aa Challengec3cfc11c6d09e642e89727d14469dcb9ff4ad841 exact GCH, complementary-graph ordinal clique, declarations ii/iii and iv with huge target plus tail GCH. Solutiona76f64a5ede2adc583ed8f7d934c1d7dfb872a47 endpoint bodies part2_of_gch, part3_of_gch, gchPart4Theory_is_consistent_of_hugeWithTarget. PALOMAR a36d8d2dd058aa012fa71d8cd11b93fe976182a8 reports agent-supported multi-kernel proof comparison not independent human review; no GCL replay, no certainty formalized consistency definition fidelity. Exact actual external new claims ii,iii,iv only, original countable-color first and stronger all-target GCH consistency explicitly not claimed. Catalogue remains OPEN/UNFORMALIZED; current actual FC b42a5... all three open placeholders notwithstanding older source. Explain exact scope and hold until reconciliation of current external proof claim/formulation; no duplicate math or proof certification. Finite illustration exact 4 triples/6 pairs in K4.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 9e01f284bd916ec7d4959ce1b827887f98469ee3. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual historical BHT93 p2 countable-colour first question differs from catalogue binary; Thm2.1 yields binary directly, not historical statement. Actual EH1974 consistency distinction and Tokengrinder exact pinned declarations; exact first-order consistency definition fidelity not accepted. No stronger all-target or proof-status promotion.",
+    "negative_control": "Exact source identity and six sections verified; finite fixtures only for #878/#1075/#1162/#1163/#1172/#1177. Earlier source reviews and actual historical/modern materials reused. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "ce9624f3f202415a98d954dff95d251f",
+    "receipt_sha256": "1add3d6301f04006d28525454d8f396ef0f1df7444e8e6f9d9690a94551fdce8",
+    "scope": "Exact source identity and six sections verified; finite fixtures only for #878/#1075/#1162/#1163/#1172/#1177. Earlier source reviews and actual historical/modern materials reused. No theorem proof or full kernel replay."
+  }
+}
