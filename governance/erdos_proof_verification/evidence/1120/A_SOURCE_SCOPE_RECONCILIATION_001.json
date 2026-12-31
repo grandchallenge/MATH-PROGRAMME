@@ -1,0 +1,119 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1120-A",
+  "problem_id": 1120,
+  "parent_cohort_issue": 3223,
+  "source_audit_issue": 2391,
+  "claim_sha": "f88468f936d6745b923c36bc8993045a1f7e9f06",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "75e6de81d759dda2aaccff337b92c0eaf99a7983363bfbeeefa646a7f274932e",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6169286077,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2391#issuecomment-6169286077",
+      "sha256": "b29b7cafe238a1133166a6b82efd91fc389c4d1d23094e294eb1c4cb0caf5d82"
+    },
+    {
+      "id": 8199791093,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2391#issuecomment-8199791093",
+      "sha256": "2e032bae47c5912487483d8596d406661d8ee91fd79fa8e38919f77ccefbb48b"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1120,
+    "blob": "b38e69813e32b497f6a9485519625cf5ae1bf852",
+    "path": "governance/erdos_compendium/editorial/1120.md",
+    "norm": "8f4e1d347ebb05432f93eaa3237484b39addb7ad972cb13b78a04472bb22cfde",
+    "maths": 17,
+    "stage": "e7f8f515eabca06a7006fd83e93861d5fe83c915",
+    "batch": "DH",
+    "cohort": 3223,
+    "cohort_key": "1101-1200",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "1120-Hayman.pdf": {
+      "file": "1120-Hayman.pdf",
+      "sha256": "8e28fd4403a07e4e19a9816b7efaafddf9f475d59cf8c34a8255cb03833ed4f0",
+      "bytes": 1706228
+    },
+    "1120-catalogue.html": {
+      "file": "1120-catalogue.html",
+      "sha256": "edb5a1190ea895536cb159bef0b9068be46599826ea2524917f2a3949d872149",
+      "bytes": 28484
+    },
+    "1120-Soriano.pdf": {
+      "file": "1120-Soriano.pdf",
+      "sha256": "2d211d6994782e8035348b83db1850d0d851fbced0c3af9b7581ebde613350d9",
+      "bytes": 198870
+    },
+    "1120-Exponent.lean": {
+      "file": "1120-Exponent.lean",
+      "sha256": "75930d8d63fd10ac6e075c9b057ea2b93cbb029c65ff308f1bb19bd7e76f34e6",
+      "bytes": 8319
+    },
+    "1120-Pendyala.pdf": {
+      "file": "1120-Pendyala.pdf",
+      "sha256": "d7902a8bc37d2aad6dea52dffbbbaaf7ff23954ece5a0c4cbab108f58df4e6df",
+      "bytes": 609207
+    },
+    "1120-detour.pdf": {
+      "file": "1120-detour.pdf",
+      "sha256": "4d5356f4fa19a4a8ccd3c201cee728a1329e0ade9571bf10ef7c0c77ab83332e",
+      "bytes": 155460
+    },
+    "1120-banks.pdf": {
+      "file": "1120-banks.pdf",
+      "sha256": "eade16a5b34b476730484551bca974b3d387c9bc44c7747206d4c8ccdbc3261a",
+      "bytes": 154932
+    },
+    "1120-escape.pdf": {
+      "file": "1120-escape.pdf",
+      "sha256": "02cc7fd8919f96f27845ca6422c3a738610138ebddf2a427313eba150dc73ce2",
+      "bytes": 126080
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "c3feb5f0eaff4eac7ec2ef0b521ddcc75e5eba66dc199dabdb6d314b727147a3",
+      "bytes": 877
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "a8f1d5cec48f5215acb40c692cd293976a98cfb6b6f156a33922ba710255cf59",
+      "bytes": 890
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2391#issuecomment-8199791093 reused in full. Original issue 2391 remains open. No independent specialist or certification claim.",
+    "current": "EC007 #1120 material source adjudication HOLD (29 Dec UTC). Original RESULT #2391/6169286077 retained; draft predates multiple consequential 2026 claims. Actual Hayman\u2013Lingham arXiv1809.07200 PDF SHA8e28fd4403a07e4e19a9816b7efaafddf9f475d59cf8c34a8255cb03833ed4f0 p78 Problem4.22 Clunie/Netanyahu personal communication, update no progress. Actual EHP1955 primary SHA87d82a305979d0325dbcf14cf4c80d375a70edd06fcf83717218649d4704ddc2 p347 unit-root strict |P|<1 (except origin) variant reports MacLane no universal bound, not automatically equivalent to closed lemniscate. Actual Pendyala arXiv2606.19178v1 PDF SHAd7902a8bc37d2aad6dea52dffbbbaaf7ff23954ece5a0c4cbab108f58df4e6df Thm1.2 claims c sqrt(log n)\u2264S(n)\u2264\u03c0n, Prop9.7 linear upper; preprint pending review. Actual Dec21 Soriano v1.3.0 PDF SHA2d211d6994782e8035348b83db1850d0d851fbced0c3af9b7581ebde613350d9 at9fd61578... claims S(n)=S_T(n)=n^(\u03b1+o(1)), 58/577\u2264\u03b1<1\u22121/sqrt2 using earlier NoteII; no numerical \u03b1, Section35 expressly says analytic model construction and comparison written proofs not formalized. Exact Exponent.lean blob e0cd7b17544fb89c58dc3477dbeea5637ad101c0 only abstract conditional limit on real rate sequences and Parent hypotheses. No kernel replay and corpus author-reported pending partial claims (including S(n)=o(sqrt n) and power lower) do not establish order. Pommerenke61 direct publisher PDF returned HTML; no original scan access. Hold material source/status comparison, not absence of evidence. No duplicate Solve dispatch.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript b38e69813e32b497f6a9485519625cf5ae1bf852. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual Hayman p78 and Pendyala, Soriano Notes I\u2013IV exact pin, scope of detour and limit results, conditional Lean endpoint not full analytic construction; strict/open variant distinct from closed. No GCL proof."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2391#issuecomment-8199791093 reused in full. Original issue 2391 remains open. No independent specialist or certification claim.",
+    "current": "EC007 #1120 material source adjudication HOLD (29 Dec UTC). Original RESULT #2391/6169286077 retained; draft predates multiple consequential 2026 claims. Actual Hayman\u2013Lingham arXiv1809.07200 PDF SHA8e28fd4403a07e4e19a9816b7efaafddf9f475d59cf8c34a8255cb03833ed4f0 p78 Problem4.22 Clunie/Netanyahu personal communication, update no progress. Actual EHP1955 primary SHA87d82a305979d0325dbcf14cf4c80d375a70edd06fcf83717218649d4704ddc2 p347 unit-root strict |P|<1 (except origin) variant reports MacLane no universal bound, not automatically equivalent to closed lemniscate. Actual Pendyala arXiv2606.19178v1 PDF SHAd7902a8bc37d2aad6dea52dffbbbaaf7ff23954ece5a0c4cbab108f58df4e6df Thm1.2 claims c sqrt(log n)\u2264S(n)\u2264\u03c0n, Prop9.7 linear upper; preprint pending review. Actual Dec21 Soriano v1.3.0 PDF SHA2d211d6994782e8035348b83db1850d0d851fbced0c3af9b7581ebde613350d9 at9fd61578... claims S(n)=S_T(n)=n^(\u03b1+o(1)), 58/577\u2264\u03b1<1\u22121/sqrt2 using earlier NoteII; no numerical \u03b1, Section35 expressly says analytic model construction and comparison written proofs not formalized. Exact Exponent.lean blob e0cd7b17544fb89c58dc3477dbeea5637ad101c0 only abstract conditional limit on real rate sequences and Parent hypotheses. No kernel replay and corpus author-reported pending partial claims (including S(n)=o(sqrt n) and power lower) do not establish order. Pommerenke61 direct publisher PDF returned HTML; no original scan access. Hold material source/status comparison, not absence of evidence. No duplicate Solve dispatch.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript b38e69813e32b497f6a9485519625cf5ae1bf852. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual Hayman p78 and Pendyala, Soriano Notes I\u2013IV exact pin, scope of detour and limit results, conditional Lean endpoint not full analytic construction; strict/open variant distinct from closed. No GCL proof.",
+    "negative_control": "Exact source identity and six sections verified; weighted finite inclusion-exclusion illustration for #856 only; prior bounded source audits reused rather than repeated. Preflight capture binds exact stage to actual native source. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "2841d6edb813423fb141646ef7c3b28a",
+    "receipt_sha256": "34b21cdeb933d8bfc36f5aa6a22009f42406a44f102a9ec5336a937a7a2a1862",
+    "scope": "Exact source identity and six sections verified; weighted finite inclusion-exclusion illustration for #856 only; prior bounded source audits reused rather than repeated. Preflight capture binds exact stage to actual native source. No theorem proof or full kernel replay."
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0883-A",
+  "problem_id": 883,
+  "parent_cohort_issue": 3220,
+  "source_audit_issue": 2154,
+  "claim_sha": "98ac39e0888093c2b1360a09a41892fec24f3bac",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "e0dd7abe528161546e831ded0f844928ed469658058d4c4ffb8cd41c00906c8f",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6169421688,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2154#issuecomment-6169421688",
+      "sha256": "a7e2ad27e0ef3735bc96c98cf8a01f2ca285fe7ce3c6bb12ccfbab52a2d63bb6"
+    },
+    {
+      "id": 8183340806,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2154#issuecomment-8183340806",
+      "sha256": "0fea0ef622553583359fc3377257d0571bae548df1dacd1488b6a35aa2d5cd5f"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 883,
+    "blob": "31f52e4d39893a0cec10e77a1d92161780961371",
+    "path": "governance/erdos_compendium/editorial/0883.md",
+    "norm": "f8a155d3f41ebf2a35ed51baec30c689a287de5ebb06331fe6196a3e67c86736",
+    "maths": 18,
+    "stage": "ddd0327e1683c341fc822a1d6487634f1ed22857",
+    "batch": "DA",
+    "cohort": 3220,
+    "cohort_key": "0801-0900",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0883-Defs.lean": {
+      "file": "0883-Defs.lean",
+      "sha256": "5feb3340d68782476a160b95ca27c4fb91004fd1ed6a6b1c84be9da3de06c35a",
+      "bytes": 1255
+    },
+    "0883-catalogue.html": {
+      "file": "0883-catalogue.html",
+      "sha256": "f87673b42123446f99e483f12e18b7e86fda6181138c6122f2f0b08373579dbe",
+      "bytes": 30040
+    },
+    "0883-Main.lean": {
+      "file": "0883-Main.lean",
+      "sha256": "e7eb0a931c106dd33adec4c29e057279977cd9e46f875a69f1f1671ef418b1fd",
+      "bytes": 2518
+    },
+    "0883-Sarkozy1999.pdf": {
+      "file": "0883-Sarkozy1999.pdf",
+      "sha256": "7bc258767c16ff8aa7e8e92fc5d32ba56645f4800ebd92cec071b5f85101503c",
+      "bytes": 617764
+    },
+    "0883-original.pdf": {
+      "file": "0883-original.pdf",
+      "sha256": "cc35144378121b501c126fd15ab6564e765d0efa3d3cd9d13f7f50c15778b381",
+      "bytes": 169205
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "c3feb5f0eaff4eac7ec2ef0b521ddcc75e5eba66dc199dabdb6d314b727147a3",
+      "bytes": 877
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "a8f1d5cec48f5215acb40c692cd293976a98cfb6b6f156a33922ba710255cf59",
+      "bytes": 890
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2154#issuecomment-8183340806 reused in full. Original issue 2154 remains open. No independent specialist or certification claim.",
+    "current": "Dec29 source-status hold: maintained catalogue Dec20/21 includes a recent unendorsed proof claim changing the prior open-clause presentation. See https://github.com/grandchallenge/MATH-PROGRAMME/pull/2721#issuecomment-8183197909. Preserve existing return and old staged draft until actual new primary source scope adjudicated. No duplicate math dispatch.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 31f52e4d39893a0cec10e77a1d92161780961371. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual 1997 original and Sarkozy 1999 printed p229 theorem; denominator is log log log n, stronger than the previously stated bound. Hamilton pinned Main and Defs actual all-n declaration; external result only."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2154#issuecomment-8183340806 reused in full. Original issue 2154 remains open. No independent specialist or certification claim.",
+    "current": "Dec29 source-status hold: maintained catalogue Dec20/21 includes a recent unendorsed proof claim changing the prior open-clause presentation. See https://github.com/grandchallenge/MATH-PROGRAMME/pull/2721#issuecomment-8183197909. Preserve existing return and old staged draft until actual new primary source scope adjudicated. No duplicate math dispatch.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 31f52e4d39893a0cec10e77a1d92161780961371. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual 1997 original and Sarkozy 1999 printed p229 theorem; denominator is log log log n, stronger than the previously stated bound. Hamilton pinned Main and Defs actual all-n declaration; external result only.",
+    "negative_control": "Exact source identity and six sections verified; weighted finite inclusion-exclusion illustration for #856 only; prior bounded source audits reused rather than repeated. Preflight capture binds exact stage to actual native source. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "2841d6edb813423fb141646ef7c3b28a",
+    "receipt_sha256": "34b21cdeb933d8bfc36f5aa6a22009f42406a44f102a9ec5336a937a7a2a1862",
+    "scope": "Exact source identity and six sections verified; weighted finite inclusion-exclusion illustration for #856 only; prior bounded source audits reused rather than repeated. Preflight capture binds exact stage to actual native source. No theorem proof or full kernel replay."
+  }
+}

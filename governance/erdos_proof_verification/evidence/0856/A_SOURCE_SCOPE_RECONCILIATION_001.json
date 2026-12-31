@@ -1,0 +1,124 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0856-A",
+  "problem_id": 856,
+  "parent_cohort_issue": 3220,
+  "source_audit_issue": 2127,
+  "claim_sha": "cd3f1c6e407b153fd1a8fd68d279af7c188e4165",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "cb56d221b4256f57a26b12ad0f0ee668bfc1c64425cf087aca76e4ae241e7e5e",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6156578732,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2127#issuecomment-6156578732",
+      "sha256": "f5a178b60847f086ff31513a6010d9c3836a6d78e5142e8435a21596415cc303"
+    },
+    {
+      "id": 8181777833,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2127#issuecomment-8181777833",
+      "sha256": "d4f5e7c9d41082581a80bd5914bef1471911286fbea84adfc3f3ce1427c824b3"
+    },
+    {
+      "id": 8208167032,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2127#issuecomment-8208167032",
+      "sha256": "17fa6192d9680ae94d940f687ac1758167f17427e8e738275cfcd8d714de9354"
+    },
+    {
+      "id": 8209754991,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2127#issuecomment-8209754991",
+      "sha256": "b5a8aaebf87e76647763f7c05670334d24b545a19eaa294469cb75b6108b8139"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 856,
+    "blob": "ed4f685a70639253ec137c5a0f41b294996605aa",
+    "path": "governance/erdos_compendium/editorial/0856.md",
+    "norm": "3195de81b18b3162f7015d4237e195ffcaced434e65a340238276fae8b1252bf",
+    "maths": 78,
+    "stage": "4dd7135c3bf78517c8ae42c340d434534e5b9b25",
+    "batch": "DB",
+    "cohort": 3220,
+    "cohort_key": "0801-0900",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0856-catalogue.html": {
+      "file": "0856-catalogue.html",
+      "sha256": "a1f070620f2cd78824032c7cdbfc5e78c458c4f16332faf50c9d4011579b87d3",
+      "bytes": 30949
+    },
+    "0856-LYZ.pdf": {
+      "file": "0856-LYZ.pdf",
+      "sha256": "fe458e4ffe09efdf61de4185c9722c9d9a91f135aa306efb901965bf2f918ee1",
+      "bytes": 353381
+    },
+    "0856-BHL.pdf": {
+      "file": "0856-BHL.pdf",
+      "sha256": "e6dc57e3991624625b184550d15fdc4f188b25d1f143359444a62d8b44fca6e5",
+      "bytes": 521448
+    },
+    "0856-Henriksson.pdf": {
+      "file": "0856-Henriksson.pdf",
+      "sha256": "33950bd600370201dfebafd0a5e9ba34f6efd78bffd13a1b11dc5432ffce8c29",
+      "bytes": 103370
+    },
+    "0856-TangZhang.pdf": {
+      "file": "0856-TangZhang.pdf",
+      "sha256": "a67396fc444de344f4c549216828c9aeb4e85a66b243e231b836a897fac0f23e",
+      "bytes": 646876
+    },
+    "0856-original.pdf": {
+      "file": "0856-original.pdf",
+      "sha256": "268dc5dd056e713d4f57ae7631117b30ae8c10ad41e5847377b3c56f46a54892",
+      "bytes": 1361063
+    },
+    "0856-Perez.pdf": {
+      "file": "0856-Perez.pdf",
+      "sha256": "e81f1441e0e525281132fe89a4a064417f5bf112ae12569265e0479502dd0cbf",
+      "bytes": 1373199
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "c3feb5f0eaff4eac7ec2ef0b521ddcc75e5eba66dc199dabdb6d314b727147a3",
+      "bytes": 877
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "a8f1d5cec48f5215acb40c692cd293976a98cfb6b6f156a33922ba710255cf59",
+      "bytes": 890
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2127#issuecomment-8209754991 reused in full. Original issue 2127 remains open. No independent specialist or certification claim.",
+    "current": "Source-status HOLD retained, superseding publication readiness in 8208167032. The manuscript provides independently useful September/October exponent and December finite-threshold exposition, but prior #2127/8181777833 records the separate unendorsed Henriksson Dec8 v1.1 inclusion-exclusion weighted-degree comparability claim (pinned 47a81628bd5b3e09309c3fa13199d28c908edf21). The current catalogue still OPEN and records one proof claim. That exact primary claim is not addressed in this staged manuscript. Exclude #856 from T/U source publication or admission until the precise source-scope/status is reconciled by existing protected review. No duplicate assignment or mathematical status promotion.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript ed4f685a70639253ec137c5a0f41b294996605aa. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. The actual December 8 Henriksson v1.1 manuscript was read, including Theorems 1 and 2 weighted binary-vector inclusion-exclusion/comparability, not a numerical exponent; relative error and GRH conditions are distinct. Original complete 1970 article p127 and primary Tang-Zhang, LYZ, BHL and Perez recovered. Four-vector exact weighted inclusion-exclusion check is illustrative only. Corrects prior missing-source hold without asserting endorsement or proof."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2127#issuecomment-8209754991 reused in full. Original issue 2127 remains open. No independent specialist or certification claim.",
+    "current": "Source-status HOLD retained, superseding publication readiness in 8208167032. The manuscript provides independently useful September/October exponent and December finite-threshold exposition, but prior #2127/8181777833 records the separate unendorsed Henriksson Dec8 v1.1 inclusion-exclusion weighted-degree comparability claim (pinned 47a81628bd5b3e09309c3fa13199d28c908edf21). The current catalogue still OPEN and records one proof claim. That exact primary claim is not addressed in this staged manuscript. Exclude #856 from T/U source publication or admission until the precise source-scope/status is reconciled by existing protected review. No duplicate assignment or mathematical status promotion.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript ed4f685a70639253ec137c5a0f41b294996605aa. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. The actual December 8 Henriksson v1.1 manuscript was read, including Theorems 1 and 2 weighted binary-vector inclusion-exclusion/comparability, not a numerical exponent; relative error and GRH conditions are distinct. Original complete 1970 article p127 and primary Tang-Zhang, LYZ, BHL and Perez recovered. Four-vector exact weighted inclusion-exclusion check is illustrative only. Corrects prior missing-source hold without asserting endorsement or proof.",
+    "negative_control": "Exact source identity and six sections verified; weighted finite inclusion-exclusion illustration for #856 only; prior bounded source audits reused rather than repeated. Preflight capture binds exact stage to actual native source. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "2841d6edb813423fb141646ef7c3b28a",
+    "receipt_sha256": "34b21cdeb933d8bfc36f5aa6a22009f42406a44f102a9ec5336a937a7a2a1862",
+    "scope": "Exact source identity and six sections verified; weighted finite inclusion-exclusion illustration for #856 only; prior bounded source audits reused rather than repeated. Preflight capture binds exact stage to actual native source. No theorem proof or full kernel replay."
+  }
+}

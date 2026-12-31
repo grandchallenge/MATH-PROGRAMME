@@ -1,0 +1,124 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0995-A",
+  "problem_id": 995,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2266,
+  "claim_sha": "2a4f12ee1e1c5a2272671412bb1d584deee704b6",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "08bed5b0c87cd9a7d57d226c052d98a92ab5d27ec984127e2f26a660f4fe15c0",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6914617767,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2266#issuecomment-6914617767",
+      "sha256": "f0eed3832b79b188b1b2cc1479489a37e96ea049f508522554a51ddca30477e2"
+    },
+    {
+      "id": 6914627097,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2266#issuecomment-6914627097",
+      "sha256": "4bc45ddd7d0b71613ca59a5f51b048b1716282f58c1ac2a13db02a7074dea03c"
+    },
+    {
+      "id": 8191420732,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2266#issuecomment-8191420732",
+      "sha256": "67748ed9cf87b45181c79c0402924b8038d92104b455e1a9f88781f421978aff"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 995,
+    "blob": "2d6d8d3fdda67d5bc4376b2fa69a6ec83a963df7",
+    "path": "governance/erdos_compendium/editorial/0995.md",
+    "norm": "d58c94cdebc3d22ee128d0c544d24bb5888a15f0d4f2e9d6f01b94b9e6cc3dcd",
+    "maths": 26,
+    "stage": "ddd0327e1683c341fc822a1d6487634f1ed22857",
+    "batch": "DA",
+    "cohort": 3221,
+    "cohort_key": "0901-1000",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0995-Ho.pdf": {
+      "file": "0995-Ho.pdf",
+      "sha256": "d0d00f1e56754ff6cbbab6f7840fdba3064131df31bace904ce2a7887d8deb12",
+      "bytes": 544728
+    },
+    "0995-Er1949.pdf": {
+      "file": "0995-Er1949.pdf",
+      "sha256": "1e6142dd0587d435ffcd5f7320201c9b4740c186c641230d619e7604dbd1185c",
+      "bytes": 399375
+    },
+    "0995-Challenge.lean": {
+      "file": "0995-Challenge.lean",
+      "sha256": "1bbe4b3aeff4348126d607549621ce909eb516e7e4bee69a7c34add34128d7cc",
+      "bytes": 6853
+    },
+    "0995-Final.lean": {
+      "file": "0995-Final.lean",
+      "sha256": "bf20c76918432ceb7809cd5021e8456368e4d399e520eb851fe04ed4819d1a35",
+      "bytes": 4391
+    },
+    "0995-Solution.lean": {
+      "file": "0995-Solution.lean",
+      "sha256": "fcabf1aa3303e07ba6f1208bbd1ac280b73287c13e12dc1dc66791df85f83736",
+      "bytes": 282
+    },
+    "0995-QW.pdf": {
+      "file": "0995-QW.pdf",
+      "sha256": "f3fc6893c12348a634dc50168647a143ad4373f64152b9baec087cbfc6f8a648",
+      "bytes": 335610
+    },
+    "0995-Er1964.pdf": {
+      "file": "0995-Er1964.pdf",
+      "sha256": "31727bb7ef68a536ee7fc68ef3a793e8b6a78f66af6f6fc5aab9c733731e78cd",
+      "bytes": 1568391
+    },
+    "0995-catalogue.html": {
+      "file": "0995-catalogue.html",
+      "sha256": "8adec9d35e16be06f784d7aec2e933404aa91b6e38bf0083c1395f36b79b3e22",
+      "bytes": 29460
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "c3feb5f0eaff4eac7ec2ef0b521ddcc75e5eba66dc199dabdb6d314b727147a3",
+      "bytes": 877
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "a8f1d5cec48f5215acb40c692cd293976a98cfb6b6f156a33922ba710255cf59",
+      "bytes": 890
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2266#issuecomment-8191420732 reused in full. Original issue 2266 remains open. No independent specialist or certification claim.",
+    "current": "2026-12-29 EXTENDED SOURCE-CRITICAL EDITORIAL AUDIT \u2014 #995. Original Er1949 pp.51\u201352 PDF SHA256 1e6142dd0587d435ffcd5f7320201c9b4740c186c641230d619e7604dbd1185c, (6)-(7) lower double-log and upper log exponent with epsilon; Er1964 p.58 SHA31727bb7ef68a536ee7fc68ef3a793e8b6a78f66af6f6fc5aab9c733731e78cd. Actual Ho2604.18535v2 SHA f88b36a072d66476c5948061b7f2fc4d61dc536bbc5df5aa5bd3cdd2a84a82d0, Thm1.6 and pp.7\u201323 dependencies Lemmata2.1/3.1/3.2/3.3/3.5,4.1/4.2 and Prop4.3: inspected digit windows disjoint, central count \u22657L/8, p=2^-d between \u03bb/(128B\u00b2L) and \u03bb/(64B\u00b2L), event prob \u2265c0\u03bb/B\u00b2, positive contribution\u22652B\u2113, lower floor summable C\u03bb/B, countable pullbacks preserve one common full-measure set, length growth log N*\u2272_k B^p log(k+1)/a, T=ceil(\u0393B^p log(k+1)/a), summable exceptions and epsilon_k\u21920; no gap identified in these inspected steps, not independent proof replay. Actual updated Ho v3 October23 SHA d0d00f1e56754ff6cbbab6f7840fdba3064131df31bace904ce2a7887d8deb12 renumbers as Thm1.2/\u00a76, proves same exponent-with-loss. Crucial historical source: Quas\u2013Wierdl math/0409001 actual PDF SHA f3fc6893c12348a634dc50168647a143ad4373f64152b9baec087cbfc6f8a648, Thm B(1)/(2), Thm2.3. Published 2010 endpoint o(N(log N)^(1/p)) for arbitrary sequence of iterates and smaller-rate lower examples for aperiodic measure-preserving T. For arbitrary positive integer dilations, independently checked p=2 endpoint upper without independence: dyadic N in [2^m,2^(m+1)), truncate |f| at \u03b4\u221am; small part \u22642\u03b4\u00b72^m\u221am; Markov on remaining sum contributes exceptional probability \u2272_\u03b4 m^-1/2 \u222b_{|f|>\u03b4\u221am}|f|; summing m by Tonelli gives finite \u2272_\u03b4 \u222b|f|\u00b2. Borel\u2013Cantelli and countable \u03b4\u21920 prove o(N\u221alog N). No mean-zero needed for this upper. Latest Dec21 catalogue nonendorsed proposed stronger endpoint, actual Palomar entry PALOMAR-2026-12-09-000007-v1 JSON SHA9d97be1a3b2a721f44cc0796e7725a0b97a8bc18cd1a83b5f989bb5cfe56983b high-trust run48111928261; source saasom/Erdos995@7754f40734a437cc0e9e5967461ae979c48ad9ef Challenge blobd4bfd81a3e9919586eb8fa489d5d77764d4376cd, Final blob0987fd63c984ab0b5b59cc347d477ad7ed61167c and Solution blobb8325a90fc67887d9ec61060f9122905b43776ec inspected. Four exact theorems include mean-zero negative answer, arbitrary positive integer n upper endpoint, for every prescribed b=o(\u221alog N) one lacunary n and mean-zero L\u00b2 f with limsup S_N/[N max(1,b_N)]=\u221e, plus older double-log. Eventual vs global lacunarity lower harmless by removing finite initial segment. Current independent FC main81b9ece3370fcb843744d41c74fa69ae8a125ac4 blob73c4345837767261524109f07ed798fc8021ee92 marks solved, sorry statement and registry link; not protected pin. HOLD source-status admission until exact discrepancy reconciled under GCL source authority; distinguish older Quas\u2013Wierdl result, direct Ho construction and registry-checked H\u00f8ystad proof; no new duplicate Solve, no claim of local kernel validation. This materially resolves prior missing original pages and primary proof dependency audit.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 2d6d8d3fdda67d5bc4376b2fa69a6ec83a963df7. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual historical 1949/1964, Ho v3 Theorem1.2, Quas-Wierdl and Palomar formal source. Elementary truncation/Tonelli upper estimate does not require independence. Lower bound separately attributed, no proof certification."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2266#issuecomment-8191420732 reused in full. Original issue 2266 remains open. No independent specialist or certification claim.",
+    "current": "2026-12-29 EXTENDED SOURCE-CRITICAL EDITORIAL AUDIT \u2014 #995. Original Er1949 pp.51\u201352 PDF SHA256 1e6142dd0587d435ffcd5f7320201c9b4740c186c641230d619e7604dbd1185c, (6)-(7) lower double-log and upper log exponent with epsilon; Er1964 p.58 SHA31727bb7ef68a536ee7fc68ef3a793e8b6a78f66af6f6fc5aab9c733731e78cd. Actual Ho2604.18535v2 SHA f88b36a072d66476c5948061b7f2fc4d61dc536bbc5df5aa5bd3cdd2a84a82d0, Thm1.6 and pp.7\u201323 dependencies Lemmata2.1/3.1/3.2/3.3/3.5,4.1/4.2 and Prop4.3: inspected digit windows disjoint, central count \u22657L/8, p=2^-d between \u03bb/(128B\u00b2L) and \u03bb/(64B\u00b2L), event prob \u2265c0\u03bb/B\u00b2, positive contribution\u22652B\u2113, lower floor summable C\u03bb/B, countable pullbacks preserve one common full-measure set, length growth log N*\u2272_k B^p log(k+1)/a, T=ceil(\u0393B^p log(k+1)/a), summable exceptions and epsilon_k\u21920; no gap identified in these inspected steps, not independent proof replay. Actual updated Ho v3 October23 SHA d0d00f1e56754ff6cbbab6f7840fdba3064131df31bace904ce2a7887d8deb12 renumbers as Thm1.2/\u00a76, proves same exponent-with-loss. Crucial historical source: Quas\u2013Wierdl math/0409001 actual PDF SHA f3fc6893c12348a634dc50168647a143ad4373f64152b9baec087cbfc6f8a648, Thm B(1)/(2), Thm2.3. Published 2010 endpoint o(N(log N)^(1/p)) for arbitrary sequence of iterates and smaller-rate lower examples for aperiodic measure-preserving T. For arbitrary positive integer dilations, independently checked p=2 endpoint upper without independence: dyadic N in [2^m,2^(m+1)), truncate |f| at \u03b4\u221am; small part \u22642\u03b4\u00b72^m\u221am; Markov on remaining sum contributes exceptional probability \u2272_\u03b4 m^-1/2 \u222b_{|f|>\u03b4\u221am}|f|; summing m by Tonelli gives finite \u2272_\u03b4 \u222b|f|\u00b2. Borel\u2013Cantelli and countable \u03b4\u21920 prove o(N\u221alog N). No mean-zero needed for this upper. Latest Dec21 catalogue nonendorsed proposed stronger endpoint, actual Palomar entry PALOMAR-2026-12-09-000007-v1 JSON SHA9d97be1a3b2a721f44cc0796e7725a0b97a8bc18cd1a83b5f989bb5cfe56983b high-trust run48111928261; source saasom/Erdos995@7754f40734a437cc0e9e5967461ae979c48ad9ef Challenge blobd4bfd81a3e9919586eb8fa489d5d77764d4376cd, Final blob0987fd63c984ab0b5b59cc347d477ad7ed61167c and Solution blobb8325a90fc67887d9ec61060f9122905b43776ec inspected. Four exact theorems include mean-zero negative answer, arbitrary positive integer n upper endpoint, for every prescribed b=o(\u221alog N) one lacunary n and mean-zero L\u00b2 f with limsup S_N/[N max(1,b_N)]=\u221e, plus older double-log. Eventual vs global lacunarity lower harmless by removing finite initial segment. Current independent FC main81b9ece3370fcb843744d41c74fa69ae8a125ac4 blob73c4345837767261524109f07ed798fc8021ee92 marks solved, sorry statement and registry link; not protected pin. HOLD source-status admission until exact discrepancy reconciled under GCL source authority; distinguish older Quas\u2013Wierdl result, direct Ho construction and registry-checked H\u00f8ystad proof; no new duplicate Solve, no claim of local kernel validation. This materially resolves prior missing original pages and primary proof dependency audit.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 2d6d8d3fdda67d5bc4376b2fa69a6ec83a963df7. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual historical 1949/1964, Ho v3 Theorem1.2, Quas-Wierdl and Palomar formal source. Elementary truncation/Tonelli upper estimate does not require independence. Lower bound separately attributed, no proof certification.",
+    "negative_control": "Exact source identity and six sections verified; weighted finite inclusion-exclusion illustration for #856 only; prior bounded source audits reused rather than repeated. Preflight capture binds exact stage to actual native source. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "2841d6edb813423fb141646ef7c3b28a",
+    "receipt_sha256": "34b21cdeb933d8bfc36f5aa6a22009f42406a44f102a9ec5336a937a7a2a1862",
+    "scope": "Exact source identity and six sections verified; weighted finite inclusion-exclusion illustration for #856 only; prior bounded source audits reused rather than repeated. Preflight capture binds exact stage to actual native source. No theorem proof or full kernel replay."
+  }
+}
