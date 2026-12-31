@@ -26,7 +26,7 @@ $$
 S(X)=\sum_i\min(x_i,k-x_i)+w(\partial_H M).
 $$
 
-Thus every union of blocks reads the corresponding core cut. In particular $S(B_i)=d_i$ and $2w_{ij}=d_i+d_j-S(B_i\cup B_j)$, taking missing edges to have weight zero. Even if the blocks are hidden, they are exactly the size-$k$ subsets of cost at most one. Every other size-$k$ subset splits at least two blocks and pays at least two.
+Thus every union of blocks reads the corresponding core cut. In particular $S(B_i)=d_i$ and $2w_{ij}=d_i+d_j-S(B_i\cup B_j)$, taking missing edges to have weight zero. Even if the blocks are hidden, they are exactly the subsets of size $k$ and cost at most one. Every other subset of size $k$ splits at least two blocks and pays at least two.
 
 For two cores with equal labeled weighted degrees and the same blocks, every cut on at most $k$ terminals agrees because at most one block can have a strict majority. Take $q+1$ leaves in each of two blocks. Their cut is
 
@@ -61,7 +61,7 @@ At equality every deficit vanishes. No links to the remainder can exist since $\
 
 Use six core sites and $k=3$. Compare a triangular prism with the complete bipartite graph $K_{3,3}$, assigning weight $1/3$ to each core edge. Both have cost 21 and agree through triples. With the two classes numbered 0,1,2 and 3,4,5, two leaves each from blocks 0 and 1 cost $10/3$ in the prism and $4$ in the bipartite case. The prism admits a planar optimum. Every realization of the other profile costing less than $21+1/3$ is nonplanar since a planar graph cannot contain the nonplanar $K_{3,3}$ as a minor.
 
-For $d\ge2$ and $m\ge5$, compare the cycle on $m^d$ vertices with the periodic $d$-dimensional grid of side $m$. Give each edge reciprocal degree as capacity. Both have degree sum $n$ and total minimum $nk+n/2$. In the recovered quotient use hop distance, counting each positive edge as one step. Cycle balls have size $2r+1$ below wraparound. Grid balls for $1\le r<m/2$ contain a cube of side $2\lfloor r/d\rfloor+1$ and lie in a cube of side $2r+1$. This forces growth of order $r^d$ for fixed $d$ over expanding ranges as $m$ grows. This is a dimension of volume growth of the quotient family. A single finite graph does not have that asymptotic dimension.
+For $d\ge2$ and $m\ge5$, compare the cycle on $m^d$ vertices with the periodic grid in $d$ dimensions of side $m$. Give each edge reciprocal degree as capacity. Both have degree sum $n$ and total minimum $nk+n/2$. In the recovered quotient use hop distance, counting each positive edge as one step. Cycle balls have size $2r+1$ below wraparound. Grid balls for $1\le r<m/2$ contain a cube of side $2\lfloor r/d\rfloor+1$ and lie in a cube of side $2r+1$. This forces growth of order $r^d$ for fixed $d$ over expanding ranges as $m$ grows. This is a dimension of volume growth of the quotient family. A single finite graph does not have that asymptotic dimension.
 
 The data contain no rule converting capacities into physical lengths or specifying a smooth metric. The same finite graph can be drawn in a small ball of Euclidean or hyperbolic three-space using disjoint edge interiors, with capacities unchanged. The observation law is blind to the ambient curvature. A curvature claim needs more structure.
 
