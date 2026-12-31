@@ -1,0 +1,31 @@
+{
+  "record_type": "ERDOS_PV_A_ADMISSION_CUSTODY_BINDING/1",
+  "assignment_id": "ERDOS-PV-1038-A",
+  "problem_id": 1038,
+  "phase": "A",
+  "protected_evidence_pull_request": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4683",
+  "protected_evidence_merge_commit": "69f778d71291f9754e728196a4cd95cfc27bea7f",
+  "protected_evidence_head": "7195bca681cec9c219d391bf0a5adb3d2363f79c",
+  "protected_source_and_artifact_blob_ids": {
+    "governance/erdos_proof_verification/evidence/1038/A_SOURCE_SCOPE_RECONCILIATION_001.json": "acbb620f2dd29df7a6f21a45b1255d43a0be7154",
+    "governance/erdos_proof_verification/evidence/1038/A_SOURCE_AND_DRIFT_REVIEW_001.md": "126874699cf379755abe5872d210fdc8dc4de206",
+    "governance/erdos_proof_verification/evidence/1038/A_SOURCE_FIXTURE_001.txt": "0fd489b8fc867c9240be966286d0f64d0316fd2f",
+    "governance/erdos_proof_verification/evidence/1038/A_RETURN_BINDING_001.json": "268b7dc42eb61a999e77df10cf272fe6df37d126",
+    "governance/erdos_proof_verification/evidence/1038/A_EXTERNAL_MECHANICAL_REPORT_001.json": "d5e6396753458264051b8e9203e3e385a1d767d3",
+    "governance/erdos_proof_verification/coverage/cohorts/1001-1100.json": "fe258215d6acebde30d95dcd7d46e24b23bd9b7b"
+  },
+  "current_main": "69f778d71291f9754e728196a4cd95cfc27bea7f",
+  "ancestry": "AUTHENTICATED_GITHUB_COMPARE_IDENTICAL",
+  "claim_actor": "fyremael",
+  "claim_sha": "7dcb7309a45d00f58485c9cb33e06ba8f8e08d3a",
+  "claim_ref": "refs/heads/gcl-pv-claims/ERDOS-PV-1038-A",
+  "source_issue_body_sha256": "3090930418f209dd8b36bd777ae4b18baee3fdb8b72171ca1ac9758572dac8c9",
+  "unique_result": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3222#issuecomment-8240006471",
+  "unique_result_sha256": "38d06db0fef4300c0a407383f056748c26827f15bd3df0b8360ee597553b12d3",
+  "source_conflict_remains": true,
+  "source_integrity_exception_preserved": true,
+  "triage_decision": "PENDING",
+  "mathcert_certified": false,
+  "editorial_article_admitted": false,
+  "release_state": "PENDING_EXACT_PROTECTED_CUSTODY_MERGE_AND_AUTHENTICATED_READBACK"
+}
