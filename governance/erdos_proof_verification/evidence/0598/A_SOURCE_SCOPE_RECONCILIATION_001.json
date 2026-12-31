@@ -1,0 +1,159 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0598-A",
+  "problem_id": 598,
+  "parent_cohort_issue": 3217,
+  "source_audit_issue": 1869,
+  "claim_sha": "366b32ac9e0b5fcd2d8f7d7b520b3b5d9332ce88",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "84b530f69a917cbf947d3f35eaf6ff66271afe3667c48d094719c531f358255c",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 7005213706,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1869#issuecomment-7005213706",
+      "sha256": "4cb834c9cf2669f7e1e71ac1a408b8a5355aff0d1f37645b3c5c1730f546b9e7"
+    },
+    {
+      "id": 7005219752,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1869#issuecomment-7005219752",
+      "sha256": "e4356c85ff3efd3970357779b3ba370894a1e40fce146ff855ab20abfbc05995"
+    },
+    {
+      "id": 8213661513,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1869#issuecomment-8213661513",
+      "sha256": "7353af302e79d63299825aa2e95bb9184ae03839b45f1073d3bff760a8acdef4"
+    },
+    {
+      "id": 8259057349,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1869#issuecomment-8259057349",
+      "sha256": "d1d4a3ae2bb30c1838af4d71aa4947bcda0c15433efb1962abdf71943ea76268"
+    },
+    {
+      "id": 8259063428,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1869#issuecomment-8259063428",
+      "sha256": "0298bb46cff1da84db2d779470ef3610abb5028cf46ae6b5a642c177303ea4d7"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 598,
+    "blob": "ef119aee07b623c7b2be2e4f3629937bded35488",
+    "path": "governance/erdos_compendium/editorial/0598.md",
+    "norm": "91ed4bcdeef401384b40460f5b71c5896e1a7fa9e66d5da3ef38e0678f88f856",
+    "maths": 36,
+    "stage": "8c719a18a1ecfd96a1f5dd5604d55059bb16d307",
+    "batch": "DK",
+    "cohort": 3217,
+    "cohort_key": "0501-0600",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0598-GartiHayut.pdf": {
+      "file": "0598-GartiHayut.pdf",
+      "sha256": "7f9765212bf807be6d207bd3ffbb45c8938e77f36de0a56576be03ee75e68ce8",
+      "bytes": 224279
+    },
+    "0598-Chojecki.pdf": {
+      "file": "0598-Chojecki.pdf",
+      "sha256": "e31259dde8228e990aa76af3f0aa715aaf53c0446e9715b1044df513c5ab1c5c",
+      "bytes": 407024
+    },
+    "0598-PosConsistency.lean": {
+      "file": "0598-PosConsistency.lean",
+      "sha256": "89a92a15acf45fea151369fcae7f4ee890b00176a9213865288dfe3460e3738e",
+      "bytes": 131886
+    },
+    "0598-Syntax.lean": {
+      "file": "0598-Syntax.lean",
+      "sha256": "fdeb960af36e7520ab0615dfb55bc87b5fe73da593a50a3b084dc7135e443565",
+      "bytes": 30566
+    },
+    "0598-main.lean": {
+      "file": "0598-main.lean",
+      "sha256": "b783018d3b7e6441f8b0daefd7add5ed290bf6b2ceb2de6382fa963bf1924ec9",
+      "bytes": 3852
+    },
+    "0598-Faithfulness.lean": {
+      "file": "0598-Faithfulness.lean",
+      "sha256": "d11cd9dd0b22a5fa093f20d4dc3139d0ad831411a4bf97e8a9b8bd7389895f07",
+      "bytes": 108828
+    },
+    "0598-Magidor.pdf": {
+      "file": "0598-Magidor.pdf",
+      "sha256": "1a9cff8e813d5109cd7bf9e170d95aa7632482366185fcff4f24c7fb41ecb042",
+      "bytes": 276126
+    },
+    "0598-Combinatorics.lean": {
+      "file": "0598-Combinatorics.lean",
+      "sha256": "305d3f1b2a6b8994822ba71b34314351626d1569983f9bc4932a63ccc6c172af",
+      "bytes": 15043
+    },
+    "0598-original.pdf": {
+      "file": "0598-original.pdf",
+      "sha256": "b22809ce28667517eb39249bf54bff2140c548475306070989f3f8964870cb71",
+      "bytes": 946965
+    },
+    "0598-I1Model.lean": {
+      "file": "0598-I1Model.lean",
+      "sha256": "74c8fd6e21ad5509f34129a7db45383220e421ac7d52a57e78699b2051d69204",
+      "bytes": 93951
+    },
+    "0598-gate.txt": {
+      "file": "0598-gate.txt",
+      "sha256": "d4e8fa67794c1c864f92783e049a32dc4a554a844b44e191677da8ccc910e1cc",
+      "bytes": 40
+    },
+    "0598-catalogue.html": {
+      "file": "0598-catalogue.html",
+      "sha256": "9d5dd47d621ccba486f3e1f690a5870f575d3138ee646bff1617d380eea679f2",
+      "bytes": 28664
+    },
+    "0598-NegConsistency.lean": {
+      "file": "0598-NegConsistency.lean",
+      "sha256": "fdd15a024c7734aef552c531fcdf945d8ffe0392e6e8640d9c70c57c6b066335",
+      "bytes": 19354
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "fe9ec9d787ea5f832e1e86685225b399feefde2655b1bcccc1c0d87b32720f25",
+      "bytes": 1219
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "b7ddf815004a113e51c2441dd7bc3094a66af4af7e07d60e2185758aee99fab3",
+      "bytes": 459
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1869#issuecomment-8259063428 reused in full. Original issue 1869 remains open. No independent specialist or certification claim.",
+    "current": "Editorial staging correction: replaced unsupported operatorname markup with supported math commands; corrected exact candidate from stage DL supersedes unpublished DK. Source exposition, mathematics, claim limits and original issue unchanged. Math gate PASS; no admission yet.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript ef119aee07b623c7b2be2e4f3629937bded35488. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Original Er87 pages 225\u2013226, actual Garti\u2013Hayut and Chojecki primary source, exact repository 27e3fed5eac6705cc988da7c205a3d3f3dc0d062 Main, Faithfulness and consistency declarations. Distinguish positive Con(ZFC) and negative conditional Con(ZFC+I1); no replay. The earlier wrong SHA was corrected and source actually recovered. Elementary coordinate obstruction separate."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1869#issuecomment-8259063428 reused in full. Original issue 1869 remains open. No independent specialist or certification claim.",
+    "current": "Editorial staging correction: replaced unsupported operatorname markup with supported math commands; corrected exact candidate from stage DL supersedes unpublished DK. Source exposition, mathematics, claim limits and original issue unchanged. Math gate PASS; no admission yet.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript ef119aee07b623c7b2be2e4f3629937bded35488. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Original Er87 pages 225\u2013226, actual Garti\u2013Hayut and Chojecki primary source, exact repository 27e3fed5eac6705cc988da7c205a3d3f3dc0d062 Main, Faithfulness and consistency declarations. Distinguish positive Con(ZFC) and negative conditional Con(ZFC+I1); no replay. The earlier wrong SHA was corrected and source actually recovered. Elementary coordinate obstruction separate.",
+    "negative_control": "Exact source identity and six sections verified; finite fixtures only for #878/#1075/#1162/#1163/#1172/#1177. Earlier source reviews and actual historical/modern materials reused. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "ce9624f3f202415a98d954dff95d251f",
+    "receipt_sha256": "1add3d6301f04006d28525454d8f396ef0f1df7444e8e6f9d9690a94551fdce8",
+    "scope": "Exact source identity and six sections verified; finite fixtures only for #878/#1075/#1162/#1163/#1172/#1177. Earlier source reviews and actual historical/modern materials reused. No theorem proof or full kernel replay."
+  }
+}

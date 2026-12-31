@@ -1,0 +1,129 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1075-A",
+  "problem_id": 1075,
+  "parent_cohort_issue": 3222,
+  "source_audit_issue": 2346,
+  "claim_sha": "9dd595b5ffcd0909ec4a86f4b9d5ddf005887db6",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "f3355af8c6354deacdd2f848eda9c1658ef91fc322fbfffde0ff6e1b12c5332b",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6158389532,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2346#issuecomment-6158389532",
+      "sha256": "4fc9b6a1f2acaa685c598f698765145a112a5d5b86d21998d67d5a64003de766"
+    },
+    {
+      "id": 8196568881,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2346#issuecomment-8196568881",
+      "sha256": "6c39988af021d0c7a5cdda0e45cb4e9ac7e6feb083b230d18482324065509dcc"
+    },
+    {
+      "id": 8259334566,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2346#issuecomment-8259334566",
+      "sha256": "4cb8cc51a9e643fb1b059fc780384cdf01b031a034be42083f827d00cf59425b"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1075,
+    "blob": "d88e11575afa5525ae0db91032ae70fa1c036d06",
+    "path": "governance/erdos_compendium/editorial/1075.md",
+    "norm": "ebb0d2bdcc29b864b6c919aa7a5654ae6ceb944a43ad4bd2014adbaabcb88840",
+    "maths": 42,
+    "stage": "5c8f90448da03d1c1c157d83afd90cd9ecd7d0da",
+    "batch": "DN",
+    "cohort": 3222,
+    "cohort_key": "1001-1100",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "1075-four-PROOF.md": {
+      "file": "1075-four-PROOF.md",
+      "sha256": "0f0e8a7c41142f3c94856c73d436089f47407d491b50e00d9002703925c5da84",
+      "bytes": 11889
+    },
+    "1075-four-FORMALIZATION.md": {
+      "file": "1075-four-FORMALIZATION.md",
+      "sha256": "84ebaf164aafbc99906c84aef681669f34adb6990a40f91069d1b6da1dc8184e",
+      "bytes": 5017
+    },
+    "1075-Gu.pdf": {
+      "file": "1075-Gu.pdf",
+      "sha256": "3f37cff1b2df41ef1fe16aeefff95f5f3da00957cb307937264f54b94b147d34",
+      "bytes": 354372
+    },
+    "1075-original.pdf": {
+      "file": "1075-original.pdf",
+      "sha256": "76cf5c84431f07ea1b3c33dc8d5fc396b83d6aff12817e00fc3082946b4b21f8",
+      "bytes": 712698
+    },
+    "1075-catalogue.html": {
+      "file": "1075-catalogue.html",
+      "sha256": "e3939334b526e2c7f2371599fcb69475601b440018f15ca20b4cf0aa87492d26",
+      "bytes": 29076
+    },
+    "1075-four-main.lean": {
+      "file": "1075-four-main.lean",
+      "sha256": "a8bc67525d1c599fa74ae033438424b73368fa0f27f0909b355852e8c1d06651",
+      "bytes": 99476
+    },
+    "1075-gate.txt": {
+      "file": "1075-gate.txt",
+      "sha256": "d4e8fa67794c1c864f92783e049a32dc4a554a844b44e191677da8ccc910e1cc",
+      "bytes": 40
+    },
+    "1075-fixture.py": {
+      "file": "1075-fixture.py",
+      "sha256": "e61613ebff314c3335e17f5d4cd8783168ef99e7489c1a35892d431903545713",
+      "bytes": 773
+    },
+    "1075-fixture.txt": {
+      "file": "1075-fixture.txt",
+      "sha256": "ad130bf667def554b8920db664421d4bb10fc1e8f00398a5a408627989ba0aa6",
+      "bytes": 101
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "fe9ec9d787ea5f832e1e86685225b399feefde2655b1bcccc1c0d87b32720f25",
+      "bytes": 1219
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "b7ddf815004a113e51c2441dd7bc3094a66af4af7e07d60e2185758aee99fab3",
+      "bytes": 459
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2346#issuecomment-8259334566 reused in full. Original issue 2346 remains open. No independent specialist or certification claim.",
+    "current": "Dec31 missing primary-source recovery: Qiyuan Gu authored revised public Hexagon2611.01428v1 PDF actual complete 9 pages SHA3f37cff1b2df41ef1fe16aeefff95f5f3da00957cb307937264f54b94b147d34, expressly revised Zenodo source. Proposition2 exact five-uniform cyclic lower/upper, Lemma5 linear chain, Lemma6 linear constant, Thm1 blow-up, Cor7 exact r>=5 extension scaling. Exact rational finite weights n=2,3,5 reproduce stated lower expression, not global max. Original Er74 pp79\u201380 PDF SHA76cf5c84431f07ea1b3c33dc8d5fc396b83d6aff12817e00fc3082946b4b21f8 re-read; four-uniform source e68cb248... actual PROOF/FORMALIZATION and actual main_theorem at1884, not_isJump_three_thirtyseconds at2042, explicit all sufficiently large N. Catalogue current still unendorsed, preserve Zenodo formal archive access/replay and scientific proof/certification holds; bounded editorial manuscript staged DN, six sections math gate PASS. No GCL proof, source acceptance, original issue closure or duplicate work.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript d88e11575afa5525ae0db91032ae70fa1c036d06. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual author complete Gu Hexagon2611.01428v1 primary recovered, original 1974, Proposition 2, Lemmas 5/6, Theorem 1 and Corollary 7. Finite rational weight illustration not global max; four-uniform separate actual source; Zenodo archive not accessible, no independent replay or r3 inference."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2346#issuecomment-8259334566 reused in full. Original issue 2346 remains open. No independent specialist or certification claim.",
+    "current": "Dec31 missing primary-source recovery: Qiyuan Gu authored revised public Hexagon2611.01428v1 PDF actual complete 9 pages SHA3f37cff1b2df41ef1fe16aeefff95f5f3da00957cb307937264f54b94b147d34, expressly revised Zenodo source. Proposition2 exact five-uniform cyclic lower/upper, Lemma5 linear chain, Lemma6 linear constant, Thm1 blow-up, Cor7 exact r>=5 extension scaling. Exact rational finite weights n=2,3,5 reproduce stated lower expression, not global max. Original Er74 pp79\u201380 PDF SHA76cf5c84431f07ea1b3c33dc8d5fc396b83d6aff12817e00fc3082946b4b21f8 re-read; four-uniform source e68cb248... actual PROOF/FORMALIZATION and actual main_theorem at1884, not_isJump_three_thirtyseconds at2042, explicit all sufficiently large N. Catalogue current still unendorsed, preserve Zenodo formal archive access/replay and scientific proof/certification holds; bounded editorial manuscript staged DN, six sections math gate PASS. No GCL proof, source acceptance, original issue closure or duplicate work.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript d88e11575afa5525ae0db91032ae70fa1c036d06. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual author complete Gu Hexagon2611.01428v1 primary recovered, original 1974, Proposition 2, Lemmas 5/6, Theorem 1 and Corollary 7. Finite rational weight illustration not global max; four-uniform separate actual source; Zenodo archive not accessible, no independent replay or r3 inference.",
+    "negative_control": "Exact source identity and six sections verified; finite fixtures only for #878/#1075/#1162/#1163/#1172/#1177. Earlier source reviews and actual historical/modern materials reused. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "ce9624f3f202415a98d954dff95d251f",
+    "receipt_sha256": "1add3d6301f04006d28525454d8f396ef0f1df7444e8e6f9d9690a94551fdce8",
+    "scope": "Exact source identity and six sections verified; finite fixtures only for #878/#1075/#1162/#1163/#1172/#1177. Earlier source reviews and actual historical/modern materials reused. No theorem proof or full kernel replay."
+  }
+}
