@@ -645,3 +645,22 @@ class FastCurrentTests(unittest.TestCase):
                 delta=disagreements(y)-disagreements(x)
                 drift+=64*(x[i]-x[j])*(int(i[2]==0)-int(j[2]==0))/(1+F(A)**delta)
             self.assertEqual(drift,256*(F(1,1+A*A)-F(1,2)))
+    def test_sparse_walsh_multiplicity(self):
+        # All copies share some sites of this cross. Each nonconstant
+        # character still has bounded translation multiplicity.
+        from itertools import product
+        n=3
+        sites=list(product(range(n),repeat=2))
+        cross=[i for i in sites if 0 in i]
+        totals={}
+        energy=0
+        for a,b in sites:
+            for mask in range(1,1<<len(cross)):
+                key=frozenset(((x+a)%n,(y+b)%n)
+                              for j,(x,y) in enumerate(cross) if mask>>j&1)
+                totals.setdefault(key,[]).append((mask+2*a+b)%7-3)
+                energy+=totals[key][-1]**2
+        self.assertEqual(max(map(len,totals.values())),len(cross))
+        self.assertLessEqual(sum(sum(v)**2 for v in totals.values()),
+                             len(cross)*energy)
+        self.assertEqual(sum(map(len,totals.values())),9*31)

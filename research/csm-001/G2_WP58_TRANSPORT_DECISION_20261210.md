@@ -2847,3 +2847,65 @@ $$
 $$
 
 The four upper horizontal moves each break a neighboring pair, adding two disagreements. The four lower moves preserve disagreement count. All other moves preserve the wave. Thus Z is not an eigenvector at this volume for A greater than one, and strict injectivity gives positive residual variance at every positive lag there. The test enumerates these physical moves exactly and separately checks the halving identity with rational two-atom values. Neither check bounds the limiting variance away from zero.
+
+## 26. Uniform exclusion of nonlinear predictions on sparse observations
+
+Fix A at least 1024 and use the normalized complex wave of Section 25. For a deterministic set D of cells write $D^{+r}$ for its torus distance-r neighborhood in the maximum norm. Both layers may be observed. Put $r=\lceil 200\log_2 n\rceil$ and $\rho=|D^{+r}|/n^2$. We prove
+
+$$
+\boxed{\quad
+\sup_{t\ge0}\|\mathbb E_\pi[R_n(t)\mid X_D]\|_2
+\le C_A(\rho+n^{-6})^{1/6}.
+\quad}
+$$
+
+The constant is independent of the geometry and the complexity of the predictor. This concerns the predictive information in the observed bits alone. Adding the counts of all complementary blocks changes the question.
+
+### 26.1 Independent signs behind the unconditioned variance
+
+First take any complex g on D bounded by M. Let $g_a$ be its translate to $D+a$. Form the average H of these translates with unit phase factors chosen so that each term pairs with the wave-sector residual exactly as g does. The average phase is zero. We claim that in the unconditioned two-layer product law of Section 23.1,
+
+$$
+\mathbb E|H|^2\le C M^2(\rho+n^{-6})
+$$
+
+for sufficiently large n at fixed A. Indeed discard long contours at exponentially small probability by the short-gas estimates. Condition on each pair of orientations, including opposite ones. Translation invariance gives mean zero separately for H. Take two independent samples with the SAME fixed orientations. Twice the second moment is the expected squared difference of H on these samples.
+
+In each layer superpose the two short polymer families, retaining multiplicities. Join incompatible occurrences, including duplicate occurrences of the same polymer. Given the uncolored families, every connected component has two equiprobable color choices obtained by exchanging copies, independently across components. This follows because compatibility requires opposite colors on each conflict and the joint weight is unchanged. Identical duplicates can be distinguished by auxiliary fair labeling, with no effect on the spins. Treat the layers separately. At fixed geometry a difference of two copies of $g_a$ is a function of these signs with zero constant Walsh coefficient by global color exchange. It involves only components with some fill meeting $D+a$.
+
+Except with probability $O(n^{-6})$, each component's union of fills has diameter at most r. To see this, a violation connects two cells farther than r apart by a simple path of colored occurrences in one layer. Section 7.2 bounds the number of paths of total length L anchored at a given cell by $81\,512^L$, with separation at most $10L$ and inclusion probability at most $A^{-L}$. Sum over the two layers and all cells. The resulting bound is at most $162n^2\sum_{L\ge r/10}2^{-L}$. The diameter event depends only on uncolored geometry.
+
+On good geometry fix any nonempty Walsh index and select one of its components with nonempty fill, ignoring identically zero coefficients. Choose a cell in that fill. A translate contributing this coefficient must have that cell in $D^{+r}+a$. Thus at most $\rho n^2$ translates contribute, even for an index involving many components. With $b_{a,I}$ the coefficients of the phased differences, Cauchy-Schwarz and Parseval give
+
+$$
+\sum_{I\ne\varnothing}\left|n^{-2}\sum_a b_{a,I}\right|^2
+\le \rho n^{-2}\sum_{a,I}|b_{a,I}|^2\le4\rho M^2.
+$$
+
+Bad geometry costs at most four times the squared bound times its probability. This proves the claim. The multiplicity estimate avoids summing pairwise covariances of intersecting translated grids.
+
+### 26.2 Transfer without paying for the global count constraint
+
+The full average can see the entire torus. To apply Section 23.1, sample m independent uniform translations with replacement and average their phased terms to obtain B. For nonempty D of size at most $n^2/4$ take $m=\lfloor n^2/(2|D|)\rfloor$. Every realized union occupies at most half the cells, leaving at least a quarter of all cells in one checkerboard color. Conditional on the configuration the sampling mean is H and the variance is at most $M^2/m$. Jensen, regional transfer for each realized sample and the preceding estimate yield
+
+$$
+\mathbb E_\pi|H|^2
+\le\mathbb E_{\rm sample}\mathbb E_\pi|B|^2
+\le C_A(\mathbb E_{\mu_n\otimes\mu_n}|H|^2+M^2/m)
+\le C'_A M^2(\rho+n^{-6}).
+$$
+
+Empty observations give zero prediction and larger sets require only the trivial bound. Put $h=\mathbb E_\pi[R_n(t)\mid X_D]$ and take g to be h clipped radially at M. The fourth moment of h is uniformly bounded by conditional Jensen, Markov contraction and the WP57 fourth moment of Z. Hence
+
+$$
+\|h\|_2^2\le |\langle H,R_n(t)\rangle|+C_A/M^2
+\le C_A M\sqrt{\rho+n^{-6}}+C_A/M^2
+$$
+
+by equality of the phased pairings, the uniform ordinary norm bound on the residual and the clipped tail estimate. Choosing $M=(\rho+n^{-6})^{-1/6}$ proves the assertion.
+
+### 26.3 Where surviving information must reside
+
+In Section 25.3 the initial exterior term therefore disappears for grids with spacing b satisfying $\log n=o(b)$ and $b=o(n)$, since even including the leftover strips the neighborhood fraction is $O((r+1)/b+(b+r)/n)$. The same conclusion holds for arbitrary observations of $o(n^2/(\log n)^2)$ cells or a square of side $o(n)$. It holds for any nonlinear combination of all the observed bits together.
+
+For the fine grid justified by physical equilibration in Section 25.3 we can reveal first a coarser subgrid of its corridors, with spacing a multiple of the fine period between $\sqrt n$ and $\sqrt n$ plus one fine period (choose the fine period to grow more slowly than $\sqrt n$). Include the leftover strips. This first conditional projection now vanishes. Subsequent increments must include the omitted fine corridors as well as the counts. Equivalently one may reveal all fine counts immediately after the sparse subgrid and measure the extra information of the remaining corridors last. Neither of these last two nonnegative contributions is bounded by the sparse theorem. The energy estimate for fixed blocks does not justify equilibration for the wider spacing above. Thus an unrestricted collective residual and finite-rate memory remain open.
