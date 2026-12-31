@@ -1,0 +1,134 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1038-A",
+  "problem_id": 1038,
+  "parent_cohort_issue": 3222,
+  "source_audit_issue": 2309,
+  "claim_sha": "7dcb7309a45d00f58485c9cb33e06ba8f8e08d3a",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "3090930418f209dd8b36bd777ae4b18baee3fdb8b72171ca1ac9758572dac8c9",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6856100068,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2309#issuecomment-6856100068",
+      "sha256": "5ba20460db6341a2d7a496af1dceaf88515bedc2331fb1031ff3e53ee887520a"
+    },
+    {
+      "id": 7265393207,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2309#issuecomment-7265393207",
+      "sha256": "1d9bee840d5436c909978fb6edfeaf3f8fe625c1c7c64351b54be56b6d8d7b80"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1038,
+    "blob": "5bff5c9a7914080312baf0e5469d62e68b49fedf",
+    "path": "governance/erdos_compendium/editorial/1038.md",
+    "norm": "9463e082cff030bac51d64ff586d6ceb749d78019e8d3cc4a435cf07cc653da0",
+    "maths": 18,
+    "stage": "8598cb799d43bf7635aa5c079644455bad1938b9",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": {
+    "comment_id": 7265393207,
+    "disposition": "PRESERVED_NOT_CLEARED"
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody; preserve independent source integrity and scoped editorial decision.",
+  "literature_status_current": "SOURCE_CONFLICT__EXACT_INFIMUM_CLAIMS_VS_REGISTERED_LOWER_BOUND__SOURCE_INTEGRITY_HOLD",
+  "source_files": {
+    "EHP58.pdf": {
+      "file": "EHP58.pdf",
+      "sha256": "5d20ad770563e425ac3343e31581859a24facabf744f10489b8f8d201b0ec12a",
+      "bytes": 4304732
+    },
+    "1038-catalogue.html": {
+      "file": "1038-catalogue.html",
+      "sha256": "94a4fb39a669b2cfe2e42710fc2afa52078fbe777c42cd26d6a3d2c485fe0a14",
+      "bytes": 28986
+    },
+    "1038-claims.html": {
+      "file": "1038-claims.html",
+      "sha256": "412ef04dae84ecc516ff00290da63fb67485e1a187022fb3c66435283eaaee61",
+      "bytes": 43831
+    },
+    "1038-Tao.pdf": {
+      "file": "1038-Tao.pdf",
+      "sha256": "d1d85097c0b7f2332147967ae6b207147f66d9dd8c4e155e2f5a254cb052e493",
+      "bytes": 340196
+    },
+    "1038-Wang.pdf": {
+      "file": "1038-Wang.pdf",
+      "sha256": "3a7e857b12e59f24af17f36a30030b0ad6368c2d59955ef58e643400917565ad",
+      "bytes": 488289
+    },
+    "1038-Budala.pdf": {
+      "file": "1038-Budala.pdf",
+      "sha256": "f365cc7c9472114975c731279aecaac9ccc1a17e2e16066adbc12e672f21dc45",
+      "bytes": 180225
+    },
+    "1038-FC.lean": {
+      "file": "1038-FC.lean",
+      "sha256": "b61973658e987d463166ee415636e47bebe0f7435bf412c39b95579413fa8cdb",
+      "bytes": 10881
+    },
+    "1038-registry.json": {
+      "file": "1038-registry.json",
+      "sha256": "0b829ccd892d2b36965afd866b93e18a1022431a4a8443c089161787457fba2e",
+      "bytes": 14798
+    },
+    "1038-challenge.lean": {
+      "file": "1038-challenge.lean",
+      "sha256": "4b3c27611cd1631cd1c20008ea2c114ce7b853fe570d0031425dddd04c587f6b",
+      "bytes": 3036
+    },
+    "1038-solution.lean": {
+      "file": "1038-solution.lean",
+      "sha256": "9a0b048e7d41e4817a62477e6317964cd61b592c3a58a3db295bd70b5e96b0e7",
+      "bytes": 918
+    },
+    "1038-mechanical.json": {
+      "file": "1038-mechanical.json",
+      "sha256": "b71816e06c2ede07025c0417fc2201c300b2a79373d94ac1e505a95a8619e877",
+      "bytes": 57856
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "5b8c98a48552388a762d40c5bed2e559bda267a2c2f5c95745b4c324f2375407",
+      "bytes": 1456
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "23a1b557438f422f23e999e21dff42436e7952c97c0e7310e0a836f680dd61a6",
+      "bytes": 313
+    }
+  },
+  "source_lock": {
+    "original": "EHP58 pp131\u2013132 Problem1/Theorem3 real length all degrees, endpoint roots; separate complex-plane problem not conflated. Tao25 Thm2.1 and Cor2.1 direct primary upper 2sqrt2, degree factor omitted in printed identity; sign unchanged when corrected.",
+    "current": "Current catalogue Dec15 2026 exact inf claims, FC384a0d0e79b08027ae992a3feda8fa75c794806a inf open; registered 229/125 lower and elementary quadratic lemma. Constant polynomial included for sup has length zero, no change.",
+    "new_claim": "Wang pinned b43def81f902a087cc0f27cd8a270986a84aa0f5 Theorem1.1/8.1 and Budala d588cc9bec935050c4a13d6d7bad0d9be7735384 TargetThm1.1/7.1 propose 1.8344304757626617..., nonattainment, certificates; Darvas\u2013Peng\u2013Tao separate author claim listed only, not full source reviewed. PALOMAR-2026-12-05-000054 v1 source fb1f119ce74c07bad1dde60e0c8e6b2dcbcfa985 actual Challenge/Solution hashes match; native47513737591 profile/verify success artifact15931212793 actual report b71816e06c2ede07025c0417fc2201c300b2a79373d94ac1e505a95a8619e877 pass/complete, no errors; Lean and nanoda comparator accepted and con-ron separate accepted. Exact lower 229/125 rather than claimed infimum. No independent GCL replay."
+  },
+  "semantic_comparison": {
+    "original": "EHP58 pp131\u2013132 Problem1/Theorem3 real length all degrees, endpoint roots; separate complex-plane problem not conflated. Tao25 Thm2.1 and Cor2.1 direct primary upper 2sqrt2, degree factor omitted in printed identity; sign unchanged when corrected.",
+    "current": "Current catalogue Dec15 2026 exact inf claims, FC384a0d0e79b08027ae992a3feda8fa75c794806a inf open; registered 229/125 lower and elementary quadratic lemma. Constant polynomial included for sup has length zero, no change.",
+    "new_claim": "Wang pinned b43def81f902a087cc0f27cd8a270986a84aa0f5 Theorem1.1/8.1 and Budala d588cc9bec935050c4a13d6d7bad0d9be7735384 TargetThm1.1/7.1 propose 1.8344304757626617..., nonattainment, certificates; Darvas\u2013Peng\u2013Tao separate author claim listed only, not full source reviewed. PALOMAR-2026-12-05-000054 v1 source fb1f119ce74c07bad1dde60e0c8e6b2dcbcfa985 actual Challenge/Solution hashes match; native47513737591 profile/verify success artifact15931212793 actual report b71816e06c2ede07025c0417fc2201c300b2a79373d94ac1e505a95a8619e877 pass/complete, no errors; Lean and nanoda comparator accepted and con-ron separate accepted. Exact lower 229/125 rather than claimed infimum. No independent GCL replay.",
+    "negative_control": "1701 rational quadratic controls strict endpoint equality and exact bound ordering. Not validation of global infimum or interval certificates."
+  },
+  "finite_fixture": {
+    "control_capture": "712bf5e6228a48b6a2bfc9267c70cc47",
+    "receipt_sha256": "594f7540d9da16cc6e5c5d194ee7a6e21aad28c20f13c1de9c34acfdc1b4ae18",
+    "scope": "1701 rational quadratic controls strict endpoint equality and exact bound ordering. Not validation of global infimum or interval certificates."
+  }
+}
