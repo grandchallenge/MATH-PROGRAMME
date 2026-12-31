@@ -1,0 +1,96 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0998-A",
+  "problem_id": 998,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2269,
+  "claim_sha": "bd845cac16c75741032de662ee6540088ca7ae31",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "df7c1d911e59c00b696df5811cf86426fa295fa7cb66151e18322e88530b7a26",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6908275334,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2269#issuecomment-6908275334",
+      "sha256": "413fcdf9b921635977942b9e4cc8843b39495549950043512fe77636bbfd7bed"
+    },
+    {
+      "id": 6908280648,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2269#issuecomment-6908280648",
+      "sha256": "bfdd1e3450c0f9918eb8c54f24cf6f587ecb8cd5946fc6097ac1dd15ef30879c"
+    },
+    {
+      "id": 8191499077,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2269#issuecomment-8191499077",
+      "sha256": "7e52acca307688a9d39badc556135eb19f5453817daf97146410c2728fd3a7ca"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 998,
+    "blob": "fd9c6744915dd95cad1c4e70470c046553535fab",
+    "path": "governance/erdos_compendium/editorial/0998.md",
+    "norm": "6c659765c40ceed97e18a07376d98231765f7b3dfb30050792ebcce6653292d1",
+    "maths": 18,
+    "stage": "dbc488658fce22b1384d494ce2023de7cb2261c7",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0998-Kesten.pdf": {
+      "file": "0998-Kesten.pdf",
+      "sha256": "a0e9c9103327ac68c5ffbeb6631736594a40bedd46c96675b21c8490fd1870c9",
+      "bytes": 3476268
+    },
+    "0998-catalogue.html": {
+      "file": "0998-catalogue.html",
+      "sha256": "88a5d6231caecabdec418643b44be5fec9fe4b0c46a833904ba96cb9e2eacb8d",
+      "bytes": 28290
+    },
+    "0998-original.pdf": {
+      "file": "0998-original.pdf",
+      "sha256": "31727bb7ef68a536ee7fc68ef3a793e8b6a78f66af6f6fc5aab9c733731e78cd",
+      "bytes": 1568391
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "9bd5ef3dda3b7c305ecc0137646cc523c9512e579543f5a1d03dfd159b4e5490",
+      "bytes": 2315
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "3f53bd534628474378ace06bee213c3e0f422961c20132adf5447e0821941c51",
+      "bytes": 499
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2269#issuecomment-8191499077 reused in full. Original issue 2269 remains open. No independent specialist or certification claim.",
+    "current": "2026-12-29 MATERIAL SOURCE-STATUS CORRECTION \u2014 #998. The original Erd\u0151s 1964 pp.61\u201362 PDF SHA256 31727bb7ef68a536ee7fc68ef3a793e8b6a78f66af6f6fc5aab9c733731e78cd explicitly states both endpoints individually on the orbit; maintained #998 live Dec29 still displays that literal endpoint claim and says Kesten proves it. Actual publisher Kesten scan https://www.impan.pl/shop/en/publication/transaction/download/product/96036 SHA256 a0e9c9103327ac68c5ffbeb6631736594a40bedd46c96675b21c8490fd1870c9, page image PDF1 right-hand printed p.193, Thm4 and eq(1.2) explicitly: 0\u2264a<b\u22641,b\u2212a<1, bounded R(M,\u03be,a,b) iff b\u2212a={j\u03be} for some integer j. It does NOT imply each endpoint lies on the orbit. Explicit nondegenerate refutation, stronger than the prior full-circle endpoint warning: let \u03b1=\u221a2\u22121, u=1/4, v=u+\u03b1\u2208(0,1). Neither endpoint is an orbit point (u rational noninteger, if v={\u2113\u03b1} then u\u2261(\u2113\u22121)\u03b1 mod1 impossible). For x_m={m\u03b1}, let t_m={m\u03b1\u2212u}; 1_[u,v)(x_m)\u2212\u03b1=t_(m\u22121)\u2212t_m. Thus D_N={\u2212u}\u2212{N\u03b1\u2212u}, bounded by 1 for EVERY N. No endpoint is visited, so strict vs half-open irrelevant. This is a complete directly checked elementary counterexample to the literal original conjecture; Kesten proves the corrected LENGTH criterion, not the original endpoint criterion. New Dec27 aiXiv:2612.12231 claim likewise concerns length, not literal endpoints; no need to dispatch a duplicate conjecture. HOLD old PROVED/endpoint source attribution and source-status admission pending protected semantic correction; never silently call Kesten an affirmative proof of the literal question. No claim of GCL independent necessity proof or certification. The source discrepancy is resolved at mathematical-expression level.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript fd9c6744915dd95cad1c4e70470c046553535fab. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Original 1964 pp61-62 exact and Kesten actual scan p193 Theorem4 length criterion, no individual endpoint necessity. Explicit alpha=sqrt2-1, u=1/4, v=u+alpha gives neither endpoint on orbit while exact indicator identity telescopes and bounded discrepancy. Numerical illustration separate from proof; no claim independent necessity proof. Catalogue still incorrectly calls literal endpoint assertion true."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2269#issuecomment-8191499077 reused in full. Original issue 2269 remains open. No independent specialist or certification claim.",
+    "current": "2026-12-29 MATERIAL SOURCE-STATUS CORRECTION \u2014 #998. The original Erd\u0151s 1964 pp.61\u201362 PDF SHA256 31727bb7ef68a536ee7fc68ef3a793e8b6a78f66af6f6fc5aab9c733731e78cd explicitly states both endpoints individually on the orbit; maintained #998 live Dec29 still displays that literal endpoint claim and says Kesten proves it. Actual publisher Kesten scan https://www.impan.pl/shop/en/publication/transaction/download/product/96036 SHA256 a0e9c9103327ac68c5ffbeb6631736594a40bedd46c96675b21c8490fd1870c9, page image PDF1 right-hand printed p.193, Thm4 and eq(1.2) explicitly: 0\u2264a<b\u22641,b\u2212a<1, bounded R(M,\u03be,a,b) iff b\u2212a={j\u03be} for some integer j. It does NOT imply each endpoint lies on the orbit. Explicit nondegenerate refutation, stronger than the prior full-circle endpoint warning: let \u03b1=\u221a2\u22121, u=1/4, v=u+\u03b1\u2208(0,1). Neither endpoint is an orbit point (u rational noninteger, if v={\u2113\u03b1} then u\u2261(\u2113\u22121)\u03b1 mod1 impossible). For x_m={m\u03b1}, let t_m={m\u03b1\u2212u}; 1_[u,v)(x_m)\u2212\u03b1=t_(m\u22121)\u2212t_m. Thus D_N={\u2212u}\u2212{N\u03b1\u2212u}, bounded by 1 for EVERY N. No endpoint is visited, so strict vs half-open irrelevant. This is a complete directly checked elementary counterexample to the literal original conjecture; Kesten proves the corrected LENGTH criterion, not the original endpoint criterion. New Dec27 aiXiv:2612.12231 claim likewise concerns length, not literal endpoints; no need to dispatch a duplicate conjecture. HOLD old PROVED/endpoint source attribution and source-status admission pending protected semantic correction; never silently call Kesten an affirmative proof of the literal question. No claim of GCL independent necessity proof or certification. The source discrepancy is resolved at mathematical-expression level.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript fd9c6744915dd95cad1c4e70470c046553535fab. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Original 1964 pp61-62 exact and Kesten actual scan p193 Theorem4 length criterion, no individual endpoint necessity. Explicit alpha=sqrt2-1, u=1/4, v=u+alpha gives neither endpoint on orbit while exact indicator identity telescopes and bounded discrepancy. Numerical illustration separate from proof; no claim independent necessity proof. Catalogue still incorrectly calls literal endpoint assertion true.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "7449679a4094453fb9366022e9ae289d",
+    "receipt_sha256": "3e52efc350301e729da3b4c43184f83294b6bf02baeda8d45cf277ad7c75da13",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

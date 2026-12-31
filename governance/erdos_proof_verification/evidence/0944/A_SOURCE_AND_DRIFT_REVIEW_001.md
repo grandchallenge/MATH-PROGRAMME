@@ -1,0 +1,11 @@
+# Erdős 944: bounded source reconciliation
+
+**Original.** Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2215#issuecomment-8186354840 reused in full. Original issue 2215 remains open. No independent specialist or certification claim.
+
+**Current source-critical record.** Source-status hold #944 original return6981618200. Actual Kruer–Kohlmeyer Hexagon2611.00772v1 paper (dated Sep10 research manuscript), Theorem1.1 finite 4-vertex-critical graph for every positive r, retains chromatic number4 after deletion of ≤r edges; Cor1.2 extends all k≥4 using Skottová–Steiner; no practical order bound and not exact all-order quantitative result. Actual Palomar PALOMAR-2026-12-09-000057-v1 registry JSON SHA256 f9483b3af445fe002a74e0bd52d9772a85d63061ccef8bbe7c38c748416f94b9 source miraleung/formal-conjectures-proofs1c0bc1e398939d7f6bb512efbb0c844a60a33041 project erdos-944, external run48153962554. FC0aa5d58... solved main, but catalogue OPEN(Lean) Dec18 and additional unendorsed claims. Actual paper statement matches old missing k4 case, not quantitative f_k(n) all orders. No local kernel validation, hold source status before publishing stale draft.
+
+**New source readback.** Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript f65e53470a243721f5d784d65d53949b79730eee. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Recovered original 1989 p113, both existence and prescribed-order quantitative problem; actual Kruer-Kohlmeyer Theorem1.1 finite graph k=4 for each r, Corollary1.2 extends k>=5. Pinned Challenge/Solution splits k=4 vs k>=5. No assertion existence implies quantitative all-order limit.
+
+**Scope controls.** Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay.
+
+**Disposition.** Scientific and source-status holds are preserved. No source acceptance, GCL certification or publication.
