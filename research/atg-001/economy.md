@@ -53,9 +53,9 @@ Now $d_{ij}=0$ forces zero direct capacity. The terminal degrees sum to six. Tak
 
 For any pair in the first triple, adding $P$ to the pair cannot improve the pair cost two. Thus twice the capacity from that pair to $P$ is at most $D_P+B$. Summing over its three pairs gives $4x\le3(D_P+B)$. Likewise $4y\le3(D_Q+B)$. Since $D_P+D_Q=6$, the triple cost satisfies
 
-$
+$$
 1=6-x-y+B\ge 3/2-B/2.
-$
+$$
 
 Hence $B\ge1$. At least seven units are required, and the displayed two-center graph attains seven. The hidden link is forced in the reduced graph even without minimizing total capacity. In this example the triple observation detects a resource invisible to all singleton and pair measurements.
 
