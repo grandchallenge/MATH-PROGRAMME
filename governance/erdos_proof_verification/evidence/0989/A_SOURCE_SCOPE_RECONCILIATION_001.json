@@ -1,0 +1,114 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0989-A",
+  "problem_id": 989,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2260,
+  "claim_sha": "bdc0a8cc376fbd9c2842fa7ed520d4e7436b5b12",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "51ae7734c4b8e7e10adf9ae99b9dd51e7fdb259df0aa5608ed893d656bd1ca8c",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6923951556,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2260#issuecomment-6923951556",
+      "sha256": "252fe87d79c92b0b4912f5648643915d31ab56cd333f13d361c1ba2ecb6e293e"
+    },
+    {
+      "id": 6923977289,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2260#issuecomment-6923977289",
+      "sha256": "9af24b6bb28fbf3684af042fe6f83a0b600c8f1b1431df1aeccdd8622e71f075"
+    },
+    {
+      "id": 8190589799,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2260#issuecomment-8190589799",
+      "sha256": "31e8d9e629b4c2572ba21dc5a0a0ae29415379b4ac4d7fa7d8de0a3eded65095"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 989,
+    "blob": "6c4ff63a1dc9be8525d26adb56d5f8c14e461fcb",
+    "path": "governance/erdos_compendium/editorial/0989.md",
+    "norm": "34ba715e489f93a51eed28bc44196cb23772bbe633437d7e28b1f26a77be2732",
+    "maths": 14,
+    "stage": "e7f8f515eabca06a7006fd83e93861d5fe83c915",
+    "batch": "DH",
+    "cohort": 3221,
+    "cohort_key": "0901-1000",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0989-registry.json": {
+      "file": "0989-registry.json",
+      "sha256": "1a21514fba14cbc46be40a4f648bc26af68d2d43bcd78f51ba6ad253633b1487",
+      "bytes": 14786
+    },
+    "0989-Challenge.lean": {
+      "file": "0989-Challenge.lean",
+      "sha256": "cc760e9a996ea521c45b2487854a2018d0ca84e24d317a8a6eaa9b7bd9fba2c5",
+      "bytes": 10155
+    },
+    "0989-original.pdf": {
+      "file": "0989-original.pdf",
+      "sha256": "31727bb7ef68a536ee7fc68ef3a793e8b6a78f66af6f6fc5aab9c733731e78cd",
+      "bytes": 1568391
+    },
+    "0989-FC.lean": {
+      "file": "0989-FC.lean",
+      "sha256": "f3d3afebc436737f8d8d44f4ccca82dcc3be6134feb11f5e455119b3011d225f",
+      "bytes": 3741
+    },
+    "0989-Solution.lean": {
+      "file": "0989-Solution.lean",
+      "sha256": "1e3416d13cd441d5509e33c0fa56592bb70d37bf4eaf63c31920d3d1e25d45fc",
+      "bytes": 8604
+    },
+    "0989-catalogue.html": {
+      "file": "0989-catalogue.html",
+      "sha256": "2a2d62e8d208643233ab956d8ca1483cea2cd3b720da7b1489a2dd5ef857f855",
+      "bytes": 28111
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "c3feb5f0eaff4eac7ec2ef0b521ddcc75e5eba66dc199dabdb6d314b727147a3",
+      "bytes": 877
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "a8f1d5cec48f5215acb40c692cd293976a98cfb6b6f156a33922ba710255cf59",
+      "bytes": 890
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2260#issuecomment-8190589799 reused in full. Original issue 2260 remains open. No independent specialist or certification claim.",
+    "current": "SOURCE SCOPE HOLD / #989 \u2014 29 Dec 2026. Original return6923951556/crit6923977289 retained. Actual Er1964-24 SHA31727bb7ef68a536ee7fc68ef3a793e8b6a78f66af6f6fc5aab9c733731e78cd p54 defines positive-excess over circles of radius r and asks growth of f(r)/running maximum; modern catalogue uses absolute error. Actual Beck Acta159(1987) primary theorem-text https://projecteuclid.org/journals/acta-mathematica/volume-159/issue-none/Irregularities-of-distribution-I/10.1007/BF02392553.pdf pp3\u20134 Thm2A arbitrary infinite discrete S, compact convex A inradius\u22651, EXISTS translation/rotation and contraction alpha\u2208(0,1], count discrepancy >c\u00b7sqrt(surface area of original A). For discs radius R this is lower for sup_{0<r\u2264R} f_S(r)\u2265c sqrt R, not a fixed-every-radius f_S(R) estimate. P5\u20136 periodic extension of random cell arrangement gives existence of one S_R for each fixed original A (hence each R), with running radius upper O(sqrt(R log R)); this does not on its own show one universal S for all R. Modern web parity wording conflates these quantifiers. Actual PDF page text read via web; direct raw download returned HTML, no byte digest claimed. Original one-sided question distinct (no sphere complement argument in plane); absolute unboundedness follows, precise growth scope requires editorial source disambiguation. Hold until exact remaining primary theorem/variant and provider concordance, no duplicate assignment or mathematical certification.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 6c4ff63a1dc9be8525d26adb56d5f8c14e461fcb. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Original 1964 one-sided formulation; actual Beck publisher text pp3\u20136 read, publisher PDF download timed out (no PDF digest claimed for Beck). Current formal corrected variants differentiate running-radius lower and per-scale upper. Registered Wildberger/Sood exact pinned Challenge/Solution declares GLOBAL single-set upper; no GCL replay or proof promotion."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2260#issuecomment-8190589799 reused in full. Original issue 2260 remains open. No independent specialist or certification claim.",
+    "current": "SOURCE SCOPE HOLD / #989 \u2014 29 Dec 2026. Original return6923951556/crit6923977289 retained. Actual Er1964-24 SHA31727bb7ef68a536ee7fc68ef3a793e8b6a78f66af6f6fc5aab9c733731e78cd p54 defines positive-excess over circles of radius r and asks growth of f(r)/running maximum; modern catalogue uses absolute error. Actual Beck Acta159(1987) primary theorem-text https://projecteuclid.org/journals/acta-mathematica/volume-159/issue-none/Irregularities-of-distribution-I/10.1007/BF02392553.pdf pp3\u20134 Thm2A arbitrary infinite discrete S, compact convex A inradius\u22651, EXISTS translation/rotation and contraction alpha\u2208(0,1], count discrepancy >c\u00b7sqrt(surface area of original A). For discs radius R this is lower for sup_{0<r\u2264R} f_S(r)\u2265c sqrt R, not a fixed-every-radius f_S(R) estimate. P5\u20136 periodic extension of random cell arrangement gives existence of one S_R for each fixed original A (hence each R), with running radius upper O(sqrt(R log R)); this does not on its own show one universal S for all R. Modern web parity wording conflates these quantifiers. Actual PDF page text read via web; direct raw download returned HTML, no byte digest claimed. Original one-sided question distinct (no sphere complement argument in plane); absolute unboundedness follows, precise growth scope requires editorial source disambiguation. Hold until exact remaining primary theorem/variant and provider concordance, no duplicate assignment or mathematical certification.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 6c4ff63a1dc9be8525d26adb56d5f8c14e461fcb. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Original 1964 one-sided formulation; actual Beck publisher text pp3\u20136 read, publisher PDF download timed out (no PDF digest claimed for Beck). Current formal corrected variants differentiate running-radius lower and per-scale upper. Registered Wildberger/Sood exact pinned Challenge/Solution declares GLOBAL single-set upper; no GCL replay or proof promotion.",
+    "negative_control": "Exact source identity and six sections verified; weighted finite inclusion-exclusion illustration for #856 only; prior bounded source audits reused rather than repeated. Preflight capture binds exact stage to actual native source. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "2841d6edb813423fb141646ef7c3b28a",
+    "receipt_sha256": "34b21cdeb933d8bfc36f5aa6a22009f42406a44f102a9ec5336a937a7a2a1862",
+    "scope": "Exact source identity and six sections verified; weighted finite inclusion-exclusion illustration for #856 only; prior bounded source audits reused rather than repeated. Preflight capture binds exact stage to actual native source. No theorem proof or full kernel replay."
+  }
+}

@@ -1,0 +1,11 @@
+# Erdős 856: bounded source reconciliation
+
+**Original.** Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2127#issuecomment-8209754991 reused in full. Original issue 2127 remains open. No independent specialist or certification claim.
+
+**Current source-critical record.** Source-status HOLD retained, superseding publication readiness in 8208167032. The manuscript provides independently useful September/October exponent and December finite-threshold exposition, but prior #2127/8181777833 records the separate unendorsed Henriksson Dec8 v1.1 inclusion-exclusion weighted-degree comparability claim (pinned 47a81628bd5b3e09309c3fa13199d28c908edf21). The current catalogue still OPEN and records one proof claim. That exact primary claim is not addressed in this staged manuscript. Exclude #856 from T/U source publication or admission until the precise source-scope/status is reconciled by existing protected review. No duplicate assignment or mathematical status promotion.
+
+**New source readback.** Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript ed4f685a70639253ec137c5a0f41b294996605aa. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. The actual December 8 Henriksson v1.1 manuscript was read, including Theorems 1 and 2 weighted binary-vector inclusion-exclusion/comparability, not a numerical exponent; relative error and GRH conditions are distinct. Original complete 1970 article p127 and primary Tang-Zhang, LYZ, BHL and Perez recovered. Four-vector exact weighted inclusion-exclusion check is illustrative only. Corrects prior missing-source hold without asserting endorsement or proof.
+
+**Scope controls.** Exact source identity and six sections verified; weighted finite inclusion-exclusion illustration for #856 only; prior bounded source audits reused rather than repeated. Preflight capture binds exact stage to actual native source. No theorem proof or full kernel replay.
+
+**Disposition.** Scientific and source-status holds are preserved. No source acceptance, GCL certification or publication.
