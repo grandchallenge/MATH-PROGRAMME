@@ -1,0 +1,334 @@
+{
+  "authority": {
+    "human_steward": {
+      "actor": null,
+      "comment_id": null,
+      "commit_sha": null,
+      "disposition": null,
+      "required": false,
+      "state": "UNKNOWN"
+    },
+    "independent_review": {
+      "actor": null,
+      "commit_sha": null,
+      "required": false,
+      "review_id": null,
+      "state": "NOT_REQUIRED"
+    }
+  },
+  "blockers": [],
+  "checks": [
+    {
+      "conclusion": "success",
+      "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+      "name": "formal-validation / formal-validation",
+      "required": true,
+      "run_id": 163740791862,
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+      "name": "policy / policy",
+      "required": true,
+      "run_id": 163740657870,
+      "status": "completed"
+    },
+    {
+      "conclusion": null,
+      "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+      "name": "routing-enforcement",
+      "required": true,
+      "run_id": null,
+      "status": "queued"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+      "name": "security / action-policy",
+      "required": true,
+      "run_id": 163740657803,
+      "status": "completed"
+    },
+    {
+      "conclusion": null,
+      "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+      "name": "validate-json",
+      "required": true,
+      "run_id": null,
+      "status": "queued"
+    }
+  ],
+  "derived": {
+    "freshness": "CURRENT",
+    "operative_state": "CHECKS_PENDING",
+    "reasons": [
+      "2 required check(s) are not complete"
+    ]
+  },
+  "history": [
+    {
+      "at": "2026-12-31T02:59:16Z",
+      "event": "PR_CREATED",
+      "outcome": "RETAINED"
+    },
+    {
+      "at": "2026-12-31T03:00:16Z",
+      "event": "PR_UPDATED",
+      "outcome": "RETAINED"
+    }
+  ],
+  "identity": {
+    "current_head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+    "exact_head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+    "pr_number": 4689,
+    "repository": "grandchallenge/MATH-PROGRAMME",
+    "title": "Erd\u0151s Phase A: triangle, spanning cube and degree sequence source interfaces"
+  },
+  "integration": {
+    "merge_commit_sha": "1cf9433dd395bdf2845f3be8d628152664aeaa3a",
+    "merge_state": "OPEN",
+    "protected_readback": {
+      "main_sha": null,
+      "required": true,
+      "state": "PENDING"
+    }
+  },
+  "modules": {
+    "phase1": {
+      "changed_file_count": 14,
+      "collector_limitations": [],
+      "config_version": "1.0.0",
+      "issue": 462,
+      "observed_check_runs": [
+        {
+          "check_run_id": 163740651689,
+          "conclusion": "success",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "Analyze (actions)",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740651376,
+          "conclusion": "success",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "Analyze (c-cpp)",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740651705,
+          "conclusion": "success",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "Analyze (javascript-typescript)",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740651729,
+          "conclusion": null,
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "Analyze (python)",
+          "status": "in_progress"
+        },
+        {
+          "check_run_id": 163740655318,
+          "conclusion": "success",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "Classify material formal closure",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740657508,
+          "conclusion": "success",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "Classify optional synthetic-pilot impact",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740655724,
+          "conclusion": "success",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "Classify policy impact",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740942851,
+          "conclusion": "neutral",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "CodeQL",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740655767,
+          "conclusion": "success",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "Evaluate protected maintenance triggers",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740772718,
+          "conclusion": "skipped",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "GCL ASSURE PR synthetic dossier",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740772445,
+          "conclusion": "skipped",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "GCL DISCLOSE PR synthetic release gate",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740658296,
+          "conclusion": "skipped",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "GH-OS merge-group admission controller",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740656039,
+          "conclusion": "success",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "GH-OS pre-queue effective candidate controller",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740658148,
+          "conclusion": "skipped",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "GH-OS protected-base revalidation dispatcher",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740655769,
+          "conclusion": "success",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "Observe material closure (no admission authority)",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740789085,
+          "conclusion": null,
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "Policy shard / contracts",
+          "status": "in_progress"
+        },
+        {
+          "check_run_id": 163740789027,
+          "conclusion": "success",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "Policy shard / core",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740789052,
+          "conclusion": null,
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "Policy shard / docs",
+          "status": "in_progress"
+        },
+        {
+          "check_run_id": 163740791069,
+          "conclusion": "skipped",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "Queue class cutover positive and hostile tests",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740657909,
+          "conclusion": "skipped",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "admit",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740655574,
+          "conclusion": "success",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "advisory-report",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740761585,
+          "conclusion": "success",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "formal-validation",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740791862,
+          "conclusion": "success",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "formal-validation / formal-validation",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740762677,
+          "conclusion": "skipped",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "matrix.lane",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740657870,
+          "conclusion": "success",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "policy / policy",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740716551,
+          "conclusion": "skipped",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "qualify",
+          "status": "completed"
+        },
+        {
+          "check_run_id": 163740657803,
+          "conclusion": "success",
+          "head_sha": "de53021a130f997ca213c6970109b6304b7cf87e",
+          "name": "security / action-policy",
+          "status": "completed"
+        }
+      ],
+      "observed_human_steward_markers": [],
+      "observed_non_author_reviews": [],
+      "operation": "PRVSR-PHASE1-IMPLEMENTATION-001",
+      "required_status_contexts": [
+        "formal-validation / formal-validation",
+        "policy / policy",
+        "routing-enforcement",
+        "security / action-policy",
+        "validate-json"
+      ],
+      "ruleset_source_available": true
+    }
+  },
+  "nonclaims": [
+    "PRVSR is advisory and derived; authoritative GitHub/governance records remain controlling.",
+    "Report absence, staleness, generation failure, render failure, or archive failure is not a merge blocker.",
+    "No cross-repository propagation authority is created.",
+    "No claim is made that reviewer speed or factual accuracy improves.",
+    "Machine collection does not infer missing human, mathematical, source-admission, or certification authority."
+  ],
+  "provenance": {
+    "generator_version": "0.1.0-pilot",
+    "observed_at": "2026-12-31T03:00:31Z",
+    "schema_version": "1.0.0",
+    "source_snapshot_sha256": "3cf6b97046ab763230c2948ea281d591d25a693f21bb2013fe67cc0b698f5da9"
+  },
+  "report_id": "PRVSR-LIVE-PR4689-de53021a130f-20261231030031",
+  "significance": {
+    "manual_override": {
+      "authority": null,
+      "enabled": false,
+      "reason": null
+    },
+    "profile_version": "1.0.0",
+    "significant": true,
+    "triggers": [
+      "governance_or_control_plane",
+      "source_or_claim_classification"
+    ]
+  }
+}
