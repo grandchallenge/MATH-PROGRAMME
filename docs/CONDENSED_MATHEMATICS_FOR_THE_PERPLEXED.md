@@ -338,6 +338,19 @@ A finite integer linear combination of point masses cannot give this functional:
 
 This example distinguishes two notions that are easily confused. The free group on the underlying set consists of finite formal sums. The inverse-limit measure group permits coherent infinite data. It does not assign a countably additive integer mass to arbitrary subsets or require an infinite sum of ones to converge. It pairs with locally constant functions, and each such pairing is finite.
 
+#### Try it yourself
+
+Start with the weights above. **Split the tail twice.** Each split reveals one more point. Before you rejoin it, predict which weight the tail will recover. The bars measure the negative and positive contributions on the same scale. Their combined length gives the cost, the sum of the absolute cell weights.
+
+<cm-partition>On paper, replace the tail of weight −3 by two cells of weights 1 and −4. Then compare the costs of the pairs (1, 1) and (3, −1) before and after merging them.</cm-partition>
+<script defer src="../assets/cm/partitions.js"></script>
+
+**What can a single observation tell us?** Merge the first two points and try all three choices. The selector tells you which weights you put in. Could someone who sees only the cells work it out? Separate the pair and observe just the weight at $1$.
+
+Changing the pair changes the measure. Splitting the tail keeps the chosen measure fixed. In symbols, replacing $(1,1)$ by $(1+t,1-t)$ adds $t(f(1)-f(1/2))$ to $\mu(f)$. A function constant on the merged cell makes this extra term vanish. The indicator of $\{1\}$ recovers $t$ by subtracting the original answer $1$ from the new answer.
+
+The controls stop at six isolated points. The rule continues for every $N$. For the original measure each split raises the cost by two and leaves the total at zero.
+
 ### Why the universal extension property matters
 
 Write $F_S=\mathbb Z[S]$ and $G_S=\mathbb Z[S]^\square$, with canonical map $\eta_S:F_S\to G_S$. The free condensed construction means a map from $S$ to the underlying condensed set of $A$ corresponds to a unique homomorphism $F_S\to A$. Solidity says that the comparison
