@@ -1,0 +1,116 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0886-A",
+  "problem_id": 886,
+  "parent_cohort_issue": 3220,
+  "source_audit_issue": 2157,
+  "claim_sha": "f194c3058c0a923627f18379e90e324d28e12c93",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "99522c37cb0cbac89de53ae4fa7fddb8ec4d220d8f4dc4b4953c39cc2e7fe40a",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6180758727,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2157#issuecomment-6180758727",
+      "sha256": "8efa2b27d94c3df07c45e375552eba054c790e7520e423c2484dd12c1bfceab8"
+    },
+    {
+      "id": 8183341847,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2157#issuecomment-8183341847",
+      "sha256": "0fea0ef622553583359fc3377257d0571bae548df1dacd1488b6a35aa2d5cd5f"
+    },
+    {
+      "id": 8212156136,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2157#issuecomment-8212156136",
+      "sha256": "9f8de4d417630715e1082a4dbe6b0beb03863e293abd73280b4f5b1bbf156d15"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 886,
+    "blob": "5e63d55da4feccdde6e22629b1aa846fd51d0138",
+    "path": "governance/erdos_compendium/editorial/0886.md",
+    "norm": "75a1523b5e369e94c1fe3b0a61a4dc2903cb71bf9813c149b3d67d340fbaedcf",
+    "maths": 22,
+    "stage": "812a79c6fe3221050233755ba2a4deab67b1bf09",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0886-README.md": {
+      "file": "0886-README.md",
+      "sha256": "d646011c8377d39fed26ab066c4748af86aae3054705494373fc2c14e5360538",
+      "bytes": 2303
+    },
+    "0886-Challenge.lean": {
+      "file": "0886-Challenge.lean",
+      "sha256": "7bc9df547cd3be76877d9ed289c4d47922541e910e1f588b9b0b4f5833a15fc3",
+      "bytes": 1044
+    },
+    "0886-Solution.lean": {
+      "file": "0886-Solution.lean",
+      "sha256": "8491d64c3ba2918be2a67088ef9acd40c488cdc1cd21c985d646428e53cba88b",
+      "bytes": 1508
+    },
+    "0886-tree.txt": {
+      "file": "0886-tree.txt",
+      "sha256": "7e260e8aa36fbd18ec4c92996bc5b0e15fee40bacd33b95bad371e88976eace1",
+      "bytes": 41069
+    },
+    "0886-ErRo97.pdf": {
+      "file": "0886-ErRo97.pdf",
+      "sha256": "642f4b33a75f402c2c6a8150193540e5831f6daedb3f3130e84a7d5b6df5289f",
+      "bytes": 180779
+    },
+    "0886-catalogue.html": {
+      "file": "0886-catalogue.html",
+      "sha256": "6fa2dcb93af543b84bfd6274829f150691818575073f0f8b2b6f34e633890efb",
+      "bytes": 29198
+    },
+    "0886-Derivations.lean": {
+      "file": "0886-Derivations.lean",
+      "sha256": "5815f3db38878a273b6f7cd66d0cdc7d544417b4611bcbc058a62dfb04f14614",
+      "bytes": 17973
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "ec82c0aad2b5995624236c738711c0a26baebe74733193f7e8d3da8c1649c77e",
+      "bytes": 606
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "ca1bd44a19f9a0458c2885c04fb07fff937e32341fcfecbcecab48f2f1ef801f",
+      "bytes": 204
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2157#issuecomment-8212156136 reused in full. Original issue 2157 remains open. No independent specialist or certification claim.",
+    "current": "SOURCE-CRITICAL EXCEPTION / 2026-12-30 #886: Original ErRo97 p356 and p358 acquired, SHA256642f4b33a75f402c2c6a8150193540e5831f6daedb3f3130e84a7d5b6df5289f. Catalogue directly Dec30 edited Dec20 (HTML SHA256657d60a1ad23ae8a615270f4597044675c00bed8a559e21cc26a29cc7589a187) retains open/unendorsed positive claim conjectures.io 6635949e-d8dc-4978-a8d9-8e8128174758 (direct artifact timed out). Separately primary Guillabert exact https://github.com/max-otc/crx-erdos-886/tree/31d5dd97c997752523aa71c154dc4436db5a9fa8 README Dec12 reports kernel build standard axioms, no human referee. Challenge and Solution actual SHA2567bc9df547cd3be76877d9ed289c4d47922541e910e1f588b9b0b4f5833a15fc3 and8491d64c3ba2918be2a67088ef9acd40c488cdc1cd21c985d646428e53cba88b, exact current FC definition strict interval and \u2200eps>0 exists K eventual n. Solution applies Erdos886Route.main (Derivations SHA2565815f3db38878a273b6f7cd66d0cdc7d544417b4611bcbc058a62dfb04f14614) to OpenAI NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound pinned0a7d702; k=ceil(4/eps)+1 and K=totalDegree(P)+1, ratios of divisors, polynomial vanishes on candidate grid. Distinct Palomar Dec9 000029 is only two Rosenfeld partial results, not main. Current FC53841f... main open/sorry; exact external target matched, no independent GCL replay. Old staged source held pending protected status reconciliation. Note ErRo97 Prop4.2 prints four factor differences <=16 n^(1/4), but its fourth explicit difference at a=5 gives 1080^4>16^4*19958400, and similarly a=10,20,100; its upper-divisor distance has limit ratio 8 and thus the modern four divisors C=16 statement is not refuted. Do not conflate difference and divisor displacement. No new dispatch.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 5e63d55da4feccdde6e22629b1aa846fd51d0138. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual original p356 and p358, exact source hash. Re-fetched Challenge, Solution and Derivations matching prior hashes; main theorem strict coefficient-one interval and eventual n, not independent absolute constant in all wider intervals. Elementary direct sum formula bounds fourth-root windows by 1+C^2; finite checks do not replay claimed joint radical proof."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2157#issuecomment-8212156136 reused in full. Original issue 2157 remains open. No independent specialist or certification claim.",
+    "current": "SOURCE-CRITICAL EXCEPTION / 2026-12-30 #886: Original ErRo97 p356 and p358 acquired, SHA256642f4b33a75f402c2c6a8150193540e5831f6daedb3f3130e84a7d5b6df5289f. Catalogue directly Dec30 edited Dec20 (HTML SHA256657d60a1ad23ae8a615270f4597044675c00bed8a559e21cc26a29cc7589a187) retains open/unendorsed positive claim conjectures.io 6635949e-d8dc-4978-a8d9-8e8128174758 (direct artifact timed out). Separately primary Guillabert exact https://github.com/max-otc/crx-erdos-886/tree/31d5dd97c997752523aa71c154dc4436db5a9fa8 README Dec12 reports kernel build standard axioms, no human referee. Challenge and Solution actual SHA2567bc9df547cd3be76877d9ed289c4d47922541e910e1f588b9b0b4f5833a15fc3 and8491d64c3ba2918be2a67088ef9acd40c488cdc1cd21c985d646428e53cba88b, exact current FC definition strict interval and \u2200eps>0 exists K eventual n. Solution applies Erdos886Route.main (Derivations SHA2565815f3db38878a273b6f7cd66d0cdc7d544417b4611bcbc058a62dfb04f14614) to OpenAI NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound pinned0a7d702; k=ceil(4/eps)+1 and K=totalDegree(P)+1, ratios of divisors, polynomial vanishes on candidate grid. Distinct Palomar Dec9 000029 is only two Rosenfeld partial results, not main. Current FC53841f... main open/sorry; exact external target matched, no independent GCL replay. Old staged source held pending protected status reconciliation. Note ErRo97 Prop4.2 prints four factor differences <=16 n^(1/4), but its fourth explicit difference at a=5 gives 1080^4>16^4*19958400, and similarly a=10,20,100; its upper-divisor distance has limit ratio 8 and thus the modern four divisors C=16 statement is not refuted. Do not conflate difference and divisor displacement. No new dispatch.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 5e63d55da4feccdde6e22629b1aa846fd51d0138. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual original p356 and p358, exact source hash. Re-fetched Challenge, Solution and Derivations matching prior hashes; main theorem strict coefficient-one interval and eventual n, not independent absolute constant in all wider intervals. Elementary direct sum formula bounds fourth-root windows by 1+C^2; finite checks do not replay claimed joint radical proof.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "bc9d7169eacc457794e17dd736bf798d",
+    "receipt_sha256": "83e8115a0ee75068dd1854f78f8c7409bdfaaf35fb9e737e5e1ee7e52cab6b37",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

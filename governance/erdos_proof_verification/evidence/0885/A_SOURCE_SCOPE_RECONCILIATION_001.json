@@ -1,0 +1,111 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0885-A",
+  "problem_id": 885,
+  "parent_cohort_issue": 3220,
+  "source_audit_issue": 2156,
+  "claim_sha": "6a151afc637c540fd35050147db8b87b9a54dc8b",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "63865804b56eb3272809ceb33ccc8e5dd0ae5e4edd85e31750c083972b7c7f48",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6180750613,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2156#issuecomment-6180750613",
+      "sha256": "4d5312a357e72ad28bf159621cf4c0bfdd4a3feb440027c110748dc3e863f5cc"
+    },
+    {
+      "id": 8183341275,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2156#issuecomment-8183341275",
+      "sha256": "0fea0ef622553583359fc3377257d0571bae548df1dacd1488b6a35aa2d5cd5f"
+    },
+    {
+      "id": 8212155878,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2156#issuecomment-8212155878",
+      "sha256": "7b2320c733b57045607b8c066ea2caafb494e99aba96f3ded236eb6fb2e3b1eb"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 885,
+    "blob": "a1a76e4e59fe1bf489d252fa4206b22d8f39c7ad",
+    "path": "governance/erdos_compendium/editorial/0885.md",
+    "norm": "de8c750a44b9205428d808b9bd76eea2967545f42dae84f1789562e305ddd916",
+    "maths": 21,
+    "stage": "812a79c6fe3221050233755ba2a4deab67b1bf09",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0885-ErRo97.pdf": {
+      "file": "0885-ErRo97.pdf",
+      "sha256": "642f4b33a75f402c2c6a8150193540e5831f6daedb3f3130e84a7d5b6df5289f",
+      "bytes": 180779
+    },
+    "0885-Challenge.lean": {
+      "file": "0885-Challenge.lean",
+      "sha256": "02d6a1cbe5351cc582ab40ed18fb68fc57f06da55892d5c25d7e87e8b2ebface",
+      "bytes": 1151
+    },
+    "0885-README.md": {
+      "file": "0885-README.md",
+      "sha256": "b5b46d1601996794e36deb99b2f5535fe3893f122cd8959faad290cc4b702422",
+      "bytes": 2359
+    },
+    "0885-Solution.lean": {
+      "file": "0885-Solution.lean",
+      "sha256": "1778b89d957de48864cd75c2e25ba7d15a7cc044f217c15d460a75aa8f7f4a6f",
+      "bytes": 3225
+    },
+    "0885-catalogue.html": {
+      "file": "0885-catalogue.html",
+      "sha256": "89a7bdddbfe7f1fdf7c4545795a5ee49f9bf2f5f60b279e18b1ef9f225194250",
+      "bytes": 29075
+    },
+    "0885-tree.txt": {
+      "file": "0885-tree.txt",
+      "sha256": "e4ada385e820d70fe5a1fffe6ec04386d3acf3bb134fd6a45253f5fcb28fdf2c",
+      "bytes": 31529
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "ec82c0aad2b5995624236c738711c0a26baebe74733193f7e8d3da8c1649c77e",
+      "bytes": 606
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "ca1bd44a19f9a0458c2885c04fb07fff937e32341fcfecbcecab48f2f1ef801f",
+      "bytes": 204
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2156#issuecomment-8212155878 reused in full. Original issue 2156 remains open. No independent specialist or certification claim.",
+    "current": "SOURCE-CRITICAL EXCEPTION / 2026-12-30 #885: Original ErRo97 primary p353 exact all-k statement, SHA256 642f4b33a75f402c2c6a8150193540e5831f6daedb3f3130e84a7d5b6df5289f. Current catalogue directly retrieved Dec30, edited Dec21; negative claim expressly nonendorsed, SHA256688b4aebf58c90a31044f2ec08e022fa049d16e334f1bcc67ded6c8e7928a406. Current FC53841f2d... now negative main solved annotation/local sorry and k=2,3,4 proof bodies; exact negative target at Palomar v2 https://data.palomar-registry.org/entries/PALOMAR-2026-12-09-000014-v2.json SHA256fd816dfda67a10666a0e76d72e130526e915c24accc0ca2f35763e216dbc2583, verification workflow49736319602, neutral review and kernel receipts reported. Source max-otc/crx-erdos-885@ca54c7ea50fbadb27f6ada2d808367d736ee0b03 Challenge/Solution fetched, matching exact registered hashes02d6a1cbe5351cc582ab40ed18fb68fc57f06da55892d5c25d7e87e8b2ebface and 1778b89d957de48864cd75c2e25ba7d15a7cc044f217c15d460a75aa8f7f4a6f. Definition natural factors, positive N, exact finite set cardinality k and intersection ncard\u2265k; theorem not_erdos_885 is literally current negative target. Transfer uses d\u00b2+4N squares, grid (-4N,d\u00b2), nonzero polynomial obstruction GridChart.obstruction, Combinatorial Nullstellensatz to bound k; relies on OpenAI 0a7d702 integer Jacobian bound Menu.bound_charge. Version 1 assumed Alp\u00f6ge uniform Bombieri\u2013Lang, v2 source no explicit hypothesis. This is major current source-status drift, not GCL replay or proof certification; hold old staged open text pending protected source reconciliation. No duplicate research.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript a1a76e4e59fe1bf489d252fa4206b22d8f39c7ad. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual original p353 exact all-k formulation, same SHA256 as prior review. Re-fetched pinned Challenge and Solution exactly matching registered hashes. Current catalogue explicitly treats negative claim as unendorsed. Transfer from grid obstruction via finite product polynomial identity inspected; version2 arithmetic chart input remains unverified by GCL."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2156#issuecomment-8212155878 reused in full. Original issue 2156 remains open. No independent specialist or certification claim.",
+    "current": "SOURCE-CRITICAL EXCEPTION / 2026-12-30 #885: Original ErRo97 primary p353 exact all-k statement, SHA256 642f4b33a75f402c2c6a8150193540e5831f6daedb3f3130e84a7d5b6df5289f. Current catalogue directly retrieved Dec30, edited Dec21; negative claim expressly nonendorsed, SHA256688b4aebf58c90a31044f2ec08e022fa049d16e334f1bcc67ded6c8e7928a406. Current FC53841f2d... now negative main solved annotation/local sorry and k=2,3,4 proof bodies; exact negative target at Palomar v2 https://data.palomar-registry.org/entries/PALOMAR-2026-12-09-000014-v2.json SHA256fd816dfda67a10666a0e76d72e130526e915c24accc0ca2f35763e216dbc2583, verification workflow49736319602, neutral review and kernel receipts reported. Source max-otc/crx-erdos-885@ca54c7ea50fbadb27f6ada2d808367d736ee0b03 Challenge/Solution fetched, matching exact registered hashes02d6a1cbe5351cc582ab40ed18fb68fc57f06da55892d5c25d7e87e8b2ebface and 1778b89d957de48864cd75c2e25ba7d15a7cc044f217c15d460a75aa8f7f4a6f. Definition natural factors, positive N, exact finite set cardinality k and intersection ncard\u2265k; theorem not_erdos_885 is literally current negative target. Transfer uses d\u00b2+4N squares, grid (-4N,d\u00b2), nonzero polynomial obstruction GridChart.obstruction, Combinatorial Nullstellensatz to bound k; relies on OpenAI 0a7d702 integer Jacobian bound Menu.bound_charge. Version 1 assumed Alp\u00f6ge uniform Bombieri\u2013Lang, v2 source no explicit hypothesis. This is major current source-status drift, not GCL replay or proof certification; hold old staged open text pending protected source reconciliation. No duplicate research.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript a1a76e4e59fe1bf489d252fa4206b22d8f39c7ad. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual original p353 exact all-k formulation, same SHA256 as prior review. Re-fetched pinned Challenge and Solution exactly matching registered hashes. Current catalogue explicitly treats negative claim as unendorsed. Transfer from grid obstruction via finite product polynomial identity inspected; version2 arithmetic chart input remains unverified by GCL.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "bc9d7169eacc457794e17dd736bf798d",
+    "receipt_sha256": "83e8115a0ee75068dd1854f78f8c7409bdfaaf35fb9e737e5e1ee7e52cab6b37",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}
