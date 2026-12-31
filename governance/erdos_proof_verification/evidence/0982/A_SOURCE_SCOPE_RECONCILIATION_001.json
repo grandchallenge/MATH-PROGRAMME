@@ -1,0 +1,96 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0982-A",
+  "problem_id": 982,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2253,
+  "claim_sha": "94670f5a3d8d744023cd9039aeac62ccba49e445",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "1b6c450198b7777679bf7ced68ba67920391cbb77391435bf2e0c77c86618391",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6933847995,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2253#issuecomment-6933847995",
+      "sha256": "ccab684b47112c17cacb3f0e6a91844b122fc7129629728e149c5d1d41cd8dd4"
+    },
+    {
+      "id": 6933855391,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2253#issuecomment-6933855391",
+      "sha256": "54eec1be0c02858fde5838e9756d7a4a594e3b5c9c1240e19e2cf3fa83bfe9e9"
+    },
+    {
+      "id": 8190343371,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2253#issuecomment-8190343371",
+      "sha256": "6ba8d905ef8e11ebe91b7eac6cee0f627a0f8ab9a50f52b98a50a952c7e67b06"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 982,
+    "blob": "88402810afcdc46dae7634df42e46c22a5f4d845",
+    "path": "governance/erdos_compendium/editorial/0982.md",
+    "norm": "5ef9b01070217186115f34b827a1d52c4be71f6f04679804dbeafc0b413fd293",
+    "maths": 9,
+    "stage": "1851dfb2ecffed4bcbe63fad0c1bbb01a4f8bf04",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0982-FC.lean": {
+      "file": "0982-FC.lean",
+      "sha256": "f92908cbde73b411f132fa47fba22df12133257ce5d4f3421b000af701c8becc",
+      "bytes": 3042
+    },
+    "0982-catalogue.html": {
+      "file": "0982-catalogue.html",
+      "sha256": "dabb48794ad11c1267be31177cf4d509eb456c42adf0aec3ae3361c871c7bc92",
+      "bytes": 31948
+    },
+    "0982-primary.pdf": {
+      "file": "0982-primary.pdf",
+      "sha256": "0fffb10cdb929c828f27c24c755e30aea0e6cb08dda64a1c67e9a6c0165c451c",
+      "bytes": 653200
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "700bc4aada31c25e9f5dbdd4635443a59223852814b28c023d386dbd1cb6f940",
+      "bytes": 1590
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "5f6d76badb7ffe9b09e9aaa505f909f9d75a29c716a4b1a82a7e88fee88f66ad",
+      "bytes": 517
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2253#issuecomment-8190343371 reused in full. Original issue 2253 remains open. No independent specialist or certification claim.",
+    "current": "SOURCE-STATUS HOLD / #982 \u2014 29 Dec 2026. Original return6933847995 and critique6933855391 retained. Actual maintained catalogue links a December draft; reviewed latest available primary https://hexagonmath.org/pdf/2612.03846v3 SHA256 0fffb10cdb929c828f27c24c755e30aea0e6cb08dda64a1c67e9a6c0165c451c, dated Dec24 explicitly Research draft/proposed proof. Definition n\u22653 distinct extreme points, no three collinear, D_p distinct positive pinned distances; Thm1.1 p2 claims absolute unspecified n0 with sum_p D_p\u2265binom(n,2) and equality models; Cor1.2 same sufficiently large range gives pinned floor(n/2) by integer mean. Abstract explicitly states finite thresholds provisional, not all finite n. Stronger Fishburn claim and exact n-conjecture must not be conflated with asymptotic theorem or ordinary unpinned distances. No proof validation or kernel readback of draft, no current status promotion. Hold for source-critical adjudication and exact finite threshold review; no duplicate dispatch.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 88402810afcdc46dae7634df42e46c22a5f4d845. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual latest Dec24 draft Thm1.1 absolute unspecified n0 and strictly convex distinct extreme vertices, sum inequality implies pinned floor(n/2) by integer mean for n>=n0; abstract finite thresholds provisional. Regular polygon exact count checked. No all-size claim or proof certification."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2253#issuecomment-8190343371 reused in full. Original issue 2253 remains open. No independent specialist or certification claim.",
+    "current": "SOURCE-STATUS HOLD / #982 \u2014 29 Dec 2026. Original return6933847995 and critique6933855391 retained. Actual maintained catalogue links a December draft; reviewed latest available primary https://hexagonmath.org/pdf/2612.03846v3 SHA256 0fffb10cdb929c828f27c24c755e30aea0e6cb08dda64a1c67e9a6c0165c451c, dated Dec24 explicitly Research draft/proposed proof. Definition n\u22653 distinct extreme points, no three collinear, D_p distinct positive pinned distances; Thm1.1 p2 claims absolute unspecified n0 with sum_p D_p\u2265binom(n,2) and equality models; Cor1.2 same sufficiently large range gives pinned floor(n/2) by integer mean. Abstract explicitly states finite thresholds provisional, not all finite n. Stronger Fishburn claim and exact n-conjecture must not be conflated with asymptotic theorem or ordinary unpinned distances. No proof validation or kernel readback of draft, no current status promotion. Hold for source-critical adjudication and exact finite threshold review; no duplicate dispatch.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 88402810afcdc46dae7634df42e46c22a5f4d845. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual latest Dec24 draft Thm1.1 absolute unspecified n0 and strictly convex distinct extreme vertices, sum inequality implies pinned floor(n/2) by integer mean for n>=n0; abstract finite thresholds provisional. Regular polygon exact count checked. No all-size claim or proof certification.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "aba6edfaa9be469e9cc3bf66ceaffa24",
+    "receipt_sha256": "246befd3e025e0b3adcfa5e8917c449e91158051020c25726238a8735ae9e47e",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

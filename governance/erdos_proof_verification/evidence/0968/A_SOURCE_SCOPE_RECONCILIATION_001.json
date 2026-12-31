@@ -1,0 +1,106 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0968-A",
+  "problem_id": 968,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2239,
+  "claim_sha": "3c037c277148b28754f8a02d6c6aafd0385fd06c",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "ac132c7c8d514d16ea60319dcb0f52f3149c6e81f76edcc7b6d829eb78f07340",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6960057962,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2239#issuecomment-6960057962",
+      "sha256": "62fc30bf07859cfe5c482b806ea3744cb8c5cc36c97603f0e6917292b317fc56"
+    },
+    {
+      "id": 6960064387,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2239#issuecomment-6960064387",
+      "sha256": "d07440ce732194362f1b152f8964e2a1cde8a832fae46494f7c83cf21dba67a6"
+    },
+    {
+      "id": 8187440001,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2239#issuecomment-8187440001",
+      "sha256": "a589e8a9577997ba44638d66b2fac2539a0f29dbeabdec4f813e14470eb5ef6b"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 968,
+    "blob": "71edb255e47749600fccb53c0aa72dd221f73506",
+    "path": "governance/erdos_compendium/editorial/0968.md",
+    "norm": "a2e5dd1986becc98e96d3448c4cb8864292eac21ff6334642675f8f724b588b6",
+    "maths": 10,
+    "stage": "1851dfb2ecffed4bcbe63fad0c1bbb01a4f8bf04",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0968-RatioCorollary.lean": {
+      "file": "0968-RatioCorollary.lean",
+      "sha256": "5ca73692e29a4e98045c871b7d9eefec6fad63b81b3eeb26105f238d83735a35",
+      "bytes": 1272
+    },
+    "0968-Main.lean": {
+      "file": "0968-Main.lean",
+      "sha256": "3fc057038c3849a2fd14abd3bb4ecfc1b5596c4b06e6bf114b0b711cc4100b77",
+      "bytes": 6970
+    },
+    "0968-FC.lean": {
+      "file": "0968-FC.lean",
+      "sha256": "b243a34a929242adfaab59559a84d7b8c55a9f6f93236e519efc758ca71f7912",
+      "bytes": 4773
+    },
+    "0968-primary.pdf": {
+      "file": "0968-primary.pdf",
+      "sha256": "7a4a37fa92b30f4e9749ed16a6e8d715eb98ab0c0332cc5061ac6b2a067009ed",
+      "bytes": 434255
+    },
+    "0968-catalogue.html": {
+      "file": "0968-catalogue.html",
+      "sha256": "e5002bcd7e6848b9f60385578e795ae48078d8ec5ba64e5530f17360903d32bf",
+      "bytes": 29563
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "700bc4aada31c25e9f5dbdd4635443a59223852814b28c023d386dbd1cb6f940",
+      "bytes": 1590
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "5f6d76badb7ffe9b09e9aaa505f909f9d75a29c716a4b1a82a7e88fee88f66ad",
+      "bytes": 517
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2239#issuecomment-8187440001 reused in full. Original issue 2239 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 HOLD #968 source-status, original RESULT/1 6960057962 retained. Current catalogue Dec20 still OPEN, explicitly links Sept25 affirmative claim. Actual OpenAI main.pdf pinned openai/math0364b3e06d1c3b91010358658966a9ae79491f15 blob3ef077a8dc8cf5d766d02933fd3228bef5bae8d3 SHA256 7a4a37fa92b30f4e9749ed16a6e8d715eb98ab0c0332cc5061ac6b2a067009ed, Thm1.1 every fixed C>0 positive fraction of prime-index gaps > C log p for every sufficiently large initial segment; Cor1.2 exact positive lower density of increases, not merely upper density. Actual source lean/OAI/NumberTheory/PrimeGaps/Main.lean blobc1a17773f6932df73cb219a4c373302435cfd820 main derived from named bombieriVinogradov; RatioCorollary.lean blobe36dd00a4d4f5242bf80609465cfacaf72209cdc declarations OAI.Problem344.positive_lower_density_prime_ratio_increases and large_gaps_and_ratio_density; RatioDensity blob4f77335... proves density from eventual explicit large-gap threshold 2/log2. Actual source, not comparator; no local kernel or independent verification of analytic estimates. Exact elementary inequality (n+1)p_n<n p_{n+1} iff gap>p_n/n; corollary uses PNT. Neither positive ordinary limiting density nor adjacent triple development follows. Hold older draft pending exact source adjudication; no duplicate assignment/custody closure.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 71edb255e47749600fccb53c0aa72dd221f73506. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual OpenAI Theorem1.1 uniform for each fixed C positive lower density of prime-index gaps; Cor1.2 positive LOWER density of ratio increases, not ordinary limit or triple result. Exact Lean Main/RatioCorollary retrieved. Prime-ratio finite sanity control only."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2239#issuecomment-8187440001 reused in full. Original issue 2239 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 HOLD #968 source-status, original RESULT/1 6960057962 retained. Current catalogue Dec20 still OPEN, explicitly links Sept25 affirmative claim. Actual OpenAI main.pdf pinned openai/math0364b3e06d1c3b91010358658966a9ae79491f15 blob3ef077a8dc8cf5d766d02933fd3228bef5bae8d3 SHA256 7a4a37fa92b30f4e9749ed16a6e8d715eb98ab0c0332cc5061ac6b2a067009ed, Thm1.1 every fixed C>0 positive fraction of prime-index gaps > C log p for every sufficiently large initial segment; Cor1.2 exact positive lower density of increases, not merely upper density. Actual source lean/OAI/NumberTheory/PrimeGaps/Main.lean blobc1a17773f6932df73cb219a4c373302435cfd820 main derived from named bombieriVinogradov; RatioCorollary.lean blobe36dd00a4d4f5242bf80609465cfacaf72209cdc declarations OAI.Problem344.positive_lower_density_prime_ratio_increases and large_gaps_and_ratio_density; RatioDensity blob4f77335... proves density from eventual explicit large-gap threshold 2/log2. Actual source, not comparator; no local kernel or independent verification of analytic estimates. Exact elementary inequality (n+1)p_n<n p_{n+1} iff gap>p_n/n; corollary uses PNT. Neither positive ordinary limiting density nor adjacent triple development follows. Hold older draft pending exact source adjudication; no duplicate assignment/custody closure.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 71edb255e47749600fccb53c0aa72dd221f73506. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual OpenAI Theorem1.1 uniform for each fixed C positive lower density of prime-index gaps; Cor1.2 positive LOWER density of ratio increases, not ordinary limit or triple result. Exact Lean Main/RatioCorollary retrieved. Prime-ratio finite sanity control only.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "aba6edfaa9be469e9cc3bf66ceaffa24",
+    "receipt_sha256": "246befd3e025e0b3adcfa5e8917c449e91158051020c25726238a8735ae9e47e",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

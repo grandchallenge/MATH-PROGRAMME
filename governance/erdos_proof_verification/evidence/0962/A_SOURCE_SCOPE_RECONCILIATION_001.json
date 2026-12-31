@@ -1,0 +1,106 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0962-A",
+  "problem_id": 962,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2233,
+  "claim_sha": "a126217bde4a5e018ce26621b113d4c58da61b6e",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "2940a3d2ffc4215b73ca0316515a70589a6b5a032938b7c6f68878a40e9838be",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 7062814738,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2233#issuecomment-7062814738",
+      "sha256": "bb805dab68be3f43f269154f1559fbebdd965e0ea214e03c5efa926ae0fc6a82"
+    },
+    {
+      "id": 7062817470,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2233#issuecomment-7062817470",
+      "sha256": "0eb42032b148e4ed659a970cc2652c90aeff68f2ee791d09b6a5bc2c01f1cf3c"
+    },
+    {
+      "id": 8187248512,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2233#issuecomment-8187248512",
+      "sha256": "5ce5e4d51b0ca778ace4d708799fab4287de96e666988502a91788de4f374a43"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 962,
+    "blob": "05185b1a4e5d13ff24695a5ca01a856aa8812209",
+    "path": "governance/erdos_compendium/editorial/0962.md",
+    "norm": "792a9d2f0f9c2c75a734574c48ac98b309c62cc1b1c3406fbedc920c8ff12141",
+    "maths": 12,
+    "stage": "1851dfb2ecffed4bcbe63fad0c1bbb01a4f8bf04",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0962-Korsky.pdf": {
+      "file": "0962-Korsky.pdf",
+      "sha256": "d2bc2bc8fb402e3fc38626f966b9520f1037ea481f74820a9178e4369a0b2ca3",
+      "bytes": 252822
+    },
+    "0962-1979.pdf": {
+      "file": "0962-1979.pdf",
+      "sha256": "d7953290471c46fc92da1e0fd379f30995b51a45adfe65ce98c1252966e952c4",
+      "bytes": 1229750
+    },
+    "0962-Kim.pdf": {
+      "file": "0962-Kim.pdf",
+      "sha256": "3b3d1f8cd8a925d7372d18cb8f7f6a6f9a12a17fed14e10d17f9247d68e7a8cb",
+      "bytes": 377841
+    },
+    "0962-catalogue.html": {
+      "file": "0962-catalogue.html",
+      "sha256": "e502874af3ddcf5ad5550b0451e9ff8fe55a41d6e30fcebf1f1a0d89b87f0ec4",
+      "bytes": 32948
+    },
+    "0962-FC.lean": {
+      "file": "0962-FC.lean",
+      "sha256": "19d6c5fce9ab1f9bcc14c3e57a72bdceec415ad50fe676b2caa530364a8a275f",
+      "bytes": 2752
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "700bc4aada31c25e9f5dbdd4635443a59223852814b28c023d386dbd1cb6f940",
+      "bytes": 1590
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "5f6d76badb7ffe9b09e9aaa505f909f9d75a29c716a4b1a82a7e88fee88f66ad",
+      "bytes": 517
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2233#issuecomment-8187248512 reused in full. Original issue 2233 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 HOLD #962 fresh upper-bound source review needed; original return7062814738 retained. Older staged draft incorrectly calls Grimm n^0.46 stronger than all known bounds. Actual Erd\u0151s\u2013S\u00e1rk\u00f6zy 1979 original https://static.renyi.hu/~p_erdos/1979-15.pdf Theorem2 proves least start n_k>k^{5/2}/16, for large k, exact inverse K(n)<(16n)^{2/5}; Sec3 constructive product3 factors<=k. Current catalogue December28 cites this plus two new claims. Actual Korsky Hexagon2612.00203v1 Dec2 SHA256 d2bc2bc8fb402e3fc38626f966b9520f1037ea481f74820a9178e4369a0b2ca3 Theorem1.1 divisibility block and Corollary1.2 K(n)<<n^{7/18} for all n>=2. Actual Kim Hexagon2612.09613v1 Dec27 SHA256 3b3d1f8cd8a925d7372d18cb8f7f6a6f9a12a17fed14e10d17f9247d68e7a8cb Thm1.1 every sufficiently large real x at least x^{3/355} distinct integers in (x,x+x^{138/355+epsilon}] with 3 factors<=same cutoff; Cor1.2 K(N)+f(N)<<epsilon N^{138/355+epsilon}. Claims not independently proof-audited, main conjecture remains OPEN. 7/18\u2212138/355=1/6390; eps dependence matters. Hold stale draft; no mathematical/custody adjudication or duplicate dispatch.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 05185b1a4e5d13ff24695a5ca01a856aa8812209. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual historical 1979 Thm2 proof n<=k^(5/2)/16, three factors; exact inverse exponent 2/5, not old 0.46. Actual Korsky Cor1.2 exponent7/18; Kim Thm1.1/Cor1.2 138/355+epsilon and distinct 3-factor integers. Difference exact1/6390. Neither settles subpower question."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2233#issuecomment-8187248512 reused in full. Original issue 2233 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 HOLD #962 fresh upper-bound source review needed; original return7062814738 retained. Older staged draft incorrectly calls Grimm n^0.46 stronger than all known bounds. Actual Erd\u0151s\u2013S\u00e1rk\u00f6zy 1979 original https://static.renyi.hu/~p_erdos/1979-15.pdf Theorem2 proves least start n_k>k^{5/2}/16, for large k, exact inverse K(n)<(16n)^{2/5}; Sec3 constructive product3 factors<=k. Current catalogue December28 cites this plus two new claims. Actual Korsky Hexagon2612.00203v1 Dec2 SHA256 d2bc2bc8fb402e3fc38626f966b9520f1037ea481f74820a9178e4369a0b2ca3 Theorem1.1 divisibility block and Corollary1.2 K(n)<<n^{7/18} for all n>=2. Actual Kim Hexagon2612.09613v1 Dec27 SHA256 3b3d1f8cd8a925d7372d18cb8f7f6a6f9a12a17fed14e10d17f9247d68e7a8cb Thm1.1 every sufficiently large real x at least x^{3/355} distinct integers in (x,x+x^{138/355+epsilon}] with 3 factors<=same cutoff; Cor1.2 K(N)+f(N)<<epsilon N^{138/355+epsilon}. Claims not independently proof-audited, main conjecture remains OPEN. 7/18\u2212138/355=1/6390; eps dependence matters. Hold stale draft; no mathematical/custody adjudication or duplicate dispatch.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 05185b1a4e5d13ff24695a5ca01a856aa8812209. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual historical 1979 Thm2 proof n<=k^(5/2)/16, three factors; exact inverse exponent 2/5, not old 0.46. Actual Korsky Cor1.2 exponent7/18; Kim Thm1.1/Cor1.2 138/355+epsilon and distinct 3-factor integers. Difference exact1/6390. Neither settles subpower question.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "aba6edfaa9be469e9cc3bf66ceaffa24",
+    "receipt_sha256": "246befd3e025e0b3adcfa5e8917c449e91158051020c25726238a8735ae9e47e",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

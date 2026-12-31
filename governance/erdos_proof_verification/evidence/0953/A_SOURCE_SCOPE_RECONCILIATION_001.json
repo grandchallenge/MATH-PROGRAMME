@@ -1,0 +1,96 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0953-A",
+  "problem_id": 953,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2224,
+  "claim_sha": "4ee4f3d41ade9c1c54247b44f5f9a6973e8ed93d",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "e7f6fd67a552d1d1bff979e3e660aecadc2b4802e2f22e93d86bc2a315f917df",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6970047977,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2224#issuecomment-6970047977",
+      "sha256": "ddb9d362fba931ddd789bc025e4d0ec6090faecab53b410823bbea79617a5a51"
+    },
+    {
+      "id": 6970051896,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2224#issuecomment-6970051896",
+      "sha256": "e0cdf3e8751a46a7213011970009b44577483838ef2020bf3fd71d76f876f0b5"
+    },
+    {
+      "id": 8186918431,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2224#issuecomment-8186918431",
+      "sha256": "cca4bd6bd04e4597a249ebedcb73df2cedea47c8b657af83e126d2c930b718bb"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 953,
+    "blob": "d7ab31cd9d7e890705dc547d6e89b46c51944ba5",
+    "path": "governance/erdos_compendium/editorial/0953.md",
+    "norm": "5309dd12e0f6e2aab80120ba4f816f59158503044adc89f0e953319069adfd72",
+    "maths": 7,
+    "stage": "1851dfb2ecffed4bcbe63fad0c1bbb01a4f8bf04",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0953-Main.lean": {
+      "file": "0953-Main.lean",
+      "sha256": "a842df50ffcfc4e3ede66b9569c41cf5cf3cc20933cda7fd715a909aa2367d18",
+      "bytes": 3329
+    },
+    "0953-Basic.lean": {
+      "file": "0953-Basic.lean",
+      "sha256": "b2773117998e0c72d7c17d2b1d6193bc83c856746de518f2b5176e93fe1fc168",
+      "bytes": 5350
+    },
+    "0953-catalogue.html": {
+      "file": "0953-catalogue.html",
+      "sha256": "4475902edc719d71160ea36d050116b11df3e794fed1b8d444d48da22590965f",
+      "bytes": 28517
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "700bc4aada31c25e9f5dbdd4635443a59223852814b28c023d386dbd1cb6f940",
+      "bytes": 1590
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "5f6d76badb7ffe9b09e9aaa505f909f9d75a29c716a4b1a82a7e88fee88f66ad",
+      "bytes": 517
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2224#issuecomment-8186918431 reused in full. Original issue 2224 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 HOLD #953 stronger bound pending dedicated adjudication; original RESULT/1 6970047977 retained. Primary Er1977 p69 exact measurable open circle forbidding all integer distances. Actual Hart source https://github.com/AllenGrahamHart/FormalConjectures-Bench/tree/0d031f7212150df788f4fa38c26cfc3fc729f3d0/formalizations/erdos953; Main.lean blob f9922b0ef7b2034937fc77a68f987b99edf29c37 contains final unconditional erdos953_upper (exists C>0, all R>=1 M R<=C*sqrt R), deriving from PoissonKernelCircleAverageFormulaPos_residue, not merely conditional earlier declarations. Basic.lean blob0c425103cc6db4c170113870508ccdbaf38fc5e1 defines measurable subsets of CLOSED ball, no positive integer distances between distinct points, real Lebesgue area supremum; covers open ball by inclusion. All nine actual Lean modules inspected via exact public pin; no literal sorry/admit/axiom in source scan, which is NOT kernel replay or axiom audit. Toolchain v4.27.0/Mathlib a3a10db0e9d66acbebf76c5e6a135066525ac900. Catalogue remains OPEN and lists O(r), and lower r^(1/2-epsilon) as attributed adaptation; old draft held pending actual build/axiom/claim adjudication. No duplicate dispatch, paid compute or custody closure.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript d7ab31cd9d7e890705dc547d6e89b46c51944ba5. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual nested Main and Basic source pinned 0d031f7... final erdos953_upper derives from PoissonKernelCircleAverageFormulaPos_residue; no explicit hypothesis, closed balls upper-bound open, not actual kernel verification. Earlier historical source audit reused, re-fetch failed."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2224#issuecomment-8186918431 reused in full. Original issue 2224 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 HOLD #953 stronger bound pending dedicated adjudication; original RESULT/1 6970047977 retained. Primary Er1977 p69 exact measurable open circle forbidding all integer distances. Actual Hart source https://github.com/AllenGrahamHart/FormalConjectures-Bench/tree/0d031f7212150df788f4fa38c26cfc3fc729f3d0/formalizations/erdos953; Main.lean blob f9922b0ef7b2034937fc77a68f987b99edf29c37 contains final unconditional erdos953_upper (exists C>0, all R>=1 M R<=C*sqrt R), deriving from PoissonKernelCircleAverageFormulaPos_residue, not merely conditional earlier declarations. Basic.lean blob0c425103cc6db4c170113870508ccdbaf38fc5e1 defines measurable subsets of CLOSED ball, no positive integer distances between distinct points, real Lebesgue area supremum; covers open ball by inclusion. All nine actual Lean modules inspected via exact public pin; no literal sorry/admit/axiom in source scan, which is NOT kernel replay or axiom audit. Toolchain v4.27.0/Mathlib a3a10db0e9d66acbebf76c5e6a135066525ac900. Catalogue remains OPEN and lists O(r), and lower r^(1/2-epsilon) as attributed adaptation; old draft held pending actual build/axiom/claim adjudication. No duplicate dispatch, paid compute or custody closure.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript d7ab31cd9d7e890705dc547d6e89b46c51944ba5. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual nested Main and Basic source pinned 0d031f7... final erdos953_upper derives from PoissonKernelCircleAverageFormulaPos_residue; no explicit hypothesis, closed balls upper-bound open, not actual kernel verification. Earlier historical source audit reused, re-fetch failed.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "aba6edfaa9be469e9cc3bf66ceaffa24",
+    "receipt_sha256": "246befd3e025e0b3adcfa5e8917c449e91158051020c25726238a8735ae9e47e",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

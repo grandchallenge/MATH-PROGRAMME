@@ -1,0 +1,106 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0952-A",
+  "problem_id": 952,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2223,
+  "claim_sha": "0a4ecbdd7a39420933c209f926e41312c6ad45f0",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "1ed63e17c70b7b9aaa2d8c32f7bb6d839f5f9f6f0b02045ffb5ed88c78f27f91",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6971064118,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2223#issuecomment-6971064118",
+      "sha256": "45860b0f8768f8f5b36b37db4c08892b51f7dfc6ff89c5edf51e02f0c03d4591"
+    },
+    {
+      "id": 6971069097,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2223#issuecomment-6971069097",
+      "sha256": "5db862a59db4d2c562c3822e0a096ab495253836ce796c18865631e93ba3c30e"
+    },
+    {
+      "id": 8186897862,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2223#issuecomment-8186897862",
+      "sha256": "73e869f17745e2acc221094d2ce8ccb03406a5b42dc57cb1eb299a66082ce789"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 952,
+    "blob": "8f26a768fe68cee26b11a2c85821404dad3423a0",
+    "path": "governance/erdos_compendium/editorial/0952.md",
+    "norm": "303eebac8a2a4ad8507c6d3e29846b9dc57fe3630559916afc04a2c375ae6861",
+    "maths": 3,
+    "stage": "1851dfb2ecffed4bcbe63fad0c1bbb01a4f8bf04",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0952-0953-historical-retrieval.txt": {
+      "file": "0952-0953-historical-retrieval.txt",
+      "sha256": "669fb07d825d1d5938901b0debfe34a23f95233c082f4e87a23714297f977ae1",
+      "bytes": 113
+    },
+    "0952-primary.pdf": {
+      "file": "0952-primary.pdf",
+      "sha256": "a032c3f94f247e90de8077457439a0aad38325ae6f2557c2d08bfb63bfae78d4",
+      "bytes": 489172
+    },
+    "0952-FC.lean": {
+      "file": "0952-FC.lean",
+      "sha256": "f65dedc76ad53fbe4a7afa507726e41eab27236584ef34f3edfc7120d75f7423",
+      "bytes": 1756
+    },
+    "0952-current-pin.txt": {
+      "file": "0952-current-pin.txt",
+      "sha256": "f90f2f742e3740f3f64af52335c3c51a231dc63d5e2b1421376fe30c7088c63f",
+      "bytes": 41
+    },
+    "0952-catalogue.html": {
+      "file": "0952-catalogue.html",
+      "sha256": "2b9c125c9c786a5f140488135bfe0da06333d9a739bf548a3aad909675da3001",
+      "bytes": 29520
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "700bc4aada31c25e9f5dbdd4635443a59223852814b28c023d386dbd1cb6f940",
+      "bytes": 1590
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "5f6d76badb7ffe9b09e9aaa505f909f9d75a29c716a4b1a82a7e88fee88f66ad",
+      "bytes": 517
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2223#issuecomment-8186897862 reused in full. Original issue 2223 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 HOLD #952 new source discrepancy, not a closure. Original authenticated RESULT/1 6971064118 retained. Original Erd\u0151s 1977 p69 attributes to Gordon\u2013Motzkin and asks whether an infinite distinct bounded-step path exists. Current catalogue (20 Dec 2026) says linked paper claims existence, contrary to Erd\u0151s' guess. Actual linked OpenAI paper https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Bounded-Step-Walks-on-Gaussian-Primes-September-26-2026/paper.pdf blob 3b29d2c9684121a87694fd69b0317488216a6413 SHA256 a032c3f94f247e90de8077457439a0aad38325ae6f2557c2d08bfb63bfae78d4, 29pp, Sept26, actually states the opposite: Theorem 1.1 uniform finite component size for every fixed finite D including axes, thus no infinite distinct walk; Theorem 1.2 finite periodic sieve obstruction; Prop2.1 exact conditional reduction by local finiteness, injectivity modulo period, finite exceptional associates. This is an actual polarity conflict between current catalogue summary and primary preprint; neither proof correctness nor catalogue intent independently resolved. Old staged draft lacks new evidence and is held. No mathematical adjudication, assignment duplication or custody closure.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 8f26a768fe68cee26b11a2c85821404dad3423a0. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual Sept26 paper SHA256 a032c3..., current linked main repository blob 3b29d2c9684121a87694fd69b0317488216a6413 identical. Catalogue polarity explicitly positive while actual abstract and Thm1.1 negative uniform component bound incl axes, Thm1.2 finite sieve. No proof adjudication. Earlier original p69 source audit reused; re-fetch archive failed, no incomplete file treated as source."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2223#issuecomment-8186897862 reused in full. Original issue 2223 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 HOLD #952 new source discrepancy, not a closure. Original authenticated RESULT/1 6971064118 retained. Original Erd\u0151s 1977 p69 attributes to Gordon\u2013Motzkin and asks whether an infinite distinct bounded-step path exists. Current catalogue (20 Dec 2026) says linked paper claims existence, contrary to Erd\u0151s' guess. Actual linked OpenAI paper https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Bounded-Step-Walks-on-Gaussian-Primes-September-26-2026/paper.pdf blob 3b29d2c9684121a87694fd69b0317488216a6413 SHA256 a032c3f94f247e90de8077457439a0aad38325ae6f2557c2d08bfb63bfae78d4, 29pp, Sept26, actually states the opposite: Theorem 1.1 uniform finite component size for every fixed finite D including axes, thus no infinite distinct walk; Theorem 1.2 finite periodic sieve obstruction; Prop2.1 exact conditional reduction by local finiteness, injectivity modulo period, finite exceptional associates. This is an actual polarity conflict between current catalogue summary and primary preprint; neither proof correctness nor catalogue intent independently resolved. Old staged draft lacks new evidence and is held. No mathematical adjudication, assignment duplication or custody closure.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 8f26a768fe68cee26b11a2c85821404dad3423a0. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual Sept26 paper SHA256 a032c3..., current linked main repository blob 3b29d2c9684121a87694fd69b0317488216a6413 identical. Catalogue polarity explicitly positive while actual abstract and Thm1.1 negative uniform component bound incl axes, Thm1.2 finite sieve. No proof adjudication. Earlier original p69 source audit reused; re-fetch archive failed, no incomplete file treated as source.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "aba6edfaa9be469e9cc3bf66ceaffa24",
+    "receipt_sha256": "246befd3e025e0b3adcfa5e8917c449e91158051020c25726238a8735ae9e47e",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

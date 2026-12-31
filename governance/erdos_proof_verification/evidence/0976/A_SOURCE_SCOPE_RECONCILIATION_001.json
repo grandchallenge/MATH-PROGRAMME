@@ -1,0 +1,106 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0976-A",
+  "problem_id": 976,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2247,
+  "claim_sha": "9eeb3379076e8228257c5ba5da84d09fec726875",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "2868ab4ebd728a4dfc9a9f9367058598769b541614165cfa1a0cf4b5636f62c2",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6938421924,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2247#issuecomment-6938421924",
+      "sha256": "3383c45ba6ba1a32a5ffa143e88f7b6bb80ff092aa08bf378b69a5ceb668ddeb"
+    },
+    {
+      "id": 6938425326,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2247#issuecomment-6938425326",
+      "sha256": "31eae2ffb17da717d6e1e807b1bdfa26ef12cf9010c8d276d601bae302052f43"
+    },
+    {
+      "id": 8189974579,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2247#issuecomment-8189974579",
+      "sha256": "b5e25a6ca93d2fa482afc639e0d5e9ce292be5525760d3f09b0451dc123d2b99"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 976,
+    "blob": "d36742dc041caa08b0a10723911b94325e272b0b",
+    "path": "governance/erdos_compendium/editorial/0976.md",
+    "norm": "b37f024e1ff6f09605fe674fa80082fe82bb257de4fbcbc8559977585171886b",
+    "maths": 12,
+    "stage": "1851dfb2ecffed4bcbe63fad0c1bbb01a4f8bf04",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0976-Ermoshin.pdf": {
+      "file": "0976-Ermoshin.pdf",
+      "sha256": "c07872ccc715c54f91e3b91a418a6d5d70d917f4ebf04b54c33d57b9e13242d1",
+      "bytes": 551522
+    },
+    "0976-original.pdf": {
+      "file": "0976-original.pdf",
+      "sha256": "894672defdedef551b310a3b22d9a0c9d864f4887a5493678c8ae2e3bde26abe",
+      "bytes": 978940
+    },
+    "0976-Hu.pdf": {
+      "file": "0976-Hu.pdf",
+      "sha256": "8b936eac1f5a9a5d47e27121813225aeeef7f321914b7c2d1037aeeb0c331b7d",
+      "bytes": 660016
+    },
+    "0976-FC.lean": {
+      "file": "0976-FC.lean",
+      "sha256": "8b6f3ba04cee01680e7153f6fa9e07c6e98f71faa2bbf0b58904451b9484c7d1",
+      "bytes": 4437
+    },
+    "0976-catalogue.html": {
+      "file": "0976-catalogue.html",
+      "sha256": "dc1d53a37f971fe30777d07352910d3b48269bca8a271b33b9d7e4b5708cb462",
+      "bytes": 28954
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "700bc4aada31c25e9f5dbdd4635443a59223852814b28c023d386dbd1cb6f940",
+      "bytes": 1590
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "5f6d76badb7ffe9b09e9aaa505f909f9d75a29c716a4b1a82a7e88fee88f66ad",
+      "bytes": 517
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2247#issuecomment-8189974579 reused in full. Original issue 2247 remains open. No independent specialist or certification claim.",
+    "current": "SOURCE-STATUS HOLD / #976 \u2014 29 Dec 2026. Original return6938421924, critique6938425326 remain intact. Actual Er1952-07 PDF SHA894672defdedef551b310a3b22d9a0c9d864f4887a5493678c8ae2e3bde26abe pp379\u2013380 eq(2) proven iterated-log lower bound, eq(3) not proved there, degree-scale expectation. Actual Ermoshin arXiv:2602.03642v3 SHA c07872ccc715c54f91e3b91a418a6d5d70d917f4ebf04b54c33d57b9e13242d1 monic cubic extension. Material NEW primary preprint Xiyu Hu, https://hexagonmath.org/pdf/2612.08072v2, SHA8b936eac1f5a9a5d47e27121813225aeeef7f321914b7c2d1037aeeb0c331b7d, Theorem1.1 p1 claims every irreducible-over-Q integer polynomial of degree d\u22653, no monicity or Galois qualification, constants c_f,eta_f>0 and all sufficiently large X positive proportion n in (X,2X] with P^+(f(n))>X^{1+c_f}. Taking X=N/2 would settle the fixed-power part for every degree\u22653; stronger degree-scale question remains. The paper specifically says formalization in progress, not proof replay. Catalogue dated Feb1 lacks this source. Tenenbaum author PDF retrieval 503; exact historical exponent stated in Hu intro but original theorem not yet directly read this execution. Preserve old source and critical envelope, hold admission of #976 until exact primary theorem and new claim adjudication; no independent validation, no new dispatch, no current status promotion. Distinct quadratic case and full n^d question not conflated. This is substantive source drift, not mere missing prose.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript d36742dc041caa08b0a10723911b94325e272b0b. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual 1952 and Hu Dec v2 Theorem1.1 all irreducible-over-Q integer polynomials d>=3, positive proportion in (X,2X], no monicity/Galois restriction; X=N/2 yields fixed power but not full n^d; formalization explicitly in progress. Degree2 separate."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2247#issuecomment-8189974579 reused in full. Original issue 2247 remains open. No independent specialist or certification claim.",
+    "current": "SOURCE-STATUS HOLD / #976 \u2014 29 Dec 2026. Original return6938421924, critique6938425326 remain intact. Actual Er1952-07 PDF SHA894672defdedef551b310a3b22d9a0c9d864f4887a5493678c8ae2e3bde26abe pp379\u2013380 eq(2) proven iterated-log lower bound, eq(3) not proved there, degree-scale expectation. Actual Ermoshin arXiv:2602.03642v3 SHA c07872ccc715c54f91e3b91a418a6d5d70d917f4ebf04b54c33d57b9e13242d1 monic cubic extension. Material NEW primary preprint Xiyu Hu, https://hexagonmath.org/pdf/2612.08072v2, SHA8b936eac1f5a9a5d47e27121813225aeeef7f321914b7c2d1037aeeb0c331b7d, Theorem1.1 p1 claims every irreducible-over-Q integer polynomial of degree d\u22653, no monicity or Galois qualification, constants c_f,eta_f>0 and all sufficiently large X positive proportion n in (X,2X] with P^+(f(n))>X^{1+c_f}. Taking X=N/2 would settle the fixed-power part for every degree\u22653; stronger degree-scale question remains. The paper specifically says formalization in progress, not proof replay. Catalogue dated Feb1 lacks this source. Tenenbaum author PDF retrieval 503; exact historical exponent stated in Hu intro but original theorem not yet directly read this execution. Preserve old source and critical envelope, hold admission of #976 until exact primary theorem and new claim adjudication; no independent validation, no new dispatch, no current status promotion. Distinct quadratic case and full n^d question not conflated. This is substantive source drift, not mere missing prose.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript d36742dc041caa08b0a10723911b94325e272b0b. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual 1952 and Hu Dec v2 Theorem1.1 all irreducible-over-Q integer polynomials d>=3, positive proportion in (X,2X], no monicity/Galois restriction; X=N/2 yields fixed power but not full n^d; formalization explicitly in progress. Degree2 separate.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "aba6edfaa9be469e9cc3bf66ceaffa24",
+    "receipt_sha256": "246befd3e025e0b3adcfa5e8917c449e91158051020c25726238a8735ae9e47e",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}
