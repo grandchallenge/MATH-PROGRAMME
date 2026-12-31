@@ -2,7 +2,6 @@
 
 Institutional decisions, administrative processes, implementation records and historical audits; preserved for provenance.
 
-[Return to Reference Library](../REFERENCE_LIBRARY.md).
 
 These are supporting records, not necessarily current research instructions or certified claims. Their original URLs and source qualifications are preserved.
 
@@ -26,7 +25,9 @@ These are supporting records, not necessarily current research instructions or c
 - [GCL Agent Continuity Phase D0](../governance/GCL_AGENT_CONTINUITY_PHASE_D0_001.md)
 - [GCL Controlled Epistemic Interface](../governance/GCL_CONTROLLED_EPISTEMIC_INTERFACE.md)
 - [GCL Worker Queue and Collaboration](../governance/GCL_WORKER_QUEUE_COLLABORATION_OPERATING_DESIGN.md)
+- [GCL Queue AVAILABLE Pickup Semantics](../operations/GCL_QUEUE_PICKUP_SEMANTICS.md) — issue-label eligibility versus Project Status.
 - [Erdős Source-Return Queue Projection Runbook](../operations/ERDOS_QUEUE_RETURN_PROJECTION.md)
+- [Erdős Proof Worker One-Shot Dispatch Contract](../governance/ERDOS_PV_DISPATCH_ONCE_001.md)
 - [Erdős Return Exceptions and Arbitration](../operations/ERDOS_RETURN_EXCEPTION_HANDLING.md)
 - [Source-integrity 46-case adjudication handoff (2026-10-21)](../handoffs/SOURCE_INTEGRITY_46_ADJUDICATION_20261021.md)
 - [Erdős-024 Forge Copilot Critical Review Pilot](../governance/ERDOS_024_FORGE_COPILOT_PILOT.md)
@@ -98,7 +99,15 @@ These are supporting records, not necessarily current research instructions or c
 - [MATH-CORE-centred GCL Mathematics Architecture ADR-0021](../decisions/ADR-0021_MATH_CORE_CENTRED_GCL_MATHEMATICS_ARCHITECTURE.md)
 - [Exact-object-first Documentary Visualization ADR-0022](../decisions/ADR-0022_EXACT_OBJECT_FIRST_DOCUMENTARY_VISUALIZATION.md)
 - [Research Surface Contract ADR-0023](../decisions/ADR-0023_RESEARCH_SURFACE_CONTRACT.md)
+- [Documentation Renderer Succession ADR-0024](../decisions/ADR-0024_DOCUMENTATION_RENDERER_SUCCESSION.md)
 
 ## Historical audits
 
 - [Integration Audit 2026-06-21](../INTEGRATION_AUDIT_2026_06_21.md)
+
+- [GCL Project lifecycle integrity](../operations/GCL_PROJECT_LIFECYCLE_INTEGRITY.md) — Project #2 status and availability semantics, audit and recovery.
+
+## Further reading and retained records
+
+- [Declarative CI Component Routing](../governance/DECLARATIVE_POLICY_COMPONENT_ROUTING.md)
+- [Erdős Research-First Execution Contract](../governance/ERDOS_RESEARCH_FIRST_EXECUTION.md)

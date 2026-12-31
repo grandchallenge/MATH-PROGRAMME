@@ -1,0 +1,7 @@
+# EXT-015 follow-on / UC241 — critical review of two-open Gaussian/Wick excision
+
+**Verdict.** ACCEPT unchanged [UC240](MULTIPLICATIVE_EXCISION_GAUSSIAN_WICK_UC240.md) at eeff7652b485849585ec55456ade3e0c49d60fe5, proof blob 8a720b80a0952371f0f4fd39d93f16f123839dba. Distinct non-author logical review in the same Codex system. The four cited frozen inputs match and the whitespace check passes.
+
+The reviewer checked the natural multiplicative moment map after inverse Wick transport, including the normalized characteristic-zero symmetric operations and the addition of component entries on inclusions. The joint incidence map splits by rooted finite paths, even if the two individual maps out of the intersection are noninjective. The finite-subset diagonal Koszul complexes are free over the ambient polynomial ring. The split coordinate calculation and exact filtered colimits handle infinite supports in the list of components. The derived module bar and shared total-weight cutoffs are the stated constructions.
+
+**Hostile controls.** An independent JavaScript enumeration found no incidence or component mismatch over 7,921 ordered pairs, including 546 pairs with both individual incidence maps noninjective. This enumeration did not use producer state. Empty and disconnected regions have the stated vacuum and support rules. The actual shared-coordinate obstruction and the earlier support-stage comparison stay outside the excision claim.

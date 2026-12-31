@@ -1,0 +1,144 @@
+{
+  "record_type": "GCL-ERDOS-0007-BOUNDED-VERIFICATION-TRIAGE/1",
+  "schema_version": "1.0.0",
+  "problem_id": 7,
+  "source_audit_issue": 1276,
+  "prior_review_issue": 2515,
+  "prior_review_disposition": "REVISE",
+  "triage_governing_issue": 3208,
+  "phase_B_issue": 3225,
+  "phase_C_issue": 3238,
+  "phase_D_issue": 3251,
+  "selection": "SELECTED_WITH_MANIFEST",
+  "source_issue_body_sha256": "fcb9dc11dcb66e3db73d023e59097f24315571217938bacf806003bfb71e2500",
+  "source_protected_admission": "grandchallenge/MATH-PROGRAMME@e5d5cfe71e0103810387613e6a21ec4865b353aa",
+  "source_custody_merge": "e53c3dfb8d5b6eb0c8bed0284754f9e632e93d8a",
+  "source_release_receipt": "governance/erdos_proof_verification/evidence/0007/A_CLAIM_RELEASE_001.json",
+  "source_lock": "governance/erdos_proof_verification/evidence/0007/A_SOURCE_SCOPE_RECONCILIATION_001.json",
+  "source_lock_sha256": "b0c28af3060a26bb865260ccf9d6b4ba87c0076b64c89caac94e84fa3291a583",
+  "published_status": "SPECIAL_VERIFIABLE_OPEN",
+  "scope": "BOUNDED_LCM_EXCLUSION_THROUGH_10000_AND_NATIVE_STATEMENT_CORRESPONDENCE",
+  "sources": {
+    "frozen_statement": {
+      "repository": "google-deepmind/formal-conjectures",
+      "commit": "85f863718beeec7b58a3a1926ee92e3472bc2020",
+      "path": "FormalConjectures/ErdosProblems/7.lean",
+      "blob": "3736f8bf0a22dd66e27a21b36f508e806ca471f8",
+      "sha256": "75da9c886db9a273a89ff0a0e907cecbe1a6f3add78f5158a8b94e5150f99e03"
+    },
+    "frozen_helper": {
+      "repository": "google-deepmind/formal-conjectures",
+      "commit": "85f863718beeec7b58a3a1926ee92e3472bc2020",
+      "path": "FormalConjecturesForMathlib/NumberTheory/CoveringSystem.lean",
+      "blob": "c80959436e91f9f8e6dc923f6a9b2892254f3199",
+      "sha256": "53632b1bf174607dddb33fc31a1a5693d46097c5062631353f83d10c06627288"
+    },
+    "current_statement": {
+      "repository": "google-deepmind/formal-conjectures",
+      "commit": "9eff2f0c9a99a20a3509096edee655025c1c44f1",
+      "path": "FormalConjectures/ErdosProblems/7.lean",
+      "blob": "234f8c82195cc04d141adc843bfb6f409b9554f0",
+      "sha256": "74398d221227bcb2bdd7f3d9f070f438c5d3536e079fb1b9281d7e1be601941e"
+    },
+    "current_helper": {
+      "repository": "google-deepmind/formal-conjectures",
+      "commit": "9eff2f0c9a99a20a3509096edee655025c1c44f1",
+      "path": "FormalConjecturesForMathlib/NumberTheory/CoveringSystem.lean",
+      "blob": "c80959436e91f9f8e6dc923f6a9b2892254f3199",
+      "sha256": "53632b1bf174607dddb33fc31a1a5693d46097c5062631353f83d10c06627288"
+    },
+    "centurion_Erdos7/AxiomAudit.lean": {
+      "repository": "ibrahimmian36/centurion",
+      "commit": "76ed2325673ade215d8ce56e2c6d66bffd6d0ed4",
+      "path": "Erdos7/AxiomAudit.lean",
+      "blob": "8196010711ee15188e685337c46c19acf4972ceb",
+      "sha256": "de6628cc4ca92ff0dbab3771f64db50a6399ed6dbd5ba09a9a62d038d43a49dc"
+    },
+    "centurion_Erdos7/Bridge.lean": {
+      "repository": "ibrahimmian36/centurion",
+      "commit": "76ed2325673ade215d8ce56e2c6d66bffd6d0ed4",
+      "path": "Erdos7/Bridge.lean",
+      "blob": "e2361ea318a10773ebddfe309c500a79345427bf",
+      "sha256": "3bebe1404489735f8cc0a2c45822f45ecedf6e1efc723bf45b205f9041d66ad0"
+    },
+    "centurion_Erdos7/Enumeration.lean": {
+      "repository": "ibrahimmian36/centurion",
+      "commit": "76ed2325673ade215d8ce56e2c6d66bffd6d0ed4",
+      "path": "Erdos7/Enumeration.lean",
+      "blob": "1a24568964074c7037eca0f2f2f6c9d2b48f163a",
+      "sha256": "693097befdc59aa4114b22db3a2aa523d2200fc86aa29b1e04ca2fc7dff66d96"
+    },
+    "centurion_lake-manifest.json": {
+      "repository": "ibrahimmian36/centurion",
+      "commit": "76ed2325673ade215d8ce56e2c6d66bffd6d0ed4",
+      "path": "lake-manifest.json",
+      "blob": "a20e077ff2f1c0af0564dcde98ab5dda27585bd2",
+      "sha256": "56cb5b06edcb029699a7118e08bbe1673618015338fc5afe15212ac7f56bea87"
+    },
+    "centurion_lean-toolchain": {
+      "repository": "ibrahimmian36/centurion",
+      "commit": "76ed2325673ade215d8ce56e2c6d66bffd6d0ed4",
+      "path": "lean-toolchain",
+      "blob": "af9e5d339aeb37e4e6ba2603fb873e637678e304",
+      "sha256": "54727eec5cba149c18842e6deb5c41b369d66455c93ce135d7d5347c782b2325"
+    }
+  },
+  "external_targets": [
+    "Erdos7.coversInt_iff_coversZMod",
+    "Erdos7.FC.exists_strictCoveringSystem_odd",
+    "Erdos7.FC.fc_concrete_of_strictCoveringSystem",
+    "Erdos7.FC.fc_odd_strictCoveringSystem_lcm_gt_10000",
+    "odd_covering_lcm_gt_10000"
+  ],
+  "external_toolchain": "leanprover/lean4:v4.30.0",
+  "external_mathlib_commit": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "native_toolchain": "leanprover/lean4:v4.27.0",
+  "native_mathlib_commit": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+  "native_toolchain_blob": "2bb276aae9b280aaa44fa3c21d2be1d4bc0c9862",
+  "native_manifest_blob": "13a1771e215c0200be3db3d1d6881017a1f5d179",
+  "preflight": {
+    "status": "LOCAL_PREPARATORY_ONLY_NOT_PHASE_B_ADMISSION",
+    "source_capacity_blob": "07bbab560750a5e540e4259f44a418de63cb5130",
+    "source_capacity_sha256": "b27fccfddeedb43300de720d00e7641a7da70e6e3adeba7c01846608a54c40cf",
+    "capture": "7b0784943f1048199d784cd3cf25bb90",
+    "receipt_sha256": "83c84bb1873c829ea4a4a44eabb6da6e8d71064ea1f2ca2e14bd90d863202dad",
+    "odd_periods": 5000,
+    "candidate_periods": 23,
+    "strict_capacity_certificates": 23,
+    "minimum_deficit": 75,
+    "kernel_replayed": false,
+    "receipt": "governance/erdos_proof_verification/evidence/0007/A_CAPACITY_PREFLIGHT_001.json"
+  },
+  "phase_B": {
+    "task": "ERDOS-PV-0007-B",
+    "target": "Reconstruct and adversarially check the finite-to-ideal and capacity interfaces, including empty family, signed residues, distinctness, proper nonzero ideals, density, CRT with absent prime-modulus classes, exact enumeration and all 23 strict margins; preserve prior finite arithmetic and independently verify the scope of the bound. Reuse Centurion exact source rather than duplicate a full search.",
+    "acceptance": "Ordinary theorem proof, pinned source graph, retained reproducible arithmetic tests, exact statement/quantifiers, no claimed full negative solution. Distinguish source mirror from native provider type.",
+    "stop": "Bounded proof through 10000 only; record any gap, no advance to new November theorem or larger period search"
+  },
+  "phase_C": {
+    "task": "ERDOS-PV-0007-C",
+    "target": "Replay exact Centurion 4.30.0 source and whole-library axiom audit; separately compile both native-provider directions against frozen 4.27.0 Mathlib and confirm semantic interface. Do not import an unfinished answer placeholder as a theorem or silently substitute a mirrored structure or compiler version.",
+    "acceptance": "Exact toolchain, manifests, all imports, theorem types and standard axiom closure only; hostile duplicate/even/empty or stronger goal rejection; source and compiler hashes; explicitly distinguish two environments.",
+    "compute": "Existing guarded Lean/Colab infrastructure; cache reported 5.18 GiB free and no 4.30 toolchain, below fresh build guard. Register exact bounded CPU job or use independently verified matching healthy cache; do not launch an unregistered job.",
+    "stop": "No pass inferred from source, arithmetic preflight, or author reports"
+  },
+  "phase_D": {
+    "task": "ERDOS-PV-0007-D",
+    "target": "Scope-qualified public exposition and protected closure after B/C evidence"
+  },
+  "deduplication": {
+    "prior_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2515#issuecomment-6376968066",
+    "source_owner": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1276#issuecomment-6376970724",
+    "existing_arithmetic": "https://github.com/grandchallenge/MATHSOLVE/pull/1052",
+    "new_source_job_created": false
+  },
+  "nonclaims": {
+    "global_solution": false,
+    "native_provider_bridge_compiled": false,
+    "external_kernel_replayed": false,
+    "november_preprint_proof_verified": false,
+    "mathcert_certified": false,
+    "colab_job_authorized": false,
+    "independent_human_review": false
+  }
+}

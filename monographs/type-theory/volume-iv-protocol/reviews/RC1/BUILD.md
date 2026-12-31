@@ -1,0 +1,5 @@
+# Optional source rebuild
+
+Reviewers need not compile the source. The original build used Ubuntu 24.04 and LuaLaTeX; install texlive-luatex, texlive-latex-extra, texlive-pictures, texlive-fonts-recommended, texlive-fonts-extra, poppler-utils and zip. The local CHAD 2022 toolchain failed and is not the reference environment.
+
+The recovered rendering run pins the original source commit and sets SOURCE_DATE_EPOCH=1788710400, FORCE_SOURCE_DATE=1, TZ=UTC and LC_ALL=C.UTF-8. Verify the exact archive SHA-256 in the packet, unpack it and enter volume-iv-protocol. Run LuaLaTeX main.tex with -interaction=nonstopmode -halt-on-error, makeindex main.idx, and two further LuaLaTeX passes. Run two corresponding passes each for solutions_companion.tex and plates_folio.tex. Verify page counts (77, 34, 10), no encryption, no missing glyph/undefined references/overfull boxes, and record rendering hashes and environment. For executable fixtures run each labs/lab*.py (14 files). Historical PDF hashes and reviewer-rendering hashes are separate identities; byte-identical historical output is not claimed.

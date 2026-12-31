@@ -1,0 +1,169 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1035-A",
+  "problem_id": 1035,
+  "parent_cohort_issue": 3222,
+  "source_audit_issue": 2306,
+  "claim_sha": "f0b9115b60c83f28411155795347301532be6446",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "04d54c3e5404fa0712fe894172d1a2189769d24e553d0f27b53666be33c6cb60",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6859013296,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2306#issuecomment-6859013296",
+      "sha256": "e8486732c7753d2f4c8f092fd88db22ba765220a5d6822b03e3808cb2cf04d4a"
+    },
+    {
+      "id": 7265392107,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2306#issuecomment-7265392107",
+      "sha256": "113e457f75a19bec762f3ba1cf0758d33dc2cbdd8c44ce0bc761599335b39019"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1035,
+    "blob": "9e91a0877fd1ec00e2ba395f46ec3c4ea9a0b3de",
+    "path": "governance/erdos_compendium/editorial/1035.md",
+    "norm": "da6c76346884132433289d2c8183f35a1ef5ede8ff9317a3bee334f6eb4896f7",
+    "maths": 7,
+    "stage": "8d6076c0925d9e292d0f8361178b8ab834ad7b1d",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": {
+    "comment_id": 7265392107,
+    "disposition": "PRESERVED_NOT_CLEARED"
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody; preserve source integrity and scoped editorial decision.",
+  "literature_status_current": "SOURCE_CONFLICT__DEC12_SPANNING_CUBE_COMPLETE_EXTERNAL_CLAIM__SOURCE_INTEGRITY_HOLD",
+  "source_files": {
+    "1035-catalogue.html": {
+      "file": "1035-catalogue.html",
+      "sha256": "b030820c1e64d4cd799af7ba92090ecb3fbfc9085e84c6b8390a9e249da737c5",
+      "bytes": 29336
+    },
+    "1035-HHK.pdf": {
+      "file": "1035-HHK.pdf",
+      "sha256": "bb20f7aed7066cadf3b6d9e1e9ea698d68ab9bb1f9921d8446102e91c6d737e6",
+      "bytes": 196388
+    },
+    "1035-HHK.lean": {
+      "file": "1035-HHK.lean",
+      "sha256": "f6ad222e757289283e6b9b9419c6ead271d644443ad5685f7e0fb4872e02cd85",
+      "bytes": 260325
+    },
+    "1035-HHK-selected.lean": {
+      "file": "1035-HHK-selected.lean",
+      "sha256": "f6ad222e757289283e6b9b9419c6ead271d644443ad5685f7e0fb4872e02cd85",
+      "bytes": 260325
+    },
+    "1035-Spanning.lean": {
+      "file": "1035-Spanning.lean",
+      "sha256": "365a0e2c9482e6e18dcd220313bca25e6492f77a1ffa8d22ad42b4fa29d0627c",
+      "bytes": 1612
+    },
+    "1035-lake-manifest.json": {
+      "file": "1035-lake-manifest.json",
+      "sha256": "eaa27f76e402741079db71589ce9874b1f5842d550b941717af740f1217a37d8",
+      "bytes": 3127
+    },
+    "1035-REPORT.md": {
+      "file": "1035-REPORT.md",
+      "sha256": "d6f63883f0b80c12dc475dd9b12cd9c949e05725ebed32b80f1e01756586de14",
+      "bytes": 6464
+    },
+    "1035-axioms.txt": {
+      "file": "1035-axioms.txt",
+      "sha256": "3edac45c9fb7de37d9f751454ac1859d1ee55600ae67ca282b63a5f5895c4cb8",
+      "bytes": 1547
+    },
+    "1035-build.txt": {
+      "file": "1035-build.txt",
+      "sha256": "6fb3523ad6bd6e8e26be87afd43bb82b3a2a0737218e677ad669641c87c84921",
+      "bytes": 118
+    },
+    "1035-result.json": {
+      "file": "1035-result.json",
+      "sha256": "f812d2c733857f6a1d3f1ab19e8be0bf3553b52f5fb8e71f994607d2697bb3a6",
+      "bytes": 17185
+    },
+    "1035-0000-2.log": {
+      "file": "1035-0000-2.log",
+      "sha256": "ed2e9248a76e4e23ce7638c1cc8a8f24a3892c534dce380c62d2e3804899107a",
+      "bytes": 28600
+    },
+    "1035-0001-2.log": {
+      "file": "1035-0001-2.log",
+      "sha256": "9a82aca770476a699b0967e78f26779faf0c079a48c60e98c0f666fcbd65ff38",
+      "bytes": 177408
+    },
+    "1035-0004-2.log": {
+      "file": "1035-0004-2.log",
+      "sha256": "269a753cb96142c16f4546a605387a9df4cbf89f7297db21e2cadbdeabb5376a",
+      "bytes": 89899
+    },
+    "1035-proof.md": {
+      "file": "1035-proof.md",
+      "sha256": "27f64f2a5477353ce96bba459ef6fc4af4cb97abece100b059aceb909f7ce9ba",
+      "bytes": 37572
+    },
+    "1035-FORMALIZATION.md": {
+      "file": "1035-FORMALIZATION.md",
+      "sha256": "de5bfbb96cc5677e835dfabd10aea3711f34fc1cab344d026056f9c10bcd249e",
+      "bytes": 4926
+    },
+    "1035-audit.md": {
+      "file": "1035-audit.md",
+      "sha256": "719f11e69a8de582d5e803fcb819df229bfc834001c2e02e364850bb3791783b",
+      "bytes": 7689
+    },
+    "1035-SpanningCubeMain.lean": {
+      "file": "1035-SpanningCubeMain.lean",
+      "sha256": "0a8738c7e490bab1200e46a791f26e71676128604aa0f542afdb7010204b6d05",
+      "bytes": 4779
+    },
+    "1035-FC.lean": {
+      "file": "1035-FC.lean",
+      "sha256": "058b5eee92a6173527492b6382714283b2e51668cc8864aa138d1393da821139",
+      "bytes": 1467
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "d0d4e06d7cee7e7c72fc85eed59e1fb6b21b1656f9e502e8489e2f1ae476904e",
+      "bytes": 1908
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "6e5d9e3b4f51766c796272939b8ddea9e51c5c5c816d83d26649e3bac8fe4858",
+      "bytes": 278
+    }
+  },
+  "source_lock": {
+    "original": "Er93 pp345\u2013346 publisher scan unavailable. The exact modern graph order 2^d, strict min degree fraction fixed before all d, non-induced injective cube copy necessarily spanning. Original subsidiary negative-answer variants separately distinguished.",
+    "current": "Maintained catalogue OPEN edit Dec20 with positive claim; current FC384a0d0e79b08027ae992a3feda8fa75c794806a exact existential c and every dimension, sorry body.",
+    "new_claim": "Actual Howe\u2013Huffman\u2013Kohlmeyer\u2013Kruer Dec12 manuscript at a02763479f438d594f013702d746c251490cf29b Theorem1 c=eta/2, eta=10^-250; Thm2 balanced relation from n>=10^130, finite range switching, fixed partition and parity deletion. Lean exact main witness eta/2 and uniform_cube; separately named manuscript corollary 10^-1001 weaker. Contributor verification result at a027... selected proof c57dc858acc3aa88cf3f04f3a9c6166065d920a5; actual main source, Spanning and manifest hashes matched, selected proof bytes equal; actual 3 audit logs matched result JSON SHA, five standard_axioms_only target statuses and exit0 stable inputs, semantic verdict not_determined, contributor self-check not independent. Separate 1337isnot1337 solved-conjectures e68cb248dd59feb96c6c278a80d44930f5b14be8 written proof via pair measures, formalization follows HHK with eta=1/(8*10^288) and existential N,c; do not conflate constants. Native docs run52771010697 not proof CI. No independent GCL replay."
+  },
+  "semantic_comparison": {
+    "original": "Er93 pp345\u2013346 publisher scan unavailable. The exact modern graph order 2^d, strict min degree fraction fixed before all d, non-induced injective cube copy necessarily spanning. Original subsidiary negative-answer variants separately distinguished.",
+    "current": "Maintained catalogue OPEN edit Dec20 with positive claim; current FC384a0d0e79b08027ae992a3feda8fa75c794806a exact existential c and every dimension, sorry body.",
+    "new_claim": "Actual Howe\u2013Huffman\u2013Kohlmeyer\u2013Kruer Dec12 manuscript at a02763479f438d594f013702d746c251490cf29b Theorem1 c=eta/2, eta=10^-250; Thm2 balanced relation from n>=10^130, finite range switching, fixed partition and parity deletion. Lean exact main witness eta/2 and uniform_cube; separately named manuscript corollary 10^-1001 weaker. Contributor verification result at a027... selected proof c57dc858acc3aa88cf3f04f3a9c6166065d920a5; actual main source, Spanning and manifest hashes matched, selected proof bytes equal; actual 3 audit logs matched result JSON SHA, five standard_axioms_only target statuses and exit0 stable inputs, semantic verdict not_determined, contributor self-check not independent. Separate 1337isnot1337 solved-conjectures e68cb248dd59feb96c6c278a80d44930f5b14be8 written proof via pair measures, formalization follows HHK with eta=1/(8*10^288) and existential N,c; do not conflate constants. Native docs run52771010697 not proof CI. No independent GCL replay.",
+    "negative_control": "21845 opposite-parity binary word pairs through d8 and antipodal nonadjacency controls. Exact report input and three audit SHA comparisons."
+  },
+  "finite_fixture": {
+    "control_capture": "1b72825ae8d84ba281e67a020b2f6e69",
+    "receipt_sha256": "cb6649391b2bff29d74f7f767c61b3a642aed1a7a1538795f000246bce3e8336",
+    "scope": "21845 opposite-parity binary word pairs through d8 and antipodal nonadjacency controls. Exact report input and three audit SHA comparisons."
+  }
+}

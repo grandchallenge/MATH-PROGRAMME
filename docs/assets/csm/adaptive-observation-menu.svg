@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" role="img" aria-labelledby="title desc">
+  <title id="title">Four possible readings, only three revealed or predicted</title>
+  <desc id="desc">A causal observation policy reads cosine mode one at time zero, then sine mode one or cosine mode four at time one sixteenth, then predicts a quantized cosine mode two reading at time one eighth. The certificate charges all four independent sensor slots, including the unused branch.</desc>
+  <rect width="1000" height="410" rx="10" fill="#fff"/>
+  <g font-family="system-ui,sans-serif" fill="#17212b">
+    <text x="36" y="42" font-size="23" font-weight="700">A finite adaptive menu</text>
+    <text x="36" y="70" font-size="16" fill="#425466">Predeclare four fresh scalar measurement slots; reveal only the chosen branch.</text>
+    <g stroke="#abb5bf" fill="#f3f5f7" stroke-width="1.5">
+      <rect x="35" y="144" width="240" height="93" rx="8"/>
+      <rect x="374" y="102" width="248" height="76" rx="8"/>
+      <rect x="374" y="227" width="248" height="76" rx="8"/>
+      <rect x="721" y="144" width="244" height="93" rx="8" stroke="#246b63" fill="#eef8f5"/>
+    </g>
+    <g font-size="16" text-anchor="middle">
+      <text x="155" y="170" font-weight="700">Read cosine 1</text>
+      <text x="155" y="195">time 0</text>
+      <text x="155" y="219" fill="#425466">three bins</text>
+      <text x="498" y="131" font-weight="700">Read sine 1</text>
+      <text x="498" y="155">time 1/16</text>
+      <text x="498" y="256" font-weight="700">Read cosine 4</text>
+      <text x="498" y="280">time 1/16</text>
+      <text x="843" y="170" font-weight="700">Predict cosine 2</text>
+      <text x="843" y="195">time 1/8</text>
+      <text x="843" y="219" fill="#246b63">future bin law</text>
+    </g>
+    <g fill="none" stroke="#425466" stroke-width="2.2">
+      <path d="M275 178 H324 V140 H365"/>
+      <path d="M275 204 H324 V265 H365"/>
+      <path d="M622 140 H673 V178 H712"/>
+      <path d="M622 265 H673 V204 H712"/>
+    </g>
+    <g fill="#425466">
+      <path d="M365 135 L374 140 L365 145 Z"/>
+      <path d="M365 260 L374 265 L365 270 Z"/>
+      <path d="M712 173 L721 178 L712 183 Z"/>
+      <path d="M712 199 L721 204 L712 209 Z"/>
+    </g>
+    <text x="298" y="123" text-anchor="middle" font-size="14">center</text>
+    <text x="303" y="288" text-anchor="middle" font-size="14">outer</text>
+    <line x1="35" y1="328" x2="965" y2="328" stroke="#abb5bf"/>
+    <text x="36" y="356" font-size="17" font-weight="700">What is paid for?</text>
+    <text x="36" y="382" font-size="16">Four potential slots, eight thresholds, one policy map. No separate error charge per history.</text>
+  </g>
+</svg>

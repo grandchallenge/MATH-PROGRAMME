@@ -1,0 +1,46 @@
+from itertools import product,combinations
+from collections import deque
+from hashlib import sha256
+import json
+def fixture(q):
+ def norm(x):
+  if not any(x):return None
+  inv=pow(next(a for a in x if a),-1,q)
+  return tuple(a*inv%q for a in x)
+ def Q(x):return (x[0]*x[0]+x[1]*x[2]+x[3]*x[4])%q
+ def B(x,y):return (2*x[0]*y[0]+x[1]*y[2]+x[2]*y[1]+x[3]*y[4]+x[4]*y[3])%q
+ pts=sorted({norm(x) for x in product(range(q),repeat=5) if any(x) and Q(x)==0})
+ ids={x:i for i,x in enumerate(pts)}
+ def span(x,y):return frozenset(norm(tuple((a*u+b*v)%q for u,v in zip(x,y))) for a,b in product(range(q),repeat=2) if a or b)
+ L1=set();L2=set()
+ for x,y in combinations(pts,2):
+  line=span(x,y)
+  if B(x,y)==0:L1.add(line)
+  if all(Q(z)==0 for z in line):L2.add(line)
+ assert L1==L2 and all(len(L)==q+1 for L in L1)
+ lines=sorted(tuple(sorted(ids[z] for z in L))for L in L1)
+ N=len(pts)+len(lines);adj=[[]for _ in range(N)]
+ for j,L in enumerate(lines,len(pts)):
+  for i in L:adj[i].append(j);adj[j].append(i)
+ assert N==2*(q+1)*(q*q+1) and all(len(a)==q+1 for a in adj)
+ # BFS shortest cycle over every root (non-tree edges in shortest path trees)
+ girth=N+1
+ for root in range(N):
+  ds=[-1]*N;parent=[None]*N;ds[root]=0;Qd=deque([root])
+  while Qd:
+   u=Qd.popleft()
+   for v in adj[u]:
+    if ds[v]<0:ds[v]=ds[u]+1;parent[v]=u;Qd.append(v)
+    elif parent[u]!=v and parent[v]!=u:girth=min(girth,ds[u]+ds[v]+1)
+ assert girth==8
+ # Independent absence of 4-,6-cycles: no pair of points in two lines;
+ # each triple of distinct points pairwise collinear lies on one common line.
+ pair_to_line={}
+ for j,L in enumerate(lines):
+  for a,b in combinations(L,2): assert (a,b) not in pair_to_line;pair_to_line[a,b]=j
+ for a,b,c in combinations(range(len(pts)),3):
+  if all(x in pair_to_line for x in ((a,b),(a,c),(b,c))):
+   assert len({pair_to_line[x] for x in ((a,b),(a,c),(b,c))})==1
+ data=json.dumps(dict(q=q,points=pts,lines=lines),sort_keys=True,separators=(',',':'))
+ return dict(q=q,points=len(pts),lines=len(lines),vertices=N,edges=N*(q+1)//2,degree=q+1,girth=girth,adjacency_sha256=sha256(data.encode()).hexdigest())
+for q in (2,3):print(json.dumps(fixture(q),sort_keys=True))

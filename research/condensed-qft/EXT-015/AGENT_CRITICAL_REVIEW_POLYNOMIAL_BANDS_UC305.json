@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "work_class": "substantive",
+  "effects": [
+    "material_result"
+  ],
+  "reviewer_system_id": "Codex",
+  "logical_pass_id": "REACH-UC304-REFEREE-01",
+  "role": "Referee",
+  "mode": "non_authoring_read_only",
+  "subject": {
+    "repository": "grandchallenge/MATH-PROGRAMME",
+    "commit": "aae539b8ac615c936f62b2867e3aaf620e129166",
+    "tree": "5097d16f02272b5b81b7f4724d62f513841a41ca",
+    "base_commit": "88296e75599fa118e832828cac7cbe109fdf4e24",
+    "dependency_closure_sha256": "0d62339f4c6dd63b8ac5ed5186a33c9bb7628e482fcaf0112cef3a5fd7a0662b",
+    "material_evidence_sha256": "b689d087443eebbe15305c97f44072720266f1de899e382e2a2a57525dc3eef1"
+  },
+  "criteria": [
+    "Test necessity and invariance under the original uniform mixed-jet rapid relation at every fixed polynomial band.",
+    "Check that a single diagonal cutoff gives an admissible correction simultaneously for all jets and powers.",
+    "Check the auxiliary coefficient construction, completed summability, compatible evaluated rows, descent, operations and counterexamples."
+  ],
+  "finding": "approved",
+  "evidence": [
+    "The reviewer verified the sole proof blob db1d2f71ced7d928ed92b57c197a5152f498769c at the stated cut, its parent and tree, all nine scientific bindings and the effective staffing and schema identities.",
+    "The fixed order and exponent come from UC301. On a fixed polynomial band an arbitrarily rapid correction absorbs the finite loss of test order.",
+    "The diagonal shell choice works on compact represented plots. A loss of one weak order controls the entire discarded tail to every decay power per jet.",
+    "The bound J>A_r+1 and Fourier decay of order N>d+1 give summability at each finite parameter depth. The independent origin anchor kills the counterjets at the same scalar heat stage. Evaluated row compatibility is exactly 126.6.",
+    "Common covers permit local descent. Independent products, smooth edges and forgetting respect the full error relation. UC294 gluing transfers via UC298.",
+    "Moving the spatial carrier defeats any fixed finite list of bands while retaining the narrow pulse obstruction."
+  ],
+  "unresolved_obligations": [
+    "Compose excluded families while preserving uniform errors and the proved point object.",
+    "Analyze any derived comparison on a broader ordinary family domain.",
+    "Determine the extent of finite subtraction on the enlarged vacuum.",
+    "Resolve the separate unconditional original R3 comparison."
+  ],
+  "reserved_authority_ref": null,
+  "authority_claims": {
+    "human_authorized": false,
+    "mathcert_certified": false
+  }
+}

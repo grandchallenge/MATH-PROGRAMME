@@ -1,5 +1,7 @@
 # Agent instructions
 
+**Engineering architecture and reliability:** Adopt [GCL-ENGINEERING-001 v1.0.0](https://github.com/grandchallenge/gcl-standards/blob/2a3cfed9419ba9b74eeaaee70b9db8c3f47f3c9b/standards/GCL-ENGINEERING-001.md), pinned at protected `gcl-standards` commit `2a3cfed9419ba9b74eeaaee70b9db8c3f47f3c9b`. Engineering agents own architecture, necessity, integration, tests, deploy/readback and retirement; reuse GitHub and existing components before inventing infrastructure. Do not duplicate workflow authority or mistake CI/merge for live completion. Preserve this repository's superior, reserved, and domain-specific policies. Cross-repository adoption requires explicit readback, never assumption.
+
 MATH-PROGRAMME owns mathematics-specific policy and pins adopted cross-programme standards. Agents work through ordinary branches and protected pull requests. Standing delegated authority permits routine bounded administrative, documentation, engineering, workflow, maintenance, routing, synchronization, and campaign-execution transactions to proceed through protected merge and readback when their affected checks pass. Agents may not manufacture mathematical independence, self-certify substantive mathematical claims, bypass protected controls, or promote claims outside their granted authority.
 
 Current routine execution is governed by [`docs/governance/STREAMLINED_EXECUTION_AMENDMENT.md`](docs/governance/STREAMLINED_EXECUTION_AMENDMENT.md), [`docs/WORKFLOW_COVERAGE.md`](docs/WORKFLOW_COVERAGE.md), and [`docs/governance/AGENT_CADENCE_OPERATING_DESIGN.md`](docs/governance/AGENT_CADENCE_OPERATING_DESIGN.md).
@@ -9,6 +11,37 @@ gcl-standards commit `94e94ddf2d4158494c084d0acaff04009971c16c`.
 One Codex system may staff multiple non-reserved roles through distinct,
 role-scoped logical audit passes. Identity, session, account, or generic human
 approval multiplication is not intrinsically required.
+
+## Mathematical discovery methodology
+
+Use [Structural Proof-Seeking (SPS)](docs/research/structural_proof_seeking.md) as the canonical mathematical discovery methodology. The [research agent companion](docs/research/sps_agent_companion.md) and [human discovery guide](docs/research/sps_discovery_guide.md) teach the generative instruments, worked examples, evidence and limits. Apply them to the authorized mathematical target; they add no mandatory stage, return format, authority or certification route.
+
+## GCL Project #2 pickup eligibility — do not confuse Status with AVAILABLE
+
+**Binding worker-selection rule:** The Project #2 **AVAILABLE saved view** is named
+`AVAILABLE`, but its authoritative filter is **`is:open label:gcl-state:available`**.
+`AVAILABLE` is **not** a value to query in the Project `Status` single-select
+field. Before calling a direct-editorial issue unavailable, query the actual
+issue's `state` and labels (and its required pickup route), or inspect that
+saved view. A Project `Status` of `Todo` **or an unset Status** does not, by
+itself, prevent an open, `gcl-state:available`-labelled issue from being picked
+up. Conversely, `Todo`, `In Progress`, or an unset Status does not by itself
+authorize pickup when the availability label or route is absent.
+
+Project `Status` (`Todo`, `In Progress`, `RETURNED`, `Done`, or unset) tracks
+workflow/projection progress; `gcl-state:available` is the **issue-label
+eligibility signal**. An optional organization Issue Field `GCL State` is a
+third surface and must not be conflated with either one. For direct-editorial
+pickup, check `is:open` + `gcl-state:available` +
+`gcl-pickup:direct-editorial` and the issue's current return/claim custody.
+Reservation-controlled work must follow its own lease protocol; an available
+label is not a substitute for a reservation. Consult
+[`docs/operations/GCL_QUEUE_PICKUP_SEMANTICS.md`](docs/operations/GCL_QUEUE_PICKUP_SEMANTICS.md).
+Never bulk-edit Project Status to `AVAILABLE`, invent an `AVAILABLE` Status
+option, or report zero available workers by grouping Project Status values.
+Do not perform a full Project inventory merely to check one issue; use the
+exact issue and saved view first. A complete inventory needs a distinct
+reconciliation/audit justification and an adequate GraphQL budget.
 
 ## Recurring operations: run failure is not schedule retirement
 
@@ -21,6 +54,78 @@ All GCL workers and persistent controllers must follow [cross-project authentica
 ## Exact-operation recovery and research continuity
 
 Follow [operation-scoped recovery](docs/governance/OPERATION_SCOPED_RECOVERY_POLICY.md). A failed or explicitly denied mutation affects the exact invocation, not the entire research programme. Maintain the hold on a specifically denied operation without replaying or rerouting it; continue other genuinely independent authorized work, mathematical validation and read-only evidence gathering. Do not impose routine support escalation or renewed Human Steward approval on such independent work. Report mathematical checking, specialist review and protected admission as distinct states.
+
+## Binding caller-side CONTROL preflight
+
+Before every authenticated CONTROL `run_bash` call, enforce the Human Steward's 2026-12-06 principle: predictable failures belong in preflight; unpredictable failures belong in recovery. Apply the exact admitted [CONTROL caller contract](https://github.com/grandchallenge/CONTROL/blob/6ed17d3cf5c1da405e4a81bd7394636e387f1d7b/docs/CALLER_PREFLIGHT.md) using the [canonical portable guard](https://github.com/grandchallenge/CONTROL/blob/6ed17d3cf5c1da405e4a81bd7394636e387f1d7b/clients/bash-preflight.mjs) before invoking the existing transport. The complete command, including public research comments, whitespace and heredocs, must not exceed 8192 UTF-8 bytes. Validate encoding, timeout and working-directory syntax locally. Do not send a separate shell invocation to measure a prospective command.
+
+For larger authorized mathematical or engineering work, use the existing governed source staging and exact-byte verification procedure. Preserve transactional semantics, custody, public disclosure, compute placement, proof scope and admission requirements. Never automatically split a transaction or retry uncertain writes or explicitly denied operations. The existing runtime guard remains authoritative. This is a caller-side correction, not an additional research gate or new CI job.
+
+## Research-first execution under CONTROL transport latency
+
+**Do mathematics rather than repeatedly diagnose the same infrastructure delay.**
+CONTROL [issue #79](https://github.com/grandchallenge/CONTROL/issues/79)
+tracks an independently evidenced upstream connector-to-CHAD arrival delay.
+A blocked CONTROL stability gate applies to CONTROL features and affected
+operations; it does **not** suspend independently authorized mathematical
+reasoning, source review, Lean checking, bounded GitHub work, or programme
+execution. Follow operation-scoped recovery above. Do not initiate fresh
+transport benchmarking, reconnect, daemon replacement, or speculative service
+repairs during an unrelated mathematics assignment.
+
+For ordinary GCL worker tasks:
+
+1. **GitHub first:** use the authenticated GitHub integration for issues,
+   repository reads, commits, reviews, PRs, statuses, and evidence readback.
+   Pass canonical `grandchallenge/<repo>` names. Do not route routine GitHub
+   operations through CHAD solely for convenience. Use the existing authenticated
+   CHAD path only when local files, compiler state, shell execution, or an
+   operation unavailable through GitHub are genuinely necessary.
+2. **Pay per boundary crossing:** collect related read-only repository facts in
+   a bounded set of calls, reuse current exact-head evidence, and avoid
+   re-fetching unchanged state. Batch independent, idempotent local diagnostics
+   in a single bounded CHAD command when permissible, without treating the
+   batch as independent remote attestation. Do **not** batch unrelated protected
+   mutations, source-sensitive proof checks, ambiguous-effect retries, or
+   evidence whose acceptance requires separate authenticated calls.
+3. **Preserve forward progress:** if the authorized next action hits an actual
+   CONTROL, remote-provider, safety, or protected-admission boundary, record
+   the exact blocked operation and continue the next independent mathematical
+   obligation. Do not multiply repair tickets, repeatedly probe the same
+   known defect, or let an infrastructure acceptance loop displace research.
+4. **Honest evidence:** a successful local command is not an independent Lean
+   replay; CI is not protected admission; source-locked math is not MATHCERT.
+   Do not relax source hashes, logical review, branch protection, or the
+   CONTROL #79 freeze to avoid latency. Protect the actual mathematical
+   certification gate while avoiding unrelated infrastructure gate coupling.
+
+This section is a worker-routing and resource-economy correction, not a
+change to CONTROL #79 admission or a new persistent service. It carries no
+authority to disable, reschedule, or retire standing automations.
+
+## Compute placement — Colab first for substantial GCL workloads
+
+**Binding worker default (Steward instruction, 2026-11-19):** For computation that exceeds a local smoke test, first use the existing GCL Colab runner and owned-session supervisor. Do not require the Human Steward to remind the worker or to name Colab again.
+
+- Route multi-shard, long-running, memory-heavy, accelerator-dependent, or repeated experimental campaigns to Colab by default. As a practical preflight, any estimated single run over roughly five minutes or an experiment spanning multiple workers/shards merits explicit Colab sizing. The cutoff is guidance, not a license to evade a stricter programme resource rule.
+- Reuse the authenticated `colab` CLI, the CHAD-owned `gcl_commander.colab_supervisor`, and the affected repository's existing Colab job scripts, protected manifests, and receipt validators. CHAD is the control/transfer, packaging, source-lock, receipt verification, and small-test host. GitHub Actions is for bounded CI and review, **not** bulk scientific execution.
+- Distinguish CPU-bound algorithms from accelerated kernels. Choose a Colab CPU/high-memory shape for CPU-only native evaluation where it fits; choose T4/L4/A100/H100 or TPU only when the workload actually uses that accelerator and the required equivalence/qualification exists. Verify actual memory/CPU, quota, availability, runtime limits, data staging, and expected compute-unit cost before significant provisioning.
+- Every scientific job must bind exact source commit and payload hash, original frozen inputs and digests, requested/observed hardware, job ID, lease and budget, resumable checkpoints, returned evidence checksums, and post-run session release/readback. Use small Colab hardware smoke tests before escalating. Keep output and scientific claim status distinct.
+- If Colab cannot accommodate the **declared** workload, first diagnose capacity, missing credentials, transport or policy. Choose a previously governed alternate external compute provider when appropriate; **never silently fall back to long-running CHAD CPU execution or a mass GitHub Actions matrix**. Do not bypass an explicit provider safety/authority denial or change frozen scientific methodology just to obtain a run.
+- A complete job has authoritative externally computed output and readback, not merely a source-level handoff, simulation, queue entry, or healthy supervisor process. Pending or failed Colab attempts must be reported with the exact blocker and next recovery action.
+
+This is an execution-placement rule, **not** new authority to incur unbounded compute charges, provision a new worker service, modify source-locked research, promote claims, or override existing guarded programme policy.
+
+## CHAD-local Lean placement — SSD by default
+
+**Binding local execution placement (Steward instruction, 2026-11-24):** All new CHAD-local GCL Lean development, scratch checks, replay preparation and bounded Lake builds use the native ext4 NVMe-backed Lean workspace environment. Do not run new Lean checks from the mechanical-disk shared checkout or from ordinary HDD-backed temporary directories.
+
+- Use `~/.local/bin/gcl-lean-work stage REPO EXACT_COMMIT PROJECT_SUBDIR NAME` for a source-locked project, or `gcl-lean-work new NAME TOOLCHAIN` for a scratch project. Stage the source and actual build tree on the SSD; do not merely relocate the compiler.
+- Use `gcl-lean-work run NAME lean FILE.lean` or `gcl-lean-work run NAME lake build`. Retain the project's exact toolchain and dependency manifest. Seed only matching locked dependencies using `gcl-lean-work seed NAME EXISTING_PINNED_PROJECT`, or retrieve the pinned package caches within the SSD workspace. Keep per-project mutable builds isolated.
+- `gcl-lean-work status` checks capacity. The launcher uses the SSD-backed toolchain store, workspace, cache and temporary directories, and refuses ordinary explicit HDD paths. On a mount or capacity failure, recover the SSD environment or follow the existing Colab execution policy; no silent mechanical-disk fallback. Do not delete another worker's active workspace.
+- The existing CMDG-specific SSD launcher remains a transitional diagnostic/replay facility. New work uses the general workspace launcher. Local operational receipts and runbook are in `~/.local/share/gcl-lean-ssd/`.
+
+This placement rule does not change Colab-first routing for substantial computation, exact-head native CI, protected admission, or mathematical certification. It does not authorize a new persistent controller or modification of source locks. Existing inactive historical checkouts remain intact.
 
 ## Governed Lean/Colab compute skill
 
@@ -47,7 +152,9 @@ For bounded work within already-authorized scope:
 4. merge through protected controls when the candidate remains mergeable and its relevant dependencies and authority boundary are unchanged;
 5. read back protected state.
 
-Do not request a fresh Human Steward approval or generic independent review for routine work. Do not manufacture a synchronization commit, update a branch, rerun unaffected checks, or invalidate a prior disposition merely because protected `main` moved. Specialist non-author review remains appropriate for substantive mathematical certification, source-semantic adjudication, constitutional authority expansion, security-sensitive protection weakening, and external claim promotion.
+Do not request a fresh Human Steward approval or generic independent review for routine work.
+
+**Review-policy source precedence.** Re-read the effective staffing standard `GCL-AGENT-STAFFING-001@1.0.0` and the current protected streamlined-execution amendment when starting or resuming a governed operation. Apply their functional, material-scope review rule, not the historical October approval tier, an earlier conversation summary, a stale runbook, or the review count returned by GitHub. A native approval requirement is a provider enforcement condition, not evidence that GCL reserves that decision or demands another human, system, account, or session. When a routine change is blocked by a remaining blanket rule, identify the exact rule and use the authorized protected reconciliation or delegated-review route; do not invent a substantive certification requirement, manufacture approval, bypass an active rule, or silently change a protected ruleset. Record the mismatch as an infrastructure obligation, distinct from the underlying work. The MATHCERT reserved certification boundary and actual independent-evidence obligations remain binding. Do not manufacture a synchronization commit, update a branch, rerun unaffected checks, or invalidate a prior disposition merely because protected `main` moved. Specialist non-author review remains appropriate for substantive mathematical certification, source-semantic adjudication, constitutional authority expansion, security-sensitive protection weakening, and external claim promotion.
 
 ## GCL-ID-00 identifiability preflight
 
@@ -191,3 +298,31 @@ For an admitted campaign or long-horizon workset:
   checkpoint. Rebind the operation to current authoritative state and record a
   fresh checkpoint before mutation.
 - A checkpoint is continuity metadata only. It never grants approval, merge, certification, publication, protected bypass, or mathematical-claim authority.
+
+## Public research execution (existing CONTROL lane)
+
+For the Steward's authorized public research, execute ordinary commands once in their governed environment through authenticated CONTROL `run_bash`. Follow the [native public research contract](https://github.com/grandchallenge/CONTROL/blob/233013a2c2afeb9768320181b1ca5ea06bb041af/docs/PUBLIC_CONTROL_DISCLOSURE.md#native-public-research-ordinary-bash). Begin the actual command with this comment, using the repository that owns the work and its exact anonymously public commit:
+
+```bash
+# GCL_PUBLIC_RESEARCH grandchallenge/MATH-PROGRAMME EXACT_PUBLIC_COMMIT_SHA
+# ordinary research commands follow
+```
+
+The comment declares the command and resulting output public; use it by default for eligible mathematics, compiler checks, experiments and tests. Do not designate private administration, credential access, third-party private records or unknown inputs/output. Public designation is not isolation. Preserve required governed Lean workspaces, exact-head replay, task custody, and certification rules. No special runner, separate release submission, or repeated computation solely for disclosure. Failed proof checks are publishable research. The isolated public runner and complete reviewed-transcript route remain available where appropriate.
+
+The [public console](https://grandchallenge.ai/assets/operations/live.html) is observational, not a certification or queue authority. Verify actual correlated release when practical. Preserve complete durable evidence for long, timed-out or truncated results; never reconstruct missing execution bytes. A disclosure failure does not stop authorized research.
+
+## Live research execution context
+
+For ordinary assigned, publishable research performed through authenticated CONTROL Bash, use the [admitted native public research designation](https://github.com/grandchallenge/.github/blob/a4e7e5ca203d32d2e34c80db3ed3fe2b6438f562/AGENTS.md#open-research-execution-and-disclosure) by default. Begin the actual command with the exact owning public repository and anonymously public revision, then the [research-thread convention](https://github.com/grandchallenge/grandchallenge.github.io/blob/1139be5a66a1e5111adcbe5c871cd5d4db7ece1b/README.md#live-research-console):
+
+```bash
+# GCL_PUBLIC_RESEARCH grandchallenge/OWNING-REPOSITORY EXACT_PUBLIC_COMMIT_SHA
+# GCL_THREAD: stable-assignment-or-investigation-id
+# GCL_TITLE: Actual research title
+# GCL_OBJECTIVE: Actual objective
+# GCL_RESEARCH: Question being investigated
+# GCL_EXECUTE: Actual planned execution
+```
+
+After those comments execute the ordinary governed research once. Where warranted by its actual observed result, emit `GCL_FINDING:`, `GCL_NEXT:`, or `GCL_BLOCKER:` in the same captured output. Do not invent a result, publish private or unknown material, add narration-only invocations, repeat computation for publicity, or treat publication as certification. Preserve the immutable assignment, lease, proof, evidence and compute-placement rules. Workers without CONTROL continue their existing durable return path without a new authentication requirement. Publication failure does not stop research. At a normal material checkpoint, verify correlated release when practical; no additional demonstration experiment.

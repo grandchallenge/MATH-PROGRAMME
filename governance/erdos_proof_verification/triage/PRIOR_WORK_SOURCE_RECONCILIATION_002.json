@@ -1,0 +1,127 @@
+{
+  "record_type": "ERDOS_PV_PRIOR_WORK_SOURCE_RECONCILIATION/1",
+  "governing_issue": 3266,
+  "protected_base": "1ff3d079eb0585f486778b88bf77e4138772fd8c",
+  "predecessor_inventory": "governance/erdos_proof_verification/triage/PRIOR_WORK_INVENTORY_001.json",
+  "disposition": "BOUNDED_SOURCE_DISCOVERY_REUSE_PENDING_REVIEW",
+  "catalogue": {
+    "repository": "teorth/erdosproblems",
+    "revision": "5b5a9d2e7a22f04d66590a1a666d89fa15043d7c",
+    "path": "data/problems.yaml",
+    "blob": "11c5386f3d0241ec134362e5e86681a26ba5300e",
+    "sha256": "765b21576bd72b1532cd99510a6e9a630731163aba3d1374b654fff6fb402a6e",
+    "byte_length": 497249,
+    "readback_captures": [
+      "b7c2f2457e4548e8b7ebf8db43654120",
+      "630342780de148c9866cfd10e18b0d15"
+    ],
+    "independent_execution_attested": false,
+    "authority": "current repository metadata, not native source-lock replacement or proof acceptance"
+  },
+  "problems": [
+    {
+      "problem_id": 183,
+      "catalogue_observed": {
+        "informal_status": "solved",
+        "formal_status": "Lean",
+        "status": "solved (Lean)",
+        "formal_update": "2026-08-01",
+        "formalized_update": "2026-08-07",
+        "proof_url": "https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L2999-L3051"
+      },
+      "source_scope": "Least N forcing a monochromatic triangle in every k-edge-colouring of K_N. Chapter 9 displayed consequence (4) is divergence of the kth root to positive infinity; lower bound (c*k^(1/3)/log k)^k implies this. Historical Er61 passage concerns Schur numbers, not transfer of Ramsey divergence.",
+      "source_review_refs": [
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1452#issuecomment-7372456162",
+        "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1452#issuecomment-7372541084",
+        "https://github.com/grandchallenge/MATHFORGE/blob/dbf3b099331a1807c4d3036e7a6a406711ea7cf3/sources/OPENAI-TEN-PROOFS-001/semantic/OTP-I-RAMSEY/audit_record.json"
+      ],
+      "formal_root": "94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6",
+      "reported_replay": {
+        "run_id": 31945652355,
+        "job_id": 95161117103,
+        "lean": "4.32.0",
+        "axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_in_this_tranche": false
+      },
+      "qualification_ref": "https://github.com/grandchallenge/MATHCERT/blob/18578b7f6917fec0bca4f9b5ea17fbb9541794e6/certificates/formal_sources/MC-OTP-I-RAMSEY-001.json",
+      "qualification": "MC-OTP-I-RAMSEY-QUAL-001; four exact targets only; mathematical_target_proved=false, may_promote_claim=false",
+      "remaining": "Native A issue #3213 source readback and nonauthor source-semantic adjudication; reconcile #1452 and editorial wording under existing scope. No full proof-body or whole chapter certification."
+    },
+    {
+      "problem_id": 821,
+      "catalogue_observed": {
+        "informal_status": "open",
+        "formal_status": "Lean",
+        "status": "open (Lean)",
+        "formal_update": "2026-11-29",
+        "proof_url": "https://github.com/cadamcat/totient-fibers-lean4/blob/dfce35707a67fce7362cb2bd95af8b80a0b0373e/Erdos821/Theorem.lean"
+      },
+      "source_scope": "For every real epsilon>0 infinitely many natural n have totient fiber cardinality > n^(1-epsilon). Removing n=0 preserves infinitude; positive preimage counts agree for n>0.",
+      "external": {
+        "repository": "cadamcat/totient-fibers-lean4",
+        "catalogue_revision": "dfce35707a67fce7362cb2bd95af8b80a0b0373e",
+        "audited_successor": "f75d4f2c2d6685a0547f17fa07240377aa2c2ed4",
+        "ahead_by": 6,
+        "behind_by": 0,
+        "changed_paths": [
+          "AUTHORS.md",
+          "Challenge.json",
+          "Erdos821/Challenge.lean",
+          "README.md",
+          "README_zh.md",
+          "THIRD_PARTY.md",
+          "docs/verification.md"
+        ],
+        "theorem_blob": "0d4c86cc63e1fc44e506a7fa688ea4bdbcaf0623",
+        "challenge_catalogue_blob": "2d5a1b39683fc7eb3f16de6fa06cbfa28109f6d1",
+        "challenge_audited_blob": "ac85c9a6a0878d18de3d923ca1a14e8213089c03",
+        "comparison": "Challenge.lean changed explanatory prose, not g or Statement declarations on direct readback. Challenge.json changed; comparator equivalence is not inferred. Theorem, toolchain and manifest absent from compare changed paths.",
+        "lean": "4.34.1",
+        "manifest_blob": "08ce0a9eb31339b1d12c88b6a453f5ab6b861545",
+        "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+        "oai_dependency": "adc7f1241b42e322a6451854ab7e4b4c146bf78a"
+      },
+      "prior_protected": [
+        {
+          "pr": 547,
+          "merge": "24f340903ff3b25a3b18a3a777ac7c1a49ae1cb6",
+          "scope": "external proof intake"
+        },
+        {
+          "pr": 548,
+          "merge": "e1ee3957b54d4081bcbbda4bf3866056f41c935a",
+          "scope": "conditional supply adapter"
+        },
+        {
+          "pr": 549,
+          "merge": "3e83fd41c47b96a31ac7327f58182d7def60114e",
+          "scope": "positive fiber definition bridge and infinitude transfer"
+        },
+        {
+          "pr": 552,
+          "merge": "07aeee401fb0c690fba09fbca9bd56a380387256",
+          "blob": "08c7686b421e3b5bc9f7626856a74d35a3f5a7db",
+          "scope": "local replay pass, independent provenance and analytic source review open"
+        },
+        {
+          "pr": 663,
+          "merge": "eca665fc070058874696dfd71af5fa77c7b82a60",
+          "scope": "bounded WP03 pilot; upstream unindexed epsilon>=1 theorem is not the external all-epsilon theorem"
+        }
+      ],
+      "review_identity": "Prior #552 records bounded non-authoring critical inspection and OS-only local execution; #663 explicitly discloses same actor/system and prior exposure. Fresh inspection here is not independent execution attestation.",
+      "remaining": "Native A issue #3220 and existing MATHFORGE #332/#333 F011 obligations; reuse exact positive-fiber bridge, resolve compiled dependency provenance and clean replay under existing #550 recovery contract, then independent analytic source concordance. No duplicate proof attempt; no MATHCERT certification."
+    }
+  ],
+  "limits": [
+    "No new kernel replay or proof-body certification performed.",
+    "No stage status, source lock, source issue state, certification, publication, or custody change; both rows remain PENDING.",
+    "Catalogue page search cache is stale; immutable repository readback is the current observed catalogue metadata.",
+    "Wider comment/branch/artifact inventory and separate #579 editorial amendment remain outstanding."
+  ],
+  "global_inventory_exhaustively_adjudicated": false
+}

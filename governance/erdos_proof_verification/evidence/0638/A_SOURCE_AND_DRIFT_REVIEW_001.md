@@ -1,0 +1,12 @@
+# Erdős 638: bounded source reconciliation
+
+**Original.** Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1909#issuecomment-8213047016 reused in full. Original issue 1909 remains closed. No independent specialist or certification claim.
+
+**Current source-critical record.** GCL-ERDOS-0638-SOURCE-RECONCILIATION/1 — 2026-12-30 UTC
+Original RESULT/1 7029409682 reused. Current catalogue Dec21 2026 OPEN with proposed counterexample, acknowledges missing hereditary hypothesis; literal nonhereditary family of all graphs containing a triangle excludes singleton (therefore no nonempty host; empty graph cannot force triangle) and contains all sufficiently large complete graphs by finite Ramsey. FC 53841f2d... main solved actual proof chooses all nonempty graphs and uses empty subgraph convention; hereditary variant marked solved with placeholder. Direct PRIMARY Brian Saturnino April26 2026 A counterexample to a hereditary triangle Ramsey compactness problem, woeowiegj/Erdos638 feb8eec8873bfef692ea85e831b5ec907b0d21d8 paper/erdos-638.pdf SHA256 c5582e602eae4fec04215625a1c69f739c0712216ed4c90eadfc7622fd354233, abstract and introduction expressly ordinary and induced-subgraph versions negative for every infinite cardinal, sparse triangle-copy Ramsey theorem as external input. Exact external FC bridge AItoBit/formal-conjectures 3b1d20570f88d7d0d7ad4271db811c2b22f7501f/proofs/erdos638/Bridge638.lean SHA256 2deb236617cf370fa0e196d6c3b670f2eb75ff72bde809a111e778fb470a77e2 theorem erdos_638_ordinaryHereditary L87 and frozen_subgraph_closed L122 actual bridges; no kernel replay. Material current status conflict; HOLD pending protected source reconciliation, distinguish literal elementary counterexample from stronger hereditary proof. No source-status/cert/queue change.
+
+**New source readback.** Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript e759dccb18d6a95b113ee9e947c16f5dfa4dadc9. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved.
+
+**Scope controls.** Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay.
+
+**Disposition.** Scientific and source-status holds are preserved. No source acceptance, GCL certification or publication.

@@ -9,6 +9,7 @@ from types import SimpleNamespace
 from unittest import mock
 
 import policy_oz_replay as oz
+import policy_audit
 
 
 class OzReplayRoutingTests(unittest.TestCase):
@@ -30,6 +31,52 @@ class OzReplayRoutingTests(unittest.TestCase):
 
     def test_full_sentinel_selects_all_measured_heavy_replays(self) -> None:
         self.assertEqual(oz.select_heavy(None), list(oz.HEAVY_MODULES))
+
+    def test_audit_partition_receipts_and_non_audit_rejection(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            report = os.path.join(temporary, "receipt.json")
+            modules = policy_audit.oz_partitions(oz.HEAVY_MODULES)["heavy-04"]
+            records = [{"module": m, "status": "PASS"} for m in modules]
+            with (
+                mock.patch.dict(os.environ, {"GCL_POLICY_AUDIT_PARTITION": "heavy-04"}, clear=False),
+                mock.patch.object(oz.sys, "argv", ["policy_oz_replay.py", "--report-json", report]),
+                mock.patch.object(oz, "_changed_paths", return_value=("workflow_dispatch", None)),
+                mock.patch.object(oz, "_run_selected", return_value=records) as execute,
+                mock.patch.object(oz, "_write_report") as write,
+            ):
+                self.assertEqual(oz.main(), 0)
+                execute.assert_called_once_with(modules, include_fast=False)
+                self.assertEqual(write.call_args.args[-1], modules)
+                execute.return_value = records[:-1]
+                self.assertEqual(oz.main(), 2)
+                execute.return_value = records + records[:1]
+                self.assertEqual(oz.main(), 2)
+            with (
+                mock.patch.dict(os.environ, {"GCL_POLICY_AUDIT_PARTITION": "heavy-04"}, clear=False),
+                mock.patch.object(oz.sys, "argv", ["policy_oz_replay.py"]),
+                mock.patch.object(oz, "_changed_paths", return_value=("pull_request", [])),
+                mock.patch.object(oz, "_run_selected") as execute,
+            ):
+                self.assertEqual(oz.main(), 2)
+                execute.assert_not_called()
+
+    def test_unrelated_and_scheduled_routes_never_execute_science(self):
+        for event, changed, mode, status in (
+            ("pull_request", ["ci/policy_impact.py"], "routed", 0),
+            ("push", ["campaigns/birch_swinnerton_dyer/README.md"], "campaign", 0),
+            ("schedule", None, "campaign", 0),
+            ("schedule", None, "routed", 2),
+        ):
+            with (
+                mock.patch.dict(os.environ, {}, clear=True),
+                mock.patch.object(oz.sys, "argv", ["policy_oz_replay.py", "--mode", mode]),
+                mock.patch.object(oz, "_changed_paths", return_value=(event, changed)),
+                mock.patch.object(oz, "_run_selected") as execute,
+                mock.patch.object(oz, "_write_report"),
+            ):
+                self.assertEqual(oz.main(), status)
+                execute.assert_not_called()
+        self.assertEqual(oz.select_heavy(["requirements/oz_source_revision_delta.txt"]), list(oz.HEAVY_MODULES))
 
     def test_merge_group_routes_exact_payload_transition(self) -> None:
         base = "a" * 40

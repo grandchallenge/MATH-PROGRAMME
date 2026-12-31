@@ -17,6 +17,8 @@ GCL has organized precise definitions, useful equivalences and common mistakes i
 **New research accompaniment (November 2026):** [P versus NP from Above](../pnp_above/index.md) explores whether MIP* = RE verification compression can produce a transferable classical lower-bound principle. Read the [educated-lay primer](../pnp_above/primer.md), [technical spine](../pnp_above/technical.md), [evidence register](../pnp_above/evidence.md), and [working preprint record](../pnp_above/preprint.md). This is an exploratory approach, not a proof of P = NP or P != NP.
 
 
+**Current research addendum, 24 November 2026:** [PNP-ABOVE through WP38B](../pnp_above/coverage.md) establishes exact native polynomial decision–witness equivalence on its restricted compressed promise. A fast decision solver would allow fast construction of a canonical satisfying assignment; conversely, fast witness construction on satisfiable inputs alone (with a total polynomial runtime bound) would give fast decision by checking the output. The unrestricted lower bound and separate standard-machine concordance remain open. Read the [worked primer](../pnp_above/primer.md#from-knowing-that-a-solution-exists-to-finding-it).
+
 !!! info "Research surface authority"
     **LIVE:** https://github.com/grandchallenge/MATH-PROGRAMME/issues/162  
     **AUTHORITY:** `PNP-WP00-source-definition-equivalence-audit.md`.  

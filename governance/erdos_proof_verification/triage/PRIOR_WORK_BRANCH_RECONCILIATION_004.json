@@ -1,0 +1,163 @@
+{
+  "record_type": "ERDOS_PV_PRIOR_WORK_BRANCH_RECONCILIATION/1",
+  "governing_issue": 3266,
+  "protected_base": "535b96b84472e8a54fac3a8474d6d2d8da87fe17",
+  "preceding_recovery": "governance/erdos_proof_verification/triage/PRIOR_WORK_0027_RECOVERY_003.json",
+  "disposition": "BOUNDED_RECOVERY_ADMITTED_AND_PENDING_CANDIDATE_DISCOVERY",
+  "problem_27": {
+    "reuse_disposition": "REUSED_SCOPE_VERIFIED",
+    "historical_head": "42867bbe7a5bc3a13ee106e3d984fdbbb9c321cc",
+    "pr": 3968,
+    "candidate": "a5bf3bc583d990539780d885a62cd422e210a530",
+    "merge": "535b96b84472e8a54fac3a8474d6d2d8da87fe17",
+    "merged_at": "2026-12-03T09:37:52Z",
+    "candidate_checks": 5,
+    "merge_group_checks": 5,
+    "protected_readback": {
+      "matched": 10,
+      "expected": 10,
+      "capture": "e58cf26a034d489bbcbaa53255814cfb"
+    },
+    "replays": [
+      {
+        "run": 47072315225,
+        "job": 144134838248,
+        "artifact": 15702745966,
+        "sha256": "d594ebc2088f51ac12c4fd004da2d1891609e539721462a98fc00d9134b3f4fa"
+      },
+      {
+        "run": 47073270506,
+        "job": 144138156474,
+        "artifact": 15702432571,
+        "sha256": "96858355a3542cd706ac7bcf87546e847deb253b2a685479b2764414d27c94df"
+      }
+    ],
+    "lean": "4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "axiom_reports": 14,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scope": "Finite CRT pair compatibility, nonnegative weighted projection deduplication and finite averaged correlation bound; not analytic estimates or full Theorem B kernel proof.",
+    "elementary_analytic_reconstruction": {
+      "historical_head": "9037969c22dcd77508dcb4c32d7e34c050ff8df5",
+      "pr": 3728,
+      "protected_merge": "f4ad57e25f268f7ac18a10a4056cf978b6aa9286",
+      "matched_artifacts": 3,
+      "scope": "Ordinary mathematical reconstruction of H1–H3, not kernel replay."
+    },
+    "remaining": "Analytic kernel estimates, geometric mean, full Theorem B; preserve previously admitted native A–D evidence and closure."
+  },
+  "problem_561": {
+    "reuse_disposition": "REUSE_PENDING_REVIEW",
+    "existing_research_issue": 3490,
+    "existing_native_status": "ADMITTED_BOUNDED_COMPLETE",
+    "candidates": [
+      {
+        "head": "559eb4649f57d24a38179941b64fbfcdd28bf946",
+        "pr": 3509,
+        "path": "research/erdos-561/ERDOS_561_FULL_422_431_PROOF.md",
+        "blob": "d725cb9fca08a87386829bd27e3ad3485c27ea31",
+        "scope": "Fixed original asymmetric size Ramsey number F(4,2,2) versus F(4,3,1) = 24 candidate; joint 17-edge residual and independent-k-apex theorem.",
+        "reported": "Paper under review, historical local exact finite enumeration; PR conflicts; no separate substantive mathematical adjudication.",
+        "disposition": "REUSE_PENDING_REVIEW",
+        "selected_path_not_found_at_base": "e4dbb6aa9212fccf35f6af172219f7d725f03816"
+      },
+      {
+        "head": "983145f52ff89784395db35438d28932aa236289",
+        "pr": 3519,
+        "path": "research/erdos-561/STRUCTURAL_NO_GO_AND_REPLACEMENT.md",
+        "blob": "e4fc1b999181c0c7136bf6fb1e17c52589416e5c",
+        "scope": "Optimal uniform-star mixture invalidates universal maximum-degree forest deletion strategy; independent-apex list-colouring and conditional Class-II gate.",
+        "reported": "Under review, original conjecture not refuted; Class-II result assumes open joint residual bound.",
+        "disposition": "REUSE_PENDING_REVIEW",
+        "selected_path_not_found_at_base": "e4dbb6aa9212fccf35f6af172219f7d725f03816"
+      },
+      {
+        "head": "b4d6f1c38b69e1dd534756643cd997b8ccd6a4f9",
+        "path": "research/erdos-561/joint-general/ALL_S_BLUE_MATCHING_EVIDENCE.json",
+        "blob": "496a42c8c07aa3bf47280a7057ccdba75ced933a",
+        "scope": "All-s BLUE single matching criterion, claims 45–46; support >=3s-1, V>=2, zero penalty for exactness plus additional original-core condition.",
+        "reported": "179928 parameter cells reported local; final source lock and substantive review pending; general positive penalty not closed.",
+        "disposition": "REUSE_PENDING_REVIEW",
+        "selected_path_not_found_at_base": "e4dbb6aa9212fccf35f6af172219f7d725f03816"
+      },
+      {
+        "head": "1fe0ef3e80c790a50b46909806f37dd2c1a32538",
+        "path": "research/erdos-561/joint-general/FACTORCRITICAL_COMPONENT_ORDER_EVIDENCE.json",
+        "blob": "ace5b56ed718dd4738abbaf8dded54ce9f6d4f92",
+        "scope": "Factorcritical component-order matching criterion, conditional exact JOINT and lower bound; 54-claim ledger.",
+        "reported": "Local replay reported: 179928 grid cells, 1059 additional joint and 574 additional original classifications relative to its own baseline; not disjoint gains across branches; source candidate not merged.",
+        "disposition": "REUSE_PENDING_REVIEW",
+        "selected_path_not_found_at_base": "e4dbb6aa9212fccf35f6af172219f7d725f03816"
+      },
+      {
+        "head": "ad11429aac467bd59ad1d6134a0b6ab79c2fa26b",
+        "path": "research/erdos-561/joint-general/RECURSIVE_VERTEX_BUDGET_CERTIFICATE_EVIDENCE.json",
+        "blob": "c452e479448728c2b131c446fca305e4190680cf",
+        "scope": "Zero-cap monochrome and opposite-parity vertex-budget transfer rules with sharp JOINT hypothesis.",
+        "reported": "Declared 179928 grid, 174 additional joint and 1435 original classifications relative to its own baseline; exact-head replay explicitly pending.",
+        "disposition": "REUSE_PENDING_REVIEW",
+        "selected_path_not_found_at_base": "e4dbb6aa9212fccf35f6af172219f7d725f03816"
+      }
+    ],
+    "review_identity": "Historical local OS-account reports and role-scoped reviews; no fresh independent replay or mathematical adjudication of these branches in this tranche.",
+    "remaining": "Use existing #3490 and #3243 source-level obligations; reconcile overlapping claim IDs/baselines and exact source closures before review or admission; no duplicate dispatch. Unrestricted conjecture remains open."
+  },
+  "branch_census": {
+    "counts": {
+      "MATH-PROGRAMME": 2053,
+      "MATHSOLVE": 214,
+      "MATHFORGE": 49,
+      "MATHCERT": 35,
+      "total": 2351
+    },
+    "captures": [
+      "0ce2c06eae764c21b268f2f2dab22f9d",
+      "78db2e03f50d4d23b5750ed7fe514a65",
+      "fa343009d55c4dd8b3d0a74dadeea898",
+      "0647d38ddb88406789dba47a93afdab5",
+      "280e7a7f4fa642b5981f4fa2c9f72efe",
+      "021b9d7f32da4848a6e3a8fb77f8f6b5"
+    ],
+    "false_positives": [
+      {
+        "problem": 24,
+        "head": "33ed582e12bfccd875983e99adffe5c22696f2ab",
+        "reason": "Queue publisher test"
+      },
+      {
+        "problem": 4,
+        "head": "ffc3fa0a53aa67d4e510d224dbae1b7f8cd2317e",
+        "reason": "#470/#593 workflows, not #4 proof"
+      },
+      {
+        "problem": 41,
+        "head": "4cabf464072827fcee0b9381d08757ea8d694710",
+        "reason": "Infrastructure-only delta"
+      },
+      {
+        "problem": 241,
+        "head": "6ae554a2280e2d46c0ed9979470f7d567ed62f46",
+        "reason": "CMDG queue metadata at tip"
+      }
+    ],
+    "limits": "Non-atomic strict numeric branch-name census, not exhaustive tree inspection; other leads remain."
+  },
+  "artifact_inventory": {
+    "counts": {
+      "MATH-PROGRAMME": 40485,
+      "MATHSOLVE": 5551,
+      "MATHFORGE": 2485,
+      "MATHCERT": 633,
+      "total": 49154
+    },
+    "capture": "9d0abb5dc76646a49d0f6dae640a766a",
+    "limits": "Metadata counts only, not exhaustive download or adjudication; two exact #27 replay artifacts now verified."
+  },
+  "native_stages_changed": false,
+  "certification_changed": false,
+  "global_inventory_exhaustively_adjudicated": false
+}

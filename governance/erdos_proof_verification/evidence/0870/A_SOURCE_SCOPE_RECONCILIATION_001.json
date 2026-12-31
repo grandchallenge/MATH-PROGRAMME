@@ -1,0 +1,100 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0870-A",
+  "problem_id": 870,
+  "parent_cohort_issue": 3220,
+  "source_audit_issue": 2141,
+  "claim_sha": "cdb6b9eb3bf9dc58c4572c54e24f1463c3934e12",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "58fe2d021f53156e93e44f11052ccf647d366acbb8056beb784cb925bbc2353a",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6159565004,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2141#issuecomment-6159565004",
+      "sha256": "9e63d6f5466a4c92b510360403d45bedda6c2d3c913014fca218dadd6701e017"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 870,
+    "blob": "4c3f233dec31374b7d4d0b438b3a6238bc1803df",
+    "path": "governance/erdos_compendium/editorial/0870.md",
+    "norm": "63aa7838109d772b9f80324767596485a19a4dbd52606cab2f7a6043f530389a",
+    "maths": 10,
+    "stage": "44a5440d1ba981216ed44f32015407cea94c55f9",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_changed": false
+  },
+  "next_action": "Protected Phase A evidence and custody; preserve original source integrity and separate scoped editorial decision.",
+  "literature_status_current": "SOURCE_CONFLICT__AT_MOST_ORDER_NEGATIVE_CLAIM_VS_ORIGINAL_EXACT_DISJOINT_SCOPE",
+  "source_files": {
+    "0870-ErNa88.pdf": {
+      "file": "0870-ErNa88.pdf",
+      "sha256": "35016c644868efd14d4e627175ab7b427a57d0fb93cf2f7aec87e71818a9eb20",
+      "bytes": 598175
+    },
+    "870-catalogue.html": {
+      "file": "870-catalogue.html",
+      "sha256": "aba0cca94209a93d23dcbabbd400b610253bc29132ce8d3c7dac917f2c68af5a",
+      "bytes": 29273
+    },
+    "0870-Turturean.pdf": {
+      "file": "0870-Turturean.pdf",
+      "sha256": "73134b8acf4e5a54ad8e3e52f6e16249dd1a205a97a424f73c5b0ff3dcb4ac66",
+      "bytes": 551682
+    },
+    "0870-Larsen.pdf": {
+      "file": "0870-Larsen.pdf",
+      "sha256": "7c9f114c74c2d2ba5d32cb10c4f2700a5c05cb8526f2606f712846802ee6b1d5",
+      "bytes": 322903
+    },
+    "0870-Defs.lean": {
+      "file": "0870-Defs.lean",
+      "sha256": "58dccebc56c15dc9fb32e9f13af776403ae63e9c10b1604aad7b69fca81dc7d2",
+      "bytes": 205310
+    },
+    "0870-Main.lean": {
+      "file": "0870-Main.lean",
+      "sha256": "238fb4a755e571ac00239f5cac745741b3b54b1fb66e1dc81fa46ba1abe426eb",
+      "bytes": 224
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "bec6edd106b81779c025e793b3eac5df4d034e1e5fbb560bc479d53245890191",
+      "bytes": 2402
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "7b50fe0825fe55634f8b2946be5b038f1b6496dba861618107cdde0471b83720",
+      "bytes": 321
+    }
+  },
+  "source_lock": {
+    "original": "ErNa88 pp1,6,8 original exact h, f(n) maximal pairwise disjoint representations in Thms4/5, Problem3 refers f(n). Modern total at-most multisets differ, especially k>=3. Exact two pair representations are disjoint at fixed target except identical pair.",
+    "current": "Maintained #870 OPEN Dec21, negative external claim linked, no FC admitted. Cannot infer historical exact-h/disjoint counterexample from at-most-k theorem.",
+    "new_claim": "Turturean pinned a732dee4fbbef41e8a300aef264a3bc1bf505862 actual June21-page paper, Theorem1.1, Props2.1,3.2,4.1; Larsen-Larsen arXiv2601.18507 actual Theorem1 exact pair count and no minimal exact order2. Turturean amplifies residue counts and handles k3 clustered shifts. Actual Defs.lean RepAtMost positive multiset, BasisAtMost eventual, LogRepLowerBound, ContainsNoMinimalSubbasis and target; Main.lean final proof, native exact head28247948505/job build success, raw logs unavailable. No kernel replay."
+  },
+  "semantic_comparison": {
+    "original": "ErNa88 pp1,6,8 original exact h, f(n) maximal pairwise disjoint representations in Thms4/5, Problem3 refers f(n). Modern total at-most multisets differ, especially k>=3. Exact two pair representations are disjoint at fixed target except identical pair.",
+    "current": "Maintained #870 OPEN Dec21, negative external claim linked, no FC admitted. Cannot infer historical exact-h/disjoint counterexample from at-most-k theorem.",
+    "new_claim": "Turturean pinned a732dee4fbbef41e8a300aef264a3bc1bf505862 actual June21-page paper, Theorem1.1, Props2.1,3.2,4.1; Larsen-Larsen arXiv2601.18507 actual Theorem1 exact pair count and no minimal exact order2. Turturean amplifies residue counts and handles k3 clustered shifts. Actual Defs.lean RepAtMost positive multiset, BasisAtMost eventual, LogRepLowerBound, ContainsNoMinimalSubbasis and target; Main.lean final proof, native exact head28247948505/job build success, raw logs unavailable. No kernel replay.",
+    "negative_control": "100 target exact vs at-most test; 99 families sharing fixed summand demonstrate all vs disjoint counts. Not full theorem proof."
+  },
+  "finite_fixture": {
+    "control_capture": "061cd2632d954dc98235e37122a94964",
+    "receipt_sha256": "6a61301d733db8a95624ffab7f075d4730b277832b9ad98580e7d26840e2b61f",
+    "scope": "100 target exact vs at-most test; 99 families sharing fixed summand demonstrate all vs disjoint counts. Not full theorem proof."
+  }
+}

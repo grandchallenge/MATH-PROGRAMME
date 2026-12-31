@@ -1,0 +1,151 @@
+{
+  "record_type": "ERDOS_PV_A_SOURCE_SCOPE_RECONCILIATION/1",
+  "assignment_id": "ERDOS-PV-0007-A",
+  "source_issue": 1276,
+  "source_issue_body_sha256": "fcb9dc11dcb66e3db73d023e59097f24315571217938bacf806003bfb71e2500",
+  "claim_sha": "d9d22c820e582d686c19504b190e13c8632788a9",
+  "prior_source_return": 6103364800,
+  "prior_critical_review": 6376968066,
+  "prior_review_disposition": "REVISE",
+  "prior_finite_math": "SOURCE_ACCEPTED_FINITE_SCOPE",
+  "catalogue": {
+    "repository": "teorth/erdosproblems",
+    "commit": "c1515ff370fa57e80c2122d72eeb4489f3529917",
+    "blob": "194e7dde40488f7fcd812335edfa5bf4dd15fbc0",
+    "sha256": "b86291a20a1bc52e53ac8d139a16a04f8a8fb8fd68bb0cc3133107c40b8c0118",
+    "entry": {
+      "number": "7",
+      "prize": "$25",
+      "informal_status": {
+        "state": "verifiable",
+        "last_update": "2025-08-31"
+      },
+      "formal_status": {
+        "state": "unformalized"
+      },
+      "status": {
+        "state": "verifiable",
+        "last_update": "2025-08-31"
+      },
+      "oeis": [
+        "A399152"
+      ],
+      "formalized": {
+        "state": "yes",
+        "last_update": "2026-04-20"
+      },
+      "forum": {
+        "posts": 23
+      },
+      "tags": [
+        "number theory",
+        "covering systems"
+      ]
+    }
+  },
+  "sources": {
+    "frozen_statement": {
+      "repository": "google-deepmind/formal-conjectures",
+      "commit": "85f863718beeec7b58a3a1926ee92e3472bc2020",
+      "path": "FormalConjectures/ErdosProblems/7.lean",
+      "blob": "3736f8bf0a22dd66e27a21b36f508e806ca471f8",
+      "sha256": "75da9c886db9a273a89ff0a0e907cecbe1a6f3add78f5158a8b94e5150f99e03"
+    },
+    "frozen_helper": {
+      "repository": "google-deepmind/formal-conjectures",
+      "commit": "85f863718beeec7b58a3a1926ee92e3472bc2020",
+      "path": "FormalConjecturesForMathlib/NumberTheory/CoveringSystem.lean",
+      "blob": "c80959436e91f9f8e6dc923f6a9b2892254f3199",
+      "sha256": "53632b1bf174607dddb33fc31a1a5693d46097c5062631353f83d10c06627288"
+    },
+    "current_statement": {
+      "repository": "google-deepmind/formal-conjectures",
+      "commit": "9eff2f0c9a99a20a3509096edee655025c1c44f1",
+      "path": "FormalConjectures/ErdosProblems/7.lean",
+      "blob": "234f8c82195cc04d141adc843bfb6f409b9554f0",
+      "sha256": "74398d221227bcb2bdd7f3d9f070f438c5d3536e079fb1b9281d7e1be601941e"
+    },
+    "current_helper": {
+      "repository": "google-deepmind/formal-conjectures",
+      "commit": "9eff2f0c9a99a20a3509096edee655025c1c44f1",
+      "path": "FormalConjecturesForMathlib/NumberTheory/CoveringSystem.lean",
+      "blob": "c80959436e91f9f8e6dc923f6a9b2892254f3199",
+      "sha256": "53632b1bf174607dddb33fc31a1a5693d46097c5062631353f83d10c06627288"
+    },
+    "centurion_Erdos7/AxiomAudit.lean": {
+      "repository": "ibrahimmian36/centurion",
+      "commit": "76ed2325673ade215d8ce56e2c6d66bffd6d0ed4",
+      "path": "Erdos7/AxiomAudit.lean",
+      "blob": "8196010711ee15188e685337c46c19acf4972ceb",
+      "sha256": "de6628cc4ca92ff0dbab3771f64db50a6399ed6dbd5ba09a9a62d038d43a49dc"
+    },
+    "centurion_Erdos7/Bridge.lean": {
+      "repository": "ibrahimmian36/centurion",
+      "commit": "76ed2325673ade215d8ce56e2c6d66bffd6d0ed4",
+      "path": "Erdos7/Bridge.lean",
+      "blob": "e2361ea318a10773ebddfe309c500a79345427bf",
+      "sha256": "3bebe1404489735f8cc0a2c45822f45ecedf6e1efc723bf45b205f9041d66ad0"
+    },
+    "centurion_Erdos7/Enumeration.lean": {
+      "repository": "ibrahimmian36/centurion",
+      "commit": "76ed2325673ade215d8ce56e2c6d66bffd6d0ed4",
+      "path": "Erdos7/Enumeration.lean",
+      "blob": "1a24568964074c7037eca0f2f2f6c9d2b48f163a",
+      "sha256": "693097befdc59aa4114b22db3a2aa523d2200fc86aa29b1e04ca2fc7dff66d96"
+    },
+    "centurion_lake-manifest.json": {
+      "repository": "ibrahimmian36/centurion",
+      "commit": "76ed2325673ade215d8ce56e2c6d66bffd6d0ed4",
+      "path": "lake-manifest.json",
+      "blob": "a20e077ff2f1c0af0564dcde98ab5dda27585bd2",
+      "sha256": "56cb5b06edcb029699a7118e08bbe1673618015338fc5afe15212ac7f56bea87"
+    },
+    "centurion_lean-toolchain": {
+      "repository": "ibrahimmian36/centurion",
+      "commit": "76ed2325673ade215d8ce56e2c6d66bffd6d0ed4",
+      "path": "lean-toolchain",
+      "blob": "af9e5d339aeb37e4e6ba2603fb873e637678e304",
+      "sha256": "54727eec5cba149c18842e6deb5c41b369d66455c93ce135d7d5347c782b2325"
+    }
+  },
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "mathlib_commit": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "mirror_fields_exact_text_match": true,
+  "frozen_and_current_helper_byte_identical": true,
+  "current_statement_drift": "DIRECT_EXISTENTIAL_PLACEHOLDER_REPLACES_ANSWER_IFF__BODY_UNPROVED",
+  "external_targets": [
+    "Erdos7.coversInt_iff_coversZMod",
+    "Erdos7.FC.exists_strictCoveringSystem_odd",
+    "Erdos7.FC.fc_concrete_of_strictCoveringSystem",
+    "Erdos7.FC.fc_odd_strictCoveringSystem_lcm_gt_10000",
+    "odd_covering_lcm_gt_10000"
+  ],
+  "literature_leads": [
+    {
+      "id": "arXiv:2607.25628",
+      "date": "2026-07-28",
+      "claim": "L>10000 and bidirectional bridge to mirrored covering system",
+      "status": "AUTHOR_REPORTED_KERNEL_CHECKED_NOT_GCL_REPLAYED"
+    },
+    {
+      "id": "arXiv:2611.15110",
+      "date": "2026-11-11",
+      "claim": "Theorems 1.1 and 1.2: 45 divides L and minimum modulus <=9",
+      "status": "PREPRINT_SOURCE_CLAIM_NOT_PROOF_AUDITED"
+    }
+  ],
+  "captures": [
+    "de0a64000741434888e7fb432f5da26e",
+    "454895f842144fbeb64c93d6f33fb486",
+    "81afcf6661814163ae9da9e44ef74948",
+    "d5eeea2bdb644347ac71ae438a81dbeb"
+  ],
+  "nonclaims": {
+    "global_solution": false,
+    "external_kernel_replayed": false,
+    "native_provider_bridge_compiled": false,
+    "preprint_proof_verified": false,
+    "mathcert_certified": false
+  },
+  "disposition": "SOURCE_SCOPE_RECONCILED_CANDIDATE"
+}

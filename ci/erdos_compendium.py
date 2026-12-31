@@ -12,6 +12,7 @@ import re
 import shutil
 from collections import Counter
 from pathlib import Path
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "governance/erdos_catalogue/REGISTRY.json"
@@ -19,16 +20,27 @@ EDITORIAL = ROOT / "governance/erdos_compendium/editorial"
 ACCEPTANCE = ROOT / "governance/erdos_compendium/EDITORIAL_ADMISSIONS.json"
 RENDER_AMENDMENTS = ROOT / "governance/erdos_compendium/EDITORIAL_RENDER_AMENDMENTS.json"
 STATUS_AMENDMENTS = ROOT / "governance/erdos_compendium/EDITORIAL_STATUS_AMENDMENTS.json"
+STATUS_0579_AMENDMENT = ROOT / "governance/erdos_compendium/EDITORIAL_STATUS_AMENDMENT_0579.json"
 EC005_TYPOGRAPHY_AMENDMENTS = ROOT / "governance/erdos_compendium/EDITORIAL_TYPOGRAPHY_AMENDMENTS_EC005.json"
 LEGACY25_TYPOGRAPHY_AMENDMENTS = ROOT / "governance/erdos_compendium/EDITORIAL_TYPOGRAPHY_AMENDMENTS_LEGACY25.json"
 FOUR_DISPLAY_AMENDMENTS = ROOT / "governance/erdos_compendium/EDITORIAL_DISPLAY_MATH_AMENDMENTS_FOUR.json"
 # Existing published exemplars #1–#3 predate this acceptance ledger. They are
 # preserved only as clearly qualified LEGACY articles, not reviewed admissions.
 LEGACY_EXEMPLARS = frozenset({1, 2, 3})
+# An originally grandfathered article may leave legacy status ONLY after a
+# separate, exact-manuscript protected editorial admission and public readback.
+# Each permitted legacy promotion is individually hash-pinned. This does
+# not admit #3 or any future edit.
+LEGACY_PROMOTION_SHA256 = {
+    1: "64026cab37a6ba0bbe18d154ad64b38fe311d933dd0804e2c1a3414a9802cf78",
+    2: "5ba086f3883660dd00f3c7d08337f359c0246c3150afc4b1c47fcd051236fe3a",
+}
 # Older #4 also predates cross-renderer delimiter enforcement; remediate separately.
-MATH_DELIMITER_LEGACY = frozenset({1, 2, 3, 4})
+MATH_DELIMITER_LEGACY = frozenset({1, 3, 4})
 GENERATED = ROOT / "docs/erdos"
 EXPECTED_COUNT = 1221
+GENERATED_CATALOGUE_HEADING = "Catalogue and evidence provenance"
+GENERATED_PV_HEADING = "Recorded proof-verification evidence"
 REQUIRED_EDITORIAL_HEADINGS = (
     "## The question in plain language",
     "## A small example",
@@ -66,7 +78,7 @@ def load_admissions(path: Path = ACCEPTANCE) -> dict[int, dict]:
         if not isinstance(row, dict) or set(row) != required:
             raise ValueError("Incomplete or unexpected editorial admission fields")
         n = row["problem_id"]
-        if (type(n) is not int or n <= 0 or n in LEGACY_EXEMPLARS
+        if (type(n) is not int or n <= 0 or (n in LEGACY_EXEMPLARS and row["source_sha256"] != LEGACY_PROMOTION_SHA256.get(n))
                 or n in accepted or not re.fullmatch(r"[0-9a-f]{64}", row["source_sha256"])):
             raise ValueError("Invalid, duplicated, or legacy editorial admission identity")
         for key, pattern in link_patterns.items():
@@ -120,7 +132,7 @@ def load_batch_admissions(path: Path = ACCEPTANCE) -> dict[int, dict]:
             if not isinstance(entry, dict) or set(entry) != {"problem_id", "source_sha256", "source_check"}:
                 raise ValueError("Invalid per-article batch evidence")
             n = entry["problem_id"]
-            if (type(n) is not int or n <= 0 or n in LEGACY_EXEMPLARS or n in accepted
+            if (type(n) is not int or n <= 0 or (n in LEGACY_EXEMPLARS and entry["source_sha256"] != LEGACY_PROMOTION_SHA256.get(n)) or n in accepted
                     or not isinstance(entry["source_sha256"], str)
                     or not re.fullmatch(r"[0-9a-f]{64}", entry["source_sha256"])):
                 raise ValueError("Invalid, duplicated, or legacy batch admission identity")
@@ -544,6 +556,89 @@ def load_batch_admissions(path: Path = ACCEPTANCE) -> dict[int, dict]:
             "exposition_review_receipt": doc["critical_review"],
             "exposition_protected_patch": doc["protected_patch"],
         }
+    # #579 status-only correction: preserve the historical accepted digest and
+    # bind the successor to the exact reviewed manuscript, not a generic override.
+    if Path(path).resolve() == ACCEPTANCE.resolve() and STATUS_0579_AMENDMENT.exists():
+        doc = json.loads(STATUS_0579_AMENDMENT.read_text(encoding="utf-8"))
+        expected = {
+            "record_type": "ERDOS_COMPENDIUM_EDITORIAL_STATUS_AMENDMENT/1",
+            "revision_id": "EC-579-STATUS-20261203",
+            "scope": "EDITORIAL_STATUS_TEXT_ONLY_NO_THEOREM_CERTIFICATION",
+            "source_issue": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3610",
+            "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3610#issuecomment-7375341976",
+            "original_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3653",
+            "original_public_parity": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3610#issuecomment-7094147832",
+            "base_main_sha": "d81e20534a27d227d9a59341180be5ca4d2d76e1",
+            "entry": {
+                "problem_id": 579,
+                "batch_id": "EC-579-20261122-EDITORIAL",
+                "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3610#issuecomment-7063981009",
+                "previous_sha256": "568c99bcd9b7d26d9d0908da943556bae2b79e4fb69c48fffc5824a1b1f881c3",
+                "corrected_sha256": "4d4e6de0acd63a2ef420729bd677fb66ce1256e9b45afcb33af4194b85a944e4"
+            }
+        }
+        old = accepted.get(579)
+        entry = expected["entry"]
+        if (doc != expected or old is None
+                or old["batch_id"] != entry["batch_id"]
+                or old["source_check"] != entry["source_check"]
+                or old["source_sha256"] != entry["previous_sha256"]
+                or hashlib.sha256(manuscript(579).encode("utf-8")).hexdigest()
+                    != entry["corrected_sha256"]):
+            raise ValueError("Invalid or stale #579 editorial status amendment")
+        accepted[579] = {**old,
+                         "source_sha256": entry["corrected_sha256"],
+                         "status_amendment_id": doc["revision_id"],
+                         "status_amendment_review": doc["critical_review"]}
+    # Source-bound explanatory recovery; preserve the historical admission.
+    # This role-scoped mathematical review does not confer theorem certification.
+    amendment = ROOT / "governance/erdos_compendium/EDITORIAL_EXPOSITION_AMENDMENT_0567.json"
+    if Path(path).resolve() == ACCEPTANCE.resolve() and amendment.exists():
+        doc = json.loads(amendment.read_text(encoding="utf-8"))
+        required = {
+            "record_type", "revision_id", "scope", "source_issue",
+            "critical_review", "protected_patch", "recovered_source_sha256", "entry"
+        }
+        root_url = "https://github.com/grandchallenge/MATH-PROGRAMME/"
+        if (not isinstance(doc, dict) or set(doc) != required
+                or doc["record_type"] != "ERDOS_COMPENDIUM_EDITORIAL_EXPOSITION_AMENDMENT/1"
+                or doc["revision_id"] != "EC-567-HISTORICAL-SOURCE-20261230"
+                or doc["scope"] != "HISTORICAL_SOURCE_CITATION_ONLY_NO_THEOREM_CERTIFICATION"
+                or doc["source_issue"] != root_url + "issues/1838"
+                or doc["critical_review"] != root_url + "issues/2552#issuecomment-8215907640"
+                or doc["protected_patch"] != root_url + "pull/4620"
+                or doc["recovered_source_sha256"]
+                    != "a6a1da4c80ebb44a83bdc648c5b9a9b3391e0b1414a0921030f1347ba1b401dc"):
+            raise ValueError("Invalid #567 exposition amendment authority or provenance")
+        entry = doc["entry"]
+        entry_fields = {
+            "problem_id", "batch_id", "source_check",
+            "previous_sha256", "corrected_sha256"
+        }
+        old = accepted.get(567)
+        if (not isinstance(entry, dict) or set(entry) != entry_fields
+                or old is None
+                or entry["problem_id"] != 567
+                or entry["batch_id"] != "EC-RECOVERY-20261230-V"
+                or old["batch_id"] != entry["batch_id"]
+                or old["source_check"] != entry["source_check"]
+                or entry["source_check"] != root_url + "issues/1838#issuecomment-8210949737"
+                or entry["previous_sha256"] != "ed7afe25ac554833f7901e9eaa436139b618647a65b3d5e6cf11ae9a9b491a0a"
+                or entry["corrected_sha256"] != "975955c20ca7e5b8f32fb08223a40893781519f603eec8b78e9a0b68f763b1af"
+                or old["source_sha256"] != entry["previous_sha256"]
+                or not isinstance(entry["corrected_sha256"], str)
+                or not re.fullmatch(r"[0-9a-f]{64}", entry["corrected_sha256"])
+                or entry["previous_sha256"] == entry["corrected_sha256"]
+                or hashlib.sha256(manuscript(567).encode("utf-8")).hexdigest()
+                    != entry["corrected_sha256"]):
+            raise ValueError("Invalid or unreviewed #567 exposition correction")
+        accepted[567] = {
+            **old,
+            "source_sha256": entry["corrected_sha256"],
+            "exposition_amendment_id": doc["revision_id"],
+            "exposition_review_receipt": doc["critical_review"],
+            "exposition_protected_patch": doc["protected_patch"],
+        }
     return accepted
 
 
@@ -600,7 +695,56 @@ def manuscript(problem_id: int, base: Path = EDITORIAL) -> str | None:
     return text
 
 
-def reader_card(row: dict, curated: str | None, commit: str, *, pending: bool = False, legacy: bool = False) -> str:
+def load_evidence_addenda(directory: Path) -> tuple[dict, dict]:
+    """Separate dated research evidence from the exact admitted manuscripts."""
+    source = directory / "PUBLIC_EVIDENCE_UPDATES_20261124.json"
+    baseline_path = directory / "RECONCILIATION_20261124.json"
+    raw = baseline_path.read_bytes()
+    doc = json.loads(source.read_text(encoding="utf-8"))
+    baseline = json.loads(raw)
+    if (doc.get("record_type") != "ERDOS_PUBLIC_EVIDENCE_ADDENDUM/1"
+            or doc.get("as_of") != "2026-11-24"
+            or doc.get("baseline_sha256") != hashlib.sha256(raw).hexdigest()):
+        raise ValueError("Unbound public evidence addenda")
+    rows = {r["problem_id"]: r for r in baseline["assessments"]}
+    result = {}
+    for entry in doc["entries"]:
+        n = entry["problem_id"]
+        if (n not in rows or n in result or entry["anchors"] != rows[n]["anchors"]
+                or entry["manuscript_blob"] != rows[n]["manuscript_blob"]
+                or entry["publication_effect"] != "DATED_EVIDENCE_ADDENDUM_ONLY"
+                or entry["theorem_promotion"] is not False or entry["certification"] is not False
+                or not all(isinstance(entry[k], str) and entry[k].strip()
+                           and "\n" not in entry[k] and "<" not in entry[k] for k in ("title", "text"))):
+            raise ValueError(f"Unbound or inflated public evidence update #{n}")
+        for a in entry["anchors"]:
+            repo, path, blob = a["repository"], a["path"], a["blob"]
+            if (repo not in ("MATH-PROGRAMME", "MATHSOLVE", "MATHCERT")
+                    or not re.fullmatch(r"[0-9a-f]{40}", blob)
+                    or not re.fullmatch(r"[0-9a-f]{40}", baseline["protected_heads"][repo])
+                    or not re.fullmatch(r"[A-Za-z0-9_./-]+", path) or ".." in path.split("/")):
+                raise ValueError(f"Invalid pinned evidence link #{n}")
+        result[n] = entry
+    if set(result) != {2, 3, 14, 248, 249, 560, 561, 602}:
+        raise ValueError("Incomplete public evidence addendum set")
+    return result, baseline["protected_heads"]
+
+
+def evidence_addendum(entry: dict, heads: dict, source: Path) -> str:
+    raw = source.read_bytes() if source.is_file() else None
+    blob = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() if raw is not None else None
+    if blob != entry["manuscript_blob"]:
+        # Do not silently attach an obsolete correction to a different manuscript.
+        return ""
+    links = [f"[Protected evidence {i+1}](https://github.com/grandchallenge/{a['repository']}/blob/{heads[a['repository']]}/{a['path']})"
+             for i, a in enumerate(entry["anchors"])]
+    return ("## Evidence update — 24 November 2026\n\n"
+            "**" + entry["title"] + "**\n\n" + entry["text"] + "\n\n"
+            + " · ".join(links) + "\n\n"
+            + "This dated evidence update is separate from article admission and mathematical certification.\n")
+
+
+def reader_card(row: dict, curated: str | None, commit: str, *, pending: bool = False, legacy: bool = False, evidence_update: str = "") -> str:
     n = row["problem_id"]
     issue = row["issue_number"]
     topics = ", ".join(clean_cell(x) for x in row["topics"]) or "not classified"
@@ -625,6 +769,8 @@ def reader_card(row: dict, curated: str | None, commit: str, *, pending: bool = 
         "are separate events.",
         "",
     ]
+    if evidence_update:
+        body.extend([evidence_update, ""])
     if curated:
         if legacy:
             body.extend([
@@ -682,7 +828,7 @@ def reader_card(row: dict, curated: str | None, commit: str, *, pending: bool = 
             "",
         ])
     body.extend([
-        "## Catalogue and evidence provenance",
+        f"## {GENERATED_CATALOGUE_HEADING}",
         "",
         f"- **Pinned catalogue source:** [teorth/erdosproblems at `{commit[:12]}`]"
         f"(https://github.com/teorth/erdosproblems/blob/{commit}/data/problems.yaml).",
@@ -698,10 +844,168 @@ def reader_card(row: dict, curated: str | None, commit: str, *, pending: bool = 
     return "\n".join(body)
 
 
+PV_ROOT = "governance/erdos_proof_verification"
+PV_COVERAGE = PV_ROOT + "/coverage/REGISTRY.json"
+PV_REGISTRY = PV_ROOT + "/registry.json"
+PV_PHASES = {"A": "Source reconciliation", "B": "Bounded mathematical work",
+          "C": "Formal and critical review", "D": "Documentary admission"}
+PV_ISSUE_BASE = "https://github.com/grandchallenge/MATH-PROGRAMME/issues/"
+PV_BLOB_BASE = "https://github.com/grandchallenge/MATH-PROGRAMME/blob/"
+PV_RECEIPTS = {"source_lock_receipt": "Source", "semantic_equivalence_receipt": "Statement",
+            "formal_replay_receipt": "Replay", "axiom_report_receipt": "Axioms",
+            "adversarial_review_receipt": "Critical review"}
+
+
+def load_public_verification(root: Path, rows: list[dict], revision: str = "main") -> dict[int, dict]:
+    """Join exact source identities; keep the pilot manifest as a separate lane."""
+    def read(rel):
+        return json.loads((root / rel).read_text(encoding="utf-8"))
+    if revision != "main" and not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("Public verification index: invalid revision")
+    coverage = read(PV_COVERAGE)
+    expected = {r["problem_id"]: r for r in rows}
+    if (len(rows) != 1221 or set(expected) != set(range(1, 1222))
+            or coverage["population"]["count"] != 1221
+            or coverage["source_registry_path"] != "governance/erdos_catalogue/REGISTRY.json"
+            or hashlib.sha256((root / coverage["source_registry_path"]).read_bytes()).hexdigest()
+               != coverage["source_registry_sha256"]
+            or len(coverage["cohorts"]) != 13):
+        raise ValueError("Public verification index: source identity mismatch")
+    records = {}
+    for cohort in coverage["cohorts"]:
+        path = cohort["packet"]
+        packet = read(path)
+        first, last = cohort["first"], cohort["last"]
+        if (packet["cohort_id"] != cohort["cohort_id"]
+                or [i["problem_id"] for i in packet["items"]] != list(range(first, last + 1))):
+            raise ValueError("Public verification index: cohort identity mismatch")
+        for item in packet["items"]:
+            n = item["problem_id"]
+            source = expected.get(n)
+            if (source is None or n in records
+                    or item["source_audit_issue"] != source["issue_number"]
+                    or item["source_issue_body_sha256"] != source["issue_body_sha256"]
+                    or item["catalogue_status_at_lock"] != source["catalogue_status"]
+                    or set(item["stage_work_items"]) != set(PV_PHASES)):
+                raise ValueError(f"Public verification index: invalid identity #{n}")
+            for phase, stage in item["stage_work_items"].items():
+                if (stage["task_id"] != f"ERDOS-PV-{n:04d}-{phase}"
+                        or type(stage["issue_number"]) is not int
+                        or stage["issue_number"] <= 0):
+                    raise ValueError(f"Public verification index: invalid stage #{n}/{phase}")
+                for key in PV_RECEIPTS:
+                    ref = stage.get(key)
+                    if isinstance(ref, str) and ref.startswith("governance/") and not (root / ref).is_file():
+                        raise ValueError(f"Public verification index: absent receipt #{n}/{phase}/{key}")
+            records[n] = {"row": item, "packet": path, "pilot": None, "revision": revision}
+    if set(records) != set(expected):
+        raise ValueError("Public verification index: incomplete population")
+    for path in read(PV_REGISTRY)["manifests"]:
+        pilot = read(path)
+        n = pilot["problem_id"]
+        record = records.get(n)
+        if (record is None or record["pilot"] is not None
+                or record["row"]["source_audit_issue"] != pilot["source_audit_issue"]
+                or record["row"]["existing_proof_issue"] != pilot["verification_issue"]):
+            raise ValueError(f"Public verification index: invalid pilot #{n}")
+        record["pilot"] = (path, pilot)
+    return records
+
+
+def pv_escaped_text(value: object) -> str:
+    text = str(value).replace("\n", " ").replace("\r", " ")
+    return re.sub(r"([\\`|\[\]<>*_{!}])", r"\\\1", text)
+
+
+def pv_status_text(value: object) -> str:
+    return pv_escaped_text(str(value).replace("_", " ").lower())
+
+def pv_public_summary(record: dict) -> str:
+    if record["pilot"]:
+        _, pilot = record["pilot"]
+        return "Pilot: " + pv_status_text(pilot["work_status"])
+    stages = record["row"]["stage_work_items"]
+    return "B: " + pv_status_text(stages["B"]["work_status"]) + "; C: " + pv_status_text(stages["C"]["work_status"])
+
+
+def pv_receipt_link(ref: str | None, label: str, revision: str = "main") -> str:
+    if isinstance(ref, str) and re.fullmatch(r"governance/[A-Za-z0-9_./-]+", ref) and ".." not in ref.split("/"):
+        return f"[{label}]({PV_BLOB_BASE}{revision}/{ref})"
+    if isinstance(ref, str) and re.fullmatch(r"https://github[.]com/grandchallenge/[A-Za-z0-9_.-]+/(?:issues/\d+(?:#issuecomment-\d+)?|actions/runs/\d+|pull/\d+(?:#issuecomment-\d+)?)", ref):
+        return f"[{label}]({ref})"
+    return ""
+
+
+def pv_public_detail(record: dict, admission: dict | None = None) -> str:
+    item = record["row"]
+    revision = record["revision"]
+    lines = [f"## {GENERATED_PV_HEADING}", "",
+             "These are the ledger's recorded work states, not a fresh audit of GitHub or the literature. "
+             "A checked auxiliary statement does not settle the original question. A missing record means "
+             "not established in this ledger, not that no work exists.", "",
+             f"- Source-audit state recorded in the cohort: **{pv_status_text(item['source_issue_live_state'])}** "
+             f"([source-audit issue]({PV_ISSUE_BASE}{item['source_audit_issue']})).",
+             f"- [Per-problem cohort record]({PV_BLOB_BASE}{revision}/{record['packet']}); "
+             f"recorded claim scope: {pv_status_text(item['scope'])}.",
+             "", ("Evidence links refer to the build checkout." if revision != "main" else
+                  "Source-archive build: repository file links point to the live main branch."),
+             "", "| Work dimension | Recorded state | Evidence pointers |", "| --- | --- | --- |"]
+    for phase, name in PV_PHASES.items():
+        stage = item["stage_work_items"][phase]
+        pointers = [f"[Work issue]({PV_ISSUE_BASE}{stage['issue_number']})"]
+        for key, label in PV_RECEIPTS.items():
+            link = pv_receipt_link(stage.get(key), label, revision)
+            if link:
+                pointers.append(link)
+        lines.append(f"| {name} | {pv_status_text(stage['work_status'])} / "
+                     f"{pv_status_text(stage['review_status'])} | {' · '.join(pointers)} |")
+    if admission:
+        source_link = pv_receipt_link(admission.get("source_check"), "Source-audit evidence", revision)
+        review_link = pv_receipt_link(admission.get("critical_review"), "Editorial review", revision)
+        if source_link and review_link:
+            lines.extend(["", f"Editorial admission separately records: {source_link} · {review_link}."])
+    formal = [s for s in item["stage_work_items"].values() if s.get("formal_replay_receipt")]
+    lines.extend(["", "- Lean replay: " +
+                  ("a replay receipt is linked above; consult its precise theorem, outcome and axiom report." if formal
+                   else "no replay receipt recorded in these cohort stages."),
+                  "- MATHCERT: " + pv_status_text(item["mathcert_status"]) +
+                  "; certification is separate from every work state above."])
+    cert_link = pv_receipt_link(item.get("certification_ref"), "Certification record", revision)
+    if cert_link:
+        lines.append("- " + cert_link)
+    if record["pilot"]:
+        path, pilot = record["pilot"]
+        lines.extend(["", f"Separate pilot: **{pv_status_text(pilot['work_status'])}**. "
+                      f"[Pilot manifest and receipts]({PV_BLOB_BASE}{revision}/{path}).",
+                      f"- Pilot's recorded scope: {pv_escaped_text(pilot['claim_scope'])}.",
+                      f"- Pilot replay state: {pv_status_text(pilot['stage_results'].get('REPLAY_EXECUTION', 'NOT_RECORDED'))}; "
+                      f"critical review: {pv_status_text(pilot['stage_results'].get('ADVERSARIAL_REVIEW', 'NOT_RECORDED'))}; "
+                      f"MATHCERT: {pv_status_text(pilot['certification_status'])}."])
+    blockers = [(phase, stage["blocker"]) for phase, stage in item["stage_work_items"].items() if stage.get("blocker")]
+    lines.extend(["", "Next work: consult the linked stage issue and scope record. " +
+                  ("Recorded blockers: " + "; ".join(phase + ": " + pv_escaped_text(value) for phase, value in blockers) if blockers else
+                   "No additional blocker is recorded here; this does not imply completion."), ""])
+    return "\n".join(lines)
+
+
 def build(*, registry: Path = REGISTRY, editorial: Path = EDITORIAL,
           output: Path = GENERATED, admissions_path: Path = ACCEPTANCE) -> dict:
     data, rows = load_registry(registry)
     admissions = load_batch_admissions(admissions_path)
+    pv_records = {}
+    if Path(registry).resolve() == REGISTRY.resolve():
+        # No network: the deployed source checkout identifies immutable links.
+        # Source-archive builds may still render, with explicitly live links.
+        revision = "main"
+        if shutil.which("git"):
+            result = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "HEAD"],
+                                    text=True, capture_output=True, check=False)
+            if result.returncode == 0:
+                revision = result.stdout.strip()
+        pv_records = load_public_verification(ROOT, rows, revision)
+    addenda, evidence_heads = ({}, {})
+    if Path(editorial).resolve() == EDITORIAL.resolve() and Path(registry).resolve() == REGISTRY.resolve():
+        addenda, evidence_heads = load_evidence_addenda(ROOT / "governance/erdos_compendium/crossrepo")
     problems = output / "problems"
     catalogue = output / "catalogue"
     for directory in (problems, catalogue):
@@ -720,8 +1024,8 @@ def build(*, registry: Path = REGISTRY, editorial: Path = EDITORIAL,
         article = manuscript(n, editorial)
         if article:
             found_ids.add(n)
-        legacy = article is not None and n in LEGACY_EXEMPLARS
         admission = admissions.get(n)
+        legacy = article is not None and n in LEGACY_EXEMPLARS and admission is None
         if admission is not None:
             if article is None:
                 raise ValueError(f"Admission without manuscript for #{n}")
@@ -742,8 +1046,12 @@ def build(*, registry: Path = REGISTRY, editorial: Path = EDITORIAL,
             pending_ids.append(n)
         if curated:
             curated_ids.append(n)
-        (problems / f"{n:04d}.md").write_text(
-            reader_card(row, curated, commit, pending=pending, legacy=legacy), encoding="utf-8")
+        card = reader_card(row, curated, commit, pending=pending, legacy=legacy,
+                           evidence_update=evidence_addendum(addenda[n], evidence_heads, editorial / f"{n:04d}.md")
+                           if n in addenda else "")
+        if n in pv_records:
+            card += "\n" + pv_public_detail(pv_records[n], admission)
+        (problems / f"{n:04d}.md").write_text(card, encoding="utf-8")
     if set(admissions) - found_ids:
         raise ValueError("Admission references an absent registry manuscript")
 
@@ -764,8 +1072,8 @@ def build(*, registry: Path = REGISTRY, editorial: Path = EDITORIAL,
             f"{len(group)} registered problems in this number range. "
             "These are source-qualified references, not 100 independently reviewed explanations.",
             "",
-            "| Problem | Pinned status | Editorial treatment | Topics |",
-            "| --- | --- | --- | --- |",
+            "| Problem | Pinned status | Editorial treatment | Recorded proof-verification work | Topics |",
+            "| --- | --- | --- | --- | --- |",
         ]
         for row in group:
             n = row["problem_id"]
@@ -776,6 +1084,7 @@ def build(*, registry: Path = REGISTRY, editorial: Path = EDITORIAL,
             lines.append(
                 f"| [#{n}](../problems/{n:04d}.md) | "
                 f"{clean_cell(row['catalogue_status'])} | {treatment} | "
+                f"{pv_public_summary(pv_records[n]) if n in pv_records else 'Not projected'} | "
                 f"{', '.join(clean_cell(t) for t in row['topics'])} |"
             )
         lines.extend(["", "[All catalogue ranges](index.md)", ""])
@@ -791,6 +1100,11 @@ def build(*, registry: Path = REGISTRY, editorial: Path = EDITORIAL,
         "",
         "The frozen status labels are **not live mathematical facts**. "
         "Read individual source histories before claiming that any problem has been proved or disproved.",
+        "",
+        "Each range separately lists the recorded proof-verification work. "
+        "Open a problem to see its source-audit record, bounded mathematical work, replay and axiom pointers, "
+        "critical review, documentary admission, separate pilot when present, and MATHCERT state. "
+        "These are ledger records, not fresh proof verdicts or a count of solved questions.",
         "",
         "## Browse by number",
         "",

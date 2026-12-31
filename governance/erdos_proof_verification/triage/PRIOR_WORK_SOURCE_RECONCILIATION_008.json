@@ -1,0 +1,240 @@
+{
+  "record_type": "ERDOS_PV_PRIOR_WORK_SOURCE_RECONCILIATION/1",
+  "governing_issue": 3266,
+  "protected_base": "61a6abc7a1a52167ddde33060744416f3629b0c9",
+  "preceding_inventory": "governance/erdos_proof_verification/triage/PRIOR_WORK_SOURCE_RECONCILIATION_007.json",
+  "disposition": "BOUNDED_PRIOR_WORK_RECONCILED_REUSE_PENDING_REVIEW",
+  "rows": [
+    {
+      "problem_id": 456,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 504,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 506,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 514,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 569,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 588,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 592,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 598,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 623,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 624,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 634,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 638,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 640,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 643,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 918,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    }
+  ],
+  "problems": [
+    {
+      "problem_id": 456,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1726,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1726#issuecomment-8213700108",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3216#issuecomment-8213800544",
+      "scope": "May positive-density result; separate Plasma AI reconstruction of third, original September source inaccessible.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 504,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1775,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1775#issuecomment-8213491211",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3217#issuecomment-8213801411",
+      "scope": "Catalogue factor discrepancy, exact Palomar upper, dyadic endpoints, finite counterexamples to intermediate lemma only.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 506,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1777,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1777#issuecomment-8213490963",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3217#issuecomment-8213801411",
+      "scope": "Purdy–Smith and Cambie–Paliy–Wrona and Wrona classifications; catalogue discrepancy.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 514,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1785,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1785#issuecomment-8213545859",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3217#issuecomment-8213801411",
+      "scope": "LRW full-length visits and exact December external quantified variants.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 569,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1840,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1840#issuecomment-8213662113",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3217#issuecomment-8213801411",
+      "scope": "Exact optimal q bound; Palomar wrapper.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 588,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1859,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1859#issuecomment-8213661834",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3217#issuecomment-8213801411",
+      "scope": "Cubic theorem and exact Palomar wrapper; supplement issue comment 8213707234.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 592,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1863,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1863#issuecomment-8213654464",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3217#issuecomment-8213801411",
+      "scope": "Paper and external order bridge, no GCL replay.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 598,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1869,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1869#issuecomment-8213661513",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3217#issuecomment-8213801411",
+      "scope": "Linked primary inaccessible; hold.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 623,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1894,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1894#issuecomment-8212430536",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3218#issuecomment-8213801137",
+      "scope": "Measurable-cardinal hypothesis versus ZFC hold.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 624,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1895,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1895#issuecomment-8212430837",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3218#issuecomment-8213801137",
+      "scope": "1968 outside-input convention versus modern exact dyadic negation.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 634,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1905,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1905#issuecomment-8213046651",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3218#issuecomment-8213801137",
+      "scope": "Beeson–Roșu prime-only classification and exact author Lean release, not general composite classification.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 638,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1909,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1909#issuecomment-8213047016",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3218#issuecomment-8213801137",
+      "scope": "Saturnino primary and hereditary bridge.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 640,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1911,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1911#issuecomment-8213047268",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3218#issuecomment-8213801137",
+      "scope": "Exact external k≥4 negative.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 643,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1914,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1914#issuecomment-8213063973",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3218#issuecomment-8213801137",
+      "scope": "HMY and Zhang, maximum, threshold and equality residues.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 918,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 2189,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2189#issuecomment-8213063704",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3221#issuecomment-8213800833",
+      "scope": "Exact Palomar second question only.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    }
+  ],
+  "native_stages_changed": false,
+  "certification_changed": false,
+  "independent_execution_attested": false,
+  "global_inventory_exhaustively_adjudicated": false
+}

@@ -12,10 +12,10 @@ Can the protected WP01 eight-dimensional positive weight quotient be reconstruct
 
 The target is not an empirical fit. It is an exact structural map, if one exists,
 
-[
-Psi:mathcal G_{mathrm{C05}}longrightarrow mathcal Q,qquad
-mathcal Q=(mathbb R_{>0})^8,
-]
+$$
+\Psi:\mathcal G_{\mathrm{C05}}\longrightarrow\mathcal Q,\qquad
+\mathcal Q=(\mathbb R_{>0})^8,
+$$
 
 derived by eliminating the branch-dependent discrete-holomorphic factors in the retained t-embedding primitive.
 
@@ -44,12 +44,14 @@ Do not reopen these facts unless a contradiction is found.
 4. WP04 establishes that existing geometry/quotient observations do not identify a general empirical map: the five generated C05 geometries all reuse one quotient fixture.
 5. The protected C06 producer audit falsifies the visible Euclidean dual-edge-length bridge to pinned `C` under its declared semantics.
 6. In the retained reconstruction, an oriented dual-edge increment is computed as
-   [
-   delta_e=f(w_e),s_e,k_e,widetilde f(b_e),
-   ]
-   where `k_e>0` is the graph weight, `s_e` is the Kasteleyn sign, and the two vertex factors depend on the discrete-holomorphic branch.
 
-WP05 asks whether exact combinations of the (delta_e) cancel the vertex factors and expose the weight quotient.
+$$
+\delta_e=f(w_e)\,s_e\,k_e\,\widetilde f(b_e),
+$$
+
+where $k_e>0$ is the graph weight, $s_e$ is the Kasteleyn sign, and the two vertex factors depend on the discrete-holomorphic branch.
+
+WP05 asks whether exact combinations of the $\delta_e$ cancel the vertex factors and expose the weight quotient.
 
 ## Central algebraic hypothesis
 
@@ -57,20 +59,20 @@ For an alternating closed walk in the bipartite graph, products of edge incremen
 
 A prototype invariant is
 
-[
-I_C(delta)=
-rac{prod_{j mathrm{odd}}delta_{e_j}}
-     {prod_{j mathrm{even}}delta_{e_j}}.
-]
+$$
+I_C(\delta)=
+\frac{\prod_{j\ \mathrm{odd}}\delta_{e_j}}
+     {\prod_{j\ \mathrm{even}}\delta_{e_j}}.
+$$
 
 If each incident vertex factor occurs with net exponent zero, then
 
-[
-I_C(delta)=
-(	ext{known orientation/sign factor})
-rac{prod_{j mathrm{odd}}k_{e_j}}
-     {prod_{j mathrm{even}}k_{e_j}}.
-]
+$$
+I_C(\delta)=
+(\text{known orientation/sign factor})
+\frac{\prod_{j\ \mathrm{odd}}k_{e_j}}
+     {\prod_{j\ \mathrm{even}}k_{e_j}}.
+$$
 
 This formula is a hypothesis until derived with the actual graph orientation, boundary edges, Kasteleyn convention, and complex-valued increments.
 
@@ -109,15 +111,15 @@ The five C05 branches are permitted here as repeated tests of branch-factor canc
 
 ## Exact quotient reconstruction test
 
-If the natural invariant lattice has rank eight, determine whether its coordinates (y) and the protected WP01 coordinates (x) are related by an exact invertible monomial/rational chart transformation.
+If the natural invariant lattice has rank eight, determine whether its coordinates $y$ and the protected WP01 coordinates $x$ are related by an exact invertible monomial/rational chart transformation.
 
 Prefer an integer exponent representation:
 
-[
-log y = Alog x
-]
+$$
+\log y=A\log x
+$$
 
-with (Ainmathbb Z^{8	imes 8}) when the mathematics permits it.
+with $A\in\mathbb Z^{8\times 8}$ when the mathematics permits it.
 
 Record:
 
@@ -133,15 +135,15 @@ Do not infer invertibility from numerical conditioning alone.
 
 ## Branch-invariance test
 
-For every candidate invariant (I_j), evaluate
+For every candidate invariant $I_j$, evaluate
 
-[
-I_j(g_1),ldots,I_j(g_5).
-]
+$$
+I_j(g_1),\ldots,I_j(g_5).
+$$
 
 If the exact cancellation hypothesis is correct, the five values should agree modulo only explicitly declared orientation/sign conventions.
 
-Branch agreement is evidence for cancellation, not evidence for a general empirical (mathcal G	omathcal Q) law across quotient space.
+Branch agreement is evidence for cancellation, not evidence for a general empirical $\mathcal G\to\mathcal Q$ law across quotient space.
 
 ## Minimum programme
 

@@ -5,6 +5,9 @@ from __future__ import annotations
 import copy
 import json
 import tempfile
+import os
+from unittest import mock
+import validate_campaign_replays as replay
 from pathlib import Path
 
 from validate_campaign_replays import (
@@ -218,6 +221,14 @@ def main() -> int:
         ]
         assert any("both registered and exempt" in error for error in registry_errors(overlap, root=root))
 
+    # A clock event validates the registry but cannot invoke scientific commands.
+    with (
+        mock.patch.dict(os.environ, {"GITHUB_EVENT_NAME": "schedule"}, clear=True),
+        mock.patch.object(replay.sys, "argv", ["validate_campaign_replays.py"]),
+        mock.patch.object(replay, "execute_replays") as execute,
+    ):
+        assert replay.main() == 0
+        execute.assert_not_called()
     print("campaign replay registry and routing rejection tests passed")
     return 0
 

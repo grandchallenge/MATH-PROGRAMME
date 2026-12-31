@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "work_class": "substantive",
+  "effects": [
+    "material_result"
+  ],
+  "reviewer_system_id": "Codex",
+  "logical_pass_id": "REACH-UC298-REFEREE-01",
+  "role": "Referee",
+  "mode": "non_authoring_read_only",
+  "subject": {
+    "repository": "grandchallenge/MATH-PROGRAMME",
+    "commit": "0de99dc96f3d738b30af4b7a007459d25a65d898",
+    "tree": "bc901e2dbf9cbd9e5e147c1233850306311f9917",
+    "base_commit": "14534b39fd69a05a0896ae047337a4752baad9ca",
+    "dependency_closure_sha256": "46a553737594d599f7a2e89dcf2f088b30ba42c7532f92c4012d1f43eba59126",
+    "material_evidence_sha256": "59bacdf11f57fdbe70b8efc4a03777c37791bea7b8f605896f4db1baf7147dbb"
+  },
+  "criteria": [
+    "Verify the projective convergence and exact exterior evaluation of the real cutoff Fourier series in the one-slot R1 stages.",
+    "Verify the complete history encoding, including retained support, rank-zero maps and nonsplit incident heat coefficients.",
+    "Verify descent of the actual image and uniform rapid relation on the liquid and fixed-test axes, and the scalar and gluing consequences."
+  ],
+  "finding": "approved",
+  "evidence": [
+    "UC298 at 0de99dc96f3d738b30af4b7a007459d25a65d898, proof blob 49cb74daf5962307a5885eeab53bcd5e1364fedb.",
+    "The distinct same-system referee verified all five named proof dependencies against subject and parent 910e658eb496c45476882f7d26b904f1ce08c3ff. Its protected UC294 prerequisite was subsequently verified in PR 4104.",
+    "Rank-zero retained point jets with a nonsplit incident heat coefficient give the exact combined second derivative 3 epsilon^(-2) kappa_1(0)^2.",
+    "The protected dependency and policy bindings produce the hashed closure recorded below."
+  ],
+  "unresolved_obligations": [
+    "Recover unrestricted earlier families without the present source witnesses.",
+    "Resolve the original unconditional degree-two liquid support comparison."
+  ],
+  "reserved_authority_ref": null,
+  "authority_claims": {
+    "human_authorized": false,
+    "mathcert_certified": false
+  }
+}

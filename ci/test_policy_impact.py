@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import copy
 import json
+import os
+import subprocess
 import tempfile
 from pathlib import Path
 from unittest import mock
@@ -10,11 +12,162 @@ from unittest import mock
 import policy_impact as impact
 
 
+def test_verified_effective_merge_scope() -> None:
+    """Hostile real-Git divergence: no unrelated main changes in PR scope."""
+    with tempfile.TemporaryDirectory() as temporary:
+        root = Path(temporary)
+        def git(*args: str) -> str:
+            result = subprocess.run(
+                ["git", "-C", str(root), *args], text=True,
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True,
+            )
+            return result.stdout.strip()
+
+        git("init", "-q", "-b", "main")
+        git("config", "user.email", "ci-scope-fixture@example.invalid")
+        git("config", "user.name", "CI scope fixture")
+        (root / "README.md").write_text("baseline\\n", encoding="utf-8")
+        git("add", "README.md")
+        git("commit", "-q", "-m", "synthetic baseline")
+        git("checkout", "-q", "-b", "feature")
+        erdos = "experiments/erdos249_full_series_phase/SYNTHETIC_SCOPE.md"
+        (root / "experiments/erdos249_full_series_phase").mkdir(parents=True)
+        (root / erdos).write_text("bounded Erdős research\\n", encoding="utf-8")
+        git("add", erdos)
+        git("commit", "-q", "-m", "actual PR change")
+        head = git("rev-parse", "HEAD")
+        git("checkout", "-q", "main")
+        cmdg = "fixtures/formal/CMDG-NAT-CONCORDANCE-001/CONCURRENT.lean"
+        (root / "fixtures/formal/CMDG-NAT-CONCORDANCE-001").mkdir(parents=True)
+        (root / cmdg).write_text("-- unrelated protected-main update\\n", encoding="utf-8")
+        git("add", cmdg)
+        git("commit", "-q", "-m", "unrelated main update")
+        base = git("rev-parse", "HEAD")
+        git("merge", "-q", "--no-ff", "-m", "GitHub effective merge fixture", "feature")
+        effective = git("rev-parse", "HEAD")
+        event = {
+            "pull_request": {
+                "base": {"sha": base},
+                "head": {"sha": head},
+                "merge_commit_sha": effective,
+            },
+        }
+        # GitHub Actions supplies a real GITHUB_SHA globally; isolate it
+        # from this synthetic Git DAG until each explicit forged/stale test.
+        with mock.patch.object(impact, "ROOT", root), mock.patch.dict(
+            os.environ, {"GITHUB_SHA": ""}
+        ):
+            # Legacy tree-vs-tree comparison falsely reverses an unrelated
+            # protected-main CMDG change, triggering two extra shards.
+            legacy = impact.git_changed_paths(base, head)
+            assert legacy == [erdos, cmdg], legacy
+            assert impact.verified_pull_request_transition(event["pull_request"]) == (
+                base, effective, "verified_event_effective_merge"
+            )
+            selected = impact.changed_paths_from_event("pull_request", event)
+            assert selected == [erdos], selected
+            assert impact.newly_added_test_paths(base, effective) == []
+            # Absent or unverifiable merge: conservative behavior remains.
+            missing = {"base": {"sha": base}, "head": {"sha": head}}
+            assert impact.verified_pull_request_transition(missing) == (
+                base, head, "conservative_missing_effective_merge"
+            )
+            assert impact.changed_paths_from_event(
+                "pull_request", {"pull_request": missing}
+            ) == legacy
+            forged = dict(event["pull_request"])
+            forged["merge_commit_sha"] = head  # one parent, not exact two
+            assert impact.verified_pull_request_transition(forged) == (
+                base, head, "conservative_invalid_effective_merge"
+            )
+            assert impact.changed_paths_from_event(
+                "pull_request", {"pull_request": forged}
+            ) == legacy
+            unavailable = dict(event["pull_request"])
+            unavailable["merge_commit_sha"] = "f" * 40
+            assert impact.changed_paths_from_event(
+                "pull_request", {"pull_request": unavailable}
+            ) == legacy
+            # GitHub may send a stale merge_commit_sha while the action
+            # checked out an up-to-date synthetic merge at GITHUB_SHA.
+            # Both the checked-out identity and exact two parents are needed.
+            with mock.patch.dict(os.environ, {"GITHUB_SHA": effective}):
+                assert impact.verified_pull_request_transition(forged) == (
+                    base, effective, "verified_workflow_effective_merge"
+                )
+                assert impact.changed_paths_from_event(
+                    "pull_request", {"pull_request": forged}
+                ) == [erdos]
+                assert impact.verified_pull_request_transition(missing) == (
+                    base, effective, "verified_workflow_effective_merge"
+                )
+            with mock.patch.dict(os.environ, {"GITHUB_SHA": head}):
+                assert impact.verified_pull_request_transition(forged) == (
+                    base, head, "conservative_invalid_effective_merge"
+                )
+
+        # The real versioned research manifest owns the scoped file.
+        routed = impact.classify_paths(selected, event_name="pull_request")
+        assert routed["policy_shards"] == [
+            "core", "contracts", "docs", "repository-regression"
+        ]
+        assert routed["unknown_paths"] == []
+        legacy_routed = impact.classify_paths(legacy, event_name="pull_request")
+        assert legacy_routed["policy_shards"] == [
+            "core", "fixtures", "cmdg", "contracts", "docs", "repository-regression"
+        ]
+        # The exact merge-group delta is identical to the verified PR
+        # effective merge, even though protected main moved independently.
+        with mock.patch.object(impact, "ROOT", root), mock.patch.dict(
+            os.environ, {"GITHUB_SHA": effective}
+        ):
+            group = {"base_sha": base, "head_sha": effective}
+            assert impact.verified_merge_group_transition(group) == (
+                base, effective, "verified_merge_group"
+            )
+            assert impact.changed_paths_from_event("merge_group", {"merge_group": group}) == [erdos]
+            for invalid in ({}, {"base_sha": base, "head_sha": head},
+                            {"base_sha": "f" * 40, "head_sha": effective},
+                            {"base_sha": effective, "head_sha": effective},
+                            {"base_sha": "main", "head_sha": effective}):
+                try:
+                    impact.verified_merge_group_transition(invalid)
+                except impact.ImpactError:
+                    pass
+                else:
+                    raise AssertionError(f"unbound merge-group event accepted: {invalid}")
+            with mock.patch.dict(os.environ, {"GITHUB_SHA": head}):
+                try:
+                    impact.verified_merge_group_transition(group)
+                except impact.ImpactError:
+                    pass
+                else:
+                    raise AssertionError("stale workflow SHA accepted")
+            # Rename a material source to an unrelated path: both the removed
+            # formal input and the new path must be routed, never just one.
+            renamed = "docs/concurrent.md"
+            (root / "docs").mkdir(exist_ok=True)
+            git("mv", cmdg, renamed)
+            git("commit", "-q", "-m", "rename hostile fixture")
+            renamed_head = git("rev-parse", "HEAD")
+            assert impact.git_changed_paths(effective, renamed_head) == sorted([cmdg, renamed])
+        assert impact.classify_paths(selected, event_name="merge_group")[
+            "policy_shards"
+        ] == routed["policy_shards"]
+        assert impact.classify_paths(["ci/policy_impact.py"], event_name="pull_request")[
+            "policy_shards"
+        ] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
+
+
 def main() -> int:
     impact.validate_control()
+    test_verified_effective_merge_scope()
 
     docs = impact.classify_paths(["docs/governance/example.md"])
     assert docs["policy_shards"] == ["core", "docs"]
+    template = impact.classify_paths(["overrides/partials/tabs.html"])
+    assert template["policy_shards"] == ["core", "docs"]
+    assert not template["unknown_paths"]
 
     # A receipt-only merge must NOT be treated as a non-publishing change.
     # Otherwise 25-article batches cannot finish themselves.
@@ -27,7 +180,18 @@ def main() -> int:
         assert not receipt["unknown_paths"]
 
     non_parity = impact.classify_paths(["governance/other/ordinary_evidence.json"], event_name="push")
-    assert non_parity["policy_shards"] == ["core", "contracts"]
+    assert non_parity["policy_shards"] == ["core", "contracts", "docs"]
+
+    # Every protected main push must supply the exact-run Pages artifact.
+    # This source-only CM5 merge previously passed policy but triggered an
+    # impossible Pages deployment (missing validated-site).
+    cm5_source = ["fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM4P3DerivedCM5R0GSProductCompactSupport.lean"]
+    cm5_push = impact.classify_paths(cm5_source, event_name="push")
+    assert cm5_push["policy_shards"] == ["core", "fixtures", "cmdg", "docs"]
+    assert not cm5_push["unknown_paths"]
+    cm5_pr = impact.classify_paths(cm5_source, event_name="pull_request")
+    assert cm5_pr["policy_shards"] == ["core", "fixtures", "cmdg"]
+    assert not cm5_pr["unknown_paths"]
 
     handoff = impact.classify_paths(["handoffs/GHOS-ESTATE-ROLLOUT-001/PHASE1/HANDOFF.md"])
     assert handoff["policy_shards"] == ["core", "administrative", "campaigns", "docs"]
@@ -154,6 +318,21 @@ def main() -> int:
     assert declarative_oai["policy_shards"] == ["core", "contracts", "docs", "repository-regression"]
     assert declarative_oai["unknown_paths"] == []
 
+    # Non-test component ownership must count as a recognized route.
+    # The exact Lean source is otherwise falsely classified as unknown.
+    lean_source = "research/erdos-41-density/MovingPrefixTransport.lean"
+    note = "research/erdos-41-density/MOVING_PREFIX_TRANSPORT.md"
+    for event in ("pull_request", "merge_group", "push"):
+        routed = impact.classify_paths([lean_source, note], event_name=event)
+        assert routed["policy_shards"] == ["core", "docs", "repository-regression"]
+        assert routed["unknown_paths"] == []
+        assert not routed["queue_pickup"] and not routed["queue_erdos"]
+        hostile = impact.classify_paths([lean_source, "unregistered-domain/unknown.lean"], event_name=event)
+        assert hostile["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
+        assert hostile["unknown_paths"] == ["unregistered-domain/unknown.lean"]
+        assert hostile["queue_pickup"] and hostile["queue_erdos"]
+        control = impact.classify_paths([lean_source, "ci/policy_impact.py"], event_name=event)
+        assert control["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
     # Exact transition guard: unknown *new* Python test modules cannot enter
     # protected source unnoticed merely by falling back to full fanout.
     impact.validate_new_test_routing(["tests/test_oai26_compendium.py"])
@@ -168,15 +347,23 @@ def main() -> int:
     # A newly added path is detected using Git's A-only exact-head diff.
     with mock.patch.object(impact.subprocess, "run") as run:
         run.return_value.returncode = 0
-        run.return_value.stdout = "tests/test_new_unclassified_research.py\ntests/helper.txt\n"
+        run.return_value.stdout = bytes([0]).join([b"tests/test_new_unclassified_research.py", b"tests/helper.txt", b""])
         added = impact.newly_added_test_paths("a" * 40, "b" * 40)
         assert added == ["tests/test_new_unclassified_research.py"]
         assert "--diff-filter=A" in run.call_args.args[0]
-        assert run.call_args.args[0][4:6] == ["a" * 40, "b" * 40]
+        assert "--no-renames" in run.call_args.args[0] and "-z" in run.call_args.args[0]
+        assert run.call_args.args[0][-4:] == ["a" * 40, "b" * 40, "--", "tests/"]
+        run.return_value.stdout = b"tests/test_truncated.py"
+        try:
+            impact.newly_added_test_paths("a" * 40, "b" * 40)
+        except impact.ImpactError:
+            pass
+        else:
+            raise AssertionError("truncated diff accepted")
     # Existing unclassified paths retain the original conservative fallback.
 
     unknown_test = impact.classify_paths(["tests/test_new_unclassified_research.py"])
-    assert unknown_test["policy_shards"] == list(impact.ALL_SHARDS)
+    assert unknown_test["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
     assert unknown_test["unknown_paths"] == ["tests/test_new_unclassified_research.py"]
 
     req = impact.classify_paths(["requirements/policy.txt"])
@@ -198,11 +385,11 @@ def main() -> int:
     assert not runner_control["unknown_paths"]
 
     classifier_control = impact.classify_paths(["ci/policy_impact.py", "ci/test_policy_impact.py"])
-    assert classifier_control["policy_shards"] == list(impact.ALL_SHARDS)
+    assert classifier_control["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
     assert not classifier_control["unknown_paths"]
 
     formal_control = impact.classify_paths(["ci/formal_validation.py"])
-    assert formal_control["policy_shards"] == list(impact.ALL_SHARDS)
+    assert formal_control["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
 
     visual = impact.classify_paths(["tools/render_visual_pedagogy_batch3_svg_candidates.py"])
     assert visual["policy_shards"] == ["core", "contracts", "docs"]
@@ -210,10 +397,10 @@ def main() -> int:
     assert not visual["unknown_paths"]
 
     full = impact.classify_paths([".github/workflows/ci.yml"])
-    assert full["policy_shards"] == list(impact.ALL_SHARDS)
+    assert full["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
 
     unknown = impact.classify_paths(["brand-new-policy-domain/data.bin"])
-    assert unknown["policy_shards"] == list(impact.ALL_SHARDS)
+    assert unknown["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
     assert unknown["unknown_paths"]
 
     assert impact.normalize_paths(["./docs/x.md"]) == ["docs/x.md"]
@@ -229,21 +416,61 @@ def main() -> int:
     sentinel = impact.classify_paths(
         [], event_name="schedule", schedule=control["policy_dag"]["full_policy_sentinel_cron"]
     )
-    assert sentinel["event_mode"] == "full_policy_sentinel"
-    assert sentinel["policy_shards"] == list(impact.ALL_SHARDS)
+    assert sentinel["event_mode"] == "scheduled_policy_assurance"
+    assert sentinel["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
 
     unknown_schedule = impact.classify_paths([], event_name="schedule", schedule="17 */6 * * *")
     assert unknown_schedule["event_mode"] == "unknown_schedule"
-    assert unknown_schedule["policy_shards"] == list(impact.ALL_SHARDS)
+    assert unknown_schedule["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
 
     manual = impact.classify_paths([], event_name="workflow_dispatch")
     assert manual["event_mode"] == "manual_full"
     assert manual["policy_shards"] == list(impact.ALL_SHARDS)
 
+    assert not sentinel["campaign_symbolic"]
+    assert not unknown_schedule["campaign_symbolic"]
+    for event in ("pull_request", "merge_group", "push"):
+        for paths in (
+            ["ci/policy_impact.py"],
+            ["docs/erdos/0001.md"],
+            ["campaigns/birch_swinnerton_dyer/README.md"],
+            ["unregistered-domain/unknown.bin"],
+        ):
+            routed = impact.classify_paths(paths, event_name=event)
+            assert "oz" not in routed["policy_shards"], routed
+            assert not routed["campaign_symbolic"], routed
+        routed = impact.classify_paths(["tests/test_oz_rt_bz_t3_011_g.py"], event_name=event)
+        assert "oz" in routed["policy_shards"] and routed["campaign_symbolic"]
+        routed = impact.classify_paths(["campaigns/odd_zeta/OZ_RT_BZ_T3_010/t3_011_g.py"], event_name=event)
+        assert "campaigns" in routed["policy_shards"] and routed["campaign_symbolic"]
+        assert "oz" not in routed["policy_shards"]
+        routed = impact.classify_paths(["requirements/oz_source_revision_delta.txt"], event_name=event)
+        assert "oz" in routed["policy_shards"] and routed["campaign_symbolic"]
+    # A verified empty delta is distinct from a missing/malformed event:
+    # the latter is rejected before classification.
     merge_group = impact.classify_paths([], event_name="merge_group")
-    assert merge_group["event_mode"] == "merge_group_full"
-    assert merge_group["policy_shards"] == list(impact.ALL_SHARDS)
-    assert not merge_group["unknown_paths"]
+    assert merge_group["event_mode"] == "merge_group_transition"
+    assert merge_group["policy_shards"] == ["core"]
+    assert not merge_group["queue_pickup"] and not merge_group["queue_erdos"]
+    for event in ("pull_request", "merge_group", "push"):
+        agents = impact.classify_paths(["AGENTS.md"], event_name=event)
+        assert agents["policy_shards"] == ["core", "docs"]
+        assert agents["queue_pickup"] and not agents["queue_erdos"]
+        doc = impact.classify_paths(["docs/governance/example.md"], event_name=event)
+        assert not doc["queue_pickup"] and not doc["queue_erdos"]
+        erdos = impact.classify_paths(["governance/erdos_compendium/EDITORIAL_ADMISSIONS.json"], event_name=event)
+        assert not erdos["queue_pickup"] and erdos["queue_erdos"]
+        roster = impact.classify_paths(["governance/erdos_catalogue/ROLLING_RESEARCH_024.json"], event_name=event)
+        assert roster["queue_pickup"] and roster["queue_erdos"]
+        for paths in (["unknown-domain/file.bin"], ["ci/policy_impact.py"]):
+            full = impact.classify_paths(paths, event_name=event)
+            assert full["policy_shards"] == [shard for shard in impact.ALL_SHARDS if shard != "oz"]
+            assert full["queue_pickup"] and full["queue_erdos"]
+    for full in (sentinel, unknown_schedule, manual):
+        assert full["queue_pickup"] and full["queue_erdos"]
+    assert "test_erdos_catalogue_queue_projection.py" in impact.load_json(
+        impact.REGISTRY_PATH
+    )["execution"]["repository_regression_exclusions"]["patterns"]
 
     pushed = impact.classify_paths(["docs/governance/example.md"], event_name="push")
     assert pushed["policy_shards"] == ["core", "docs"]

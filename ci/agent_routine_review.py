@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
-"""Protected, deliberately narrow machine reviewer for a reversible MkDocs image removal.
+"""Protected scoped reviewer and explicit, nonauthoritative abstention classifier.
 
-This is a routine delegated mechanical disposition, NOT independent mathematical review.
-Unknown changes fail closed. GitHub's review rule and native merge queue remain active.
+Only source-proved narrow transformations or independently protected specialist
+receipts can issue App approval. Bounded public presentation and selected
+research-return material may produce an exact-head NOT_APPLICABLE *without*
+posting a review. All other unknown material fails closed; GitHub review rules and merge queue remain active.
 """
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import os
+import posixpath
 import re
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
 from typing import Any
 
 from agent_material_profiles import (
@@ -22,7 +27,7 @@ from agent_material_profiles import (
 from specialist_receipt_adapter import (
     ReceiptError, protected_specialist_receipt,
 )
-from specialist_domains import domain_for_paths, protected_path
+from specialist_domains import domain_for_paths, load_domains, protected_path
 
 REPOSITORY = "grandchallenge/MATH-PROGRAMME"
 APP_REVIEWER = "gcl-release-trust[bot]"
@@ -42,6 +47,60 @@ REQUIRED_HEAD_CONTEXTS = frozenset({
 
 class RoutineReviewError(RuntimeError):
     pass
+
+
+def github_http_failure(exc: urllib.error.HTTPError) -> str:
+    """Classify provider evidence without logging raw response data or retrying."""
+    headers = exc.headers or {}
+    fields = {}
+    for key in ("X-RateLimit-Remaining", "X-RateLimit-Reset", "Retry-After"):
+        value = headers.get(key, "")
+        if re.fullmatch(r"[0-9]{1,16}", value):
+            fields[key.lower()] = value
+    request_id = headers.get("X-GitHub-Request-Id", "")
+    if re.fullmatch(r"[0-9A-Fa-f:]{1,100}", request_id):
+        fields["x-github-request-id"] = request_id
+    permissions = headers.get("X-Accepted-GitHub-Permissions", "")
+    if len(permissions) <= 256 and re.fullmatch(
+        r"[a-z_]+=(?:read|write|admin)(?:[,;] *[a-z_]+=(?:read|write|admin))*",
+        permissions,
+    ):
+        fields["x-accepted-github-permissions"] = permissions
+
+    message = ""
+    if exc.code in (403, 429):
+        try:
+            body = json.loads(exc.read(8192))
+            if isinstance(body, dict) and isinstance(body.get("message"), str):
+                message = body["message"].lower()
+        except (OSError, ValueError, TypeError):
+            pass
+    if exc.code == 401:
+        category = "authentication_failed"
+    elif exc.code in (403, 429):
+        denied = ("resource not accessible by integration" in message
+                  or "resource not accessible by personal access token" in message)
+        limited = ("secondary rate limit" in message
+                   or "api rate limit exceeded" in message
+                   or fields.get("x-ratelimit-remaining") == "0"
+                   or "retry-after" in fields or exc.code == 429)
+        if denied and limited:
+            category = "conflicting_provider_evidence"
+        elif "secondary rate limit" in message:
+            category = "secondary_rate_limit"
+        elif fields.get("x-ratelimit-remaining") == "0":
+            category = "primary_rate_limit"
+        elif denied:
+            category = "insufficient_permissions"
+        elif "api rate limit exceeded" in message:
+            category = "rate_limit_unspecified"
+        elif exc.code == 429 or "retry-after" in fields:
+            category = "throttling_unspecified"
+        else:
+            category = "forbidden_unclassified"
+    else:
+        category = "http_error"
+    return json.dumps({"category": category, **fields}, sort_keys=True)
 
 
 def api(method: str, path: str, *, token: str, payload: dict | None = None) -> Any:
@@ -65,7 +124,8 @@ def api(method: str, path: str, *, token: str, payload: dict | None = None) -> A
             return json.load(response)
     except urllib.error.HTTPError as exc:
         raise RoutineReviewError(
-            f"GitHub {method} {path.split('?')[0]} returned HTTP {exc.code}"
+            f"GitHub {method} {path.split('?')[0]} returned HTTP {exc.code}; "
+            f"{github_http_failure(exc)}"
         ) from exc
 
 
@@ -253,6 +313,763 @@ def bounded_research_not_applicable(pr: dict, files: list[dict], head: str) -> b
     return has_proof_note
 
 
+
+# Existing narrow executable test-companion contract. Retained only for
+# previously admitted companion combinations, not as the presentation router.
+TEST_COMPANION_DOC_PATH = re.compile(
+    r"^docs/(archives|domains|pnp_above)/[A-Za-z0-9][A-Za-z0-9_-]*\.md$"
+)
+TEST_COMPANION_MAX_FILES = 20
+
+
+# Public-facing homepage/status refreshes are also editorial work. This
+# deliberately enumerates the public entry points and their presentation-only
+# companions. It does not classify arbitrary docs, tests, executable JS,
+# workflow configuration, governance, proof material or routing changes.
+PUBLIC_EDITORIAL_ENTRY_POINTS = frozenset({
+    "docs/index.md",
+    "docs/CURRENT_WORK.md",
+    "docs/SHOWCASE.md",
+    "docs/MILLENNIUM_PRIZE_STATUS.md",
+    "docs/MATHEMATICAL_DEVELOPMENTS.md",
+})
+PUBLIC_EDITORIAL_COMPANIONS = {
+    "docs/stylesheets/home.css": frozenset({"docs/index.md"}),
+    "tests/test_erdos_homepage_status.py": frozenset({"docs/index.md"}),
+    "tests/test_public_explanatory_pages.py": frozenset({
+        "docs/CURRENT_WORK.md", "docs/SHOWCASE.md",
+    }),
+    "tests/test_millennium_public_status.py": frozenset({
+        "docs/MILLENNIUM_PRIZE_STATUS.md",
+    }),
+}
+
+
+def bounded_public_editorial_not_applicable(
+    pr: dict, files: list[dict], head: str,
+) -> bool:
+    """Classify an editorial closure for abstention ONLY, not approval."""
+    verify_specialist_envelope(pr, files, head)
+    if not 1 <= len(files) <= TEST_COMPANION_MAX_FILES:
+        return False
+    paths: set[str] = set()
+    for entry in files:
+        path = entry.get("filename")
+        if (not isinstance(path, str) or path in paths or protected_path(path)
+                or entry.get("status") not in ("added", "modified")
+                or entry.get("previous_filename")
+                or not isinstance(entry.get("sha"), str)
+                or not re.fullmatch(r"[a-f0-9]{40}", entry["sha"])):
+            return False
+        if path in PUBLIC_EDITORIAL_COMPANIONS:
+            if entry["status"] != "modified":
+                return False
+        elif (path not in PUBLIC_EDITORIAL_ENTRY_POINTS
+                and TEST_COMPANION_DOC_PATH.fullmatch(path) is None):
+            return False
+        paths.add(path)
+    if not paths.intersection(PUBLIC_EDITORIAL_ENTRY_POINTS):
+        return False
+    return all(
+        path not in paths or bool(required.intersection(paths))
+        for path, required in PUBLIC_EDITORIAL_COMPANIONS.items()
+    )
+
+
+# Public presentation is a material class, not a list of individual articles.
+# The reviewer does NOT determine editorial authorization, truth, or safety.
+# Its only negative decision is that the App has no approval to issue here.
+# Namespace ownership and the protected reader catalogue delimit this class;
+# unknown executable, evidence, governance and specialist material is excluded.
+READER_NAMESPACES = frozenset({
+    "campaigns", "domains", "pnp_above", "erdos", "oai26",
+    "documentaries", "dispatches", "research",
+})
+READER_INDEXES = ("research", "results", "publications")
+NONREADER_INDEXES = ("governance", "methods")
+READER_PATH_SEGMENT = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")
+READER_MEDIA = frozenset({".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif"})
+# Reserve operative document roles even when stored beside reader chapters.
+# Such files may be public, but their effect is not inferred from location.
+OPERATIVE_DOCUMENT_ROLE = re.compile(
+    r"(?:^|[_-])(?:charter|policy|standard|contract|register|registry|mandate|"
+    r"manifest|schema|checklist|receipt|authority|handoff|admission)(?:[_-]|$)",
+    re.IGNORECASE,
+)
+ROOT_LINK = re.compile(r"\]\(\.\./([A-Za-z0-9][A-Za-z0-9_.-]*\.md)(?:#[^)]*)?\)")
+
+
+def protected_reader_roots() -> tuple[set[str], set[str]]:
+    """Read the protected navigation/catalogues, never the candidate policy."""
+    root = Path(__file__).resolve().parents[1]
+    def indexed(sections):
+        return {
+            "docs/" + name
+            for section in sections
+            for name in ROOT_LINK.findall(
+                (root / "docs" / "archives" / (section + ".md")).read_text(encoding="utf-8")
+            )
+            if name != "REFERENCE_LIBRARY.md"
+        }
+    excluded = indexed(NONREADER_INDEXES) | {
+        "docs/PROGRAMME_CHARTER.md", "docs/CLAIM_BOUNDARY_DOCTRINE.md",
+        "docs/STATUS_TAXONOMY.md",
+    }
+    # The repository's curated nav has plain Markdown leaf paths. No YAML
+    # dependency or execution of candidate material in the privileged job.
+    nav = (root / "mkdocs.yml").read_text(encoding="utf-8").split("\nnav:\n", 1)[1]
+    nav = nav.split("\ntheme:", 1)[0]
+    leaves = re.findall(r"^\s*- [^:\n]+: ([A-Za-z0-9][A-Za-z0-9_.-]*\.md)\s*$", nav, re.M)
+    roots = indexed(READER_INDEXES) | {"docs/" + name for name in leaves}
+    roots |= PUBLIC_EDITORIAL_ENTRY_POINTS
+    return roots - excluded, excluded
+
+
+def public_presentation_path(path: str, roots: set[str], excluded: set[str]) -> bool:
+    parts = path.split("/")
+    if (len(parts) < 2 or parts[0] != "docs"
+            or any(not READER_PATH_SEGMENT.fullmatch(part) for part in parts)
+            or protected_path(path) or path in excluded):
+        return False
+    suffix = Path(parts[-1]).suffix.lower()
+    if suffix == ".md" and OPERATIVE_DOCUMENT_ROLE.search(Path(parts[-1]).stem):
+        return False
+    if len(parts) == 2:
+        return path in roots and suffix == ".md"
+    if any(part.casefold() in {"sources", "governance", "operations", "handoffs",
+                               "certificates", "evidence", "schemas", "fixtures"}
+           for part in parts[2:-1]):
+        return False
+    if parts[1] == "assets":
+        return suffix in READER_MEDIA
+    if parts[1] == "stylesheets":
+        return suffix == ".css"
+    if parts[1] == "archives":
+        return len(parts) == 3 and parts[2] in {
+            section + ".md" for section in READER_INDEXES
+        }
+    return parts[1] in READER_NAMESPACES and suffix == ".md"
+
+
+def bounded_public_presentation_not_applicable(pr: dict, files: list[dict],
+                                               head: str, *,
+                                               token: str = "", prefix: str = "") -> bool:
+    """Class-wide abstention; never a positive approval or source review.
+
+    Bind the complete metadata inventory to an exact open PR. A rename must
+    remain inside the presentation class at BOTH endpoints. Existing mapped
+    specialist domains, protected paths and arbitrary test/code changes are
+    never swallowed by this negative route.
+    """
+    verify_specialist_envelope(pr, files, head)
+    roots, excluded = protected_reader_roots()
+    registry = load_domains()
+    has_tests = any(
+        isinstance(row, dict) and isinstance(row.get("filename"), str)
+        and row["filename"].startswith("tests/") for row in files
+    )
+    if has_tests and not bounded_public_editorial_not_applicable(pr, files, head):
+        return False
+    # New root-level reader pages must be registered through a reader index.
+    # Read the changed index at the exact candidate commit and match its blob;
+    # this establishes document discoverability ONLY, not authority.
+    new_roots = {
+        row["filename"] for row in files if isinstance(row, dict)
+        and isinstance(row.get("filename"), str)
+        and re.fullmatch(r"docs/[A-Za-z0-9][A-Za-z0-9_.-]*\.md", row["filename"])
+        and row.get("status") in ("added", "renamed")
+    } - roots - excluded
+    if new_roots and token and prefix:
+        for row in files:
+            if (not isinstance(row, dict)
+                    or row.get("filename") not in {
+                        "docs/archives/" + index + ".md" for index in READER_INDEXES
+                    }
+                    or row.get("status") != "modified"):
+                continue
+            raw, blob = fetch_exact_file(prefix, row["filename"], head, token)
+            if blob != row.get("sha"):
+                raise RoutineReviewError("reader index blob does not match exact head")
+            roots |= new_roots & {
+                "docs/" + name for name in ROOT_LINK.findall(raw.decode("utf-8"))
+            }
+    seen: set[str] = set()
+    for row in files:
+        if not isinstance(row, dict):
+            return False
+        path, status = row.get("filename"), row.get("status")
+        old = row.get("previous_filename")
+        if (not isinstance(path, str) or path in seen
+                or status not in ("added", "modified", "removed", "renamed")
+                or not isinstance(row.get("sha"), str)
+                or not re.fullmatch(r"[a-f0-9]{40}", row["sha"])
+                or (status == "renamed") != isinstance(old, str)
+                or (status != "renamed" and old is not None)):
+            return False
+        for name in (path, old) if status == "renamed" else (path,):
+            # An explicit specialist provenance route must not be bypassed by
+            # combining its files with otherwise ordinary presentation files.
+            if (name in seen or name in {RH_GUIDE, RH_AUDIT} or name in RH_PLATES
+                    or domain_for_paths([name], registry) is not None):
+                return False
+            bound_test = (has_tests and name.startswith("tests/")
+                          and name in PUBLIC_EDITORIAL_COMPANIONS)
+            if not bound_test and not public_presentation_path(name, roots, excluded):
+                return False
+            seen.add(name)
+    return True
+
+
+# Methodology articles may have reference-only companions in otherwise
+# excluded operative surfaces. Prove those edits at the byte level; never
+# classify arbitrary changes to the Charter or methods index as presentation.
+METHOD_INDEX = "docs/archives/methods.md"
+METHOD_CHARTER = "docs/PROGRAMME_CHARTER.md"
+METHOD_ARTICLE = re.compile(r"docs/research/[a-z0-9][a-z0-9_-]*[.]md")
+METHOD_LABEL = re.compile(r"[\w ()–—-]{1,100}", re.UNICODE)
+
+
+def _single_added_block(before: bytes, after: bytes) -> str | None:
+    """Return a single line-aligned insertion, with all old bytes preserved."""
+    if b"\r" in before or b"\r" in after:
+        return None
+    old, new = before.splitlines(keepends=True), after.splitlines(keepends=True)
+    count = len(new) - len(old)
+    if count <= 0:
+        return None
+    start = 0
+    while start < len(old) and old[start] == new[start]:
+        start += 1
+    if old[start:] != new[start + count:]:
+        return None
+    return b"".join(new[start:start + count]).decode("utf-8").strip("\n")
+
+
+def bounded_methodology_reference_not_applicable(
+    pr: dict, files: list[dict], head: str, *, token: str, prefix: str,
+) -> bool:
+    """Recognize one new method note with link-only companion edits.
+
+    This is negative applicability, not authority over method content or
+    a Charter amendment. All existing operative text must remain unchanged.
+    Neither the candidate title nor its assertions are evidence of truth.
+    """
+    verify_specialist_envelope(pr, files, head)
+    if not 2 <= len(files) <= 10:
+        return False
+    roots, excluded = protected_reader_roots()
+    registry = load_domains()
+    rows = {}
+    for row in files:
+        if not isinstance(row, dict):
+            return False
+        path = row.get("filename")
+        if (not isinstance(path, str) or path in rows
+                or row.get("previous_filename") is not None
+                or row.get("status") not in ("added", "modified")
+                or not re.fullmatch(r"[a-f0-9]{40}", str(row.get("sha") or ""))
+                or protected_path(path) or path in {RH_GUIDE, RH_AUDIT}
+                or path in RH_PLATES or domain_for_paths([path], registry) is not None):
+            return False
+        rows[path] = row
+    articles = [path for path, row in rows.items()
+                if METHOD_ARTICLE.fullmatch(path) and row["status"] == "added"]
+    if len(articles) != 1 or METHOD_INDEX not in rows:
+        return False
+    article = articles[0]
+    if not public_presentation_path(article, roots, excluded):
+        return False
+    name = article.removeprefix("docs/")
+    raw, blob = fetch_exact_file(prefix, article, head, token)
+    if blob != rows[article]["sha"]:
+        raise RoutineReviewError("method article blob does not match exact head")
+    if not raw or len(raw) > 100_000:
+        return False
+    first = raw.decode("utf-8").splitlines()[0]
+    if not first.startswith("# ") or not METHOD_LABEL.fullmatch(first[2:]):
+        return False
+    label = first[2:]
+    for path, row in rows.items():
+        if path == article:
+            continue
+        if row["status"] != "modified":
+            return False
+        if path not in (METHOD_INDEX, METHOD_CHARTER) and (
+                not path.endswith(".md") or
+                not public_presentation_path(path, roots, excluded)):
+            return False
+        before, _ = fetch_exact_file(prefix, path, pr["base"]["sha"], token)
+        after, blob = fetch_exact_file(prefix, path, head, token)
+        if blob != row["sha"]:
+            raise RoutineReviewError("method companion blob does not match exact head")
+        block = _single_added_block(before, after)
+        if block is None:
+            return False
+        if path == METHOD_INDEX:
+            link = "- [" + label + "](../" + name + ")"
+            # One catalogue link, optional plain-language description.
+            if block != link and not re.fullmatch(
+                    re.escape(link) + r" — [\w (),.–—-]{1,160}", block):
+                return False
+        elif path == METHOD_CHARTER:
+            # A named reference section, not an edit to the Articles.
+            # Permit only the fixed non-operative designation sentence.
+            link = "[" + label + "](" + name + ")"
+            pattern = (r"## Method of inquiry\n\n" + re.escape(link) +
+                       r" names the existing GCL research methodology"
+                       r"(?:, including the [\w ()–—-]{1,100} principle)?"
+                       r"\. It serves these articles without adding an approval or certification mechanism\.")
+            anchor = b"## Operational compact"
+            if (not re.fullmatch(pattern, block) or before.count(anchor) != 1
+                    or b"## Method of inquiry" in before
+                    or after != before.replace(anchor, block.encode("utf-8") + b"\n\n" + anchor, 1)):
+                return False
+        else:
+            # Reader companions must be one added paragraph pointing to the
+            # same article, not a rewrite of existing explanatory claims.
+            target = posixpath.relpath(article, posixpath.dirname(path))
+            if ("\n" in block or len(block) > 600
+                    or not re.fullmatch(r"[\w (),. :;–—-]*" +
+                                        re.escape("[" + label + "](" + target + ")") +
+                                        r"[\w (),. :;–—-]*", block)):
+                return False
+    return True
+
+
+# A non-approving route for bounded research handoffs plus their mandatory
+# reference-index link. This deliberately does NOT extend the App's routine
+# material-approval profiles or protected specialist-domain admission registry.
+RESEARCH_HANDOFF_RE = re.compile(
+    r"^docs/handoffs/ERDOS-[0-9]{3,4}-[A-Z0-9-]+\.md$"
+)
+RESEARCH_INDEX_PATH = "docs/archives/research.md"
+
+
+def bounded_research_handoff_not_applicable(
+    pr: dict, files: list[dict], head: str, *, token: str, prefix: str,
+) -> bool:
+    """Recognize only one unadjudicated Erdős handoff + one matching index link.
+
+    True authorizes a negative routing receipt, NEVER review or admission.
+    All content is read by exact commit and Git blob rather than PR prose.
+    """
+    verify_specialist_envelope(pr, files, head)
+    if len(files) != 2:
+        return False
+    handoffs = [
+        row for row in files
+        if isinstance(row.get("filename"), str)
+        and RESEARCH_HANDOFF_RE.fullmatch(row["filename"])
+    ]
+    indexes = [
+        row for row in files
+        if row.get("filename") == RESEARCH_INDEX_PATH
+    ]
+    if len(handoffs) != 1 or len(indexes) != 1:
+        return False
+    handoff, index = handoffs[0], indexes[0]
+    for row, status in ((handoff, "added"), (index, "modified")):
+        path = row["filename"]
+        if (protected_path(path) or row.get("status") != status
+                or row.get("previous_filename")
+                or not isinstance(row.get("sha"), str)
+                or not re.fullmatch(r"[0-9a-f]{40}", row["sha"])):
+            return False
+    if (handoff.get("additions", 0) < 1
+            or handoff.get("deletions") != 0
+            or index.get("additions") != 1
+            or index.get("deletions") != 0):
+        return False
+    patch = index.get("patch")
+    if not isinstance(patch, str):
+        return False
+    added = [
+        line[1:] for line in patch.splitlines()
+        if line.startswith("+") and not line.startswith("+++")
+    ]
+    deleted = [
+        line for line in patch.splitlines()
+        if line.startswith("-") and not line.startswith("---")
+    ]
+    # Exactly one navigational link to the same new handoff; no rewritten
+    # index content, arbitrary link, or additional path can pass this route.
+    target = "](../handoffs/" + handoff["filename"].rsplit("/", 1)[1] + ")"
+    if (deleted or len(added) != 1 or not added[0].startswith("- [")
+            or not added[0].endswith(target)):
+        return False
+    raw, actual_blob = fetch_exact_file(
+        prefix, handoff["filename"], head, token,
+    )
+    if actual_blob != handoff["sha"]:
+        raise RoutineReviewError("research handoff Git blob changed at exact head")
+    # Only explicitly UNADJUDICATED research is eligible. This marker is a
+    # scope restriction, not evidence that any mathematical assertion is true.
+    if (len(raw) > 100_000 or not raw.startswith(b"# Erd")
+            or b"**Status:** PROVED_ON_PAPER_UNADJUDICATED" not in raw[:1000]):
+        return False
+    return True
+
+
+# Bounded CM proof candidates may contain a research note and public exposition.
+# This is negative applicability only, not a mathematical approval class.
+CM_FORMAL_SOURCE = re.compile(
+    r"fixtures/formal/CMDG-NAT-CONCORDANCE-001/CMDGCondensedCM4P3CM[A-Za-z0-9]+[.]lean"
+)
+CM_RESEARCH_NOTE = re.compile(r"research/cm/CM_[A-Z0-9_]+_[0-9]{3}[.]md")
+CM_READER_PAGE = "docs/CONDENSED_MATHEMATICS_FOR_THE_PERPLEXED.md"
+
+
+def bounded_cm_research_not_applicable(pr: dict, files: list[dict], head: str) -> bool:
+    """Recognize new CM proof modules with their research narrative.
+
+    Never certify content, recognize a specialist receipt, authorize admission,
+    or change required checks. Unknown or protected companions fail closed.
+    """
+    verify_specialist_envelope(pr, files, head)
+    seen: set[str] = set()
+    modules = notes = 0
+    for row in files:
+        if not isinstance(row, dict):
+            return False
+        path = row.get("filename")
+        if (not isinstance(path, str) or path in seen or protected_path(path)
+                or row.get("previous_filename") is not None
+                or not re.fullmatch(r"[0-9a-f]{40}", str(row.get("sha") or ""))):
+            return False
+        if CM_FORMAL_SOURCE.fullmatch(path) and row.get("status") == "added":
+            modules += 1
+        elif (CM_RESEARCH_NOTE.fullmatch(path) and row.get("status") == "added"
+              and not OPERATIVE_DOCUMENT_ROLE.search(Path(path).stem)):
+            notes += 1
+        elif path == CM_READER_PAGE and row.get("status") == "modified":
+            pass
+        else:
+            return False
+        seen.add(path)
+    return modules > 0 and notes == 1
+
+
+# Negative applicability only: never an approval or certification profile.
+PV_ROOT = "governance/erdos_proof_verification/"
+PV_COHORT = re.compile(PV_ROOT + r"coverage/cohorts/[0-9]{4}-[0-9]{4}[.]json")
+PV_B_EVIDENCE = re.compile(PV_ROOT + r"evidence/([0-9]{4})/B_[A-Z0-9_]+[.](?:json|md)")
+PV_VALIDATORS = frozenset(("ci/validate_erdos_pv_full_coverage.py", "ci/test_erdos_pv_full_coverage.py"))
+
+
+def bounded_erdos_b_not_applicable(pr: dict, files: list[dict], head: str,
+                                  *, token: str, prefix: str) -> dict | None:
+    """Recognize a selected Phase B return, not its mathematical validity.
+
+    Require a single bounded ledger transition, new evidence, and exact
+    companions. Never import candidate code or alter specialist authority.
+    """
+    verify_specialist_envelope(pr, files, head)
+    if not all(isinstance(row, dict) for row in files):
+        return None
+    paths = [row.get("filename") for row in files]
+    if not all(isinstance(path, str) for path in paths):
+        return None
+    cohorts = [path for path in paths if PV_COHORT.fullmatch(path)]
+    evidence = {path for path in paths if PV_B_EVIDENCE.fullmatch(path)}
+    if len(cohorts) != 1 or not evidence or len(set(paths)) != len(paths):
+        return None
+    ids = {PV_B_EVIDENCE.fullmatch(path)[1] for path in evidence}
+    if len(ids) != 1:
+        return None
+    pid = ids.pop()
+    if not 1 <= int(pid) <= 1221:
+        return None
+    return_path = PV_ROOT + f"evidence/{pid}/B_RETURN_BINDING_001.json"
+    if return_path not in evidence:
+        return None
+    cohort = cohorts[0]
+    support = set(paths) - evidence - {cohort}
+    validators = support & PV_VALIDATORS
+    if validators and validators != PV_VALIDATORS:
+        return None
+    support -= validators
+    component = None
+    companions = set()
+    if support:
+        components = [path for path in support if re.fullmatch(
+            rf"governance/policy_components/erdos{pid}_[a-z0-9_]+[.]json", path)]
+        if len(components) != 1:
+            return None
+        component = components[0]
+        stem = Path(component).stem
+        companions = {f"experiments/erdos_proof_verification/{stem}.py", f"tests/test_{stem}.py"}
+        if support != companions | {component}:
+            return None
+    for row in files:
+        path = row["filename"]
+        expected_status = "modified" if path == cohort or path in validators else "added"
+        if (protected_path(path) or row.get("previous_filename") is not None
+                or row.get("status") != expected_status
+                or not re.fullmatch(r"[0-9a-f]{40}", str(row.get("sha") or ""))):
+            return None
+    def checked_blob(path, revision, expected=None):
+        raw, blob = fetch_exact_file(prefix, path, revision, token)
+        actual = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        if actual != blob or (expected is not None and blob != expected):
+            raise RoutineReviewError("Erdos bounded evidence blob mismatch")
+        return raw
+    base = pr["base"]["sha"]
+    by_path = {row["filename"]: row["sha"] for row in files}
+    before = json.loads(checked_blob(cohort, base))
+    after = json.loads(checked_blob(cohort, head, by_path[cohort]))
+    if not isinstance(before, dict) or not isinstance(after, dict):
+        return None
+    omit = lambda d, key: {k:v for k,v in d.items() if k != key}
+    if omit(before, "items") != omit(after, "items"):
+        return None
+    old_rows, new_rows = before.get("items"), after.get("items")
+    if not isinstance(old_rows, list) or not isinstance(new_rows, list) or len(old_rows) != len(new_rows):
+        return None
+    changed = [(a,b) for a,b in zip(old_rows,new_rows) if a != b]
+    if len(changed) != 1:
+        return None
+    old, new = changed[0]
+    if not isinstance(old, dict) or not isinstance(new, dict):
+        return None
+    if (old.get("problem_id") != int(pid) or new.get("problem_id") != int(pid)
+            or old.get("triage_decision") != "SELECTED_WITH_MANIFEST"
+            or old.get("scope") != "SOURCE_PROOF_OR_BOUNDED_RESULT"
+            or old.get("mathcert_status") != "NOT_SUBMITTED" or old.get("certification_ref") is not None
+            or old.get("closure_status") != "IN_PROGRESS"
+            or omit(old, "stage_work_items") != omit(new, "stage_work_items")):
+        return None
+    prev, nxt = old.get("stage_work_items"), new.get("stage_work_items")
+    if (not isinstance(prev, dict) or not isinstance(nxt, dict) or set(prev) != set("ABCD") or set(nxt) != set(prev)
+            or not all(isinstance(x,dict) for x in (*prev.values(),*nxt.values()))
+            or any(prev[k] != nxt[k] for k in "ACD")
+            or any(prev[k].get("work_status") != "UNEXECUTED" for k in "CD")):
+        return None
+    if prev["A"].get("work_status") != "PROTECTED_ADMITTED" or not re.fullmatch(
+            r"grandchallenge/MATH-PROGRAMME@[0-9a-f]{40}", str(prev["A"].get("protected_admission_ref") or "")):
+        return None
+    a,b = prev["B"], nxt["B"]
+    allowed = {"work_status", "review_status", "evidence_refs", "source_lock_receipt", "semantic_equivalence_receipt", "adversarial_review_receipt", "blocker"}
+    if (set(a) != set(b) or any(a[k] != b[k] for k in a if k not in allowed)
+            or a.get("task_id") != f"ERDOS-PV-{pid}-B" or a.get("work_status") != "UNEXECUTED"
+            or b.get("work_status") != "VERIFIED_BOUNDED" or b.get("review_status") != "ROLE_SCOPED_CRITICAL_PASS"
+            or any(b.get(k) is not None for k in ("formal_replay_receipt", "axiom_report_receipt", "protected_admission_ref"))
+            or b.get("source_lock_receipt") != PV_ROOT + f"triage/{pid}.json"
+            or not isinstance(b.get("blocker"), str) or not b["blocker"]):
+        return None
+    refs = b.get("evidence_refs")
+    if (not isinstance(refs, list) or not all(isinstance(x,str) for x in refs)
+            or len(refs) != len(set(refs)) or set(refs) != evidence | companions
+            or b.get("semantic_equivalence_receipt") not in evidence
+            or b.get("adversarial_review_receipt") not in evidence):
+        return None
+    for path in sorted(set(paths) - {cohort}):
+        raw = checked_blob(path, head, by_path[path])
+        if path == return_path:
+            r = json.loads(raw)
+            if (not isinstance(r,dict) or r.get("record_type") != "ERDOS_PV_B_CLAIM_AND_WORKER_RETURN/1"
+                    or r.get("assignment_id") != a["task_id"]
+                    or r.get("source_issue_body_sha256") != old.get("source_issue_body_sha256")
+                    or r.get("candidate_not_protected") is not True):
+                return None
+        if path == component:
+            c = json.loads(raw)
+            if (not isinstance(c,dict) or c.get("component_id") != Path(component).stem or c.get("schema_version") != "1.0.0"
+                    or c.get("shards") != ["contracts", "repository-regression"]
+                    or c.get("depends_on") != [] or c.get("paths") != {"exact": sorted(companions), "prefixes": [], "test_prefixes": []}):
+                return None
+    return {"assignment_id": a["task_id"], "candidate_base": base,
+            "candidate_head": head, "file_blobs": by_path}
+
+
+def report_erdos_b_not_applicable(record: dict) -> None:
+    receipt = {"record_type": "GCL_ERDOS_BOUNDED_RETURN_REVIEW_APPLICABILITY/1", **record,
+               "disposition": "NOT_APPLICABLE_NO_APPROVAL", "specialist_review": "NOT_PERFORMED",
+               "review_posted": False, "app_approval": False, "semantic_review_validated": False,
+               "mathematical_certification": False, "claim_promotion": False,
+               "admission_granted": False, "protected_checks_waived": False}
+    message = ("Bounded Erdős Phase B evidence return: automated approval is not applicable. "
+               "No specialist review was performed. Existing protected checks and claim-promotion requirements remain binding.")
+    print("::notice title=Bounded campaign reviewer abstained::" + message)
+    print(json.dumps(receipt, sort_keys=True))
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+            out.write("### " + message + "\n\n" + json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+
+
+def report_cm_research_not_applicable(head: str, files: list[dict]) -> None:
+    record = {
+        "record_type": "GCL_CM_RESEARCH_SPECIALIST_ROUTING/1",
+        "candidate_head": head,
+        "file_count": len(files),
+        "formal_lane": "cmdg-cm4-p3",
+        "disposition": "NOT_APPLICABLE_NO_APPROVAL",
+        "specialist_domain": "MATHEMATICAL",
+        "specialist_review": "PENDING_BEFORE_CLAIM_PROMOTION",
+        "review_posted": False,
+        "app_approval": False,
+        "semantic_review_validated": False,
+        "mathematical_certification": False,
+        "claim_promotion": False,
+        "admission_granted": False,
+        "protected_checks_waived": False,
+    }
+    message = (
+        "CM research source and narrative: App abstains; no automated "
+        "approval or certification. Specialist review before claim promotion "
+        "and existing protected checks and merge queue remain binding."
+    )
+    print("::notice title=CM research specialist routing::" + message)
+    print(json.dumps(record, sort_keys=True))
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as out:
+            out.write("### CM research — delegated review not applicable\n\n"
+                      + message + "\n\n" + json.dumps(record, indent=2, sort_keys=True)
+                      + "\n")
+
+
+def report_research_handoff_not_applicable(head: str, files: list[dict]) -> None:
+    """Refer mathematical claims for specialist review; post NO approval."""
+    record = {
+        "record_type": "GCL_RESEARCH_HANDOFF_SPECIALIST_ROUTING/1",
+        "candidate_head": head,
+        "source_file": next(
+            row["filename"] for row in files
+            if RESEARCH_HANDOFF_RE.fullmatch(row["filename"])
+        ),
+        "index_file": RESEARCH_INDEX_PATH,
+        "disposition": "NOT_APPLICABLE_NO_APPROVAL",
+        "specialist_domain": "MATHEMATICAL",
+        "specialist_review": "PENDING_BEFORE_CLAIM_PROMOTION",
+        "source_semantic_review": "NOT_PERFORMED",
+        "review_posted": False,
+        "editorial_admission": "SUBJECT_TO_EXISTING_PROTECTED_CHECKS",
+        "mathematical_certification": False,
+        "claim_promotion": False,
+        "protected_checks_waived": False,
+    }
+    message = (
+        "RESEARCH_HANDOFF_SPECIALIST_ROUTE: matched exact-head unadjudicated "
+        "research note with its one-line index reference. App abstains: "
+        "no automated GitHub approval, mathematical certification, or source-"
+        "semantic adjudication. Specialist review is required before claim "
+        "promotion; protected branch checks and merge queue remain binding."
+    )
+    print("::notice title=Unadjudicated research handoff::" + message)
+    print(json.dumps(record, sort_keys=True))
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as out:
+            out.write(
+                "### Research handoff — specialist claim review pending\n\n"
+                + message + "\n\n"
+                + "This is a non-approval routing receipt; it does not "
+                "waive any protected check or authorize publication.\n\n"
+                + json.dumps(record, indent=2, sort_keys=True) + "\n"
+            )
+
+
+def report_documentary_review_not_applicable(
+    head: str, files: list[dict], *,
+    scope: str = "mixed_public_documentary_markdown_only",
+) -> None:
+    """Record a non-authoritative abstention, never a GitHub review or pass."""
+    record = {
+        "record_type": "GCL_DELEGATED_REVIEW_APPLICABILITY/1",
+        "candidate_head": head,
+        "file_count": len(files),
+        "disposition": "NOT_APPLICABLE_NO_APPROVAL",
+        "review_posted": False,
+        "mathematical_certification": False,
+        "claim_promotion": False,
+        "protected_checks_waived": False,
+        "scope": scope,
+        "editorial_authority_granted": False,
+        "app_approval": False,
+        "semantic_review_validated": False,
+        "admission_granted": False,
+    }
+    message = (
+        "NOT_APPLICABLE_NO_APPROVAL: exact-head bounded documentary material "
+        "is outside this narrow automated reviewer's approval authority. "
+        "No GitHub review, certification, protected-check waiver, or claim "
+        "promotion was issued. Existing protected policy and any substantive "
+        "review remain authoritative."
+    )
+    print("::notice title=Delegated review abstained::" + message)
+    print(json.dumps(record, sort_keys=True))
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as out:
+            out.write(
+                "### Delegated review applicability: NOT_APPLICABLE_NO_APPROVAL\n\n"
+                + message + "\n\n"
+                + "This is not an approval check, specialist receipt, "
+                "or evidence of mathematical validity.\n\n"
+                + "```json\n" + json.dumps(record, indent=2, sort_keys=True)
+                + "\n```\n"
+            )
+
+# RH-A26's two public explanatory pages and their four existing plate assets
+# are not an automated mathematical approval class. Recognize only this bounded
+# closure and report actual exact-head documentary review provenance.
+RH_GUIDE = "docs/domains/rh_a26_why_the_proof_works.md"
+RH_AUDIT = "docs/domains/rh_a26_audit_explained.md"
+RH_PLATES = frozenset(f"docs/assets/rh-a26-bridge-{x}.svg" for x in "abcd")
+
+
+def bounded_rh_documentary_review(pr: dict, files: list[dict], head: str) -> bool:
+    verify_specialist_envelope(pr, files, head)
+    if not 1 <= len(files) <= 6:
+        return False
+    paths = set()
+    for row in files:
+        path = row.get("filename")
+        if (not isinstance(path, str) or path in paths or protected_path(path)
+                or row.get("previous_filename")
+                or not re.fullmatch(r"[0-9a-f]{40}", str(row.get("sha") or ""))):
+            return False
+        if path in (RH_GUIDE, RH_AUDIT):
+            if row.get("status") != "modified":
+                return False
+        elif path in RH_PLATES:
+            if row.get("status") not in ("added", "modified"):
+                return False
+        else:
+            return False
+        paths.add(path)
+    return bool(paths & {RH_GUIDE, RH_AUDIT}) and (
+        not paths & RH_PLATES or RH_GUIDE in paths)
+
+
+def recorded_rh_documentary_review(number: int, head: str, *, token: str,
+                                   prefix: str) -> dict:
+    # This is a receipt of a logical review, not a semantic validator.
+    # Same-system role separation is permitted; no App approval is possible.
+    reviews = api("GET", f"{prefix}/pulls/{number}/reviews?per_page=100", token=token)
+    if not isinstance(reviews, list) or len(reviews) >= 100:
+        raise RoutineReviewError("RH documentary review inventory incomplete")
+    for row in reviews:
+        if not isinstance(row, dict):
+            raise RoutineReviewError("invalid RH documentary review record")
+    # A current-head changes-requested review must not be reported as cleared.
+    if any(r.get("commit_id") == head and r.get("state") == "CHANGES_REQUESTED"
+           for r in reviews):
+        raise RoutineReviewError("RH documentary findings require disposition")
+    for row in reversed(reviews):
+        login = str((row.get("user") or {}).get("login") or "")
+        body = str(row.get("body") or "")
+        if (row.get("commit_id") == head and row.get("state") in ("COMMENTED", "APPROVED")
+                and login and login.casefold() not in (APP_REVIEWER.casefold(), "gcl-release-trust")
+                and isinstance(row.get("id"), int) and head in body
+                and "logical_pass_id:" in body and "reviewer_system_id:" in body
+                and "non_authoring_read_only" in body and "criteria:" in body.lower()
+                and "finding:" in body.lower() and "unresolved:" in body.lower()):
+            return {"review_id": row["id"], "reviewer_login": login,
+                    "review_state": row["state"]}
+    raise RoutineReviewError("RH documentary exact-head logical review not recorded")
+
+
 def exact_head_nonauthor_review(
     pr: dict, number: int, head: str, *, token: str, prefix: str,
 ) -> str:
@@ -311,7 +1128,7 @@ def report_delegated_review_not_applicable(
                 "### Delegated-review applicability: NOT_APPLICABLE\n\n"
                 "This candidate contains bounded Erdős #41 research and tests. "
                 "**No automated approval or mathematical certification was "
-                "issued.** Its exact head is \`" + head + "\` and it changes "
+                "issued.** Its exact head is `" + head + "` and it changes "
                 + str(len(files)) + " files. A distinct authenticated "
                 "GitHub non-author APPROVED review exists at this exact head "
                 "(reviewer: " + reviewer + "). This is source-review provenance "
@@ -357,6 +1174,13 @@ def exact_specialist_disposition(pr: dict, files: list[dict], head: str,
     """Consume only already protected domain reviews, not PR comments."""
     verify_specialist_envelope(pr, files, head)
     domain = specialist_domain_for_file_manifest(files)
+    print(
+        f"Specialist route: {domain}. Outside the automatic routine approval "
+        "profiles; protected domain evidence is required for an App approval. "
+        "This optional reviewer does not determine whether a reserved authority "
+        "transition is sought or replace ordinary protected merge requirements.",
+        flush=True,
+    )
     source_token = os.environ.get("SPECIALIST_READ_TOKEN", "")
     if not source_token or not read_token:
         raise RoutineReviewError("specialist source credential unavailable")
@@ -399,9 +1223,72 @@ def review_body(head: str, decision: dict) -> str:
     )
 
 
+
+# A one-shot, exact-content operational review. This is deliberately not a
+# generic MATHCERT review capability, nor evidence of certification independence.
+MC_REPO = "grandchallenge/MATHCERT"
+MC_PR = 376
+MC_HEAD = "1ad2ca4e4cbdf8d32c748d11f7c5751dafedce26"
+MC_MERGE = "9f012f00257aab1ce76ea166041d2c3f0462f12f"
+
+
+def mc_installation_scope_diagnostic(token: str, installation: str, slug: str) -> int:
+    """Verify the effective repository scope of a read-only installation token."""
+    if installation != "149809343" or slug != "gcl-release-trust":
+        raise RoutineReviewError("unexpected Release Trust installation identity")
+    # GitHub's installation-only endpoint reports the token's actual accessible
+    # repositories. Do not log the credential or raw API response.
+    result = api("GET", "/installation/repositories?per_page=100", token=token)
+    if not isinstance(result, dict):
+        raise RoutineReviewError("malformed installation inventory")
+    rows = result.get("repositories")
+    if (not isinstance(rows, list) or result.get("total_count") != len(rows)
+            or len(rows) >= 100 or any(not isinstance(row, dict) for row in rows)):
+        raise RoutineReviewError("incomplete installation repository inventory")
+    names = [row.get("full_name") for row in rows]
+    print(json.dumps({"record_type": "MC_RELEASE_TRUST_TOKEN_SCOPE/1",
+                      "installation_id": installation, "app_slug": slug,
+                      "repository_count": len(names), "mathcert_accessible": MC_REPO in names,
+                      "exact_repository_scope": names == [MC_REPO],
+                      "pr_access_tested": False, "review_posted": False}, sort_keys=True))
+    if names != [MC_REPO]:
+        raise RoutineReviewError("MATHCERT token repository scope mismatch")
+    return 0
+
+
+def mc_pr_transport_diagnostic(token: str, installation: str, slug: str) -> int:
+    """Probe historical merged PR access, with no approval or mutation path."""
+    mc_installation_scope_diagnostic(token, installation, slug)
+    row = api("GET", f"/repos/{MC_REPO}/pulls/{MC_PR}", token=token)
+    if (not isinstance(row, dict) or row.get("number") != MC_PR
+            or row.get("state") != "closed" or row.get("merged") is not True
+            or row.get("head", {}).get("sha") != MC_HEAD
+            or row.get("base", {}).get("repo", {}).get("full_name") != MC_REPO
+            or row.get("merge_commit_sha") != MC_MERGE):
+        raise RoutineReviewError("historical merged MATHCERT subject mismatch")
+    print(json.dumps({"record_type": "MC_RELEASE_TRUST_PR_READ/1",
+                      "pr": MC_PR, "head": MC_HEAD, "merge": MC_MERGE,
+                      "read_permission_verified": True,
+                      "write_permission_verified": False,
+                      "review_posted": False}, sort_keys=True))
+    return 0
+
+
 def main() -> int:
     with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as file:
         event = json.load(file)
+    if (event.get("inputs") or {}).get("mathcert_registration") == "true":
+        if (os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"
+                or os.environ.get("GITHUB_REF") != "refs/heads/main"
+                or os.environ.get("GITHUB_REPOSITORY") != REPOSITORY
+                or str((event.get("inputs") or {}).get("pr_number")) != str(MC_PR)
+                or (event.get("inputs") or {}).get("mathcert_diagnose") != "true"):
+            raise RoutineReviewError("retired MATHCERT registration; read-only diagnostic only")
+        return mc_pr_transport_diagnostic(
+            os.environ.get("MC_DIAGNOSTIC_TOKEN", ""),
+            os.environ.get("MC_INSTALLATION_ID", ""),
+            os.environ.get("MC_APP_SLUG", ""),
+        )
     resolved = candidate_number(event, os.environ.get("GITHUB_EVENT_NAME", ""))
     if resolved is None:
         print("No single eligible pull request bound to trusted workflow event; no action")
@@ -429,13 +1316,91 @@ def main() -> int:
         # Research-only content has no protected automated approval class.
         # An expected abstention is a truthful NOT_APPLICABLE job result,
         # rather than a misleading test failure; it never posts a review.
-        # Mixed, malformed, or protected-path edits still fail closed or
+        # Only explicitly recognized bounded mixed closures may abstain.
+        # Unknown, malformed, or protected-path edits still fail closed or
         # require an independently protected specialist receipt.
         if bounded_research_not_applicable(pr, files, head):
             reviewer = exact_head_nonauthor_review(
                 pr, number, head, token=read_token, prefix=prefix,
             )
             report_delegated_review_not_applicable(head, files, reviewer)
+            return 0
+        if bounded_rh_documentary_review(pr, files, head):
+            review = recorded_rh_documentary_review(number, head, token=read_token, prefix=prefix)
+            current = api("GET", f"{prefix}/pulls/{number}", token=read_token)
+            if (current.get("state") != "open" or current.get("draft")
+                    or (current.get("head") or {}).get("sha") != head
+                    or (current.get("base") or {}).get("sha") != (pr.get("base") or {}).get("sha")
+                    or current.get("changed_files") != len(files)):
+                raise RoutineReviewError("RH documentary candidate changed during review readback")
+            print(json.dumps({"record_type": "GCL_RH_DOCUMENTARY_REVIEW_READBACK/1",
+                              "candidate_head": head, **review,
+                              "review_posted": False, "app_approval": False,
+                              "semantic_review_validated": False,
+                              "mathematical_certification": False,
+                              "protected_checks_waived": False}, sort_keys=True))
+            return 0
+        editorial_scope = None
+        if bounded_public_presentation_not_applicable(
+                pr, files, head, token=read_token, prefix=prefix):
+            editorial_scope = (
+                "public_editorial_entry_points_and_bound_companions"
+                if any(row["filename"].startswith("tests/") for row in files)
+                else "public_documentation_presentation_surface"
+            )
+        if editorial_scope is None and bounded_methodology_reference_not_applicable(
+                pr, files, head, token=read_token, prefix=prefix):
+            editorial_scope = "methodology_note_with_byte_checked_reference_companions"
+        if editorial_scope is not None:
+            # This route is a no-approval diagnostic, not a replacement
+            # source-semantic or mathematical reviewer. Recheck exact head,
+            # base, and file count before reporting the observed manifest.
+            current = api("GET", f"{prefix}/pulls/{number}", token=read_token)
+            if (current.get("state") != "open" or current.get("draft")
+                    or (current.get("head") or {}).get("sha") != head
+                    or (current.get("base") or {}).get("sha")
+                        != (pr.get("base") or {}).get("sha")
+                    or current.get("changed_files") != len(files)):
+                raise RoutineReviewError("documentary candidate changed during abstention")
+            verify_specialist_envelope(current, files, head)
+            report_documentary_review_not_applicable(head, files, scope=editorial_scope)
+            return 0
+        if bounded_research_handoff_not_applicable(
+            pr, files, head, token=read_token, prefix=prefix,
+        ):
+            # Recheck source identity before returning a non-approval receipt.
+            current = api("GET", f"{prefix}/pulls/{number}", token=read_token)
+            if (current.get("state") != "open" or current.get("draft")
+                    or (current.get("head") or {}).get("sha") != head
+                    or (current.get("base") or {}).get("sha")
+                        != (pr.get("base") or {}).get("sha")
+                    or current.get("changed_files") != len(files)):
+                raise RoutineReviewError(
+                    "research handoff changed during specialist routing"
+                )
+            report_research_handoff_not_applicable(head, files)
+            return 0
+        if bounded_cm_research_not_applicable(pr, files, head):
+            # Read metadata and pinned blobs only; never execute candidate code.
+            for row in files:
+                _, blob = fetch_exact_file(prefix, row["filename"], head, read_token)
+                if blob != row["sha"]:
+                    raise RoutineReviewError("CM research blob does not match exact head")
+            current = api("GET", f"{prefix}/pulls/{number}", token=read_token)
+            if (current.get("base", {}).get("sha") != pr.get("base", {}).get("sha")
+                    or not bounded_cm_research_not_applicable(current, files, head)):
+                raise RoutineReviewError("CM research candidate changed during abstention")
+            report_cm_research_not_applicable(head, files)
+            return 0
+        bounded_return = bounded_erdos_b_not_applicable(
+            pr, files, head, token=read_token, prefix=prefix,
+        )
+        if bounded_return is not None:
+            current = api("GET", f"{prefix}/pulls/{number}", token=read_token)
+            verify_specialist_envelope(current, files, head)
+            if current["base"]["sha"] != bounded_return["candidate_base"]:
+                raise RoutineReviewError("Erdos bounded candidate changed during abstention")
+            report_erdos_b_not_applicable(bounded_return)
             return 0
         evidence = exact_specialist_disposition(
             pr, files, head, read_token=read_token,

@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "work_class": "substantive",
+  "effects": [
+    "material_result"
+  ],
+  "reviewer_system_id": "Codex",
+  "logical_pass_id": "REACH-UC294-REFEREE-01",
+  "role": "Referee",
+  "mode": "non_authoring_read_only",
+  "subject": {
+    "repository": "grandchallenge/MATH-PROGRAMME",
+    "commit": "1b0f56386704e1d91cc7e964852066d8d95b0e64",
+    "tree": "60476fde6704e9cddd57a964a29877de51c47efe",
+    "base_commit": "7e16508057af9dcdad9a2b4091f4b23ffb6b1780",
+    "dependency_closure_sha256": "2321a7753ff288d4f20b65f6661a3c48f022e2d108829dd0d4ca9b6d74be67f0",
+    "material_evidence_sha256": "88ef7df87d1019dc5023b37711302377df4312ca66a3c3497e6f638e386011b4"
+  },
+  "criteria": [
+    "Verify the affine source maps, old inclusion, retained and auxiliary support conventions, and derivative-rapid descent on whole actual histories.",
+    "Verify the compact Green primitive in the actual source class, testing rank-deficient affine maps, genuine point jets, and both parity cases.",
+    "Verify the scalar-valued affine moment model and actual derived gluing on both stated axes, with the empty-open and finite-component controls.",
+    "Verify the based reconstruction and identify the remaining comparison and certification scope."
+  ],
+  "finding": "approved",
+  "evidence": [
+    "research/condensed-qft/EXT-015/AFFINE_SOURCE_QUANTUM_ALGEBRA_AND_GLUE_UC294.md at commit 1b0f56386704e1d91cc7e964852066d8d95b0e64, proof blob 2e38377cbee82e756c39cbfe759c433358f9b6dd",
+    "Protected STEM dependencies and policy inputs: 17 verified bindings against 7e16508057af9dcdad9a2b4091f4b23ffb6b1780; adopted staffing and review schema at gcl-standards commit 94e94ddf2d4158494c084d0acaff04009971c16c",
+    "Distinct read-only Referee pass REACH-UC294-REFEREE-01 in the current Codex task; exact diff and both manifest hashes verified",
+    "Rank-deficient joined pair retains the nonzero Gaussian and Wick normal second derivatives; rank-zero delta-prime Green controls satisfy the exact compact equations",
+    "Forest incidence and the ordinary interval Čech argument compared with linear Weiss; empty physical open and finitely occupied components checked"
+  ],
+  "unresolved_obligations": [
+    "Identify any difference between the affine-source scalar and the UC285 scalar.",
+    "Compute the full cohomology of the smaller UC285 class.",
+    "Settle unrestricted old mixed-family recovery and the unconditional historical R3 comparison."
+  ],
+  "reserved_authority_ref": null,
+  "authority_claims": {
+    "human_authorized": false,
+    "mathcert_certified": false
+  }
+}

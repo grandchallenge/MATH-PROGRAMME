@@ -1,0 +1,255 @@
+{
+  "record_type": "TYPE_THEORY_GATE8_REVIEW_MATRIX/1",
+  "volume": "IV",
+  "release": "RC1",
+  "target": {
+    "source_archive_sha256": "48e2d1f32b1cbf8349ddd3a0f5a807781c6e75b50a411fba8a8f8f038302508e",
+    "protected_admission_commit": "f9a017327a7df5b34e110fa00ce5e21e33742cd0",
+    "protected_admission_release_tree_sha": "7247ac97fe85ff4eff17daf8e76a7b648e63dffd",
+    "built_source_commit": "9e7d817daf388e020ceb2b4d83bb7543d8c57f12",
+    "theorem_audit_blob_sha": "2e6d465ef331b29b50d68ac034fba2b937db9f5e"
+  },
+  "scope_note": "Source audit dispositions are the composing manuscript's descriptions, not reviewer findings. Every independent disposition remains PENDING.",
+  "rows": [
+    {
+      "id": "T4.1",
+      "statement": "Finite duality involution",
+      "scope": "PROTO-0 finite sessions",
+      "source_audit_status": "PROVED",
+      "location": "Ch. 2; choice cases completed Ch. 4",
+      "review_question": "Verify every constructor, including label-indexed choices and the two terminal constructors; confirm equality convention and distinct labels.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.2",
+      "statement": "Disjoint linear splitting",
+      "scope": "finite channel environments",
+      "source_audit_status": "PROVED",
+      "location": "Ch. 2; reused Ch. 5",
+      "review_question": "Verify that partition domains are disjoint, splitting is exhaustive, and endpoint assignments are preserved; distinguish reusable value assumptions.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.3",
+      "statement": "Payload substitution",
+      "scope": "first-order payload layer",
+      "source_audit_status": "PROVED",
+      "location": "Ch. 3",
+      "review_question": "Check the explicit value grammar, typing premises, substitution capture avoidance and preservation under every constructor used by processes.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.4",
+      "statement": "Principal communication compatibility",
+      "scope": "send/receive, select/branch, close/wait",
+      "source_audit_status": "PROVED",
+      "location": "Chs. 3-4",
+      "review_question": "Check send/receive, selection/branch and close/wait; verify payload substitution and the residual dual continuation obligation.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.5",
+      "statement": "Subject reduction / session fidelity",
+      "scope": "finite synchronous PROTO-0",
+      "source_audit_status": "PROVED",
+      "location": "Ch. 5",
+      "review_question": "Check the operational and environment-step definitions, exhaustive reduction/context/congruence cases, restriction and bound endpoints. Is the conditional environment-step premise adequate and nonvacuous?",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.6",
+      "statement": "Communication safety",
+      "scope": "closed well-typed PROTO-0 principal redexes",
+      "source_audit_status": "PROVED",
+      "location": "Ch. 5",
+      "review_question": "Check typing inversion and whether safety is only a property of existing principal redexes, rather than an assertion that a redex is enabled.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.7",
+      "statement": "Single-session progress",
+      "scope": "closed canonical one-session sequential networks",
+      "source_audit_status": "PROVED",
+      "location": "Ch. 6",
+      "review_question": "Check canonical forms and exact one-session sequential hypotheses, including terminal completion; reject any inference to arbitrary networks.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.8",
+      "statement": "Unrestricted multi-session progress",
+      "scope": "PROTO-N1",
+      "source_audit_status": "NON_RESULT",
+      "location": "Refuted by T4.9 witness",
+      "review_question": "Confirm the multi-session progress statement is not asserted; inspect T4.9 as its stated counterexample.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.9",
+      "statement": "Local typing does not imply deadlock freedom",
+      "scope": "closed two-session PROTO-N1 witness",
+      "source_audit_status": "PROVED_BY_COUNTEREXAMPLE",
+      "location": "Ch. 6; Lab 06",
+      "review_question": "Type both processes of the two-session witness, check restrictions, list exposed actions, and exclude any reduction allowed by congruence.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.10",
+      "statement": "Guarded unfolding preserves well-formedness",
+      "scope": "PROTO-R1 guarded session types",
+      "source_audit_status": "PROVED",
+      "location": "Ch. 7",
+      "review_question": "Check guardedness and capture-avoiding unfolding under nested binders; distinguish syntactic well-formedness from operational liveness.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.11",
+      "statement": "One-step recursive preservation",
+      "scope": "bounded one-unfolding PROTO-R1 step",
+      "source_audit_status": "PROVED",
+      "location": "Ch. 7",
+      "review_question": "Check that only a single principal step is asserted, with duality/unfolding premises and continuation typing; do not infer arbitrary recursion metatheory.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.12",
+      "statement": "General productivity / lock freedom",
+      "scope": "recursive sessions",
+      "source_audit_status": "NON_RESULT",
+      "location": "Explicitly unclaimed",
+      "review_question": "Confirm that guardedness and one-step fidelity do not imply general productivity, lock freedom, or scheduling fairness.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.13",
+      "statement": "Finite asynchronous queue invariant",
+      "scope": "bounded FIFO PROTO-A1",
+      "source_audit_status": "PROVED",
+      "location": "Ch. 8; Lab 08",
+      "review_question": "Check the exact FIFO invariant, message order and frontier evolution; verify enqueue and dequeue preconditions and capacity assumptions.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.14",
+      "statement": "Bounded asynchronous fidelity",
+      "scope": "bounded FIFO PROTO-A1",
+      "source_audit_status": "PROVED",
+      "location": "Ch. 8",
+      "review_question": "Check the queue-aware typing judgment, its continuation evolution and use of T4.13; identify any missing assumptions for bounded reductions.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.15",
+      "statement": "Universal sync/async trace equivalence",
+      "scope": "general",
+      "source_audit_status": "NON_RESULT",
+      "location": "Selected examples only",
+      "review_question": "Confirm trace comparison is only for selected examples and that no general sync/async equivalence is claimed.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.16",
+      "statement": "Projection trace preservation",
+      "scope": "registered finite PROTO-M1 exemplars",
+      "source_audit_status": "EXHAUSTIVE_FINITE_EVIDENCE",
+      "location": "Ch. 9; Lab 09",
+      "review_question": "Inspect Lab 09 enumeration for complete branch paths and synchronized projected trace reconstruction; check whether independent orderings or duplicate traces are handled on the registered examples.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.17",
+      "statement": "General multiparty projection correctness",
+      "scope": "general MPST",
+      "source_audit_status": "LITERATURE_DEPENDENT",
+      "location": "Cite exact external theorem; not re-proved",
+      "review_question": "Locate the precise external source and hypotheses for any imported MPST result; no general projection theorem may be inferred from the finite fixtures.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.18",
+      "statement": "Bounded synchronous session subtyping safety",
+      "scope": "finite PROTO-S1; invariant payloads",
+      "source_audit_status": "PROVED",
+      "location": "Ch. 10; Lab 10",
+      "review_question": "Check invariant payloads and both label-set directions. In particular, distinguish a label the implementation can accept from an action jointly enabled with the peer; test the exact wording of the first-action claim for external choice.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.19",
+      "statement": "General asynchronous subtyping decidability/completeness",
+      "scope": "general",
+      "source_audit_status": "NON_RESULT",
+      "location": "Explicitly excluded",
+      "review_question": "Confirm that general asynchronous subtyping decidability/completeness is not claimed and that synchronous substitution is not silently generalized.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.20",
+      "statement": "Monitor soundness for observed finite traces",
+      "scope": "PROTO-MON1 full local observation",
+      "source_audit_status": "PROVED",
+      "location": "Ch. 12; Lab 12",
+      "review_question": "Verify the finite monitor construction and complete-trace acceptance, event abstraction and full observation assumption; test terminal acceptance and rejection of extra events.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.21",
+      "statement": "Monitor completeness for distributed failures",
+      "scope": "general",
+      "source_audit_status": "NON_RESULT",
+      "location": "Observation boundary explicit",
+      "review_question": "Confirm that soundness on observed events does not imply detection or diagnosis of unobserved distributed failures.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.22",
+      "statement": "Selected structural congruence preserves typing",
+      "scope": "PROTO-0 selected laws",
+      "source_audit_status": "PROVED",
+      "location": "Ch. 5",
+      "review_question": "Check each generating congruence law, the empty context for zero, freshness/capture in scope extrusion, and closure under symmetric/transitive/contextual steps where used.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.23",
+      "statement": "Fidelity implies fault tolerance",
+      "scope": "deployment faults",
+      "source_audit_status": "NON_RESULT",
+      "location": "Counterexample boundary Ch. 11",
+      "review_question": "Check that the lossy-transport counterexample lies outside the calculus; distinguish failure of a transfer implication from a counterexample to subject reduction.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    },
+    {
+      "id": "T4.24",
+      "statement": "Protocol conformance implies application correctness",
+      "scope": "application semantics",
+      "source_audit_status": "NON_RESULT",
+      "location": "Counterexample boundary Chs. 11, 14",
+      "review_question": "Check the correctly typed but semantically wrong payment example; distinguish application specifications from protocol event/type correctness.",
+      "independent_review_status": "PENDING",
+      "findings": []
+    }
+  ]
+}

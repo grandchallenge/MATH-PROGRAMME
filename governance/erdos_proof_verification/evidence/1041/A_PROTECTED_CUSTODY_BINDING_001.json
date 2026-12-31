@@ -1,0 +1,30 @@
+{
+  "record_type": "ERDOS_PV_A_ADMISSION_CUSTODY_BINDING/1",
+  "assignment_id": "ERDOS-PV-1041-A",
+  "problem_id": 1041,
+  "phase": "A",
+  "protected_evidence_pull_request": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4680",
+  "protected_evidence_merge_commit": "482b38e1d0efce6147a7f803f5ad1704a9d73004",
+  "protected_evidence_head": "720020c2874443feeb3ec3326a2b81ee7faceea0",
+  "protected_source_and_artifact_blob_ids": {
+    "governance/erdos_proof_verification/coverage/cohorts/1001-1100.json": "5711ec72e0d8f7145382342dea7f46cd9811e77a",
+    "governance/erdos_proof_verification/evidence/1041/A_SOURCE_SCOPE_RECONCILIATION_001.json": "61846f6270771580f7d582e607fb3b4674046b91",
+    "governance/erdos_proof_verification/evidence/1041/A_SOURCE_AND_DRIFT_REVIEW_001.md": "0a0a7a2841926dd08f3fa51d552d53181aa4ff7e",
+    "governance/erdos_proof_verification/evidence/1041/A_SOURCE_FIXTURE_001.txt": "95b1843cffb748cc1920a80f36dafc485ac6f900",
+    "governance/erdos_proof_verification/evidence/1041/A_EXTERNAL_MECHANICAL_REPORT_001.json": "6e8f3f0a86dd445156f695adad75b3aade867603",
+    "governance/erdos_proof_verification/evidence/1041/A_RETURN_BINDING_001.json": "0f2c78fc78913526f47df6b824539d7c71b21487"
+  },
+  "current_main": "482b38e1d0efce6147a7f803f5ad1704a9d73004",
+  "ancestry": "AUTHENTICATED_GITHUB_COMPARE_IDENTICAL",
+  "claim_actor": "fyremael",
+  "claim_sha": "0c7522ad13adbf0b4aff7e3cfaf0320c6ef87a63",
+  "claim_ref": "refs/heads/gcl-pv-claims/ERDOS-PV-1041-A",
+  "source_issue_body_sha256": "6f7910a7447463f83232c4084b7c0b2e5a90c989c5407dc119befb5835f1f699",
+  "unique_result": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3222#issuecomment-8238925307",
+  "unique_result_sha256": "6adc0f26373ad032ed44eb404f7c5c16db1d2aaa5d3f446702aefa4c74cb85b1",
+  "source_conflict_remains": true,
+  "triage_decision": "PENDING",
+  "mathcert_certified": false,
+  "editorial_article_admitted": false,
+  "release_state": "PENDING_EXACT_PROTECTED_CUSTODY_MERGE_AND_AUTHENTICATED_READBACK"
+}

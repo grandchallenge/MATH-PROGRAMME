@@ -1,0 +1,109 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1021-A",
+  "problem_id": 1021,
+  "parent_cohort_issue": 3222,
+  "source_audit_issue": 2292,
+  "claim_sha": "63b4530a7a0f4bc53c1ba7587fed0efc42bcd068",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "f207191f6b2251034a21acf66946fdc629494d527b976ebf855c670f415b90a9",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6875219937,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2292#issuecomment-6875219937",
+      "sha256": "4f39f43a011bcb3410006b658184b1baef397b8196299b5448dc30b056909ac5"
+    },
+    {
+      "id": 7265389975,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2292#issuecomment-7265389975",
+      "sha256": "11cb9785144e1b965be99b8a2fb8efded09237708d39d10ef5cc0d74e22129cf"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1021,
+    "blob": "0f1e683a68cc2a2c7803d4d2b5c059b8f6a96f8e",
+    "path": "governance/erdos_compendium/editorial/1021.md",
+    "norm": "3e841041a51c345c5c2d7bb65b160fb80b7c858bd81d2a1ffd50d9fe5832c4eb",
+    "maths": 19,
+    "stage": "8598cb799d43bf7635aa5c079644455bad1938b9",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": {
+    "comment_id": 7265389975,
+    "disposition": "PRESERVED_NOT_CLEARED"
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody; preserve independent source integrity and scoped editorial decision.",
+  "literature_status_current": "PUBLISHED_SUBDIVISION_BOUND__CATALOGUE_C6_EXPONENT_ERROR__SOURCE_INTEGRITY_HOLD",
+  "source_files": {
+    "Er71.pdf": {
+      "file": "Er71.pdf",
+      "sha256": "9ddaebbc97a9f5b34c155923656f7d68de2de20a56c52776eed416520f10f31e",
+      "bytes": 2842180
+    },
+    "1021-catalogue.html": {
+      "file": "1021-catalogue.html",
+      "sha256": "93eb724a7cc76530b64ec208ff6bf6562616102e54b119a0ee88d71459ede2db",
+      "bytes": 29673
+    },
+    "1021-ConlonLee.pdf": {
+      "file": "1021-ConlonLee.pdf",
+      "sha256": "047d4638c17a137b0627e8bb3ee4ac21cfd5ffba41add055f7a20904da884064",
+      "bytes": 226144
+    },
+    "1021-Janzer.pdf": {
+      "file": "1021-Janzer.pdf",
+      "sha256": "8d2b63070517520c9f7489dd6995169cf612cff6b71d5073da58515f07e9ab6c",
+      "bytes": 105399
+    },
+    "1021-FC.lean": {
+      "file": "1021-FC.lean",
+      "sha256": "457cbb6065627b93da84108d92934dd1acb44a00a8286bc5c3331b067b9830e6",
+      "bytes": 3742
+    },
+    "1021-external.lean": {
+      "file": "1021-external.lean",
+      "sha256": "c4977a6aa51454e4893e1cd58ce23229aee585e151ea4d1f3eddb6540ecef08b",
+      "bytes": 102354
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "5b8c98a48552388a762d40c5bed2e559bda267a2c2f5c95745b4c324f2375407",
+      "bytes": 1456
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "23a1b557438f422f23e999e21dff42436e7952c97c0e7310e0a836f680dd61a6",
+      "bytes": 313
+    }
+  },
+  "source_lock": {
+    "original": "Original Er71 pp103\u2013104 item15 eq(6) removes apex x; f is forcing threshold rather than extremal count; exact asymptotic scope. Er74c second reference not directly read.",
+    "current": "Current catalogue PROVED, C6 ancillary bound n^(7/6) incorrect. Current FC384a0d0e79b08027ae992a3feda8fa75c794806a cliqueSubdivision type and two sorry declarations.",
+    "new_claim": "Conlon\u2013Lee arXiv1807.05008v2 Thm5.1 saving 6^-k; Janzer arXiv1809.00468v1 Thm3 saving 1/(4k-6), explicitly C6 Theta(n^4/3). External source plby/lean-proofs 8822f7ddef30fadbd92e1c6ab4ed897af356af5e src/latest/ErdosProblems/Erdos1021.lean exact positive and Janzer asymptotic declarations; source comment sharp beyond justified k=3 not asserted. No external raw kernel replay."
+  },
+  "semantic_comparison": {
+    "original": "Original Er71 pp103\u2013104 item15 eq(6) removes apex x; f is forcing threshold rather than extremal count; exact asymptotic scope. Er74c second reference not directly read.",
+    "current": "Current catalogue PROVED, C6 ancillary bound n^(7/6) incorrect. Current FC384a0d0e79b08027ae992a3feda8fa75c794806a cliqueSubdivision type and two sorry declarations.",
+    "new_claim": "Conlon\u2013Lee arXiv1807.05008v2 Thm5.1 saving 6^-k; Janzer arXiv1809.00468v1 Thm3 saving 1/(4k-6), explicitly C6 Theta(n^4/3). External source plby/lean-proofs 8822f7ddef30fadbd92e1c6ab4ed897af356af5e src/latest/ErdosProblems/Erdos1021.lean exact positive and Janzer asymptotic declarations; source comment sharp beyond justified k=3 not asserted. No external raw kernel replay.",
+    "negative_control": "Exact subdivision uniqueness k=3..12 and exponent comparison 4/3>7/6. Not a proof of Janzer theorem."
+  },
+  "finite_fixture": {
+    "control_capture": "712bf5e6228a48b6a2bfc9267c70cc47",
+    "receipt_sha256": "594f7540d9da16cc6e5c5d194ee7a6e21aad28c20f13c1de9c34acfdc1b4ae18",
+    "scope": "Exact subdivision uniqueness k=3..12 and exponent comparison 4/3>7/6. Not a proof of Janzer theorem."
+  }
+}

@@ -14,6 +14,10 @@ import json
 import subprocess
 import sys
 
+# Direct script execution must resolve the same package as module execution.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 OWNER = "grandchallenge"
 REPO = "MATH-PROGRAMME"
 PROJECT = "2"
@@ -220,6 +224,107 @@ def remove_available_label(issue: int, labels: set[str]) -> None:
             raise
 
 
+
+def verify_protected_exception_resolution(issue: int, comments: list[dict]) -> dict:
+    """Protected source-audit closure only. Never accepts the original bad return."""
+    if issue != 1836:
+        raise ValueError(f"#{issue}: source exception requires protected review")
+    path = "governance/source_erdos_565/TERMINAL_SOURCE_RESOLUTION.json"
+    def protected_file(p):
+        import base64
+        item = gh("api", f"repos/{OWNER}/{REPO}/contents/{p}?ref=main")
+        if item.get("type") != "file" or item.get("encoding") != "base64":
+            raise ValueError("resolution must be protected on main")
+        raw = base64.b64decode(item["content"].replace("\n", ""), validate=True)
+        blob = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+        if blob != item.get("sha"):
+            raise ValueError("protected source blob drift")
+        return json.loads(raw), blob
+
+    doc, _ = protected_file(path)
+    source, exception, review, resolution = (doc.get(k) or {} for k in
+        ("source", "exception", "protected_review", "resolution"))
+    if (doc.get("record_type") != "GCL-ERDOS-SOURCE-EXCEPTION-TERMINAL-RESOLUTION/1"
+        or doc.get("schema_version") != "1.0.0"
+        or (doc.get("issue"), doc.get("problem"), doc.get("assignment")) !=
+          (1836, 565, "ERDOS-CATALOGUE-0565-S01")
+        or exception.get("comment_id") != 6288214238
+        or exception.get("status") != "ORIGINAL_RESULT_REMAINS_REJECTED"
+        or (source.get("original_comment_id"), source.get("review_comment_id"),
+            source.get("replacement_comment_id")) != (6287257066, 6935147232, 6935151422)
+        or source.get("replacement_structural_validation") != "STRUCTURALLY_VALID_UNADJUDICATED"
+        or source.get("replacement_disposition") != "SOURCE_LOCK_READY"
+        or source.get("primary_statement_concordance") != "REVIEWED_WITH_ATTRIBUTION__NOT_FULL_PROOF_REPLAY"
+        or (review.get("source_review_pr"), review.get("source_review_merge_commit"),
+            review.get("record_path"), review.get("record_git_blob_sha1")) !=
+           (3429, "ae737b6fcb87edbf0a31067ee0e30c1a5688f2b9",
+            "governance/source_erdos_565/EXCEPTION_REVIEW.json",
+            "f2c4fcedf7555803410aa3f6962936fb20c2ff96")
+        or resolution != {
+            "disposition": "SOURCE_AUDIT_RETURN_ACCEPTED_AFTER_PROTECTED_EXCEPTION_REVIEW",
+            "terminal_source_audit_custody_authorized": True,
+            "target_issue_state": "closed", "target_project_status": "Done",
+            "target_gcl_state": "RETURNED", "original_exception_erased": False,
+            "mathematical_proof_independently_verified": False,
+            "mathematical_certification": False, "external_status_changed": False,
+            "downstream_research_automatically_selected": False
+        }):
+        raise ValueError("source resolution scope or claim boundary drift")
+    pr = gh("api", f"repos/{OWNER}/{REPO}/pulls/3429")
+    if not pr.get("merged_at") or pr.get("merge_commit_sha") != review["source_review_merge_commit"]:
+        raise ValueError("source review not protected merged")
+    prior, blob = protected_file(review["record_path"])
+    previously = prior.get("source_record") or {}
+    if (blob != review["record_git_blob_sha1"]
+        or prior.get("record_type") != "GCL-ERDOS-565-SOURCE-INTEGRITY-EXCEPTION-REVIEW/1"
+        or (previously.get("clerk_exception") or {}).get("sha256") != exception["comment_sha256"]
+        or (previously.get("original_worker_comment") or {}).get("sha256") != source["original_sha256"]
+        or (previously.get("bounded_specialist_logical_pass") or {}).get("sha256") != source["review_sha256"]
+        or (previously.get("new_valid_return") or {}).get("sha256") != source["replacement_sha256"]
+        or prior.get("closure", {}).get("original_comment_format_accepted") is not False
+        or prior.get("closure", {}).get("terminal_done_authorized_by_this_candidate_record") is not False):
+        raise ValueError("prior source review protected identity drift")
+    by_id = {c.get("id"): c for c in comments if isinstance(c, dict)}
+    if len(by_id) != len(comments):
+        raise ValueError("duplicate source comment identities")
+    locks = [
+        (exception["comment_id"], exception["comment_sha256"], "gcl-council-clerk[bot]", "GCL-RETURN-EXCEPTION/1"),
+        (source["original_comment_id"], source["original_sha256"], "fyremael", "RESULT/1"),
+        (source["review_comment_id"], source["review_sha256"], "fyremael", "GCL-SOURCE-SEMANTIC-REVIEW/1"),
+        (source["replacement_comment_id"], source["replacement_sha256"], "fyremael", "RESULT/1"),
+    ]
+    for cid, sha, actor, kind in locks:
+        c = by_id.get(cid) or {}
+        body = c.get("body") or ""
+        if (c.get("issue_url") != f"https://api.github.com/repos/{OWNER}/{REPO}/issues/{issue}"
+            or c.get("user", {}).get("login") != actor
+            or not body.startswith(kind + "\n")
+            or hashlib.sha256(body.encode()).hexdigest() != sha):
+            raise ValueError(f"#{issue}: source comment {cid} changed")
+    from ci import erdos_catalogue_programme_intake as intake
+    intake.parse_return(by_id[source["replacement_comment_id"]]["body"], 565)
+    try:
+        intake.parse_return(by_id[source["original_comment_id"]]["body"], 565)
+    except intake.IntakeError:
+        pass
+    else:
+        raise ValueError("original rejected return was silently accepted")
+    return {"source_audit_custody": "SOURCE_ONLY_TERMINAL_AUTHORIZED",
+            "math_certification": False}
+
+
+def verify_terminal_source_exception_custody(issue: int) -> None:
+    """Fail closed unless a matching protected post-exception resolution exists."""
+    comments = gh("api", f"repos/{OWNER}/{REPO}/issues/{issue}/comments?per_page=100")
+    if not isinstance(comments, list) or len(comments) >= 100:
+        raise ValueError(f"#{issue}: terminal source exception comment census incomplete")
+    exceptions = [c for c in comments if isinstance(c, dict)
+                  and (c.get("body") or "").startswith("GCL-RETURN-EXCEPTION/1\n")]
+    if exceptions:
+        if len(exceptions) != 1 or issue != 1836:
+            raise ValueError(f"#{issue}: closed Done source exception requires protected review")
+        verify_protected_exception_resolution(issue, comments)
+
 def reconcile(report: dict, issue: int, dry_run: bool) -> dict:
     receipt = validate_receipt(report, issue)
     # For multi-return adjudication, the protected comparison binds *all*
@@ -258,8 +363,43 @@ def reconcile(report: dict, issue: int, dry_run: bool) -> dict:
         # already been closed and their Worker Queue item is Done. The
         # return's exact source-bound comment was just reverified above.
         # Do not demote a completed item to RETURNED or rewrite its labels.
-        if item.get("status")!="Done" or "gcl-state:available" in labels:
-            raise ValueError("closed source return lacks terminal Done custody")
+        if (item.get("status")=="RETURNED"
+                and issue_json.get("state_reason")=="completed"
+                and "gcl-state:available" not in labels
+                and source_issue_gcl_state(issue)=="RETURNED"):
+            verify_terminal_source_exception_custody(issue)
+            before.update({"verified_status":"RETURNED","verified_gcl_state":"RETURNED",
+                           "available_removed":True,"historical_terminal":True})
+            return before
+        if item.get("status")!="Done":
+            raise ValueError(f"#{issue}: closed source return lacks terminal Done custody")
+        verify_terminal_source_exception_custody(issue)
+        # A completed, source-bound Done item can retain stale availability
+        # metadata after ordinary closure. Preserve Done; repair only the
+        # return projection, never the issue closure or its source disposition.
+        if "gcl-state:available" in labels:
+            if issue_json.get("state_reason")!="completed":
+                raise ValueError(f"#{issue}: stale availability on non-completed closure")
+            issue_state=source_issue_gcl_state(issue)
+            before["gcl_state_before"]=issue_state
+            if dry_run:
+                before.update({"target":"PRESERVE_DONE","historical_terminal":True,
+                               "repair_stale_availability":True})
+                return before
+            apply_returned_issue_field(issue,issue_state)
+            remove_available_label(issue,labels)
+            final=issue_project_item(issue,project_id)
+            refreshed=gh("api",f"repos/{OWNER}/{REPO}/issues/{issue}")
+            if (final["id"]!=item["id"] or final.get("status")!="Done"
+                    or refreshed.get("state")!="closed"
+                    or refreshed.get("state_reason")!="completed"
+                    or "gcl-state:available" in {l["name"] for l in refreshed["labels"]}
+                    or source_issue_gcl_state(issue)!="RETURNED"):
+                raise RuntimeError(f"#{issue}: closed Done availability repair readback failed")
+            before.update({"target":"PRESERVE_DONE","historical_terminal":True,
+                           "verified_status":"Done","verified_gcl_state":"RETURNED",
+                           "available_removed":True,"repair_stale_availability":True})
+            return before
         before.update({"target":"PRESERVE_DONE","historical_terminal":True,
                        "verified_status":"Done","available_removed":False})
         return before
@@ -643,7 +783,8 @@ def preflight():
     opts=status_options()
     rows=[]
     for problem,(issue,disposition) in TARGET.items():
-        src=old.verified_source_issue(tasks[problem])
+        src=old.verified_source_issue(tasks[problem], allow_completed=True)
+        closed=src.get("state")=="closed"
         comments=review_comment(issue,disposition)
         labels={x["name"] for x in src["labels"]}
         state=old.issue_fields(issue).get("GCL State")
@@ -653,9 +794,9 @@ def preflight():
         if item is None:
             raise ValueError(f"#{issue}: missing Project #2 membership")
         project=old.project_status(item)
-        if project.get("name") not in ("Todo","RETURNED"):
+        if project.get("name") not in (("RETURNED","Done") if closed else ("Todo","RETURNED")):
             raise ValueError(f"#{issue}: unexpected Project status {project}")
-        if project["optionId"]!=opts[project["name"]]:
+        if project["optionId"]!=opts.get(project["name"]):
             raise ValueError(f"#{issue}: Project option ID drift")
         correction=council_correction(issue,problem)
         if disposition=="REVISE":
@@ -663,7 +804,10 @@ def preflight():
                 raise ValueError(f"#{issue}: Council correction must remain authoritative")
         elif REVISE_LABEL in labels or CORRECTED_LABEL in labels or correction is not None:
             raise ValueError(f"#{issue}: source-accepted label/correction inconsistency")
+        if closed and (state!="RETURNED" or "gcl-state:available" in labels):
+            raise ValueError(f"#{issue}: completed docket has inconsistent queue custody")
         rows.append({"problem":problem,"issue":issue,"disposition":disposition,
+                     "closed_completed":closed,
                      "comment":comments,"council_correction":correction,
                      "project_item":item,"project_status":project["name"],
                      "gcl_state":state,"available_label":"gcl-state:available" in labels,
@@ -671,7 +815,7 @@ def preflight():
     if len(rows)!=14 or sum(r["disposition"]=="REVISE" for r in rows)!=5:
         raise ValueError("exact disposition census changed")
     return {"project_id":old.PROJECT_ID,"status_field":old.PROJECT_STATUS_FIELD_ID,
-            "returned_option":opts["RETURNED"],"rows":rows}
+            "returned_option":opts["RETURNED"],"done_option":opts.get("Done"),"rows":rows}
 
 def ensure_revision_label():
     labels=old.gh("label","list","--repo","grandchallenge/MATH-PROGRAMME",
@@ -690,6 +834,30 @@ def apply(data):
     out=[]
     for row in data["rows"]:
         n=row["issue"]
+        closed=row.get("closed_completed",False)
+        if closed:
+            # Completed dockets are historical custody, not new work. Verify
+            # all evidence again without changing any of their fields.
+            obj=old.issue(n)
+            lbl={x["name"] for x in obj["labels"]}
+            item=old.project_item_for_issue(n)
+            status=old.project_status(item)
+            comment=review_comment(n,row["disposition"])
+            correction=council_correction(n,row["problem"])
+            option=data["returned_option"] if row["project_status"]=="RETURNED" else data.get("done_option")
+            if (obj.get("state")!="closed" or obj.get("state_reason")!="completed"
+                    or item!=row["project_item"] or not option
+                    or status!={"name":row["project_status"],"optionId":option}
+                    or old.issue_fields(n).get("GCL State")!="RETURNED"
+                    or "gcl-state:available" in lbl or REVISE_LABEL in lbl
+                    or (CORRECTED_LABEL in lbl)!=(row["disposition"]=="REVISE")
+                    or comment!=row["comment"] or correction!=row["council_correction"]):
+                raise ValueError(f"#{n}: completed docket custody drift")
+            out.append({"issue":n,"disposition":row["disposition"],"comment_id":comment["comment_id"],
+                        "project_status":row["project_status"],"gcl_state":"RETURNED",
+                        "closed_completed":True,"source_correction_open":False,
+                        "source_correction_accepted":bool(correction)})
+            continue
         if row["project_status"]!="RETURNED":
             mutation("project","item-edit","--id",row["project_item"],
                      "--project-id",old.PROJECT_ID,"--field-id",old.PROJECT_STATUS_FIELD_ID,
@@ -767,7 +935,99 @@ def review_completion_main():
 
 
 
+LATE_REPO = "grandchallenge/MATH-PROGRAMME"
+LATE_BOT = "gcl-council-clerk[bot]"
+LATE_SCHEMA = "GCL-ERDOS-LATE-EXCEPTION-CUSTODY/1"
+
+
+def late_exception_bound_event(path):
+    e = json.loads(path.read_text())
+    issue, c = e.get("issue") or {}, e.get("comment") or {}
+    n, cid, body = issue.get("number"), c.get("id"), c.get("body")
+    if not (os.getenv("GITHUB_ACTIONS") == "true"
+            and os.getenv("GITHUB_REPOSITORY") == LATE_REPO
+            and os.getenv("GITHUB_REF") == "refs/heads/main"
+            and os.getenv("GITHUB_EVENT_NAME") == "issue_comment"
+            and e.get("repository", {}).get("full_name") == LATE_REPO
+            and e.get("action") in ("created", "edited")
+            and type(n) is int and n > 0 and type(cid) is int and cid > 0
+            and not issue.get("pull_request")
+            and c.get("user", {}).get("login") == LATE_BOT
+            and isinstance(body, str) and body.startswith("GCL-RETURN-EXCEPTION/1\n")
+            and f"\nISSUE: {n}\n" in body
+            and "\nREVIEW: REQUIRED, NO SOURCE ACCEPTANCE\n" in body):
+        raise ValueError("untrusted or misbound source exception event")
+    from ci import erdos_catalogue_programme_intake as intake
+    rows = [x for x in intake.load_registry()["issues"] if x["issue_number"] == n]
+    if len(rows) != 1 or f"\nPROBLEM: {rows[0]['problem_id']}\n" not in body:
+        raise ValueError("source exception problem identity drift")
+    live = gh("api", f"repos/{LATE_REPO}/issues/comments/{cid}")
+    if live.get("issue_url") != f"https://api.github.com/repos/{LATE_REPO}/issues/{n}" or live.get("body") != body or live.get("user",{}).get("login") != LATE_BOT:
+        raise ValueError("live Council Clerk exception mismatch")
+    return n, cid, hashlib.sha256(body.encode()).hexdigest()
+
+
+def late_exception_run(command, event, out):
+    n, cid, digest = late_exception_bound_event(event)
+    out.mkdir(parents=True, exist_ok=True)
+    binding = {"schema": LATE_SCHEMA, "issue": n, "comment_id": cid,
+               "body_sha256": digest, "source_semantics_accepted": False}
+    if command == "capture":
+        (out/"EXCEPTION_BINDING.json").write_text(json.dumps(binding,indent=2)+"\n")
+        return binding
+    if json.loads((out/"EXCEPTION_BINDING.json").read_text()) != binding:
+        raise ValueError("capture/apply identity drift")
+    if os.getenv("GCL_RETURN_FASTPATH_CONTROL") != "protected-main":
+        raise ValueError("protected Council Clerk control missing")
+    issue = gh("api", f"repos/{LATE_REPO}/issues/{n}")
+    labels = {x["name"] for x in issue["labels"]}
+    if not {"gcl-job","gcl-pickup:direct-editorial","gcl-role:source-audit"} <= labels:
+        raise ValueError("source issue role or label drift")
+    pid,fid,oid = project_metadata()
+    item = issue_project_item(n,pid)
+    if issue["state"] == "closed":
+        if item["status"] != "Done":
+            raise ValueError("closed issue Project state not Done")
+        try:
+            subprocess.run(["gh","api","--method","PATCH",f"repos/{LATE_REPO}/issues/{n}","-f","state=open"],
+                           check=True,capture_output=True,text=True,timeout=60)
+        except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
+            if gh("api",f"repos/{LATE_REPO}/issues/{n}")["state"] != "open":
+                raise
+    elif issue["state"] != "open":
+        raise ValueError("unrecognized issue state")
+    apply_returned_project_status(n,pid,item,fid,oid)
+    state = source_issue_gcl_state(n)
+    apply_returned_issue_field(n,state)
+    remove_available_label(n,labels)
+    done_issue = gh("api",f"repos/{LATE_REPO}/issues/{n}")
+    done_item = issue_project_item(n,pid)
+    if (done_issue["state"] != "open" or done_item["status"] != "RETURNED"
+            or source_issue_gcl_state(n) != "RETURNED"
+            or "gcl-state:available" in {x["name"] for x in done_issue["labels"]}):
+        raise RuntimeError("exception custody readback not verified")
+    receipt = {**binding,"status":"VERIFIED_SOURCE_REVIEW_PENDING",
+               "project_status":"RETURNED","issue_state":"open","source_review_complete":False}
+    (out/"EXCEPTION_CUSTODY.json").write_text(json.dumps(receipt,indent=2)+"\n")
+    return receipt
+
+
+
+
+def late_exception_main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("action", choices=("capture", "restore"))
+    parser.add_argument("--event", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    record = late_exception_run(args.action, args.event, args.out)
+    print(json.dumps(record, sort_keys=True))
+    return 0
+
 if __name__ == "__main__":
+    if "--late-exception" in sys.argv:
+        sys.argv.remove("--late-exception")
+        raise SystemExit(late_exception_main())
     if "--review-completion" in sys.argv:
         sys.argv.remove("--review-completion")
         raise SystemExit(review_completion_main())

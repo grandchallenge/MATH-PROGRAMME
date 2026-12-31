@@ -16,6 +16,16 @@ on:
         description: Existing PR number, classified only by protected bounded profiles
         required: true
         type: number
+      mathcert_diagnose:
+        description: Diagnose historical merged MATHCERT PR read access only
+        required: false
+        type: boolean
+        default: false
+      mathcert_registration:
+        description: Historical MATHCERT transport diagnostic (PR 376 only)
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -29,6 +39,7 @@ jobs:
     if: >-
       github.repository == 'grandchallenge/MATH-PROGRAMME' &&
       github.ref == 'refs/heads/main' &&
+      !inputs.mathcert_registration &&
       (github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'pull_request_target' &&
         github.event.pull_request.head.repo.full_name == github.repository &&
@@ -81,3 +92,35 @@ jobs:
           # from protected main. Only byte-proved routine profiles may approve.
           # The App cannot certify theorems or modify branch protections.
           python ci/agent_routine_review.py
+
+  mathcert-registration:
+    if: >-
+      github.repository == 'grandchallenge/MATH-PROGRAMME' &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' &&
+      inputs.mathcert_registration && inputs.mathcert_diagnose && inputs.pr_number == 376
+    name: Historical MATHCERT read-only transport diagnostic
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment: release-trust
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Mint narrowly scoped MATHCERT diagnostic reader
+        id: app-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510
+        with:
+          app-id: ${{ secrets.GCL_RELEASE_TRUST_APP_ID }}
+          private-key: ${{ secrets.GCL_RELEASE_TRUST_PRIVATE_KEY }}
+          owner: grandchallenge
+          repositories: MATHCERT
+          permission-contents: read
+          permission-pull-requests: read
+      - name: Verify exact historical PR read access without writing
+        env:
+          MC_INSTALLATION_ID: ${{ steps.app-token.outputs.installation-id }}
+          MC_APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+          MC_DIAGNOSTIC_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: python ci/agent_routine_review.py

@@ -27,7 +27,11 @@ AVAILABLE_VIEW_ID = "PVTV_lADOB9Ao_c4BlwurzgL64bo"
 AVAILABLE_FILTER = "is:open label:gcl-state:available"
 DIRECT = "gcl-pickup:direct-editorial"
 SOURCE_ROLE = "gcl-role:source-audit"
+BSD_SOURCE_REVIEW_TITLE = "BSD-53A1-SOURCE-REVIEW-001 — independently check the finite Kato witness normalization"
+BSD_SOURCE_REVIEW_NUMBER = 4151
+BSD_SOURCE_REVIEW_LABELS = {"gcl-job", DIRECT, SOURCE_ROLE, "gcl-collab:cooperative"}
 ERDOS = re.compile(r"^(?:\[GCL-ERDOS\]\s+)?ERDOS-CATALOGUE-\d{4}-S\d{2}\b")
+ERDOS_PV = re.compile(r"^(?:ERDOS-PROOF-VERIFICATION-001|ERDOS-PV-[A-Z0-9]+(?:-[A-Z0-9]+)*) — \S")
 ROLLING_ROSTER = Path(__file__).resolve().parents[1] / "governance/erdos_catalogue/ROLLING_RESEARCH_024.json"
 R41_TRACKS = {
     2790: ("ERDOS-041-R41-A — fourth-order overlap propagation or counterexample", "gcl-role:constructive"),
@@ -66,15 +70,16 @@ VIEW_FILTERS = {
 }
 
 QUERY = """
-query($owner:String!,$number:Int!,$after:String){
+query($owner:String!,$number:Int!,$after:String,$includeMetadata:Boolean!){
+  rateLimit{cost remaining resetAt}
   organization(login:$owner){
     projectV2(number:$number){
       id
-      fields(first:100){
+      fields(first:100) @include(if:$includeMetadata){
         pageInfo{hasNextPage}
         nodes{... on ProjectV2SingleSelectField{id name options{id name}}}
       }
-      views(first:100){
+      views(first:100) @include(if:$includeMetadata){
         pageInfo{hasNextPage}
         nodes{id name filter}
       }
@@ -142,18 +147,24 @@ def read_full_project() -> tuple[dict,list[dict]]:
     seen=set()
     total=None
     metadata=None
+    measured_cost=0
+    cost_pages=0
     while True:
-        result=graphql(QUERY,owner=OWNER,number=NUMBER,after=after)
+        result=graphql(QUERY,owner=OWNER,number=NUMBER,after=after,includeMetadata=metadata is None)
+        rate=result.get("rateLimit") or {}
+        if isinstance(rate.get("cost"),int) and rate["cost"] >= 0:
+            measured_cost+=rate["cost"]
+            cost_pages+=1
         project=(result.get("organization") or {}).get("projectV2")
         if not project or project.get("id") != PROJECT_ID:
             raise ValueError("Project #2 identity mismatch")
-        for name in ("fields","views"):
-            if project[name]["pageInfo"]["hasNextPage"]:
-                raise ValueError(name+" pagination unsupported; refuse incomplete metadata")
         if metadata is None:
+            for name in ("fields", "views"):
+                if name not in project or project[name]["pageInfo"]["hasNextPage"]:
+                    raise ValueError(name+" pagination unsupported; refuse incomplete metadata")
             metadata=project
-        elif (project["fields"] != metadata["fields"] or project["views"] != metadata["views"]):
-            raise ValueError("Project metadata changed while reading pages")
+        elif "fields" in project or "views" in project:
+            raise ValueError("unexpected repeated Project metadata")
         block=project["items"]
         if total is None:
             total=block["totalCount"]
@@ -172,6 +183,10 @@ def read_full_project() -> tuple[dict,list[dict]]:
         after=cursor
     if len(all_items) != total or not all_items:
         raise ValueError(f"incomplete Project inventory {len(all_items)}/{total}")
+    print("PROJECT_GRAPHQL_READ_COST",json.dumps({
+        "measured_points":measured_cost if cost_pages else None,
+        "measured_pages":cost_pages,"pages":(len(all_items)+99)//100,
+        "scope":"this controller actor and its inventory read only"}),flush=True)
     return metadata, all_items
 
 
@@ -209,12 +224,29 @@ def classify(item: dict) -> tuple[str,str]:
         raise ValueError(f"{repo}#{number}: closed editorial source identity drift")
     if pickup!={DIRECT}:
         raise ValueError(f"{repo}#{number}: missing/contradictory direct pickup label")
+    # Erdős proof-verification assignments execute by direct pickup but belong
+    # in Mathematics. Role + cooperative routing distinguish them from editorial
+    # reviews and prevent title-only promotion into the mathematics queue.
+    if repo=="grandchallenge/MATH-PROGRAMME" and title.startswith(
+            ("ERDOS-PV-", "ERDOS-PROOF-VERIFICATION-")):
+        if (not ERDOS_PV.match(title) or
+                not {"gcl-role:verify","gcl-collab:cooperative"} <= names):
+            raise ValueError(f"{repo}#{number}: invalid Erdős proof-verification route")
+        return "Mathematics",mode
     if repo=="grandchallenge/MATH-PROGRAMME" and (
             number in R41_TRACKS or title.startswith("ERDOS-041-R41-")):
         bound=R41_TRACKS.get(number)
         if (not bound or title!=bound[0] or bound[1] not in names
                 or "gcl-collab:cooperative" not in names):
             raise ValueError(f"{repo}#{number}: protected ERDOS-041 research specialist identity drift")
+        return "Mathematics",mode
+    if repo == "grandchallenge/MATH-PROGRAMME" and (
+            number == BSD_SOURCE_REVIEW_NUMBER or title.startswith("BSD-53A1-SOURCE-REVIEW-")):
+        if (number != BSD_SOURCE_REVIEW_NUMBER or title != BSD_SOURCE_REVIEW_TITLE
+                or not BSD_SOURCE_REVIEW_LABELS <= names
+                or {x for x in names if isinstance(x,str) and x.startswith("gcl-role:")} != {SOURCE_ROLE}
+                or {x for x in names if isinstance(x,str) and x.startswith("gcl-collab:")} != {"gcl-collab:cooperative"}):
+            raise ValueError(f"{repo}#{number}: invalid BSD source-review identity or route")
         return "Mathematics",mode
     source=SOURCE_ROLE in names
     tagged=bool(ERDOS.match(title))
@@ -264,7 +296,24 @@ def prepare(project:dict, items:list[dict]) -> tuple[list[dict],dict]:
     corrections=[]
     expected=Counter()
     conflicts=[]
+    non_worker=[]
     for item in items:
+        # Ordinary project-management issues are not worker assignments.
+        # Only skip fully identified, unclassified issues without any GCL
+        # labels; malformed or partially labelled jobs still fail closed.
+        issue=item.get("content") or {}
+        labels=issue.get("labels") or {}
+        entries=labels.get("nodes") or []
+        if ((issue.get("repository") or {}).get("nameWithOwner") in REPOS
+                and isinstance(issue.get("number"),int)
+                and isinstance(issue.get("title"),str)
+                and labels.get("totalCount")==len(entries)
+                and all(isinstance(x,dict) and isinstance(x.get("name"),str)
+                        for x in entries)
+                and not any(x["name"].startswith("gcl-") for x in entries)
+                and item.get("fieldValueByName") is None):
+            non_worker.append(item["id"])
+            continue
         try:
             cls,mode=classify(item)
         except (ValueError,TypeError,KeyError) as exc:
@@ -282,7 +331,7 @@ def prepare(project:dict, items:list[dict]) -> tuple[list[dict],dict]:
         raise ValueError(f"{len(conflicts)} Project item(s) have ambiguous class: " +
                          " | ".join(conflicts[:30]) +
                          (f" (+{len(conflicts)-30} more)" if len(conflicts)>30 else ""))
-    return corrections, {"items":len(items),"classes_expected":dict(expected),
+    return corrections, {"items":len(items),"non_worker_items":len(non_worker),"classes_expected":dict(expected),
                          "corrections":len(corrections),"views":views}
 
 
@@ -441,7 +490,10 @@ def receipt_message(receipt: dict | None, *, run_url: str, protected_sha: str) -
                 and all(receipt["saved_view_ids"].get(k) for k in VIEW_FILTERS)
                 and isinstance(receipt.get("classes_expected"), dict)
                 and set(receipt["classes_expected"]) == {"Editorial", "Mathematics"}
-                and sum(receipt["classes_expected"].values()) == receipt["items"])
+                and isinstance(receipt.get("non_worker_items",0),int)
+                and receipt.get("non_worker_items",0)>=0
+                and receipt["post_readback"].get("non_worker_items",0)==receipt.get("non_worker_items",0)
+                and sum(receipt["classes_expected"].values()) + receipt.get("non_worker_items",0) == receipt["items"])
     lines = [RECEIPT_MARKER, "# Protected GCL queue-class readback",
              "", "**Project classification:** " + ("VERIFIED" if complete else "BLOCKED / UNVERIFIED"),
              "", "- Protected source SHA: `" + protected_sha + "`",
@@ -450,6 +502,7 @@ def receipt_message(receipt: dict | None, *, run_url: str, protected_sha: str) -
     if complete:
         lines.extend([
             "- Project items fully re-read: **" + str(receipt["items"]) + "**",
+            "- Ordinary non-worker items preserved: **" + str(receipt.get("non_worker_items",0)) + "**",
             "- Classified Editorial: **" + str(receipt["classes_expected"]["Editorial"]) + "**",
             "- Classified Mathematics: **" + str(receipt["classes_expected"]["Mathematics"]) + "**",
             "- Queue Class field: `" + QUEUE_FIELD_ID + "`",

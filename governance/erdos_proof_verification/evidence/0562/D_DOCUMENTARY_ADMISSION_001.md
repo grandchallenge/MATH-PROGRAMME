@@ -1,0 +1,7 @@
+# ERDOS-PV-0562-D — bounded documentary disposition
+
+The Phase D reservation is `e1fc09a0f4d91c2d358b169c15c7cfaf6b19eeed`. Source #1833 and the protected five-problem triage retain their exact original identities. Phase B mathematical evidence #3821, custody #3827 and release #3829 are merged. Phase C integrated proof #3888 merged at `f1dac6c72bb86d27e8cb31e456ed43ef8f7c1aca`; custody #3894 merged at `0b9e044f98220c9631b3c3d1bf7c6370a92318d9`. Native merge-group run 46260724711, job 141339674965 and artifact 15310231249 match the admitted source, manifest, type and 40 axiom reports. The C claim is released and absent on authenticated inspection, capture `a9423b9ccf184f6493fb034c19e600f8`.
+
+Disposition: `FINITE_RAMSEY_EXISTENCE_AND_LOWER_BOUND_KERNEL_VERIFIED__ORIGINAL_CONJECTURE_OPEN`. The public documentary candidate is `docs/erdos/proof-verification-0562.md`. This is a proof of the finite lower bound for n at least four, and finiteness for all uniformities, not the original iterated-log asymptotic. Lean 4.29.1 compatibility port preserves the original provider definition, not its original 4.27.0 environment. Role-scoped critical review is not independent certification. MATHCERT NOT_SUBMITTED. Publication and final closure require protected merge and exact public readback. Cohort and parent remain open.
+
+Residual: `ORIGINAL_ITERATED_LOG_CONJECTURE_OPEN__ORIGINAL_PROVIDER_ENVIRONMENT_NOT_REPLAYED`. Further asymptotic work is separate from this bounded assignment.

@@ -133,6 +133,17 @@
       "controller_id": "GITHUB_ACTIONS"
     },
     {
+      "path": ".github/workflows/ci-efficiency-watch.yml",
+      "observed_features": [
+        "AUTONOMOUS_WAKE",
+        "OPAQUE_EXECUTION",
+        "SCHEDULED",
+        "SECRET_CREDENTIAL"
+      ],
+      "topology": "PERSISTENT_CONTROLLER_REQUIRED",
+      "controller_id": "GITHUB_ACTIONS"
+    },
+    {
       "path": ".github/workflows/ci.yml",
       "observed_features": [
         "AUTONOMOUS_WAKE",
@@ -279,6 +290,14 @@
       "controller_id": "GITHUB_ACTIONS"
     },
     {
+      "path": ".github/workflows/erdos-0001-pinned-replay.yml",
+      "observed_features": [
+        "OPAQUE_EXECUTION"
+      ],
+      "topology": "PERSISTENT_CONTROLLER_REQUIRED",
+      "controller_id": "GITHUB_ACTIONS"
+    },
+    {
       "path": ".github/workflows/erdos-catalogue-intake.yml",
       "observed_features": [
         "AUTONOMOUS_WAKE",
@@ -305,13 +324,26 @@
       "path": ".github/workflows/erdos-catalogue-return-fastpath.yml",
       "observed_features": [
         "OPAQUE_EXECUTION",
-        "SECRET_CREDENTIAL"
+        "SECRET_CREDENTIAL",
+        "WRITE_CAPABLE"
       ],
       "topology": "PERSISTENT_CONTROLLER_REQUIRED",
       "controller_id": "GITHUB_ACTIONS"
     },
     {
       "path": ".github/workflows/erdos-compendium-editorial-returns.yml",
+      "observed_features": [
+        "AUTONOMOUS_WAKE",
+        "OPAQUE_EXECUTION",
+        "SCHEDULED",
+        "SECRET_CREDENTIAL",
+        "WRITE_CAPABLE"
+      ],
+      "topology": "PERSISTENT_CONTROLLER_REQUIRED",
+      "controller_id": "GITHUB_ACTIONS"
+    },
+    {
+      "path": ".github/workflows/erdos-compendium-evidence-freshness.yml",
       "observed_features": [
         "AUTONOMOUS_WAKE",
         "OPAQUE_EXECUTION",
@@ -386,6 +418,29 @@
       "controller_id": "GITHUB_ACTIONS"
     },
     {
+      "path": ".github/workflows/gcl-project-lifecycle-integrity.yml",
+      "observed_features": [
+        "AUTONOMOUS_WAKE",
+        "OPAQUE_EXECUTION",
+        "SCHEDULED",
+        "SECRET_CREDENTIAL"
+      ],
+      "topology": "PERSISTENT_CONTROLLER_REQUIRED",
+      "controller_id": "GITHUB_ACTIONS"
+    },
+    {
+      "path": ".github/workflows/gcl-solve-board-status.yml",
+      "observed_features": [
+        "AUTONOMOUS_WAKE",
+        "OPAQUE_EXECUTION",
+        "SCHEDULED",
+        "SECRET_CREDENTIAL",
+        "WRITE_CAPABLE"
+      ],
+      "topology": "PERSISTENT_CONTROLLER_REQUIRED",
+      "controller_id": "GITHUB_ACTIONS"
+    },
+    {
       "path": ".github/workflows/ghos-routing-enforcement.yml",
       "observed_features": [
         "EXTERNAL_WAIT",
@@ -412,7 +467,6 @@
         "OPAQUE_EXECUTION",
         "SCHEDULED",
         "SECRET_CREDENTIAL",
-        "UNATTENDED_DISPATCH",
         "WRITE_CAPABLE"
       ],
       "topology": "PERSISTENT_CONTROLLER_REQUIRED",
@@ -588,6 +642,30 @@
     },
     {
       "path": ".github/workflows/visual-pedagogy-representation-repair.yml",
+      "observed_features": [
+        "OPAQUE_EXECUTION"
+      ],
+      "topology": "PERSISTENT_CONTROLLER_REQUIRED",
+      "controller_id": "GITHUB_ACTIONS"
+    },
+    {
+      "path": ".github/workflows/zensical-accessibility-b03.yml",
+      "observed_features": [
+        "OPAQUE_EXECUTION"
+      ],
+      "topology": "PERSISTENT_CONTROLLER_REQUIRED",
+      "controller_id": "GITHUB_ACTIONS"
+    },
+    {
+      "path": ".github/workflows/zensical-browser-search.yml",
+      "observed_features": [
+        "OPAQUE_EXECUTION"
+      ],
+      "topology": "PERSISTENT_CONTROLLER_REQUIRED",
+      "controller_id": "GITHUB_ACTIONS"
+    },
+    {
+      "path": ".github/workflows/zensical-parity.yml",
       "observed_features": [
         "OPAQUE_EXECUTION"
       ],

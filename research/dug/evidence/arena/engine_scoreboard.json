@@ -1,0 +1,86 @@
+[
+  {
+    "actions": 873,
+    "agents": [
+      "cd233c02ec84a584f12a52c2a0859dd17301f929ed4d54a43812264918ee54fc",
+      "b9e59c44cfadfa0bb766e131fb583c1bc4089adf3fe4dea55aa6926e3d2f2f21"
+    ],
+    "elapsed_seconds": 0.5060386050026864,
+    "episodes": 12,
+    "game": "hanabi",
+    "match_id": "47f348891551f2fb0ea1fcdb667c61487143056dcb15e17cb6cdc26f1d848fa5",
+    "mean_returns": [
+      9.0,
+      9.0
+    ],
+    "seed": 990201,
+    "workers": [
+      {
+        "bytes_in": 314719,
+        "bytes_out": 6657,
+        "calls": 464
+      },
+      {
+        "bytes_in": 311967,
+        "bytes_out": 6595,
+        "calls": 459
+      }
+    ]
+  },
+  {
+    "actions": 913,
+    "agents": [
+      "50b61e8eb6a3d4f75fe60908b94f039f9ae284dd8688674bc5c795b80f02619e",
+      "50b61e8eb6a3d4f75fe60908b94f039f9ae284dd8688674bc5c795b80f02619e"
+    ],
+    "elapsed_seconds": 0.5111564050021116,
+    "episodes": 400,
+    "game": "kuhn_poker",
+    "match_id": "56d2b90fa5f8bcb0b43afa9c9665a8ef64e7865de63d56ef33a33694dcdce775",
+    "mean_returns": [
+      0.0925,
+      -0.0925
+    ],
+    "seed": 990202,
+    "workers": [
+      {
+        "bytes_in": 67531,
+        "bytes_out": 17595,
+        "calls": 1314
+      },
+      {
+        "bytes_in": 58142,
+        "bytes_out": 16013,
+        "calls": 1201
+      }
+    ]
+  },
+  {
+    "actions": 856,
+    "agents": [
+      "b9e59c44cfadfa0bb766e131fb583c1bc4089adf3fe4dea55aa6926e3d2f2f21",
+      "cd233c02ec84a584f12a52c2a0859dd17301f929ed4d54a43812264918ee54fc"
+    ],
+    "elapsed_seconds": 0.49337280400504824,
+    "episodes": 12,
+    "game": "hanabi",
+    "match_id": "5aca44d4b53a6632d3108901d36a1205f98a43677d8ae43e078e1d13b9bbe6ff",
+    "mean_returns": [
+      10.916666666666666,
+      10.916666666666666
+    ],
+    "seed": 990201,
+    "workers": [
+      {
+        "bytes_in": 310654,
+        "bytes_out": 6503,
+        "calls": 456
+      },
+      {
+        "bytes_in": 299687,
+        "bytes_out": 6493,
+        "calls": 450
+      }
+    ]
+  }
+]

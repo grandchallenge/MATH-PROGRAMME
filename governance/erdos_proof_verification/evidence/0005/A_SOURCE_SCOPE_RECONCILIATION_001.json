@@ -1,0 +1,89 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0005-A",
+  "claim_sha": "bc1d547e07c1adee29e9f8a07b4e96ff68c58d6f",
+  "claim_actor": "fyremael",
+  "source_issue": 1274,
+  "source_issue_body_sha256": "4827b89ec5a17e286f0b827f7f8701e3e96ac8eb4f9e32adf62d401d80aa0095",
+  "source_issue_live_state": "CLOSED",
+  "prior_authenticated_returns": [
+    {
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1274#issuecomment-6120988730",
+      "sha256": "c6f9ea2456279da0e3b62d19b191870a6cd3bae0f3a5d5d4b11a30ad85475dfc"
+    },
+    {
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1274#issuecomment-6534522853",
+      "sha256": "efe9825f95f688cca99516af0d04b794986045e33f1116ecdd2d4a96bb36b7be"
+    }
+  ],
+  "frozen_provider_path_http": 404,
+  "frozen_provider_revision": "85f863718beeec7b58a3a1926ee92e3472bc2020",
+  "observed_provider": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "5f7752d59d08f154785f3642316edf8f9c8e49e1",
+    "path": "FormalConjectures/ErdosProblems/5.lean",
+    "blob": "011b028c368a120525c94de655eaf79e3e8c1730",
+    "sha256": "088a5128f150b159a764c44712a610262b3b7f3cf30643e5fa8159ac87014d31"
+  },
+  "observed_prime_gap_definition": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "5f7752d59d08f154785f3642316edf8f9c8e49e1",
+    "path": "FormalConjecturesForMathlib/NumberTheory/PrimeGap.lean",
+    "blob": "950a9c4d45398cdb99c2fc43019563d12705b52c",
+    "sha256": "e96834743cec86dcb38c3a3634af311dbcc25694b853a5baf9949f49fc47a64d"
+  },
+  "observed_proof_placeholders": 14,
+  "source_lock_replaced": false,
+  "catalogue_observation": {
+    "revision": "602f474596d89c7b6cf731f7ad9b5e893871d406",
+    "sha256": "d7fd3da2e465bc0447a86d39716747a1b74d770ec96520e3839b80bb30ff5c99",
+    "row": {
+      "number": "5",
+      "prize": "no",
+      "informal_status": {
+        "state": "open",
+        "last_update": "2025-08-31"
+      },
+      "formal_status": {
+        "state": "unformalized"
+      },
+      "status": {
+        "state": "open",
+        "last_update": "2025-08-31"
+      },
+      "oeis": [
+        "A001223"
+      ],
+      "formalized": {
+        "state": "yes",
+        "last_update": "2026-08-09"
+      },
+      "forum": {
+        "posts": 3
+      },
+      "tags": [
+        "number theory",
+        "primes"
+      ]
+    }
+  },
+  "live_registry_page_http": 403,
+  "primary_observation": {
+    "url": "https://arxiv.org/pdf/1811.03008v3",
+    "version": "v3 2021-03-02",
+    "theorem": 1,
+    "corollaries": [
+      2,
+      3
+    ],
+    "page": 2,
+    "screenshot_verified": true,
+    "correction_section": 6,
+    "full_proof_replayed": false
+  },
+  "bounded_next": "ERDOS-005-NORMALIZED-GAP-SET-FIDELITY-001; closed-set greedy grid transfer proposed as separately scoped successor design",
+  "full_conjecture_proved": false,
+  "kernel_replayed": false,
+  "mathcert_certified": false,
+  "independent_review_attested": false
+}

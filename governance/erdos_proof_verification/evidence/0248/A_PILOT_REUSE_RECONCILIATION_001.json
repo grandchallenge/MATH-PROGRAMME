@@ -1,0 +1,51 @@
+{
+  "record_type": "ERDOS_PV_A_PILOT_REUSE_RECONCILIATION/1",
+  "assignment_id": "ERDOS-PV-0248-A",
+  "problem_id": 248,
+  "source_issue": 1517,
+  "source_body_sha256": "13414a3d5582cd6bda891fdb39585164ee53a369072f6c83958ab6ff21f92cdd",
+  "source_issue_live_state": "CLOSED",
+  "claim_sha": "3ac796e8c93d12597957eb8e009b26357565c0b5",
+  "claim_actor": "fyremael",
+  "unique_result": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3214#issuecomment-7372036128",
+  "return_sha256": "a1acf401d176d5116cf851c1d26726f577662164790f5ebb924dddee9b5250e0",
+  "source_return": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1517#issuecomment-6134981537",
+  "provider": {
+    "repository": "google-deepmind/formal-conjectures",
+    "commit": "85f863718beeec7b58a3a1926ee92e3472bc2020",
+    "blob": "b80827cbaaf0da740901def1606e36f770d43756"
+  },
+  "pilot": {
+    "manifest": "governance/erdos_proof_verification/manifests/0248.json",
+    "manifest_blob": "c500860165e95308cbd45a7dc13235ec1d62ac37",
+    "final_merge": "2e45f988f3db166ec7cc19d9d9ec02c057db19b3",
+    "final_pr": 3444,
+    "closeout": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3204#issuecomment-6948410400",
+    "identical_historical_current_blob_count": 15,
+    "all_seven_manifest_stages": "PASS",
+    "scope": "Exact distinct-prime omega theorem only: uniform C>0, infinitely many n, every positive k. Published stronger multiplicity Omega and divisor-function bound not formalized here; original author map missing; nine compatibility patches part of source identity.",
+    "lean_version": "4.33.0",
+    "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "proof_receipt": "governance/erdos_proof_verification/evidence/0248/LEAN_REPLAY_GREEN_004.receipt.json",
+    "review": "governance/erdos_proof_verification/reviews/0248_SOURCE_CRITICAL_REVIEW_001.json",
+    "referee": "governance/erdos_proof_verification/adjudications/0248_REFEREE_ADJUDICATION_001.json",
+    "admission": "governance/erdos_proof_verification/admissions/0248_PROTECTED_EVIDENCE_ADMISSION_001.json"
+  },
+  "fresh_role_review": {
+    "logical_pass_id": "ERDOS-PV-0248-A-PILOT-REUSE-IDENTITY-001",
+    "actor": "fyremael",
+    "finding": "Exact source-body and provider locks, protected historical/current artifact identities, original theorem versus bounded verified scope compared; earlier review reused.",
+    "new_human_independence": false,
+    "new_kernel_replay": false
+  },
+  "certification": "NOT_SUBMITTED",
+  "original_problem_solved_by_this_operation": false,
+  "scope": "Exact distinct-prime omega theorem only: uniform C>0, infinitely many n, every positive k. Published stronger multiplicity Omega and divisor-function bound not formalized here; original author map missing; nine compatibility patches part of source identity.",
+  "disposition": "REUSE_EXISTING_PILOT_WITHOUT_CERTIFICATION",
+  "next": "Bind A to actual new protected merge; release exact A lease. No redundant pilot B/C/D dispatch."
+}

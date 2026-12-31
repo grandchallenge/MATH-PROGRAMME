@@ -1,0 +1,161 @@
+{
+  "record_type": "OAI26_RELEASE_DELTA_EVIDENCE/1",
+  "previous_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "new_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "contents_git_blob": "e8bb2694a12b67458f60f2f4fe7b039e113f2893",
+  "contents_sha256": "a431ea7934d226a480a9c8055f8faf2cde2a294a563eb2b9fabc2b420bfe90bc",
+  "preprint_tree_previous": "65a0224c9c12bd093964ccf0bb54cab452562cd7",
+  "preprint_tree_current": "f48024123d259001d674397f8b8dd9c1bb0f287d",
+  "pdf_delta": {
+    "added": 12,
+    "changed": 0,
+    "removed": 0
+  },
+  "auxiliary_pdf_additions": [
+    {
+      "path": "preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/figure-equality-square-and-comparison-point.pdf",
+      "git_blob": "24f87806f2a9e2342a536f3070da6333e1243c4d"
+    },
+    {
+      "path": "preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/figure-first-square-of-the-hodge-grid.pdf",
+      "git_blob": "eb40b3e990daf156ccbbc67a06c0f0a8c7c4c120"
+    },
+    {
+      "path": "preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/figure-translation-of-address-digits.pdf",
+      "git_blob": "6a2d927079b54ba2cfd49ce234e418ef6a0a434d"
+    },
+    {
+      "path": "preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/figure-two-meshes-in-the-square-estimate.pdf",
+      "git_blob": "d4413208a3be9c9a12fda6d647cdbed12675d9a6"
+    },
+    {
+      "path": "preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/figure-weight-one-path-and-joins.pdf",
+      "git_blob": "68374ed9598c6acd4f0cb99a82ab3c336c3b0b99"
+    },
+    {
+      "path": "preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/figure-euclidean-equality-case.pdf",
+      "git_blob": "8d64dcbfe0a0da49290823f6f583f0e8c3347da4"
+    },
+    {
+      "path": "preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/figure-horizontal-increments-in-the-grid.pdf",
+      "git_blob": "43641c990a1012074d8c8428cc12c4ebf621f1f8"
+    },
+    {
+      "path": "preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/figure-reduced-central-fiber.pdf",
+      "git_blob": "48dbb562ef85c2a303ef074b0e9f4cc249096aa7"
+    },
+    {
+      "path": "preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/figure-triangular-output-on-one-window.pdf",
+      "git_blob": "38a083c3659a20ef6a1d28f3a0275f1db2bd4714"
+    }
+  ],
+  "current_index": {
+    "families": 379,
+    "pdf_paths": 748,
+    "superseded_additional_pdf_paths": 1
+  },
+  "added_manuscripts": [
+    {
+      "title": "Arithmetic tensor geometry",
+      "pdf_path": "preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+      "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "git_blob": "cb65493f4f15f8bfd72137a14c37a96dae2e2c3e",
+      "sha256": "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68",
+      "bytes": 1113805
+    },
+    {
+      "title": "Adelic comparison for tensors and Hodge filtrations",
+      "pdf_path": "preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+      "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "git_blob": "f0c06d5cc92f3feba11e4b48a36d86a559be1d62",
+      "sha256": "aba24566c27884a0f6a8759927da9ba260f192465ff43f74e4b3d2bd9ab4b7d9",
+      "bytes": 2118817
+    },
+    {
+      "title": "Monodromy and algebraic relations among periods",
+      "pdf_path": "preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+      "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "git_blob": "221fd091045ef90564e4c8cc7cfeab0bc0b1dc01",
+      "sha256": "8c873b401b704751da9df4a5edc7367231c7da4816bf3593f349388534adb1e2",
+      "bytes": 1386612
+    },
+    {
+      "title": "Schanuel’s conjecture",
+      "pdf_path": "preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+      "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "git_blob": "fa235ab411144211a23aed11ae7a8d73bdbd022d",
+      "sha256": "4b5ca366769736b4180acd575dfda50019d01c17b34af0d052d5cb83a38d7da9",
+      "bytes": 517870
+    },
+    {
+      "title": "The Mumford–Tate conjecture for abelian varieties",
+      "pdf_path": "preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf",
+      "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "git_blob": "884704616c2fe0bfd232caa25b292294b2410d19",
+      "sha256": "24be87a6a5de81a63fafb20089330c01ff1f7961879c168e9fc1f858b6138f5c",
+      "bytes": 524211
+    },
+    {
+      "title": "Algebraic independence of odd zeta values",
+      "pdf_path": "preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf",
+      "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "git_blob": "c46fd7d0d2f00eec9c2579710d078951db836236",
+      "sha256": "e9dd4b40c7996143f8303fb8ae00963e3746b4a8c145d9a01494a437bb737d3f",
+      "bytes": 548851
+    },
+    {
+      "title": "The conjectures of Leopoldt and Gross–Kuz’min",
+      "pdf_path": "preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf",
+      "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "git_blob": "126b91ccde0ea4d023ae98cb94029d3ab106939a",
+      "sha256": "01113843367e510fdae19f705d1236bc8b427ff62c4947778062b66af6ef00e6",
+      "bytes": 1010900
+    },
+    {
+      "title": "The p-adic Schanuel conjecture",
+      "pdf_path": "preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+      "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "git_blob": "380ec1fd46698beacea111b9f546f23268619d61",
+      "sha256": "4e83f1733cf4768616c16be38f14f172983edf5efe8c749de114d2353dea0694",
+      "bytes": 1538086
+    },
+    {
+      "title": "The abc conjecture",
+      "pdf_path": "preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+      "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "git_blob": "9fbc934a8af2529c1290aea23c8103e26763cafd",
+      "sha256": "6397398788d164cf8f11348445afe31452e764741f75aa04069867f339f36dbf",
+      "bytes": 1020947
+    },
+    {
+      "title": "Vojta’s conjecture and strong Bombieri–Lang",
+      "pdf_path": "preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+      "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "git_blob": "3cf4777b06cca5057dc087efd1c4cd64b55be1a0",
+      "sha256": "b99aba8023154463ba36b3dbecee71ec1e15b29153bfe9ed57015be5e3622e7a",
+      "bytes": 1160615
+    },
+    {
+      "title": "Effective Zilber–Pink for mixed Shimura varieties",
+      "pdf_path": "preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf",
+      "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "git_blob": "85835a90a21422d601e163620b4c662e0ff64b80",
+      "sha256": "a9b4fe50e2b1a5df9e4fd5f8b6bad495c21e7a83c908f1be6da1cd116227d53a",
+      "bytes": 1308120
+    },
+    {
+      "title": "The extended Riemann hypothesis for Dedekind zeta functions",
+      "pdf_path": "preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf",
+      "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "git_blob": "6d405a2fb3399f6a47c2b7ce703a712a78b405cd",
+      "sha256": "95af7eae4661b66b4a4b2e21ca84f96dcb7558a5cde6b7ef7611898bea903ac1",
+      "bytes": 1280080
+    }
+  ],
+  "formal_scope_identities": {
+    "lean/docs/382.md": "fda2e1a45472986b29b51ec52db4eb5a02de941c",
+    "lean/docs/383.md": "645b11f99313528033f68e99a8a74b5211fd3214",
+    "lean/docs/384.md": "24f6658bd9f95773b93de399c0a75d5659f6093f"
+  },
+  "scope": "BIBLIOGRAPHIC_INDEX_ONLY_NO_THEOREM_VALIDATION; NO NEW REPLAY"
+}

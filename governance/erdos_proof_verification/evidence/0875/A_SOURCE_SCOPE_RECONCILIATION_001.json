@@ -1,0 +1,96 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0875-A",
+  "problem_id": 875,
+  "parent_cohort_issue": 3220,
+  "source_audit_issue": 2146,
+  "claim_sha": "94367cf7218400b1b790e41b7fb2a4fb54a786de",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "51f98462023bde74e2877a099d69271063d52f2456cc85b1203076944fe45caa",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6166555312,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2146#issuecomment-6166555312",
+      "sha256": "96e15138fe4a4c98f30ee4919bf1d6a6b0802e209619ebe7762be6fc4d7a7caa"
+    },
+    {
+      "id": 8182120572,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2146#issuecomment-8182120572",
+      "sha256": "3e7fed95a1df7e2dc7d9cc3ae104b1443423406cc3154babf3ada282ab8183f2"
+    },
+    {
+      "id": 8182182470,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2146#issuecomment-8182182470",
+      "sha256": "a80b1b841acfaad0d687a75d71bc0f28eeb36eecc6e2442be3bdd37debad33ce"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 875,
+    "blob": "991b8688aea1fbbfd13bdcd7d6dc970a4f3e00d6",
+    "path": "governance/erdos_compendium/editorial/0875.md",
+    "norm": "39aae45e811d3c70feb159c914721fa55d8d60828eab6fa5700dd3d52127d832",
+    "maths": 11,
+    "stage": "c395dc6a8575dd5a53d27b9b0a79b9a6d29d06a9",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0875-catalogue.html": {
+      "file": "0875-catalogue.html",
+      "sha256": "9d58e4e8f346506428d2a7bf66e2b7e246a312e10be74518197032c4831df985",
+      "bytes": 29120
+    },
+    "0875-primary.pdf": {
+      "file": "0875-primary.pdf",
+      "sha256": "e01faa419e803aca6d008daed7c8443a317ea168045837a3d1b03c22d60110eb",
+      "bytes": 233197
+    },
+    "0875-FC.lean": {
+      "file": "0875-FC.lean",
+      "sha256": "470cbf8352955bb0370621fe024f321ae981fcb4771911203dc90753c3f82695",
+      "bytes": 6107
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "038d5ec927a1731e989dfeb38dd3d3c609bcaa6e7b178d106c2e1932178f4387",
+      "bytes": 1418
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "fbe0833d44c4e6e519a567084c3f1d9b13589adf92d87fe1cf883b4f29267262",
+      "bytes": 444
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2146#issuecomment-8182182470 reused in full. Original issue 2146 remains open. No independent specialist or certification claim.",
+    "current": "Hold refinement: actual November17 Howe\u2013Huffman\u2013Kohlmeyer\u2013Kruer 8-page primary https://hexagonmath.org/pdf/2611.00581v1 (not arXiv) pp1\u20132 Theorem1.1 claims sharp joint tradeoff c>=c0=(5+sqrt17)/2, p>=8c(c\u22122)^2 for c0<=c<=p*=2+2sqrt2, otherwise p>=p*, endpoint little-o and all-index coefficient one. Lemma2.1 claims no ratio convergence to1. Catalogue current Dec21 unendorsed OPEN; no independent proof certification. Old staged article requires these distinctions before admission.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 991b8688aea1fbbfd13bdcd7d6dc970a4f3e00d6. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. IMPORTANT correction to prior 8182182470 transcription: PDF layout p1 shows FRACTION P(c)=8c/(c-2)^2, NOT product. Exact quadratic endpoint controls P(c0)=c0+1 and P(p*)=p*, matches theorem1.1. Absolute little-o and coefficient-one bounds expressly stated. Source proof not verified."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2146#issuecomment-8182182470 reused in full. Original issue 2146 remains open. No independent specialist or certification claim.",
+    "current": "Hold refinement: actual November17 Howe\u2013Huffman\u2013Kohlmeyer\u2013Kruer 8-page primary https://hexagonmath.org/pdf/2611.00581v1 (not arXiv) pp1\u20132 Theorem1.1 claims sharp joint tradeoff c>=c0=(5+sqrt17)/2, p>=8c(c\u22122)^2 for c0<=c<=p*=2+2sqrt2, otherwise p>=p*, endpoint little-o and all-index coefficient one. Lemma2.1 claims no ratio convergence to1. Catalogue current Dec21 unendorsed OPEN; no independent proof certification. Old staged article requires these distinctions before admission.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 991b8688aea1fbbfd13bdcd7d6dc970a4f3e00d6. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. IMPORTANT correction to prior 8182182470 transcription: PDF layout p1 shows FRACTION P(c)=8c/(c-2)^2, NOT product. Exact quadratic endpoint controls P(c0)=c0+1 and P(p*)=p*, matches theorem1.1. Absolute little-o and coefficient-one bounds expressly stated. Source proof not verified.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "6e6e47a6a1164a828d8e7841e09039b6",
+    "receipt_sha256": "3822b87b31c576d91dcfea1101ffc7d6b621b932f12ce1200d638649309452d8",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

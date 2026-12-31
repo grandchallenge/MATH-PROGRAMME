@@ -1,0 +1,23 @@
+diff --git a/Export/Parse.lean b/Export/Parse.lean
+index 1eedbab..728f56d 100644
+--- a/Export/Parse.lean
++++ b/Export/Parse.lean
+@@ -24,7 +24,7 @@ structure State where
+   stream : IO.FS.Stream
+   nameMap : Std.HashMap Nat Lean.Name := { (0, .anonymous) }
+   levelMap : Std.HashMap Nat Lean.Level := { (0, .zero) }
+-  exprMap : Std.HashMap Nat Lean.Expr := {}
++  exprMap : Array Lean.Expr := #[]
+   recursorRuleMap : Std.HashMap Nat Lean.RecursorRule := {}
+   constMap : Std.HashMap Lean.Name Lean.ConstantInfo := {}
+   constOrder : Array Lean.Name := #[]
+@@ -63,7 +63,8 @@ def getExpr (eidx : Nat) : M Lean.Expr := do
+ 
+ @[inline]
+ def addExpr (eidx : Nat) (e : Lean.Expr) : M Unit := do
+-  modify fun s => { s with exprMap := s.exprMap.insert eidx e }
++  if eidx != (← get).exprMap.size then fail s!"Non-dense or repeated expression index {eidx}"
++  modify fun s => { s with exprMap := s.exprMap.push e }
+ 
+ @[inline]
+ def getRecursorRule (ridx : Nat) : M Lean.RecursorRule := do

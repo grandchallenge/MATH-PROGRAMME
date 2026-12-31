@@ -41,6 +41,29 @@ The reader should always be able to tell whether a statement is exploratory,
 audited, exactly computed, certificate-replayed, formally proved, rejected,
 superseded, or still open.
 
+## Focused mathematical reading
+
+For substantial self-contained mathematical expositions, research guides, proof
+narratives, and explanatory verification articles, use the page-local MkDocs
+Material metadata `hide: [navigation]` (or its equivalent YAML list). Keep the
+article table of contents, header, and navigation tree intact. Preserve
+existing front matter and mathematical text. For existing or evidence-locked
+articles, use the explicit `extra.focused_reading_pages` list in `mkdocs.yml`;
+the presentation hook sets the same metadata at render time without editing
+source bytes. Never rewrite a documentary receipt for a layout change.
+
+Retain the left navigation on indexes, campaign landing pages, dashboards,
+evidence ledgers, reference and governance pages, where browsing across
+documents is part of the task. Bespoke documentary readers retain their own
+contents and focus controls; do not hand-edit generated source mirrors or
+archived release artifacts for layout. Choose by the reader's task, not a
+mechanical word-count cutoff. Verify rendered sidebar visibility, internal
+navigation and unchanged mathematical content before protected publication.
+
+## Preserve the full exposition before abridging
+
+Write and retain the complete pedagogical source before preparing an explicitly labelled executive summary or other abridgment. A command, connector, page or response length limit is a delivery constraint, not an editorial instruction: stage and reassemble losslessly, or divide the exposition into coherent linked sections with a complete source and a discoverable reading order. Never silently discard mathematical explanation, examples, visual plates, evidence boundaries or research on-ramps to satisfy a transport limit. Validate the assembled document and preserve its original scope. Any later abbreviation is an explicitly identified derivative.
+
 ## Voice
 
 Use a voice that is:
@@ -55,6 +78,26 @@ Use a voice that is:
 
 Avoid marketing, mysticism, vague difficulty claims, and victory language
 before certification.
+
+### Give the reader a reason to care
+
+Public exposition should convey the intellectual adventure of the actual
+research, not merely summarize the work package. Open with a concrete question,
+phenomenon, obstruction, or surprising relationship whose significance is
+intelligible to the intended audience. Explain why it matters, why the present
+investigation is worth pursuing, and what answering it could enable. Place
+historical or contemporary context where it genuinely illuminates the inquiry;
+verify it against sources. Carry a coherent thread through examples and
+illustrations to the supported result and the next open question.
+
+Do not substitute promotional language, speculative impact, or artificial
+urgency for genuine significance. A title and opening should invite attention
+without misleading; a conclusion should make the remaining mystery and its
+stakes clear. For technical records, preserve the compact status box and full
+evidence structure. For public reading pages, keep status visible early while
+allowing the narrative to establish motivation before specialist machinery.
+This complements the existing three-level exposition requirement and does not
+add a review gate or fixed template.
 
 ## Start with status
 

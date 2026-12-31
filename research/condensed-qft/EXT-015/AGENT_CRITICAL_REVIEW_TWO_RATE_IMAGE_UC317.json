@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "work_class": "substantive",
+  "effects": [
+    "material_result"
+  ],
+  "reviewer_system_id": "Codex",
+  "logical_pass_id": "REACH-UC316-REFEREE-01",
+  "role": "Referee",
+  "mode": "non_authoring_read_only",
+  "subject": {
+    "repository": "grandchallenge/MATH-PROGRAMME",
+    "commit": "f36cd63dfbfbdd0974a74a435a6ad2f0a3e04ead",
+    "tree": "2dba9b04fca49ef5b72d25680ef9efbc87838509",
+    "base_commit": "28b4bfc92cd85f6e9098c462301a5263021fdce7",
+    "dependency_closure_sha256": "9c6504c868830e36063670ffe63dd51893457994db4e033f5880dc1ab552f43d",
+    "material_evidence_sha256": "ed626fadf536172f2121c19c5ca17eb57e607e5b9e0654f2015d11efe2cb3b25"
+  },
+  "criteria": [
+    "Check the frozen subject, mathematical sources, closure and staffing bindings.",
+    "Verify the approximation on liquid stalks and the uniform physical order through all Taylor subtractions in the balanced tensor.",
+    "Test 123 admission, negligible subsums, affine moments, and both necessity arguments against arbitrary rapid corrections.",
+    "Check convergence, factorization and the extent of the affirmative classification."
+  ],
+  "finding": "approved",
+  "evidence": [
+    "The separate Codex referee verified the sole added proof research/condensed-qft/EXT-015/TWO_RATE_COCHAIN_SCALAR_CRITERION_UC316.md at blob 2abaa3a9c3c60d4d380412626d5748f3f9a358f7, its parent and tree, both SHA-256 digests, all 31 repository bindings at parent and subject, the 21 mathematical table entries and both gcl-standards pins.",
+    "UC099 §1, UC105 §2 and 126 §§5–7 give exact stalks and lifting at the compact projective singleton. The Taylor division formula uses the mixed derivative of orders i+j,k with the bounded factor t^i. The operation preserves rapidness. The physical order filtration is on the underlying coefficient modules. Right exactness and the filtered images before balancing give a single s independent of j without expanding general tensors into finite sums.",
+    "Under 138 §5 the bare reciprocal is allowed. The evaluated derivative cost is at most r^(-k) R^(i+k), with the additional hidden density norm of order 2^(m/2) before forgetting. One extra order gives rapidness on the nonrecurrent subsum. Integration by parts on the separated patches gives both rapid moments, so UC310 provides the quantum primitive.",
+    "The first obstruction fixes kl>A_k+hs on a recurrent triple. The second fixes jg>A_j+hs on such a triple before choosing Nl>A+ht. All tests against the rapid error have only polynomial cost on the fixed subsequence. The finite difference argument uses no derivative control on the Taylor remainder beyond its zeroth row.",
+    "The scalar row loss k+1+max_F(ig+kl-h)_+ is finite for each i,k and leaves 2^m r_m tending to zero. The stationary order-minus-two cost is O(R^-1). The atom masses have summable q powers. The weighted graph products recover the recurrent subsum before quotienting. No arbitrary-profinite projectivity or detection by individual points is used.",
+    "The general conclusion is necessary only. The equivalence concerns UC316.2. The review found no required repairs and supplies no independent certification or GitHub authority."
+  ],
+  "unresolved_obligations": [],
+  "reserved_authority_ref": null,
+  "authority_claims": {
+    "human_authorized": false,
+    "mathcert_certified": false
+  }
+}

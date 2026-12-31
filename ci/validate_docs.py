@@ -118,8 +118,8 @@ def curated_navigation_errors(nav: set[str], docs: set[str]) -> list[str]:
     config = yaml.safe_load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"))
     sections = config["nav"]
     pages = nav_leaves(sections)
-    if len(sections) != 7:
-        errors.append("mkdocs.yml: curated reader navigation must contain seven main sections")
+    if [next(iter(s)) for s in sections] != ["Home", "Developments", "Research", "Mathematical Library", "About", "Reference"]:
+        errors.append("mkdocs.yml: curated reader navigation must contain five reader sections and secondary Reference")
     if len(pages) != len(nav):
         errors.append("mkdocs.yml: duplicate menu entries")
     if len(pages) > 55:
@@ -169,8 +169,32 @@ def curated_navigation_errors(nav: set[str], docs: set[str]) -> list[str]:
     return errors
 
 
+# Narrow, explicit public-exposition retirement. Do not exempt arbitrary
+# documents from the discoverability contract or remove historical sources.
+RETIRED_PUBLIC_DOCS = frozenset({
+    "campaigns/OPENMATH_2026_CHARTER.md",
+    "campaigns/OPENMATH_2026_PARTICIPANT_TRIAL.md",
+    "campaigns/OPENMATH_2026_RESEARCH_AGENDA.md",
+    "campaigns/OPENMATH_2026_SPRINT_PROFILE.md",
+    "campaigns/OPENMATH_2026_STATUS.md",
+})
+
+
+def retirement_errors() -> list[str]:
+    config = yaml.safe_load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"))
+    expected = {"/" + p for p in RETIRED_PUBLIC_DOCS}
+    actual = set(config.get("exclude_docs", "").splitlines())
+    errors = []
+    if actual != expected:
+        errors.append("mkdocs.yml: retired public exclusions must match the exact approved paths")
+    for name in sorted(RETIRED_PUBLIC_DOCS):
+        if not (DOCS / name).is_file():
+            errors.append(f"retired public source must remain in repository: {name}")
+    return errors
+
+
 def docs_documents() -> set[str]:
-    return {path.relative_to(DOCS).as_posix() for path in DOCS.rglob("*.md")}
+    return {path.relative_to(DOCS).as_posix() for path in DOCS.rglob("*.md")} - RETIRED_PUBLIC_DOCS
 
 
 def rendered_h1_count(path: Path) -> int:
@@ -320,10 +344,15 @@ def authority_contract_errors() -> list[str]:
 
     mkdocs = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
     index = (DOCS / "index.md").read_text(encoding="utf-8")
-    editions = set(re.findall(r"Edition (20\d{2}\.\d{2})", mkdocs, flags=re.IGNORECASE))
-    editions.update(re.findall(r"edition (20\d{2}\.\d{2})", index, flags=re.IGNORECASE))
-    if editions != {"2026.09"}:
-        errors.append(f"edition markers must agree on 2026.09, found {sorted(editions)}")
+    # The editorial record is the sole date authority; the build hook
+    # derives the footer rather than freezing a second edition label.
+    from public_frontier_hook import load, DATE
+    try:
+        load()
+        if re.search(r"Edition 20\d{2}\.\d{2}", mkdocs, re.I) or index.count(DATE) != 1:
+            errors.append("frontier edition must be generated from the editorial record")
+    except (ValueError, OSError, KeyError) as exc:
+        errors.append(f"invalid public research frontier: {exc}")
 
     manifest = (ROOT / "FILE_MANIFEST.md").read_text(encoding="utf-8")
     if "Current governed inventory" not in manifest:
@@ -340,6 +369,7 @@ def validate_documents() -> list[str]:
     errors: list[str] = []
     nav = nav_documents()
     docs = docs_documents()
+    errors.extend(retirement_errors())
     errors.extend(curated_navigation_errors(nav, docs))
     for document in sorted(nav - docs):
         errors.append(f"mkdocs.yml: nav target missing from docs: {document}")

@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schemas/bounded_operation_checkpoint.schema.json",
+  "schema_version": "1.0.0",
+  "checkpoint_id": "GCL-COGNITION-001.CP002",
+  "governed_work_id": "GCL-COGNITION-001",
+  "repository": "grandchallenge/MATH-PROGRAMME",
+  "admission": {
+    "topology": "MULTI_SESSION_RESUMABLE",
+    "admission_ref": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/4400",
+    "routine_work_excluded": true
+  },
+  "authority": {
+    "ghos_standard": "GCL-GHOS-00",
+    "ghos_version": "0.2.0",
+    "programme_adoption_ref": "grandchallenge/gcl-standards:programme-adoption/MATH-PROGRAMME.yaml",
+    "governing_issue": "grandchallenge/MATH-PROGRAMME#4400"
+  },
+  "phase": "WP06 scoped checks and WP07 live difficulty pilot finished. WP08 read-only probe passed. Cross-family trial open.",
+  "state": "AUTHORIZED_READY",
+  "identities": {
+    "protected_base_sha": "879fc251a807d5eb5a1e86c5df8fd6653bb5219c",
+    "candidate_head_sha": "b430f4995a113804205094095e819a41de800964",
+    "issue_number": 4400,
+    "pr_number": null,
+    "branch": "research/cognition-results-001",
+    "workflow_runs": []
+  },
+  "terminal_condition": "All eight rows resolved with evidence, matched comparison or documented negative disposition, integration assessment, protected decision and tracker reconciliation.",
+  "permitted_next_actions": [
+    {
+      "id": "wp07.transfer",
+      "description": "Select a fresh unresolved GCL family and freeze an equal-cost adaptive comparator, hidden adjudication and power design before any new dispatch."
+    }
+  ],
+  "next_action": {
+    "id": "wp07.transfer",
+    "description": "Select a fresh unresolved GCL family and freeze an equal-cost adaptive comparator, hidden adjudication and power design before any new dispatch.",
+    "evidence_targets": [
+      "Frozen transfer protocol and corpus custody",
+      "Separately authorized budget before paid execution"
+    ]
+  },
+  "external_evidence": {
+    "waiting": false,
+    "objects": []
+  },
+  "blocking_boundary": null,
+  "last_transition": {
+    "action": "Executed abstract Lean checks, development controls, CONTROL probe and live difficulty pilot.",
+    "result": "Five settled calls. Pooling 9/10 versus selection 7/10, tied with conventional merger. Retire benchmark from confirmation.",
+    "evidence_refs": [
+      "b430f4995a113804205094095e819a41de800964",
+      "a864477903e1046770406df7b15e6ec94d18aa82",
+      "research/gcl-cognition-001/RESULT.md"
+    ]
+  },
+  "freshness": {
+    "required_before_transition": true,
+    "verification_command": "python ci/validate_bounded_operation_continuity.py --verify-live governance/bounded_operation_checkpoints/GCL-COGNITION-001.json",
+    "on_mismatch": "REBIND_BEFORE_MUTATION",
+    "observed_at": "2026-12-27T12:17:14Z"
+  },
+  "resume": {
+    "fresh_session_safe": true,
+    "requires_chat_history": false,
+    "authoritative_sources": [
+      "https://github.com/grandchallenge/MATH-PROGRAMME/issues/4400",
+      "research/gcl-cognition-001/README.md",
+      "research/gcl-cognition-001/STUDY.md",
+      "research/gcl-cognition-001/RESULT.md",
+      "research/gcl-cognition-001/FINDINGS.md"
+    ],
+    "instructions": "Verify identity, inspect issue #4400 and RESULT.md, replay offline only. Pilot allocation closed. No new paid calls or deployment. Do not treat overlapping pairs as independent or promote a language advantage."
+  },
+  "terminal_evidence": [],
+  "claim_boundaries": {
+    "mathematical_claim_authorized": false,
+    "certification_claim_authorized": false,
+    "merge_authorized": false,
+    "publication_authorized": false,
+    "protected_bypass_authorized": false
+  }
+}

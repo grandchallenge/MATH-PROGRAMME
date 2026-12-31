@@ -1,0 +1,191 @@
+{
+  "continuation_witness": {
+    "current_decision": 0,
+    "future_scenario_mask": 110,
+    "future_scenario_mask_prime": 38,
+    "x": 111,
+    "x_prime": 112,
+    "y": 4
+  },
+  "excluded_costs": "shared network/model distribution, fixed-length codebook construction/storage if used, framing, authentication, latency; offline table is evaluator only; exact receiver interval arithmetic and checks counted separately",
+  "family": "signed",
+  "input_bits": 7,
+  "load_buses": [
+    14,
+    13
+  ],
+  "load_increments_mw": [
+    0,
+    127
+  ],
+  "model": {
+    "base_max_flow_utilization": 0.5692360048445892,
+    "base_slack_mw": "459/2",
+    "branches": 20,
+    "buses": 14,
+    "constraints": 42,
+    "slack_bus": 1,
+    "source_sha256": "bd5c568621de65e4b0922317010868bc7fa94173807faa10ea8fdbbe77c28106",
+    "source_url": "https://raw.githubusercontent.com/power-grid-lib/pglib-opf/dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3/pglib_opf_case14_ieee.m"
+  },
+  "scenario_results": [
+    {
+      "decision_rows": 112,
+      "family": "signed",
+      "forward_depth_histogram": [
+        2176,
+        7168,
+        3584,
+        1776,
+        896,
+        448,
+        224,
+        112
+      ],
+      "horizon": 0,
+      "initial_feasible_pairs": 6216,
+      "mean_prefix_total_bits": "1119/256",
+      "mean_prefix_total_float": 4.37109375,
+      "offline_oracle_evaluations": 16384,
+      "one_way_fixed_bits": 7,
+      "pairs": 16384,
+      "raw_x_bits": 7,
+      "receiver_constraint_terms_per_context": 42,
+      "receiver_interval_checks": 44000,
+      "scenarios": [
+        [
+          0,
+          0
+        ]
+      ],
+      "worst_prefix_bits": 15
+    },
+    {
+      "decision_rows": 117,
+      "family": "signed",
+      "forward_depth_histogram": [
+        1536,
+        6848,
+        3424,
+        1792,
+        888,
+        892,
+        670,
+        334
+      ],
+      "horizon": 1,
+      "initial_feasible_pairs": 6216,
+      "mean_prefix_total_bits": "20817/4096",
+      "mean_prefix_total_float": 5.082275390625,
+      "offline_oracle_evaluations": 81920,
+      "one_way_fixed_bits": 7,
+      "pairs": 16384,
+      "raw_x_bits": 7,
+      "receiver_constraint_terms_per_context": 210,
+      "receiver_interval_checks": 49826,
+      "scenarios": [
+        [
+          0,
+          0
+        ],
+        [
+          -5,
+          0
+        ],
+        [
+          0,
+          -5
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "worst_prefix_bits": 15
+    },
+    {
+      "decision_rows": 122,
+      "family": "signed",
+      "forward_depth_histogram": [
+        896,
+        6528,
+        3264,
+        1792,
+        896,
+        1336,
+        1114,
+        558
+      ],
+      "horizon": 2,
+      "initial_feasible_pairs": 6216,
+      "mean_prefix_total_bits": "23739/4096",
+      "mean_prefix_total_float": 5.795654296875,
+      "offline_oracle_evaluations": 212992,
+      "one_way_fixed_bits": 7,
+      "pairs": 16384,
+      "raw_x_bits": 7,
+      "receiver_constraint_terms_per_context": 546,
+      "receiver_interval_checks": 55670,
+      "scenarios": [
+        [
+          0,
+          0
+        ],
+        [
+          -10,
+          0
+        ],
+        [
+          -5,
+          -5
+        ],
+        [
+          -5,
+          0
+        ],
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          -10
+        ],
+        [
+          0,
+          -5
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          5,
+          -5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          10,
+          0
+        ]
+      ],
+      "worst_prefix_bits": 15
+    }
+  ],
+  "scope": "standardized PGLib topology/data; constructed integer load stress; exact DC active-flow and slack active-power limits only; no AC, angles, contingencies, reserve, or operational guarantee"
+}

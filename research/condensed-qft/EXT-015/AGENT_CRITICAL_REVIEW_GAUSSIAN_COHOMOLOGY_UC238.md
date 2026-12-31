@@ -1,0 +1,9 @@
+# EXT-015 follow-on / UC238 — critical review of Gaussian-tested quantum cohomology
+
+**Verdict.** ACCEPT the unchanged [UC237](GAUSSIAN_TESTED_QUANTUM_COHOMOLOGY_UC237.md) frozen at 255f92ea1febf1e2b96969a326efae5067c98c45, proof blob 5c48e75a41edbf290e06db4f5c0e77399b7e4a8e. Distinct non-author logical review in the same Codex system. The five frozen dependencies matched their specified blobs, the inherited liquid argument from 126 was checked, and the whitespace check passed.
+
+The reviewer checked the two conditional affine moment maps, componentwise compact support of the twofold primitive, fixed-order convolution estimates and preservation of every observational kernel. The physical operators commute with the external parameter rows. The signed telescoping identity is a cochain contraction on the Gaussian-invisible kernel, carried to the quantum differential by finite weightwise Wick transport. The projected coefficient object consists of finite-support moment arrays over the actual vacuum. The countable difference map is an epimorphism on compact projective tests, so the ordinary tower limit computes the homotopy limit here.
+
+**Hostile controls.** The difference between unit-integral, zero-first-moment dual bumps in distinct components has both global affine moments zero. It admits no compact twofold primitive supported in those components, so the separate component tests are necessary. The known oscillatory difference can be nonzero in the original quotient while Gaussian-invisible. Its two moments are rapid, and the compact primitive represents a Gaussian-invisible preimage under the differential. Thus the comparison can be strict on chains and exact on cohomology simultaneously.
+
+**Scope.** This review covers the compact moderate physical graphs with the stated common parameter rows. A smaller source class needs its own closure under the compact primitives.

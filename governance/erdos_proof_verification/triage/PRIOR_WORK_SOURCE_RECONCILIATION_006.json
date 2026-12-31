@@ -1,0 +1,64 @@
+{
+  "record_type": "ERDOS_PV_PRIOR_WORK_SOURCE_RECONCILIATION/1",
+  "governing_issue": 3266,
+  "protected_base": "1d509edd73843b5183997e0ca1b7e4a0ad0adaae",
+  "preceding_inventory": "governance/erdos_proof_verification/triage/PRIOR_WORK_SOURCE_RECONCILIATION_005.json",
+  "disposition": "BOUNDED_PRIOR_WORK_RECONCILED_REUSE_PENDING_REVIEW",
+  "rows": [
+    {
+      "problem_id": 677,
+      "old_count": 0,
+      "new_count": 11,
+      "native_status": "PENDING"
+    }
+  ],
+  "problems": [
+    {
+      "problem_id": 677,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1948,
+      "source_result": 6157157903,
+      "source_adjudication": 7106645097,
+      "provider_lock": "google-deepmind/formal-conjectures@85f863718beeec7b58a3a1926ee92e3472bc2020",
+      "provider_blob": "bf2fc046674c0d3698d89a976320dc8f1da4d7d5",
+      "provider_scope": "Prior source adjudication found unproved main theorem; no fresh provider replay.",
+      "handoffs": [
+        {
+          "pr": 4241,
+          "merge": "a4f84c2fe31f8de25a0a7eda697f13ff42629e79",
+          "blob": "75160169ca67b82d6c0e227c44170d9944939ae3",
+          "path": "docs/handoffs/ERDOS-677-PERFECT-POWER-RATIOS-001.md",
+          "scope": "Candidate effective polynomial-part method; four length-ten square-ratio branches excluded, 33 other ratios remain."
+        },
+        {
+          "pr": 4248,
+          "merge": "2b0e72487a0e95cb1fb1c1d995cd076f7cb681e9",
+          "blob": "51884c7b63a8f1693719739aee379b2fc3e60c17",
+          "path": "docs/handoffs/ERDOS-677-THREE-DESTINATION-TRANSPORT-001.md",
+          "scope": "Candidate effective sparse-transport obstruction, third-packet growth, local-solvability limitation; no dense transport exclusion."
+        },
+        {
+          "pr": 4255,
+          "merge": "77c9d8c877362239bac4b6c1a26fa36c4e02e8b4",
+          "blob": "8f91c8206635e8aac2ff4707118a2f99cb6a3a28",
+          "path": "docs/handoffs/ERDOS-677-RECIPROCITY-CYCLES-001.md",
+          "scope": "Candidate negative reciprocity-relaxation result for 1605 residue pairs and 22 ratios, exact per-fraction inverse; no ratio exclusion. Actual admitted blob corrects obsolete PR-body blob."
+        },
+        {
+          "pr": 4265,
+          "merge": "1d509edd73843b5183997e0ca1b7e4a0ad0adaae",
+          "blob": "5e65480449d85bc74d790f8245f5ed1d061c84c9",
+          "path": "docs/handoffs/ERDOS-677-COUPLED-APPROXIMANTS-001.md",
+          "scope": "Candidate coupled-convergent reconstruction, second-order congruences, conditional packet asymptotics, all-height length-nine ratio 8 exclusion only; 30 other ratios remain."
+        }
+      ],
+      "scope": "Fixed equal-length disjoint positive-integer interval LCM conjecture. All four protected documents explicitly unadjudicated; protected archival admission is not proof acceptance.",
+      "limits": "External December 9 Julsgaard preprint proof and packet certificates have not been independently adjudicated here; no new proof replay, certification, novelty or global inventory claim. Native source review must reconcile exact source/provider and external progress; avoid duplicate specialist work. Narrow search in MATHSOLVE/MATHCERT by quoted problem found no relevant additional record, not exhaustive discovery.",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3218#issuecomment-7586230213"
+    }
+  ],
+  "native_stages_changed": false,
+  "certification_changed": false,
+  "independent_execution_attested": false,
+  "global_inventory_exhaustively_adjudicated": false
+}

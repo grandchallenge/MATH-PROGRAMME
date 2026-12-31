@@ -25,6 +25,7 @@ POLICY_REQUIREMENTS = ("jsonschema==4.26.0", "PyYAML==6.0.3")
 DOCS_REQUIREMENTS = (
     "mkdocs==1.6.1",
     "mkdocs-material==9.7.7",
+    "Markdown==3.11.5",
     "pymdown-extensions==11.0.1",
     "PyYAML==6.0.3",
 )
@@ -43,7 +44,7 @@ SHARDS = (
     "docs",
     "repository-regression",
 )
-DYNAMIC_SHARD_MATRIX = "${{ fromJSON(needs.impact.outputs.policy_shards) }}"
+DYNAMIC_SHARD_MATRIX = "${{ fromJSON(needs.impact.outputs.policy_execution_shards) }}"
 DYNAMIC_FORMAL_MATRIX = "${{ fromJSON(needs.impact.outputs.formal_matrix) }}"
 REPOSITORY_REGRESSION_COMMAND = (
     "python3 ci/run_unittest_modules.py --discover-root tests --pattern test_*.py "
@@ -197,6 +198,11 @@ def workflow_semantic_errors(
 
     policy = workflows.get("ci.yml", {})
     policy_trigger = trigger(policy)
+    policy_concurrency = policy.get("concurrency", {})
+    if policy_concurrency.get("group") != "programme-policy-${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && format('audit-{0}-{1}', github.event_name, github.ref) || github.event.pull_request.number || github.ref }}":
+        errors.append("ci.yml: scheduled/manual audit concurrency must be isolated from transition validation")
+    if policy_concurrency.get("cancel-in-progress") != "${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}":
+        errors.append("ci.yml: concurrency must preserve transition cancellation and full audit execution")
     schedules = [
         str(item.get("cron"))
         for item in policy_trigger.get("schedule", [])
@@ -212,7 +218,14 @@ def workflow_semantic_errors(
     if len(checkouts) != 1 or str(checkouts[0].get("with", {}).get("fetch-depth", "")) != "0":
         errors.append("ci.yml:impact must use one full-history checkout for exact transition diffing")
 
+    if impact.get("outputs", {}).get("policy_execution_shards") != "${{ steps.classify.outputs.policy_execution_shards }}":
+        errors.append("ci.yml: missing classifier-produced physical audit partition matrix")
+    if impact.get("outputs", {}).get("campaign_symbolic") != "${{ steps.classify.outputs.campaign_symbolic }}":
+        errors.append("ci.yml: missing material campaign symbolic dependency route")
     shard_job = policy.get("jobs", {}).get("policy-shard", {})
+    symbolic = [step for step in shard_job.get("steps", []) if step.get("name") == "Install Odd Zeta symbolic dependencies"]
+    if len(symbolic) != 1 or symbolic[0].get("if") != "matrix.shard == 'oz' || (matrix.shard == 'campaigns' && needs.impact.outputs.campaign_symbolic == 'true') || startsWith(matrix.shard, 'audit-oz-') || startsWith(matrix.shard, 'audit-campaigns-')":
+        errors.append("ci.yml: audit partitions must retain governed symbolic dependencies")
     matrix = shard_job.get("strategy", {}).get("matrix", {}).get("shard", "")
     if str(matrix) != DYNAMIC_SHARD_MATRIX:
         errors.append("ci.yml:policy-shard must use the classifier-produced dynamic shard matrix")
@@ -222,6 +235,34 @@ def workflow_semantic_errors(
     if not marker(shard_runs, "ci/run_policy_shard.py --shard"):
         errors.append("ci.yml:policy-shard must execute the governed shard registry runner")
 
+    # Guard the dedicated queue test ownership and both conditional routes.
+    # The required aggregate must distinguish a proven no-op from missing,
+    # failed or cancelled affected work.
+    queue = policy.get("jobs", {}).get("queue-cutover-contract", {})
+    queue_flags = ("queue_pickup", "queue_erdos")
+    for flag in queue_flags:
+        if impact.get("outputs", {}).get(flag) != "${{ steps.classify.outputs." + flag + " }}":
+            errors.append(f"ci.yml:impact missing queue contract route output {flag}")
+    queue_if = "needs.impact.result == 'success' && (needs.impact.outputs.queue_pickup == 'true' || needs.impact.outputs.queue_erdos == 'true')"
+    if set(needs(queue)) != {"impact"} or queue.get("if") != queue_if:
+        errors.append("ci.yml:queue-contract job must use the classifier-produced impact route")
+    expected_queue_runs = {
+        "python3 ci/test_gcl_queue_class_cutover.py": "queue_pickup",
+        "python3 ci/test_gcl_solve_board_status.py": "queue_pickup",
+        "python3 ci/test_erdos_compendium_publication_gate.py": "queue_erdos",
+        "python3 ci/test_erdos_compendium_direct_return_projector.py": "queue_erdos",
+        "python3 ci/test_erdos_compendium_direct_return_permissions.py": "queue_erdos",
+        "python3 ci/test_erdos_compendium_editorial_activate.py": "queue_erdos",
+        "PYTHONPATH=. python3 tests/test_erdos_catalogue_queue_projection.py": "queue_erdos",
+        "python3 governance/source_erdos_critical_005/validate.py": "queue_erdos",
+        "python3 ci/test_erdos_compendium_editorial_replay.py": "queue_erdos",
+    }
+    queue_steps = [step for step in queue.get("steps", []) if step.get("run")]
+    if (len(queue_steps) != len(expected_queue_runs)
+            or {str(step["run"]) for step in queue_steps} != set(expected_queue_runs)
+            or any(step.get("if") != "needs.impact.outputs." + expected_queue_runs.get(str(step["run"]), "") + " == 'true'"
+                   for step in queue_steps)):
+        errors.append("ci.yml:queue-contract test ownership or conditional step routing drift")
     aggregate = policy.get("jobs", {}).get("validate-json", {})
     if not {"impact", "policy-shard"}.issubset(needs(aggregate)):
         errors.append("ci.yml:validate-json must aggregate impact and policy-shard")
@@ -230,6 +271,24 @@ def workflow_semantic_errors(
     for result_marker in ("needs.impact.result", "needs.policy-shard.result"):
         if not marker(job_runs(policy, "validate-json"), result_marker):
             errors.append(f"ci.yml:validate-json missing result gate {result_marker}")
+    if "queue-cutover-contract" not in needs(aggregate):
+        errors.append("ci.yml:validate-json must aggregate routed queue-contract")
+    queue_gate = """case "${{ needs.impact.outputs.queue_pickup }}:${{ needs.impact.outputs.queue_erdos }}" in
+  false:false)
+    test "${{ needs.queue-cutover-contract.result }}" = "skipped"
+    echo "QUEUE_CONTRACT_UNCHANGED_ATTESTATION_REUSED"
+    ;;
+  true:true|true:false|false:true)
+    test "${{ needs.queue-cutover-contract.result }}" = "success"
+    ;;
+  *) echo "QUEUE_CONTRACT_ROUTE_INVALID"; exit 1 ;;
+esac"""
+    def normalized_lines(value: str) -> tuple[str, ...]:
+        return tuple(line.strip() for line in value.splitlines() if line.strip())
+    gate = normalized_lines(queue_gate)
+    runs = [normalized_lines(run) for run in job_runs(policy, "validate-json")]
+    if not any(any(lines[i:i+len(gate)] == gate for i in range(len(lines))) for lines in runs):
+        errors.append("ci.yml:validate-json missing fail-closed conditional queue-contract result gate")
     for retired in ("log-gcd-lean", "pc-wp04-lean", "union-closed-mathcert"):
         if retired in policy.get("jobs", {}):
             errors.append(f"ci.yml: retired campaign-specific formal job remains instantiated: {retired}")
@@ -338,6 +397,8 @@ def workflow_semantic_errors(
 
     pages = workflows.get("pages.yml", {})
     concurrency = pages.get("concurrency", {})
+    if concurrency.get("group") != "pages-${{ github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success' && 'main' || format('nonpublication-{0}', github.run_id) }}":
+        errors.append("pages.yml: nonpublication workflow-run events must not share the protected main publication lock")
     if str(concurrency.get("cancel-in-progress", "")).lower() != "true":
         errors.append("pages.yml: concurrency must cancel stale in-progress publications")
     build = pages.get("jobs", {}).get("build", {})
@@ -349,9 +410,32 @@ def workflow_semantic_errors(
     ):
         if clause not in build_if:
             errors.append(f"pages.yml: build.if is missing semantic gate {clause}")
+    deploy = pages.get("jobs", {}).get("deploy", {})
+    if "needs.build.outputs.publish" not in str(deploy.get("if", "")):
+        errors.append("pages.yml: deployment must depend on source-change eligibility output")
+    publication = [s for s in build.get("steps", []) if s.get("id") == "publication"]
+    if len(publication) != 1 or "ci/pages_publish_gate.py" not in str(publication[0].get("run", "")):
+        errors.append("pages.yml: missing bounded site-source publication gate")
+    for name in ("Set up Python", "Download and verify policy-validated site",
+                 "Configure Pages", "Upload artifact"):
+        matches = [s for s in build.get("steps", []) if s.get("name") == name]
+        if len(matches) != 1 or "steps.publication.outputs.publish" not in str(matches[0].get("if", "")):
+            errors.append("pages.yml: site activity must be skipped when no site inputs changed: " + name)
     page_checkouts = steps_using(build, "actions/checkout@")
-    if len(page_checkouts) != 1 or page_checkouts[0].get("with", {}).get("ref") != "${{ github.event.workflow_run.head_sha }}":
-        errors.append("pages.yml: checkout must bind the validated workflow_run.head_sha")
+    if len(page_checkouts) != 1 or page_checkouts[0].get("with", {}).get("ref") != "refs/heads/main":
+        errors.append("pages.yml: privileged checkout must use trusted protected main")
+    validation_steps = [s for s in build.get("steps", []) if s.get("name") == "Require validated commit to remain current main"]
+    if (len(validation_steps) != 1
+            or validation_steps[0].get("id") != "freshness"
+            or validation_steps[0].get("env", {}).get("VALIDATED_EVENT_SHA") != "${{ github.event.workflow_run.head_sha }}"
+            or "${VALIDATED_EVENT_SHA}" not in str(validation_steps[0].get("run", ""))
+            or '"${validated_sha}" != "${current_main_sha}"' not in str(validation_steps[0].get("run", ""))
+            or '"${VALIDATED_EVENT_SHA}" != "${current_main_sha}"' not in str(validation_steps[0].get("run", ""))
+            or 'current=false' not in str(validation_steps[0].get("run", ""))
+            or 'current=true' not in str(validation_steps[0].get("run", ""))
+            or len(publication) != 1
+            or publication[0].get("if") != "steps.freshness.outputs.current == 'true'"):
+        errors.append("pages.yml: trusted main must be checked and stale validated runs must suppress publication")
     page_runs = job_runs(pages, "build")
     if contains_command(page_runs, DOCS_INSTALL) or contains_command(page_runs, "mkdocs build --strict"):
         errors.append("pages.yml: Pages must deploy the policy artifact without rebuilding documentation")

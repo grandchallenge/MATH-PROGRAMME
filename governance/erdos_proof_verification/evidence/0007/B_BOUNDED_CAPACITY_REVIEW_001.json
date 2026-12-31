@@ -1,0 +1,51 @@
+{
+  "record_type": "ERDOS_PV_0007_B_BOUNDED_CAPACITY_REVIEW/1",
+  "assignment_id": "ERDOS-PV-0007-B",
+  "claim_sha": "f06e20cbf63505743fed41868e1715220623360d",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "fcb9dc11dcb66e3db73d023e59097f24315571217938bacf806003bfb71e2500",
+  "selection_merge": "4810459594b8ce013baa629f86af8174215aa524",
+  "provider_commit": "76ed2325673ade215d8ce56e2c6d66bffd6d0ed4",
+  "target": "odd_covering_lcm_gt_10000",
+  "verified_scope": "ORDINARY_COMPUTER_ASSISTED_BOUNDED_PERIOD_EXCLUSION_AND_IDEAL_EQUIVALENCE",
+  "published_problem_status": "SPECIAL_VERIFIABLE_OPEN",
+  "prior_review_disposition": "REVISE",
+  "local_modules": 8,
+  "local_lines": 1837,
+  "odd_periods": 5000,
+  "capacity_certificates": 23,
+  "minimum_deficit": 75,
+  "controls": {
+    "subset_relaxation_cases": 296,
+    "CRT_signed_period_cases": 455,
+    "ideal_generator_cases": 11191,
+    "hostile_controls": 6
+  },
+  "source_graph_capture": "958ad94bb0644779a4a43cabf2a5d1b3",
+  "finite_replay_capture": "bf8dec201d5740b8b3c2e79b9be16a01",
+  "evidence_sha256": {
+    "governance/erdos_proof_verification/evidence/0007/B_SOURCE_GRAPH_001.json": "b3f251de9462dd1bb900b6effea04779b28674594fd52d70710d3b28236f25e4",
+    "governance/erdos_proof_verification/evidence/0007/B_CAPACITY_REPLAY_001.json": "0a44d54a0d106e00b71946d5bfdcaaaa24848fb582dae243a246038b61fb038c",
+    "governance/erdos_proof_verification/evidence/0007/B_BOUNDED_CAPACITY_PROOF_001.md": "1d9248b5acc832960bd071884087f562405c18d5b0d9fa0f3141ac8c0645992f",
+    "experiments/erdos_proof_verification/erdos0007_capacity.py": "9b88d24da1d7b91816e3720dbfb296c558e734104e2fbd69db79614ba903b698",
+    "tests/test_erdos0007_capacity.py": "e37e08a36880002d64df3d2e90af39ecabd546a7fa4a7a9c073fa61e4585efe9"
+  },
+  "unresolved": "EXACT_EXTERNAL_KERNEL_AND_NATIVE_PROVIDER_BRIDGE_REPLAY_REQUIRED",
+  "nonclaims": {
+    "global_solution": false,
+    "external_kernel_replayed": false,
+    "native_provider_bridge_compiled": false,
+    "november_preprint_proof_verified": false,
+    "mathcert_certified": false,
+    "independent_human_review": false,
+    "new_original_proof": false
+  },
+  "execution_route_repair": {
+    "failed_head": "d7bbf4057471b38a8209b9796bf1b07488dfb9c7",
+    "failed_job": 146026479654,
+    "original_script": "experiments/erdos_proof_verification/0007/capacity_replay.py",
+    "original_script_sha256": "8d2d3ea854226b7e2340a1d2d22aa9bb7460d80767911079b038e349a8a3041c",
+    "reason": "Library-only experiment and static unittest discovery required; arithmetic result unchanged",
+    "test": "tests/test_erdos0007_capacity.py"
+  }
+}

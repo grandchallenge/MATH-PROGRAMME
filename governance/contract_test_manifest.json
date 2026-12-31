@@ -72,6 +72,10 @@
       "category": "governance"
     },
     {
+      "path": "tests/test_ghos_base_refresh_scope.py",
+      "category": "workflow"
+    },
+    {
       "path": "tests/test_issue_mirror_enforcement_policy.py",
       "category": "policy"
     },
@@ -81,6 +85,18 @@
     },
     {
       "path": "tests/test_policy_routing_workflow_coverage.py",
+      "category": "workflow"
+    },
+    {
+      "path": "tests/test_renderer_browser_b01.py",
+      "category": "workflow"
+    },
+    {
+      "path": "tests/test_renderer_browser_b02.py",
+      "category": "workflow"
+    },
+    {
+      "path": "tests/test_renderer_browser_b03.py",
       "category": "workflow"
     },
     {
@@ -101,6 +117,18 @@
     },
     {
       "path": "tests/test_workflow_coverage_audit.py",
+      "category": "workflow"
+    },
+    {
+      "path": "tests/test_zensical_documentary_assets.py",
+      "category": "workflow"
+    },
+    {
+      "path": "tests/test_zensical_search_assets.py",
+      "category": "workflow"
+    },
+    {
+      "path": "tests/test_zensical_semantic_parity.py",
       "category": "workflow"
     }
   ]

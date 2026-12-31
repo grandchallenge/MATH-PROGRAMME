@@ -1,0 +1,15 @@
+# EXT-015 / R3 follow-on UC274 — critical review of the size of the degree-two support failure
+
+**Disposition: accept the exact UC273 proof after zero corrections.** A distinct nonauthor Codex context checked commit `6b1dda3b25124a3355b053eb0380635926d26999`, blob `183b6f567f7e8a9f2ac3eb5b6bce822d31f5bd43`, its five pinned mathematical dependencies and the applicable source checks. Both contexts share a system and account. The review is mathematical criticism in that setting.
+
+| Inference | Review |
+| --- | --- |
+| Cofinality of rapid weights | The threshold comparison holds eventually because the cutoff tends to infinity for a positive weight. The sparse spikes are rapid at every fixed order and violate the requested threshold at their selected indices. Both cofinality inequalities hold. |
+| Actual liquid group and countable stages | UC022's all-seminorm patching and strict square-root bounds work at every countable ordinal in the new chain. The derived identifications of 084 and 094 use the original source and output. Injectivity of 067 gives zero source colimit, permitting nonzero groups at individual stages. |
+| Finite-support correction | Countable support gives a bounded reference array. A primitive would define a global product array with finitely many infinite columns, since a countable witness fits in one stage. Deleting those columns leaves only countably many hit rows and finitely many missed nonzero rows. The constructed edges all belong to the direct sum before taking classes. |
+| Sharp dimension | On uncountably many finite-test indices the independent indicators separate each finite nonzero linear combination from countably supported functions. The cardinal of the Roos cochains gives the matching upper bound. |
+| Foundation and scope | The product random algebra is bounding and has the countable chain condition. The site is reconstructed under the stated size convention. The countable-tower hypothesis of Bannister's Cohen-model theorem still requires a separate argument. |
+
+The threshold encoding genuinely sees more than any one selected integer entry. For example, use thresholds $g(k)=k$ and $h(k)=2k$ with agreement arranged at one chosen coordinate. The rapid weights then have ratio tending to zero in the strict chain order. A column of the form $u/\rho_h$ with $u\ne0$ detects a nonzero transition kernel. Thus reading that one entry does not by itself recover the actual group assigned to each weight. Substantive acceptance is confined to the original comparison under the stated dominating-number hypothesis.
+
+The same reviewer accepted the separate UC275 transfer corollary on exact UC082 and UC079. Every smooth image has zero coordinate projections. A bounded-stage image factors through a split finite prefix and is therefore detected by its finite projections. Observable evaluation factors through exact parameter-point sections. This gives the stated dimension lower bound for the intermediate quotient and the vanishing at physical evaluation.

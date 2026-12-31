@@ -6,10 +6,12 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from erdos_compendium import ACCEPTANCE, EDITORIAL, ROOT, build, load_admissions, load_batch_admissions, load_registry, manuscript
+from erdos_compendium import load_public_verification, pv_public_detail, pv_public_summary, pv_receipt_link
 from erdos_compendium_public_html_readback import protected_editorial_state, publication_state_matches
 
 REPO = "https://github.com/grandchallenge/MATH-PROGRAMME"
@@ -39,7 +41,70 @@ def current_source_digest(n: int, historic_sha: str) -> str:
     return historic_sha
 
 
+def post_baseline_admission_ids() -> set[int]:
+    """New protected editorial batches must not rewrite the historical cohort."""
+    ledger=json.loads(ACCEPTANCE.read_text(encoding="utf-8"))
+    return {
+        row["problem_id"] for batch in ledger.get("batches", [])
+        if not (batch["batch_id"].startswith("EC-BULK-")
+                or batch["batch_id"] == "EC-LEGACY-0007")
+        for row in batch["entries"]
+    }
+
+
+def historical_reviewed_count(current_total: int) -> int:
+    """Keep the original 651-admission cohort invariant as newer batches accrue.
+
+    Independent later editorial admissions must not silently rewrite the
+    pinned original EC-BULK/EC-LEGACY cohort's historical test expectations.
+    """
+    ledger=json.loads(ACCEPTANCE.read_text(encoding="utf-8"))
+    additional=sum(
+        len(batch["entries"])
+        for batch in ledger.get("batches", [])
+        if not (batch["batch_id"].startswith("EC-BULK-")
+                or batch["batch_id"] == "EC-LEGACY-0007")
+    )
+    return current_total-additional
+
+
 class EditorialGateTests(unittest.TestCase):
+    def test_0579_status_amendment_exact_and_fail_closed(self):
+        from erdos_compendium import STATUS_0579_AMENDMENT
+        doc = json.loads(STATUS_0579_AMENDMENT.read_text(encoding="utf-8"))
+        ledger = json.loads(ACCEPTANCE.read_text(encoding="utf-8"))
+        history = next(e for b in ledger["batches"] for e in b["entries"]
+                       if e["problem_id"] == 579)
+        self.assertEqual(history["source_sha256"], "568c99bcd9b7d26d9d0908da943556bae2b79e4fb69c48fffc5824a1b1f881c3")
+        accepted = load_batch_admissions(ACCEPTANCE)[579]
+        self.assertEqual(accepted["source_sha256"], "4d4e6de0acd63a2ef420729bd677fb66ce1256e9b45afcb33af4194b85a944e4")
+        self.assertEqual(accepted["status_amendment_id"], "EC-579-STATUS-20261203")
+        self.assertEqual(hashlib.sha256(manuscript(579).encode()).hexdigest(),
+                         accepted["source_sha256"])
+        self.assertNotIn("pending Compendium editorial admission", manuscript(579))
+        self.assertIn("internal exact-claim use only", manuscript(579))
+        self.assertIn("neither establishes the sharp value", manuscript(579))
+        self.assertIn("did not complete", manuscript(579))
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "bad.json"
+            for field, value in (("problem_id", 578), ("batch_id", "fake"),
+                                 ("previous_sha256", "0"*64), ("corrected_sha256", "1"*64),
+                                 ("source_check", "https://example.invalid")):
+                bad = json.loads(json.dumps(doc))
+                bad["entry"][field] = value
+                path.write_text(json.dumps(bad), encoding="utf-8")
+                with patch("erdos_compendium.STATUS_0579_AMENDMENT", path):
+                    with self.assertRaisesRegex(ValueError, "Invalid or stale #579"):
+                        load_batch_admissions(ACCEPTANCE)
+            with patch("erdos_compendium.manuscript", wraps=manuscript) as fn:
+                fn.side_effect = lambda n: "tampered" if n == 579 else manuscript(n)
+                with self.assertRaisesRegex(ValueError, "Invalid or stale #579"):
+                    load_batch_admissions(ACCEPTANCE)
+            with patch("erdos_compendium.STATUS_0579_AMENDMENT", Path(td) / "absent.json"):
+                self.assertEqual(load_batch_admissions(ACCEPTANCE)[579]["source_sha256"],
+                                 history["source_sha256"])
+
+
     def _build(self, admissions):
         with tempfile.TemporaryDirectory() as root:
             root = Path(root)
@@ -230,8 +295,8 @@ class EditorialGateTests(unittest.TestCase):
         self.assertEqual(len(expected_ids), 50)
         second_ids = {n for n in range(42, 246) if n not in (99, 101, 138, 241)}
         third_ids = {n for n in range(246, 447) if n != 390}
-        self.assertEqual(set(actual), expected_ids | second_ids | third_ids | set(range(670, 677)) | {656, 665, 669, 682, 684, 690, 692, 703, 704, 715, 721, 733, 735, 737, 744, 746, 752, 754, 757, 771, 717, 718, 722, 747, 748, 763, 776, 777, 678, 697, 720, 765, 772, 804, 809, 811, 828, 832, 834, 836, 780, 781, 794, 795, 797, 798, 799, 800, 801, 803, 806, 807, 808, 814, 816, 818, 823, 833, 841, 842, 843, 844, 845, 846, 847, 658, 659, 666, 677, 681, 686, 687, 688, 691, 693, 694, 695, 698, 699, 700, 701, 705, 706, 707, 709, 710, 711, 714, 716, 719, 723, 724, 726, 727, 729, 731, 734, 736, 738, 739, 740, 743, 751, 753, 755, 756, 758, 759, 760, 761, 762, 764, 766, 767, 768, 769, 773, 774, 778, 779, 782, 785, 787, 788, 790, 792, 802, 805, 810, 812, 813, 817, 819, 821, 824, 826, 827, 829, 830, 831, 837, 838, 840, 849, 850, 652, 653, 654, 655, 657, 660, 661, 662, 663, 664, 667, 668, 679, 680, 683, 685, 689, 696, 702, 708, 712, 713, 725, 728, 730, 732, 741, 742, 745, 749, 750, 770, 775, 783, 784, 786, 789, 791, 793, 796, 815, 820, 822, 825, 835, 839, 848, 851},
-                         "Only existing cohorts, seven R1 EC005 entries and three source-adjudicated R2 entries may be admitted")
+        self.assertEqual(set(actual) - post_baseline_admission_ids(), expected_ids | second_ids | third_ids | set(range(670, 677)) | {1} | {656, 665, 669, 682, 684, 690, 692, 703, 704, 715, 721, 733, 735, 737, 744, 746, 752, 754, 757, 771, 717, 718, 722, 747, 748, 763, 776, 777, 678, 697, 720, 765, 772, 804, 809, 811, 828, 832, 834, 836, 780, 781, 794, 795, 797, 798, 799, 800, 801, 803, 806, 807, 808, 814, 816, 818, 823, 833, 841, 842, 843, 844, 845, 846, 847, 658, 659, 666, 677, 681, 686, 687, 688, 691, 693, 694, 695, 698, 699, 700, 701, 705, 706, 707, 709, 710, 711, 714, 716, 719, 723, 724, 726, 727, 729, 731, 734, 736, 738, 739, 740, 743, 751, 753, 755, 756, 758, 759, 760, 761, 762, 764, 766, 767, 768, 769, 773, 774, 778, 779, 782, 785, 787, 788, 790, 792, 802, 805, 810, 812, 813, 817, 819, 821, 824, 826, 827, 829, 830, 831, 837, 838, 840, 849, 850, 652, 653, 654, 655, 657, 660, 661, 662, 663, 664, 667, 668, 679, 680, 683, 685, 689, 696, 702, 708, 712, 713, 725, 728, 730, 732, 741, 742, 745, 749, 750, 770, 775, 783, 784, 786, 789, 791, 793, 796, 815, 820, 822, 825, 835, 839, 848, 851},
+                         "Only original cohorts plus the exact hash-pinned #1 legacy promotion belong to the historical baseline")
         row = copy.deepcopy(actual[7])
         for k in ("legacy25_typography_id", "legacy25_authority", "legacy25_browser_receipt"):
             self.assertIn(k, row)
@@ -253,11 +318,15 @@ class EditorialGateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             root = Path(root)
             counts = build(output=root / "site", admissions_path=ACCEPTANCE)
-            self.assertEqual(counts["reviewed"], 650)
+            self.assertEqual(historical_reviewed_count(counts["reviewed"]), 651)
             self.assertEqual(counts["pending"], counts["editorial"] - counts["legacy"] - counts["reviewed"])
             accepted_page = (root / "site" / "problems" / "0007.md").read_text(encoding="utf-8")
             self.assertIn("Reviewed explanatory article", accepted_page)
             self.assertNotIn("UNACCEPTED DRAFT", accepted_page)
+            promoted_page = (root / "site" / "problems" / "0001.md").read_text(encoding="utf-8")
+            self.assertIn("Reviewed explanatory article — evidence qualified", promoted_page)
+            self.assertNotIn("Legacy authored exemplar", promoted_page)
+            self.assertIn("MATHCERT certification", promoted_page)
 
     def test_bulk_001_protected_admission_evidence_and_exact_source(self):
         """Full-batch admission must bind every manuscript and all shared receipts."""
@@ -266,7 +335,7 @@ class EditorialGateTests(unittest.TestCase):
         self.assertEqual(proposal["record_type"], "ERDOS_COMPENDIUM_BATCH_ADMISSION_PROPOSAL/1")
         self.assertEqual(proposal["cohort_id"], "EC-BULK-001")
         self.assertEqual(proposal["new_admission_count"], 49)
-        self.assertEqual(len(ledger["batches"]), 14)
+        self.assertEqual(sum(1 for b in ledger["batches"] if b["batch_id"].startswith("EC-BULK-") or b["batch_id"] == "EC-LEGACY-0007"), 14)
         batch = ledger["batches"][1]
         self.assertEqual(batch["batch_id"], "EC-BULK-001")
         self.assertEqual(batch["protected_admission"], REPO + "/pull/2608")
@@ -297,7 +366,7 @@ class EditorialGateTests(unittest.TestCase):
         self.assertEqual(proposal["source_article_count"], 200)
         self.assertEqual(proposal["new_admission_count"], 200)
         self.assertEqual(len(proposal["entries"]), 200)
-        self.assertEqual(len(ledger["batches"]), 14)
+        self.assertEqual(sum(1 for b in ledger["batches"] if b["batch_id"].startswith("EC-BULK-") or b["batch_id"] == "EC-LEGACY-0007"), 14)
         batch = next(b for b in ledger["batches"] if b["batch_id"] == "EC-BULK-002")
         self.assertEqual(batch["protected_admission"], proposal["protected_admission"])
         for key in ("critical_review", "mkdocs_run", "public_html_readback"):
@@ -358,7 +427,7 @@ class EditorialGateTests(unittest.TestCase):
             self.assertIn(row["source_check"],manuscript(row["problem_id"]))
         for k in ("critical_review","protected_admission","mkdocs_run","public_html_readback"):
             self.assertEqual(batch[k],proposal[k])
-        self.assertEqual(len(load_batch_admissions(ACCEPTANCE)),650)
+        self.assertEqual(historical_reviewed_count(len(load_batch_admissions(ACCEPTANCE))),651)
         # These historical research holds are still unproved; R10 later admitted
         # only explicitly source-contested explanatory articles for them.
         for n in (653,662,683,708,712,713,728):
@@ -395,7 +464,7 @@ class EditorialGateTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(manuscript(n).encode("utf-8")).hexdigest(),amended["source_sha256"])
             self.assertEqual(amended["status_amendment_id"],"EC005-R3-STATUS-20261015-A")
         registered=load_batch_admissions(ACCEPTANCE)
-        self.assertEqual(len(registered),650)
+        self.assertEqual(historical_reviewed_count(len(registered)),651)
         self.assertTrue(all(registered[n]["batch_id"]=="EC-BULK-005-R10-48" for n in held))
 
     def test_ec005_r3_status_amendment_exact_two_without_rewriting_history(self):
@@ -469,7 +538,8 @@ class EditorialGateTests(unittest.TestCase):
                       for batch in ledger["batches"] for e in batch["entries"]}
         # Admission cohorts run in parallel. Do not freeze the global
         # acceptance count at this R2 batch's historical base.
-        self.assertEqual(len(accepted), len(historical))
+        self.assertEqual(len(accepted), len(historical) + 1)
+        self.assertIn(1, accepted)  # Explicit reviewed legacy promotion, not a historical cohort rewrite
         self.assertGreaterEqual(len(accepted), 469)
         for row in doc["entries"]:
             n = row["problem_id"]
@@ -559,7 +629,7 @@ class EditorialGateTests(unittest.TestCase):
             self.assertNotIn("NOT ADMITTED",manuscript(n))
             self.assertEqual(len([line for line in manuscript(n).splitlines() if line.startswith("## ")]),6)
         admitted=load_batch_admissions(ACCEPTANCE)
-        self.assertEqual(len(admitted),650)
+        self.assertEqual(historical_reviewed_count(len(admitted)),651)
         self.assertTrue(all(admitted[n]["batch_id"]=="EC-BULK-005-R10-48" for n in held))
         self.assertTrue({804,809,811}.issubset(admitted))
 
@@ -608,7 +678,7 @@ class EditorialGateTests(unittest.TestCase):
             self.assertNotIn("UNACCEPTED",manuscript(n))
             self.assertEqual(len([line for line in manuscript(n).splitlines() if line.startswith("## ")]),6)
         accepted=load_batch_admissions(ACCEPTANCE)
-        self.assertEqual(len(accepted),650)
+        self.assertEqual(historical_reviewed_count(len(accepted)),651)
         self.assertTrue(set(ready).issubset(accepted))
         self.assertTrue(all(accepted[n]["batch_id"]=="EC-BULK-005-R10-48" for n in held))
 
@@ -644,7 +714,7 @@ class EditorialGateTests(unittest.TestCase):
             self.assertEqual(len([line for line in text.splitlines() if line.startswith("## ")]),6)
             self.assertNotIn("UNACCEPTED",text)
             self.assertIn("REVIEWED",text)
-        self.assertEqual(len(accepted),650)
+        self.assertEqual(historical_reviewed_count(len(accepted)),651)
         self.assertTrue(set(expected).issubset(accepted))
         self.assertTrue(all(accepted[n]["batch_id"]=="EC-BULK-005-R10-48" for n in review["hold_ids"]))
 
@@ -675,7 +745,7 @@ class EditorialGateTests(unittest.TestCase):
             self.assertEqual(len([x for x in text.splitlines() if x.startswith("## ")]),6)
             self.assertNotIn("UNACCEPTED",text)
             self.assertIn("editorially reviewed",text)
-        self.assertEqual(len(load_batch_admissions(ACCEPTANCE)),650)
+        self.assertEqual(historical_reviewed_count(len(load_batch_admissions(ACCEPTANCE))),651)
 
     def test_ec005_r8_twenty_exact_source_bound_editorial_admissions(self):
         """Atomic 20-article review retains source and primary-proof boundaries."""
@@ -705,7 +775,7 @@ class EditorialGateTests(unittest.TestCase):
             self.assertEqual(len([h for h in body.splitlines() if h.startswith("## ")]),6)
             self.assertNotIn("UNACCEPTED",body)
             self.assertIn("editorially reviewed",body)
-        self.assertEqual(len(load_batch_admissions(ACCEPTANCE)),650)
+        self.assertEqual(historical_reviewed_count(len(load_batch_admissions(ACCEPTANCE))),651)
 
     def test_v2_rejects_cross_version_duplicate_admission(self):
         sha = hashlib.sha256(manuscript(7).encode("utf-8")).hexdigest()
@@ -864,7 +934,7 @@ class EditorialGateTests(unittest.TestCase):
         self.assertEqual(len(owners), 1221)
         admitted = load_batch_admissions(ACCEPTANCE)
         self.assertFalse(set(admitted) - universe)
-        self.assertFalse(set(admitted) & {1, 2, 3})
+        self.assertEqual(set(admitted) & {1, 2, 3}, {1, 2})  # #3 remains an unadmitted legacy exemplar
 
     def test_render_amendments_are_exact_and_historical_sources_preserved(self):
         """Typographical corrections cannot rewrite historical admission evidence."""
@@ -878,7 +948,7 @@ class EditorialGateTests(unittest.TestCase):
         amended = load_batch_admissions(ACCEPTANCE)
         expected = {301, 311, 326, 346, 400}
         self.assertEqual({r["problem_id"] for r in doc["entries"]}, expected)
-        self.assertEqual(len(amended), 650)
+        self.assertEqual(historical_reviewed_count(len(amended)), 651)
         for row in doc["entries"]:
             n = row["problem_id"]
             old, batch = history[n]
@@ -1314,6 +1384,57 @@ class EditorialGateTests(unittest.TestCase):
             self._build([self._admission(7, sha)] * 2)
         with self.assertRaisesRegex(ValueError, "legacy"):
             self._build([self._admission(1, "a"*64)])
+
+class PublicStatusTests(unittest.TestCase):
+    def setUp(self):
+        _, self.rows = load_registry()
+        self.records = load_public_verification(ROOT, self.rows)
+
+    def test_full_population_and_pilots(self):
+        self.assertEqual(set(self.records), set(range(1, 1222)))
+        self.assertEqual(sum(bool(r["pilot"]) for r in self.records.values()), 5)
+        self.assertIn("verified without certification", pv_public_summary(self.records[248]))
+        self.assertIn("omega\\<=Omega", pv_public_detail(self.records[248]))
+        self.assertIn("not submitted", pv_public_detail(self.records[248]))
+        self.assertIn("does not settle the original question", pv_public_detail(self.records[561]))
+
+    def test_duplicate_or_wrong_source(self):
+        bad = self.rows[:-1] + [self.rows[0]]
+        with self.assertRaises(ValueError):
+            load_public_verification(ROOT, bad)
+        bad = list(self.rows)
+        bad[0] = dict(bad[0], issue_body_sha256="wrong")
+        with self.assertRaises(ValueError):
+            load_public_verification(ROOT, bad)
+
+    def test_absent_receipt(self):
+        real = Path.is_file
+        with patch.object(Path, "is_file", lambda p: False if "BINARY_BLOCK_LEMMA_001.md" in str(p) else real(p)):
+            with self.assertRaisesRegex(ValueError, "absent receipt"):
+                load_public_verification(ROOT, self.rows)
+
+    def test_pointer_boundary(self):
+        self.assertEqual(pv_receipt_link("javascript:alert(1)", "bad"), "")
+        self.assertEqual(pv_receipt_link("governance/../secrets", "bad"), "")
+        self.assertEqual(pv_receipt_link("https://github.com/other/repo/issues/1", "bad"), "")
+
+    def test_every_generated_page_and_range_link(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            counts = build(output=out)
+            self.assertEqual(counts["problems"], 1221)
+            pages = list((out / "problems").glob("*.md"))
+            self.assertEqual(len(pages), 1221)
+            for n in range(1, 1222):
+                p = out / "problems" / f"{n:04d}.md"
+                content = p.read_text()
+                self.assertEqual(content.count("## Recorded proof-verification evidence"), 1)
+                self.assertIn("MATHCERT:", content)
+                self.assertIn("A checked auxiliary statement does not settle", content)
+                first = ((n - 1) // 100) * 100 + 1
+                table = (out / "catalogue" / f"{first:04d}-{first+99:04d}.md").read_text()
+                self.assertEqual(table.count(f"](../problems/{n:04d}.md)"), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

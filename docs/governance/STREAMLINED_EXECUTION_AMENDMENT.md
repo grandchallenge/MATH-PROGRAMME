@@ -54,7 +54,7 @@ Pull-request CI must be impact-routed.
 - A substantive shard runs only when its governed inputs or validator dependencies changed.
 - Lean replays, external repository replays, full-estate conformance, publication builds, and other expensive checks do not run on unrelated changes.
 - A required status context for an unaffected expensive lane may complete by a cheap content-identity/impact determination that records `UNCHANGED_ATTESTATION_REUSED` or equivalent.
-- Full sentinel/replay runs belong on relevant material changes, explicit dispatch, or low-frequency scheduled assurance, not on every tiny PR.
+- Scientific replays require relevant material changes or an explicit dispatch. A clock tick alone is not a scientific replay authorization; daily policy assurance validates the campaign registry without executing the registered scientific commands.
 - Unknown impact fails closed into the smallest defensible affected set; it does not automatically imply a full-estate replay unless the classifier itself or its dependency map is affected.
 
 The following execution rules are now part of that proportionality principle:
@@ -64,8 +64,31 @@ The following execution rules are now part of that proportionality principle:
 3. **Do not duplicate owned suites.** A repository-wide regression lane is complementary residual coverage. Tests already owned by a dedicated shard should be excluded from repository regression and exercised through that shard instead. A full sentinel composes the dedicated shards; it does not prove more by executing the same expensive suite twice.
 4. **Separate cheap validation from scientific replay.** When a test family contains substantial symbolic reconstruction, bounded search, exact linear algebra, external replay, or independent producer/verifier recomputation, the cheap structural checks and the expensive computational closure should be routed separately by material dependency.
 5. **Preserve independence where it matters.** Performance optimization must not share producer state with an independent verifier merely to save time. Prefer dependency routing or protected evidence identity over weakening a substantive independence property.
-6. **Keep deliberate sentinels.** Material-input routing is not permanent exemption. Scheduled or explicitly dispatched full sentinels continue to exercise the complete expensive closure so that dependency maps and replay paths themselves remain tested.
+6. **Keep deliberate audits.** Material-input routing is not permanent exemption. The explicitly dispatched full policy audit retains the complete expensive closure. Scheduled policy and formal assurance validate their registries without launching dormant mathematical computations. Explicitly dispatched full formal or CMDG audits retain actual replay.
 7. **Fail closed on ambiguous computational dependencies.** A changed helper or source that cannot safely be assigned to a narrow computational stage must invalidate the conservative downstream replay set.
+
+### Formal runtime separation
+
+Ordinary policy-control files are not formal proof inputs. The hosted formal
+executor records the exact checked-out candidate SHA, removes only the ten
+enumerated policy-only files and root Git history from its ephemeral checkout,
+and preserves all formal sources, validators, toolchains, nested dependency
+repositories and external authority pins. The formal result includes its exact
+runtime projection receipt only after the lane succeeds and the exclusion is
+rechecked. This is an operational input boundary, not a security sandbox for
+arbitrary hostile programs. A dynamically assembled relative policy script
+invocation cannot execute in that runtime; a root Git history lookup cannot
+recover it. The policy contract validators remain required in ordinary CI.
+
+Changes to the shared formal runtime, its projection, the formal registry,
+toolchain or unproved control dependencies still require conservative affected
+formal replay. Only the exact enumerated omitted policy files may use this
+exclusion; unknown or mixed formal inputs remain governed by their actual
+material lanes and unknown formal paths fail closed. Clock-triggered formal
+and CMDG assurance validates the registry without creating Lean jobs; manual
+full audits and actual material proof changes retain their complete closure.
+This supersedes the former unconditional six-hour and daily scientific
+sentinels at the Human Steward's direction of 2026-12-04.
 
 ### Odd Zeta operating precedent
 
@@ -75,12 +98,12 @@ The OZ lane contains ordinary fast tests and a measured set of expensive modules
 
 Accordingly:
 
-- the fast OZ suite runs whenever the OZ lane owns the transition;
+- the OZ lane is absent unless a transition changes its owned inputs or an explicit full audit is dispatched; generic control-plane or unknown-path fallback does not by itself authorize OZ computation;
 - expensive OZ modules run only when their material computational dependency closure changes;
 - cumulative stage dependencies propagate downstream conservatively;
 - Odd Zeta campaign-source changes enter the replay router through the campaign lane rather than escaping under a different top-level classifier label;
 - shared computational helpers fail closed to the applicable downstream closure;
-- scheduled/manual sentinels execute the complete expensive replay set;
+- only explicitly dispatched full policy audits execute the complete expensive replay set; the daily scheduled assurance excludes the OZ lane and validates campaign registry coverage without running its scientific commands;
 - no producer/verifier mathematical state is shared and no cached mathematical conclusion substitutes for required replay.
 
 The admitted implementation reduced an unaffected OZ transition from roughly 1024 seconds to 22.161 seconds while still running 24 fast OZ modules and explicitly recording all 12 expensive modules as materially unchanged. This timing is evidence about CI proportionality only; it does not alter the mathematical status of any OZ result.

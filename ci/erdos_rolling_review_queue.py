@@ -95,10 +95,13 @@ def review_already_recorded(ident: int) -> str | None:
     return dispositions[0] if dispositions else None
 
 
-def verified_source_issue(task: dict) -> dict:
+def verified_source_issue(task: dict, *, allow_completed: bool = False) -> dict:
     obj = issue(task["issue"])
     labels = {l["name"] for l in obj.get("labels", [])}
-    if obj.get("state") != "open" or obj.get("pull_request"):
+    if (obj.get("pull_request") or
+            (obj.get("state") != "open" and not
+             (allow_completed and obj.get("state") == "closed"
+              and obj.get("state_reason") == "completed"))):
         raise ValueError("review docket is not an open issue")
     if not obj.get("title", "").startswith(f"ERDOS {task['problem']} "):
         raise ValueError("review docket title identity drift")
@@ -196,8 +199,11 @@ def issue_fields(ident: int) -> dict:
 
 def apply_one(task: dict, fields: dict, dry_run: bool) -> dict:
     ident = task["issue"]
-    obj = verified_source_issue(task)
+    obj = verified_source_issue(task, allow_completed=True)
     disposition = review_already_recorded(ident)
+    if obj.get("state") == "closed":
+        if disposition is None or any(l["name"] == "gcl-state:available" for l in obj["labels"]):
+            raise ValueError(f"#{ident}: completed review lacks consistent return custody")
     if disposition is not None:
         return {"issue": ident, "state": "REVIEW_ALREADY_RECORDED",
                 "disposition": disposition}

@@ -30,6 +30,39 @@ def project():
     }
 
 class Contract(unittest.TestCase):
+    def test_exact_bsd_source_review_route(self):
+        repo = "grandchallenge/MATH-PROGRAMME"
+        title = "BSD-53A1-SOURCE-REVIEW-001 — independently check the finite Kato witness normalization"
+        labels = ["gcl-job", DIRECT, "gcl-role:source-audit", "gcl-collab:cooperative"]
+        self.assertEqual(classify(make_item(4151, repo, title, labels, "Mathematics")),
+                         ("Mathematics", "direct_editorial"))
+        for number, subject, route in (
+            (4152, title, labels), (4151, title + " altered", labels),
+            (4151, "Ordinary editorial assignment", labels),
+            (4151, title, labels[:-1]),
+            (4151, title, labels + ["gcl-role:verify"]),
+            (4151, title, labels + ["gcl-collab:independent"]),
+            (4151, title, [x for x in labels if x != DIRECT]),
+            (4152, "Unknown source audit", labels),
+        ):
+            with self.subTest(number=number, subject=subject, route=route), self.assertRaises(ValueError):
+                classify(make_item(number, repo, subject, route, "Mathematics"))
+
+    def test_available_view_is_issue_label_not_project_status(self):
+        from gcl_queue_class_cutover import AVAILABLE_FILTER
+        self.assertEqual(AVAILABLE_FILTER, "is:open label:gcl-state:available")
+        self.assertEqual(project()["views"]["nodes"][0]["filter"], AVAILABLE_FILTER)
+        contract = (Path(__file__).resolve().parents[1] /
+                    "docs/operations/GCL_QUEUE_PICKUP_SEMANTICS.md").read_text()
+        agents = (Path(__file__).resolve().parents[1] / "AGENTS.md").read_text()
+        for text in (contract, agents):
+            self.assertIn("is:open label:gcl-state:available", text)
+            self.assertIn("Status", text)
+            self.assertIn("unset", text.lower())
+        # No Project Status = AVAILABLE query is part of the governed contract.
+        self.assertNotIn("Status:AVAILABLE", AVAILABLE_FILTER)
+        self.assertNotIn("Status=AVAILABLE", AVAILABLE_FILTER)
+
     def test_exact_closed_documentary_is_editorial_without_forged_pickup(self):
         title="Seven-documentary GitHub math rendering parity"
         good=make_item(2757,"grandchallenge/MATH-PROGRAMME",title,
@@ -207,6 +240,24 @@ class Contract(unittest.TestCase):
         self.assertIn("#9001",str(exc.exception))
         self.assertIn("#9002",str(exc.exception))
 
+    def test_ordinary_project_issues_do_not_block_worker_reconciliation(self):
+        ordinary=make_item(3393,"grandchallenge/MATH-PROGRAMME","Operations",[],None)
+        job=make_item(42,"grandchallenge/MATHSOLVE","Worker",["gcl-job"],None)
+        changes,summary=prepare(project(),[ordinary,job])
+        self.assertEqual(summary["items"],2)
+        self.assertEqual(summary["non_worker_items"],1)
+        self.assertEqual(summary["classes_expected"],{"Mathematics":1})
+        self.assertEqual([x["issue"] for x in changes],[42])
+        for bad in (
+            make_item(3393,"grandchallenge/MATH-PROGRAMME","Operations",["gcl-state:available"],None),
+            make_item(3393,"grandchallenge/MATH-PROGRAMME","Operations",[],"Mathematics"),
+        ):
+            with self.assertRaisesRegex(ValueError,"ambiguous class"):
+                prepare(project(),[bad,job])
+        ordinary["content"]["labels"]["totalCount"]=1
+        with self.assertRaisesRegex(ValueError,"ambiguous class"):
+            prepare(project(),[ordinary,job])
+
     def test_blocker_text_is_published_without_success(self):
         receipt={"record_type":"GCL_QUEUE_CLASS_CUTOVER_RECEIPT",
                  "applied":False,"dry_run":False,
@@ -300,6 +351,43 @@ class Contract(unittest.TestCase):
             candidate={**good,**defect}
             self.assertIn("BLOCKED / UNVERIFIED",receipt_message(candidate,**args))
         self.assertIn("BLOCKED / UNVERIFIED",receipt_message(None,**args))
+
+
+    def test_erdos_pv_proof_verification_is_mathematics_direct_pickup(self):
+        cases=[
+            (3201, "ERDOS-PROOF-VERIFICATION-001 — end-to-end independent proof-verification coverage"),
+            (3204, "ERDOS-PV-0248-S01 — Tao–Teräväinen Omega-to-omega bridge and external Lean kernel replay"),
+            (3212, "ERDOS-PV-COVERAGE-0001-0100-A — source and scope reconciliation (100 problems)"),
+            (3263, "ERDOS-PV-COVERAGE-1201-1221-D — documentary/protected admission and bounded closure (21)"),
+            (3264, "ERDOS-PV-COVERAGE-GATE-001 — exhaustive 1,221-item validator and closed-world status gate"),
+            (3208, "ERDOS-PV-GLOBAL-TRIAGE-001 — exhaustive catalogue source-audit to proof-verification reconciliation"),
+        ]
+        labels=["gcl-job",DIRECT,"gcl-role:verify",
+                "gcl-collab:cooperative","gcl-state:available"]
+        for n,title in cases:
+            with self.subTest(n=n):
+                good=make_item(n,"grandchallenge/MATH-PROGRAMME",title,labels,"Editorial")
+                self.assertEqual(classify(good),("Mathematics","direct_editorial"))
+                changes,summary=prepare(project(),[good])
+                self.assertEqual(len(changes),1)
+                self.assertEqual(changes[0]["class"],"Mathematics")
+                self.assertEqual(summary["classes_expected"],{"Mathematics":1})
+                good["fieldValueByName"]={"name":"Mathematics"}
+                self.assertEqual(prepare(project(),[good])[0],[])
+
+    def test_erdos_pv_invalid_route_is_not_editorial_fallback(self):
+        title="ERDOS-PV-COVERAGE-0001-0100-B — independent proof and bounded-lemma verification (100)"
+        labels=["gcl-job",DIRECT,"gcl-role:verify","gcl-collab:cooperative"]
+        for drop in ("gcl-role:verify","gcl-collab:cooperative",DIRECT):
+            with self.subTest(drop=drop):
+                incomplete=[x for x in labels if x!=drop]
+                case=make_item(3225,"grandchallenge/MATH-PROGRAMME",title,incomplete,"Mathematics")
+                with self.assertRaises(ValueError):
+                    classify(case)
+        malformed=make_item(3225,"grandchallenge/MATH-PROGRAMME",
+                            "ERDOS-PV-COVERAGE-0001-0100-B",labels,"Mathematics")
+        with self.assertRaisesRegex(ValueError,"invalid Erdős proof-verification route"):
+            classify(malformed)
 
 
 if __name__=="__main__":

@@ -1,0 +1,1119 @@
+{
+  "challenge": {
+    "bytes": 962,
+    "canonical_olean_sha256": "dce2b25a6dd306404cda00de776fcfd00f1c67e80c3d54f03fa3fd89bca27a49",
+    "dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "direct_imports": [
+      "Mathlib"
+    ],
+    "lines": 26,
+    "module": "ExternalVerification.FC1041HausdorffCounterexample.Challenge",
+    "path": "verification/FC1041HausdorffCounterexample/verification/ExternalVerification/FC1041HausdorffCounterexample/Challenge.lean",
+    "sha256": "7109ed58d354aa2218f506550e30739945c67f56161e36fd3a4a9a83a11ad3fc",
+    "transitive_source_count": 2,
+    "trust_level": "high",
+    "untrusted_sources": []
+  },
+  "checked_at": "2026-10-07T19:35:20Z",
+  "classification": {
+    "arxiv": [
+      {
+        "code": "math.CV",
+        "name": "Complex Variables"
+      }
+    ],
+    "msc2020": [
+      {
+        "code": "30C10",
+        "name": "Polynomials and rational functions of one complex variable"
+      }
+    ]
+  },
+  "comparator": {
+    "challenge_module": "ExternalVerification.FC1041HausdorffCounterexample.Challenge",
+    "definition_names": [],
+    "path": "verification/FC1041HausdorffCounterexample/verification/ExternalVerification/FC1041HausdorffCounterexample/comparator.json",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "8e965ffc5aeb784e97bfd782881d27661d858ba49492060b6c543d7b709e81f0",
+    "solution_module": "ErdosProblems.Erdos1041.Counterexample.HausdorffLength",
+    "theorem_names": [
+      "Erdos1041.Counterexample.erdos1041_hausdorff_answer_false"
+    ]
+  },
+  "comparator_commit": "575674928e239f5bc452aab72d1dd7b0f1326494",
+  "comparator_log_tail": "6:4: This simp argument is unused:\n  Complex.re_ofNat\n\nHint: Omit it from the simp argument list.\n  simp only [qq0_Q, qq1_Q, qq2_Q, qq3_Q, qq4_Q, qq5_Q, qq6_Q, qq7_Q, Complex.normSq_apply,\n  \u0332  \u0332 \u0332 \u0332Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.mul_im,\n  \u0332  \u0332 \u0332 \u0332Complex.neg_re, Complex.neg_im, Complex.ratCast_re, Complex.ratCast_im, Complex.I_re,\n  \u0332  \u0332 \u0332 \u0332Complex.I_im, C\u0335o\u0335m\u0335p\u0335l\u0335e\u0335x\u0335.\u0335r\u0335e\u0335_\u0335o\u0335f\u0335N\u0335a\u0335t\u0335,\u0335 \u0335Complex.im_ofNat]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceCritical.lean:3086:22: This simp argument is unused:\n  Complex.im_ofNat\n\nHint: Omit it from the simp argument list.\n  simp only [qq0_Q, qq1_Q, qq2_Q, qq3_Q, qq4_Q, qq5_Q, qq6_Q, qq7_Q, Complex.normSq_apply,\n  \u0332  \u0332 \u0332 \u0332Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.mul_im,\n  \u0332  \u0332 \u0332 \u0332Complex.neg_re, Complex.neg_im, Complex.ratCast_re, Complex.ratCast_im, Complex.I_re,\n  \u0332  \u0332 \u0332 \u0332Complex.I_im, C\u0335o\u0335m\u0335p\u0335l\u0335e\u0335x\u0335.\u0335r\u0335e\u0335_\u0335o\u0335f\u0335N\u0335a\u0335t\u0335,\u0335 \u0335C\u0335o\u0335m\u0335p\u0335l\u0335e\u0335x\u0335.\u0335i\u0335m\u0335_\u0335o\u0335f\u0335N\u0335a\u0335t\u0335]\u0335C\u0332o\u0332m\u0332p\u0332l\u0332e\u0332x\u0332.\u0332r\u0332e\u0332_\u0332o\u0332f\u0332N\u0332a\u0332t\u0332]\u0332\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceCritical.lean:3754:13: This simp argument is unused:\n  qq0_Q\n\nHint: Omit it from the simp argument list.\n  simp only [qq0\u0335_\u0335Q\u0335,\u0335 \u0335q\u0335q\u03351_Q, qq2_Q, qq3_Q, qq4_Q, qq5_Q, qq6_Q, qq7_Q,\n  \u0335  \u0335 \u0335 \u0335Complex.normSq_apply, Complex.add_re,\n  \u0332  \u0332 \u0332 \u0332Complex.add_im, Complex.sub_re, Complex.sub_im,\n  \u0335  \u0335 \u0335 \u0335Complex.mul_re, Complex.mul_im, Complex.neg_re,\n  \u0332  \u0332 \u0332 \u0332Complex.neg_im,\n  \u0335  \u0335 \u0335 \u0335Complex.ratCast_re, Complex.ratCast_im, Complex.I_re, Complex.I_im,\n      Complex.re_ofNat, Complex.im_ofNat]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceCritical.lean:3754:20: This simp argument is unused:\n  qq1_Q\n\nHint: Omit it from the simp argument list.\n  simp only [qq0_Q, qq1\u0335_\u0335Q\u0335,\u0335 \u0335q\u0335q\u03352_Q, qq3_Q, qq4_Q, qq5_Q, qq6_Q, qq7_Q,\n  \u0335  \u0335 \u0335 \u0335Complex.normSq_apply, Complex.add_re,\n  \u0332  \u0332 \u0332 \u0332Complex.add_im, Complex.sub_re, Complex.sub_im,\n  \u0335  \u0335 \u0335 \u0335Complex.mul_re, Complex.mul_im, Complex.neg_re,\n  \u0332  \u0332 \u0332 \u0332Complex.neg_im,\n  \u0335  \u0335 \u0335 \u0335Complex.ratCast_re, Complex.ratCast_im, Complex.I_re, Complex.I_im,\n      Complex.re_ofNat, Complex.im_ofNat]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceCritical.lean:3755:58: This simp argument is unused:\n  Complex.sub_re\n\nHint: Omit it from the simp argument list.\n  simp only [qq0_Q, qq1_Q, qq2_Q, qq3_Q, qq4_Q, qq5_Q, qq6_Q, qq7_Q,\n  \u0335  \u0335 \u0335 \u0335Complex.normSq_apply,\n  \u0332  \u0332 \u0332 \u0332Complex.add_re, Complex.add_im, Complex.sub_r\u0335e\u0335,\u0335 \u0335C\u0335o\u0335m\u0335p\u0335l\u0335e\u0335x\u0335.\u0335s\u0335u\u0335b\u0335_\u0335im,\n  \u0335  \u0335 \u0335 \u0335Complex.mul_re, Complex.mul_im, Complex.neg_re,\n  \u0332  \u0332 \u0332 \u0332Complex.neg_im,\n  \u0335  \u0335 \u0335 \u0335Complex.ratCast_re, Complex.ratCast_im, Complex.I_re, Complex.I_im,\n      Complex.re_ofNat, Complex.im_ofNat]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceCritical.lean:3755:74: This simp argument is unused:\n  Complex.sub_im\n\nHint: Omit it from the simp argument list.\n  simp only [qq0_Q, qq1_Q, qq2_Q, qq3_Q, qq4_Q, qq5_Q, qq6_Q, qq7_Q,\n  \u0335  \u0335 \u0335 \u0335Complex.normSq_apply,\n  \u0332  \u0332 \u0332 \u0332Complex.add_re, Complex.add_im, Complex.sub_re, Complex.s\u0335u\u0335b\u0335_\u0335i\u0335m,\u0335\n  \u0335 \u0335 \u0335 \u0335 \u0335C\u0335o\u0335m\u0335p\u0335l\u0335e\u0335x\u0335.\u0335m\u0335ul_re, Complex.mul_im, Complex.neg_re,\n  \u0332  \u0332 \u0332 \u0332Complex.neg_im,\n  \u0335  \u0335 \u0335 \u0335Complex.ratCast_re, Complex.ratCast_im, Complex.I_re, Complex.I_im,\n      Complex.re_ofNat, Complex.im_ofNat]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceCritical.lean:3756:36: This simp argument is unused:\n  Complex.neg_re\n\nHint: Omit it from the simp argument list.\n  simp only [qq0_Q, qq1_Q, qq2_Q, qq3_Q, qq4_Q, qq5_Q, qq6_Q, qq7_Q,\n  \u0335  \u0335 \u0335 \u0335Complex.normSq_apply,\n  \u0332  \u0332 \u0332 \u0332Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im,\n  \u0335  \u0335 \u0335 \u0335Complex.mul_re, Complex.mul_im,\n  \u0332 C\u0335o\u0335m\u0335p\u0335l\u0335e\u0335x\u0335.\u0335n\u0335e\u0335g\u0335_\u0335r\u0335e\u0335,\u0335  \u0332 \u0332Complex.neg_im,\n  \u0335  \u0335 \u0335 \u0335Complex.ratCast_re, Complex.ratCast_im, Complex.I_re, Complex.I_im,\n      Complex.re_ofNat, Complex.im_ofNat]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceCritical.lean:3756:52: This simp argument is unused:\n  Complex.neg_im\n\nHint: Omit it from the simp argument list.\n  simp only [qq0_Q, qq1_Q, qq2_Q, qq3_Q, qq4_Q, qq5_Q, qq6_Q, qq7_Q,\n  \u0335  \u0335 \u0335 \u0335Complex.normSq_apply,\n  \u0332  \u0332 \u0332 \u0332Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im,\n  \u0335  \u0335 \u0335 \u0335Complex.mul_re, Complex.mul_im,\n  \u0332 C\u0335o\u0335m\u0335p\u0335l\u0335e\u0335x\u0335.\u0335n\u0335e\u0335g\u0335_\u0335r\u0335e\u0335,\u0335  \u0332 \u0332Complex.neg_i\u0335m\u0335r\u0332e\u0332,\n  \u0335  \u0335 \u0335 \u0335Complex.ratCast_re, Complex.ratCast_im, Complex.I_re, Complex.I_im,\n      Complex.re_ofNat, Complex.im_ofNat]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceCritical.lean:4086:5: unused variable `hD`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceCritical.lean:4208:65: unused variable `he`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n\u26a0 [8254/8259] Built ErdosProblems.Erdos1041.Counterexample.BarrierGraphs (207s)\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/BarrierGraphs.lean:139:22: This simp argument is unused:\n  min_def\n\nHint: Omit it from the simp argument list.\n  simp only [max_def,\u0335 \u0335m\u0335i\u0335n\u0335_\u0335d\u0335e\u0335f\u0335]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/BarrierGraphs.lean:145:22: This simp argument is unused:\n  min_def\n\nHint: Omit it from the simp argument list.\n  simp only [max_def,\u0335 \u0335m\u0335i\u0335n\u0335_\u0335d\u0335e\u0335f\u0335]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/BarrierGraphs.lean:151:22: This simp argument is unused:\n  min_def\n\nHint: Omit it from the simp argument list.\n  simp only [max_def,\u0335 \u0335m\u0335i\u0335n\u0335_\u0335d\u0335e\u0335f\u0335]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/BarrierGraphs.lean:157:22: This simp argument is unused:\n  min_def\n\nHint: Omit it from the simp argument list.\n  simp only [max_def,\u0335 \u0335m\u0335i\u0335n\u0335_\u0335d\u0335e\u0335f\u0335]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/BarrierGraphs.lean:163:22: This simp argument is unused:\n  min_def\n\nHint: Omit it from the simp argument list.\n  simp only [max_def,\u0335 \u0335m\u0335i\u0335n\u0335_\u0335d\u0335e\u0335f\u0335]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n\u26a0 [8255/8259] Built ErdosProblems.Erdos1041.Counterexample.BarrierSigns (13s)\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/BarrierSigns.lean:86:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n\u26a0 [8256/8259] Built ErdosProblems.Erdos1041.Counterexample.InstanceBarriers (4.9s)\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceBarriers.lean:40:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n\u26a0 [8257/8259] Built ErdosProblems.Erdos1041.Counterexample.InstanceConnectivity (231s)\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceConnectivity.lean:58:59: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceConnectivity.lean:68:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceConnectivity.lean:182:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceConnectivity.lean:186:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceConnectivity.lean:193:18: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceConnectivity.lean:226:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceConnectivity.lean:272:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceConnectivity.lean:318:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceConnectivity.lean:364:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceConnectivity.lean:393:33: 'ring' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceConnectivity.lean:394:33: 'ring' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceConnectivity.lean:393:33: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceConnectivity.lean:394:33: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceConnectivity.lean:759:2: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/InstanceConnectivity.lean:1085:46: unused variable `hr`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n\u26a0 [8258/8259] Built ErdosProblems.Erdos1041.Counterexample.Assembly (5.8s)\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:78:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:78:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:78:15: 'push_cast' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:86:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:86:29: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:86:19: 'push_cast' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:113:28: unused variable `hp`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:113:59: unused variable `hz`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:114:23: unused variable `hw\u2081`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:115:11: unused variable `hw\u2082`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:115:57: unused variable `hne`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:116:11: unused variable `hr\u2081`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:116:31: unused variable `hr\u2082`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:119:37: unused variable `hcc`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:120:11: unused variable `hcrit`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:121:11: unused variable `hv`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:122:23: unused variable `hne`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:123:11: unused variable `hb\u2081`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:124:11: unused variable `hb\u2082`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:125:11: unused variable `hr\u2081`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:125:31: unused variable `hr\u2082`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:126:11: unused variable `hzeros`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:127:11: unused variable `huniq`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:129:11: unused variable `hsimple`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:130:22: unused variable `haHat`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:130:49: unused variable `hh`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:131:11: unused variable `hdisk`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:132:19: unused variable `h\u03b4`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:132:46: unused variable `h\u03b4pos`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:133:11: unused variable `h\u03b4small`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:134:23: unused variable `hcont`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:135:11: unused variable `h\u03b30`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:135:28: unused variable `h\u03b31`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:136:11: unused variable `h\u03b3mem`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:172:24: unused variable `hzs`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:173:11: unused variable `hcrit`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:174:11: unused variable `hr\u2083`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:174:31: unused variable `hr\u2086`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:175:11: unused variable `hnear\u2083`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:176:11: unused variable `hnear\u2086`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: lean/ErdosProblems/Erdos1041/Counterexample/Assembly.lean:180:11: unused variable `hnear`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n\u2139 [8259/8259] Built ErdosProblems.Erdos1041.Counterexample.HausdorffLength (14s)\ninfo: lean/ErdosProblems/Erdos1041/Counterexample/HausdorffLength.lean:458:0: 'Erdos1041.Counterexample.erdos1041_counterexample_hausdorff' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: lean/ErdosProblems/Erdos1041/Counterexample/HausdorffLength.lean:459:0: 'Erdos1041.Counterexample.erdos1041_hausdorff_negation' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: lean/ErdosProblems/Erdos1041/Counterexample/HausdorffLength.lean:460:0: 'Erdos1041.Counterexample.erdos1041_hausdorff_answer_false' depends on axioms: [propext, Classical.choice, Quot.sound]\nBuild completed successfully (8259 jobs).\nExporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos1041.Counterexample.erdos1041_hausdorff_answer_false, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from ErdosProblems.Erdos1041.Counterexample.HausdorffLength\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+  "errors": [],
+  "existing_id": null,
+  "formalization": {
+    "automation_method_count": 1,
+    "path": "verification/FC1041HausdorffCounterexample/verification/ExternalVerification/FC1041HausdorffCounterexample/formalization.yaml",
+    "project_name": "Exact Formal Conjectures Erd\u0151s1041 Hausdorff counterexample assurance",
+    "review_status": "self-assessed",
+    "sha256": "815779fc56f346297cb2354f1f377c2efe1bc77dfb20a979dac3b14164120a4f",
+    "source_count": 2
+  },
+  "lake_manifest": {
+    "path": "verification/FC1041HausdorffCounterexample/lake-manifest.json",
+    "sha256": "ce8af3495139dac717402363eea258de3aa128cf01384511f97107320dc0f90c"
+  },
+  "lakefile": {
+    "format": "toml",
+    "path": "verification/FC1041HausdorffCounterexample/lakefile.toml",
+    "sha256": "908500f31b84972a088465dbefa35b748beeaaf1fdca47872f0abe8b7fdd5d73"
+  },
+  "landrun_commit": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+  "lean4export_commit": "6f4e21dd70c3c11d7fbd07d39e3192792c657448",
+  "lean_toolchain": "leanprover/lean4:v4.29.1",
+  "lean_toolchain_path": "verification/FC1041HausdorffCounterexample/lean-toolchain",
+  "license": {
+    "declared_identifier": "Apache-2.0",
+    "detected_identifier": "Apache-2.0",
+    "path": "LICENSE",
+    "sha256": "5f73f0aafc768cc7c7f5da786dc7614296ee891a456faf175ab07456d3c35046"
+  },
+  "mathlib_cache": {
+    "available": true,
+    "required": true
+  },
+  "mathlib_toolchain": [
+    {
+      "revision": "5e932f97dd25535344f80f9dd8da3aab83df0fe6",
+      "toolchain": "leanprover/lean4:v4.29.1"
+    }
+  ],
+  "nanoda_commit": "68d5ca9db226849b41a6fff59d796ff19d0a8840",
+  "orcid_validation": {
+    "checked_at": "2026-10-07T19:19:09Z",
+    "records": [],
+    "registry": "https://orcid.org",
+    "schema_version": 1
+  },
+  "phase": "verification",
+  "project_dependencies": [
+    {
+      "name": "mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "revision": "5e932f97dd25535344f80f9dd8da3aab83df0fe6",
+      "url": "https://github.com/leanprover-community/mathlib4"
+    },
+    {
+      "name": "plausible",
+      "repository": "leanprover-community/plausible",
+      "revision": "83e90935a17ca19ebe4b7893c7f7066e266f50d3",
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "LeanSearchClient",
+      "repository": "leanprover-community/LeanSearchClient",
+      "revision": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "importGraph",
+      "repository": "leanprover-community/import-graph",
+      "revision": "48d5698bc464786347c1b0d859b18f938420f060",
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "proofwidgets",
+      "repository": "leanprover-community/ProofWidgets4",
+      "revision": "4dd0959c44d1af0462bd604d0f87c5781307d709",
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "aesop",
+      "repository": "leanprover-community/aesop",
+      "revision": "7152850e7b216a0d409701617721b6e469d34bf6",
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "Qq",
+      "repository": "leanprover-community/quote4",
+      "revision": "707efb56d0696634e9e965523a1bbe9ac6ce141d",
+      "url": "https://github.com/leanprover-community/quote4"
+    },
+    {
+      "name": "batteries",
+      "repository": "leanprover-community/batteries",
+      "revision": "756e3321fd3b02a85ffda19fef789916223e578c",
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "repository": "leanprover/lean4-cli",
+      "revision": "7802da01beb530bf051ab657443f9cd9bc3e1a29",
+      "url": "https://github.com/leanprover/lean4-cli"
+    }
+  ],
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Will Cook"
+          }
+        ],
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5dd3328591f6ba8fd671d8caa4e5c5d29e0f570d/FormalConjectures/ErdosProblems/1041.lean",
+        "license": "Apache-2.0",
+        "relationship": "formalizes",
+        "title": "Exact Formal Conjectures PR6505 Hausdorff-length statement",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Will Cook"
+          }
+        ],
+        "identifier": "https://github.com/wcook04/plectis-erdos/blob/0ee31b3a99ef93d2b679a427b474b23710597bad/lean/ErdosProblems/Erdos1041/Counterexample/HausdorffLength.lean",
+        "license": "Apache-2.0",
+        "relationship": "other",
+        "title": "Original pinned Hausdorff-length Lean proof, formalising ani's counterexample",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Will Cook"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "resource_usage": [
+    {
+      "elapsed_seconds": 0.025,
+      "max_rss_kib": 13748,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-initial",
+      "returncode": 0,
+      "system_cpu_seconds": 0.024,
+      "user_cpu_seconds": 0.034,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 65553000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 9261056,
+      "phase": "confinement-initial:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.045,
+      "max_rss_kib": 13440,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-initial",
+      "returncode": 0,
+      "system_cpu_seconds": 0.038,
+      "user_cpu_seconds": 0.04,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 84695000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13656064,
+      "phase": "confinement-initial:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.024,
+      "max_rss_kib": 13748,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-initial",
+      "returncode": 1,
+      "system_cpu_seconds": 0.031,
+      "user_cpu_seconds": 0.029,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 65368000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 9252864,
+      "phase": "confinement-initial:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 0.046,
+      "max_rss_kib": 13620,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-initial",
+      "returncode": 0,
+      "system_cpu_seconds": 0.03,
+      "user_cpu_seconds": 0.049,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 85493000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13672448,
+      "phase": "confinement-initial:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.045,
+      "max_rss_kib": 13424,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-initial",
+      "returncode": 1,
+      "system_cpu_seconds": 0.032,
+      "user_cpu_seconds": 0.048,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 86708000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13398016,
+      "phase": "confinement-initial:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 0.046,
+      "max_rss_kib": 13748,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-initial",
+      "returncode": 1,
+      "system_cpu_seconds": 0.03,
+      "user_cpu_seconds": 0.048,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 84761000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13672448,
+      "phase": "confinement-initial:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 0.042,
+      "max_rss_kib": 13344,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-initial",
+      "returncode": 1,
+      "system_cpu_seconds": 0.028,
+      "user_cpu_seconds": 0.049,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 82499000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 12898304,
+      "phase": "confinement-initial:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 2.373,
+      "max_rss_kib": 140756,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 3,
+      "phase": "module-resolution",
+      "returncode": 0,
+      "system_cpu_seconds": 0.369,
+      "user_cpu_seconds": 2.078,
+      "workspace_disk_peak_bytes": 667648
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 2454267000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 144396288,
+      "phase": "module-resolution:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.06,
+      "max_rss_kib": 21024,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "module-resolution",
+      "returncode": 0,
+      "system_cpu_seconds": 0.042,
+      "user_cpu_seconds": 0.052,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 99950000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 21790720,
+      "phase": "module-resolution:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 45.507,
+      "max_rss_kib": 6301276,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 6,
+      "phase": "trusted-cache",
+      "returncode": 0,
+      "system_cpu_seconds": 37.322,
+      "user_cpu_seconds": 70.803,
+      "workspace_disk_peak_bytes": 7254966272
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 108131062000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 6452523008,
+      "phase": "trusted-cache:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 6.843,
+      "max_rss_kib": 319988,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 4,
+      "phase": "trusted-cache",
+      "returncode": 0,
+      "system_cpu_seconds": 2.335,
+      "user_cpu_seconds": 8.956,
+      "workspace_disk_peak_bytes": 1441792
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 11299494000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 327671808,
+      "phase": "trusted-cache:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 2.727,
+      "max_rss_kib": 147236,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 3,
+      "phase": "trusted-cache",
+      "returncode": 0,
+      "system_cpu_seconds": 0.514,
+      "user_cpu_seconds": 2.187,
+      "workspace_disk_peak_bytes": 4096
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 2707478000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 150773760,
+      "phase": "trusted-cache:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 10.798,
+      "max_rss_kib": 1798236,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 3,
+      "phase": "canonical-challenge",
+      "returncode": 0,
+      "system_cpu_seconds": 2.43,
+      "user_cpu_seconds": 3.138,
+      "workspace_disk_peak_bytes": 4096
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 5577657000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 1841410048,
+      "phase": "canonical-challenge:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.09,
+      "max_rss_kib": 20780,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "canonical-challenge",
+      "returncode": 0,
+      "system_cpu_seconds": 0.031,
+      "user_cpu_seconds": 0.067,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 103928000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 21540864,
+      "phase": "canonical-challenge:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.059,
+      "max_rss_kib": 21032,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "canonical-challenge",
+      "returncode": 0,
+      "system_cpu_seconds": 0.038,
+      "user_cpu_seconds": 0.053,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 96930000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 21798912,
+      "phase": "canonical-challenge:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.02,
+      "max_rss_kib": 13324,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-final",
+      "returncode": 0,
+      "system_cpu_seconds": 0.024,
+      "user_cpu_seconds": 0.029,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 60043000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 9015296,
+      "phase": "confinement-final:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.04,
+      "max_rss_kib": 13328,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-final",
+      "returncode": 0,
+      "system_cpu_seconds": 0.024,
+      "user_cpu_seconds": 0.049,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 79372000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13418496,
+      "phase": "confinement-final:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.02,
+      "max_rss_kib": 13328,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-final",
+      "returncode": 1,
+      "system_cpu_seconds": 0.022,
+      "user_cpu_seconds": 0.031,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 58891000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 8761344,
+      "phase": "confinement-final:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 0.041,
+      "max_rss_kib": 13488,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-final",
+      "returncode": 0,
+      "system_cpu_seconds": 0.027,
+      "user_cpu_seconds": 0.047,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 80017000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13676544,
+      "phase": "confinement-final:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.041,
+      "max_rss_kib": 13328,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-final",
+      "returncode": 0,
+      "system_cpu_seconds": 0.033,
+      "user_cpu_seconds": 0.042,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 81069000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13668352,
+      "phase": "confinement-final:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.043,
+      "max_rss_kib": 13348,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-final",
+      "returncode": 1,
+      "system_cpu_seconds": 0.026,
+      "user_cpu_seconds": 0.05,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 83271000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13672448,
+      "phase": "confinement-final:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 0.041,
+      "max_rss_kib": 13328,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-final",
+      "returncode": 1,
+      "system_cpu_seconds": 0.027,
+      "user_cpu_seconds": 0.048,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 80378000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13402112,
+      "phase": "confinement-final:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 0.037,
+      "max_rss_kib": 13492,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-final",
+      "returncode": 1,
+      "system_cpu_seconds": 0.031,
+      "user_cpu_seconds": 0.04,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 76759000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13414400,
+      "phase": "confinement-final:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 1.109,
+      "max_rss_kib": 104328,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 3,
+      "phase": "candidate-configuration",
+      "returncode": 0,
+      "system_cpu_seconds": 0.508,
+      "user_cpu_seconds": 0.652,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 1167888000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 107094016,
+      "phase": "candidate-configuration:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 1.093,
+      "max_rss_kib": 104932,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 3,
+      "phase": "candidate-configuration",
+      "returncode": 0,
+      "system_cpu_seconds": 0.483,
+      "user_cpu_seconds": 0.661,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 1149858000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 107712512,
+      "phase": "candidate-configuration:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 669.318,
+      "max_rss_kib": 4717664,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 3,
+      "phase": "comparator",
+      "returncode": 0,
+      "system_cpu_seconds": 36.436,
+      "user_cpu_seconds": 1508.144,
+      "workspace_disk_peak_bytes": 637038592
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 1544586394000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 4830904320,
+      "phase": "comparator:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    }
+  ],
+  "schema_version": 1,
+  "solution": {
+    "module": "ErdosProblems.Erdos1041.Counterexample.HausdorffLength",
+    "path": "verification/FC1041HausdorffCounterexample/lean/ErdosProblems/Erdos1041/Counterexample/HausdorffLength.lean",
+    "sha256": "069ea76e27304bd34e020cf8aab0fcc9200c495ff892127612e8afe571e3fcb4"
+  },
+  "source": {
+    "bytes": 58336385,
+    "commit": "587c48f213106c20ba2cdf3d585700c1394fc44f",
+    "project_path": "verification/FC1041HausdorffCounterexample",
+    "repository": "wcook04/plectis-erdos-lean",
+    "repository_url": "https://github.com/wcook04/plectis-erdos-lean",
+    "tree_url": "https://github.com/wcook04/plectis-erdos-lean/tree/587c48f213106c20ba2cdf3d585700c1394fc44f/verification/FC1041HausdorffCounterexample"
+  },
+  "stage": "complete",
+  "status": "pass",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "requested_paths": {
+      "comparator_config_path": "verification/FC1041HausdorffCounterexample/verification/ExternalVerification/FC1041HausdorffCounterexample/comparator.json",
+      "formalization_metadata_path": "verification/FC1041HausdorffCounterexample/verification/ExternalVerification/FC1041HausdorffCounterexample/formalization.yaml",
+      "project_path": "verification/FC1041HausdorffCounterexample"
+    },
+    "submission_id": "0807050d4000"
+  },
+  "verification_profile": {
+    "id": "palomar-standard-v1",
+    "limits": {
+      "execution_budget_seconds": 19800,
+      "file_size_max_bytes": 1099511627776,
+      "job_timeout_minutes": 350,
+      "memory_high_percent": 95,
+      "memory_max_percent": 98,
+      "minimum_host_memory_bytes": 15032385536,
+      "minimum_workspace_free_bytes": 21474836480,
+      "open_files_max": 1048576,
+      "tasks_max": 32768
+    },
+    "observed_host": {
+      "architecture": "x86_64",
+      "effective_cpus": 4.0,
+      "memory_bytes": 16766414848,
+      "memory_high_bytes": 15928094105,
+      "memory_max_bytes": 16431086551,
+      "workspace_free_bytes": 115359821824
+    },
+    "runner": {
+      "architecture": "x86_64",
+      "label": "ubuntu-24.04",
+      "provider": "github-hosted"
+    },
+    "sha256": "4131827553c344dc2bd49853ed3c1e651cdf74c5fb9cb2034ad90a38b9385c99",
+    "trusted_tools": {
+      "comparator_commit": "575674928e239f5bc452aab72d1dd7b0f1326494",
+      "landrun_commit": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+      "lean4export": "release derived from the submitted Lean toolchain",
+      "nanoda_commit": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+    }
+  },
+  "warnings": [],
+  "workflow_url": "https://github.com/wcook04/plectis-erdos-lean/actions/runs/37673477312",
+  "execution_profile": "palomar-standard-v1"
+}

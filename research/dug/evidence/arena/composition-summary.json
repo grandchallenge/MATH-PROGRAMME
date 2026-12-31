@@ -1,0 +1,198 @@
+{
+  "118_ieee": {
+    "bound": {
+      "bytes": 23710,
+      "counts": {
+        "actions": 135,
+        "commits": 46,
+        "exact_checks": 46,
+        "full_queries": 0,
+        "invalid": 0,
+        "issued": 384,
+        "multi": 41,
+        "nonzero_triples": 34,
+        "overflow": 35,
+        "pair_queries": 0,
+        "stale": 0,
+        "summary_messages": 48
+      },
+      "elapsed_seconds": 0.22917750297347084,
+      "mean_gain": 0.16664001096400116
+    },
+    "central": {
+      "bytes": 33464,
+      "counts": {
+        "actions": 151,
+        "commits": 46,
+        "exact_checks": 46,
+        "full_queries": 45,
+        "invalid": 0,
+        "issued": 384,
+        "multi": 42,
+        "nonzero_triples": 34,
+        "overflow": 35,
+        "pair_queries": 0,
+        "stale": 0,
+        "summary_messages": 48
+      },
+      "elapsed_seconds": 0.24036410296685062,
+      "mean_gain": 0.1689477674120616
+    },
+    "dug": {
+      "bytes": 31902,
+      "counts": {
+        "actions": 151,
+        "commits": 46,
+        "exact_checks": 46,
+        "full_queries": 0,
+        "invalid": 0,
+        "issued": 384,
+        "multi": 42,
+        "nonzero_triples": 34,
+        "overflow": 35,
+        "pair_queries": 45,
+        "stale": 0,
+        "summary_messages": 48
+      },
+      "elapsed_seconds": 0.24186410297988914,
+      "mean_gain": 0.1689477674120616
+    },
+    "dug_central_trajectory_equal": true,
+    "graph": {
+      "bytes": 23745,
+      "counts": {
+        "actions": 116,
+        "commits": 46,
+        "exact_checks": 46,
+        "full_queries": 0,
+        "invalid": 0,
+        "issued": 384,
+        "multi": 37,
+        "nonzero_triples": 34,
+        "overflow": 35,
+        "pair_queries": 0,
+        "stale": 0,
+        "summary_messages": 48
+      },
+      "elapsed_seconds": 0.25225470200530253,
+      "mean_gain": 0.15782789683569262
+    },
+    "serial": {
+      "bytes": 78000,
+      "counts": {
+        "actions": 151,
+        "commits": 151,
+        "exact_checks": 151,
+        "full_queries": 0,
+        "invalid": 0,
+        "issued": 384,
+        "multi": 0,
+        "nonzero_triples": 75,
+        "overflow": 35,
+        "pair_queries": 0,
+        "stale": 0,
+        "summary_messages": 199
+      },
+      "elapsed_seconds": 0.5574028060073033,
+      "mean_gain": 0.1689477674120616
+    }
+  },
+  "300_ieee": {
+    "bound": {
+      "bytes": 22192,
+      "counts": {
+        "actions": 140,
+        "commits": 44,
+        "exact_checks": 44,
+        "full_queries": 0,
+        "invalid": 0,
+        "issued": 384,
+        "multi": 43,
+        "nonzero_triples": 21,
+        "overflow": 38,
+        "pair_queries": 0,
+        "stale": 0,
+        "summary_messages": 48
+      },
+      "elapsed_seconds": 0.34946570699685253,
+      "mean_gain": 0.08588756907413446
+    },
+    "central": {
+      "bytes": 30532,
+      "counts": {
+        "actions": 151,
+        "commits": 44,
+        "exact_checks": 44,
+        "full_queries": 46,
+        "invalid": 0,
+        "issued": 384,
+        "multi": 43,
+        "nonzero_triples": 21,
+        "overflow": 38,
+        "pair_queries": 0,
+        "stale": 0,
+        "summary_messages": 48
+      },
+      "elapsed_seconds": 0.3515477080072742,
+      "mean_gain": 0.08783738108902399
+    },
+    "dug": {
+      "bytes": 29353,
+      "counts": {
+        "actions": 151,
+        "commits": 44,
+        "exact_checks": 44,
+        "full_queries": 0,
+        "invalid": 0,
+        "issued": 384,
+        "multi": 43,
+        "nonzero_triples": 21,
+        "overflow": 38,
+        "pair_queries": 46,
+        "stale": 0,
+        "summary_messages": 48
+      },
+      "elapsed_seconds": 0.36108770698774606,
+      "mean_gain": 0.08783738108902399
+    },
+    "dug_central_trajectory_equal": true,
+    "graph": {
+      "bytes": 22153,
+      "counts": {
+        "actions": 123,
+        "commits": 44,
+        "exact_checks": 44,
+        "full_queries": 0,
+        "invalid": 0,
+        "issued": 384,
+        "multi": 40,
+        "nonzero_triples": 21,
+        "overflow": 38,
+        "pair_queries": 0,
+        "stale": 0,
+        "summary_messages": 48
+      },
+      "elapsed_seconds": 0.35639260499738157,
+      "mean_gain": 0.07746884512941464
+    },
+    "serial": {
+      "bytes": 72697,
+      "counts": {
+        "actions": 149,
+        "commits": 149,
+        "exact_checks": 149,
+        "full_queries": 0,
+        "invalid": 0,
+        "issued": 384,
+        "multi": 0,
+        "nonzero_triples": 38,
+        "overflow": 38,
+        "pair_queries": 0,
+        "stale": 0,
+        "summary_messages": 196
+      },
+      "elapsed_seconds": 0.8391819089883938,
+      "mean_gain": 0.08252454141769851
+    }
+  }
+}

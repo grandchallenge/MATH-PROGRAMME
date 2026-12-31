@@ -1,0 +1,117 @@
+{
+  "$schema": "../../schemas/bounded_operation_checkpoint.schema.json",
+  "schema_version": "1.0.0",
+  "checkpoint_id": "RH-A26-CLOSEOUT-001.CP003",
+  "governed_work_id": "RH-A26-CLOSEOUT-001",
+  "repository": "grandchallenge/MATHFORGE",
+  "admission": {
+    "topology": "MULTI_SESSION_RESUMABLE",
+    "admission_ref": "https://github.com/grandchallenge/MATHFORGE/issues/577#issuecomment-7615906629; Steward continuation 2026-12-11",
+    "routine_work_excluded": true
+  },
+  "authority": {
+    "ghos_standard": "GCL-GHOS-00",
+    "ghos_version": "0.2.0",
+    "programme_adoption_ref": "grandchallenge/gcl-standards:programme-adoption/MATH-PROGRAMME.yaml",
+    "governing_issue": "grandchallenge/MATHFORGE#577"
+  },
+  "phase": "Qualified source-semantic investigation completed; protected dossier, deployment and issue/portfolio readback verified",
+  "state": "TERMINAL",
+  "identities": {
+    "protected_base_sha": "b1505b9d6105001268e09a732c7f907bd4647296",
+    "candidate_head_sha": "b1505b9d6105001268e09a732c7f907bd4647296",
+    "issue_number": 577,
+    "pr_number": null,
+    "branch": "gcl/rh-a26-closeout-cursor",
+    "workflow_runs": []
+  },
+  "terminal_condition": "Protected Forge source/semantic disposition and dossier, applicable reviews and evidence obligations satisfied or properly disposed, protected Programme publication with exact live math rendering readback, ledger and custody reconciliation, issue #577 closure. No RH-001 promotion or MATHCERT certification implied.",
+  "permitted_next_actions": [],
+  "next_action": null,
+  "external_evidence": {
+    "waiting": false,
+    "objects": [
+      {
+        "kind": "external_source",
+        "identity": "MIT original verification dossier updated 2026-11-27 17:27 UTC; archive sha256 9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc",
+        "status": "EXTERNAL_FULL_COMPARATOR_PASS"
+      },
+      {
+        "kind": "external_source",
+        "identity": "MIT shortened proof dossier; 72fead10; 2026-11-27 17:27 UTC",
+        "status": "EXTERNAL_READABLE_AND_COMPACT_COMPARATOR_PASS"
+      },
+      {
+        "kind": "artifact",
+        "identity": "CHAD 9e98610d6243494bbe55599c21f6ac9f",
+        "status": "LOCAL_OS_ONLY_SOURCE_HASHES_AND_SCOPED_LEMMAK_REPLAY_READBACK_NO_FULL_GCL_REPLAY"
+      },
+      {
+        "kind": "artifact",
+        "identity": "grandchallenge/MATHFORGE#735@b1505b9d6105001268e09a732c7f907bd4647296",
+        "status": "PROTECTED_DOCUMENTARY_DOSSIER_SEMANTICALLY_REVIEWED_QUALIFIED_ARCHIVE_CUSTODY_18_EXACT_FILES"
+      },
+      {
+        "kind": "workflow_run",
+        "identity": "grandchallenge/MATH-PROGRAMME@12f5c1910438aacce91184b2b8b978d0fe5f11c9 run 48772013617 deployment 8469701576",
+        "status": "SUCCESS_EXACT_DEPLOYMENT"
+      },
+      {
+        "kind": "artifact",
+        "identity": "CHAD b0c5d6ab64c74b888785824055855c4d; live-SHA256SUMS c77425fdac2363c8b58fc616f1575106f83f70526a174e1bc0e7e30b51244952",
+        "status": "LIVE_MATH_RENDERING_PASS_406_AND_1617_AT_390_AND_1200"
+      },
+      {
+        "kind": "artifact",
+        "identity": "grandchallenge/MATHFORGE#577 comment 7618841269; CHAD 817f607fbc6940f1bb153818a5870008",
+        "status": "QUALIFIED_SEMANTIC_DISPOSITION_ISSUE_CLOSED_PORTFOLIO_DONE_NO_ACTIVE_CUSTODY"
+      }
+    ]
+  },
+  "blocking_boundary": null,
+  "last_transition": {
+    "action": "Verified protected publication merge and deployment, browser rendering and qualified source-semantic disposition; closed governing issue and read back portfolio status.",
+    "result": "SEMANTICALLY_REVIEWED; original immutable byte storage and redistribution entitlement unestablished and explicitly retained as residual archival limitation, not full SOURCE_LOCKED. No full GCL headline replay, RH-001 status change or certification.",
+    "evidence_refs": [
+      "https://github.com/grandchallenge/MATHFORGE/issues/577#issuecomment-7618841269",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4301",
+      "CHAD 817f607fbc6940f1bb153818a5870008"
+    ]
+  },
+  "freshness": {
+    "required_before_transition": true,
+    "verification_command": "python ci/validate_bounded_operation_continuity.py --verify-live governance/bounded_operation_checkpoints/RH-A26-CLOSEOUT-001.json",
+    "on_mismatch": "REBIND_BEFORE_MUTATION",
+    "observed_at": "2026-12-11T11:25:00.561384+00:00"
+  },
+  "resume": {
+    "fresh_session_safe": true,
+    "requires_chat_history": false,
+    "authoritative_sources": [
+      "https://github.com/grandchallenge/MATHFORGE/issues/577#issuecomment-7615906629",
+      "grandchallenge/MATHFORGE#577",
+      "grandchallenge/MATHFORGE/AGENTS.md",
+      "grandchallenge/MATH-PROGRAMME/AGENTS.md",
+      "grandchallenge/MATH-PROGRAMME#163",
+      "https://github.com/grandchallenge/MATHFORGE/issues/577#issuecomment-7615055488",
+      "governance/bounded_operation_checkpoints/RH-A26-CLOSEOUT-001.json",
+      "grandchallenge/MATHFORGE#735"
+    ],
+    "instructions": "Terminal qualified semantic-review disposition. Do not resume investigation, rerun full headline proof or infer certification. Original archival storage and redistribution qualification remains recorded in issue #577 final disposition; any full source-lock or proof promotion requires separately governed action."
+  },
+  "terminal_evidence": [
+    "https://github.com/grandchallenge/MATHFORGE/pull/735",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4301",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/48772013617",
+    "https://github.com/grandchallenge/MATHFORGE/issues/577#issuecomment-7618841269",
+    "CHAD b0c5d6ab64c74b888785824055855c4d",
+    "CHAD 817f607fbc6940f1bb153818a5870008"
+  ],
+  "claim_boundaries": {
+    "mathematical_claim_authorized": false,
+    "certification_claim_authorized": false,
+    "merge_authorized": false,
+    "publication_authorized": false,
+    "protected_bypass_authorized": false
+  }
+}

@@ -58,6 +58,73 @@ Every serious artifact should use this sequence. It may be compressed, but no st
 8. **Debt and boundary.** Separate what is proved, checked, open, imported, heuristic, or externally dependent.
 9. **First executable step.** End with one bounded action with input, output, and completion test.
 
+## Public explanation as a research deliverable
+
+**Human Steward, 7 December 2026: Understanding should be as accessible as the research is rigorous.**
+
+For every consequential research advance, provide three complementary levels of
+public exposition, consistent with the organization-wide agent instructions:
+
+| Level | Audience | Purpose |
+| --- | --- | --- |
+| ELI5 | Everyone | Intuition and significance |
+| Educated layperson | Scientifically curious readers | Mechanism and implications |
+| Technical | Researchers | Mathematics, proofs and reproducible evidence |
+
+The levels describe the same finding and preserve the same claim boundary.
+The ELI5 entry introduces the problem, why it matters and what changed, using
+faithful illustrations or examples. The educated-lay entry explains the
+mechanism, methods, implications and limitations without assuming specialist
+knowledge. The technical entry retains exact statements, assumptions, proofs,
+source identities, replayable evidence and unresolved obligations; the existing
+nine-move pattern applies to the technical record and informs the other levels
+at their appropriate depth.
+
+Use [grandchallenge.ai](https://grandchallenge.ai/) as the public reading
+destination, linking the existing institutional Research Explained surface to
+the authoritative programme documentary pages and underlying evidence. A
+layered article with clear entry points can serve all three audiences; do not
+duplicate the claim ledger or create a new publisher. Apply this in the ordinary
+research cycle to honestly qualified advances, including negative results and
+provisional findings. Verify live delivery of the linked exposition and record
+any concrete remaining publication obligation in the existing live issue.
+This is an expository duty, not a certification or new research gate.
+
+
+### Editorial minimum for public research exposition
+
+The Human Steward's organization-wide editorial direction (15 December 2026)
+requires more than correct and accessible exposition: convey why the question
+is worth answering, what remains mysterious, and what discovering the answer
+might make possible. Make the scientific or mathematical adventure visible.
+
+In public reading surfaces, connect the actual object and obstruction to the
+larger endeavour. Explain the source-grounded context, the stakes, what is
+surprising, the contribution of the present work, and the next consequential
+question. Distinguish established findings from possibilities and aspirations.
+Make the local result meaningful without inflating its claim class. This is a
+minimum expectation, not a mandatory narrative template.
+
+The technical nine-move pattern and status-first evidence structure remain
+unchanged. A public article may establish motivation before specialist
+machinery, with epistemic status visible from the outset and a direct route to
+the complete mathematical record. Review this as part of the existing editorial
+cycle, not a new approval or publication gate. Apply improvements to existing
+expositions as they are revisited; do not rewrite evidence-locked artifacts.
+
+A substantive source audit, mathematical reconstruction, obstruction, or verified computation is not fully communicated merely because its evidence PR has merged. Apply the existing [Research Surface Contract](RESEARCH_SURFACE_CONTRACT.md): the live issue records current progress; protected evidence fixes the permitted claim; the public MkDocs page teaches the object, obstruction, supported result, and open boundary. Do not create a second claim ledger or introduce a new publication authority.
+
+At each material protected-evidence transition, the responsible work package should check the current public page and publish a bounded reconciliation **in the same completion cycle** where possible:
+
+1. State the precise current finding and epistemic class before the explanation. Preserve old evidence as history, not as a silently rewritten claim.
+2. Show a worked example, a smallest failure case, and the assumptions under which the mechanism succeeds. Distinguish a finite regression from a mathematical or kernel-checked proof.
+3. Present the theorem dependency route, including exact source links, source identity, unverified bridges, foundation and resource constraints, and the one next test whose result could change the disposition.
+4. Where exact symbolic or numeric examples genuinely illuminate the research, supply a small **replayable Wolfram Language companion**. Use exact arithmetic when available, include expected outputs or self-checks, and state why finite evaluations do not entail universal conclusions. Reuse existing companion files rather than duplicating demonstrations.
+5. Integrate with the existing MkDocs navigation and cross-link to the live tracker and protected evidence. Validate mathematical Markdown, the generated site, and publication availability. A merged documentation PR is not by itself a live-site readback.
+6. If release must be deferred, document a concrete expository-drift obligation and completion test in the live issue; do not silently call the research work publicly explained.
+
+Do not discuss the teaching protocol by name in ordinary reader-facing mathematical exposition. Make its discipline visible through clear objects, countermodels, exact evidence, and sharply delimited claims; use the existing GCL neutral visual language.
+
 ## Accessible research handoff
 
 A serious mathematical artifact should not require a private mentor to reveal how to begin.

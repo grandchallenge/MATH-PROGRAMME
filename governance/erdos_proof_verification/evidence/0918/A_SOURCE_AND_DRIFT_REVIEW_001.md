@@ -1,0 +1,12 @@
+# Erdős 918: bounded source reconciliation
+
+**Original.** Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2189#issuecomment-8213063704 reused in full. Original issue 2189 remains open. No independent specialist or certification claim.
+
+**Current source-critical record.** GCL-ERDOS-0918-SOURCE-RECONCILIATION/1 — 2026-12-30 UTC
+Original RESULT/1 6190017488 reused. Maintained catalogue Dec23 2026 OPEN two cardinal questions, first total size and chromatic ℵ₂ with every ℵ₁ subgraph at most countable; second size ℵ_{ω+1}, chromatic ℵ₁ and small subgraphs at most countable. Er69b historical '=' for ALL subgraphs would be impossible (edgeless spanning subgraph χ=1); current intended ≤ normalization per ErHa68b; original pages not independently secured. Palomar actual immutable PALOMAR-2026-12-22-000193-v1 registered direct theorem, dotcsv/ErdosProblems 032c3cd298b6ae62539ea5f02f007f90c938fdfa problems/918/Audit918.lean SHA256 90c0e3179510ac203d1b46c68c25f14479c08a3b174b37510fd7fcd6fd768575 `Erdos918.direct` exact existence cardinal ℵ_(ω+1), ℵ₁ coloring and no ℕ coloring, every subgraph size ≤ℵ_ω admits ℕ coloring; actual body calls result, does not address first question. Registry reports ZFC split by eventually dominating family; source proof replay not GCL. FC53841f2d marks part i open, ii solved external, local sorry. HOLD source conflict on second only, no overstatement first or equality for non-induced subgraphs, no GCL certification or duplicate work.
+
+**New source readback.** Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 9e471836cad4162c8ae19a40d1384b95b90d51eb. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. NEW actual historical 1968 Corollary1 and 1971 survey Problem41 recovered, both expressly GCH; historical finite-index result must preserve GCH, 1971 notes corresponding question without GCH. Existing external ZFC direct second endpoint only, all subgraphs <=aleph_omega. First not resolved by this source.
+
+**Scope controls.** Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay.
+
+**Disposition.** Scientific and source-status holds are preserved. No source acceptance, GCL certification or publication.

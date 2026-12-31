@@ -28,6 +28,11 @@ on:
   issue_comment:
     types: [created, edited, deleted]
   workflow_dispatch:
+    inputs:
+      typography_ed08_activation:
+        description: 'Explicit historical ED08 activation only; not for queue replay'
+        type: boolean
+        default: false
   schedule:
     - cron: '37 */6 * * *'
 
@@ -209,7 +214,7 @@ jobs:
           retention-days: 90
           if-no-files-found: warn
       - name: Checkout protected MATHSOLVE controller
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, 'ED08'))
+        if: github.event_name == 'workflow_dispatch' && inputs.typography_ed08_activation == true
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: grandchallenge/MATHSOLVE
@@ -217,7 +222,7 @@ jobs:
           path: solve
           persist-credentials: false
       - name: Validate bounded controller and apply authorized queue transition
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, 'ED08'))
+        if: github.event_name == 'workflow_dispatch' && inputs.typography_ed08_activation == true
         env:
           GH_TOKEN: ${{ steps.queue-token.outputs.token }}
         run: |
@@ -243,7 +248,7 @@ jobs:
           (out/"receipt.json").write_text(json.dumps(receipt,indent=2,sort_keys=True)+"\n")
           PY
       - name: Preserve verifiable controller result or failure log
-        if: always() && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, 'ED08')))
+        if: always() && (github.event_name == 'workflow_dispatch' && inputs.typography_ed08_activation == true)
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: typography-ed08-project-readback-${{ github.run_id }}-${{ github.run_attempt }}
@@ -251,7 +256,7 @@ jobs:
           retention-days: 90
           if-no-files-found: warn
       - name: Record exact ED08 activation receipt on campaign issue
-        if: success() && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, 'ED08')))
+        if: success() && (github.event_name == 'workflow_dispatch' && inputs.typography_ed08_activation == true)
         env:
           GH_TOKEN: ${{ steps.queue-token.outputs.token }}
         run: |

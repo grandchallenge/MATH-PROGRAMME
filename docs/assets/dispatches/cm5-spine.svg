@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 456" role="img" aria-labelledby="t d">
+<title id="t">From ordinary to derived solidity</title>
+<desc id="d">Uniform Čech descent establishes free-source Ext vanishing. Stable homology builds the finite-type resolution used in real and circle calculations, establishing solid-source Ext vanishing. Together with ordinary solidity these establish the canonical all-shifts comparison.</desc>
+<rect width="840" height="456" rx="6" fill="#15191c"/>
+<g font-family="Georgia, serif" fill="#e9e6df" text-anchor="middle">
+<text x="420" y="40" font-size="22">The anatomy of a derived comparison</text>
+<g fill="#22282b" stroke="#8d9692">
+<rect x="30" y="67" width="240" height="70" rx="4"/>
+<rect x="300" y="67" width="240" height="70" rx="4"/>
+<rect x="570" y="67" width="240" height="70" rx="4"/>
+<rect x="30" y="180" width="240" height="68" rx="4"/>
+<rect x="300" y="180" width="510" height="68" rx="4"/>
+<rect x="30" y="285" width="780" height="58" rx="4"/>
+<rect x="150" y="375" width="540" height="54" rx="4" stroke="#c9b785" stroke-width="2"/>
+</g>
+<g font-size="19">
+<text x="150" y="94">Čech descent</text><text x="150" y="117" font-size="14" fill="#c5ccc8">Exactness and syzygies</text>
+<text x="420" y="94">Real and circle products</text><text x="420" y="117" font-size="14" fill="#c5ccc8">Finite observations</text>
+<text x="690" y="94">Stable homology</text><text x="690" y="117" font-size="14" fill="#c5ccc8">Breen–Deligne resolution</text>
+<text x="150" y="207">Free-source Ext</text><text x="150" y="230" font-size="14" fill="#c5ccc8">All positive degrees vanish</text>
+<text x="555" y="207">Solid-source Ext</text><text x="555" y="230" font-size="14" fill="#c5ccc8">All positive degrees vanish</text>
+<text x="420" y="309">Ordinary mapping property + higher-degree vanishing</text>
+<text x="420" y="330" font-size="14" fill="#c5ccc8">Genuine source objects and canonical map retained</text>
+<text x="420" y="407">Canonical comparison in every integer shift</text>
+</g>
+</g>
+<g stroke="#b5c4bd" stroke-width="1.7" fill="none" stroke-linejoin="round">
+<path d="M150 137V180m-5 -8 5 8 5 -8 M420 137V157H555V180 M690 137V157H555 M550 172l5 8 5 -8 M150 248V267H420V285 M555 248V267H420 M415 277l5 8 5 -8 M420 343V375m-5 -8 5 8 5 -8"/>
+</g>
+</svg>

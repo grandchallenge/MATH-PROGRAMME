@@ -81,7 +81,7 @@ $$
 (a,b)\in\{(3,3),(3,4),(4,3)\}.
 $$
 
-The pair (3,3) is an arithmetic progression, so Z is not B3. Each of (3,4) and (4,3) has $|a-b|=1\in\Delta_1(P)$, and yields a PZZ collision using the future pair sums 2y and x+z. This excludes every three-point Z. Adding further elements cannot repair a collision. Conversely $Z=\{100,103\}$ gives a genuine five-element B3 union P∪Z, proving the upper bound sharp.
+The pair (3,3) is an arithmetic progression, so Z is not B3. Each of (3,4) and (4,3) has $|a-b|=1\in\Delta_1(P)$, and yields a PZZ collision using the future pair sums 2y and x+z. This excludes every three-point Z. Adding further elements cannot repair a collision. Conversely $Z=\{100,103\}$ gives a genuine four-element B3 union P∪Z, proving the upper bound sharp.
 
 **Independent-feasibility controls.** The *PPZ-only plus internal B3* demand of three points is met by
 

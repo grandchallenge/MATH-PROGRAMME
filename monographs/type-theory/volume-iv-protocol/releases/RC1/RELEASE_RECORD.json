@@ -6,7 +6,7 @@
   "subtitle": "Computation as Communication",
   "release": "RC1",
   "composition_status": "RC_COMPOSITION_COMPLETE",
-  "durable_admission_status": "PENDING_PROTECTED_MERGE_AND_READBACK",
+  "durable_admission_status": "RC_DURABLY_ADMITTED",
   "independent_review_status": "PENDING_EXTERNAL_MATHEMATICAL_REVIEW",
   "publication_authority_status": "NOT_GRANTED",
   "source_archive": {
@@ -38,9 +38,12 @@
     "grayscale_plate_legibility": "PASS"
   },
   "durable_admission": {
-    "protected_admission_commit": null,
-    "protected_readback_status": "PENDING",
-    "source_archive_sha256_readback": null
+    "protected_admission_commit": "f9a017327a7df5b34e110fa00ce5e21e33742cd0",
+    "protected_admission_release_tree_sha": "7247ac97fe85ff4eff17daf8e76a7b648e63dffd",
+    "protected_readback_status": "PASS",
+    "source_archive_sha256_readback": "48e2d1f32b1cbf8349ddd3a0f5a807781c6e75b50a411fba8a8f8f038302508e",
+    "historical_receipt": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/877#issuecomment-5577503947",
+    "readback_base": "8f7b31a5daa184f43f8f05b2675d3a70f05d1793"
   },
-  "claim_boundary": "This record identifies the exact RC1 composition source and Gate-7 evidence. It creates no independent mathematical review result, mathematical certification, or publication authority. Durable admission requires protected merge and protected readback."
+  "claim_boundary": "Exact RC1 source archive durably admitted on protected main. The release-tree identity at admission and at the reconciliation base is identical; source reconstruction verified the original SHA-256. No independent mathematical review, mathematical certification or publication authority is created."
 }

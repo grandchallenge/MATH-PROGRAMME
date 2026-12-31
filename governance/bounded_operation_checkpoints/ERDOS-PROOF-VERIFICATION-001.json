@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/bounded_operation_checkpoint.schema.json",
   "schema_version": "1.0.0",
-  "checkpoint_id": "ERDOS-PROOF-VERIFICATION-001.CP002",
+  "checkpoint_id": "ERDOS-PROOF-VERIFICATION-001.CP006",
   "governed_work_id": "ERDOS-PROOF-VERIFICATION-001",
   "repository": "grandchallenge/MATH-PROGRAMME",
   "admission": {
@@ -15,34 +15,35 @@
     "programme_adoption_ref": "grandchallenge/gcl-standards:programme-adoption/MATH-PROGRAMME.yaml",
     "governing_issue": "grandchallenge/MATH-PROGRAMME#3201"
   },
-  "phase": "Pilot manifests protected-admitted by native merge queue PR #3207 (main 85cf1200); five verification children #3202-#3206 activated AVAILABLE and remain OPEN/Todo; global reconciliation #3208 queued; no proof verification or mathematical certification completed.",
+  "phase": "CP006 Erdős #1 A/B/C and D completed as bounded documentary verification: unique RESULT/1 #3251/6886589880, D evidence PR #3347 at bcad3e1..., custody PR #3351 at 9988bef..., exact claim release RE​​LEASED_AFTER_PROTECTED_READBACK with GitHub 404 absent ref at source c999e309..., durable release receipt protected candidate. Programme-wide work continues with 1215 untriaged items, next operational dispatcher issue #3265; no global proof or MATHCERT certificate.",
   "state": "IN_PROGRESS",
   "identities": {
-    "protected_base_sha": "85cf1200afca5c036add48159f048f04e9a7f62b",
-    "candidate_head_sha": "85cf1200afca5c036add48159f048f04e9a7f62b",
-    "issue_number": 3201,
+    "protected_base_sha": "c999e3090f2483b5ee85a63dfaf35f09aa9cc290",
+    "candidate_head_sha": "c999e3090f2483b5ee85a63dfaf35f09aa9cc290",
+    "issue_number": 3265,
     "pr_number": null,
-    "branch": "gcl/erdos-pv-continuity-anchor-001",
+    "branch": "gcl/erdos-proof-verification-001-continuity-cursor",
     "workflow_runs": []
   },
   "terminal_condition": "Only close upon complete catalogue audit-to-verification triage, completed or evidence-blocked selected verification work, protected reviews/admissions/readback, and separate MATHCERT dispositions only where certification is authorized. Source audit closure is never proof completion.",
   "permitted_next_actions": [
     {
-      "id": "verify-248-source-and-kernel",
-      "description": "Claim available Erdős #248 verification issue #3204 after fresh ownership check; lock actual formal source and imports, compare exact theorem against Tao–Teräväinen and replay full Lean proof/axiom chain or record precise source/compute blocker; do not claim certification."
+      "id": "activate-persistent-per-problem-worker",
+      "description": "Continue dispatcher #3265 as separately outstanding unattended worker integration, stale-claim recovery, and independent operational proof; successful supervised claim is not autonomous execution."
     },
     {
-      "id": "reconcile-global-source-triage",
-      "description": "Process one bounded batch of catalogue-source-to-verification triage issue #3208, dedupe existing #14/#470/#593 proof lanes, and record source-item decisions under protected admission."
+      "id": "verify-248-source-and-kernel",
+      "description": "Maintain separate pilot #3204 for Erdős #248 Lean proof replay and source fidelity; do not conflate with #1."
     }
   ],
   "next_action": {
-    "id": "verify-248-source-and-kernel",
-    "description": "Execute the first substantive independent proof-verification unit in issue #3204: source lock + full external Lean dependency and theorem-type audit; run exact kernel replay if accessible, otherwise publish exact blocker and separately review semantics. The proof itself remains unverified until evidence is admitted.",
+    "id": "activate-persistent-per-problem-worker",
+    "description": "Erdős #1 D exact source/receipt/custody/claim cycle completed and release verified. Continue existing dispatcher #3265: verify live native GCL Project #2 discovery, fair selection across A/B/C/D, source/dependency gating, atomic claim, interrupted return, stale projection, worker execution and stable receipt. Do not duplicate completed #1 or claim unattended dispatch before live evidence.",
     "evidence_targets": [
-      "grandchallenge/MATH-PROGRAMME#3204",
-      "governance/erdos_proof_verification/manifests/0248.json",
-      "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos248.lean"
+      "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3265",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3251#issuecomment-6904607467",
+      "governance/erdos_proof_verification/evidence/0001/D_CLAIM_RELEASE_001.json",
+      "governance/erdos_proof_verification/coverage/cohorts/0001-0100.json"
     ]
   },
   "external_evidence": {
@@ -50,47 +51,142 @@
     "objects": [
       {
         "kind": "artifact",
-        "identity": "grandchallenge/MATH-PROGRAMME#3207; merge-group 85cf1200afca5c036add48159f048f04e9a7f62b",
-        "status": "PROTECTED_MERGED_AND_BLOB_READBACK_PASS"
+        "identity": "grandchallenge/MATH-PROGRAMME#3271@9b8067556d116ac8c09a7651e52d6f10c6952832",
+        "status": "EXHAUSTIVE_1221_SOURCE_MANIFEST_AND_58_PROJECT_ITEMS_PROTECTED"
       },
       {
         "kind": "artifact",
-        "identity": "grandchallenge/MATH-PROGRAMME#3202-3206",
-        "status": "FIVE_PROOF_VERIFICATION_ISSUES_OPEN_TODO_AVAILABLE_UNEXECUTED"
+        "identity": "grandchallenge/MATH-PROGRAMME#3292@ed18ed1265b28739beadc7461cfe9a98901386a8",
+        "status": "ERDOS_PV_0001_A_SOURCE_RETURN_PROTECTED"
       },
       {
         "kind": "artifact",
-        "identity": "grandchallenge/MATH-PROGRAMME#3208",
-        "status": "GLOBAL_TRIAGE_ISSUE_OPEN_TODO_AVAILABLE_INCOMPLETE"
+        "identity": "grandchallenge/MATH-PROGRAMME#3306@1ffcebfaa2fb9980301bfdac2b5ca0993b2820d0",
+        "status": "ERDOS_PV_0001_B_BOUNDED_LEMMA_AND_UNIQUE_RESULT_PROTECTED"
       },
       {
         "kind": "artifact",
-        "identity": "GCL scheduled automation create",
-        "status": "REJECTED_TOO_MANY_ACTIVE_AUTOMATIONS_5_OF_5; EXISTING_SCHEDULES_UNCHANGED"
+        "identity": "grandchallenge/MATH-PROGRAMME#3308@10c746be8570fe5c70db8d320291e6b03a40c02d",
+        "status": "EXACT_B_STAGE_PROTECTED_ADMISSION_REF_READBACK_PASS"
+      },
+      {
+        "kind": "artifact",
+        "identity": "grandchallenge/MATH-PROGRAMME#3225",
+        "status": "OPEN_BLOCKED_ZERO_CURRENT_ELIGIBLE_B; CLAIM_D958CC_RELEASED_AFTER_PROTECTED_READBACK; ONE_RESULT_6856158672"
+      },
+      {
+        "kind": "artifact",
+        "identity": "grandchallenge/MATH-PROGRAMME#3238",
+        "status": "OPEN_AVAILABLE_ONLY_ERDOS_PV_0001_C_CANDIDATE"
+      },
+      {
+        "kind": "artifact",
+        "identity": "grandchallenge/MATH-PROGRAMME#3265",
+        "status": "OPEN_AVAILABLE_MANUAL_WORKER_CYCLE_PASS_UNATTENDED_AUTONOMY_NOT_VALIDATED"
+      },
+      {
+        "kind": "artifact",
+        "identity": "GCL Project V2 #2",
+        "status": "MATHEMATICS_AND_AVAILABLE_VIEW_READBACK_PASS; PROJECT_AUDIT_INVALID_0_CHANGES_NEEDED_0"
+      },
+      {
+        "kind": "artifact",
+        "identity": "grandchallenge/MATH-PROGRAMME#3320@a956ee72764678dab3aa41aaae8c4ce09812a11d",
+        "status": "PINNED_LEAN_4_28_KERNEL_REPLAY_LOGS_ADMITTED_STANDARD_AXIOMS_ONLY_UNADJUDICATED_FULL_GADGET_REVIEW"
+      },
+      {
+        "kind": "artifact",
+        "identity": "grandchallenge/MATH-PROGRAMME#3321@41601c97c30ae9a43cc4ab422a176a97976c1843",
+        "status": "ERDOS_0001_C_PROTECTED_CUSTODY_BINDING"
+      },
+      {
+        "kind": "artifact",
+        "identity": "grandchallenge/MATH-PROGRAMME#3327@8dcfc8fa071ef03ebb04f6dd0bb8476f9e5293bb",
+        "status": "ERDOS_0001_D_CORRECTED_PUBLIC_MANUSCRIPT_PROTECTED"
+      },
+      {
+        "kind": "artifact",
+        "identity": "grandchallenge/MATH-PROGRAMME#3330@a9525ee9942cc5106c4d155efa28d14089321843",
+        "status": "EDITORIAL_LEDGER_PROTECTED_HASH_PINNED_NEW_ACCEPTED_ARTICLE_1"
+      },
+      {
+        "kind": "external_source",
+        "identity": "https://grandchallenge.github.io/MATH-PROGRAMME/erdos/problems/0001/",
+        "status": "POST_ADMISSION_AUTHENTICATED_CHROMIUM_PASS_RUN_43652748837; LEDGER_PROTECTED_COVERED_1; HTML_SHA_EB6ED1"
+      },
+      {
+        "kind": "artifact",
+        "identity": "grandchallenge/MATH-PROGRAMME#3251",
+        "status": "ERDOS_0001_D_CLAIM_HELD; EDITORIAL_SOURCE_ADMITTED; TERMINAL_RESULT_NOT_RETURNED; 99_OTHER_D_TASKS_DEPENDENCY_GATED"
+      },
+      {
+        "kind": "workflow_run",
+        "identity": "grandchallenge/MATH-PROGRAMME actions run #43656304815 @6ec0694fd8606e8f9b446101a43ac1e51f8e9922",
+        "status": "SUCCESS_VALIDATED_SITE_ARTIFACT_ID_14137568742"
+      },
+      {
+        "kind": "workflow_run",
+        "identity": "grandchallenge/MATH-PROGRAMME actions run #43656404676 @6ec0694fd8606e8f9b446101a43ac1e51f8e9922",
+        "status": "PAGES_BUILD_AND_DEPLOY_SUCCESS"
+      },
+      {
+        "kind": "artifact",
+        "identity": "Pages uploaded rendered Erdős #1 index.html SHA256 eb6ed1dbb2f3623ac1ce1d6487ff25d2fa8a1a024b6be3c502c7cd28e88ea2e1",
+        "status": "BYTE_IDENTICAL_TO_VALIDATED_SITE; REVIEW_BADGE_AND_ARITHMATEX_PRESENT; NOT_PUBLIC_HTTP_READBACK"
+      },
+      {
+        "kind": "workflow_run",
+        "identity": "grandchallenge/MATH-PROGRAMME Actions run #43652748837 at a9525ee9942cc5106c4d155efa28d14089321843",
+        "status": "PASS_LIVE_CHROMIUM_14_OF_14_RENDERED_MATH_EXACT_PROTECTED_LEDGER"
+      },
+      {
+        "kind": "artifact",
+        "identity": "governance/erdos_compendium/publication_parity/receipts/a9525ee9942c-43652748837.json",
+        "status": "PROTECTED_ACCEPTED_PARITY_PROBLEM_1"
+      },
+      {
+        "kind": "external_source",
+        "identity": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3251#issuecomment-6886589880",
+        "status": "SINGLE_RETURNED_RESULT_1_NOT_YET_PROTECTED_D_ADMISSION"
+      },
+      {
+        "kind": "artifact",
+        "identity": "grandchallenge/MATH-PROGRAMME@9988befb3087d00c29f48cc1fbf4d154f13d75c7",
+        "status": "PROTECTED_EXACT_D_DOCUMENTARY_CUSTODY_ADMITTED_BOUNDED_COMPLETE"
+      },
+      {
+        "kind": "artifact",
+        "identity": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3251#issuecomment-6904607467",
+        "status": "ERDOS_PV_0001_D_RELEASED_EXACT_REF_ABSENT_404"
+      },
+      {
+        "kind": "artifact",
+        "identity": "governance/erdos_proof_verification/evidence/0001/D_CLAIM_RELEASE_001.json",
+        "status": "RELEASE_RECEIPT_CANDIDATE_UNTIL_PROTECTED_MERGE"
+      },
+      {
+        "kind": "artifact",
+        "identity": "gcl/erdos-proof-verification-001-continuity-cursor@c999e3090f2483b5ee85a63dfaf35f09aa9cc290",
+        "status": "DURABLE_CP006_CONTINUITY_CURSOR; REBIND_PROTECTED_MAIN_BEFORE_WRITES"
       }
     ]
   },
   "blocking_boundary": null,
   "last_transition": {
-    "action": "Protected merge, immutable receipt readback and explicit activation of five separate verification children, plus global source-audit reconciliation task",
-    "result": "PR #3207 protected merge-group checks PASS and native merge 85cf1200; exact seven file readbacks PASS. #3202–#3206 OPEN/Todo and available labels confirmed, #3208 registered OPEN/Todo/available. No Lean proof replay or certification. Separate hourly automation attempt rejected at plan limit; existing tasks unchanged.",
+    "action": "Completed authenticated exact-ref release under held claim owner, original source and protected custody checks; independent GitHub API 404 readback; recorded unique result in issue #3251.",
+    "result": "ERDOS-PV-0001-D_BOUND​​ED_DOCUMENTARY_CYCLE_CLOSED; claim ref absent; other 99 cohort D and global research not certified.",
     "evidence_refs": [
-      "grandchallenge/MATH-PROGRAMME#3207",
-      "grandchallenge/MATH-PROGRAMME@85cf1200afca5c036add48159f048f04e9a7f62b:governance/erdos_proof_verification/registry.json",
-      "grandchallenge/MATH-PROGRAMME#3201",
-      "grandchallenge/MATH-PROGRAMME#3202",
-      "grandchallenge/MATH-PROGRAMME#3203",
-      "grandchallenge/MATH-PROGRAMME#3204",
-      "grandchallenge/MATH-PROGRAMME#3205",
-      "grandchallenge/MATH-PROGRAMME#3206",
-      "grandchallenge/MATH-PROGRAMME#3208"
+      "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3251#issuecomment-6904607467",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3347",
+      "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3351",
+      "governance/erdos_proof_verification/evidence/0001/D_CLAIM_RELEASE_001.json"
     ]
   },
   "freshness": {
     "required_before_transition": true,
     "verification_command": "python ci/validate_bounded_operation_continuity.py --verify-live governance/bounded_operation_checkpoints/ERDOS-PROOF-VERIFICATION-001.json",
     "on_mismatch": "REBIND_BEFORE_MUTATION",
-    "observed_at": "2026-11-13T02:27:15.481Z"
+    "observed_at": "2026-11-16T01:15:14.089Z"
   },
   "resume": {
     "fresh_session_safe": true,
@@ -100,9 +196,22 @@
       "governance/erdos_proof_verification/registry.json",
       "governance/bounded_operation_checkpoints/ERDOS-PROOF-VERIFICATION-001.json",
       "docs/ERDOS_PROOF_VERIFICATION.md",
-      "grandchallenge/MATHCERT/AGENTS.md"
+      "grandchallenge/MATHCERT/AGENTS.md",
+      "governance/erdos_proof_verification/coverage/REGISTRY.json",
+      "ci/erdos_pv_queue.py",
+      "grandchallenge/MATH-PROGRAMME#3264",
+      "grandchallenge/MATH-PROGRAMME#3265",
+      "grandchallenge/MATH-PROGRAMME#3269",
+      "grandchallenge/MATH-PROGRAMME#3238",
+      "grandchallenge/MATH-PROGRAMME#3225",
+      "governance/erdos_proof_verification/coverage/cohorts/0001-0100.json",
+      "ci/erdos_pv_worker_lease.py",
+      "grandchallenge/MATH-PROGRAMME#3251",
+      "grandchallenge/MATH-PROGRAMME#3330",
+      "governance/erdos_compendium/EDITORIAL_ADMISSIONS.json",
+      "governance/erdos_proof_verification/evidence/0001/D_EDITORIAL_PROTECTED_PUBLIC_PROJECTION_001.json"
     ],
-    "instructions": "Re-read #3201, source-pinned registry and manifests, and Project #2 before doing next work. First complete substantive #3204 proof-source/Lean replay (or exact blocker) with role-scoped Adversary and Referee. Independently reconcile global catalogue via #3208 in bounded tranches. Preserve source-audit vs proof-verification and MATHCERT boundaries. The anchor branch is an immutable protected-admission identity, not an authority to push to main; create a fresh ordinary PR for material evidence and rebind checkpoint for each protected transition."
+    "instructions": "Resume CP006 with Erdős #1 A/B/C/D completed only at bounded evidence scope. Unique D RESULT/1 issue #3251 comment 6886589880; D source evidence admitted at bcad3e1..., custody at 9988bef..., exact held claim 7ca928d... RELEASED via CHAD fyremael using ci/erdos_pv_worker_lease.py and independent GitHub API 404; full receipt governance/erdos_proof_verification/evidence/0001/D_CLAIM_RELEASE_001.json; issue #3251 remains OPEN for 99 other D, and #3265 remains OPEN as separate dispatcher lifecycle. Stable continuity source cursor branch gcl/erdos-proof-verification-001-continuity-cursor at c999e3090f2483b5ee85a63dfaf35f09aa9cc290 is NOT a protected-main authority grant: before ANY writes refresh actual protected main and target exact task/claim identity; rebind on drift. Next: dispatcher #3265 live end-to-end worker cycle and fair queue selection. Do not confuse bounded documentary closure with independently reconstructed global proof, human review or MATHCERT."
   },
   "terminal_evidence": [],
   "claim_boundaries": {

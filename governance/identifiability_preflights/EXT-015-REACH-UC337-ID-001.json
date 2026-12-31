@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schemas/identifiability_preflight.schema.json",
+  "schema_version": "1.0.0",
+  "record_type": "GCL_IDENTIFIABILITY_PREFLIGHT",
+  "identifier": "EXT-015-REACH-UC337-ID-001",
+  "work_package": "EXT-015 REACH R4, UC337",
+  "status": "COMPLETE",
+  "standard": "GCL-ID-00",
+  "standard_version": "0.1.0",
+  "programme_adoption": "governance/GCL-ID-00-ADOPTION.json",
+  "level": "ID-PREFLIGHT-LITE",
+  "recovery_target": {
+    "description": "Identify the additional data needed to recover a critical loop reading from separately recorded pieces. Test whether a finite number of orders in width of the entire rescaled collision profile can compute also the finite coefficient of a divergent loop.",
+    "representative_level_claim": false
+  },
+  "observation_contract": {
+    "solver_observations": [
+      "The prescribed incoming and outgoing slots, original Gaussian or Wick kernel on each outgoing slot, shared width, assigned scaling power and actual response as a function of displacement in units of width.",
+      "All ordinary parameter derivatives, profinite coefficient plots and original joint rapid equivalence. Tests include continuing a path with independent partners and closing it at different cuts."
+    ],
+    "side_information": [
+      "UC334 gives marked-slot endpoint composition and scaled diagonal witnesses obstructing closure from ordinary endpoints. UC328 specifies terminal scalar limits."
+    ],
+    "training_or_fixture_information_not_available_to_solver": [
+      "No chosen bare decomposition, no preferred representative of a distributional quotient and no unrecorded terms of a completed chain at final evaluation.",
+      "No multiplication of singular counterterms or permission to reinterpret a finite coefficient as a limit of a divergent function."
+    ]
+  },
+  "observational_equivalence": {
+    "known_transformations": [
+      "Original rapid changes in fixed weaker orders per mixed jet.",
+      "Equality of the recorded profile coefficients through the chosen order. Sufficiency for later closed readings and necessity against varying partners are the questions."
+    ],
+    "status": "UNRESOLVED"
+  },
+  "recoverable_object": {
+    "strongest_justified_object": "A loop of scaled diagonal factors need not be determined by its marked endpoints. A composable record for that loop, its exact extent and its minimality remain unresolved before this attempt.",
+    "classification": "UNRESOLVED"
+  },
+  "symmetry_breaking": {
+    "extra_information_or_normalization_for_stronger_recovery": [
+      "The full shape at the collision scale and higher terms of its width expansion may supply information absent in unscaled limits or moment expansions."
+    ]
+  },
+  "solver_gate": {
+    "target_after_preflight": "Test the actual rescaled response under joined paths, a cyclic trace, cutoff changes, the differentiated Wick channel, and separation by shifted or modulated partners. Include a profile with all moments zero.",
+    "full_representative_recovery_claim_permitted": false,
+    "reason": "Even exact observation of closed readings need not determine the raw kernels or higher orders outside the declared range."
+  },
+  "failure_classification": [
+    "UNRESOLVED"
+  ],
+  "evidence_refs": [
+    "grandchallenge/MATH-PROGRAMME@88e1841cc97faf6ef5c5c9d73884b17f6dbdb98f",
+    "research/condensed-qft/EXT-015/MARKED_COMPOSITION_ACCEPTANCE_UC336.md",
+    "research/condensed-qft/EXT-015/MARKED_TERMINAL_COMPOSITION_AND_CYCLES_UC334.md",
+    "research/condensed-qft/EXT-015/AVERAGED_PROBES_AND_TERMINAL_DISTRIBUTIONS_UC331.md",
+    "research/condensed-qft/EXT-015/SCALAR_READOUT_AND_UNIFORM_LIMITS_UC328.md",
+    "research/condensed-qft/EXT-015/SHARP_GAUSSIAN_SCALAR_OBSERVATION_UC325.md",
+    "research/condensed-qft/EXT-015/LIQUID_PROFILE_RECORD_BRIDGE_091.md",
+    "research/condensed-qft/EXT-015/RENORMALIZED_QUANTUM_STRUCTURE_111.md",
+    "research/condensed-qft/EXT-015/POLYNOMIAL_BAND_HISTORY_CRITERION_UC304.md",
+    "research/condensed-qft/EXT-015/JOINT_SCALAR_EXTENSION_UC307.md"
+  ],
+  "unresolved_assumptions": [
+    "Does rescaling on the admitted domain respect the original rapid relation and both family axes?",
+    "What composition preserves a closed reading independently of cut and parenthesization?",
+    "Can partners recover precisely the recorded coefficients?"
+  ],
+  "claim_boundaries": {
+    "mathematical_certification": false,
+    "scientific_claim_promotion": false,
+    "publication": false,
+    "production_activation": false,
+    "commercial_claim": false
+  }
+}

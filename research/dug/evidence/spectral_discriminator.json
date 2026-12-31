@@ -1,0 +1,2301 @@
+{
+  "cells": 54,
+  "current_matvecs_per_cell": 40,
+  "norm_events": 162,
+  "norm_events_pass": 162,
+  "normal_threshold": 1.123261930234845,
+  "per_event_delta": 6.17283950617284e-05,
+  "probe_count": 32,
+  "proposals": 6912,
+  "rows": [
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.0035782169923620362,
+      "estimated_left": 0.12568053757708741,
+      "estimated_right": 0.001499397623038863,
+      "gap": 0.006821857902510789,
+      "level": 0.01,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.06711374272512068
+        },
+        "global_direct": {
+          "admitted": 96,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.04332957984655702
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.049003867823931
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03831944361533553,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "line_weight",
+      "seed": 301,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": true,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.03367998915505969,
+      "estimated_left": 0.1197868766765615,
+      "estimated_right": 8.961451994177105e-16,
+      "gap": 0.006821857902510789,
+      "level": 0.01,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.06363165190734758
+        },
+        "global_direct": {
+          "admitted": 64,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.08589991429050896
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.1393091843120233
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03826921684684473,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "core_only",
+      "seed": 301,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.039132181323602466,
+      "estimated_left": 0.10599568572286944,
+      "estimated_right": 1.0130715224357603e-15,
+      "gap": 0.006821857902510789,
+      "level": 0.01,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.056305671912705996
+        },
+        "global_direct": {
+          "admitted": 64,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.09361047839992652
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.155665760817652
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.038601600965841365,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "cross_mixing",
+      "seed": 301,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.058514841709261,
+      "estimated_left": 0.0939678584193271,
+      "estimated_right": 0.009556040804115321,
+      "gap": 0.006821857902510789,
+      "level": 0.1,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.05215555470261237
+        },
+        "global_direct": {
+          "admitted": 64,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.1210216995921965
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.2138137419746267
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.038865465511656136,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "line_weight",
+      "seed": 301,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.38419976645278,
+      "estimated_left": 0.1105782914119849,
+      "estimated_right": 1.2666861338943213e-15,
+      "gap": 0.006821857902510789,
+      "level": 0.1,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.058739985070613794
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.5816097372249418
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 3.190868516205185
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03826921684684473,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "core_only",
+      "seed": 301,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.38105380793238974,
+      "estimated_left": 0.3921344260046488,
+      "estimated_right": 1.037589671141635e-15,
+      "gap": 0.006821857902510789,
+      "level": 0.1,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 58,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.2083046322660958
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.5771606800187428
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 3.1814306406440145
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.10210247405823478,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "cross_mixing",
+      "seed": 301,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.2361282752000684,
+      "estimated_left": 0.11663748094319248,
+      "estimated_right": 0.07610116373702729,
+      "gap": 0.006821857902510789,
+      "level": 0.5,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.07979053424761193
+        },
+        "global_direct": {
+          "admitted": 32,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.37220502609454803
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.746654042447049
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.04363377711399796,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "line_weight",
+      "seed": 301,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 1.6792154523281348,
+      "estimated_left": 0.12483633094193415,
+      "estimated_right": 3.571043330792848e-15,
+      "gap": 0.006821857902510789,
+      "level": 0.5,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.06631395839242189
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.4130384836757637
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 7.075915573831252
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03826921684684473,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "core_only",
+      "seed": 301,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 120,
+      "case": "118_ieee",
+      "estimated_global_drift": 1.6340363887556095,
+      "estimated_left": 1.6511572882573282,
+      "estimated_right": 1.183166686302005e-15,
+      "gap": 0.006821857902510789,
+      "level": 0.5,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 26,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.87710664745321
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.3491456392361836
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 6.940378383113671
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.5002956050928871,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "cross_mixing",
+      "seed": 301,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.0068430460181870215,
+      "estimated_left": 0.109912785712354,
+      "estimated_right": 0.001180657687996211,
+      "gap": 0.006821857902510789,
+      "level": 0.01,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 83,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.05877824453817784
+        },
+        "global_direct": {
+          "admitted": 96,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.04794674533370803
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.0587983549014055
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.038399106369942974,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "line_weight",
+      "seed": 302,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.03642785913793996,
+      "estimated_left": 0.09386755201182469,
+      "estimated_right": 8.031632446011431e-16,
+      "gap": 0.006821857902510789,
+      "level": 0.01,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 84,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.04995646345401347
+        },
+        "global_direct": {
+          "admitted": 64,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.0897859892879361
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.147552794260665
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03826921684684473,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "core_only",
+      "seed": 302,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.03766502484541439,
+      "estimated_left": 0.10742505538475718,
+      "estimated_right": 1.315077828105531e-15,
+      "gap": 0.006821857902510789,
+      "level": 0.01,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 84,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.057171788742269164
+        },
+        "global_direct": {
+          "admitted": 64,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.09153560581034938
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.1512642913830886
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.038418474961091305,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "cross_mixing",
+      "seed": 302,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.07018761451931803,
+      "estimated_left": 0.12061363255314324,
+      "estimated_right": 0.012800023746767362,
+      "gap": 0.006821857902510789,
+      "level": 0.1,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.06725327771713485
+        },
+        "global_direct": {
+          "admitted": 64,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.13752949321067914
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.2488320604047987
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03965407426231995,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "line_weight",
+      "seed": 302,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.4429864030851169,
+      "estimated_left": 0.10501257994485004,
+      "estimated_right": 1.0656275713743302e-15,
+      "gap": 0.006821857902510789,
+      "level": 0.1,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 84,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.055887865399597475
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.6647465960366918
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 3.3672284261021947
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03826921684684473,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "core_only",
+      "seed": 302,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.3630916418248476,
+      "estimated_left": 0.3662228201692989,
+      "estimated_right": 1.0351930878861579e-15,
+      "gap": 0.006821857902510789,
+      "level": 0.1,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 54,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.19490437898613355
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.5517583410998582
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 3.1275441423213883
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.10209300925249683,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "cross_mixing",
+      "seed": 302,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.21452390840549432,
+      "estimated_left": 0.15057744969426468,
+      "estimated_right": 0.0495983844044321,
+      "gap": 0.006821857902510789,
+      "level": 0.5,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.09200436832922207
+        },
+        "global_direct": {
+          "admitted": 32,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.34165183756717854
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.681840942063329
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.04685648021111266,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "line_weight",
+      "seed": 302,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 1.818908672137895,
+      "estimated_left": 0.12296268710976695,
+      "estimated_right": 2.82206218089828e-15,
+      "gap": 0.006821857902510789,
+      "level": 0.5,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 82,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.06544094155169389
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.6105945297022943
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 7.4949952332605285
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03826921684684473,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "core_only",
+      "seed": 302,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 120,
+      "case": "118_ieee",
+      "estimated_global_drift": 2.139655130435518,
+      "estimated_left": 2.1285103926519358,
+      "estimated_right": 2.5142926712871125e-15,
+      "gap": 0.006821857902510789,
+      "level": 0.5,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 17,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 1.132796683870151
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 3.0641985211099287
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 8.457234608153398
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.5003849295554702,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "cross_mixing",
+      "seed": 302,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.006085298648314534,
+      "estimated_left": 0.11505582127872079,
+      "estimated_right": 0.0010641703190840245,
+      "gap": 0.006821857902510789,
+      "level": 0.01,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.061821788495866954
+        },
+        "global_direct": {
+          "admitted": 96,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.04687512872638182
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.0565251127917885
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.038338961144414936,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "line_weight",
+      "seed": 303,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": true,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.0334562714365876,
+      "estimated_left": 0.11147820300051907,
+      "estimated_right": 1.1840352618948065e-15,
+      "gap": 0.006821857902510789,
+      "level": 0.01,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.05966787998146231
+        },
+        "global_direct": {
+          "admitted": 64,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.08558352965890251
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.138638031156607
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03826921684684473,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "core_only",
+      "seed": 303,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.034900106501228836,
+      "estimated_left": 0.10296522814130518,
+      "estimated_right": 1.9861154594795246e-15,
+      "gap": 0.006821857902510789,
+      "level": 0.01,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 82,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.055111373431187244
+        },
+        "global_direct": {
+          "admitted": 64,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.08762542078914802
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.1429695363505314
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03849326153560812,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "cross_mixing",
+      "seed": 303,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.06476543774515581,
+      "estimated_left": 0.13062893303299064,
+      "estimated_right": 0.01397765393707871,
+      "gap": 0.006821857902510789,
+      "level": 0.1,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.07305757666054441
+        },
+        "global_direct": {
+          "admitted": 64,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.12986137727907446
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.232565530082312
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.039000302660791415,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "line_weight",
+      "seed": 303,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.344050830011026,
+      "estimated_left": 0.13204528855666137,
+      "estimated_right": 1.049049302832143e-15,
+      "gap": 0.006821857902510789,
+      "level": 0.1,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.07067625973195615
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.524830566794158
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 3.0704217068799218
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03826921684684473,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "core_only",
+      "seed": 303,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.3437149888591437,
+      "estimated_left": 0.33694126133506264,
+      "estimated_right": 1.0081103623921697e-15,
+      "gap": 0.006821857902510789,
+      "level": 0.1,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 59,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.18034530698390755
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.5243556156823629
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 3.0694141834242763
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.10162212587119021,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "cross_mixing",
+      "seed": 303,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 0.2750588259696258,
+      "estimated_left": 0.12929196091864018,
+      "estimated_right": 0.07751840943607155,
+      "gap": 0.006821857902510789,
+      "level": 0.5,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.08661336063110271
+        },
+        "global_direct": {
+          "admitted": 32,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.42726113898351054
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.863445694755723
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.04260072274050912,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "line_weight",
+      "seed": 303,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "118_ieee",
+      "estimated_global_drift": 1.6769853545183306,
+      "estimated_left": 0.10468892314762489,
+      "estimated_right": 2.7552527470063366e-15,
+      "gap": 0.006821857902510789,
+      "level": 0.5,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 82,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.05603396837794352
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.4098846491077213
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 7.069225280401837
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03826921684684473,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "core_only",
+      "seed": 303,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 123,
+      "case": "118_ieee",
+      "estimated_global_drift": 1.818760078244111,
+      "estimated_left": 1.822529446339779,
+      "estimated_right": 1.0810503347218171e-15,
+      "gap": 0.006821857902510789,
+      "level": 0.5,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 21,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.9754953465331342
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.6103843862024183
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 7.494549451579176
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.5003816788293447,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "cross_mixing",
+      "seed": 303,
+      "shape": [
+        59,
+        58
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.038269216846844756
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.006258420673867086,
+      "estimated_left": 0.08592921873798373,
+      "estimated_right": 0.00037416098248747507,
+      "gap": 0.001842335740359708,
+      "level": 0.01,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.05166493770685508
+        },
+        "global_direct": {
+          "admitted": 96,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.03915500102752201
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.049079519653105
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.030269376669248598,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "line_weight",
+      "seed": 301,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.04036659147390244,
+      "estimated_left": 0.07744557245731092,
+      "estimated_right": 2.0253554650987988e-15,
+      "gap": 0.001842335740359708,
+      "level": 0.01,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.04649177787777176
+        },
+        "global_direct": {
+          "admitted": 64,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.08739123876066997
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.1514040320532106
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03030425763150302,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "core_only",
+      "seed": 301,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.03221864492001634,
+      "estimated_left": 0.08074701957295359,
+      "estimated_right": 1.2742110896995667e-15,
+      "gap": 0.001842335740359708,
+      "level": 0.01,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.048473687767588404
+        },
+        "global_direct": {
+          "admitted": 64,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.07586830223867314
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.126960192391551
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.030364541963655126,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "cross_mixing",
+      "seed": 301,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.05543552457175518,
+      "estimated_left": 0.09021380484793244,
+      "estimated_right": 0.004846065241587619,
+      "gap": 0.001842335740359708,
+      "level": 0.1,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.055196717661897876
+        },
+        "global_direct": {
+          "admitted": 64,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.10870192831814612
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.196610831346768
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.02998876887766176,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "line_weight",
+      "seed": 301,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.375584797719523,
+      "estimated_left": 0.08741323623009707,
+      "estimated_right": 1.9151045273883555e-15,
+      "gap": 0.001842335740359708,
+      "level": 0.1,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.05247552098122833
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.5614613723876081
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 3.1570586507900718
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03030425763150303,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "core_only",
+      "seed": 301,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.4417539742448463,
+      "estimated_left": 0.4483951654666858,
+      "estimated_right": 1.3475386079267795e-15,
+      "gap": 0.001842335740359708,
+      "level": 0.1,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 47,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.2691785698379941
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.6550387192407798
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 3.3555661803660417
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.1004283447194916,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "cross_mixing",
+      "seed": 301,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.25486923958967883,
+      "estimated_left": 0.08467748435474617,
+      "estimated_right": 0.02975943337408291,
+      "gap": 0.001842335740359708,
+      "level": 0.5,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.05721961991516678
+        },
+        "global_direct": {
+          "admitted": 32,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.3907437928909446
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.7949119764005395
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.02964394310979616,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "line_weight",
+      "seed": 301,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 1.8719097406339378,
+      "estimated_left": 0.08974929260567213,
+      "estimated_right": 3.040937928414544e-15,
+      "gap": 0.001842335740359708,
+      "level": 0.5,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.053877891842171635
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.677584400374321
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 7.646033479533316
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03030425763150303,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "core_only",
+      "seed": 301,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 123,
+      "case": "300_ieee",
+      "estimated_global_drift": 2.0003268565316166,
+      "estimated_left": 2.0122887431443592,
+      "estimated_right": 1.6099401923214047e-15,
+      "gap": 0.001842335740359708,
+      "level": 0.5,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 12,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 1.2080081314367712
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.8591936273176564
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 8.031284827226354
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.5001262851404437,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "cross_mixing",
+      "seed": 301,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.007069587792876336,
+      "estimated_left": 0.08603780569302877,
+      "estimated_right": 0.00043338480421736586,
+      "gap": 0.001842335740359708,
+      "level": 0.01,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.051708092028727046
+        },
+        "global_direct": {
+          "admitted": 96,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.04030216456857601
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.0515130210101313
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.0302962149671341,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "line_weight",
+      "seed": 302,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.03795486909138879,
+      "estimated_left": 0.07196412611842609,
+      "estimated_right": 1.4947115101097853e-15,
+      "gap": 0.001842335740359708,
+      "level": 0.01,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.04317281658122832
+        },
+        "global_direct": {
+          "admitted": 64,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.08398054825864043
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.144168864905669
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03030425763150302,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "core_only",
+      "seed": 302,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.03725638014036408,
+      "estimated_left": 0.08413409263781449,
+      "estimated_right": 1.3459886738938402e-15,
+      "gap": 0.001842335740359708,
+      "level": 0.01,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.050473839475282604
+        },
+        "global_direct": {
+          "admitted": 64,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.08299273571093353
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.1420733980525952
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.030392388085442614,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "cross_mixing",
+      "seed": 302,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.0805314990442973,
+      "estimated_left": 0.07853829715633094,
+      "estimated_right": 0.004676342763948176,
+      "gap": 0.001842335740359708,
+      "level": 0.1,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.048111389936521906
+        },
+        "global_direct": {
+          "admitted": 64,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.1441929957781842
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.2718987547643943
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03024279634997407,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "line_weight",
+      "seed": 302,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.39099585512236934,
+      "estimated_left": 0.07858869243333579,
+      "estimated_right": 1.7415703181167762e-15,
+      "gap": 0.001842335740359708,
+      "level": 0.1,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.04714703542984089
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.5832558987772236
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 3.20329182299861
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03030425763150303,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "core_only",
+      "seed": 302,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.438086467277411,
+      "estimated_left": 0.43639612550248796,
+      "estimated_right": 1.8037400118978455e-15,
+      "gap": 0.001842335740359708,
+      "level": 0.1,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 49,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.2618033581353179
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.649852081147335
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 3.3445636594637373
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.10038230143958732,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "cross_mixing",
+      "seed": 302,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.3634113930275478,
+      "estimated_left": 0.08594168413087211,
+      "estimated_right": 0.026738997533627504,
+      "gap": 0.001842335740359708,
+      "level": 0.5,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.05724523448256667
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.5442455783719603
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 3.120538436714147
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.030463002910370386,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "line_weight",
+      "seed": 302,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 1.795240985125684,
+      "estimated_left": 0.0913716505405927,
+      "estimated_right": 3.099823752218691e-15,
+      "gap": 0.001842335740359708,
+      "level": 0.5,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.054815805072398104
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.569158406524281
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 7.416027213008558
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03030425763150303,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "core_only",
+      "seed": 302,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 126,
+      "case": "300_ieee",
+      "estimated_global_drift": 1.6955074665830319,
+      "estimated_left": 1.701437904910115,
+      "estimated_right": 2.0664444148316903e-15,
+      "gap": 0.001842335740359708,
+      "level": 0.5,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 13,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 1.0207289458660602
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.4281139119780737
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 7.1168266573805985
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.5000712122158373,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "cross_mixing",
+      "seed": 302,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.008974074196810771,
+      "estimated_left": 0.07782625190812013,
+      "estimated_right": 0.0007444337622503417,
+      "gap": 0.001842335740359708,
+      "level": 0.01,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 81,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.04668375295573707
+        },
+        "global_direct": {
+          "admitted": 96,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.04299551507037524
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.057226480221935
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.030253165993474485,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "line_weight",
+      "seed": 303,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.031035888507923298,
+      "estimated_left": 0.08232208646096592,
+      "estimated_right": 2.067359422742774e-15,
+      "gap": 0.001842335740359708,
+      "level": 0.01,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.04920770607679073
+        },
+        "global_direct": {
+          "admitted": 64,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.07419563207970745
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.1234119231552735
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03030425763150302,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "core_only",
+      "seed": 303,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.03817892491020351,
+      "estimated_left": 0.09767218303580966,
+      "estimated_right": 1.1367785598568517e-15,
+      "gap": 0.001842335740359708,
+      "level": 0.01,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.05838316642986857
+        },
+        "global_direct": {
+          "admitted": 64,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.08429741103633683
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.1448410323621134
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.030418565986461196,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "cross_mixing",
+      "seed": 303,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.10686303795353831,
+      "estimated_left": 0.08336357731641351,
+      "estimated_right": 0.006181415211864319,
+      "gap": 0.001842335740359708,
+      "level": 0.1,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.051187167107642956
+        },
+        "global_direct": {
+          "admitted": 64,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.18143141522178766
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.3508933714921176
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.029845540500218343,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "line_weight",
+      "seed": 303,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.37220264312057894,
+      "estimated_left": 0.08075627202617612,
+      "estimated_right": 1.6802365169387617e-15,
+      "gap": 0.001842335740359708,
+      "level": 0.1,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.04827174660600553
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.5566782834837386
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 3.1469121869932404
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03030425763150303,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "core_only",
+      "seed": 303,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.40759275204935436,
+      "estimated_left": 0.4081168932131545,
+      "estimated_right": 1.2509767378724274e-15,
+      "gap": 0.001842335740359708,
+      "level": 0.1,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 48,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.24395028101878963
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.606727455504674
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 3.253082513779567
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.10034733044650947,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "cross_mixing",
+      "seed": 303,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 0.43922356168529525,
+      "estimated_left": 0.08710715144083346,
+      "estimated_right": 0.02308720738771065,
+      "gap": 0.001842335740359708,
+      "level": 0.5,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.057135950478258535
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.6514601754806632
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 3.3479749426873884
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.030094061387801085,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "line_weight",
+      "seed": 303,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 128,
+      "case": "300_ieee",
+      "estimated_global_drift": 1.987665381781099,
+      "estimated_left": 0.08062267402175016,
+      "estimated_right": 4.528281922826522e-15,
+      "gap": 0.001842335740359708,
+      "level": 0.5,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 80,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 0.04819188891997247
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.8412875980058283
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 7.993300402974797
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.03030425763150303,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "core_only",
+      "seed": 303,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    },
+    {
+      "actual_beneficial": 127,
+      "case": "300_ieee",
+      "estimated_global_drift": 2.0619818858467687,
+      "estimated_left": 2.069654224256994,
+      "estimated_right": 1.9091411612337247e-15,
+      "gap": 0.001842335740359708,
+      "level": 0.5,
+      "matvecs": 40,
+      "methods": {
+        "directional_leakage": {
+          "admitted": 10,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 1.2371277396633493
+        },
+        "global_direct": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 2.9463870059636554
+        },
+        "global_spectral": {
+          "admitted": 0,
+          "bound_violations": 0,
+          "false_admissions": 0,
+          "mean_bound": 8.216249915171804
+        }
+      },
+      "oracle_norm_events_pass": 3,
+      "oracle_residual": 0.5000912396676962,
+      "proposals": 128,
+      "rank": 8,
+      "regime": "cross_mixing",
+      "seed": 303,
+      "shape": [
+        150,
+        149
+      ],
+      "spectral_separation_valid": false,
+      "tail": 0.030304257631503007
+    }
+  ],
+  "scope": "source-pinned network sensitivities, constructed quadratic penalties and perturbations; exact-real probability argument, float64 diagnostic, no operational or end-to-end claim",
+  "setup_excluded": "dense H0 and SVD, public vector delivery, core/query protocol, model acquisition, floating point certification; no per-proposal online query cost claim",
+  "spectral_separation_cells": 2,
+  "summary": {
+    "directional_leakage": {
+      "admitted": 3796,
+      "bound_violations": 0,
+      "false_admissions": 0
+    },
+    "global_direct": {
+      "admitted": 1856,
+      "bound_violations": 0,
+      "false_admissions": 0
+    },
+    "global_spectral": {
+      "admitted": 0,
+      "bound_violations": 0,
+      "false_admissions": 0
+    }
+  },
+  "union_failure_budget": 0.01
+}

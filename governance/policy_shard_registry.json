@@ -49,7 +49,8 @@
         "test_cmdg*.py",
         "test_*fixture*.py",
         "test_administrative*.py",
-        "test_campaign*.py"
+        "test_campaign*.py",
+        "test_erdos_catalogue_queue_projection.py"
       ],
       "manifests": [
         "governance/contract_test_manifest.json"
@@ -351,6 +352,76 @@
       [
         "python3",
         "ci/test_erdos_proof_verification.py"
+      ],
+      [
+        "python3",
+        "ci/validate_erdos_pv_full_coverage.py"
+      ],
+      [
+        "python3",
+        "ci/test_erdos_pv_full_coverage.py"
+      ],
+      [
+        "python3",
+        "ci/test_erdos_pv_queue.py"
+      ],
+      [
+        "python3",
+        "ci/erdos_pv_queue.py",
+        "summary"
+      ],
+      [
+        "python3",
+        "ci/test_erdos_pv_result_contract.py"
+      ],
+      [
+        "python3",
+        "ci/erdos_pv_result_contract.py",
+        "--selftest"
+      ],
+      [
+        "python3",
+        "ci/test_erdos_pv_worker_lease.py"
+      ],
+      [
+        "python3",
+        "ci/test_erdos_pv_dispatch_once.py"
+      ],
+      [
+        "python3",
+        "ci/erdos_pv_binary_blocks.py"
+      ],
+      [
+        "python3",
+        "ci/test_erdos_pv_covering_periodicity.py"
+      ],
+      [
+        "python3",
+        "ci/test_erdos_pv_bipartite_count_0560.py"
+      ],
+      [
+        "python3",
+        "ci/test_erdos_pv_0561_factor_gate.py"
+      ],
+      [
+        "python3",
+        "ci/test_erdos_pv_0561_formal_replay.py"
+      ],
+      [
+        "python3",
+        "ci/test_erdos_pv_0560_formal_replay.py"
+      ],
+      [
+        "python3",
+        "ci/test_erdos_pv_0001_replay_contract.py"
+      ],
+      [
+        "python3",
+        "ci/test_erdos_pv_0001_documentary.py"
+      ],
+      [
+        "python3",
+        "ci/test_erdos_0001_legacy_promotion.py"
       ]
     ],
     "contracts": [
@@ -363,6 +434,12 @@
         "-m",
         "unittest",
         "tests.test_ghos_execution_routing"
+      ],
+      [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_ghos_base_refresh_scope"
       ],
       [
         "python3",
@@ -458,6 +535,11 @@
       ],
       [
         "python3",
+        "ci/external_intake_wake.py",
+        "--help"
+      ],
+      [
+        "python3",
         "ci/validate_policy_reachability.py"
       ],
       [
@@ -475,6 +557,10 @@
       [
         "python3",
         "ci/validate_workflow_semantics.py"
+      ],
+      [
+        "python3",
+        "ci/test_pages_publish_gate.py"
       ],
       [
         "python3",
@@ -526,6 +612,58 @@
       [
         "python3",
         "ci/test_atomic_erdos_adjudication_claim.py"
+      ],
+      [
+        "python3",
+        "ci/test_workflow_conformance_pilot_impact.py"
+      ],
+      [
+        "python3",
+        "ci/test_ci_efficiency_watch.py"
+      ],
+      [
+        "python3",
+        "ci/test_formal_contract_dependency.py"
+      ],
+      [
+        "python3",
+        "ci/test_formal_runtime_projection.py"
+      ],
+      [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_zensical_semantic_parity"
+      ],
+      [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_zensical_documentary_assets"
+      ],
+      [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_zensical_search_assets"
+      ],
+      [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_renderer_browser_b01"
+      ],
+      [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_renderer_browser_b02"
+      ],
+      [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_renderer_browser_b03"
       ]
     ],
     "docs": [

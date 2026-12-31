@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "component_id": "erdos0007_capacity",
+  "owner": "MATH-PROGRAMME: Erdős #7 bounded capacity replay",
+  "shards": ["contracts", "repository-regression"],
+  "depends_on": [],
+  "paths": {
+    "exact": ["experiments/erdos_proof_verification/erdos0007_capacity.py", "tests/test_erdos0007_capacity.py"],
+    "prefixes": [],
+    "test_prefixes": []
+  }
+}

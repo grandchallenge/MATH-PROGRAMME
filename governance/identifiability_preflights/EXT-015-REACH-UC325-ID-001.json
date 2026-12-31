@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schemas/identifiability_preflight.schema.json",
+  "schema_version": "1.0.0",
+  "record_type": "GCL_IDENTIFIABILITY_PREFLIGHT",
+  "identifier": "EXT-015-REACH-UC325-ID-001",
+  "work_package": "EXT-015 REACH R4, UC325",
+  "status": "COMPLETE",
+  "standard": "GCL-ID-00",
+  "standard_version": "0.1.0",
+  "programme_adoption": "governance/GCL-ID-00-ADOPTION.json",
+  "level": "ID-PREFLIGHT-LITE",
+  "recovery_target": {
+    "description": "Determine exactly which differences can change a scalar output of an allowed continuation in the joint model, and test how much bandwidth the smooth lists require for this operational question.",
+    "representative_level_claim": false
+  },
+  "observation_contract": {
+    "solver_observations": [
+      "Actual Gaussian and Wick operations, exterior products with arbitrary independent joint inputs including moving point probes, differential, support inclusions and scalar projections.",
+      "All ordinary parameter families with extra probe settings and liquid coefficient tests. One common original regulator and the original scalar error quotient."
+    ],
+    "side_information": [
+      "UC228 supplies compatibility of the original Gaussian observation for independent operations. UC322 supplies the analysis and synthesis formulas for the entire family."
+    ],
+    "training_or_fixture_information_not_available_to_solver": [
+      "No unrestricted coincidence product or independent finer Gaussian observation channel.",
+      "No change to the equivalence on arity zero."
+    ]
+  },
+  "observational_equivalence": {
+    "known_transformations": [
+      "Joint rapid changes with one physical order for every decay request at a fixed mixed jet.",
+      "Whole evaluated equality, allowing cancellations among histories."
+    ],
+    "status": "UNRESOLVED"
+  },
+  "recoverable_object": {
+    "strongest_justified_object": "The original observation is preserved under the admitted operations. The converse scalar test and the exact resolution needed for it are unresolved before this attempt.",
+    "classification": "UNRESOLVED"
+  },
+  "symmetry_breaking": {
+    "extra_information_or_normalization_for_stronger_recovery": [
+      "The presence of a liquid tensor representative would not determine its decomposition."
+    ]
+  },
+  "solver_gate": {
+    "target_after_preflight": "Find a separating scalar experiment, prove or refute exact detection, and compare the Fourier truncation error against the Gaussian observation. Include a counterexample for failing budgets.",
+    "full_representative_recovery_claim_permitted": false,
+    "reason": "Reconstruction of arbitrary raw intermediate entries is distinct from equality of all continued scalar outputs."
+  },
+  "failure_classification": [
+    "UNRESOLVED"
+  ],
+  "evidence_refs": [
+    "grandchallenge/MATH-PROGRAMME@fbc1858fdafac52b8482053000e5761ed55200e6",
+    "research/condensed-qft/EXT-015/MOVING_FINITE_FOURIER_ACCEPTANCE_UC324.md",
+    "research/condensed-qft/EXT-015/MOVING_FINITE_FOURIER_PRESENTATION_UC322.md",
+    "research/condensed-qft/EXT-015/GAUSSIAN_TESTED_QUANTUM_ALGEBRA_UC228.md",
+    "research/condensed-qft/EXT-015/JOINT_SCALAR_EXTENSION_UC307.md"
+  ],
+  "unresolved_assumptions": [
+    "Are the required scalar continuations actual liquid maps, including probes at varying centres and odd slots?",
+    "What growth is necessary and sufficient for the Fourier list convention to preserve those scalar continuations?",
+    "Can truncated representatives remain joint inputs at every stage?"
+  ],
+  "claim_boundaries": {
+    "mathematical_certification": false,
+    "scientific_claim_promotion": false,
+    "publication": false,
+    "production_activation": false,
+    "commercial_claim": false
+  }
+}

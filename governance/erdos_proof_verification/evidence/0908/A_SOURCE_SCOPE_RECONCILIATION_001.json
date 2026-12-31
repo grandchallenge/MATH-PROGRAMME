@@ -1,0 +1,124 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0908-A",
+  "problem_id": 908,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2179,
+  "claim_sha": "d074a17921c93c0df560ccc2063f3b057469c32d",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "6d97e272b77b372a659a3c74e14332bf85444e80e8eb617bf7bae5533c80427f",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6316533081,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2179#issuecomment-6316533081",
+      "sha256": "0615201ff2e5c5ea73cdeb8d1d4c743582602096e28ec7b188bfdd0892890cf5"
+    },
+    {
+      "id": 6328104274,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2179#issuecomment-6328104274",
+      "sha256": "3b172899ee278debebae3afbce83276aea8e7b5d005c13015888036ca2c1dc72"
+    },
+    {
+      "id": 6529056716,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2179#issuecomment-6529056716",
+      "sha256": "e029693a229724eb2dc66f7a64387a9b326c299bacde66936cbe38ce8ae58300"
+    },
+    {
+      "id": 6535769505,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2179#issuecomment-6535769505",
+      "sha256": "269eb2e114147585afc772dd3c4137eb4bb407cae03822dad4bd2906a6d205c4"
+    },
+    {
+      "id": 6535774910,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2179#issuecomment-6535774910",
+      "sha256": "2d4482d5b8888b6be13d7e444e982dfe4f9a61d935240fcae9865dc070f78058"
+    },
+    {
+      "id": 7265383066,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2179#issuecomment-7265383066",
+      "sha256": "237f7b1afab846094485b429c01741c9fc6138b2e8c97ec907f19801cd85622b"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 908,
+    "blob": "e7cf2d189fa0e297b2c7351b97a907ba074fe906",
+    "path": "governance/erdos_compendium/editorial/0908.md",
+    "norm": "4059e4693195d739f7292fb17e0545ab43c563b0a6d78334e2d96ffb6562f977",
+    "maths": 17,
+    "stage": "6366e88886434fbb67c94b72890a0489b312a752",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": {
+    "comment_id": 7265383066,
+    "disposition": "PRESERVED_NOT_CLEARED"
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody; preserve source integrity and scoped editorial decision.",
+  "literature_status_current": "SOURCE_FORMULATION_CONFLICT__HISTORICAL_PRIMARY_SCANS_RECOVERED__SOURCE_INTEGRITY_HOLD",
+  "source_files": {
+    "0908-Erdos.pdf": {
+      "file": "0908-Erdos.pdf",
+      "sha256": "b4d371de1f8527a73f1e14bcf44fb1f3e6ae5577891b106b77a04c520235f78d",
+      "bytes": 2464317
+    },
+    "0908-deBruijn.pdf": {
+      "file": "0908-deBruijn.pdf",
+      "sha256": "dc297d17d2f13e4036246f12ce011dff087d01951a7c3c2364990fcb9d3c79c5",
+      "bytes": 1067482
+    },
+    "0908-FujitaMatrai.pdf": {
+      "file": "0908-FujitaMatrai.pdf",
+      "sha256": "2acf4b422e89d31c52916bd3dc305fbb2eed7997646775c68c16a2322d1e2e13",
+      "bytes": 269947
+    },
+    "0908-catalogue.html": {
+      "file": "0908-catalogue.html",
+      "sha256": "0535f148d35a9e99fd26e15c97a3b6f5906e748dec72985d30b4736899247ebf",
+      "bytes": 28077
+    },
+    "0908-FC.lean": {
+      "file": "0908-FC.lean",
+      "sha256": "0549314afd1fff116e091484dbba0e8acdcec4b99449c7078676f9fd944279a4",
+      "bytes": 2781
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "d817960d6361469065bb8e06134648ae9a17cc580ec04e9e7ffd4551bd106413",
+      "bytes": 879
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "6081317466c2475e13e69ce8eaf226bf8add93e59fd6d90beaab12d85e4d4f98",
+      "bytes": 133
+    }
+  },
+  "source_lock": {
+    "original": "Direct 1951 de Bruijn scan p195 visually checked: measurable g, additive H, S shift-invariant a.e. for each fixed h; L2 local special case. Direct Er82e p76 visually checked: continuous g printed despite attribution to Laczkovich. Distinct hypotheses and conclusions.",
+    "current": "Maintained Dec30 2025 catalogue retrieved Dec31 repeats continuous g and affirmative attribution; actual FC384a0d0e79b08027ae992a3feda8fa75c794806a separates AEMeasurable g and false continuous variant, each sorry.",
+    "new_claim": "Laczkovich 1980 DOI 10.1007/BF01896840 endpoint delivered HTML, not readable PDF. Actual Fujita-Matrai 2010 p58 ([12] Laczkovich 1980) states measurable g and a.e. shift-small remainder. Direct primary historical scans pin the wording mismatch and later mathematical literature corroborates true measurable version. Negative translations follow by translate and negate; additive difference is a(t) without measurability, null set may vary with t. Step function previous source return reproduced: for any fixed t>0, indicator [-t,0) cannot agree a.e. with continuous difference plus constant, by density of complement of null set in open intervals. No GCL replay, no external catalogue edit."
+  },
+  "semantic_comparison": {
+    "original": "Direct 1951 de Bruijn scan p195 visually checked: measurable g, additive H, S shift-invariant a.e. for each fixed h; L2 local special case. Direct Er82e p76 visually checked: continuous g printed despite attribution to Laczkovich. Distinct hypotheses and conclusions.",
+    "current": "Maintained Dec30 2025 catalogue retrieved Dec31 repeats continuous g and affirmative attribution; actual FC384a0d0e79b08027ae992a3feda8fa75c794806a separates AEMeasurable g and false continuous variant, each sorry.",
+    "new_claim": "Laczkovich 1980 DOI 10.1007/BF01896840 endpoint delivered HTML, not readable PDF. Actual Fujita-Matrai 2010 p58 ([12] Laczkovich 1980) states measurable g and a.e. shift-small remainder. Direct primary historical scans pin the wording mismatch and later mathematical literature corroborates true measurable version. Negative translations follow by translate and negate; additive difference is a(t) without measurability, null set may vary with t. Step function previous source return reproduced: for any fixed t>0, indicator [-t,0) cannot agree a.e. with continuous difference plus constant, by density of complement of null set in open intervals. No GCL replay, no external catalogue edit.",
+    "negative_control": "20300 exact rational positive-shift checks. Analytic continuity contradiction independent of any regularity of additive or remainder."
+  },
+  "finite_fixture": {
+    "control_capture": "b3db802f7f284a399fdc316c62615c34",
+    "receipt_sha256": "e8b71ab63473792a896b2a072685c2dd38162172f040f4a80cc459eb78d71efe",
+    "scope": "20300 exact rational positive-shift checks. Analytic continuity contradiction independent of any regularity of additive or remainder."
+  }
+}

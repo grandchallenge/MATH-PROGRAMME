@@ -1,0 +1,933 @@
+[
+  {
+    "event": "agent_registered",
+    "match_id": null,
+    "payload": {
+      "sha256": "b9e59c44cfadfa0bb766e131fb583c1bc4089adf3fe4dea55aa6926e3d2f2f21"
+    },
+    "seq": 1
+  },
+  {
+    "event": "agent_registered",
+    "match_id": null,
+    "payload": {
+      "sha256": "cd233c02ec84a584f12a52c2a0859dd17301f929ed4d54a43812264918ee54fc"
+    },
+    "seq": 2
+  },
+  {
+    "event": "agent_registered",
+    "match_id": null,
+    "payload": {
+      "sha256": "50b61e8eb6a3d4f75fe60908b94f039f9ae284dd8688674bc5c795b80f02619e"
+    },
+    "seq": 3
+  },
+  {
+    "event": "campaign_frozen",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "fixtures": 12,
+      "manifest": {
+        "actions": 1500,
+        "agents": [
+          "b9e59c44cfadfa0bb766e131fb583c1bc4089adf3fe4dea55aa6926e3d2f2f21",
+          "cd233c02ec84a584f12a52c2a0859dd17301f929ed4d54a43812264918ee54fc",
+          "50b61e8eb6a3d4f75fe60908b94f039f9ae284dd8688674bc5c795b80f02619e"
+        ],
+        "bytes": 2000000,
+        "episodes": 8,
+        "game": "hanabi",
+        "identity": {
+          "campaign_sha256": "d7d05772107875c24a4657a62eec8190c43a59acbc9a27a7ffd925221c0776d0",
+          "engine_sha256": "fb5c0e1660330db66530456ef83f99124a861fa080aa5bd8ded85b79ff34afca",
+          "numpy": "1.26.4",
+          "open_spiel": "1.6.5"
+        },
+        "schedule": "ordered-distinct-round-robin-v1",
+        "seconds": 20.0,
+        "seeds": [
+          991101,
+          991201
+        ]
+      }
+    },
+    "seq": 4
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 0
+    },
+    "seq": 5
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 0,
+      "result": {
+        "actions": 535,
+        "elapsed_seconds": 0.3858230990008451,
+        "mean_returns": [
+          12.375,
+          12.375
+        ],
+        "returns": [
+          [
+            15.0,
+            15.0
+          ],
+          [
+            12.0,
+            12.0
+          ],
+          [
+            15.0,
+            15.0
+          ],
+          [
+            10.0,
+            10.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            16.0,
+            16.0
+          ],
+          [
+            15.0,
+            15.0
+          ],
+          [
+            16.0,
+            16.0
+          ]
+        ],
+        "trace_sha256": "f5f18b2288fca1c91a9201192c172016b3b519e6e56418e667860f767e505812",
+        "workers": [
+          {
+            "bytes_in": 197304,
+            "bytes_out": 4094,
+            "calls": 287
+          },
+          {
+            "bytes_in": 191135,
+            "bytes_out": 4053,
+            "calls": 282
+          }
+        ]
+      }
+    },
+    "seq": 6
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 1
+    },
+    "seq": 7
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 1,
+      "result": {
+        "actions": 214,
+        "elapsed_seconds": 0.14182099999743514,
+        "mean_returns": [
+          0.0,
+          0.0
+        ],
+        "returns": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "trace_sha256": "e642e98dd8ca5059fcd12bfbb65d93959bc298164b97b74542d5a763a62343ac",
+        "workers": [
+          {
+            "bytes_in": 76054,
+            "bytes_out": 1757,
+            "calls": 124
+          },
+          {
+            "bytes_in": 75919,
+            "bytes_out": 1768,
+            "calls": 124
+          }
+        ]
+      }
+    },
+    "seq": 8
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 2
+    },
+    "seq": 9
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 2,
+      "result": {
+        "actions": 561,
+        "elapsed_seconds": 0.37735119900025893,
+        "mean_returns": [
+          12.25,
+          12.25
+        ],
+        "returns": [
+          [
+            16.0,
+            16.0
+          ],
+          [
+            17.0,
+            17.0
+          ],
+          [
+            9.0,
+            9.0
+          ],
+          [
+            9.0,
+            9.0
+          ],
+          [
+            9.0,
+            9.0
+          ],
+          [
+            11.0,
+            11.0
+          ],
+          [
+            16.0,
+            16.0
+          ],
+          [
+            11.0,
+            11.0
+          ]
+        ],
+        "trace_sha256": "ead5269e5242c9fcb754e258f50dd26c646cbf126c476b8918963a202308a5d6",
+        "workers": [
+          {
+            "bytes_in": 198955,
+            "bytes_out": 4325,
+            "calls": 298
+          },
+          {
+            "bytes_in": 209628,
+            "bytes_out": 4203,
+            "calls": 297
+          }
+        ]
+      }
+    },
+    "seq": 10
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 3
+    },
+    "seq": 11
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 3,
+      "result": {
+        "actions": 219,
+        "elapsed_seconds": 0.14576889999443665,
+        "mean_returns": [
+          0.0,
+          0.0
+        ],
+        "returns": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "trace_sha256": "42bcfc146c1a9846d735bd2d4da85c9e948717b96acacda2ee4515652b110c73",
+        "workers": [
+          {
+            "bytes_in": 79748,
+            "bytes_out": 1803,
+            "calls": 127
+          },
+          {
+            "bytes_in": 77374,
+            "bytes_out": 1799,
+            "calls": 126
+          }
+        ]
+      }
+    },
+    "seq": 12
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 4
+    },
+    "seq": 13
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 4,
+      "result": {
+        "actions": 174,
+        "elapsed_seconds": 0.1197563000023365,
+        "mean_returns": [
+          0.0,
+          0.0
+        ],
+        "returns": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "trace_sha256": "8b8531171dd37d8bd941ac791612ce42141430f0fc69f1ece8913e83477e174e",
+        "workers": [
+          {
+            "bytes_in": 65761,
+            "bytes_out": 1535,
+            "calls": 108
+          },
+          {
+            "bytes_in": 59622,
+            "bytes_out": 1414,
+            "calls": 100
+          }
+        ]
+      }
+    },
+    "seq": 14
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 5
+    },
+    "seq": 15
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 5,
+      "result": {
+        "actions": 174,
+        "elapsed_seconds": 0.12600139899586793,
+        "mean_returns": [
+          0.0,
+          0.0
+        ],
+        "returns": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "trace_sha256": "f252acf713b043af47f48aff657d9ef0486855f25e428a9b1583ce919a479bfb",
+        "workers": [
+          {
+            "bytes_in": 63517,
+            "bytes_out": 1522,
+            "calls": 107
+          },
+          {
+            "bytes_in": 59768,
+            "bytes_out": 1424,
+            "calls": 101
+          }
+        ]
+      }
+    },
+    "seq": 16
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 6
+    },
+    "seq": 17
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 6,
+      "result": {
+        "actions": 569,
+        "elapsed_seconds": 0.3602732989966171,
+        "mean_returns": [
+          11.625,
+          11.625
+        ],
+        "returns": [
+          [
+            18.0,
+            18.0
+          ],
+          [
+            15.0,
+            15.0
+          ],
+          [
+            9.0,
+            9.0
+          ],
+          [
+            8.0,
+            8.0
+          ],
+          [
+            9.0,
+            9.0
+          ],
+          [
+            12.0,
+            12.0
+          ],
+          [
+            7.0,
+            7.0
+          ],
+          [
+            15.0,
+            15.0
+          ]
+        ],
+        "trace_sha256": "aa317cb029069de10f17ac9fb96ea17c9401e9e945b44677a5c2f582f75cb2fc",
+        "workers": [
+          {
+            "bytes_in": 207476,
+            "bytes_out": 4345,
+            "calls": 304
+          },
+          {
+            "bytes_in": 202905,
+            "bytes_out": 4304,
+            "calls": 299
+          }
+        ]
+      }
+    },
+    "seq": 18
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 7
+    },
+    "seq": 19
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 7,
+      "result": {
+        "actions": 194,
+        "elapsed_seconds": 0.12858099899312947,
+        "mean_returns": [
+          0.0,
+          0.0
+        ],
+        "returns": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "trace_sha256": "d0e8794e6f39c8934165367cd025e68f3cfd3b26ef1408d5d5113959d1a16a70",
+        "workers": [
+          {
+            "bytes_in": 67291,
+            "bytes_out": 1625,
+            "calls": 114
+          },
+          {
+            "bytes_in": 69749,
+            "bytes_out": 1614,
+            "calls": 114
+          }
+        ]
+      }
+    },
+    "seq": 20
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 8
+    },
+    "seq": 21
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 8,
+      "result": {
+        "actions": 563,
+        "elapsed_seconds": 0.3662316989939427,
+        "mean_returns": [
+          11.875,
+          11.875
+        ],
+        "returns": [
+          [
+            17.0,
+            17.0
+          ],
+          [
+            8.0,
+            8.0
+          ],
+          [
+            10.0,
+            10.0
+          ],
+          [
+            12.0,
+            12.0
+          ],
+          [
+            13.0,
+            13.0
+          ],
+          [
+            13.0,
+            13.0
+          ],
+          [
+            9.0,
+            9.0
+          ],
+          [
+            13.0,
+            13.0
+          ]
+        ],
+        "trace_sha256": "f8cfe6f724ad2bb2a5fc40e2fe34844844f929e5e72469ad8e104e48fd2e4900",
+        "workers": [
+          {
+            "bytes_in": 204583,
+            "bytes_out": 4309,
+            "calls": 301
+          },
+          {
+            "bytes_in": 199547,
+            "bytes_out": 4249,
+            "calls": 296
+          }
+        ]
+      }
+    },
+    "seq": 22
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 9
+    },
+    "seq": 23
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 9,
+      "result": {
+        "actions": 182,
+        "elapsed_seconds": 0.12409789900993928,
+        "mean_returns": [
+          0.0,
+          0.0
+        ],
+        "returns": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "trace_sha256": "d1191ca3b9ba27941b5c0dac563c6e41c0b5093695b59599df2775d79e04a663",
+        "workers": [
+          {
+            "bytes_in": 63977,
+            "bytes_out": 1535,
+            "calls": 108
+          },
+          {
+            "bytes_in": 65449,
+            "bytes_out": 1529,
+            "calls": 108
+          }
+        ]
+      }
+    },
+    "seq": 24
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 10
+    },
+    "seq": 25
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 10,
+      "result": {
+        "actions": 186,
+        "elapsed_seconds": 0.13216269999975339,
+        "mean_returns": [
+          0.0,
+          0.0
+        ],
+        "returns": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "trace_sha256": "309e56d3a06dea213158a8c01dd5e022f39444e97ac4cc13fe1795dd72ab12b9",
+        "workers": [
+          {
+            "bytes_in": 69121,
+            "bytes_out": 1622,
+            "calls": 114
+          },
+          {
+            "bytes_in": 64720,
+            "bytes_out": 1503,
+            "calls": 106
+          }
+        ]
+      }
+    },
+    "seq": 26
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 11
+    },
+    "seq": 27
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 11,
+      "result": {
+        "actions": 145,
+        "elapsed_seconds": 0.10806979901099112,
+        "mean_returns": [
+          0.0,
+          0.0
+        ],
+        "returns": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "trace_sha256": "cc6863820cd5be870493c060336bb1247ecb1c590fc610ff415910cb86d31fba",
+        "workers": [
+          {
+            "bytes_in": 53778,
+            "bytes_out": 1315,
+            "calls": 93
+          },
+          {
+            "bytes_in": 49914,
+            "bytes_out": 1217,
+            "calls": 86
+          }
+        ]
+      }
+    },
+    "seq": 28
+  }
+]

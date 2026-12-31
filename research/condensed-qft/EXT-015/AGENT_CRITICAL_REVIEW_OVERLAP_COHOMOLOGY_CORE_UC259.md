@@ -1,0 +1,7 @@
+# EXT-015 follow-on / UC259 — critical review of the overlap-closed cochain model
+
+**Verdict.** ACCEPT [UC258](OVERLAP_COHOMOLOGY_SMOOTH_CENTER_CORE_UC258.md) at d3310beddbfc4d1eb84f229d9597e12be5ea3c2e, proof blob eea12a23753c26b80d097bb1f77dc47b9d46b9b1. All ten frozen dependencies match and the whitespace check passed. Distinct non-author logical review in the same Codex system.
+
+The actual whole vacuum is realized in complete zero-vertex stages by 135.2. The projective continuity argument therefore composes smooth joint center profiles without any claim about the product of unrestricted hidden histories. The classical core is stable under its own differential and exterior composition. The quantum domain is its Wick image with the actual transported product. Smooth compact Green operators, the no-extra-jet proof and finite component occupancy give the all-open comparison. The binomial normalization and normalized orbit average identify blockwise moment evaluation with concatenation in the symmetric algebra, with the actual vacuum as base.
+
+**Scope check.** [UC150](MOVING_CENTER_OVERLAP_OBSTRUCTION_UC150.md) and [UC152](MOVING_CENTER_OVERLAP_ACCEPTANCE_UC152.md) are present and unchanged. The existing full raw same-open extension is obstructed at quantum power zero for the fixed and moving point sources. The actual overlap model in UC258 reaches every cohomology class and has its own explicit cochain domain.

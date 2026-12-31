@@ -1,0 +1,28 @@
+{
+  "record_type": "ERDOS_PV_A_ADMISSION_CUSTODY_BINDING/1",
+  "assignment_id": "ERDOS-PV-0602-A",
+  "problem_id": 602,
+  "phase": "A",
+  "protected_evidence_pull_request": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4658",
+  "protected_evidence_merge_commit": "c481e58c7af22f61c35848b5f9617dd9cfa914a8",
+  "protected_evidence_head": "9dafc92003cd37853848f8f3034c2adc74eb2f9c",
+  "protected_source_and_artifact_blob_ids": {
+    "governance/erdos_proof_verification/coverage/cohorts/0601-0700.json": "5cca9cb7c95513dfb9b306983caaae2a286150c8",
+    "governance/erdos_proof_verification/evidence/0602/A_SOURCE_SCOPE_RECONCILIATION_001.json": "ff01025e3dd1e35f0929d08eb29c3884433a775d",
+    "governance/erdos_proof_verification/evidence/0602/A_SOURCE_AND_DRIFT_REVIEW_001.md": "3192447c261b87996c3ff7bc30b7bb1de13723bd",
+    "governance/erdos_proof_verification/evidence/0602/A_RETURN_BINDING_001.json": "61b5cf0260c4a7a78de792be5db7a9c0d0530a92"
+  },
+  "current_main": "c481e58c7af22f61c35848b5f9617dd9cfa914a8",
+  "ancestry": "AUTHENTICATED_GITHUB_COMPARE_IDENTICAL",
+  "claim_actor": "fyremael",
+  "claim_sha": "7a9067b918cebea5c439e66d4accc0c90eba9c25",
+  "claim_ref": "refs/heads/gcl-pv-claims/ERDOS-PV-0602-A",
+  "source_issue_body_sha256": "6d1b277a53ef3de9f455d187094c353dce6fdbefcbe7615c35f2e83df75d891e",
+  "unique_result": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3218#issuecomment-8233789265",
+  "unique_result_sha256": "2468ceb7a176a105b6847bf8a7dae3f76bdbcb76a7430aec30fc49251fd2da2d",
+  "source_conflict_remains": true,
+  "triage_decision": "PENDING",
+  "mathcert_certified": false,
+  "editorial_article_admitted": false,
+  "release_state": "PENDING_EXACT_PROTECTED_CUSTODY_MERGE_AND_AUTHENTICATED_READBACK"
+}

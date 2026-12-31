@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
@@ -12,6 +13,9 @@ import sys
 from typing import Iterable
 
 import jsonschema
+
+from formal_contract_dependency import CONTRACT_FILES, contract_only_safe
+from formal_runtime_projection import prepare_hosted_projection, verify_projection
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY_PATH = ROOT / "governance/formal_validation_registry.json"
@@ -44,6 +48,8 @@ def validate_registry(registry: dict) -> None:
     if len(ids) != len(set(ids)):
         raise FormalValidationError("formal lane ids must be unique")
     by_id = {lane["id"]: lane for lane in lanes}
+    if registry["sentinels"].get("scheduled_replay_behavior") != "REGISTRY_ASSURANCE_ONLY":
+        raise FormalValidationError("scheduled formal replay must be registry assurance only")
     sentinel = registry["sentinels"]["legacy_formal_lanes"]
     if set(sentinel) != {"log-gcd", "pc-wp04", "union-closed-mathcert"}:
         raise FormalValidationError("legacy formal sentinel lane set drift")
@@ -64,6 +70,10 @@ def validate_registry(registry: dict) -> None:
         ".github/workflows/formal-validation.yml",
         "ci/formal_validation.py",
         "ci/test_formal_validation.py",
+        "ci/formal_contract_dependency.py",
+        "ci/formal_runtime_projection.py",
+        "ci/test_formal_runtime_projection.py",
+        "ci/test_formal_contract_dependency.py",
         "governance/formal_validation_registry.json",
         "schemas/formal_validation_registry.schema.json",
     }
@@ -104,11 +114,18 @@ def classify_paths(paths: Iterable[str], registry: dict) -> dict:
     controls = registry["control_plane"]
 
     control_hits = [p for p in changed if any(matches(p, pat) for pat in controls["full_fanout_patterns"])]
+    contract_hits = [p for p in control_hits if p in CONTRACT_FILES]
+    # Only exact policy-only files excluded from the hosted formal input
+    # tree can avoid a Lean replay. Actual formal TCB changes still full-fanout.
     if control_hits:
-        return result(changed, all_ids, "control_plane_full_fanout", control_hits, [])
+        safe = False
+        if contract_hits and len(contract_hits) == len(control_hits):
+            safe, _ = contract_only_safe(ROOT, registry)
+        if not safe:
+            return result(changed, all_ids, "control_plane_full_fanout", control_hits, [])
 
     selected: set[str] = set()
-    matched_paths: set[str] = set()
+    matched_paths: set[str] = set(contract_hits)
     for lane_id, lane in lanes.items():
         for path in changed:
             if any(matches(path, pat) for pat in lane["material_patterns"]):
@@ -144,7 +161,8 @@ def classify_paths(paths: Iterable[str], registry: dict) -> dict:
             "unclassified executable/formal path(s): " + ", ".join(sorted(unknown))
         )
 
-    reason = "material_lanes" if selected else "no_formal_material_change"
+    reason = ("material_lanes" if selected else "nonformal_contract_only" if contract_hits
+              else "no_formal_material_change")
     return result(changed, [lane_id for lane_id in all_ids if lane_id in selected], reason, [], [])
 
 
@@ -168,8 +186,26 @@ def git(*args: str, cwd: Path = ROOT, check: bool = True) -> subprocess.Complete
 def diff_paths(base: str, head: str, root: Path = ROOT) -> list[str]:
     if not SHA40.fullmatch(base) or not SHA40.fullmatch(head):
         raise FormalValidationError("event diff identities must be full commit SHAs")
-    cp = git("diff", "--name-only", "--diff-filter=ACMR", f"{base}...{head}", cwd=root)
-    return normalize_paths(line for line in cp.stdout.splitlines() if line)
+    # Include deletions and *both* sides of renames. A deleted/moved formal
+    # source is a material change, not an excuse to skip its proof obligation.
+    cp = git("diff", "--name-status", "-z", "--diff-filter=ACDMRT",
+             f"{base}...{head}", cwd=root)
+    tokens = cp.stdout.split("\0")
+    if not tokens or tokens[-1] != "":
+        raise FormalValidationError("truncated NUL-delimited Git name/status readback")
+    tokens.pop()
+    changed = []
+    i = 0
+    while i < len(tokens):
+        status = tokens[i]
+        if not status or status[0] not in "ACDMRT":
+            raise FormalValidationError(f"unrecognized Git diff status: {status!r}")
+        width = 2 if status[0] in "RC" else 1
+        if i + width >= len(tokens):
+            raise FormalValidationError("truncated Git rename/change pair")
+        changed.extend(tokens[i + 1:i + width + 1])
+        i += 1 + width
+    return normalize_paths(changed)
 
 
 def event_plan(event_name: str, event: dict, registry: dict, root: Path = ROOT) -> dict:
@@ -177,8 +213,7 @@ def event_plan(event_name: str, event: dict, registry: dict, root: Path = ROOT) 
         expected = registry["sentinels"]["legacy_formal_cron"]
         if event.get("schedule") != expected:
             raise FormalValidationError(f"unknown formal sentinel schedule: {event.get('schedule')!r}")
-        lane_ids = list(registry["sentinels"]["legacy_formal_lanes"])
-        plan = result([], lane_ids, "protected_main_formal_sentinel", [], [])
+        plan = result([], [], "protected_main_formal_registry_assurance", [], [])
         plan["mode"] = "sentinel"
         return plan
     if event_name == "workflow_dispatch":
@@ -356,7 +391,7 @@ def validate_union_evidence(root: Path = ROOT) -> None:
             raise FormalValidationError(f"Union-Closed evidence {key} drift")
 
 
-def execute_lane(lane_id: str, mode: str, changed_paths: list[str], registry: dict, root: Path = ROOT) -> dict:
+def execute_lane(lane_id: str, mode: str, changed_paths: list[str], registry: dict, root: Path = ROOT, *, projection: dict | None = None) -> dict:
     lanes = lane_map(registry)
     if lane_id not in lanes:
         raise FormalValidationError(f"unknown formal lane: {lane_id}")
@@ -389,6 +424,8 @@ def execute_lane(lane_id: str, mode: str, changed_paths: list[str], registry: di
         "changed_paths": changed_paths,
         "compiled_local_lean_closure": compiled,
     }
+    if projection is not None:
+        record["runtime_projection"] = verify_projection(root, projection["source_commit"])
     out = root / ".formal-validation" / lane_id / "result.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -432,7 +469,10 @@ def command_run(args: argparse.Namespace) -> int:
         changed = normalize_paths(json.loads(args.changed_paths_json))
     except json.JSONDecodeError as exc:
         raise FormalValidationError("changed-path JSON is invalid") from exc
-    record = execute_lane(args.lane, args.mode, changed, registry)
+    if os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        raise FormalValidationError("clock-triggered scientific replay is forbidden")
+    projection = prepare_hosted_projection(ROOT)
+    record = execute_lane(args.lane, args.mode, changed, registry, projection=projection)
     print(json.dumps(record, sort_keys=True))
     return 0
 

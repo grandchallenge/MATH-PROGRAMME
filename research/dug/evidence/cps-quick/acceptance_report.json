@@ -1,0 +1,114 @@
+{
+  "gates": {
+    "all_admitted_results_are_informative_and_sharper": {
+      "passed": true,
+      "value": 4
+    },
+    "all_applicable_tran_vu_bounds_cover_observed": {
+      "passed": true,
+      "value": 8
+    },
+    "all_fixture_expectations_match": {
+      "passed": true,
+      "required": 10,
+      "value": 10
+    },
+    "all_required_figures_present": {
+      "missing_png": [],
+      "missing_svg": [],
+      "passed": true,
+      "value": [
+        "01_regime_bound_comparison",
+        "02_directional_coupling_sweep",
+        "03_gap_sweep",
+        "04_perturbation_sweep",
+        "05_halving_rank_penalty",
+        "06_admission_map",
+        "07_observed_vs_bounds",
+        "08_nonnormality_separation",
+        "09_realification_validation"
+      ]
+    },
+    "all_required_regimes_present": {
+      "missing": [],
+      "passed": true,
+      "value": [
+        "classical_sharper_large_gap",
+        "complex_realification",
+        "gap_failure",
+        "high_halving_rank_penalty",
+        "nonnormal_singular_stability",
+        "rank_two_cluster",
+        "signal_scale_failure",
+        "strong_local_coupling",
+        "valid_but_vacuous",
+        "weak_directional_coupling"
+      ]
+    },
+    "html_report_required": {
+      "passed": true,
+      "value": "wp00-quick-output/index.html"
+    },
+    "minimum_png_count": {
+      "passed": true,
+      "threshold": 9,
+      "value": 9
+    },
+    "minimum_svg_count": {
+      "passed": true,
+      "threshold": 9,
+      "value": 9
+    },
+    "realification_operator_norm_relative_error_max": {
+      "passed": true,
+      "threshold": 1e-10,
+      "value": 4.2820731859993667e-16
+    },
+    "realification_singular_duplication_relative_error_max": {
+      "passed": true,
+      "threshold": 1e-10,
+      "value": 4.2820731859993667e-16
+    }
+  },
+  "passed": true,
+  "schema_version": 1,
+  "specification": {
+    "gates": {
+      "all_admitted_results_are_informative_and_sharper": true,
+      "all_applicable_tran_vu_bounds_cover_observed": true,
+      "all_fixture_expectations_match": true,
+      "all_required_figures_present": true,
+      "all_required_regimes_present": true,
+      "html_report_required": true,
+      "minimum_png_count": 9,
+      "minimum_svg_count": 9,
+      "realification_operator_norm_relative_error_max": 1e-10,
+      "realification_singular_duplication_relative_error_max": 1e-10
+    },
+    "package": "tran_vu_characterization",
+    "required_figures": [
+      "01_regime_bound_comparison",
+      "02_directional_coupling_sweep",
+      "03_gap_sweep",
+      "04_perturbation_sweep",
+      "05_halving_rank_penalty",
+      "06_admission_map",
+      "07_observed_vs_bounds",
+      "08_nonnormality_separation",
+      "09_realification_validation"
+    ],
+    "required_regimes": [
+      "weak_directional_coupling",
+      "classical_sharper_large_gap",
+      "valid_but_vacuous",
+      "gap_failure",
+      "signal_scale_failure",
+      "strong_local_coupling",
+      "high_halving_rank_penalty",
+      "complex_realification",
+      "nonnormal_singular_stability",
+      "rank_two_cluster"
+    ],
+    "schema_version": 1
+  }
+}

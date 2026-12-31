@@ -1,0 +1,96 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0640-A",
+  "problem_id": 640,
+  "parent_cohort_issue": 3218,
+  "source_audit_issue": 1911,
+  "claim_sha": "3f9b9fcdeb50344e124231e2574414a92fa0bfdf",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "1521fe9959fd90fc35448e9c48c99e289dfa5d14622cc89d027b4bacc353f15b",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 7030478101,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1911#issuecomment-7030478101",
+      "sha256": "b7778c96d787eed18eeb7ba5a3038a462b14e256b6f5e7ece629557fb40b5f44"
+    },
+    {
+      "id": 7030486524,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1911#issuecomment-7030486524",
+      "sha256": "0209d8624b3ac2f000476c1a51d8096371ac71d2dc90a18650bf341d5cd0e3b9"
+    },
+    {
+      "id": 8213047268,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1911#issuecomment-8213047268",
+      "sha256": "1018398b6f72ffeea7309fd1ff20ec058095d6c0bb876c0772acd90e460e421c"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 640,
+    "blob": "9749dc1fb5e64f4da80645b1f350c37aa9603a35",
+    "path": "governance/erdos_compendium/editorial/0640.md",
+    "norm": "7b3ac5bb9fde3a429628f7a09e2d3312953bc83d6c52f9f60963dba11ce382ed",
+    "maths": 8,
+    "stage": "e56640a1a7a8dc4b47981dcd0dd800f5f7ba705e",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0640-FC.lean": {
+      "file": "0640-FC.lean",
+      "sha256": "e17fe323ff9834eadbcf022a5763c466a3e8d9229d77f2e4e66fbb706524d171",
+      "bytes": 2185
+    },
+    "0640-external.lean": {
+      "file": "0640-external.lean",
+      "sha256": "a32b913dc6814c6f977cd53ab3e65e3925d5b2da33e2dc683b0b11de2f6adef6",
+      "bytes": 343075
+    },
+    "0640-catalogue.html": {
+      "file": "0640-catalogue.html",
+      "sha256": "66abf37fdae8f8536c70182914b1dfb2c6b6e54a0c3bdb012e7f07413b11236d",
+      "bytes": 28943
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "cd68550bd39c596c77e09c7e9b182c8e94b880acb1d8c25a416c5b77d5e4aa9a",
+      "bytes": 1548
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "cfc29c46b0e6460f399cc485f20aa2ca8d7ac43f16a76cea264e10688e402cee",
+      "bytes": 665
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1911#issuecomment-8213047268 reused in full. Original issue 1911 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-0640-SOURCE-RECONCILIATION/1 \u2014 2026-12-30 UTC\nOriginal RESULT/1 7030478101 and critical 7030486524 reused. Current catalogue Dec21 2026 OPEN with nonendorsed new negative claim for k\u22654; FC 53841f2d... main and k=3 variant local sorry. Direct exact external shubhamphal/erdos-640 cb98b4011e3d76cce6ede393d3b137763625fe15/Erdos640.lean SHA256 a32b913dc6814c6f977cd53ab3e65e3925d5b2da33e2dc683b0b11de2f6adef6 lines4650\u20134686 actual bodies of erdos_640_false_of_four_le, not_erdos_640, erdos_640_iff_eq_three. Uses arbitrary large chromatic graph whose every odd cycle induces \u22643-colorable graph; quantifier exact, path replacement is not assumed without source. k=3 proof elementary, C odd gives chi\u22653 and all bipartite graphs exclude odd cycles. Original Er97d p84 original full text not secured. HOLD material source reconciliation for new negative external claim, no theorem replay or proof-status/cert change; no duplicate research.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 9749dc1fb5e64f4da80645b1f350c37aa9603a35. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1911#issuecomment-8213047268 reused in full. Original issue 1911 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-0640-SOURCE-RECONCILIATION/1 \u2014 2026-12-30 UTC\nOriginal RESULT/1 7030478101 and critical 7030486524 reused. Current catalogue Dec21 2026 OPEN with nonendorsed new negative claim for k\u22654; FC 53841f2d... main and k=3 variant local sorry. Direct exact external shubhamphal/erdos-640 cb98b4011e3d76cce6ede393d3b137763625fe15/Erdos640.lean SHA256 a32b913dc6814c6f977cd53ab3e65e3925d5b2da33e2dc683b0b11de2f6adef6 lines4650\u20134686 actual bodies of erdos_640_false_of_four_le, not_erdos_640, erdos_640_iff_eq_three. Uses arbitrary large chromatic graph whose every odd cycle induces \u22643-colorable graph; quantifier exact, path replacement is not assumed without source. k=3 proof elementary, C odd gives chi\u22653 and all bipartite graphs exclude odd cycles. Original Er97d p84 original full text not secured. HOLD material source reconciliation for new negative external claim, no theorem replay or proof-status/cert change; no duplicate research.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 9749dc1fb5e64f4da80645b1f350c37aa9603a35. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "d9695832410244848f23cec96ed01fda",
+    "receipt_sha256": "e75d7aad2b0487feafe94e804f5e887d0a6a203066d8b77ef465ca0ad5180e05",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

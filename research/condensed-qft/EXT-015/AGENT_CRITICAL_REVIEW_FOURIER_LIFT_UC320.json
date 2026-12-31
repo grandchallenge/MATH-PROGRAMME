@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "work_class": "substantive",
+  "effects": [
+    "material_result"
+  ],
+  "reviewer_system_id": "Codex",
+  "logical_pass_id": "REACH-UC319-REFEREE-02",
+  "role": "Referee",
+  "mode": "non_authoring_read_only",
+  "subject": {
+    "repository": "grandchallenge/MATH-PROGRAMME",
+    "commit": "015a8ac9031c52c45a244d50af5c9d4802139acd",
+    "tree": "0c4ec39c2e2e2e0e28d62fd78f938a0ec7d65789",
+    "base_commit": "745550a9651520b37b0a3c5d4148b62322f253ba",
+    "dependency_closure_sha256": "c8c33fa92c77916fc03489a2882586d3dd30637d80926d642b1233b3e1eca004",
+    "material_evidence_sha256": "1b40b20e2f222395fb45a483e8406977b8ea9f64bd2016fdf8a8bd74d283a4e2"
+  },
+  "criteria": [
+    "Verify the corrected subject, adoption and source closure, including both first-pass findings.",
+    "Check the common-order diagonal, preservation of the original denominator and point-jet estimates without simultaneous lifts.",
+    "Test the liquid Fourier identity, construction and monicity on the entire tensor before taking boundaries.",
+    "Check quantum closure and the comparison of complexes, including moving and invisible controls."
+  ],
+  "finding": "approved",
+  "evidence": [
+    "The separate Codex referee verified subject 015a8ac9031c52c45a244d50af5c9d4802139acd at proof blob 472671e639ee499c854a35eb1a782e61f42aa769, tree 0c4ec39c2e2e2e0e28d62fd78f938a0ec7d65789, parent 31f77dbc828f72242602035377a1c64d482756da and protected base 745550a9651520b37b0a3c5d4148b62322f253ba. Both revised SHA-256 digests, 34 repository bindings, two standards bindings and all 24 frozen input rows passed. All four internal proof links resolve.",
+    "The first pass requested changes. UC318 is now linked and bound, and h_m=1+nu_2(m) explicitly supplies recurring heights for the nonzero control. Both findings are resolved. The substantive argument is otherwise unchanged.",
+    "One diagonal truncation suffices for all mixed rows and its tails are rapid one physical order weaker. The fixed-setting estimate beyond each band trades a polynomial loss for an additional spatial order. Interpolation in log width removes regulator-depth dependence from the exponent.",
+    "The normalized Fourier plots give the stage inclusion in bounded operators. Contraction after lifting through the scalar quotient tests whole tensors. Uniform rapid interpolation after increasing the order by one forces the dual contraction to vanish without assuming tensor flatness.",
+    "The multiplication estimates preserve the common-order condition. The compact affine moment homotopy and Wick transport justify closure and the objectwise weightwise quasi-isomorphism. A moving point distinguishes the stationary tensor from the larger scalar image.",
+    "Approved only for provisional research. The full moving-input criterion, general finite scalar readout and unconditional R3 remain outside the result. The review confers neither external certification nor GitHub authority."
+  ],
+  "unresolved_obligations": [],
+  "reserved_authority_ref": null,
+  "authority_claims": {
+    "human_authorized": false,
+    "mathcert_certified": false
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1037-A",
+  "problem_id": 1037,
+  "parent_cohort_issue": 3222,
+  "source_audit_issue": 2308,
+  "claim_sha": "bada338ac871a697ca1e3036348cd9a6c05639c2",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "de9d5dfbb9c065e0059034a5358db480a6ce1249197acce443cd71be90e46024",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6861615472,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2308#issuecomment-6861615472",
+      "sha256": "8ad2e511d3145d9b34e9fe21655c43062ccbd841be1d3f8a4414adf0f2b03eb8"
+    },
+    {
+      "id": 7265392629,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2308#issuecomment-7265392629",
+      "sha256": "92d4f8856c5954a12d3bcdf0ce34c481eedcb84dd13f2b197b48340a37cba155"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1037,
+    "blob": "ea1c3eb8f0b1c912da4d782fc1bccf1326fbef58",
+    "path": "governance/erdos_compendium/editorial/1037.md",
+    "norm": "5eeffbf0012e57774853fd169ffea3b4ef29282b933705b5febe6bba5b7ec8f0",
+    "maths": 29,
+    "stage": "8d6076c0925d9e292d0f8361178b8ab834ad7b1d",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": {
+    "comment_id": 7265392629,
+    "disposition": "PRESERVED_NOT_CLEARED"
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody; preserve source integrity and scoped editorial decision.",
+  "literature_status_current": "SOURCE_BOUND_ASYMPTOTIC_COUNTEREXAMPLE__EXACT_THREE_QUARTERS_VARIANT_GAP__SOURCE_INTEGRITY_HOLD",
+  "source_files": {
+    "1037-catalogue.html": {
+      "file": "1037-catalogue.html",
+      "sha256": "deb50e4c2b0edbb06e752052fd12f9c0ff169daa3ec5c4bd153ff2f406c4df00",
+      "bytes": 28072
+    },
+    "1037-forum.html": {
+      "file": "1037-forum.html",
+      "sha256": "13da8d38ccce0279f2809ced957a4a8097f91aa57b469fe8cac8da44a9966309",
+      "bytes": 55158
+    },
+    "1037-FC.lean": {
+      "file": "1037-FC.lean",
+      "sha256": "3d5ac1b24c2706a40a182f054218ac832895c879d5887dba33817c02c3044220",
+      "bytes": 2925
+    },
+    "1037-external.lean": {
+      "file": "1037-external.lean",
+      "sha256": "2ac5648b772e143a0a47e242b9f9af2b1cdc967e1db212c7c50665bb3544dd62",
+      "bytes": 130136
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "d0d4e06d7cee7e7c72fc85eed59e1fb6b21b1656f9e502e8489e2f1ae476904e",
+      "bytes": 1908
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "6e5d9e3b4f51766c796272939b8ddea9e51c5c5c816d83d26649e3bac8fe4858",
+      "bytes": 278
+    }
+  },
+  "source_lock": {
+    "original": "Er93 p347 publisher scan unavailable; modern precise quantifier interpreted as each positive eps,C eventually all graphs with each degree at most twice and > (1/2+eps)n distinct. Historical stronger 2/3+eps reported, distinct.",
+    "current": "Current catalogue DISPROVED, exact 3n/4 claim in text; FC384a0d0e... main negation and stronger exact variant all sufficiently large n have sorry bodies.",
+    "new_claim": "Actual Cambie/Chan/Hunter forum Sep2025 and curator Jan2026 quantifiers. Four-copy construction with sorted identical base degrees d_i and cross i+j<=2m: lower set D={d_i+2m-i}, upper m+D, each size2m, interval overlap at most m+spread. Union >=3m-spread, hence asymptotic 3/4-o(1) for random base, homogeneous size O(log n). Explicit K5 minus two adjacent edges has base [4,4,3,3,2], yields 14 distinct of20, not exact 15; not counterexample to stronger existential result, only nonautomatic construction claim. External plby/lean-proofs pinned 8822f7ddef30fadbd92e1c6ab4ed897af356af5e v4.29.1 Theorem_Main_Fixed_m and Main explicit degree-occurrence cap, guarantee 3m-4sqrt(m log m)-1 and eps<1/4 multiples of4. Final not_erdos_1037 omits multiplicity assumption, but earlier witness supplies it. No kernel replay."
+  },
+  "semantic_comparison": {
+    "original": "Er93 p347 publisher scan unavailable; modern precise quantifier interpreted as each positive eps,C eventually all graphs with each degree at most twice and > (1/2+eps)n distinct. Historical stronger 2/3+eps reported, distinct.",
+    "current": "Current catalogue DISPROVED, exact 3n/4 claim in text; FC384a0d0e... main negation and stronger exact variant all sufficiently large n have sorry bodies.",
+    "new_claim": "Actual Cambie/Chan/Hunter forum Sep2025 and curator Jan2026 quantifiers. Four-copy construction with sorted identical base degrees d_i and cross i+j<=2m: lower set D={d_i+2m-i}, upper m+D, each size2m, interval overlap at most m+spread. Union >=3m-spread, hence asymptotic 3/4-o(1) for random base, homogeneous size O(log n). Explicit K5 minus two adjacent edges has base [4,4,3,3,2], yields 14 distinct of20, not exact 15; not counterexample to stronger existential result, only nonautomatic construction claim. External plby/lean-proofs pinned 8822f7ddef30fadbd92e1c6ab4ed897af356af5e v4.29.1 Theorem_Main_Fixed_m and Main explicit degree-occurrence cap, guarantee 3m-4sqrt(m log m)-1 and eps<1/4 multiples of4. Final not_erdos_1037 omits multiplicity assumption, but earlier witness supplies it. No kernel replay.",
+    "negative_control": "33867 labelled base graphs m1..6; 780 fail exact 3m for this construction, all satisfy spread bound. Explicit negative control m5 and asymptotic proof source mapping."
+  },
+  "finite_fixture": {
+    "control_capture": "1b72825ae8d84ba281e67a020b2f6e69",
+    "receipt_sha256": "cb6649391b2bff29d74f7f767c61b3a642aed1a7a1538795f000246bce3e8336",
+    "scope": "33867 labelled base graphs m1..6; 780 fail exact 3m for this construction, all satisfy spread bound. Explicit negative control m5 and asymptotic proof source mapping."
+  }
+}

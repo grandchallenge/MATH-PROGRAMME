@@ -1,0 +1,128 @@
+{
+  "repository": "ibrahimmian36/centurion",
+  "revision": "76ed2325673ade215d8ce56e2c6d66bffd6d0ed4",
+  "roots": [
+    "Erdos7/AxiomAudit.lean",
+    "Erdos7/AxiomCheck.lean"
+  ],
+  "local_closure": [
+    "Erdos7.lean",
+    "Erdos7/AbundancyFloor.lean",
+    "Erdos7/AxiomAudit.lean",
+    "Erdos7/AxiomCheck.lean",
+    "Erdos7/Bridge.lean",
+    "Erdos7/Capacity.lean",
+    "Erdos7/Density.lean",
+    "Erdos7/Enumeration.lean"
+  ],
+  "external_frontier": [
+    "Mathlib"
+  ],
+  "sources": {
+    "Erdos7.lean": {
+      "blob": "62b8739f78341ef874aa80ac38353b314a4a7e71",
+      "sha256": "d071b3de0de5be780d0b565386690b8d54133aa1e4afd5f0fc3a689ad5730efe",
+      "lines": 5,
+      "imports": [
+        "Erdos7.Density",
+        "Erdos7.AbundancyFloor",
+        "Erdos7.Capacity",
+        "Erdos7.Enumeration",
+        "Erdos7.Bridge"
+      ],
+      "potential_placeholders": []
+    },
+    "Erdos7/AbundancyFloor.lean": {
+      "blob": "472d318ff9a99333d41f19733ebd8a83d70073ee",
+      "sha256": "390c70b05fad9e55bd4e543e60f9d4aefa895835759242e7c8947662075bcbcc",
+      "lines": 107,
+      "imports": [
+        "Erdos7.Density"
+      ],
+      "potential_placeholders": []
+    },
+    "Erdos7/AxiomAudit.lean": {
+      "blob": "8196010711ee15188e685337c46c19acf4972ceb",
+      "sha256": "de6628cc4ca92ff0dbab3771f64db50a6399ed6dbd5ba09a9a62d038d43a49dc",
+      "lines": 52,
+      "imports": [
+        "Erdos7"
+      ],
+      "potential_placeholders": []
+    },
+    "Erdos7/AxiomCheck.lean": {
+      "blob": "73c1fda3a88fc1931dfa1b6da2b7a15f3d3d9a5a",
+      "sha256": "db79046232421dd1af41d6db44a6a35d952bd3345bcc70ad63c9a19a030a12e2",
+      "lines": 79,
+      "imports": [
+        "Erdos7.Density",
+        "Erdos7.AbundancyFloor",
+        "Erdos7.Capacity",
+        "Erdos7.Enumeration",
+        "Erdos7.Bridge"
+      ],
+      "potential_placeholders": []
+    },
+    "Erdos7/Bridge.lean": {
+      "blob": "e2361ea318a10773ebddfe309c500a79345427bf",
+      "sha256": "3bebe1404489735f8cc0a2c45822f45ecedf6e1efc723bf45b205f9041d66ad0",
+      "lines": 344,
+      "imports": [
+        "Erdos7.Enumeration"
+      ],
+      "potential_placeholders": []
+    },
+    "Erdos7/Capacity.lean": {
+      "blob": "07bbab560750a5e540e4259f44a418de63cb5130",
+      "sha256": "b27fccfddeedb43300de720d00e7641a7da70e6e3adeba7c01846608a54c40cf",
+      "lines": 630,
+      "imports": [
+        "Erdos7.Density",
+        "Erdos7.AbundancyFloor"
+      ],
+      "potential_placeholders": []
+    },
+    "Erdos7/Density.lean": {
+      "blob": "9e789045d9484437d63e43a8ea4d8ae3a6486f3d",
+      "sha256": "fe8541238fe2929aa34e58b39bc115c87a68fb59deafb6f46efea9144ee07844",
+      "lines": 201,
+      "imports": [
+        "Mathlib"
+      ],
+      "potential_placeholders": []
+    },
+    "Erdos7/Enumeration.lean": {
+      "blob": "1a24568964074c7037eca0f2f2f6c9d2b48f163a",
+      "sha256": "693097befdc59aa4114b22db3a2aa523d2200fc86aa29b1e04ca2fc7dff66d96",
+      "lines": 419,
+      "imports": [
+        "Erdos7.Capacity"
+      ],
+      "potential_placeholders": []
+    },
+    "lake-manifest.json": {
+      "blob": "a20e077ff2f1c0af0564dcde98ab5dda27585bd2",
+      "sha256": "56cb5b06edcb029699a7118e08bbe1673618015338fc5afe15212ac7f56bea87",
+      "lines": 96,
+      "imports": [],
+      "potential_placeholders": []
+    },
+    "lakefile.toml": {
+      "blob": "37cbf8f85de11b34372b3a627e2f9fcb98e976cf",
+      "sha256": "37659ae4d753c76cd4b17b8bbfb9004991737a14b17d8ea69d325d9ec94c91ca",
+      "lines": 18,
+      "imports": [],
+      "potential_placeholders": []
+    },
+    "lean-toolchain": {
+      "blob": "af9e5d339aeb37e4e6ba2603fb873e637678e304",
+      "sha256": "54727eec5cba149c18842e6deb5c41b369d66455c93ce135d7d5347c782b2325",
+      "lines": 1,
+      "imports": [],
+      "potential_placeholders": []
+    }
+  },
+  "external_mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "lexical_scan_only": true,
+  "kernel_replayed": false
+}

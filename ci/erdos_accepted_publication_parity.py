@@ -9,9 +9,22 @@ import json
 import re
 from bs4 import BeautifulSoup, NavigableString
 import markdown
+from erdos_compendium import GENERATED_CATALOGUE_HEADING, GENERATED_PV_HEADING
 
 HEADINGS=('The question in plain language','A small example','What is known',
           "GCL's current state",'What remains','Sources and claim boundaries')
+
+# MkDocs 1.6.1 supplies toc, tables and fenced_code by default; the
+# protected mkdocs.yml adds admonition and generic arithmatex. Do not use
+# the "extra" umbrella: its md_in_html extension can misparse raw
+# mathematical inequalities such as 1<C1<n_{i+1}/n_i<C2 as HTML and
+# reorder authored prose. The comparison remains exact to the deployed
+# renderer, including all authored sections and TeX.
+def _source_markdown(source: str) -> str:
+    return markdown.markdown(
+        source, extensions=['toc','tables','fenced_code','admonition','pymdownx.arithmatex'],
+        extension_configs={'pymdownx.arithmatex': {'generic': True}},
+    )
 
 def _fail(msg): raise ValueError('ACCEPTED_PUBLICATION_PARITY_'+msg)
 def _math(tex):
@@ -22,20 +35,55 @@ def _math(tex):
     tex=re.sub(r'\\+\]$','',tex)
     return re.sub(r'\s+','',tex)
 
-def _sections(soup):
+EVIDENCE_ADDENDUM_HEADING = 'Evidence update — 24 November 2026'
+
+def _addendum_signature(heading):
+    # The dated evidence addendum is generated from a protected, blob-bound
+    # manifest. Its text, paragraph sequence and absolute evidence links are
+    # verified separately, never silently included in or omitted from source.
+    blocks=[]
+    for node in heading.next_siblings:
+        if getattr(node,'name',None)=='h2':break
+        if not getattr(node,'name',None):
+            if str(node).strip():_fail('ADDENDUM_UNEXPECTED_CONTENT')
+            continue
+        if node.name!='p' or node.select('.arithmatex'):_fail('ADDENDUM_UNEXPECTED_CONTENT')
+        tags=[]
+        for child in node.find_all(True):
+            if child.name not in ('strong','em','a','code'):_fail('ADDENDUM_UNEXPECTED_CONTENT')
+            tags.append((child.name,child.get('href') if child.name=='a' else None))
+        blocks.append((' '.join(node.get_text(' ',strip=True).split()),tags))
+    if not blocks:_fail('ADDENDUM_EMPTY')
+    return blocks
+
+def _sections(soup, *, allow_generated=False, expected_addendum=''):
     headings=soup.find_all('h2')
+    if expected_addendum:
+        if not allow_generated:_fail('ADDENDUM_AUTHORITY')
+        expected=BeautifulSoup(_source_markdown(expected_addendum),'html.parser')
+        expected_headings=expected.find_all('h2')
+        if (len(expected_headings)!=1 or expected_headings[0].get_text(' ',strip=True)!=EVIDENCE_ADDENDUM_HEADING
+                or not headings or headings[0].get_text(' ',strip=True)!=EVIDENCE_ADDENDUM_HEADING):
+            _fail('ADDENDUM_HEADING')
+        if _addendum_signature(expected_headings[0])!=_addendum_signature(headings[0]):
+            _fail('ADDENDUM_CHANGED')
+        headings=headings[1:]
     found=[h.get_text(' ',strip=True) for h in headings]
-    # A site contains a preceding heading, so seek the exactly delimited editorial six.
-    # The main article is authored as exactly six canonical editorial sections.
-    # Extra headings are not silently ignored in acceptance-critical comparison.
-    if tuple(found[:6])!=HEADINGS or found[6:] not in ([],['Catalogue and evidence provenance']):_fail('HEADING_SEQUENCE')
+    # The source must contain exactly the six authored sections. The generator
+    # appends catalogue provenance, then optional recorded verification evidence.
+    # Permit only this exact ordered rendered suffix, not arbitrary extra headings.
+    allowed = [ [] ]
+    if allow_generated:
+        allowed.extend([[GENERATED_CATALOGUE_HEADING],
+                        [GENERATED_CATALOGUE_HEADING, GENERATED_PV_HEADING]])
+    if tuple(found[:6])!=HEADINGS or found[6:] not in allowed:_fail('HEADING_SEQUENCE')
     chosen=headings[:6]
     result=[];maths=[]
     for h in chosen:
         blocks=[]
         for node in h.next_siblings:
             if getattr(node,'name',None)=='h2':break
-            if getattr(node,'name',None) not in ('p','ul','ol','pre','blockquote','table','div'):continue
+            if getattr(node,'name',None) not in ('p','ul','ol','pre','blockquote','table','div','h3','h4','h5','h6'):continue
             if node.name=='div' and 'arithmatex' not in node.get('class',[]):continue
             frag=BeautifulSoup(str(node),'html.parser')
             for elem in frag.select('.arithmatex'):
@@ -53,12 +101,23 @@ def _sections(soup):
 
 def compare_accepted_article(*,problem_id:int,source:str,admission:dict,
                              public_html:bytes,public_url:str,
-                             source_commit:str,deploy_commit:str)->dict:
+                             source_commit:str,deploy_commit:str,site_equivalence:dict|None=None,
+                             expected_addendum:str='')->dict:
     if type(problem_id) is not int or problem_id<1 or problem_id>1221:_fail('PROBLEM_ID')
     if not isinstance(source,str) or not source.strip():_fail('SOURCE')
     if not isinstance(admission,dict) or admission.get('source_sha256')!=hashlib.sha256(source.strip().encode()).hexdigest():_fail('SOURCE_HASH')
     if not all(isinstance(x,str) and re.fullmatch('[0-9a-f]{40}',x) for x in (source_commit,deploy_commit)):_fail('GIT_COMMIT')
-    if source_commit!=deploy_commit:_fail('STALE_DEPLOYMENT')
+    if source_commit!=deploy_commit:
+        # The authenticated live wrapper proves exact ancestry and zero changed
+        # site inputs. The comparator checks the contract and records both SHAs.
+        if not isinstance(site_equivalence,dict) or (
+            site_equivalence.get('deployed_sha')!=deploy_commit
+            or site_equivalence.get('current_sha')!=source_commit
+            or site_equivalence.get('compare_status')!='ahead'
+            or site_equivalence.get('site_input_changes')!=[]
+            or not isinstance(site_equivalence.get('compared_paths_sha256'),str)
+            or not re.fullmatch('[0-9a-f]{64}',site_equivalence['compared_paths_sha256'])
+        ):_fail('STALE_DEPLOYMENT')
     expected=f'https://grandchallenge.github.io/MATH-PROGRAMME/erdos/problems/{problem_id:04d}/'
     if public_url!=expected:_fail('PUBLIC_URL')
     if not isinstance(public_html,bytes) or len(public_html)<100:_fail('PUBLIC_HTML')
@@ -71,15 +130,26 @@ def compare_accepted_article(*,problem_id:int,source:str,admission:dict,
     if ('Reviewed explanatory article — evidence qualified' not in status
             or 'UNACCEPTED DRAFT' in status
             or 'NOT received separate GCL editorial acceptance' in status):_fail('ACCEPTED_STATUS')
-    expected_html=markdown.markdown(source,extensions=['pymdownx.arithmatex','extra'])
+    expected_html=_source_markdown(source)
     expected_sections,expected_math=_sections(BeautifulSoup(expected_html,'html.parser'))
-    rendered_sections,rendered_math=_sections(main)
+    # The generator places the dated addendum before the manuscript, including
+    # any source-bound introductory paragraphs before its first authored H2.
+    # Verify those paragraphs together with the addendum rather than mistaking
+    # them for unauthorized evidence. The combined signature remains exact;
+    # unexpected blocks, changed text/links, and math in this prefix fail closed.
+    combined_addendum=expected_addendum
+    if expected_addendum:
+        authored_prefix=re.split(r'(?m)^## ',source,maxsplit=1)[0]
+        if authored_prefix.strip():
+            combined_addendum=expected_addendum.rstrip()+'\n\n'+authored_prefix
+    rendered_sections,rendered_math=_sections(main, allow_generated=True, expected_addendum=combined_addendum)
     if expected_sections!=rendered_sections:_fail('SUBSTANTIVE_TEXT_CHANGED')
     if expected_math!=rendered_math:_fail('MATH_CHANGED_OR_NOT_RENDERED')
     return {'record_type':'ERDOS_ACCEPTED_PUBLICATION_SOURCE_PARITY/1',
             'problem_id':problem_id,'public_url':public_url,
             'source_sha256':admission['source_sha256'],
             'source_commit':source_commit,'deployed_source_commit':deploy_commit,
+            'site_equivalence':site_equivalence if source_commit!=deploy_commit else None,
             'public_html_sha256':hashlib.sha256(public_html).hexdigest(),
             'verified_editorial_sections':len(expected_sections),
             'verified_math_expressions':len(expected_math),

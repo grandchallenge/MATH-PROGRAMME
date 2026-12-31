@@ -59,6 +59,14 @@ def main() -> int:
     )
     assert any("unpinned pip install is forbidden" in error for error in errors(unpinned_install))
 
+    coupled_policy = copy.deepcopy(workflows)
+    coupled_policy["ci.yml"]["concurrency"]["group"] = "programme-policy-${{ github.event.pull_request.number || github.ref }}"
+    assert any("audit concurrency must be isolated" in error for error in errors(coupled_policy))
+
+    cancel_audit = copy.deepcopy(workflows)
+    cancel_audit["ci.yml"]["concurrency"]["cancel-in-progress"] = True
+    assert any("preserve transition cancellation and full audit execution" in error for error in errors(cancel_audit))
+
     missing_classifier = copy.deepcopy(workflows)
     for step in missing_classifier["ci.yml"]["jobs"]["impact"]["steps"]:
         if "policy_impact.py classify" in str(step.get("run", "")):
@@ -72,6 +80,13 @@ def main() -> int:
             step["with"]["fetch-depth"] = "1"
             break
     assert any("full-history checkout" in error for error in errors(shallow_policy_classifier))
+
+    unpartitioned_audit = copy.deepcopy(workflows)
+    unpartitioned_audit["ci.yml"]["jobs"]["policy-shard"]["strategy"]["matrix"]["shard"] = "${{ fromJSON(needs.impact.outputs.policy_shards) }}"
+    assert any("classifier-produced dynamic shard matrix" in error for error in errors(unpartitioned_audit))
+    missing_audit_output = copy.deepcopy(workflows)
+    missing_audit_output["ci.yml"]["jobs"]["impact"]["outputs"].pop("policy_execution_shards")
+    assert any("physical audit partition matrix" in error for error in errors(missing_audit_output))
 
     static_policy_matrix = copy.deepcopy(workflows)
     static_policy_matrix["ci.yml"]["jobs"]["policy-shard"]["strategy"]["matrix"]["shard"] = ["core"]
@@ -87,6 +102,22 @@ def main() -> int:
     missing_aggregate = copy.deepcopy(workflows)
     missing_aggregate["ci.yml"]["jobs"]["validate-json"]["needs"] = ["impact"]
     assert any("aggregate impact and policy-shard" in error for error in errors(missing_aggregate))
+
+    unconditional_queue = copy.deepcopy(workflows)
+    unconditional_queue["ci.yml"]["jobs"]["queue-cutover-contract"].pop("if")
+    assert any("queue-contract job" in error for error in errors(unconditional_queue))
+
+    wrong_queue_step = copy.deepcopy(workflows)
+    for step in wrong_queue_step["ci.yml"]["jobs"]["queue-cutover-contract"]["steps"]:
+        if "test_erdos_compendium_publication_gate.py" in step.get("run", ""):
+            step["if"] = "needs.impact.outputs.queue_pickup == 'true'"
+    assert any("conditional step routing drift" in error for error in errors(wrong_queue_step))
+
+    unsafe_queue_aggregate = copy.deepcopy(workflows)
+    for step in unsafe_queue_aggregate["ci.yml"]["jobs"]["validate-json"]["steps"]:
+        if "QUEUE_CONTRACT_ROUTE_INVALID" in step.get("run", ""):
+            step["run"] = step["run"].replace('= "skipped"', '= "success"')
+    assert any("conditional queue-contract result gate" in error for error in errors(unsafe_queue_aggregate))
 
     unsafe_aggregate = copy.deepcopy(workflows)
     unsafe_aggregate["ci.yml"]["jobs"]["validate-json"]["if"] = "success()"
@@ -157,6 +188,10 @@ def main() -> int:
             break
     assert any("retention must be exactly one day" in error for error in errors(short_retention))
 
+    coupled_pages = copy.deepcopy(workflows)
+    coupled_pages["pages.yml"]["concurrency"]["group"] = "pages-${{ github.event.workflow_run.head_branch }}"
+    assert any("nonpublication workflow-run events must not share" in error for error in errors(coupled_pages))
+
     stale_pages = copy.deepcopy(workflows)
     stale_pages["pages.yml"]["concurrency"]["cancel-in-progress"] = "false"
     assert any("cancel stale" in error for error in errors(stale_pages))
@@ -164,9 +199,33 @@ def main() -> int:
     checkout_drift = copy.deepcopy(workflows)
     for step in checkout_drift["pages.yml"]["jobs"]["build"]["steps"]:
         if str(step.get("uses", "")).startswith("actions/checkout@"):
-            step["with"]["ref"] = "main"
+            step["with"]["ref"] = "${{ github.event.workflow_run.head_sha }}"
             break
-    assert any("workflow_run.head_sha" in error for error in errors(checkout_drift))
+    assert any("trusted protected main" in error for error in errors(checkout_drift))
+
+    # The stale-run path must be a deliberate no-publication decision, not
+    # an exception and not a bypass of protected-main identity checking.
+    missing_stale_gate = copy.deepcopy(workflows)
+    for step in missing_stale_gate["pages.yml"]["jobs"]["build"]["steps"]:
+        if step.get("id") == "publication":
+            step.pop("if", None)
+    assert any("stale validated runs must suppress publication" in error
+               for error in errors(missing_stale_gate))
+
+    missing_trusted_main_check = copy.deepcopy(workflows)
+    for step in missing_trusted_main_check["pages.yml"]["jobs"]["build"]["steps"]:
+        if step.get("id") == "freshness":
+            step["run"] = str(step["run"]).replace(
+                '"${validated_sha}" != "${current_main_sha}"', '"${validated_sha}" == "${current_main_sha}"')
+    assert any("stale validated runs must suppress publication" in error
+               for error in errors(missing_trusted_main_check))
+
+    stale_event_is_failure = copy.deepcopy(workflows)
+    for step in stale_event_is_failure["pages.yml"]["jobs"]["build"]["steps"]:
+        if step.get("id") == "freshness":
+            step["run"] = str(step["run"]).replace('echo "current=false"', 'exit 1 # no skip output')
+    assert any("stale validated runs must suppress publication" in error
+               for error in errors(stale_event_is_failure))
 
     pages_rebuild = copy.deepcopy(workflows)
     pages_rebuild["pages.yml"]["jobs"]["build"]["steps"].append({"run": "mkdocs build --strict"})

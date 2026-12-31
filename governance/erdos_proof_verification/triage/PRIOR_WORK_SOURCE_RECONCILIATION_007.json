@@ -1,0 +1,165 @@
+{
+  "record_type": "ERDOS_PV_PRIOR_WORK_SOURCE_RECONCILIATION/1",
+  "governing_issue": 3266,
+  "protected_base": "43edd2c112e810562149af0f3e80b5f5f7effca8",
+  "preceding_inventory": "governance/erdos_proof_verification/triage/PRIOR_WORK_SOURCE_RECONCILIATION_006.json",
+  "disposition": "BOUNDED_PRIOR_WORK_RECONCILED_REUSE_PENDING_REVIEW",
+  "rows": [
+    {
+      "problem_id": 617,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 628,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 642,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 644,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 866,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 885,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 886,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 887,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 902,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    },
+    {
+      "problem_id": 959,
+      "old_count": 0,
+      "new_count": 2,
+      "native_status": "PENDING"
+    }
+  ],
+  "problems": [
+    {
+      "problem_id": 617,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1888,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1888#issuecomment-8210996693",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3218#issuecomment-8210998464",
+      "scope": "Howe et al Hexagon2612.03219v1 universal proof claim, external Lean exact source/rebuild reported; current catalogue falsifiable. No GCL replay.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 628,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1899,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1899#issuecomment-8211188071",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3218#issuecomment-8212234840",
+      "scope": "Okechukwu Hexagon2612.10134 double-critical counterexample claim; exact elementary bridge to Tihany, main external claim not replayed.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 642,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1913,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1913#issuecomment-8211271076",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3218#issuecomment-8212234840",
+      "scope": "Two December preprints claim order nα/log α instead of linear. Direct primary statements acquired; no GCL adjudication.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 644,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 1915,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1915#issuecomment-8211845633",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3218#issuecomment-8212234840",
+      "scope": "Finite rounding errors exact; December Xiang reported 173/200 bound and Ansatz 6/7 candidate, both asymptotics open; original 1992/1997 source hold.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 866,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 2137,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2137#issuecomment-8211924308",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3220#issuecomment-8212235114",
+      "scope": "Primary papers distinguish g5 bounded from h5 logarithmic, exact external formal targets; current general k open. Source-semantic hold.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 885,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 2156,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2156#issuecomment-8212155878",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3220#issuecomment-8212235114",
+      "scope": "Palomar v2 source exact negative statement and external dual-kernel receipt, using OpenAI Vojta integer Jacobian bound. No GCL replay.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 886,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 2157,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2157#issuecomment-8212156136",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3220#issuecomment-8212235114",
+      "scope": "Guillabert exact affirmative target via OpenAI joint radical bound, source catalogue unendorsed. No GCL replay.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 887,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 2158,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2158#issuecomment-8212156367",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3220#issuecomment-8212235114",
+      "scope": "Bowes exact strict-window least K=5 theorem using strong Bombieri–Lang; five Pell factor cases checked. No GCL replay.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 902,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 2173,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2173#issuecomment-8212203213",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3221#issuecomment-8212235358",
+      "scope": "Korsky Dec29 claim O(n^(5/3)2^n) upper bound, no proof review; original sources remain to be locked.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    },
+    {
+      "problem_id": 959,
+      "repo": "grandchallenge/MATH-PROGRAMME",
+      "source_audit_issue": 2230,
+      "source_evidence": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2230#issuecomment-8212294609",
+      "native_obligation": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3221#issuecomment-8212315328",
+      "scope": "Modern exact same-configuration gap, Blair formal lower bound c=1/50000, current catalogue still conjectural on improvement. No GCL replay.",
+      "limits": "Evidence pointers for source-scope reuse only; no source approval, protected provider change, nonauthor proof review, certification, queue transition or editorial admission."
+    }
+  ],
+  "native_stages_changed": false,
+  "certification_changed": false,
+  "independent_execution_attested": false,
+  "global_inventory_exhaustively_adjudicated": false
+}

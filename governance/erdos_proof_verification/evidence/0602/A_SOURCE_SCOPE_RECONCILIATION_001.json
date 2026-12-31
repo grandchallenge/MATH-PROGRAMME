@@ -1,0 +1,130 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0602-A",
+  "problem_id": 602,
+  "parent_cohort_issue": 3218,
+  "source_audit_issue": 1873,
+  "claim_sha": "7a9067b918cebea5c439e66d4accc0c90eba9c25",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "6d1b277a53ef3de9f455d187094c353dce6fdbefcbe7615c35f2e83df75d891e",
+  "source_audit_issue_live_state": "CLOSED",
+  "historical_catalogue_status": "open",
+  "prior_source_returns_reused": [
+    {
+      "id": 7005914332,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1873#issuecomment-7005914332",
+      "sha256": "b45c13bc9a7219fe2a9fcd116f4d64e9c28a2381c0795390a79bd4f55d620f74"
+    },
+    {
+      "id": 7008579001,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1873#issuecomment-7008579001",
+      "sha256": "ee60c132ed8332ebffeaa63d30633ddb8adc60aa3ccff094b6a4f411869041b5"
+    },
+    {
+      "id": 8210854350,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1873#issuecomment-8210854350",
+      "sha256": "23daee35fe87d95e64537f753e382724d53eaec59a452de93f2f303a6df85016"
+    },
+    {
+      "id": 8232196399,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1873#issuecomment-8232196399",
+      "sha256": "377fd3dd3ad95c5866ba38bb6d0b31465500a1ec299bf805a861ece7fb79ee55"
+    }
+  ],
+  "source_lock": {
+    "historical_catalogue": "teorth/erdosproblems@536408716724a2402bdfa7c1d764bf83d64a8c89:data/problems.yaml",
+    "historical_catalogue_blob": "4e60263a80af6207aca494d2e1388e44fa372889",
+    "original_primary": {
+      "url": "https://users.renyi.hu/~p_erdos/1987-28.pdf",
+      "printed_page": 227,
+      "item": 12,
+      "sha256": "b22809ce28667517eb39249bf54bff2140c548475306070989f3f8964870cb71",
+      "bytes": 946965
+    },
+    "locked_formal_provider": {
+      "repository": "google-deepmind/formal-conjectures",
+      "commit": "85f863718beeec7b58a3a1926ee92e3472bc2020",
+      "path": "FormalConjectures/ErdosProblems/602.lean",
+      "git_blob": "9b85fd453afcfa95c6572e2a98d214d50f7e8caa",
+      "sha256": "abf85a2f606f8cf80dd0e779d728a1922d3ab572cd710fcb75b7c9a3aceb2db7",
+      "bytes": 21334
+    },
+    "current_formal_provider": {
+      "repository": "google-deepmind/formal-conjectures",
+      "commit": "f526848c8bd8d46ec138459b722377f59cce4101",
+      "path": "FormalConjectures/ErdosProblems/602.lean",
+      "sha256": "64f2f98fb44e2f67a1eeaebb426034f07d58caa29f39a80e05b212cc2ce77611",
+      "bytes": 22520
+    },
+    "maintained_page": {
+      "url": "https://www.erdosproblems.com/602",
+      "retrieved_utc": "2026-12-30",
+      "sha256": "edb21ce81dd5d7923f0acf8e14bb033711f0c5050a193a2dd44c0a6681d2df64",
+      "bytes": 27745
+    },
+    "new_primary": {
+      "url": "https://arxiv.org/abs/2612.39222v1",
+      "theorem": "1.1",
+      "sha256": "f24d48c1f2f3eac81a369fc769cf51f079c88a69f805e43dccae9186eb8ade9b",
+      "bytes": 502746
+    },
+    "external_formal": {
+      "repository": "lefttosolve2/open-math-agents",
+      "pr": 43816,
+      "source_merge": "22861750a4856661bf68124dc18ff82b389774df",
+      "source_head": "a9ea4a2d43f24cc232ee750c127510a6a293b36f",
+      "author": "Cameron-Lyons",
+      "merged_at": "2026-11-28T23:29:17Z",
+      "native_check": "success",
+      "path": "proofs/Erdos602.erdos_602.lean",
+      "blob": "080980c35ce2cdd29ce426259f6d3b121348a1f6",
+      "declarations": [
+        "E602.exists_colouring",
+        "OMA.solution"
+      ],
+      "sha256": "a1dbaf40f0f2bada1a697764766e4e6224712d6fe435be1129a881a75b6658c1",
+      "bytes": 33981
+    }
+  },
+  "source_scope_verdict": "EXISTING_VERIFICATION_NEEDS_RECONCILIATION",
+  "literature_status_current": "SOURCE_CONFLICT__EXTERNAL_FORMAL_AND_WRITTEN_AFFIRMATIVE_CLAIM_EXACT_STATEMENT__GCL_REPLAY_NOT_ESTABLISHED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "semantic_comparison": {
+    "original": "Arbitrary ground and index; each set countably infinite; each distinct-pair intersection finite and not singleton; two colors split every member.",
+    "external_written": "Arbitrary ground and index; each member countable and nontrivial (at least two points), same finite non-singleton pairwise intersection hypothesis. Stronger than original.",
+    "external_bridge": "OMA.solution explicitly uses upstream theorem type and converts Infinite.nontrivial and ncard \u2260 1 to E602.Family; Bool colors map to 1/0.",
+    "negative_control": "Pairwise finite does not entail a common finite bound; individual countability does not imply collectively countable union; the neighboring non-2 intersection question is separate; CH no-minimal-cover obstruction does not refute splitting."
+  },
+  "existing_proof_reuse": [
+    {
+      "pr": "https://github.com/grandchallenge/MATHSOLVE/pull/1290",
+      "merge": "0156c110e08fbb0490777c34351e0ecf12506d61",
+      "scope": "classical private-witness/minimal-cover reduction and finite-trace baseline"
+    },
+    {
+      "pr": "https://github.com/grandchallenge/MATHSOLVE/pull/1299",
+      "merge": "c545e11828e661df945e6588acbfbec62f85f893",
+      "scope": "four checked local reductions, conditional CH no-minimal-cover paper construction, not Property B refutation"
+    }
+  ],
+  "editorial_candidate": {
+    "source_file": "sourceAX/0602.md",
+    "source_blob": "6ccd2a63e1a7fdfded3469f174027b34d53cd2a9",
+    "normalized_sha256": "dd066539923402c8fbc231443472b3a3952203072f14a592192d6c931d57eeea",
+    "math_expressions": 4,
+    "sections": 6,
+    "proposed_disposition": "SOURCE-BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW",
+    "not_published": true
+  },
+  "role_scope": "Source-semantic logical pass; no independent human or proof-verification claim",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "institutional_priority": false
+  },
+  "next_action": "Protected Phase A source-scope review of exact receipt; classify external claim without status promotion. Then separately adjudicate scoped explanatory manuscript; mathematical verification and certification are distinct. Preserve Phase B/C/D and all source locks until governed next evidence."
+}

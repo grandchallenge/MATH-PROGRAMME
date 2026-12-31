@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schemas/identifiability_preflight.schema.json",
+  "schema_version": "1.0.0",
+  "record_type": "GCL_IDENTIFIABILITY_PREFLIGHT",
+  "identifier": "EXT-015-REACH-UC301-ID-001",
+  "work_package": "EXT-015 REACH R4, UC301",
+  "status": "COMPLETE",
+  "standard": "GCL-ID-00",
+  "standard_version": "0.1.0",
+  "programme_adoption": "governance/GCL-ID-00-ADOPTION.json",
+  "level": "ID-PREFLIGHT-LITE",
+  "recovery_target": {
+    "description": "Find a local completed UC285/UC294 two-slot representative of an earlier real parameter family modulo the original uniform mixed-jet rapid relation.",
+    "representative_level_claim": false
+  },
+  "observation_contract": {
+    "solver_observations": [
+      "The joint positive-regulator family and compatible mixed output jets at the coefficient singleton.",
+      "The prior local finite history, support, cone and scalar-stage data and uniform evaluated bounds."
+    ],
+    "side_information": [
+      "The completed stage structure is fixed by UC285, UC294 and UC298.",
+      "UC055 already separates the older joint-cone source class."
+    ],
+    "training_or_fixture_information_not_available_to_solver": [
+      "Whole-coefficient witnesses and their seminorm bounds are not assumed as observations.",
+      "No preferred coefficient decomposition or natural section of history evaluation is provided."
+    ]
+  },
+  "observational_equivalence": {
+    "known_transformations": [
+      "Actual whole evaluated equality identifies different coefficient tensors and histories.",
+      "Adding an error in the original uniform fixed-order mixed-jet rapid relation preserves the target class."
+    ],
+    "status": "UNRESOLVED"
+  },
+  "recoverable_object": {
+    "strongest_justified_object": "UC298 recovers affine histories with the stated coefficient rows. UC301 constructs an admitted earlier family with no such local representative after any uniform rapid correction.",
+    "classification": "UNRESOLVED"
+  },
+  "symmetry_breaking": {
+    "extra_information_or_normalization_for_stronger_recovery": [
+      "Recover locally bounded whole-source coefficients or justify a different parameter stage that can carry the narrower regulator windows."
+    ]
+  },
+  "solver_gate": {
+    "target_after_preflight": "Check the shared regulator derivative exponent on every fixed completed history against an original admitted family.",
+    "full_representative_recovery_claim_permitted": false,
+    "reason": "The required source-stage bound uses one regulator growth exponent for all normalized regulator derivatives. The test pairings violate it even after every permitted rapid correction."
+  },
+  "failure_classification": [
+    "UNRESOLVED"
+  ],
+  "evidence_refs": [
+    "grandchallenge/MATH-PROGRAMME@5396969807a12d59584038320e6c11f43f886490",
+    "research/condensed-qft/EXT-015/TWO_SLOT_UNIFORM_SOURCE_BOUNDS_UC055.md",
+    "research/condensed-qft/EXT-015/COMPLETED_FACTORIZED_AFFINE_HISTORY_EQUIVALENCE_UC298.md",
+    "research/condensed-qft/EXT-015/REGULATOR_DERIVATIVE_FAMILY_OBSTRUCTION_UC301.md"
+  ],
+  "unresolved_assumptions": [
+    "The complete image of the parameter comparison is not characterized.",
+    "The separate original degree-two liquid comparison is outside this test."
+  ],
+  "claim_boundaries": {
+    "mathematical_certification": false,
+    "scientific_claim_promotion": false,
+    "publication": false,
+    "production_activation": false,
+    "commercial_claim": false
+  }
+}

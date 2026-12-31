@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schemas/identifiability_preflight.schema.json",
+  "schema_version": "1.0.0",
+  "record_type": "GCL_IDENTIFIABILITY_PREFLIGHT",
+  "identifier": "EXT-015-REACH-UC334-ID-001",
+  "work_package": "EXT-015 REACH R4, UC334",
+  "status": "COMPLETE",
+  "standard": "GCL-ID-00",
+  "standard_version": "0.1.0",
+  "programme_adoption": "governance/GCL-ID-00-ADOPTION.json",
+  "level": "ID-PREFLIGHT-LITE",
+  "recovery_target": {
+    "description": "Determine when endpoint data on a specified set of slots suffice to continue a calculation, leaving distributions in the other slots. Test repeated substitution and which finite labelled contact diagrams have answers determined by the component endpoints.",
+    "representative_level_claim": false
+  },
+  "observation_contract": {
+    "solver_observations": [
+      "Smooth moving Gaussian responses in marked slots with distributional endpoints in the other slots. All ordinary parameter jets, compact coefficient plots and common support stages.",
+      "Prescribed independent labelled Gaussian and Wick contractions of distinct physical slots on the same line and one shared width. For universal partner tests retain all independent probe centres."
+    ],
+    "side_information": [
+      "UC331 gives the full smooth and fully averaged tests. UC307 supplies actual joint composition and equality at positive width modulo the original rapid ideal."
+    ],
+    "training_or_fixture_information_not_available_to_solver": [
+      "No singular trace at the endpoint, no unrecorded data about how quickly an endpoint is approached and no assumption that a merged entry still factors into its producers.",
+      "No changed propagator or permission to multiply overlapping counterterms."
+    ]
+  },
+  "observational_equivalence": {
+    "known_transformations": [
+      "The original joint rapid relation.",
+      "Equality of the specified partial response endpoints. Whether this determines a composed endpoint is the proposed test."
+    ],
+    "status": "UNRESOLVED"
+  },
+  "recoverable_object": {
+    "strongest_justified_object": "The full moving response suffices for one side of a cross pairing against every distributionally converging partner. The mixed slot criterion and unrestricted sequential composition are unresolved before this attempt.",
+    "classification": "UNRESOLVED"
+  },
+  "symmetry_breaking": {
+    "extra_information_or_normalization_for_stronger_recovery": [
+      "Additional regularity in the remaining coordinates, retained positive-width information or restrictions on wiring could affect composability."
+    ]
+  },
+  "solver_gate": {
+    "target_after_preflight": "Test necessity with independent point partners. Try to preserve the unused marked responses in the joint weak rows under partial pairings. Determine whether directed cycles admit exact counterexamples, including Wick edges.",
+    "full_representative_recovery_claim_permitted": false,
+    "reason": "The target is the composed endpoint for the specified class of diagrams. Identical endpoints may come from different histories."
+  },
+  "failure_classification": [
+    "UNRESOLVED"
+  ],
+  "evidence_refs": [
+    "grandchallenge/MATH-PROGRAMME@f2abe6def8417d74454371bea647410ec834bdf5",
+    "research/condensed-qft/EXT-015/AVERAGED_PROBES_ACCEPTANCE_UC333.md",
+    "research/condensed-qft/EXT-015/AVERAGED_PROBES_AND_TERMINAL_DISTRIBUTIONS_UC331.md",
+    "research/condensed-qft/EXT-015/SCALAR_READOUT_AND_UNIFORM_LIMITS_UC328.md",
+    "research/condensed-qft/EXT-015/SHARP_GAUSSIAN_SCALAR_OBSERVATION_UC325.md",
+    "research/condensed-qft/EXT-015/RENORMALIZED_QUANTUM_STRUCTURE_111.md",
+    "research/condensed-qft/EXT-015/POLYNOMIAL_BAND_HISTORY_CRITERION_UC304.md",
+    "research/condensed-qft/EXT-015/JOINT_SCALAR_EXTENSION_UC307.md"
+  ],
+  "unresolved_assumptions": [
+    "Does one uniform finite weak order per specified jet suffice after taking partial contractions and forgetting marks?",
+    "When can the answer be calculated from endpoint data independently of contraction order?",
+    "Can equal endpoint assignments produce distinguishable actual contact values for the prescribed labelled edges?"
+  ],
+  "claim_boundaries": {
+    "mathematical_certification": false,
+    "scientific_claim_promotion": false,
+    "publication": false,
+    "production_activation": false,
+    "commercial_claim": false
+  }
+}

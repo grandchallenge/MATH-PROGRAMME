@@ -1,0 +1,163 @@
+name: Erdős Compendium evidence freshness and editorial queue
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "21 */6 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: erdos-compendium-evidence-freshness
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Run offline source-identity unit tests
+        run: |
+          python3 ci/test_erdos_compendium_evidence_freshness.py
+          python3 ci/test_erdos_compendium_research_activity.py
+          python3 ci/test_erdos_compendium_proof_evidence_coverage.py
+          python3 ci/test_erdos_compendium_crossrepo_reconciliation.py
+          python3 ci/test_erdos_compendium_evidence_updates.py
+      - name: Fetch current protected MATHCERT authority in one bounded read
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/grandchallenge/MATHCERT/contents/governance/certification_routes.json?ref=main --jq .content | base64 -d > "$RUNNER_TEMP/active-cert-routes.json"
+          test -s "$RUNNER_TEMP/active-cert-routes.json"
+      - name: Fetch recent research issue metadata with three bounded searches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          since="$(date -u -d '1 day ago' +%Y-%m-%d)"
+          for mapping in MATH-PROGRAMME:programme MATHSOLVE:solve MATHCERT:cert; do
+            repo="${mapping%%:*}"
+            key="${mapping##*:}"
+            gh api -X GET search/issues -f q="repo:grandchallenge/$repo is:issue updated:>=$since" -f per_page=100 > "$RUNNER_TEMP/$key-issues.json"
+          done
+      - name: Compare certified results with Compendium authoring and admission
+        run: |
+          set -euo pipefail
+          python3 ci/erdos_compendium_evidence_freshness.py \
+            --registry governance/erdos_catalogue/REGISTRY.json \
+            --admissions governance/erdos_compendium/EDITORIAL_ADMISSIONS.json \
+            --routes "$RUNNER_TEMP/active-cert-routes.json" \
+            --editorial-dir governance/erdos_compendium/editorial \
+            --output "$RUNNER_TEMP/erdos-compendium-freshness.json"
+          python3 - "$RUNNER_TEMP/erdos-compendium-freshness.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          print(f"### Erdős Compendium certified-result editorial drift\n\nChecked {d['certified_routes_scanned']} certified route(s); {d['unreconciled_certified_results']} await reviewed article/admission.\n")
+          print("This is an **editorial triage queue**, not a theorem-verification or publication decision.\n")
+          for row in d["review_candidates"]:
+              n=row["problem_id"]
+              print(f"- [Problem #{n}](https://grandchallenge.ai/MATH-PROGRAMME/erdos/problems/{n:04d}/): draft={row['manuscript_exists']}; admitted={row['editorial_admitted']}; {row['campaign_id']}")
+          PY
+      - name: Classify recent issues as research leads, never theorem claims
+        run: |
+          set -euo pipefail
+          python3 ci/erdos_compendium_research_activity.py \
+            --registry governance/erdos_catalogue/REGISTRY.json \
+            --programme-issues "$RUNNER_TEMP/programme-issues.json" \
+            --solve-issues "$RUNNER_TEMP/solve-issues.json" \
+            --cert-issues "$RUNNER_TEMP/cert-issues.json" \
+            --output "$RUNNER_TEMP/erdos-research-activity.json"
+          python3 - "$RUNNER_TEMP/erdos-research-activity.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          print(f"Recent Erdős issue activity: {d['matching_source_issues_observed']} matched; truncated={d['truncated_input']}.")
+          print("Activity is NOT a claim-admission or proof verdict.")
+          PY
+      - name: Reconcile all 1221 proof-verification cohort records with retained evidence
+        run: |
+          set -euo pipefail
+          python3 ci/erdos_compendium_proof_evidence_coverage.py \
+            --root . \
+            --activity "$RUNNER_TEMP/erdos-research-activity.json" \
+            --output "$RUNNER_TEMP/erdos-proof-evidence-coverage.json"
+          python3 - "$RUNNER_TEMP/erdos-proof-evidence-coverage.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          print(f"### Erdős proof evidence coverage (no proof claims)\n\n"
+                f"Source-locked inventory: {d['catalogue_id_count']} entries; "
+                f"{d['stage_slots_count']} stage slots; "
+                f"{d['retained_pv_evidence_problem_count']} entries with retained PV evidence; "
+                f"{d['retained_evidence_vs_unexecuted_snapshot_count']} entries with potential historical-stage drift.\n")
+          print(f"Recent activity: {d['recent_activity_problem_count']} distinct candidates; "
+                f"source sample truncated={d['recent_activity_sample_truncated']}.")
+          print("Evidence presence is not proof verification. All reconciliation findings require source-level adjudication.\n")
+          for row in d["active_editorial_delta_candidates"][:20]:
+              print(f"- #{row['problem_id']}: {row['recent_issue_count']} recent update(s); "
+                    f"editorially admitted={row['editorial_admitted']}; retained PV evidence files={row['retained_evidence_file_count']}; "
+                    f"public claim inferred=False")
+          PY
+      - name: Reconcile retained historical evidence against protected source and editorial anchors
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/erdos-crossrepo-trees"
+          mkdir -p "$d"
+          for repo in MATH-PROGRAMME MATHSOLVE MATHCERT; do
+            gh api "repos/grandchallenge/$repo/branches/main" > "$d/$repo-head.json"
+            tree="$(jq -er '.commit.commit.tree.sha' "$d/$repo-head.json")"
+            gh api "repos/grandchallenge/$repo/git/trees/$tree?recursive=1" > "$d/$repo-tree.json"
+          done
+          for repo in MATHSOLVE MATHCERT; do
+            gh api --paginate --slurp -X GET search/issues -f q="repo:grandchallenge/$repo is:pr is:merged Erdős" -f per_page=100 > "$d/$repo-merged-pages.json"
+          done
+          programme_sha="$(jq -er '.commit.sha' "$d/MATH-PROGRAMME-head.json")"
+          gh api "repos/grandchallenge/MATH-PROGRAMME/contents/governance/erdos_compendium/EDITORIAL_ADMISSIONS.json?ref=$programme_sha" --jq .content | base64 -d > "$d/admissions.json"
+          python3 ci/erdos_compendium_crossrepo_reconciliation.py \
+            --trees "$d" \
+            --merged-search "$d" \
+            --baseline governance/erdos_compendium/crossrepo/RECONCILIATION_20261124.json \
+            --shared-map governance/erdos_compendium/crossrepo/SHARED_ARTIFACTS_20261124.json \
+            --admissions "$d/admissions.json" \
+            --output "$RUNNER_TEMP/erdos-crossrepo-reconciliation.json"
+          python3 - "$RUNNER_TEMP/erdos-crossrepo-reconciliation.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          print("### Historical cross-repository evidence and editorial reconciliation")
+          print("Named retained blobs: "+str(d["named_crossrepo_file_counts"]))
+          print("Reviewed source-bound assessments:",d["assessed_problem_count"])
+          print("Shared/unassigned inventory changed:",d["shared_or_unassigned_inventory_changed"])
+          print("Reviewed shared correspondence:", d["shared_path_correspondence"]["mapped_paths_current"], "current; unresolved", sum(len(v) for v in d["shared_path_correspondence"]["unresolved_current_paths"].values()))
+          for repo, delta in d["merged_pr_search_delta"].items():
+              print(f"{repo}: {delta['unique_matches_received']} merged-PR search matches; query complete={delta['search_complete_for_this_query']}; {len(delta['new_match_leads'])} new leads; not exhaustive history")
+          for row in d["review_candidates"]:
+              print(f"- #{row['problem_id']}: {row['state']} ({row['current_evidence_file_count']} mapped files)")
+          print("Path identity is not proof authority; an assessment change requires review, not auto-publication.")
+          PY
+      - name: Publish read-only editorial drift disposition
+        run: |
+          set -euo pipefail
+          echo "Review evidence in the bounded artifacts and [Compendium expansion and reconciliation #2552](https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552)." >> "$GITHUB_STEP_SUMMARY"
+          echo "No public claim, issue modification or publication is authorized by this read-only controller." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: erdos-compendium-freshness-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/erdos-compendium-freshness.json
+            ${{ runner.temp }}/erdos-research-activity.json
+            ${{ runner.temp }}/erdos-proof-evidence-coverage.json
+            ${{ runner.temp }}/erdos-crossrepo-reconciliation.json
+          retention-days: 30
+          if-no-files-found: warn

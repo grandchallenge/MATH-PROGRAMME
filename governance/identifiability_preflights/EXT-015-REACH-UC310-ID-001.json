@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schemas/identifiability_preflight.schema.json",
+  "schema_version": "1.0.0",
+  "record_type": "GCL_IDENTIFIABILITY_PREFLIGHT",
+  "identifier": "EXT-015-REACH-UC310-ID-001",
+  "work_package": "EXT-015 REACH R4, UC310",
+  "status": "COMPLETE",
+  "standard": "GCL-ID-00",
+  "standard_version": "0.1.0",
+  "programme_adoption": "governance/GCL-ID-00-ADOPTION.json",
+  "level": "ID-PREFLIGHT-LITE",
+  "recovery_target": {
+    "description": "Recover the UC307 joint quantum algebra of a physical open in the derived category from its cover and its own joint scalar algebra. Test comparison with the completed algebra after extending scalars and the fate of the earlier collision relations.",
+    "representative_level_claim": false
+  },
+  "observation_contract": {
+    "solver_observations": [
+      "The actual joint quantum observables and their structure maps on local opens and all physical intersections, including the empty open.",
+      "The completed inclusion of UC307, its arity-zero restriction and the original joint error relation."
+    ],
+    "side_information": [
+      "Compact physical supports, actual Wick transport, compact Green operators in the completed point model and the typed derived categories.",
+      "The old collision moment diagram is supplied with its map to the completed algebra when testing recovery of those relations."
+    ],
+    "training_or_fixture_information_not_available_to_solver": [
+      "No simultaneous choice of coefficient representatives at all parameter points. No flatness assumption on the new scalar ring.",
+      "No global kernel or preferred local counterterm decomposition is supplied as gluing data."
+    ]
+  },
+  "observational_equivalence": {
+    "known_transformations": [
+      "Whole-family equality modulo the uniform mixed-jet rapid relation.",
+      "Quantum boundaries in the specified derived comparison and the structural maps from physical intersections."
+    ],
+    "status": "UNRESOLVED"
+  },
+  "recoverable_object": {
+    "strongest_justified_object": "The previously completed affine moment diagram and joint operations are available separately. The full comparison for the new families is pending.",
+    "classification": "UNRESOLVED"
+  },
+  "symmetry_breaking": {
+    "extra_information_or_normalization_for_stronger_recovery": [
+      "Preferred cochain representatives require choices such as local dual bumps. Recovering the old collision algebra requires retaining its based comparison diagram."
+    ]
+  },
+  "solver_gate": {
+    "target_after_preflight": "Prove or obstruct the actual derived comparison over the joint scalars by constructing homotopies on their genuine physical domain and testing their compatibility with inclusion and gluing.",
+    "full_representative_recovery_claim_permitted": false,
+    "reason": "The target is a diagram of derived classes. Neither the observed diagram nor the derived comparison fixes a unique physical kernel."
+  },
+  "failure_classification": [
+    "UNRESOLVED"
+  ],
+  "evidence_refs": [
+    "grandchallenge/MATH-PROGRAMME@7c0991c5a6fdf52409edcbb5d3a8b21eb6bb4344",
+    "research/condensed-qft/EXT-015/JOINT_SCALAR_EXTENSION_UC307.md",
+    "research/condensed-qft/EXT-015/AFFINE_SOURCE_QUANTUM_ALGEBRA_AND_GLUE_UC294.md",
+    "research/condensed-qft/EXT-015/COLLISION_RECONSTRUCTION_FROM_ENLARGED_OVERLAPS_UC291.md",
+    "research/condensed-qft/EXT-015/COLLISION_MOMENT_MULTIPLICATIVE_DESCENT_UC261.md"
+  ],
+  "unresolved_assumptions": [
+    "Whether the compact zero-moment primitive lies in the actual jet intersection and respects the joint error rule.",
+    "Whether the derived generator and scalar comparison is compatible with the actual quantum maps over arbitrary physical opens."
+  ],
+  "claim_boundaries": {
+    "mathematical_certification": false,
+    "scientific_claim_promotion": false,
+    "publication": false,
+    "production_activation": false,
+    "commercial_claim": false
+  }
+}

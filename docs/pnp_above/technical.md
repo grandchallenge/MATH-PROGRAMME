@@ -115,6 +115,61 @@ The source completeness clause ensures every sufficiently large unary index is p
 
 Source: [protected input note](https://github.com/grandchallenge/MATHSOLVE/blob/main/research/PNP-ABOVE/WP00_NINE_LEVEL_INPUT_AND_TRANSFER.md) and [Python emulator](https://github.com/grandchallenge/MATHSOLVE/blob/main/research/PNP-ABOVE/WP00_NINE_LEVEL_INPUT_EMULATOR.py).
 
+## Original-source nine-level verifier and unconditional diagonal no-gap
+
+By 18 November 2026, WP08–WP14 had gone beyond the original finite emulator: the source-native `MIPRE.Cost.Prog` identity decider, an interpreter soundness/completeness chain, a typed parser theorem, and an actual original `Verifier 9` with bounded conditional stages were replayed with their pinned upstream. These are **real source-native formal results**, not a completed quantum compressor.
+
+However, the paired source sampler is of the form `(L(z),L(z))`, so its question law has **zero off-diagonal mass**. The WP15 actual game accepts fixed empty answers, yielding exact value 1 across the original synchronous, tensor-product quantum and commuting models. WP16 proves the diagonal distribution directly from original `MIPRE.CL.clDist`. WP17 proves a stronger general theorem: for *any* original finite synchronous game with nonempty answers and diagonal-only question support, define
+
+$$
+m(G)=\sum_x \mu(x,x)\,\mathbf{1}[\exists a,\ D(x,x,a,a)].
+$$
+
+Then the original model's three optimal values satisfy
+
+$$
+\omega_{\mathrm{sync}}(G)=\omega_{\mathrm{quantum}}(G)=\omega_{\mathrm{commuting}}(G)=m(G).
+$$
+
+The common value may be **below one** when some sampled diagonals are unwinnable. This is proved by an original one-dimensional question-dependent deterministic strategy attaining `m(G)` and separate native Born-rule and commuting-tracial upper bounds. It does **not** assert that arbitrary non-synchronous games have equal values, nor that the next sampler/decider or a positive gap has been built. It proves that **changing only the decision predicate with WP14's question law cannot create a quantum advantage**.
+
+See [WP17 source/receipts](coverage.md#status-of-the-source-native-theorem-chain), the [evidence register](evidence.md) and the original-source [MATHSOLVE proof](https://github.com/grandchallenge/MATHSOLVE/blob/d741a85572cd99a1f8e206d1211543ef72445da2/research/PNP-ABOVE/WP17_UnconditionalDiagonalNoGap.lean).
+
+## WP18: escaping diagonal support without producing hardness
+
+The original source-pinned WP18 construction lets Alice retain the full conditional nine-stage map and Bob use a full-depth unconditional nine-stage singleton-register map. At seed (0,1,0,...,0), the original conditional-linear outputs differ. A kernel-checked source theorem establishes **positive original CL distribution mass on that unequal question pair**, with every native query-interface proof, raw-input halting and verifier runtime bound. The complete original Sampler 9 and Verifier 9 records are formally compiled; the latter has polynomial-bound parameter **145469**.
+
+This **does not** give a value gap. The unchanged original identity decider accepts empty answers on every positive-index question pair. A dimension-one deterministic strategy wins perfectly, and the original synchronous, tensor-product quantum and commuting values are all exactly 1. The support of the newly asymmetric law is also a sparse star centered on the all-zero Alice question when the first seed bit vanishes, plus diagonal pairs when it does not; WP19 now proves the stronger obstruction: **no synchronous predicate on this exact support can produce a quantum advantage at all**.
+
+The two proven no-go results are complementary: WP17 eliminates *predicate-only* changes on a diagonal question law; WP18 eliminates *sampler-only* changes with an always-winning predicate. The next candidate must construct a genuinely coupled sampling/answer-sensitive verification system and **prove** a nonzero original-model game gap. [Source-locked WP18 and detailed limits](evidence.md#wp18-native-asymmetric-nine-stage-cl-sampler-and-second-no-gap-control-18-november-2026).
+
+## WP19: the original WP18 sampler cannot become quantum-hard under any decider
+
+In the original source-native `CL.clDist` model, WP19 proves the exact two-player mapping for each uniformly chosen nine-bit seed `z`:
+
+$$
+L^{\mathsf A}(z)=
+\begin{cases}
+z, & z_0=1, \\
+0, & z_0=0,
+\end{cases}
+\qquad L^{\mathsf B}(z)=z.
+$$
+
+Thus the sampled question law has precisely **512 support pairs**, each with probability `1/512`, forming a 256-edge star and 256 isolated diagonal pairs. [The original-source exact probability theorem](https://github.com/grandchallenge/MATHSOLVE/blob/0780909e5a31c8fb7ff882a25b1ccad5bf31dd51/research/PNP-ABOVE/WP19_ExactOriginalQuestionProbability.lean) is proved symbolically for every seed and pair.
+
+The stronger theorem concerns a *general* finite synchronous game supported on such a star and disjoint diagonal matching. Each no-signalling correlation with nonnegative normalized probabilities is bounded by a convex combination of actual dimension-one deterministic strategies: first select a center answer, then optimize each spoke conditionally, and optimize each isolated diagonal separately. Original tensor-product Born probabilities and tracial commuting probabilities satisfy this bound as proved in Lean.
+
+For **every** synchronous replacement predicate `D` on WP18's original question distribution, including predicates with unsatisfiable sampled pairs,
+
+$$
+\omega_{\mathrm{sync}}(G_D)
+=\omega_{\mathrm{quantum}}(G_D)
+=\omega_{\mathrm{commuting}}(G_D).
+$$
+
+This equal optimum need **not be one**. The arbitrary replacement predicate is quantified mathematically, not claimed to be a compiled original `Cost.Prog`. Hence WP19 rules out *any decider-only repair of WP18*. A new source-native sampler with interacting two-sided question choices is required before a quantum gap is even possible. The [full theorem statement and scope](evidence.md#wp19-universal-star-support-no-quantum-advantage-19-november-2026) do not claim a hard game, quantum compression or P-versus-NP separation.
+
 ## A proved restricted SAT transfer — and its limitation
 
 For finite explicitly tabulated two-prover games, existence of a perfect deterministic classical local strategy is equivalent to satisfiability of an explicitly constructed CNF formula. If SAT is polynomial-time decidable, self-reduction then produces the strategy in polynomial time in the **explicit table size**, with at most one SAT query per Boolean variable plus an initial feasibility query. This establishes a valid restricted classical strategy-extraction transfer.
@@ -125,28 +180,37 @@ A further sharp but restricted result says that outputting a uniform m-bit strin
 
 The [WP01 erratum and results](wp01_erratum.md) provide proofs, test quantities and exact model restrictions.
 
-## The missing lower-bound transfer
+## The native decision–search equivalence (WP34–WP38)
 
-Define an actual classical cost invariant $\mathcal C_{\mathcal A}(G_n)$, including the allowed strategy class $\mathcal A$, randomness, uniformity, communication, circuit representation, promises and errors.
+Use the original MIPRE source model, with encoded size `esize` and actual `Cost.PolyTimeFun` programs. Fix a compression object $G$, a source universal machine $U$ and a verifier boundedness parameter $\lambda$ satisfying WP34's explicit boundedness hypothesis. Define $D$ as existence of a total source-polynomial solver correct on encoded formulas; $C$ as existence of a total source-polynomial solver of the valid compressed promise; $W$ as existence of a total source-polynomial witness program correct on all satisfiable formulas; and $L$ as the analogous canonical witness program.
 
-To prove P differs from NP using an independently established lower bound, one must also establish an implication of the form
+WP34 and WP38B establish
 
 $$
-\mathrm{SAT}\in\mathsf P
-\quad\Longrightarrow\quad
-\mathcal C_{\mathcal A}(G_n)\leq n^{O(1)}
+C \iff D \iff W \iff L.
 $$
 
-with exact construction and overhead accounting. No such transfer is presently proved. A Schmidt-rank bound cannot be inserted in place of a classical strategy cost without demonstrating how a putative SAT solver produces a forbidden strategy.
+For valid indices the original input is the binary formula index $k$, above the fixed threshold, with the compressed verifier interpreting SAT by perfect PCC completeness and unsatisfiability by quantum value at most $1/2$. This is not a decision claim for arbitrary numeric indices. PCC is the source strategy condition, not an efficient deterministic local strategy. The verifier bound polynomial in the *numeric* index $k$ is not automatically polynomial in the binary index length. WP31 exposes this encoding barrier; WP32–WP35 control padding, variable scope and dense support.
 
-The required additional audit includes relativization, natural proofs and algebrization, with their precise hypotheses. Neither quantum entanglement nor self-reference automatically bypasses those barriers.
+For a fixed formula $f$, let $S(f)$ be WP35's ordered list of distinct active identifiers, and $R(f,b)$ its verified dense witness relation. The precise search proposition is
 
-## Exact next obligations
+$$
+W=\exists A\in\mathrm{PTF}\ \forall f,\quad
+\mathrm{SAT}(f)\Longrightarrow R(f,A(f)).
+$$
 
-1. Produce the paper-faithful encoded Turing machines for the nine-level input and establish their worst-case step and description-length bounds.
-2. Determine the source-effective numerical values of $\lambda$ and $C_0$, or isolate the exact nonconstructive obstacle.
-3. Identify a nontrivial *classical* finite game-cost invariant and a corresponding ordinary classical decision predicate.
-4. Prove a restricted lower bound or furnish a counterexample; do not extrapolate from sampled game sizes.
-5. Formulate and test a uniform classical transfer lemma with explicit SAT reduction and strategy-construction directions.
+Here PTF denotes original native polynomial-time functions, not abstract oracle access. The relation is sound on all inputs and complete with a witness of length $|S(f)|\leq f.\mathrm{size}$. WP38A constructs a source program that successively tests $f_j\land x_j$ and then sets $f_{j+1}=f_j\land x_j$ on YES, or $f_j\land\neg x_j$ on NO. On a satisfiable prefix this preserves feasibility; the resulting bits form the lexicographically greatest restriction of a satisfying assignment to the ordered identifiers. Each fold step increases encoded state size by at most $\mathrm{esize}(i)+27$ for identifier $i$. The original fold combinator provides an actual polynomial execution certificate. WP38B composes this with the support scanner and constructs the reverse decision program by total source parsing and verified witness evaluation. No correctness condition is imposed on witness outputs for unsatisfiable inputs, but total polynomial runtime is required there too.
 
-**What remains open:** the classical bridge and P versus NP itself. Continue to [Evidence and status](evidence.md).
+The exact theorems `valid_promise_iff_witness`, `valid_promise_iff_canonical` and their negated forms are in [WP38B](https://github.com/grandchallenge/MATHSOLVE/pull/1298); [WP38A](https://github.com/grandchallenge/MATHSOLVE/pull/1297) proves the greedy compiler, lexicographic property and parser. This is standard self-reducibility formalized with actual native runtime accounting, not a novel general complexity separation.
+
+## What the lower bounds actually establish
+
+WP36A–B prove a worst-case quadratic lower bound over fixed correct native programs on genuine valid-index instances with empty variable support. It arises from the native charged-copy representation. WP37 proves a support-width obstruction for binary semantic refutations: for a complete ordered-pair parity construction on $N$ vertices, every refutation in the specified system must exceed width $\lfloor N/3\rfloor^2$ for $N\geq3$. Arbitrary predicates are allowed on lines; inference arity and support are restricted. Adding the parity equations gives an algebraic shortcut. Neither result excludes polynomial-time algorithms of arbitrary degree and form.
+
+## Open obligations (24 November 2026)
+
+The negated equivalence $\neg C\iff\neg W\iff\neg L$ gives a search-side target. Prove that every total polynomial-time native candidate fails to produce a satisfying witness on some satisfiable formula, or equivalently exclude every total polynomial-time canonical witness constructor. One may seek a hard satisfiable subfamily; restricting to unique witnesses is a research choice, not a proved equivalence with the general unique-SAT promise. Non-affinity and logical expansion alone are not hardness proofs. Any proposed measure must control unrestricted algorithmic transformations, not only a prescribed proof calculus or greedy search.
+
+General SAT-to-classical *strategy resource* transfer and a superpolynomial bound remain open. The restricted decision equivalence does not turn quantum-state rank into classical runtime. The full effective numerical compressor execution and printed theorem discrepancy are separate from the abstract source promise results. The PNP-001 standard-machine, NP-verifier and endpoint concordance remains a separate incomplete lane, with later reverse-simulation progress. Relevant relativization, natural-proofs and algebrization barriers must be respected.
+
+**P versus NP remains open.** Continue to the [source coverage](coverage.md) and [evidence ledger](evidence.md).

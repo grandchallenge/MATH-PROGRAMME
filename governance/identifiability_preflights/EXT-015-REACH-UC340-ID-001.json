@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schemas/identifiability_preflight.schema.json",
+  "schema_version": "1.0.0",
+  "record_type": "GCL_IDENTIFIABILITY_PREFLIGHT",
+  "identifier": "EXT-015-REACH-UC340-ID-001",
+  "work_package": "EXT-015 REACH R4, UC340",
+  "status": "COMPLETE",
+  "standard": "GCL-ID-00",
+  "standard_version": "0.1.0",
+  "programme_adoption": "governance/GCL-ID-00-ADOPTION.json",
+  "level": "ID-PREFLIGHT-LITE",
+  "recovery_target": {
+    "description": "Determine what finite-width data suffice for the scalar finite coefficient of a closed labelled diagram containing undifferentiated Wick edges. Include parallel links meeting a collision and contributions away from contact.",
+    "representative_level_claim": false
+  },
+  "observation_contract": {
+    "solver_observations": [
+      "Fixed directed matching of distinct slots, original Gaussian and Wick kernels and powers, one common width, and the controlled expansion of the transfer obtained by Gaussian smoothing of the designated outputs.",
+      "All ordinary parameter derivatives, compact coefficient plots and the original joint rapid relation. No evaluation of a singular pointwise product."
+    ],
+    "side_information": [
+      "UC337 provides a composition rule for controlled concentrated transfers. A Wick response can grow linearly. The physical kernel is the Gaussian smoothing of half the absolute separation."
+    ],
+    "training_or_fixture_information_not_available_to_solver": [
+      "No chosen bare decomposition, no preferred representative of a distributional quotient and no unrecorded terms of a completed chain at final evaluation.",
+      "No multiplication of singular counterterms or permission to reinterpret a finite coefficient as a limit of a divergent function."
+    ]
+  },
+  "observational_equivalence": {
+    "known_transformations": [
+      "Original rapid changes in fixed weaker orders per mixed jet.",
+      "Changes of grouping of the same actual contractions and equality of through-order records, subject to the declared precision. Whether these suffice at the scalar end is under test."
+    ],
+    "status": "UNRESOLVED"
+  },
+  "recoverable_object": {
+    "strongest_justified_object": "The concentrated rule applies to prescribed controlled responses. Its extension to bare Wick links is unresolved at this preflight.",
+    "classification": "UNRESOLVED"
+  },
+  "symmetry_breaking": {
+    "extra_information_or_normalization_for_stronger_recovery": [
+      "Track separate component positions and relative displacements, possible lower powers, signs, and the order of the scalar target."
+    ]
+  },
+  "solver_gate": {
+    "target_after_preflight": "Test two Wick links between diagonal inputs against the exact regularized formula. Examine whether ordered gaps yield a uniform scalar expansion for arbitrary closed graphs, including simultaneous collisions. Check actual contractions and rapid descent.",
+    "full_representative_recovery_claim_permitted": false,
+    "reason": "Forward sufficiency cannot establish minimality or representative recovery."
+  },
+  "failure_classification": [
+    "UNRESOLVED"
+  ],
+  "evidence_refs": [
+    "grandchallenge/MATH-PROGRAMME@e8c8d99e85b17cfaa9514fe6cc4e1f12696bb6da",
+    "research/condensed-qft/EXT-015/NORMAL_PROFILE_COMPOSITION_AND_LOOP_READINGS_UC337.md",
+    "research/condensed-qft/EXT-015/LOOP_PROFILES_ACCEPTANCE_UC339.md",
+    "research/condensed-qft/EXT-015/MARKED_TERMINAL_COMPOSITION_AND_CYCLES_UC334.md",
+    "research/condensed-qft/EXT-015/AVERAGED_PROBES_AND_TERMINAL_DISTRIBUTIONS_UC331.md",
+    "research/condensed-qft/EXT-015/SCALAR_READOUT_AND_UNIFORM_LIMITS_UC328.md",
+    "research/condensed-qft/EXT-015/SHARP_GAUSSIAN_SCALAR_OBSERVATION_UC325.md",
+    "research/condensed-qft/EXT-015/LIQUID_PROFILE_RECORD_BRIDGE_091.md",
+    "research/condensed-qft/EXT-015/RENORMALIZED_QUANTUM_STRUCTURE_111.md",
+    "research/condensed-qft/EXT-015/POLYNOMIAL_BAND_HISTORY_CRITERION_UC304.md",
+    "research/condensed-qft/EXT-015/JOINT_SCALAR_EXTENSION_UC307.md"
+  ],
+  "unresolved_assumptions": [
+    "Can the undifferentiated Wick edges be retained exactly using the actual Gaussian responses?",
+    "Are coefficients uniform on both parameter axes and invariant under admissible grouping and rapid changes?",
+    "Do all near and far gap contributions and signs survive the scalar extraction?"
+  ],
+  "claim_boundaries": {
+    "mathematical_certification": false,
+    "scientific_claim_promotion": false,
+    "publication": false,
+    "production_activation": false,
+    "commercial_claim": false
+  }
+}

@@ -1,0 +1,439 @@
+{
+  "availability_sha256": "2aec22c6bf947b152065826546af8e6dc20dc72bff218aa29f2ac66043725da7",
+  "excluded": [
+    [
+      4262,
+      "no base change"
+    ],
+    [
+      4259,
+      "no base change"
+    ],
+    [
+      4258,
+      "no base change"
+    ],
+    [
+      4257,
+      "Command '['git', '-C', '/home/jim/MATH-PROGRAMME', '-c', 'fetch.ifMissing=false'"
+    ],
+    [
+      4256,
+      "Command '['git', '-C', '/home/jim/MATH-PROGRAMME', '-c', 'fetch.ifMissing=false'"
+    ],
+    [
+      4253,
+      "no base change"
+    ],
+    [
+      4252,
+      "no base change"
+    ],
+    [
+      4250,
+      "no base change"
+    ],
+    [
+      4249,
+      "no base change"
+    ],
+    [
+      4248,
+      "no base change"
+    ],
+    [
+      4243,
+      "no base change"
+    ],
+    [
+      4242,
+      "no base change"
+    ],
+    [
+      4241,
+      "no base change"
+    ],
+    [
+      4240,
+      "ancestry unavailable"
+    ],
+    [
+      4239,
+      "no base change"
+    ],
+    [
+      4236,
+      "no base change"
+    ],
+    [
+      4235,
+      "no base change"
+    ],
+    [
+      4234,
+      "no base change"
+    ],
+    [
+      4231,
+      "ancestry unavailable"
+    ],
+    [
+      4230,
+      "Command '['git', '-C', '/home/jim/MATH-PROGRAMME', '-c', 'fetch.ifMissing=false'"
+    ],
+    [
+      4229,
+      "ancestry unavailable"
+    ],
+    [
+      4228,
+      "Command '['git', '-C', '/home/jim/MATH-PROGRAMME', '-c', 'fetch.ifMissing=false'"
+    ],
+    [
+      4227,
+      "Command '['git', '-C', '/home/jim/MATH-PROGRAMME', '-c', 'fetch.ifMissing=false'"
+    ],
+    [
+      4225,
+      "no base change"
+    ],
+    [
+      4224,
+      "no base change"
+    ],
+    [
+      4223,
+      "no base change"
+    ],
+    [
+      4222,
+      "no base change"
+    ],
+    [
+      4221,
+      "no base change"
+    ],
+    [
+      4220,
+      "ancestry unavailable"
+    ],
+    [
+      4219,
+      "ancestry unavailable"
+    ],
+    [
+      4216,
+      "no base change"
+    ],
+    [
+      4215,
+      "no base change"
+    ],
+    [
+      4214,
+      "no base change"
+    ],
+    [
+      4213,
+      "no base change"
+    ],
+    [
+      4211,
+      "no base change"
+    ],
+    [
+      4210,
+      "no base change"
+    ],
+    [
+      4209,
+      "no base change"
+    ],
+    [
+      4208,
+      "no base change"
+    ],
+    [
+      4207,
+      "no base change"
+    ],
+    [
+      4206,
+      "no base change"
+    ],
+    [
+      4205,
+      "no base change"
+    ],
+    [
+      4204,
+      "no base change"
+    ],
+    [
+      4203,
+      "no base change"
+    ],
+    [
+      4201,
+      "no base change"
+    ],
+    [
+      4200,
+      "no base change"
+    ],
+    [
+      4199,
+      "no base change"
+    ],
+    [
+      4197,
+      "no base change"
+    ],
+    [
+      4194,
+      "no base change"
+    ],
+    [
+      4191,
+      "ancestry unavailable"
+    ],
+    [
+      4186,
+      "no base change"
+    ],
+    [
+      4184,
+      "ancestry unavailable"
+    ],
+    [
+      4182,
+      "no base change"
+    ],
+    [
+      4180,
+      "no base change"
+    ]
+  ],
+  "fixtures": [
+    {
+      "a": 4261,
+      "b": "first-parent:3a7013b765cb43d9f39e6eb3728c4a5e0f734203",
+      "base": "6d008d8b0d35b49cd39eb7c03093513462eedb66",
+      "ha": "8cbd5ea87c98e24a452b6b8f24b2bd50d9241038",
+      "hb": "3a7013b765cb43d9f39e6eb3728c4a5e0f734203",
+      "merge": "5a8b89ef6565b4867fb2bde37a5ae63027eb4442"
+    },
+    {
+      "a": 4260,
+      "b": "first-parent:5a8b89ef6565b4867fb2bde37a5ae63027eb4442",
+      "base": "6d008d8b0d35b49cd39eb7c03093513462eedb66",
+      "ha": "9bcd7e74642ad2763f7e101b58329d0c5de713b2",
+      "hb": "5a8b89ef6565b4867fb2bde37a5ae63027eb4442",
+      "merge": "0b886365aecdcb89d5594e9bbedf3e651bda38ac"
+    },
+    {
+      "a": 4254,
+      "b": "first-parent:00f65575658898d54082ae5caf157256376ea9e2",
+      "base": "3335980b0f7bfdb4ae73e04b8318b030e0eba244",
+      "ha": "7a6c81261afa224101902e092d4e767badb36d27",
+      "hb": "00f65575658898d54082ae5caf157256376ea9e2",
+      "merge": "7d628013779ebca4d9fa9d47b47d57119a9f922c"
+    },
+    {
+      "a": 4246,
+      "b": "first-parent:9cdf1b41602be9b24b69ca60245273e0f94f3735",
+      "base": "3b97e231b958d288e766b46e9d90dd1f68ce2be0",
+      "ha": "278637fc624dc754e3fad2800315821afc0787f3",
+      "hb": "9cdf1b41602be9b24b69ca60245273e0f94f3735",
+      "merge": "5ae67440d22006f8ec98b70a1fe154d98bcf3a72"
+    },
+    {
+      "a": 4245,
+      "b": "first-parent:3b97e231b958d288e766b46e9d90dd1f68ce2be0",
+      "base": "d4c5997ebde6764abb9d1c6862c225486cc03e3a",
+      "ha": "49740d8652c474fc5a6ed5d0084cd8a573aaa1aa",
+      "hb": "3b97e231b958d288e766b46e9d90dd1f68ce2be0",
+      "merge": "9cdf1b41602be9b24b69ca60245273e0f94f3735"
+    },
+    {
+      "a": 4238,
+      "b": "first-parent:944946b0e223487290dc7393bd238a02ff7d8710",
+      "base": "0bbe7fab9fcf8f6f18c1259f93907a7f47c6f99b",
+      "ha": "c179e683768d06610f57704f942dd09e45bb2b35",
+      "hb": "944946b0e223487290dc7393bd238a02ff7d8710",
+      "merge": "00214d3e7d4267e78ed07ca5602390d28ed2584c"
+    },
+    {
+      "a": 4237,
+      "b": "first-parent:fed48b9ad752857c8bf3e78971518c8335aac1d1",
+      "base": "c5abb0578ee4fe3d2f340db12b03eba0a4f75db5",
+      "ha": "fc1c457b7bffef275d23d522132dc8d5115972c5",
+      "hb": "fed48b9ad752857c8bf3e78971518c8335aac1d1",
+      "merge": "0bbe7fab9fcf8f6f18c1259f93907a7f47c6f99b"
+    },
+    {
+      "a": 4233,
+      "b": "first-parent:b605a57c4ee503c943dabbf4e8d393c95b793b30",
+      "base": "63e386dd73952c458dc9f28dba9f7319c963fccf",
+      "ha": "0123144186b02497a889f8537571953f2e61f8bb",
+      "hb": "b605a57c4ee503c943dabbf4e8d393c95b793b30",
+      "merge": "ad26cf181b0cde0afd6b04b9212b55d4614f80fb"
+    },
+    {
+      "a": 4232,
+      "b": "first-parent:ad26cf181b0cde0afd6b04b9212b55d4614f80fb",
+      "base": "b605a57c4ee503c943dabbf4e8d393c95b793b30",
+      "ha": "1fba6fb873a826407d2fa96d2177005aecd1bff4",
+      "hb": "ad26cf181b0cde0afd6b04b9212b55d4614f80fb",
+      "merge": "71b03e0a5535fbaaa9318cc97b2759b356b3effa"
+    },
+    {
+      "a": 4226,
+      "b": "first-parent:700880d337b5fb0a5fae8b3f5c8f1c5e422a4739",
+      "base": "8b5310c07e7ffae1f77cf2a06f2336a75b5524ef",
+      "ha": "71486e2b1ecadce916bf5d701fecdda1c352b375",
+      "hb": "700880d337b5fb0a5fae8b3f5c8f1c5e422a4739",
+      "merge": "5f72265c966217391ea6d31914082827e383f0fe"
+    },
+    {
+      "a": 4218,
+      "b": "first-parent:9dcef7880e0af475db1438bb389df4a86008a4eb",
+      "base": "d0d056abf7ef63832213e9c8e12b92c507dcd780",
+      "ha": "4e1afe61e0a00e70d95390a02977633335f1cdb8",
+      "hb": "9dcef7880e0af475db1438bb389df4a86008a4eb",
+      "merge": "a9445f492760a8440307c310c30f5946a5308150"
+    },
+    {
+      "a": 4217,
+      "b": "first-parent:4ce388cc2f6d8de47de96d627d780cabc3359056",
+      "base": "d0d056abf7ef63832213e9c8e12b92c507dcd780",
+      "ha": "42f868ac8d0b381d69983b887e58b96667f4abc5",
+      "hb": "4ce388cc2f6d8de47de96d627d780cabc3359056",
+      "merge": "9dcef7880e0af475db1438bb389df4a86008a4eb"
+    },
+    {
+      "a": 4212,
+      "b": "first-parent:a34c3cf0252ea5c0b3b918d2c9c94e4a6e5d9322",
+      "base": "d4a8a2266ba428c3050301180fe6c7e417b92182",
+      "ha": "a2a6ebc3dde4e976ceb55f7d116c4aa3bb833e3c",
+      "hb": "a34c3cf0252ea5c0b3b918d2c9c94e4a6e5d9322",
+      "merge": "c7a14624c3c5c5e0652ee3cae49b1ca2b40a9b14"
+    },
+    {
+      "a": 4202,
+      "b": "first-parent:33b9ce0314946b2a2089c890f19d0d0f3d851cf4",
+      "base": "511c068d2ee7cba930f35580bb24c06221a183e1",
+      "ha": "85fcb1d833d9e46caead87f0d8124b5cbdd747f6",
+      "hb": "33b9ce0314946b2a2089c890f19d0d0f3d851cf4",
+      "merge": "f9e2df8174e1c2237491f5533682f2e63ccad90b"
+    },
+    {
+      "a": 4198,
+      "b": "first-parent:b846cf9e1e6b1a66278651dc8afab975d3806bc0",
+      "base": "63151e4169dfa9ef57956b62ee5e8e2834c5837d",
+      "ha": "5734ded829ba98c9c0039c6e09bc442905932283",
+      "hb": "b846cf9e1e6b1a66278651dc8afab975d3806bc0",
+      "merge": "6fdff9108856ead0cc44bb74be8774972e24d7fe"
+    },
+    {
+      "a": 4196,
+      "b": "first-parent:6fdff9108856ead0cc44bb74be8774972e24d7fe",
+      "base": "63151e4169dfa9ef57956b62ee5e8e2834c5837d",
+      "ha": "e9c05d6a87e2b3d2966f6566a2924ea3c5ec0333",
+      "hb": "6fdff9108856ead0cc44bb74be8774972e24d7fe",
+      "merge": "64fea3836bb171ab312b4fdca97066d82dbc22a9"
+    },
+    {
+      "a": 4195,
+      "b": "first-parent:c8ee177f6f6632f5f2a0473a94aed35b809083e5",
+      "base": "e5efa34bd42433360fdc189e72676d81ae6dd8ff",
+      "ha": "2f34de358a1ce45265ca34053bfbbfe1c76c1dc6",
+      "hb": "c8ee177f6f6632f5f2a0473a94aed35b809083e5",
+      "merge": "63151e4169dfa9ef57956b62ee5e8e2834c5837d"
+    },
+    {
+      "a": 4193,
+      "b": "first-parent:68a0be154917be3172f5c806d0c59e1878969cf5",
+      "base": "e235243e6d7b905e0069866bd28bbe3f35a534d5",
+      "ha": "89c512f255a41e5b51b550b8816307ec9722178d",
+      "hb": "68a0be154917be3172f5c806d0c59e1878969cf5",
+      "merge": "e5efa34bd42433360fdc189e72676d81ae6dd8ff"
+    },
+    {
+      "a": 4192,
+      "b": "first-parent:ee37ea43cef9cd20b3b0fccd2f8ed48aeb542c70",
+      "base": "4d11aa033d6b01565cc761982657cf854f84b4cb",
+      "ha": "446d0c6b8d6bbf7477612760fed0218871000f09",
+      "hb": "ee37ea43cef9cd20b3b0fccd2f8ed48aeb542c70",
+      "merge": "68a0be154917be3172f5c806d0c59e1878969cf5"
+    },
+    {
+      "a": 4190,
+      "b": "first-parent:7f5a20b0b02723e533555ffae98faf0b6dae156b",
+      "base": "405379ef58a71ddb8d740471574d6baeab7c87cb",
+      "ha": "19acc8bd72bdb146917b135225849e87e9aab769",
+      "hb": "7f5a20b0b02723e533555ffae98faf0b6dae156b",
+      "merge": "e235243e6d7b905e0069866bd28bbe3f35a534d5"
+    },
+    {
+      "a": 4189,
+      "b": "first-parent:4d11aa033d6b01565cc761982657cf854f84b4cb",
+      "base": "a64135e59062ecb50d56d66dc7800bccbebf8bea",
+      "ha": "5d0cb52f45aed0f327da20e2bdf29275842c2441",
+      "hb": "4d11aa033d6b01565cc761982657cf854f84b4cb",
+      "merge": "7f5a20b0b02723e533555ffae98faf0b6dae156b"
+    },
+    {
+      "a": 4188,
+      "b": "first-parent:405379ef58a71ddb8d740471574d6baeab7c87cb",
+      "base": "ca7d50e7498fcc6cb80efe666ec882de7001342a",
+      "ha": "213c9c396b30a6cd23362b52812543880b10618d",
+      "hb": "405379ef58a71ddb8d740471574d6baeab7c87cb",
+      "merge": "5d8a2ab87938df6f24d12c62901fb3260cf49266"
+    },
+    {
+      "a": 4187,
+      "b": "first-parent:a64135e59062ecb50d56d66dc7800bccbebf8bea",
+      "base": "ca7d50e7498fcc6cb80efe666ec882de7001342a",
+      "ha": "bc811b0d5eceed366fc0c0f6cf8729a928e66483",
+      "hb": "a64135e59062ecb50d56d66dc7800bccbebf8bea",
+      "merge": "405379ef58a71ddb8d740471574d6baeab7c87cb"
+    },
+    {
+      "a": 4185,
+      "b": "first-parent:d97e55fa3ec0272579fca7a6d31873a70e885edf",
+      "base": "ca7d50e7498fcc6cb80efe666ec882de7001342a",
+      "ha": "715517903e3682d16fe3c5c489fe90d399353592",
+      "hb": "d97e55fa3ec0272579fca7a6d31873a70e885edf",
+      "merge": "185510cff91d5c7126cb12ed46cdce33ccbc66ab"
+    },
+    {
+      "a": 4183,
+      "b": "first-parent:9b4f25b80a4ea35f143116ff3ffac2e8a2ad012f",
+      "base": "123d7521dd5347586f02c458ab3fdab001874d62",
+      "ha": "05040e83caf45549ea25bd792c4e2d51ed8f5f04",
+      "hb": "9b4f25b80a4ea35f143116ff3ffac2e8a2ad012f",
+      "merge": "ca7d50e7498fcc6cb80efe666ec882de7001342a"
+    },
+    {
+      "a": 4181,
+      "b": "first-parent:c50ac50cf838b1ccdab5ca4b93c75a5f0472c2f3",
+      "base": "35836609a6e2799ffe96048a54925f02d2a1054f",
+      "ha": "e72677c0de1f8eecefbc371a5770cc104e1da143",
+      "hb": "c50ac50cf838b1ccdab5ca4b93c75a5f0472c2f3",
+      "merge": "123d7521dd5347586f02c458ab3fdab001874d62"
+    },
+    {
+      "a": 4179,
+      "b": "first-parent:89a76e8237d40e067a9747ea13c4a79639233478",
+      "base": "5dffe251f4637e43026684e186f63987385db03a",
+      "ha": "1ad9121a446debf0e7055bf9f390ecb0d30ad7a7",
+      "hb": "89a76e8237d40e067a9747ea13c4a79639233478",
+      "merge": "35836609a6e2799ffe96048a54925f02d2a1054f"
+    }
+  ],
+  "kind": "GCL-PR-BASE-REFRESH-SHADOW-002",
+  "observation_rows": 80,
+  "observation_sha256": "25209d790f836d36c8caf50144b12fe377ee4b31b56ca0416bfefe008ea5fec5",
+  "source_sha256": "a658b95e84b64431e405a4e45b946c373d2116bceac3e5b8b7adf00d986b93b8"
+}

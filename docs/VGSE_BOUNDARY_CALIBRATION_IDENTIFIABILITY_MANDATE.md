@@ -18,14 +18,14 @@ Only the second answers the geometry-to-quotient question.
 
 ## Source-definition gate — TE3
 
-The primary source defines the geometric edge weight of an embedding as the Euclidean length of the corresponding dual edge, and defines gauge equivalence using a positive vertex function fixed to (1) at every boundary vertex. A source-defined t-immersion/t-embedding must satisfy **TE3**: the original graph weights and these Euclidean geometric edge weights are gauge equivalent.
+The primary source defines the geometric edge weight of an embedding as the Euclidean length of the corresponding dual edge, and defines gauge equivalence using a positive vertex function fixed to $1$ at every boundary vertex. A source-defined t-immersion/t-embedding must satisfy **TE3**: the original graph weights and these Euclidean geometric edge weights are gauge equivalent.
 
 Therefore WP06 must test TE3 **before** interpreting boundary calibration as missing geometry.
 
 For each retained C05 branch:
 
 1. compute all sixteen Euclidean dual-edge lengths from the protected embedding coordinates;
-2. solve the exact/log-linear internal-vertex gauge system with all six boundary gauges fixed to (1);
+2. solve the exact/log-linear internal-vertex gauge system with all six boundary gauges fixed to $1$;
 3. report residuals edge by edge;
 4. compare against both the MATHSOLVE numerical representative and the exact MATHCERT representative (which are gauge-equivalent and must give the same quotient-level answer);
 5. determine whether C05's phrase “planar t-embeddings” is source-definition conformant.
@@ -39,14 +39,14 @@ Do not preserve the existing label merely for continuity if TE3 falsifies it.
 
 ## Candidate boundary-rescaling symmetry
 
-For each degree-one boundary vertex (U_i), let (eta_i) denote its discrete-holomorphic boundary factor and let (k_{B_i}>0) be its boundary-edge weight.
+For each degree-one boundary vertex $U_i$, let $\beta_i$ denote its discrete-holomorphic boundary factor and let $k_{B_i}>0$ be its boundary-edge weight.
 
 Test the positive rescaling
 
-[
-eta_imapsto c_ieta_i,qquad
-k_{B_i}mapsto c_i^{-1}k_{B_i},qquad c_i>0,
-]
+$$
+\beta_i\mapsto c_i\beta_i,\qquad
+k_{B_i}\mapsto c_i^{-1}k_{B_i},\qquad c_i>0,
+$$
 
 with the complementary boundary datum rescaled inversely so that the prescribed boundary edge product remains fixed.
 
@@ -64,19 +64,19 @@ If it does, compute its induced action on the WP05 invariant basis.
 
 WP05's five path basis rows have boundary exponents
 
-[
-(-B_1-B_2),quad
-(-B_1+B_3),quad
-(-B_1+B_4),quad
-(-B_1-B_5),quad
+$$
+(-B_1-B_2),\quad
+(-B_1+B_3),\quad
+(-B_1+B_4),\quad
+(-B_1-B_5),\quad
 (-B_1-B_6).
-]
+$$
 
 Under boundary rescaling, compute the exact linear map from
 
-[
-(log c_1,ldots,log c_6)
-]
+$$
+(\log c_1,\ldots,\log c_6)
+$$
 
 to the five logarithmic path coordinates.
 
@@ -90,7 +90,7 @@ A proposed recovery of the boundary factors is inadmissible as geometry-only if 
 
 - the protected WP01 quotient values;
 - the pinned response matrix or its arrangement forms;
-- the algebraic branch witness (x,y);
+- the algebraic branch witness $(x,y)$;
 - a lookup table over the five retained branches;
 - source-to-pinned-C correspondence not independently established.
 

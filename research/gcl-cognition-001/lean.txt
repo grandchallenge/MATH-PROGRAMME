@@ -1,0 +1,8 @@
+Lean 4.33.0-rc1, commit 62eed1db4d67327ec8120be05f1a1b0847d74561
+c19aea9833b06f3977e7f21a4419828eb0ac22f0168c822b87045eb686b00485  Cognition.lean
+'Cognition.dominates' depends on axioms: [propext, Quot.sound]
+'Cognition.strictGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cognition.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cognition.bounded' depends on axioms: [propext, Quot.sound]
+'Cognition.withdrawal' does not depend on any axioms
+'Cognition.replay' depends on axioms: [propext, Quot.sound]

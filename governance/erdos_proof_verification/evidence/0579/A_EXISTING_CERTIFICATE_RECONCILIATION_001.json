@@ -1,0 +1,66 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0579-A",
+  "problem_id": 579,
+  "source_audit_issue": 1850,
+  "source_body_sha256": "8881983751d1a70f09073d626636dfae693779d42fe0ad47e39faf8440b8cae8",
+  "source_issue_live_state": "CLOSED",
+  "historical_catalogue_status": "open",
+  "claim_sha": "db37581eac7b7ed9607e818133fe40dcc1eb0bb4",
+  "claim_actor": "fyremael",
+  "return_comment": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3217#issuecomment-7371382534",
+  "return_sha256": "cbe86b72456b9fe67667fcb2eb9078ef36e78dc4c7633456609f0fbe7ee535bb",
+  "source_adjudication": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1850#issuecomment-7035219464",
+  "promotion_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1850#issuecomment-7062303366",
+  "provider": {
+    "repository": "google-deepmind/formal-conjectures",
+    "commit": "85f863718beeec7b58a3a1926ee92e3472bc2020",
+    "path": "FormalConjectures/ErdosProblems/579.lean",
+    "blob": "ba1faf6e48768b411e82136b4e57a723eeb05b2a"
+  },
+  "certificate": {
+    "url": "https://github.com/grandchallenge/MATHCERT/blob/ec218d87603bfa1ba835369e7006a377d9855c46/certificates/formal_sources/MC-ERDOS-579-LEVEL5-001.json",
+    "blob": "9edadf6c23810612b44c8ac0e7a0d3ad37a782b5",
+    "route_url": "https://github.com/grandchallenge/MATHCERT/blob/84f0b27d00a2d1c8d032db469c8229d2611d9a7a/governance/certification_routes.json",
+    "route_blob": "7796d00e5189f4f39cc76e6c83883685a66ed5fb",
+    "claim_id": "ERDOS-579-C001",
+    "certificate_id": "MC-ERDOS-579-LEVEL5-001",
+    "level": 5,
+    "exact_head": "9b9ada42dca1c2b1731ecb394be4f33cc88ac3c9",
+    "non_author_review_ids": [
+      5983794347,
+      5984886330
+    ]
+  },
+  "original_external_proof_sha256": "c210bfcb2e4f1d9acf56e210d8800f831868783ff949d964033bb9cda6b684b2",
+  "lean_version": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "prior_replay": {
+    "kernel_declarations": 57271,
+    "result": "ACCEPT",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "wrapper_exit": 1,
+    "combined_comparator": "INCOMPLETE"
+  },
+  "scope": "Exact negation of universal positive-density linear-independence assertion for finite simple non-induced K_(2,2,2)-free graphs, fixed density 3/2048; prior primary-source adjudication reused; fresh provider statement versus certificate quantifier/identity audit. No new primary-paper inspection or fresh Lean replay.",
+  "review": {
+    "logical_pass_id": "ERDOS-PV-0579-A-IDENTITY-CRITIC-001",
+    "basis": "Original source audit and prior specialist approvals; fresh read-only provider/certificate/route/quantifier comparison, no newly claimed independent identity",
+    "finding": "True iff P is equivalent to P; negating this yields negation of the positive universal assertion. Graph conventions, density and asymptotic quantifiers match. Historical source lock remains open. Certificate scope excludes sharp density, priority, and public promotion.",
+    "non_author_existing_review": true,
+    "new_independent_replay": false
+  },
+  "disposition": "REUSED_EXISTING_VERIFICATION__CERTIFICATE_PROJECTION_ONLY",
+  "nonclaims": {
+    "new_certification": false,
+    "external_publication": false,
+    "sharp_density": false,
+    "full_comparator_pass": false,
+    "other_stages_completed": false
+  },
+  "next": "Protected evidence merge, exact custody-binding successor, native lease release; B/C/D reuse reconciliation, no duplicate B dispatch."
+}

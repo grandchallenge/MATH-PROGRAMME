@@ -70,6 +70,26 @@ class ReviewQueueContract(unittest.TestCase):
             with self.assertRaises(ValueError):
                 review_already_recorded(2506)
 
+    def test_completed_review_is_never_republished(self):
+        from ci import erdos_rolling_review_queue as q
+        task = candidates(self.data)[0]
+        obj = {"state":"closed","state_reason":"completed","labels":[],
+               "title":f"ERDOS {task['problem']} review",
+               "body":f"issues/{task['catalogue']} {task['result']}"}
+        with patch.object(q,"issue",return_value=obj), \
+             patch.object(q,"review_already_recorded",return_value="SOURCE_ACCEPTED"), \
+             patch.object(q,"project_item_for_issue") as project:
+            self.assertEqual(q.apply_one(task,{},False)["state"],"REVIEW_ALREADY_RECORDED")
+            project.assert_not_called()
+        for bad in ({**obj,"state_reason":"not_planned"},
+                    {**obj,"labels":[{"name":"gcl-state:available"}]}):
+            with patch.object(q,"issue",return_value=bad), patch.object(q,"review_already_recorded",return_value="SOURCE_ACCEPTED"):
+                with self.assertRaises(ValueError):
+                    q.apply_one(task,{},False)
+        with patch.object(q,"issue",return_value=obj), patch.object(q,"review_already_recorded",return_value=None):
+            with self.assertRaises(ValueError):
+                q.apply_one(task,{},False)
+
     def test_project_status_not_org_issue_fields(self):
         fields = {"fields": [
             {"name": "Status", "id": PROJECT_STATUS_FIELD_ID,

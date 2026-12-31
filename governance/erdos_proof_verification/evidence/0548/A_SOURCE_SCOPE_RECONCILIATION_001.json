@@ -1,0 +1,124 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0548-A",
+  "problem_id": 548,
+  "parent_cohort_issue": 3217,
+  "source_audit_issue": 1819,
+  "claim_sha": "a96f1f97e6f32a004c239fed56bb7bf45e173e96",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "573e08bf390c0d44575d55858837075397123553df6efac1c6d506df7bd7ed2a",
+  "source_audit_issue_live_state": "CLOSED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6286812541,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1819#issuecomment-6286812541",
+      "sha256": "8771bee0c4a215328c1efc82424cecbdf9cc885b5c9c1d63f15bc32cf0e1e2aa"
+    },
+    {
+      "id": 6287457212,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1819#issuecomment-6287457212",
+      "sha256": "1f9dc6a9263e9766b7b4a1a041734354013ae4337f192141af63e8b94bb4b303"
+    },
+    {
+      "id": 6317269291,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1819#issuecomment-6317269291",
+      "sha256": "ac1ed0fec161e34cf504822bd33d5a5ab125786df7e9e41d8d2ad428186d7433"
+    },
+    {
+      "id": 6542329806,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1819#issuecomment-6542329806",
+      "sha256": "d98577e01ae5f9a83ac365f17df30211f765569f8dc55ec20c7f99d83ea2d408"
+    },
+    {
+      "id": 6543365438,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1819#issuecomment-6543365438",
+      "sha256": "719eb0917e51f3467479ff0264ee94d9c21960cbd2b0243a18a1538518229cd2"
+    },
+    {
+      "id": 7265364010,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1819#issuecomment-7265364010",
+      "sha256": "88a8cc73c5b5a3d61ddb046a75885ed8f93097bb86896678fbeda7cde6cdb70d"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 548,
+    "blob": "277180e9e159186eb7553e4499da3abeee35e700",
+    "path": "governance/erdos_compendium/editorial/0548.md",
+    "norm": "6bd8f6e70e40c6d08b4b52ba39e06b7085e99ce741e9c2bc3be56ca2a3331cc0",
+    "maths": 17,
+    "stage": "678f7057d52f2ec14ecb253da218c8a00c6112ac",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": {
+    "comment_id": 7265364010,
+    "disposition": "PRESERVED_NOT_CLEARED"
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody; preserve source integrity and scoped editorial decision.",
+  "literature_status_current": "FULL_THEOREM_IN_LITERATURE__CURRENT_FORMAL_SOURCE_SHARP_LEMMA__SOURCE_INTEGRITY_HOLD",
+  "source_files": {
+    "0548-catalogue.html": {
+      "file": "0548-catalogue.html",
+      "sha256": "0cdb0f95e350b4d8dbf3e8788cd96d8b87734d47b85f0e809eaa9ab4c4aed595",
+      "bytes": 35932
+    },
+    "0548-riordan-scott.html": {
+      "file": "0548-riordan-scott.html",
+      "sha256": "77c22bf1484ace7649f929d2b76485207dacd09b64c85fd77a2f177bbd36020f",
+      "bytes": 420066
+    },
+    "0548-FC.lean": {
+      "file": "0548-FC.lean",
+      "sha256": "33b0748e3be052d198f6267c6720283e8ffdc027e2b17d697d67e69a9282909d",
+      "bytes": 2406
+    },
+    "0548-current-external.lean": {
+      "file": "0548-current-external.lean",
+      "sha256": "455a8ed70c73d50fe0ce41e769fe3d91eefb029f395e39910d498028abe0acf3",
+      "bytes": 56140
+    },
+    "FC-pin.txt": {
+      "file": "FC-pin.txt",
+      "sha256": "3ebfca67d018cc08b4ea858b40016f9979b81d4954a5800c8d021ce17cf90c9e",
+      "bytes": 41
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "dddd287ada04dec7bcf34036990d21dcd3268cdc2d2e482a7f938fdaef0acf1f",
+      "bytes": 2140
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "eebabbf4f561d643645b1ab01acf4a9de0c03a926419ef691fa160ecbbe0fc8e",
+      "bytes": 480
+    }
+  },
+  "source_lock": {
+    "original": "Historical adjudication #1819/6543365438 already supplied Riordan-Scott v3 full classical theorem and weaker benchmark rational +1 interface; no repeat of prior enumerations or kernel replay. Original source-return integrity exception 7265364010 remains.",
+    "current": "Current Dec20 catalogue now expressly states full proof known, credits GPT-6 Astra and curator Sep3 exposition. Actual Riordan-Scott v3 Theorem 7 expected jumping edges >= average degree - tree order + 1; removing a leaf yields sharp classical threshold. New current FC pin 384a0d0e79b08027ae992a3feda8fa75c794806a marked solved but declaration sorry; linked Jayyhk source at 4c355efbf8e90c2572aa8d0c8d6f3b4b43f011f4 now retrieved.",
+    "new_claim": "Actual linked Lean file defines tree_free_edge_bound 2*e <= (card T-2)*card V, distinct from erdos_548 rational +1 endpoint; printed axiom comment lists standard axioms but no independent GCL kernel execution. Riordan-Scott Theorem 2 gives equality characterization, distinguishing star/other trees. Source-provenance comparison with legacy adjudication only; no source acceptance or certification."
+  },
+  "semantic_comparison": {
+    "original": "Historical adjudication #1819/6543365438 already supplied Riordan-Scott v3 full classical theorem and weaker benchmark rational +1 interface; no repeat of prior enumerations or kernel replay. Original source-return integrity exception 7265364010 remains.",
+    "current": "Current Dec20 catalogue now expressly states full proof known, credits GPT-6 Astra and curator Sep3 exposition. Actual Riordan-Scott v3 Theorem 7 expected jumping edges >= average degree - tree order + 1; removing a leaf yields sharp classical threshold. New current FC pin 384a0d0e79b08027ae992a3feda8fa75c794806a marked solved but declaration sorry; linked Jayyhk source at 4c355efbf8e90c2572aa8d0c8d6f3b4b43f011f4 now retrieved.",
+    "new_claim": "Actual linked Lean file defines tree_free_edge_bound 2*e <= (card T-2)*card V, distinct from erdos_548 rational +1 endpoint; printed axiom comment lists standard axioms but no independent GCL kernel execution. Riordan-Scott Theorem 2 gives equality characterization, distinguishing star/other trees. Source-provenance comparison with legacy adjudication only; no source acceptance or certification.",
+    "negative_control": "Selected parity regression n,k=(3,2),(4,3),(5,2) illustrates exactly one additional edge on odd products, not proof of all cases."
+  },
+  "finite_fixture": {
+    "control_capture": "9f76921ee06c4df9b9d168e2597d27ab",
+    "receipt_sha256": "8c3d36273d81076d2519314affa17416f26f89da18252d2fd000285477f9e7da",
+    "scope": "Selected parity regression n,k=(3,2),(4,3),(5,2) illustrates exactly one additional edge on odd products, not proof of all cases."
+  }
+}

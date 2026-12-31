@@ -1,0 +1,42 @@
+{
+  "record_type": "ERDOS_PV_B_ADMISSION_CUSTODY_BINDING/1",
+  "assignment_id": "ERDOS-PV-0007-B",
+  "problem_id": 7,
+  "phase": "B",
+  "protected_evidence_pull_request": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4107",
+  "protected_evidence_merge_commit": "b24000f3b7ff4edc4754ab865b5551708d4bf463",
+  "protected_evidence_head": "5b906e7c431b4a56f11e3d6729316bb36e085048",
+  "source_candidate_sha": "4cb0c66d3ad9c5771dcd68dae4d9ad80d7470617",
+  "protected_source_and_artifact_blob_ids": {
+    "governance/erdos_proof_verification/coverage/cohorts/0001-0100.json": "dcb7c5b785b3d05d8483f07f33df97bcc35d9a3b",
+    "governance/erdos_proof_verification/evidence/0007/B_BOUNDED_CAPACITY_REVIEW_001.json": "6e8acf37f840fde48c8ef24248bc33c5e086f9ed",
+    "governance/erdos_proof_verification/evidence/0007/B_BOUNDED_CAPACITY_PROOF_001.md": "e26ff01d6a1142b97104e241cdc870c375ee2e49",
+    "governance/erdos_proof_verification/evidence/0007/B_CAPACITY_REPLAY_001.json": "059c0df094d055a164b35f6ce3759ff81a8e15bf",
+    "governance/erdos_proof_verification/evidence/0007/B_SOURCE_GRAPH_001.json": "07cbbd78c334d1cf520992e46aa34cce39c2b3d6",
+    "governance/erdos_proof_verification/evidence/0007/B_RETURN_BINDING_001.json": "e29c01fc982e63d37baca8fed1ee38c9c8d7e3a1",
+    "experiments/erdos_proof_verification/erdos0007_capacity.py": "620b7c09f9f58a150775d667074c023b43ec567f",
+    "tests/test_erdos0007_capacity.py": "b4756667ae6e0b3a9336a2f90b0de81d568e37a4"
+  },
+  "protected_exact_byte_readback": "MATCHED_ALL_SEVEN_EVIDENCE_FILES_AND_EXACT_COHORT_ROW",
+  "protected_readback_capture": "f9a3e364b29946fc8f5f5d87bbced982",
+  "claim_ref": "refs/heads/gcl-pv-claims/ERDOS-PV-0007-B",
+  "claim_sha": "f06e20cbf63505743fed41868e1715220623360d",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "fcb9dc11dcb66e3db73d023e59097f24315571217938bacf806003bfb71e2500",
+  "unique_result": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3225#issuecomment-7454920194",
+  "unique_result_count": 1,
+  "unique_result_sha256": "d981f2216fac2a3bbc75547adc72b9447c37c31bd6a69f2ee9c90eb394600bd9",
+  "review_disposition": "ROLE_SCOPED_CRITICAL_PASS",
+  "release_state": "PENDING_EXACT_PROTECTED_CUSTODY_MERGE_AND_AUTHENTICATED_READBACK",
+  "next_phase": "ERDOS-PV-0007-C",
+  "next_phase_lean_work_executed": false,
+  "nonclaims": {
+    "global_solution": false,
+    "external_kernel_replayed": false,
+    "native_provider_bridge_compiled": false,
+    "november_preprint_proof_verified": false,
+    "mathcert_certified": false,
+    "independent_human_review": false,
+    "full_cohort_terminal": false
+  }
+}

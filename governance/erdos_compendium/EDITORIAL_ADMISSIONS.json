@@ -1,6 +1,16 @@
 {
   "record_type": "ERDOS_COMPENDIUM_EDITORIAL_ADMISSIONS/2",
-  "admissions": [],
+  "admissions": [
+    {
+      "problem_id": 1,
+      "source_sha256": "64026cab37a6ba0bbe18d154ad64b38fe311d933dd0804e2c1a3414a9802cf78",
+      "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1270#issuecomment-6249309294",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3251#issuecomment-6877698802",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3330",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/43591663103",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3251#issuecomment-6877705279"
+    }
+  ],
   "batches": [
     {
       "batch_id": "EC-LEGACY-0007",
@@ -3375,6 +3385,3168 @@
           "problem_id": 851,
           "source_sha256": "5533b91c01521ba23456e260906d48d0ef11824e3e1da83a7c3385a737843f0f",
           "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2122#issuecomment-6180746210"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-579-20261122-EDITORIAL",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3610#issuecomment-7063981009",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/3653",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/45124656787",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3610#issuecomment-7093582547",
+      "entries": [
+        {
+          "problem_id": 579,
+          "source_sha256": "568c99bcd9b7d26d9d0908da943556bae2b79e4fb69c48fffc5824a1b1f881c3",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3610#issuecomment-7063981009"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-557-571-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1828#issuecomment-8146137635",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4405",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52268382959",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1828#issuecomment-8146137982",
+      "entries": [
+        {
+          "problem_id": 557,
+          "source_sha256": "544a0ac89301112bcede8ef9be3f8d52d329659e7079f8df9a15777a4de86b49",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1828#issuecomment-8145853710"
+        },
+        {
+          "problem_id": 571,
+          "source_sha256": "6c24d05a50906e4e91d7b221d7e9b7b5211ed8df6afc87a382005c714d520046",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1842#issuecomment-8145854072"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC007-1057-1058-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2328#issuecomment-8147847726",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4408",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52279485430",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2328#issuecomment-8147848033",
+      "entries": [
+        {
+          "problem_id": 1057,
+          "source_sha256": "682734bcbff7649b76d1f9ac5afeb3eaf4d2fc5a772993a9200aa97855815e60",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2328#issuecomment-8147346942"
+        },
+        {
+          "problem_id": 1058,
+          "source_sha256": "e4ac5952ffc5e433d7ca8c2af3d4e54fea69102053755a07ae7b45c8637e8e73",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2329#issuecomment-8147347294"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC007-1062-1065-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2684#issuecomment-8150870876",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4411",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52290596078",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2333#issuecomment-8150858470",
+      "entries": [
+        {
+          "problem_id": 1062,
+          "source_sha256": "6152c46254ff9336055286e8806577247ae5aedcfb98aecedf770e1a259df072",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2333#issuecomment-8150853442"
+        },
+        {
+          "problem_id": 1065,
+          "source_sha256": "0e56ff7432f13b83c8afab4789a8d1c7d2f896c5a7b120ffd8730e5c88a31f3b",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2336#issuecomment-8150853783"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC007-1084-1087-1090-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2684#issuecomment-8154179320",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4413",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52312424725",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2355#issuecomment-8154175378",
+      "entries": [
+        {
+          "problem_id": 1084,
+          "source_sha256": "70a211b7a6d5a36d8fef24a7e200634ef803fc91b0ab8d5a307c5916e65786f1",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2355#issuecomment-8154170755"
+        },
+        {
+          "problem_id": 1087,
+          "source_sha256": "8cc19464f2a49025f67eb56f10275ab19f6f0cb6cb671118eca04d65cd0aa9e9",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2358#issuecomment-8154171241"
+        },
+        {
+          "problem_id": 1090,
+          "source_sha256": "a80e7a1e1ea0537e0e97406403fbe2c91f7e3ebb0aee9f3f403c467b36a7644c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2361#issuecomment-8154171639"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC007-1094-1097-1099-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2685#issuecomment-8157555949",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4415",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52331297780",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2365#issuecomment-8157556429",
+      "entries": [
+        {
+          "problem_id": 1094,
+          "source_sha256": "b0ca31d3c1c563c1a5a92dafe72d4bd0745d616e9dc9c9bb8c96a878c13a8346",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2365#issuecomment-8157549942"
+        },
+        {
+          "problem_id": 1097,
+          "source_sha256": "14a08ddb737341baf22b12a6211a3501594bfa144fbfc68d56c0524517b22e56",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2368#issuecomment-8157549492"
+        },
+        {
+          "problem_id": 1099,
+          "source_sha256": "a38880c979a317fe3632073931fe24b08d217f1d31940932bdc030abdd9727b6",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2370#issuecomment-8157549065"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC007-1101-1104-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2685#issuecomment-8159222225",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4417",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52346948397",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2372#issuecomment-8159222607",
+      "entries": [
+        {
+          "problem_id": 1101,
+          "source_sha256": "1d0c78c9840e8ba7e1d4838836072f63909c2078156a0dedbb4aa263575377b2",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2372#issuecomment-8159210194"
+        },
+        {
+          "problem_id": 1104,
+          "source_sha256": "be27b94f96f332a39e6d4c780578eeffdf1d833fc3808e5fef731a5326681f4f",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2375#issuecomment-8159212428"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC007-1110-1115-1135-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2686#issuecomment-8159221339",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4419",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52346948397",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2372#issuecomment-8159222607",
+      "entries": [
+        {
+          "problem_id": 1110,
+          "source_sha256": "00f75fab3b2377929576d0cd3ffdb400117f9954e54844844fdc9bd3dcb800b4",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2381#issuecomment-8159211205"
+        },
+        {
+          "problem_id": 1115,
+          "source_sha256": "b22d2e4075ad348ebdfeb4cff4236590d5b2c6c7da7bc6760d01160fd42e7625",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2386#issuecomment-8159211954"
+        },
+        {
+          "problem_id": 1135,
+          "source_sha256": "a5d1620b6ae16bac3e1e298df32b91ae78035607008bcd4a14999cd881cd6f9d",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2406#issuecomment-8159211551"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC007-1159-1160-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2686#issuecomment-8159221339",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4421",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52346948397",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2372#issuecomment-8159222607",
+      "entries": [
+        {
+          "problem_id": 1159,
+          "source_sha256": "e5b3d24210a8084704cc65913a4acc7cccb73ee55bf017c693ca0d688bd51771",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2430#issuecomment-8159213505"
+        },
+        {
+          "problem_id": 1160,
+          "source_sha256": "e6f2bfa1d5524edf218498c7e316894082a086ba6a33b61bdb6948458c8efe6e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2431#issuecomment-8159213170"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC007-1173-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2687#issuecomment-8159221815",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4422",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52346948397",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2372#issuecomment-8159222607",
+      "entries": [
+        {
+          "problem_id": 1173,
+          "source_sha256": "780c856484a163ba67e04752285e410a5989ca95311cf2a01c176d2b1939c76c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2444#issuecomment-8159212834"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC007-1186-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2687#issuecomment-8159221815",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4424",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52346948397",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2372#issuecomment-8159222607",
+      "entries": [
+        {
+          "problem_id": 1186,
+          "source_sha256": "20190c576b45b30c89d8ffbbb929424628c6fcf79e3b3026758660d5d28934a0",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2457#issuecomment-8159213813"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC007-1188-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2687#issuecomment-8159221815",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4425",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52346948397",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2372#issuecomment-8159222607",
+      "entries": [
+        {
+          "problem_id": 1188,
+          "source_sha256": "ccd12b896d441e52af0c21374f35f263490131807b437340c3bf28acd269e632",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2459#issuecomment-8159210826"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-INDIVIDUAL-1200-1219-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2687#issuecomment-8160854014",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4427",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52357725068",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8160855589",
+      "entries": [
+        {
+          "problem_id": 1200,
+          "source_sha256": "7628484d6f8dc6c8ad6f0dfd0370897be0ea947f779baf8010c85714a3665135",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2471#issuecomment-8160848467"
+        },
+        {
+          "problem_id": 1219,
+          "source_sha256": "03483ad06810eeb41cf1ebd18fdf0b1719348c77287460ec7a93d52c8772cd24",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2490#issuecomment-8160848825"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-INDIVIDUAL-1064-1066-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8160854913",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4428",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52357725068",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8160855589",
+      "entries": [
+        {
+          "problem_id": 1064,
+          "source_sha256": "48f3ac5f8e20969de45504030a9bc656ddce0b4f890b88ca0e34a069ad2ca753",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2335#issuecomment-8160847379"
+        },
+        {
+          "problem_id": 1066,
+          "source_sha256": "b2bd7cb3b5bee232d96b6531986810f22aa020f69f637c51e441286e6ebd583f",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2337#issuecomment-8160846955"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-INDIVIDUAL-947-957-966-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8160853567",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4429",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52357725068",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8160855589",
+      "entries": [
+        {
+          "problem_id": 947,
+          "source_sha256": "79be6e8e0dc7be4594799ec47d8b6de4464608ea85c7b99020f8be060fe4cc09",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2218#issuecomment-8160846602"
+        },
+        {
+          "problem_id": 957,
+          "source_sha256": "dc5936c7995b0bff4ab315ac55095e02e36c8a4b8075fbbf259b1bef2f9d02fc",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2228#issuecomment-8160848109"
+        },
+        {
+          "problem_id": 966,
+          "source_sha256": "b03490f432536714f1e2959e9a5f2d04ec93c3ae11f74c21016c33d2f263681b",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2237#issuecomment-8160846185"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-INDIVIDUAL-946-964-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8160855272",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4431",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52357725068",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8160855589",
+      "entries": [
+        {
+          "problem_id": 946,
+          "source_sha256": "0650456293ddbff48ea8a63b7e766339afe534ddf548ac6431c5d6a5c08a99cb",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2217#issuecomment-8160845431"
+        },
+        {
+          "problem_id": 964,
+          "source_sha256": "5943052e88e4fb3b95a8a885f03966694c9bb9d5faa6e1853f5396eb19289205",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2235#issuecomment-8160847792"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-INDIVIDUAL-941-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8160854478",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4432",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52357725068",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8160855589",
+      "entries": [
+        {
+          "problem_id": 941,
+          "source_sha256": "9b36b9eb118a9455a930d645532bb52e2f5af53da7919dac70e7f5517a3e5873",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2212#issuecomment-8160845805"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-INDIVIDUAL-4434-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8162439423",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4434",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52367237320",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8162439423",
+      "entries": [
+        {
+          "problem_id": 1053,
+          "source_sha256": "62be93d8f5b9ec27649b3a5e3272c49fd9f1859fa46a56ab97e398c347ebba66",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2324#issuecomment-8162433490"
+        },
+        {
+          "problem_id": 1054,
+          "source_sha256": "fbf0fea5db505d34ead2ed7618c43bd393ca459281608ec5378a3b40ca76e9ee",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2325#issuecomment-8162434763"
+        },
+        {
+          "problem_id": 1061,
+          "source_sha256": "d75a1637045c259a7ee6e4ffeb5bb0ae88b6f923fd2d547e28a109f5f6615bd9",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2332#issuecomment-8162434123"
+        },
+        {
+          "problem_id": 1063,
+          "source_sha256": "0dbc0cfaee04be4c1232cb4d379bbcc396dfeef1c8a1e352423e0e341c5ebde0",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2334#issuecomment-8162431017"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-INDIVIDUAL-4435-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8162439423",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4435",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52367237320",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8162439423",
+      "entries": [
+        {
+          "problem_id": 1055,
+          "source_sha256": "5dfc92ce6d015d335c8c7c6200867851a4986d317977475f68aa68c261095440",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2326#issuecomment-8162431354"
+        },
+        {
+          "problem_id": 1056,
+          "source_sha256": "8c9d384aebbab81bb4b035d5bc787c9b943e4dabc30b3fdcc897cdb54c2d8606",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2327#issuecomment-8162433781"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-INDIVIDUAL-4436-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8162439423",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4436",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52367237320",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8162439423",
+      "entries": [
+        {
+          "problem_id": 1059,
+          "source_sha256": "426f96a5ccc9308d7728facbb44afba449800933993deacc54febd972ef704d4",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2330#issuecomment-8162431977"
+        },
+        {
+          "problem_id": 1060,
+          "source_sha256": "ee882c3c76c56112d96a79aa2ef71014e75a30f70e7ba49f4a4f3ea1012017f4",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2331#issuecomment-8162435147"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-INDIVIDUAL-4438-20261228",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8162439423",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4438",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52367237320",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8162439423",
+      "entries": [
+        {
+          "problem_id": 448,
+          "source_sha256": "7c32e8d0b1a2c2d654aba708f107d9d2e5084507f7fe323dc20970d293174357",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1718#issuecomment-8162432359"
+        },
+        {
+          "problem_id": 451,
+          "source_sha256": "efcf628b66da011557a3c8ce8d36dd0cdcaa8f02c7c4309d7f889ecd38c3b0be",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1721#issuecomment-8162431650"
+        },
+        {
+          "problem_id": 452,
+          "source_sha256": "086e2cc78607dbaaf98c0ed12b8e2f9c7fc341b0364a697db2b4420c417b027f",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1722#issuecomment-8162433157"
+        },
+        {
+          "problem_id": 453,
+          "source_sha256": "43b6fa38ede03747682d15c96e095fa1989b2584846eeee2a1bfc983a0aba8ef",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1723#issuecomment-8162434451"
+        },
+        {
+          "problem_id": 454,
+          "source_sha256": "7a52bd1142c1a2ae94ba7165680123fb812ec8ade2f418b4df9344d169ab0f41",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1724#issuecomment-8162432663"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-INDIVIDUAL-4439-20261229",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8163975531",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4439",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52378341065",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8163975531",
+      "entries": [
+        {
+          "problem_id": 457,
+          "source_sha256": "e31acd48ab3849469b8871169abffbc393e611c38ecd74eb561b9cf89170e14e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1727#issuecomment-8163989730"
+        },
+        {
+          "problem_id": 458,
+          "source_sha256": "2715d307d1f9d9cba0b6abf7826686a149b474497a82008fc4cd015b4264cc6b",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1728#issuecomment-8163990080"
+        },
+        {
+          "problem_id": 459,
+          "source_sha256": "cde3bb9108a189531e72d241d72b4de4d908e0cd9d85c2ae687b9af83383697e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1729#issuecomment-8163990412"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-INDIVIDUAL-4442-20261229",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8168425388",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4442",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52403750427",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8168425388",
+      "entries": [
+        {
+          "problem_id": 464,
+          "source_sha256": "540d227d9f39820ce6c529cfefed928e6189fc9cbf51e1883b3fd7bd22095825",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1734#issuecomment-8168433941"
+        },
+        {
+          "problem_id": 465,
+          "source_sha256": "821e8ea36cd23d545f206e029090ed182da8035da176fa225cddd9f9619e312a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1735#issuecomment-8168434252"
+        },
+        {
+          "problem_id": 466,
+          "source_sha256": "6f2716a7106af0709cb2a1e9936fb4789e41961d131841fb1ad3214bab9ba1ce",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1736#issuecomment-8168434550"
+        },
+        {
+          "problem_id": 471,
+          "source_sha256": "8a64b4fd72f1e72686e8fea70e9fb6f4d676586b9746ba2fabc7103245a1447e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1741#issuecomment-8168434844"
+        },
+        {
+          "problem_id": 478,
+          "source_sha256": "ede76ccb946255c50ef58f550997b8b5598b2e6a2c71309f535a3b479ed0111b",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1748#issuecomment-8168435166"
+        },
+        {
+          "problem_id": 479,
+          "source_sha256": "95cb4083d809fc6bb6e6c8167b28fb368554a31ecb0d53d6244bf51d6cfdcc94",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1749#issuecomment-8171062387"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-INDIVIDUAL-4452-20261229",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8171216214",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4452",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52429703861",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8171216214",
+      "entries": [
+        {
+          "problem_id": 482,
+          "source_sha256": "d8b755bbe243d986c6cdaf645df49d6938b22701805dd1222eb2d18400e44941",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1752#issuecomment-8171216788"
+        },
+        {
+          "problem_id": 483,
+          "source_sha256": "706e10b218825b757c3eaff9ad16958c54cc6f2d2c0ad0cb281deec0a7332da7",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1753#issuecomment-8171217196"
+        },
+        {
+          "problem_id": 484,
+          "source_sha256": "9384d7b2fa4a8f3380e67979a04cefa8d9a7478d89ea473ea438287b5d5e6461",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1754#issuecomment-8171217574"
+        },
+        {
+          "problem_id": 485,
+          "source_sha256": "0afbbbe013e138c3811f7f1127289b32e10b231e3c2e966c881702f4eeeac8da",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1755#issuecomment-8171218013"
+        },
+        {
+          "problem_id": 490,
+          "source_sha256": "60b30603f8639581fa34a43c4d49a8afbcf43e04f1da7c32c547d07894cef1c2",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1761#issuecomment-8171218452"
+        },
+        {
+          "problem_id": 491,
+          "source_sha256": "986d95cca0c476fcfcc572ccabf06cd73c2a2f9904a689419f6b9d20a7ffa231",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1762#issuecomment-8171218908"
+        },
+        {
+          "problem_id": 493,
+          "source_sha256": "b35e79b13a02fd674da107be2c1948197a5bd596f2d9c11ab8d21f8fdd8bd8f5",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1764#issuecomment-8171219645"
+        },
+        {
+          "problem_id": 499,
+          "source_sha256": "9c03eac3daa64d140e9b2d575777ec5c1e22843d7bfbf64469059a9383f45fd4",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1770#issuecomment-8171220064"
+        },
+        {
+          "problem_id": 501,
+          "source_sha256": "84fb7d51f08e8c386be23af33a0e9f8c7ffe4013c7d4693aa20517efb4a6232e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1772#issuecomment-8171220542"
+        },
+        {
+          "problem_id": 502,
+          "source_sha256": "6a7b18e708698786d6151cce84455587b20f7ca455d6918a6edfc324833d26b0",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1773#issuecomment-8171220965"
+        },
+        {
+          "problem_id": 505,
+          "source_sha256": "8580eb7f7e59565e0ef34e52854c01d51bb1132df9fb48b1ee1e11ef3bb41b65",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1776#issuecomment-8171221350"
+        },
+        {
+          "problem_id": 511,
+          "source_sha256": "6a704c76d642d2564054a67ce19b4fcbe4a7b2aff7012ed7968823f80bb9d41a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1782#issuecomment-8171221752"
+        },
+        {
+          "problem_id": 512,
+          "source_sha256": "bc32d44154f0b4e2f5635b2e36ee0ae4e2997799d4a3fa2f2b575b78d65b2aff",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1783#issuecomment-8171222137"
+        },
+        {
+          "problem_id": 515,
+          "source_sha256": "649d715db5fe9626a9623f6bfddd567f6cba6f8009f7a7bd19c5eedbb5b871cb",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1786#issuecomment-8171222584"
+        },
+        {
+          "problem_id": 519,
+          "source_sha256": "8cde8f7065a6877e11d5e251f8aab87ec8ec7680ccda1be8226c0ffa5d60bc11",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1790#issuecomment-8171222980"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-INDIVIDUAL-4457-20261229",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8175993461",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4457",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52453706612",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8175993461",
+      "entries": [
+        {
+          "problem_id": 523,
+          "source_sha256": "2053dd58ed24747dc5f0029f50fa54c38ee6199ebf1ceb3ca03710667d43133c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1794#issuecomment-8175997938"
+        },
+        {
+          "problem_id": 526,
+          "source_sha256": "d80275bb98a90c2daa6930bae01734a4e8ca6e236ae4f7ff713b2e8027333483",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1797#issuecomment-8175998430"
+        },
+        {
+          "problem_id": 532,
+          "source_sha256": "f28e6586ff3b273596953274254a432dc4cdd3c3e089495f4e4070f6b2c4dfd0",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1803#issuecomment-8175999409"
+        },
+        {
+          "problem_id": 537,
+          "source_sha256": "63e2134955b1d61b00a7e7b6790f0cab07441c51124d3a1bc9f08aa5a852e873",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1808#issuecomment-8176000794"
+        },
+        {
+          "problem_id": 874,
+          "source_sha256": "74f3b6f401fce0238e9f94c533070cec94d7b39171258469a9667052deba1f2a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2145#issuecomment-8176007295"
+        },
+        {
+          "problem_id": 880,
+          "source_sha256": "ca0d3f5d8e6c8972c9251adfc428b2f7d30502d895b9a5d602f090a493f477ac",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2151#issuecomment-8176007755"
+        },
+        {
+          "problem_id": 897,
+          "source_sha256": "2020aee481e9e48039e03ae75051c6d2c6e3e397eab6f5e8e3d0722308a60517",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2168#issuecomment-8176008258"
+        },
+        {
+          "problem_id": 899,
+          "source_sha256": "e343dc554dffca6a6f63ce4c12d222a4021e2e872a41a52a396e22d16e049f42",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2170#issuecomment-8176008725"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-INDIVIDUAL-4459-20261229",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8175993461",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4459",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52453706612",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8175993461",
+      "entries": [
+        {
+          "problem_id": 527,
+          "source_sha256": "d1d63aa69f5adf6f6599e907c9c1fa1e876292c066f8f760b653f805c931b7a7",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1798#issuecomment-8175998931"
+        },
+        {
+          "problem_id": 533,
+          "source_sha256": "fd2f73f907053ac1428729df67fd5e57a795da9b318e213e6505b5fe4acfea1e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1804#issuecomment-8175999889"
+        },
+        {
+          "problem_id": 534,
+          "source_sha256": "beac30b6cd203d87f1b05c685b3ae1d31ae65e21caf22b566bbbdd9e8ba20875",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1805#issuecomment-8176000341"
+        },
+        {
+          "problem_id": 540,
+          "source_sha256": "61733136a441d19d010dd7b1903cd8d29ac8a2ca42d61b5161c7b2478999d569",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1811#issuecomment-8176001263"
+        },
+        {
+          "problem_id": 541,
+          "source_sha256": "4cdf1e8ffb5f587f27706f4c032e0ae6cd6bbe248bcfd3d152222aed4a7d2160",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1812#issuecomment-8176001723"
+        },
+        {
+          "problem_id": 543,
+          "source_sha256": "95b778902cdb30208ff7f0190568226ebf97036e8d49030d6489d0e53dcb4e5e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1814#issuecomment-8176002201"
+        },
+        {
+          "problem_id": 546,
+          "source_sha256": "5bf28ed16b7fcebb807283fe4cd4dce57bcd997498da4268066af52c7530f7d1",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1817#issuecomment-8176002664"
+        },
+        {
+          "problem_id": 549,
+          "source_sha256": "ac90b38975c72ef9e3f5a030ee7a2060f3fa638b6878749ac466edd939b301dd",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1820#issuecomment-8176003127"
+        },
+        {
+          "problem_id": 553,
+          "source_sha256": "12826f1649d8866165c063d0e2ecf1aaa1bb00e6004bb39b0ee71f36c55c3b5a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1824#issuecomment-8176003601"
+        },
+        {
+          "problem_id": 559,
+          "source_sha256": "5761aeabec6a9d63f0ea38402f242107dbb781766de6fbd8113395a6fedb70f5",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1830#issuecomment-8176004127"
+        },
+        {
+          "problem_id": 570,
+          "source_sha256": "541aed5d9cd992b789f4cd83ef6beb1e2dfd65f9b8b07bdda3b0d036d8e3c64e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1841#issuecomment-8176004980"
+        },
+        {
+          "problem_id": 574,
+          "source_sha256": "9c1cc550fd3d07b33d196f0a3130db10e40c489898b05c24b8d391a1d8ed0751",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1845#issuecomment-8176005438"
+        },
+        {
+          "problem_id": 577,
+          "source_sha256": "993eff305885d25d0710f24ec3f8280bf153c32fd95fbb8579a739c62f3bef27",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1848#issuecomment-8176005894"
+        },
+        {
+          "problem_id": 578,
+          "source_sha256": "0508754742ce5c2007c639981d9c02a140e0166664798a91c86a725987626e8e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1849#issuecomment-8176006352"
+        },
+        {
+          "problem_id": 581,
+          "source_sha256": "a34a2b16b44d4e0c4de462ce012326b2d1d462f652fc46fb13d1b91ebece2690",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1852#issuecomment-8176006827"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-INDIVIDUAL-4463-20261229",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8177520163",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4463",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52469131875",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8177520163",
+      "entries": [
+        {
+          "problem_id": 582,
+          "source_sha256": "25401a5756919e665b3e4131e3b291b17a1e20b117c300640ed2c90914c5404b",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1853#issuecomment-8177528233"
+        },
+        {
+          "problem_id": 586,
+          "source_sha256": "c0a5c1e30e8b4abe1e336617b9cf7d13783636f1ea8a911e4671f550f4c01297",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1857#issuecomment-8177529024"
+        },
+        {
+          "problem_id": 587,
+          "source_sha256": "e88ffb2d77e58a45efe62d0291035927830024eb9c390a490ffac953ca391e04",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1858#issuecomment-8177529780"
+        },
+        {
+          "problem_id": 590,
+          "source_sha256": "01100c7304855cfda671852afb75a2b6ca91f178fa31cdfb6b65fcf146de28a0",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1861#issuecomment-8177530502"
+        },
+        {
+          "problem_id": 591,
+          "source_sha256": "7d28ecfef0165a7530090f41eb702c51d503dbcdc977db98dec33ac4040b4a29",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1862#issuecomment-8177531251"
+        },
+        {
+          "problem_id": 594,
+          "source_sha256": "d5eb00844db6ecd4a6fcac1baccbdcfa9b9bfe0653c3f621b1cbcc443c2b5e03",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1865#issuecomment-8177531983"
+        },
+        {
+          "problem_id": 599,
+          "source_sha256": "5537df0238e2120a72a0ac3ca6f15073dfb892d13f10cb6f630168a4190a27d6",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1870#issuecomment-8177532717"
+        },
+        {
+          "problem_id": 603,
+          "source_sha256": "a5bf4d00c6f9f2dc744a56164c11f586efb8568484a0d10b0575bba65da577ce",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1874#issuecomment-8177533445"
+        },
+        {
+          "problem_id": 605,
+          "source_sha256": "0df316a10599a9d6be2ed08f26497aa0a7eae01abcb95521093d69e1e1bcb235",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1876#issuecomment-8177534165"
+        }
+      ]
+    },
+    {
+      "batch_id": "ERDOS-EC004-606-633-20261229",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8178640598",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4468",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52475250612",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8178640598",
+      "entries": [
+        {
+          "problem_id": 606,
+          "source_sha256": "0242e6cb8d1189ecdd98764c0f81bb8e4d83e014135b54cde093783f2fc28ffe",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1877#issuecomment-8178644427"
+        },
+        {
+          "problem_id": 607,
+          "source_sha256": "c00241e721ae2caa37350b529232f8a7dd319db13b9b31451f6cc5e152d7d511",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1878#issuecomment-8178644875"
+        },
+        {
+          "problem_id": 608,
+          "source_sha256": "6ae360bcbb88be2d02125439fa99523754a6e14dad5f6688a8a875b934975709",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1879#issuecomment-8178645410"
+        },
+        {
+          "problem_id": 613,
+          "source_sha256": "3eb841b2499b0a75873cc44a93be4cf14e3d9fd3d30eb4e33c9bcd5fb97171db",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1884#issuecomment-8178645800"
+        },
+        {
+          "problem_id": 615,
+          "source_sha256": "57d809a92a4be9533ee43668b18cd4b7acbd406a50698d7294f8708608935e03",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1886#issuecomment-8178646240"
+        },
+        {
+          "problem_id": 618,
+          "source_sha256": "9fa0a48da9a3eb973bfc54f8320a3b0fde0f888640651be8dd8af701162605bd",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1889#issuecomment-8178646737"
+        },
+        {
+          "problem_id": 619,
+          "source_sha256": "236a983b950340457ce5a2b08473fb044fd83c0aa137dbbe617fb098e228bf57",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1890#issuecomment-8178647236"
+        },
+        {
+          "problem_id": 621,
+          "source_sha256": "9afc105c06ab9e66414352052a274f8a351cb67e54e6d362b426b42c1d23b30a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1892#issuecomment-8178647687"
+        },
+        {
+          "problem_id": 622,
+          "source_sha256": "b7a53f786adffd824ce3573a5fc4db08c957ba8e51345922ac036d250a9d821c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1893#issuecomment-8178648142"
+        },
+        {
+          "problem_id": 630,
+          "source_sha256": "d680d71ad1916657adf0c8281d01322c5ba27c8f4292e75d78094eee865f38c9",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1901#issuecomment-8178648594"
+        },
+        {
+          "problem_id": 631,
+          "source_sha256": "ec34b32cb18b47afefcc0b932085104fff3105b5edb11f3c79019e9de2d76e58",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1902#issuecomment-8178648996"
+        },
+        {
+          "problem_id": 632,
+          "source_sha256": "c92377754c605524ddf7c743b967ac3b1716f251ebb6d19ff6925da08c9d8b62",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1903#issuecomment-8178649463"
+        },
+        {
+          "problem_id": 633,
+          "source_sha256": "ea5e3a1de1b7727f45afc4c2709ac5d23d8bc56ad7d2351875d76a23adc78e65",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1904#issuecomment-8178649888"
+        }
+      ]
+    },
+    {
+      "batch_id": "ERDOS-EC004-EC006-636-986-20261229",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8180129505",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4473",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52482134450",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8180129505",
+      "entries": [
+        {
+          "problem_id": 636,
+          "source_sha256": "18ca864a333ab566f16e458d6db9c58406d0b4e4f9dfbd9b7b5ffaada0f34f6c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1907#issuecomment-8180148895"
+        },
+        {
+          "problem_id": 637,
+          "source_sha256": "c79a94efd3ecf39cfb1608a01ef36b238f3607cd00b493b9c389e72f2052ea35",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1908#issuecomment-8180149302"
+        },
+        {
+          "problem_id": 639,
+          "source_sha256": "acaa1e47c81ade72f6f24567f15c50912cf9198f30056c6696d93eaa8959ad05",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1910#issuecomment-8180149800"
+        },
+        {
+          "problem_id": 641,
+          "source_sha256": "c53d00e461c7227659c5e06f97f9d765179239971d1e6aced51376b333ab7694",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1912#issuecomment-8180150253"
+        },
+        {
+          "problem_id": 645,
+          "source_sha256": "57e4891b9dd9344a442f224a6877e32f5235d662a7d682318e47099a9e5a5bea",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1916#issuecomment-8180150696"
+        },
+        {
+          "problem_id": 646,
+          "source_sha256": "26e6068e8a7723fe518aefba0dc00497e50be9df167978c56b7e88e72b60bce4",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1917#issuecomment-8180151201"
+        },
+        {
+          "problem_id": 648,
+          "source_sha256": "3d98f1e25aefcf2f809f5fe168840ce2e91b8ce6169a18971aabb3a5427c6668",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1919#issuecomment-8180151606"
+        },
+        {
+          "problem_id": 650,
+          "source_sha256": "dda71a978fbf52fec525bd6fc540afb2a654b4af0bd3622bdb783218746503ac",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1921#issuecomment-8180152045"
+        },
+        {
+          "problem_id": 651,
+          "source_sha256": "088722727934ada873816b5cf2fb34c4429df4caeb30b16100962afd41e74cbf",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1922#issuecomment-8180152489"
+        },
+        {
+          "problem_id": 868,
+          "source_sha256": "812b71ac7f27911ecbfa6dc5d5c83f962ee8faad380044d10e2a53c09b7b9ddb",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2139#issuecomment-8180152909"
+        },
+        {
+          "problem_id": 903,
+          "source_sha256": "6c32d8137dff54e0374e74aefcce74f2c8d35db5f80196f39de41baf07ce7661",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2174#issuecomment-8180153393"
+        },
+        {
+          "problem_id": 974,
+          "source_sha256": "9178db9ca654fd9078b068889bd124d0247e8e5e9e1eb0dc404767b9a5bd9c8f",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2245#issuecomment-8180153881"
+        },
+        {
+          "problem_id": 977,
+          "source_sha256": "f7ccfb682407818deb8ebfcc28795046dda86fb921cb0b7bd57db839ba21b3f8",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2248#issuecomment-8180154316"
+        },
+        {
+          "problem_id": 981,
+          "source_sha256": "79bf08bf8747a7e2b09b3d4715a744dd0f263a10f72e3029ae84d6b2a5608833",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2252#issuecomment-8180154741"
+        },
+        {
+          "problem_id": 986,
+          "source_sha256": "d6d9d7487e8d0c6ef72f1bf0e613913d42d46d05ec998c514028698e9cc2262c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2257#issuecomment-8180155204"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261229-12",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2722#issuecomment-8180869576",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4480",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52492868592",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8181584116",
+      "entries": [
+        {
+          "problem_id": 463,
+          "source_sha256": "d696161bc8d9f88e271355608420a73c88aa9eb7b88fb55892ec2830981adc59",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1733#issuecomment-8181584625"
+        },
+        {
+          "problem_id": 472,
+          "source_sha256": "ffd8f4ff92909ed6e86cb15dc574a45a5ca86224db76e7e33d25bcea4092e86d",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1742#issuecomment-8181585139"
+        },
+        {
+          "problem_id": 476,
+          "source_sha256": "cc7cf131b3fb11ee729e90af639cd0d4a8bea04190328fed999f2fbe6f8fe3c6",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1746#issuecomment-8181585683"
+        },
+        {
+          "problem_id": 487,
+          "source_sha256": "e8343ef0f620f8f1bb403aa14df62b4cfa5d949650c98cba7ba8956d9664b97c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1758#issuecomment-8181586202"
+        },
+        {
+          "problem_id": 492,
+          "source_sha256": "aa56d8e5257545a30cfb65a4b5849b1ea8fe7de800110e5c02c38ecfbe26bcb0",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1763#issuecomment-8181586700"
+        },
+        {
+          "problem_id": 495,
+          "source_sha256": "104d19ff57d0ec2a372c05520606620b33c432c5d4d2743259ad73b1d068b811",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1766#issuecomment-8181587208"
+        },
+        {
+          "problem_id": 497,
+          "source_sha256": "ca447fa198bee927af6de19322598bb534841668bd9794d2803bbbc200163f32",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1768#issuecomment-8181587735"
+        },
+        {
+          "problem_id": 503,
+          "source_sha256": "b8553fd957cefb05ac8289081b634a435a8a79e511f350a42661a1e0ff949b31",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1774#issuecomment-8181588281"
+        },
+        {
+          "problem_id": 507,
+          "source_sha256": "b254d6a03e42402aecda97a18276d4950496c4a6871c060527d370ba839ed2db",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1778#issuecomment-8181588760"
+        },
+        {
+          "problem_id": 528,
+          "source_sha256": "79d20645934b37ae7bbba86e4bd97b9bc019d4dc9a7232725d216a89d00a6a50",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1799#issuecomment-8181589360"
+        },
+        {
+          "problem_id": 529,
+          "source_sha256": "01279f5fae255fa9042c661d4f9bb3ca64e69646b54facda1252eed5ccf33d39",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1800#issuecomment-8181589972"
+        },
+        {
+          "problem_id": 531,
+          "source_sha256": "4dd9e72914a482bd138274671d0bf62b02a3b46605682696ab1cc288f7a858ac",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1802#issuecomment-8181590417"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261229-15B",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8182112987",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4485",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52500581427",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8183073917",
+      "entries": [
+        {
+          "problem_id": 539,
+          "source_sha256": "fd0f394a161bd9cb8bbcc199c266a58d2588e3ad22a8c8dac72b3d03dbec367b",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1810#issuecomment-8183074601"
+        },
+        {
+          "problem_id": 544,
+          "source_sha256": "a4298a76067c5e2bb228e743aae6851d7208869edc1810bc12bb98d163f17473",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1815#issuecomment-8183075219"
+        },
+        {
+          "problem_id": 545,
+          "source_sha256": "c23dd6a22010f64507575295348aa4043a6e2897e5c72be08d99c8eb2f4f3205",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1816#issuecomment-8183075913"
+        },
+        {
+          "problem_id": 857,
+          "source_sha256": "5bb1196ace9292ea8a99ea931e73534f0aa9db1cfe797c299fb06db5cff5cfe2",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2128#issuecomment-8183076492"
+        },
+        {
+          "problem_id": 858,
+          "source_sha256": "0ced962a90befd0afd255d8ea40be35b8b1ade8e31d21889c73ec2c05b8e69f5",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2129#issuecomment-8183077019"
+        },
+        {
+          "problem_id": 860,
+          "source_sha256": "17e6f37087d69e3d3be023642c7f37c2b680e9773eac87a2fb97c98acb17b37b",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2131#issuecomment-8183077570"
+        },
+        {
+          "problem_id": 861,
+          "source_sha256": "e2dd38fea34097be6c17ac969e023fd629837a7d00b98cf72bdad38a1842e088",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2132#issuecomment-8183078060"
+        },
+        {
+          "problem_id": 862,
+          "source_sha256": "595d0fd7b46c6728203e274d53415937b30824c6bfc5fe3eb64e78e748b90f73",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2133#issuecomment-8183078620"
+        },
+        {
+          "problem_id": 863,
+          "source_sha256": "fe574e96d4586c90be04f76525a31972ca3f769ed1d0d56990b3fa04f6aba6e5",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2134#issuecomment-8183079128"
+        },
+        {
+          "problem_id": 864,
+          "source_sha256": "40b784320fc3ed37670e9a545bc43085eba4b82f2c23b62c57e3b7054f5fbc95",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2135#issuecomment-8183079663"
+        },
+        {
+          "problem_id": 865,
+          "source_sha256": "06d3d96c91f07ad7223f79c2e0e5d0e46d2aeb149a7da61530f1c7f6964f8919",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2136#issuecomment-8183080175"
+        },
+        {
+          "problem_id": 867,
+          "source_sha256": "cd0770f46b28fc922688f5d3c6c23465127e12a537454a515dc5057591346ca5",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2138#issuecomment-8183080759"
+        },
+        {
+          "problem_id": 869,
+          "source_sha256": "d8080c1778ddd0a3a0ea46c1b564087d834c0bb30309ea52ef3b2ccff7558822",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2140#issuecomment-8183081302"
+        },
+        {
+          "problem_id": 871,
+          "source_sha256": "155478fb1e11d2b7ebb7929399a1f0ce969ea6983f78b6f208479e6c8fe1367b",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2142#issuecomment-8183081821"
+        },
+        {
+          "problem_id": 877,
+          "source_sha256": "67a4e68a58adf3162b41aed9338c50e641d1187cd3fc0d34a240bf68a9636c4f",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2148#issuecomment-8183082375"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261229-18",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8183197909",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4490",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52510192561",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8184600875",
+      "entries": [
+        {
+          "problem_id": 879,
+          "source_sha256": "a8093d4708ea54fe9ae57232651c4e8b0fff6cbb3c3b85106d2c23d02ec3512a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2150#issuecomment-8184608146"
+        },
+        {
+          "problem_id": 882,
+          "source_sha256": "adf1c2ad830264ebb4c17789a75b8aca30e2a9852fb923a323af1a7f1cd05780",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2153#issuecomment-8184608502"
+        },
+        {
+          "problem_id": 884,
+          "source_sha256": "255a5fe618f8a0ca7668def90ea819eb025d3779d1a45fed79ab9e06ac73d48d",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2155#issuecomment-8184608899"
+        },
+        {
+          "problem_id": 889,
+          "source_sha256": "327849bdfb800215a5e06d345c757a9a2bd4cb6e13315f2965db58ac5ded8ad6",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2160#issuecomment-8184609332"
+        },
+        {
+          "problem_id": 891,
+          "source_sha256": "96d3dcd572aae8ae64ea848ade91d112b8ff1753484b8623a9dec7e40caea51d",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2162#issuecomment-8184609866"
+        },
+        {
+          "problem_id": 892,
+          "source_sha256": "6d4dfb0764d01d7560c9c1e2f1d2b27ffbf27eac96285fb809fcf445beb172a9",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2163#issuecomment-8184610282"
+        },
+        {
+          "problem_id": 893,
+          "source_sha256": "8000585a9247adcadbedfa049df40cb184ddd36449082fcba73ec35e1119991c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2164#issuecomment-8184611709"
+        },
+        {
+          "problem_id": 894,
+          "source_sha256": "3479fd31731da118ff4995d1e97651ecc2cb077cc693733ef4e3956f0b1e9c77",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2165#issuecomment-8184612092"
+        },
+        {
+          "problem_id": 895,
+          "source_sha256": "2579616387599b7a6423005fcbeb62934bbbc772c5a2231beda9c7a997e3dace",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2166#issuecomment-8184612465"
+        },
+        {
+          "problem_id": 896,
+          "source_sha256": "69fe067b7c1501ab8e5da67f393f3cd4ea08494848fd5961214b4cfdf6932fe5",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2167#issuecomment-8184612825"
+        },
+        {
+          "problem_id": 898,
+          "source_sha256": "f8de4c958183e2e9130da78ab46a37c7760dd7e4b320bcee8705bbb306560d00",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2169#issuecomment-8184613188"
+        },
+        {
+          "problem_id": 900,
+          "source_sha256": "aa549ce5eade3169eaef2f1e5c6b365712897bd970d466381db6991e3303b997",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2171#issuecomment-8184613559"
+        },
+        {
+          "problem_id": 901,
+          "source_sha256": "118a350879d2e789e126bded8fc3dc650e3cd8e033aa8015609695ec659b16bb",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2172#issuecomment-8184614856"
+        },
+        {
+          "problem_id": 904,
+          "source_sha256": "4971c0ecb8a6e9c43e284ba3518cdf2c54b181d7dab7b26c6b5da5a3f22ca6fc",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2175#issuecomment-8184615243"
+        },
+        {
+          "problem_id": 905,
+          "source_sha256": "70d3b541fc8941b36bd2b1e1b8b2d18bcdac1c72eaaa127fae361177c8d7d0ae",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2176#issuecomment-8184615622"
+        },
+        {
+          "problem_id": 907,
+          "source_sha256": "97ec3279e3959ae0e4ff09b891d82ba84c3c9d80bd1c938ccab567ceee630926",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2178#issuecomment-8184616021"
+        },
+        {
+          "problem_id": 909,
+          "source_sha256": "d8d20f53dc53ea3b8cf14b928293dcc76d09476584ee1da1d37c08151a81a985",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2180#issuecomment-8184616429"
+        },
+        {
+          "problem_id": 914,
+          "source_sha256": "3ad14714fd1a63b961b7b7dfb96b5264ac6b4ea097b261a25ff5a68669818ef3",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2185#issuecomment-8184616845"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261229-15C",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8183704070",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4495",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52526867309",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8186687620",
+      "entries": [
+        {
+          "problem_id": 916,
+          "source_sha256": "d5e6d16b87bbe03a5ad2293e91173a86da4aeac63a1cb360e3b40f09a653e63f",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2187#issuecomment-8186691447"
+        },
+        {
+          "problem_id": 920,
+          "source_sha256": "333ed5a1f8f3f840483d494783101394c57046faf268bb54fc369e4819a70c51",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2191#issuecomment-8186691897"
+        },
+        {
+          "problem_id": 921,
+          "source_sha256": "a7dfc6752838356d509852e5d001ac55ea9ca7ed997a08c617d013109ee2a345",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2192#issuecomment-8186692402"
+        },
+        {
+          "problem_id": 922,
+          "source_sha256": "cb183da943ea0daf5612c231799371f495d296553683ba30b014e0d2bec19c9a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2193#issuecomment-8186692903"
+        },
+        {
+          "problem_id": 923,
+          "source_sha256": "1e26fe4b96b9a3850fa1a6c74d53355cee36cb32a7b1586328c6d9202cd822d7",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2194#issuecomment-8186693546"
+        },
+        {
+          "problem_id": 924,
+          "source_sha256": "64d924b7db237b4b3e04a59a74f7ef03ab8525d860e83873d0b67cfd17a184fb",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2195#issuecomment-8186694120"
+        },
+        {
+          "problem_id": 925,
+          "source_sha256": "7da7ac1a5fbd09c1f25ea9852bc83b3eb64a7798a7f0dcc2239f8ce4753f5d39",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2196#issuecomment-8186694617"
+        },
+        {
+          "problem_id": 926,
+          "source_sha256": "66be63b29f0e3cf3dfd077fd68571b443220d0a9e0ee245367a2f60c7e16b312",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2197#issuecomment-8186695101"
+        },
+        {
+          "problem_id": 927,
+          "source_sha256": "b72406b3cc115891a1054a98a26c51e68973675b6ed9bac5675cbfd98eebda1a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2198#issuecomment-8186695580"
+        },
+        {
+          "problem_id": 929,
+          "source_sha256": "fb3d1dba51f7b54bff36cfc9b8568c51184d325e215b354063d969ba567cd6dc",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2200#issuecomment-8186696151"
+        },
+        {
+          "problem_id": 930,
+          "source_sha256": "7ab47ee553e3dfe2a40d42fd2fb2c4475135a36eb7cb565d223df8ecf6fa56d1",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2201#issuecomment-8186696632"
+        },
+        {
+          "problem_id": 931,
+          "source_sha256": "c67707c802f0acb1aecef6b2be1563ec9d64d7d1dd315b3ea4fd7b89e37fd9d5",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2202#issuecomment-8186697179"
+        },
+        {
+          "problem_id": 932,
+          "source_sha256": "3c58528066abd85e0fd652759390f0dcc90144ddb2ca62ed4dd8f5f4d11b24be",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2203#issuecomment-8186697778"
+        },
+        {
+          "problem_id": 933,
+          "source_sha256": "b295e8f27c0c641754bc1fbe14d67aaa9d1a0a7ac66b8e6a97461f0ceb9a9bad",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2204#issuecomment-8186698299"
+        },
+        {
+          "problem_id": 934,
+          "source_sha256": "3bcb432f456c4b33a3ff84dd8bb106109a8a6f13cff1f79d321d9268a7631275",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2205#issuecomment-8186698842"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261229-15D",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8186237675",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4500",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52546670840",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8189935297",
+      "entries": [
+        {
+          "problem_id": 936,
+          "source_sha256": "307a162d15b1e4079fa9e8042587ab07f7d867e2d686761e8d4941020dcdf812",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2207#issuecomment-8189939423"
+        },
+        {
+          "problem_id": 937,
+          "source_sha256": "5a34279efe6651559b3770f13722a3b285d3920b01d7a4866d3cf0c8f3dfbf53",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2208#issuecomment-8189939985"
+        },
+        {
+          "problem_id": 938,
+          "source_sha256": "d2f80aa930d05688105ba3a838d779b52e7626b07e57e682d02d4f64878b0231",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2209#issuecomment-8189940541"
+        },
+        {
+          "problem_id": 939,
+          "source_sha256": "d86535cef693ef2220be2939c4e3c6beb4b6f8c632dc2a1180e69a545b6a2ec1",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2210#issuecomment-8189940971"
+        },
+        {
+          "problem_id": 942,
+          "source_sha256": "491132108ac7620779dfce50e0c92cd24ead946bbeb408d5eeb53d2ad21a7398",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2213#issuecomment-8189941439"
+        },
+        {
+          "problem_id": 945,
+          "source_sha256": "05da24dd2db0835d3279b3864ac0d376eb94738a2e2f7f0281b066ecb7a15903",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2216#issuecomment-8189941882"
+        },
+        {
+          "problem_id": 948,
+          "source_sha256": "bdefdac6a2aa47de208d998fa1eae6a4c07b5c5d13fdc42fec5387a70de18056",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2219#issuecomment-8189942351"
+        },
+        {
+          "problem_id": 949,
+          "source_sha256": "c77f492628a97b174d5a599cdcfdaf33b5f4e0655101285ef6d458dbb4b2f43e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2220#issuecomment-8189942774"
+        },
+        {
+          "problem_id": 950,
+          "source_sha256": "c6c914b39a1f204c1510c12b92eb43b046b1e9f21cb341f1abe4e7444b09aa80",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2221#issuecomment-8189943179"
+        },
+        {
+          "problem_id": 951,
+          "source_sha256": "a10a7db67556137d7c40e8708933dce8c2d32df13806603a61a4074d0d5457be",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2222#issuecomment-8189943720"
+        },
+        {
+          "problem_id": 954,
+          "source_sha256": "f89f2042043b2f50700f0eaa595efb60babe84e0712892a47491d8bbdf8f51d7",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2225#issuecomment-8189944312"
+        },
+        {
+          "problem_id": 955,
+          "source_sha256": "224ef257c669240e82d25ae23a5ffc6f770185c1c8b0d69a4084fb821f4dafd8",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2226#issuecomment-8189944864"
+        },
+        {
+          "problem_id": 960,
+          "source_sha256": "840d94a693fb9f5d1c9f675b0316d4560cda0a58ce20189b35b9f0a55640051a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2231#issuecomment-8189945551"
+        },
+        {
+          "problem_id": 961,
+          "source_sha256": "aa0a35b707f2a217b2263a8078713c61362dfa5a25c6154fcbb677983ed457c8",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2232#issuecomment-8189946031"
+        },
+        {
+          "problem_id": 965,
+          "source_sha256": "deafd1534bf74a77c066b7ac98b5ca3b7f1bc69b5b9605ad4b5eeb8e4d085ebc",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2236#issuecomment-8189946477"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261229-06E",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8189650412",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4502",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52551301428",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8190437800",
+      "entries": [
+        {
+          "problem_id": 969,
+          "source_sha256": "dce71e29cefdd5f6e0e2a97cb064ac828ca1a904b157664f9195f4ff8730b952",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2240#issuecomment-8190438793"
+        },
+        {
+          "problem_id": 970,
+          "source_sha256": "6be94db79c44bd40da9cc4e601e5f4a303e43f2244ccc0d9668f103568ee4e35",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2241#issuecomment-8190439322"
+        },
+        {
+          "problem_id": 971,
+          "source_sha256": "3da01954c8afed360a5030569f4f78b0f18fa52e049895d905567266bd19330a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2242#issuecomment-8190439851"
+        },
+        {
+          "problem_id": 972,
+          "source_sha256": "92f384a402aec2ca95324348882b2ff183bcb3613473a6cb91cc8c2dbb104ad1",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2243#issuecomment-8190440233"
+        },
+        {
+          "problem_id": 973,
+          "source_sha256": "f80ce157e03682c77ebfbf3199d16cebe7966945b06d5c2a81b766b0d301fe36",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2244#issuecomment-8190440596"
+        },
+        {
+          "problem_id": 975,
+          "source_sha256": "425c73a3ccf19f0f1f6ac9a1b8280cd58cb5a6d85ee124f4be5e576bdd87a493",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2246#issuecomment-8190441017"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261229-07F",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8191315880",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4507",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52559676032",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8191761098",
+      "entries": [
+        {
+          "problem_id": 983,
+          "source_sha256": "912a9aa2dd276f5f17115dde2d6e11d8140b03feccdc20d10d6ee724c9abe9d1",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2254#issuecomment-8191765843"
+        },
+        {
+          "problem_id": 984,
+          "source_sha256": "cb79ffb3f31f1a09d62ee318a24fc517d8a9e019daf749b69ec50408469ad75a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2255#issuecomment-8191766352"
+        },
+        {
+          "problem_id": 987,
+          "source_sha256": "f3c94fdfe95ffd427d4c4563c44c274bf6949f122abc17c050c864b092babb1c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2258#issuecomment-8191766866"
+        },
+        {
+          "problem_id": 988,
+          "source_sha256": "4101b576c0a6b1ed363f47aeeec8daf33db959701a7a2de6908d01ea6e7d13e9",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2259#issuecomment-8191767312"
+        },
+        {
+          "problem_id": 990,
+          "source_sha256": "06c0eb1d3fd47b5fb154718f81e8b4b3e166bc0f61ff9fc34a5e5b4edd232e8d",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2261#issuecomment-8191767785"
+        },
+        {
+          "problem_id": 991,
+          "source_sha256": "a4ac3ca29cf77c1dfec33ac9ba8e1828bfa7de213d2554a7c5f1825387c2038c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2262#issuecomment-8191768241"
+        },
+        {
+          "problem_id": 997,
+          "source_sha256": "b0c63552d18604c31c0f2ac87b2cd6c02dda6ff1fe749b81a9b570b764f0caad",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2268#issuecomment-8191768568"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261229-08F",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8193141600",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4512",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52566245692",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8193124762",
+      "entries": [
+        {
+          "problem_id": 999,
+          "source_sha256": "3d4ad3c0722eb429d3b4c9e81e3ae190be9aae1a36a8491e9b311b409a08b079",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2270#issuecomment-8193130190"
+        },
+        {
+          "problem_id": 1000,
+          "source_sha256": "26d6b8b49ac00229e1266547a558f99cfe59204a9052741825a7b9e0d32b0c20",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2271#issuecomment-8193131358"
+        },
+        {
+          "problem_id": 1001,
+          "source_sha256": "f623f4d974115d329a3e7d2af124e8bae8ade96e2357c70298f25b33fa3856f7",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2272#issuecomment-8193130941"
+        },
+        {
+          "problem_id": 1003,
+          "source_sha256": "444d5ac92887e7600cc678c38b49b7dcc2b33556306f23b95e076b9a6c6babbc",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2274#issuecomment-8193130531"
+        },
+        {
+          "problem_id": 1004,
+          "source_sha256": "c52ac93ac5e27db2c1e1badf1e475565ce52ff265e85ad85302c218d26ae4776",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2275#issuecomment-8193132666"
+        },
+        {
+          "problem_id": 1005,
+          "source_sha256": "5805d08b30e12b6e993835ff4502e5ee61446afa360ca2f8a4a88f315c0fc5a2",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2276#issuecomment-8193132295"
+        },
+        {
+          "problem_id": 1007,
+          "source_sha256": "2e9964515fa2912a96680d9d057418e90791211aeeb42a0730b4ca4359f58590",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2278#issuecomment-8193133030"
+        },
+        {
+          "problem_id": 1008,
+          "source_sha256": "d50e2ca50ae41a0cb82b4ce9c0295e5b9a5156855c3fcb9ffc80bf78475e64a2",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2279#issuecomment-8193131757"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261229-11F",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8194247431",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4517",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52575914365",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8194236779",
+      "entries": [
+        {
+          "problem_id": 1009,
+          "source_sha256": "a31801f1ef29b15bdc872a707bb9e1db21d0bbe42c4787b4e293a2d0f12722b1",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2280#issuecomment-8194240886"
+        },
+        {
+          "problem_id": 1010,
+          "source_sha256": "62671715fdb7546b8a3744e828ddc393d405e3d723ca7e3c71c4a42c0d37431e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2281#issuecomment-8194241274"
+        },
+        {
+          "problem_id": 1012,
+          "source_sha256": "75a81b7918cdcaba6e6a216d84252cb2e94faa158792a4ce2d145726396a330b",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2283#issuecomment-8194243621"
+        },
+        {
+          "problem_id": 1013,
+          "source_sha256": "928c1add223b367bcea8e909742df4b135a2e0fcbb566574f4d0bae11a743e06",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2284#issuecomment-8194242061"
+        },
+        {
+          "problem_id": 1014,
+          "source_sha256": "d152888841278d7f6841714c99f52d12fb3b11a252b9b8236f1e9600679a8e0a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2285#issuecomment-8194242873"
+        },
+        {
+          "problem_id": 1015,
+          "source_sha256": "eb78387ce48deaf7f2acbc0baa4a19d5d7754ba4f070cbcdc3ac5bcabc65711b",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2286#issuecomment-8194242514"
+        },
+        {
+          "problem_id": 1016,
+          "source_sha256": "b4b9972b9e7095c5547f8afad2d35547f356ce5314270df783fdb51732601e5b",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2287#issuecomment-8194243272"
+        },
+        {
+          "problem_id": 1018,
+          "source_sha256": "2d030249fd3eaba5fac73c8f4564013efa29a9a0d66e221caf62dbf0ea301e09",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2289#issuecomment-8194244055"
+        },
+        {
+          "problem_id": 1019,
+          "source_sha256": "cd9c0c910b48cda2067aff94409ce57d14f08251c590348b531d778913e08532",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2290#issuecomment-8194241613"
+        },
+        {
+          "problem_id": 1022,
+          "source_sha256": "c1d2d0dca735bb6e39b9a084bc743591e08d6e24813a0ca1188b3630c5fc04e0",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2293#issuecomment-8194244743"
+        },
+        {
+          "problem_id": 1025,
+          "source_sha256": "3baa4e327c034c921c624c52a1407820f9272135bb210899a2160c2a54cbdde8",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2296#issuecomment-8194244387"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261229-10G",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8195456568",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4522",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52583607928",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8195445453",
+      "entries": [
+        {
+          "problem_id": 1023,
+          "source_sha256": "1d0b5a19afca95e98fdc40ba934f6560ec0d6a33eb9c36a83070ef1c1278d799",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2294#issuecomment-8195452067"
+        },
+        {
+          "problem_id": 1024,
+          "source_sha256": "d80d35ac717b160d74ff2433cae6c6b487c8c95bce959abc6f05d7bc73cee7eb",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2295#issuecomment-8195450599"
+        },
+        {
+          "problem_id": 1028,
+          "source_sha256": "fae949d39bbafdd157acd28c3e5050db4695e9e65e736b20fc28876b42b2f36d",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2299#issuecomment-8195449761"
+        },
+        {
+          "problem_id": 1029,
+          "source_sha256": "f345d86bd886dedae219216d716c025ec1a43708c1f5288c573244cd73fb8dfd",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2300#issuecomment-8195451657"
+        },
+        {
+          "problem_id": 1031,
+          "source_sha256": "f25934b54aefbf6dfaf30b57b396c1173560f2bfb94753f33dbaae31a1ba505e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2302#issuecomment-8195450141"
+        },
+        {
+          "problem_id": 1036,
+          "source_sha256": "d37a9c1387f32423bc1f6bb792dabe69068d21d97bb6cad34cab8ec470e1b0c4",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2307#issuecomment-8195451129"
+        },
+        {
+          "problem_id": 1047,
+          "source_sha256": "893a706a292b355d74bae482f8cebbac4758da68a1bfce8efb3124a079904ec1",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2318#issuecomment-8195449348"
+        },
+        {
+          "problem_id": 1048,
+          "source_sha256": "c7ceafc8fa724857bc1870747f1a57bb293d52174a12c5426eb7aafebc7a2227",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2319#issuecomment-8195452469"
+        },
+        {
+          "problem_id": 1049,
+          "source_sha256": "2cf12d784d9581341eb2380d6d0f0e7708187b49be0bb3ff5cff9fbd39195661",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2320#issuecomment-8195452962"
+        },
+        {
+          "problem_id": 1050,
+          "source_sha256": "8d887609d1a86bb6d46799c6ab0f6985e3be9d40b2b46b2a03489cc0f68cd917",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2321#issuecomment-8195453401"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261229-10H",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8196736072",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4527",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52592364592",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8196726516",
+      "entries": [
+        {
+          "problem_id": 1051,
+          "source_sha256": "f4a2c879a763b9073eb056ab6b0efb817a5b1cbfcd40053f7c390fb14156100c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2322#issuecomment-8196734853"
+        },
+        {
+          "problem_id": 1044,
+          "source_sha256": "b7d96ea6b2ae0227f87a688a53e49aab1ffd283c4adb27e844b055b40960d8c0",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2315#issuecomment-8196733429"
+        },
+        {
+          "problem_id": 1046,
+          "source_sha256": "ad2698a5c9df9da9b77d300f9daa42303d7811e50ac2b1d4473f4016050e9674",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2317#issuecomment-8196734098"
+        },
+        {
+          "problem_id": 1042,
+          "source_sha256": "36b153f7101bdf9f94a71f4876c0215c994cbe2651db3e6fb46eb88424561a28",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2313#issuecomment-8196735209"
+        },
+        {
+          "problem_id": 1067,
+          "source_sha256": "f51322b390cd01ac73a3fe3ca1e66e40a0144ef132aef9a89264095d8e06fe2c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2338#issuecomment-8196732305"
+        },
+        {
+          "problem_id": 1068,
+          "source_sha256": "b8f543ac5c32f7f933a4abed98f4ed239ce67eb635af8d59111de52ccfbea322",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2339#issuecomment-8196733766"
+        },
+        {
+          "problem_id": 1069,
+          "source_sha256": "08b3aab755503b8c667a2908d337fec0773968da4619b327baa2b3e4e5fb7ef5",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2340#issuecomment-8196733027"
+        },
+        {
+          "problem_id": 1072,
+          "source_sha256": "1179401a19588073c4291c8328dd36e27614fdc4ba826bc3da5b2ec284fc74d8",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2343#issuecomment-8196734452"
+        },
+        {
+          "problem_id": 1073,
+          "source_sha256": "f87008fae6f8af7989be6fb155b25cdc7d3d4541323dc2dbef245bc9af842118",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2344#issuecomment-8196735685"
+        },
+        {
+          "problem_id": 1071,
+          "source_sha256": "24487bd67833cba614ba2701cee82208c273cb7379a66f71c3ba97dba70575ad",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2342#issuecomment-8196732630"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261229-10I",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8198152281",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4532",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52600150548",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8198138495",
+      "entries": [
+        {
+          "problem_id": 1074,
+          "source_sha256": "64b0167361fb8439d8a9f7ceced519baa92717f4280cabce7948f6928e8c3028",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2345#issuecomment-8198146550"
+        },
+        {
+          "problem_id": 1076,
+          "source_sha256": "da14f5591b6f30308a8f5863dbb85d4d1e6e524c3f6d6de9b3301a6bacf59f70",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2347#issuecomment-8198145646"
+        },
+        {
+          "problem_id": 1077,
+          "source_sha256": "57e5d9a6f09a64d37183d0cd0cc198cb8e944bd934cc77a171085988b91e5ac1",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2348#issuecomment-8198146125"
+        },
+        {
+          "problem_id": 1079,
+          "source_sha256": "d54eb4431039159a498665b7b3762d67a8ded9f33a485a17032e4e476017f0dc",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2350#issuecomment-8198147704"
+        },
+        {
+          "problem_id": 1080,
+          "source_sha256": "1305fbab12bdf93431b63d65b4ad0cedd2e34d1b28bedd6a8bd840411ee9aba3",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2351#issuecomment-8198148101"
+        },
+        {
+          "problem_id": 1089,
+          "source_sha256": "091ae0936b4036f250c4ef1d24cf65cc0161c559727661abff56677cb5fb6df1",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2360#issuecomment-8198149282"
+        },
+        {
+          "problem_id": 1081,
+          "source_sha256": "cbdb1fd4013a8acee924c82770d38ea9c7a64e2a77092c0c308ac4c3531634ed",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2352#issuecomment-8198148528"
+        },
+        {
+          "problem_id": 1082,
+          "source_sha256": "5dc72b2e8956e6a28af3d834a9b17c7ddca085f35b85feff270e2b90087902a2",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2353#issuecomment-8198147264"
+        },
+        {
+          "problem_id": 1086,
+          "source_sha256": "01c0a0738d4abaf9fa0c62c0a9d222714672e23ea9a5bfe4fc1b8b1a96ec9883",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2357#issuecomment-8198148945"
+        },
+        {
+          "problem_id": 1078,
+          "source_sha256": "8b66e4d322f7362400c6310b78df3fd27d99e382ff78872b051eb528bbe43cfa",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2349#issuecomment-8198145218"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261229-10J",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8199309732",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4537",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52609067993",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8199309375",
+      "entries": [
+        {
+          "problem_id": 1098,
+          "source_sha256": "05eedbd1797f8dc2a19b8ede38b93979a3458581cfff7b79d83aab012042eb2e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2369#issuecomment-8199262775"
+        },
+        {
+          "problem_id": 1100,
+          "source_sha256": "d5be63daf178604a75f43a5781c700e7ab932454ab567611f5145ee7f3087bef",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2371#issuecomment-8199263096"
+        },
+        {
+          "problem_id": 1096,
+          "source_sha256": "c0e64d56f26679a808c51611ba42fba05c3f04ad6a1b74c183ab05562b0d9f82",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2367#issuecomment-8199262363"
+        },
+        {
+          "problem_id": 1102,
+          "source_sha256": "637555ac2fae6e065adefdf2608dce9ce1bf2ba562af4146df7b42fca555199c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2373#issuecomment-8199284069"
+        },
+        {
+          "problem_id": 1103,
+          "source_sha256": "7119e209a133f158c3bfd2a9a41d0cdc87f7c892d2efee8a5e5de0fb6ea0f45c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2374#issuecomment-8199284434"
+        },
+        {
+          "problem_id": 1109,
+          "source_sha256": "ac07a3d58f04ac1a9c38ec0bf855c1edf1d53b04bd86884608811cc539edf4b9",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2380#issuecomment-8199284782"
+        },
+        {
+          "problem_id": 1119,
+          "source_sha256": "b57b382a857397d47da6b77a3d88b316a108d24da06fd243bb02094094f05a30",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2390#issuecomment-8199302594"
+        },
+        {
+          "problem_id": 1121,
+          "source_sha256": "ba8ee81447e3931de3260d001c26eba24383b755b568de958ebd019c2d719b95",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2392#issuecomment-8199302953"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261229-10K",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8200364870",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4540",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52615834485",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8200353525",
+      "entries": [
+        {
+          "problem_id": 1107,
+          "source_sha256": "bf22d50a8d5029089a6a577b22f022439cb0812b7932eb5d219fae541269b914",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2378#issuecomment-8200356874"
+        },
+        {
+          "problem_id": 1113,
+          "source_sha256": "30e05571095a613ce890c82c5eaeace9e39d682c6fc9e98e1c588cd845e35414",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2384#issuecomment-8200357215"
+        },
+        {
+          "problem_id": 1111,
+          "source_sha256": "5bfe46507d39af4110c7514748c74c4f8168de27ecc22d1fdf5443b8553ccdcb",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2382#issuecomment-8200357574"
+        },
+        {
+          "problem_id": 1108,
+          "source_sha256": "2418ae30ae4061c6eeb358aec32ce01d3b94d3601d51f5272dee3669adcd40bd",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2379#issuecomment-8200357939"
+        },
+        {
+          "problem_id": 1106,
+          "source_sha256": "e9952441ec27a09eed68e82b7d351a37e0fc74d5edb092b2eb8388da02a19f4e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2377#issuecomment-8200358363"
+        },
+        {
+          "problem_id": 1105,
+          "source_sha256": "332dbda8fa8e7dc4a8096f441069079fa07664bd1b3b2c8407a3a4fba2773e19",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2376#issuecomment-8200358699"
+        },
+        {
+          "problem_id": 1116,
+          "source_sha256": "e6d5c7a916d0c31c1b7b91f0f6f5160746320e3c27d6cfc8288fe0e107f51715",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2387#issuecomment-8200359056"
+        },
+        {
+          "problem_id": 1118,
+          "source_sha256": "c08aeea753327ef8bea5832240828b0433bc03611ef73e59963ac842ce8447ba",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2389#issuecomment-8200359445"
+        },
+        {
+          "problem_id": 1125,
+          "source_sha256": "2525db3aec96dd884b5e70451dcfb81f0850ac3b01305c257f8f62f341923954",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2396#issuecomment-8200359777"
+        },
+        {
+          "problem_id": 1126,
+          "source_sha256": "54d4995b45858f01e98385be38dca1ea6af8b71b3c1750353f24486095cd0806",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2397#issuecomment-8200360132"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261229-10L",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8201480252",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4545",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52623680792",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8201470699",
+      "entries": [
+        {
+          "problem_id": 1124,
+          "source_sha256": "fc4b2355cce33e99f7f612e68195625077a9a2c775da6790c6bbf5d37385dea0",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2395#issuecomment-8201472926"
+        },
+        {
+          "problem_id": 1122,
+          "source_sha256": "610f0461956cee14c84450e35af6b190f3dc16048e35e2f27f5d58ee49145c5e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2393#issuecomment-8201473236"
+        },
+        {
+          "problem_id": 1123,
+          "source_sha256": "f1a800b4d3f6f3cc0d7611aac3f10bb5be3e93766ecbf0bb882c20c4da45dd11",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2394#issuecomment-8201473593"
+        },
+        {
+          "problem_id": 1127,
+          "source_sha256": "7fc085c7384b998b832a9732ad26074df89c7d3a388381c94293a5176a2bfb2d",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2398#issuecomment-8201473960"
+        },
+        {
+          "problem_id": 1128,
+          "source_sha256": "442144064d2a6e42182a42c5b761646e7770540f8922d684b6a922f0dae2098c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2399#issuecomment-8201474377"
+        },
+        {
+          "problem_id": 1129,
+          "source_sha256": "c04fb1473cbb4a2112a83f039ffc1a5aa4936f7a7847fa6008f0eb926fd359ea",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2400#issuecomment-8201475273"
+        },
+        {
+          "problem_id": 1130,
+          "source_sha256": "7a6293364f605b67817dc222cf048e7500df4449b870462ea59447d7d9dbf74d",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2401#issuecomment-8201475536"
+        },
+        {
+          "problem_id": 1134,
+          "source_sha256": "ec8eb9b03361bae65cfbbe91715f75547f934dbaa6dfc4f70fd94782e91d7105",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2405#issuecomment-8201475868"
+        },
+        {
+          "problem_id": 1136,
+          "source_sha256": "1a9120033b1942b5c22bc1ddd7fec20b4793e6249e68d04fb408b9937ad39931",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2407#issuecomment-8201476176"
+        },
+        {
+          "problem_id": 1137,
+          "source_sha256": "92427723c3a058c77902b33c3893ffc76fae24cae5fe347cf079e8caaf4b7713",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2408#issuecomment-8201476503"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261229-10M",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8202318588",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4550",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52629276390",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8202310191",
+      "entries": [
+        {
+          "problem_id": 1132,
+          "source_sha256": "ea0739d961b5eb7537bc42c924107e364b14ac580963eaca38bd288dbac48630",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2403#issuecomment-8202312800"
+        },
+        {
+          "problem_id": 1133,
+          "source_sha256": "8e427f1a55888b34f1476f849bea49d68368804ea173f90657f8b8cf159ab590",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2404#issuecomment-8202313114"
+        },
+        {
+          "problem_id": 1138,
+          "source_sha256": "b1b3388fdf3dde3c32e552efbc4fa8b38014f5d16f3aed926679de65f4433712",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2409#issuecomment-8202313435"
+        },
+        {
+          "problem_id": 1139,
+          "source_sha256": "d9cb4a5be6b23fc2be5935162f0d698d536c8364d1444b870c2d550109841189",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2410#issuecomment-8202313763"
+        },
+        {
+          "problem_id": 1140,
+          "source_sha256": "486d06b6c87cfe4e57742c49faade747920e66aabcea961716c9de7a15029754",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2411#issuecomment-8202314152"
+        },
+        {
+          "problem_id": 1141,
+          "source_sha256": "808551f51e7ad76c62381c91bbb819e7bbfb3bcdb2a69a3b3e39e14596c671ea",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2412#issuecomment-8202314448"
+        },
+        {
+          "problem_id": 1142,
+          "source_sha256": "91c9e410693663288ad56c84ef2d2b7b72b98e5ba58e80c732dbd140a60832df",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2413#issuecomment-8202314736"
+        },
+        {
+          "problem_id": 1143,
+          "source_sha256": "1edb973520a3b3f42cfecfcb7df1e7773680540a5731c7c4ddf61416c79ab903",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2414#issuecomment-8202315029"
+        },
+        {
+          "problem_id": 1144,
+          "source_sha256": "aa09682bbd5ba7d319b798ed9438281b85fa662f3f6c68703e6fa8595a980d96",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2415#issuecomment-8202315408"
+        },
+        {
+          "problem_id": 1146,
+          "source_sha256": "1a80933ec119ce391cbfe3125725115e5768f2c0126570c4f0ee7bd8b123b129",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2417#issuecomment-8202315793"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-10N",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8204679810",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4557",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52644493128",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8204679400",
+      "entries": [
+        {
+          "problem_id": 1147,
+          "source_sha256": "03e3d1e15d8458193395bdaf4da43c2e235bab7223b6dbc1a9c0e976259089f9",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2418#issuecomment-8204671802"
+        },
+        {
+          "problem_id": 1148,
+          "source_sha256": "17d5248b20759de820a84c31108ac43bac1fee53ebef7080dea824d4ca99199e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2419#issuecomment-8204672142"
+        },
+        {
+          "problem_id": 1149,
+          "source_sha256": "a988867f9ba706b1729c77255fc36ff5107a2ab659d3c203f7920c9b1e6b1047",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2420#issuecomment-8204672516"
+        },
+        {
+          "problem_id": 1150,
+          "source_sha256": "3e55c78cd4a01cb3e13761065cd45adb449d0ec8c2cccff1eca85d39f41c5e26",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2421#issuecomment-8204672800"
+        },
+        {
+          "problem_id": 1153,
+          "source_sha256": "74209f14fec68862e7ed90993b1c11a7704116943b1f87093b27a10fb75870ea",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2424#issuecomment-8204673141"
+        },
+        {
+          "problem_id": 1154,
+          "source_sha256": "e3b68b2ed7d499e97789de02b88a8f2bd6a4e5f9b1087e3c11e3c6835030ded6",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2425#issuecomment-8204673482"
+        },
+        {
+          "problem_id": 1156,
+          "source_sha256": "31ee24a401bc85aca22284619684314f1cf6554a0fe1a1b980ddb1ccac2b7187",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2427#issuecomment-8204673772"
+        },
+        {
+          "problem_id": 1157,
+          "source_sha256": "72806c3dacde0c12f0424f6e1b343fef93283b4d0ea92b4bd33a8f646eaa756d",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2428#issuecomment-8204674103"
+        },
+        {
+          "problem_id": 1158,
+          "source_sha256": "3193927b3c7531e65af8520578904ae836a3560b16828413ea4092f27623b5eb",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2429#issuecomment-8204674410"
+        },
+        {
+          "problem_id": 1161,
+          "source_sha256": "9d754a06924d76334f464c716a618a07fd018baaf7ea47fa09043d434651c2ec",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2432#issuecomment-8204674704"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-10O",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8205740878",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4562",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52651477388",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8205740546",
+      "entries": [
+        {
+          "problem_id": 1164,
+          "source_sha256": "dd8251c7d85653e3ad7fdc5c84c38f43e6544e00b2dc7e1dcc41f3c34cb657b2",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2435#issuecomment-8205734526"
+        },
+        {
+          "problem_id": 1165,
+          "source_sha256": "bdccc54db88c679cb73745ea6b3a232a48cd26a807f60750946746ea6f0e0431",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2436#issuecomment-8205734842"
+        },
+        {
+          "problem_id": 1166,
+          "source_sha256": "043b2724e131bf6b899ca7b692c973a789314fa30a57244a55a407acc9fb6cee",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2437#issuecomment-8205735087"
+        },
+        {
+          "problem_id": 1167,
+          "source_sha256": "b1b0044e1532991520b9af530b20d3ad4e655c9ab64625e47bee60f33d683ee9",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2438#issuecomment-8205735315"
+        },
+        {
+          "problem_id": 1168,
+          "source_sha256": "72502fce2beb7f71a91b5f5e5b68d3bd16ea3de864083d008b0fc9113e4da2ab",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2439#issuecomment-8205735611"
+        },
+        {
+          "problem_id": 1169,
+          "source_sha256": "3b26e43f98d9b5d65f8a9ef6502295086ed9737a5086e367bf88d0797830d96f",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2440#issuecomment-8205735893"
+        },
+        {
+          "problem_id": 1170,
+          "source_sha256": "075cdce9a59181ccb9c6a72fd3e52e80bd61cd79bfd5dde01adb931196d1dc66",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2441#issuecomment-8205736186"
+        },
+        {
+          "problem_id": 1174,
+          "source_sha256": "5b4928e07cea78563e6f1e3468c99ef916eda77794ec8b1d8ee9e9c2f715eed5",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2445#issuecomment-8205736462"
+        },
+        {
+          "problem_id": 1175,
+          "source_sha256": "d03411cd135711a1a20b5fb98712da39a8b8e2e1d5247d5aea10c904e02c7a10",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2446#issuecomment-8205736703"
+        },
+        {
+          "problem_id": 1178,
+          "source_sha256": "65c90edeac95d6c7a83ab4ede470756fb275e2b853b2e2f6b5a2e4f2260f2951",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2449#issuecomment-8205736987"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-10P",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8206094108",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4564",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52653918189",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8206092961",
+      "entries": [
+        {
+          "problem_id": 1179,
+          "source_sha256": "b549d655b578ddd681c456ee2b854d06ef3c09900643986d4406157ec38ef356",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2450#issuecomment-8206088183"
+        },
+        {
+          "problem_id": 1180,
+          "source_sha256": "7a0af3b60975d6bd0761926635cd43d0d2b519b6980bff173004cfce771bffd9",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2451#issuecomment-8206088415"
+        },
+        {
+          "problem_id": 1181,
+          "source_sha256": "103a8aa0f44ab4b6aed274b582f6746d39ebd99e905c7f0fbee7af5289ca6663",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2452#issuecomment-8206088685"
+        },
+        {
+          "problem_id": 1182,
+          "source_sha256": "a13338b92b71d55ccb0caefe872511a852a489fb9694bd8d64134aad9c072fe9",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2453#issuecomment-8206088949"
+        },
+        {
+          "problem_id": 1183,
+          "source_sha256": "98596873419d8fb99705d747311f6de96257b9e66c9433f08d5e31c1035714e1",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2454#issuecomment-8206089227"
+        },
+        {
+          "problem_id": 1184,
+          "source_sha256": "53486e5ffceed360abb2717ab63872eb7575c5db878f780d3dd27a4a669355d2",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2455#issuecomment-8206089520"
+        },
+        {
+          "problem_id": 1185,
+          "source_sha256": "51db6606580610752efbbb191aacbce24924301451a13f212dcca6b609e3e2f2",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2456#issuecomment-8206089807"
+        },
+        {
+          "problem_id": 1187,
+          "source_sha256": "3cd8f4897a6a785fbaa59de6d8dcc52e03ec23ce3a8a1b1d3806a890fa4f520f",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2458#issuecomment-8206090086"
+        },
+        {
+          "problem_id": 1189,
+          "source_sha256": "84ce2e64cb40e0a905526752e4abc7835cb9c178a45ec34882077f81b7214c3d",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2460#issuecomment-8206090375"
+        },
+        {
+          "problem_id": 1190,
+          "source_sha256": "eea3624dbef357c8ec79c3efa4c44066dbd04692c0109e96f2c80fb81a5766db",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2461#issuecomment-8206090653"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-Q",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8207576933",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4571",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52663634607",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8207576590",
+      "entries": [
+        {
+          "problem_id": 1191,
+          "source_sha256": "c86e56fed3bd7abc07376ea48cfd23a1892dbf41220710df30ba8f094a5d1752",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2462#issuecomment-8207570579"
+        },
+        {
+          "problem_id": 1192,
+          "source_sha256": "a054667ff15028ea938c2020a1b5ea77e59636c31a7fc71902d429b78482986a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2463#issuecomment-8207571780"
+        },
+        {
+          "problem_id": 1193,
+          "source_sha256": "354d14af30fdaecee7d39fe2fea06eba0c0a4797a3cfe1ab2321275aa6d5204b",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2464#issuecomment-8207572656"
+        },
+        {
+          "problem_id": 1194,
+          "source_sha256": "c77d48de8dfef9e4411babe2c6120588795c8a4f27ade25b208ecef9ee49a786",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2465#issuecomment-8207572072"
+        },
+        {
+          "problem_id": 1195,
+          "source_sha256": "51f9a53df83ffe2aa84b0548b853f14cd7bade4ebd1506a8fd9d1b19a5ad8179",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2466#issuecomment-8207570325"
+        },
+        {
+          "problem_id": 1196,
+          "source_sha256": "86e283df3f2a437b868ed31a56c9d116093813aa881e521a77fe35e7400ec8fa",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2467#issuecomment-8207571463"
+        },
+        {
+          "problem_id": 1197,
+          "source_sha256": "114628867f389f780913963240342386655a8c146f99bc39073b4bd5b86cdc07",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2468#issuecomment-8207572361"
+        },
+        {
+          "problem_id": 1198,
+          "source_sha256": "24479cf159590baa5130c40d50d816128bc4e419247100d3c6291327334714fa",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2469#issuecomment-8207571201"
+        },
+        {
+          "problem_id": 1199,
+          "source_sha256": "4cc44baff0dea8742ebe48966aedb36f5f1566325ed47548492c7f8a3da01f2c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2470#issuecomment-8207572967"
+        },
+        {
+          "problem_id": 1201,
+          "source_sha256": "cad71ecc7a9974ef86fd536bacebabde1650615eb76214e2a7a65b2ab4b68c52",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2472#issuecomment-8207570893"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-R",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8208480619",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4576",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52669479533",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8208480326",
+      "entries": [
+        {
+          "problem_id": 1202,
+          "source_sha256": "f6c17912e8277da4750553bc57497d8284e4093ac74b97b72e2ed5100d3b0253",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2473#issuecomment-8208476239"
+        },
+        {
+          "problem_id": 1203,
+          "source_sha256": "ace2ead8bf3f2fa6abd6fbec7bd1c009aa53c034d18b14b43fbf07aa9d257f4e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2474#issuecomment-8208477375"
+        },
+        {
+          "problem_id": 1204,
+          "source_sha256": "0ddbd35bcc9e7672b34ebd672527a98bee7c0b435cbfc2d570705adc93cc9011",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2475#issuecomment-8208475414"
+        },
+        {
+          "problem_id": 1205,
+          "source_sha256": "363e8de36d6f2fc4969586d34398d9951203d81bea1c070c1fb5b5f524e71fb7",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2476#issuecomment-8208475622"
+        },
+        {
+          "problem_id": 1206,
+          "source_sha256": "1f346002ab3a51176fb40b84a21a2f41b36682721bff612dac43b773ec521a23",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2477#issuecomment-8208477088"
+        },
+        {
+          "problem_id": 1207,
+          "source_sha256": "0d39e5de2d19e43b5df3d456bac9d059bca36b34e4c0b5f9a5d595918d70e964",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2478#issuecomment-8208476530"
+        },
+        {
+          "problem_id": 1208,
+          "source_sha256": "7614f3730f9239dabef9a627e65aacd61118c6974499cadb96725af242053a70",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2479#issuecomment-8208476807"
+        },
+        {
+          "problem_id": 1209,
+          "source_sha256": "1b5be04f3fb4fddaaea912f78b8faf8c294c9f647b508f5e9c14a465b4127407",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2480#issuecomment-8208475874"
+        },
+        {
+          "problem_id": 1210,
+          "source_sha256": "6bb3c76e0a97484e133a40f9a6dfe82bf17d80c243ff623f024e93056c44a7bc",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2481#issuecomment-8208477641"
+        },
+        {
+          "problem_id": 1211,
+          "source_sha256": "e4aa4eb13827d509ae2673c5f3a573aff015e053c90db96eb37b6916b0ec40e6",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2482#issuecomment-8208477938"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-S",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8209477866",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4581",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52675766109",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8209477581",
+      "entries": [
+        {
+          "problem_id": 1212,
+          "source_sha256": "068f9bab6a74934eef294fe8909639e5eb053fe56d07ea5c510381b874ef6815",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2483#issuecomment-8209472480"
+        },
+        {
+          "problem_id": 1213,
+          "source_sha256": "149193526aadfcde409329ed2e5dc0648b23267461e8dbac6ff425c53b92d9e6",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2484#issuecomment-8209472782"
+        },
+        {
+          "problem_id": 1214,
+          "source_sha256": "2a90f8c6999d15ac86a94c6e1cd2ede16e2b8e0e59d2378cce8479bf3b6394d6",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2485#issuecomment-8209473062"
+        },
+        {
+          "problem_id": 1215,
+          "source_sha256": "d85431e22f5d778144d2542902cb070e8b1aee46fe60e3ede87d640de0ad14e7",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2486#issuecomment-8209473355"
+        },
+        {
+          "problem_id": 1216,
+          "source_sha256": "a66df563a7aa94247d2218672a797d1650be50a071f2e65663d6bd38d31b88d1",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2487#issuecomment-8209473609"
+        },
+        {
+          "problem_id": 1217,
+          "source_sha256": "949f3ca7c119cba3a68e9e05e50790deae9406a54cb65e25aac4535d19607f91",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2488#issuecomment-8209473876"
+        },
+        {
+          "problem_id": 1218,
+          "source_sha256": "ab4c540c682552590fed4594a92ff89990dfe9036e7275521e23a87f01652593",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2489#issuecomment-8209474138"
+        },
+        {
+          "problem_id": 1220,
+          "source_sha256": "17a153601144800d92eb7bb1e0042addcc547351614f007f540e818d33e30532",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2491#issuecomment-8209474390"
+        },
+        {
+          "problem_id": 1221,
+          "source_sha256": "905a5124fc3c0ca12ac83a1b5323207f3a8f7d268c8a5f3c75dec6793847e666",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2492#issuecomment-8209474676"
+        },
+        {
+          "problem_id": 1092,
+          "source_sha256": "a627a39e449af50c691634dec8bf8e310fc29cc74e1e1498953e79b4b578232d",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2363#issuecomment-8209474952"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-TU",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8210203224",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4586",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52680864046",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8210202907",
+      "entries": [
+        {
+          "problem_id": 481,
+          "source_sha256": "a0480ad8872edcb0c87868875fd00a50e137ff6992967a98f557adbb67a7c818",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1751#issuecomment-8210195033"
+        },
+        {
+          "problem_id": 449,
+          "source_sha256": "0a4c4b54156740947f782fbf557663a1eabaf974f0ec33fe8e12437f1d53206d",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1719#issuecomment-8210195298"
+        },
+        {
+          "problem_id": 480,
+          "source_sha256": "9104f0361e36d9719a473f6f57c7321c42127b52ff68338824f82817c67e3eae",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1750#issuecomment-8210195616"
+        },
+        {
+          "problem_id": 461,
+          "source_sha256": "7a78b9a0774c0102b90d401e834ad8005ae7f3671a31a1b74d84deafa01dd6a1",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1731#issuecomment-8210195882"
+        },
+        {
+          "problem_id": 474,
+          "source_sha256": "1ada6edee10956b8b54f02e4452f3eb985b410eab9dc3b1bdc44ed10fb860969",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1744#issuecomment-8210196129"
+        },
+        {
+          "problem_id": 460,
+          "source_sha256": "f07a1fb39b34f494a0575bb4422d1e84b3edced9dc4fa25254d8b41e6d95999a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1730#issuecomment-8210196372"
+        },
+        {
+          "problem_id": 462,
+          "source_sha256": "0c121e5d4b69cde784d51f850424bdf39e9e8baa9338c2d55c662c853315a843",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1732#issuecomment-8210196677"
+        },
+        {
+          "problem_id": 853,
+          "source_sha256": "270f8f638bbde795130c73dcbe4b963c05a620f628e59334e9218d5c77aee37a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2124#issuecomment-8210196942"
+        },
+        {
+          "problem_id": 854,
+          "source_sha256": "c17136050b060f944beb9607ba422623692c50f1f261150008dc9abb738e08c2",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2125#issuecomment-8210197205"
+        },
+        {
+          "problem_id": 855,
+          "source_sha256": "c307c25b20f6a7d66f7424aa273c06c73f48d21e1a1aa1a7ee4d6f28591bfb89",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2126#issuecomment-8210197462"
+        },
+        {
+          "problem_id": 1095,
+          "source_sha256": "063ab48c621e6582c84f6c4e8ce32f9241785d8530e95b28eff0ec907c147a9b",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2366#issuecomment-8210197746"
+        },
+        {
+          "problem_id": 1091,
+          "source_sha256": "66953c8c00fd15b4756f3244d9a3e720b284a647318852b07a2333ed22bcda6f",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2362#issuecomment-8210198001"
+        },
+        {
+          "problem_id": 852,
+          "source_sha256": "67f303df412eeb39b6ada8301f736b1a8363833aca7370dbe829b887b245cdfd",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2123#issuecomment-8210198261"
+        },
+        {
+          "problem_id": 447,
+          "source_sha256": "37b6192a7bf9d7e3cefb1f0d7921e0fe1fbba182167a85827db1f39f8e4710f3",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1717#issuecomment-8210198562"
+        },
+        {
+          "problem_id": 450,
+          "source_sha256": "ac3004ef4acb71b409842649478cf1e52ae6ed3b358510594d9d6e7f754878df",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1720#issuecomment-8210198870"
+        },
+        {
+          "problem_id": 468,
+          "source_sha256": "ffc2aa5c93c39c2fa01608e347c57b0961bc304ddc32ab5d6a31aca5fc494eb9",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1738#issuecomment-8210199083"
+        },
+        {
+          "problem_id": 473,
+          "source_sha256": "a03d070a093f667779f5bfc7b1fa7f13ca8142017fa0a4ea0fa514165cb2887f",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1743#issuecomment-8210199351"
+        },
+        {
+          "problem_id": 475,
+          "source_sha256": "3cc9c88c347ee4c8dff69efb7584c2fe3d677b59242998ac177cf25b8cab593d",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1745#issuecomment-8210199610"
+        },
+        {
+          "problem_id": 477,
+          "source_sha256": "44b3db64ba6e36cb67595fd81e3c63acb8bdd49e9efee790ac0e44f52d4f2302",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1747#issuecomment-8210199840"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-V",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2722#issuecomment-8210952122",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4590",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52685701659",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8210951831",
+      "entries": [
+        {
+          "problem_id": 488,
+          "source_sha256": "b6359c1d1bea57c2ff1019a7c2ae245e0fbec0cce186704464dd67dacecea362",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1759#issuecomment-8210947080"
+        },
+        {
+          "problem_id": 494,
+          "source_sha256": "371b1e5afd4adb630e49c3d61941de8d9cf3e6065bd96f127e42f842336c23d5",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1765#issuecomment-8210947350"
+        },
+        {
+          "problem_id": 496,
+          "source_sha256": "79ca35510fae4fb2376d171703b7339cf3772c51930b7b9acde00bf2fe84f6b6",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1767#issuecomment-8210947657"
+        },
+        {
+          "problem_id": 498,
+          "source_sha256": "f097291eba134ef30e17f77de5dc094f22fa6d9d94f4c4e5f5082a7f64a97d21",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1769#issuecomment-8210947904"
+        },
+        {
+          "problem_id": 500,
+          "source_sha256": "4aa0e27c20c56d98b54dcbc0580d9f322882e94f8db41902576b1f55c84220b1",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1771#issuecomment-8210948152"
+        },
+        {
+          "problem_id": 508,
+          "source_sha256": "1cb3da3fb6003367af9e0c522a3b52627583f061c5cf5cc5e3b87fdbae773431",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1779#issuecomment-8210948398"
+        },
+        {
+          "problem_id": 518,
+          "source_sha256": "4539722e3da0bdd065939445a60fa4febfbd05adef4228ec9d34b956ca0f19db",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1789#issuecomment-8210948702"
+        },
+        {
+          "problem_id": 547,
+          "source_sha256": "863bf4548c7267510e2aaf19e1b940f79aef65ed803d932a11045fc2ce0816d8",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1818#issuecomment-8210948955"
+        },
+        {
+          "problem_id": 560,
+          "source_sha256": "90c062896a84f1e91a7cd5eb73b883f0c16d704e8c31bf2d4590996bd1a8abce",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1831#issuecomment-8210949210"
+        },
+        {
+          "problem_id": 563,
+          "source_sha256": "d5dc56d21f7a96dc2c70bcfb7c4f977c1055ef9715b18139279d8298fb70d755",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1834#issuecomment-8210949494"
+        },
+        {
+          "problem_id": 567,
+          "source_sha256": "ed7afe25ac554833f7901e9eaa436139b618647a65b3d5e6cf11ae9a9b491a0a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1838#issuecomment-8210949737"
+        },
+        {
+          "problem_id": 576,
+          "source_sha256": "552f75a5bb7185cd0ff0949cae5c3c198dd26e9cc79e4c42acdd5ef7939e251a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1847#issuecomment-8210950012"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-W",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2722#issuecomment-8211613676",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4593",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52689448011",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8211613413",
+      "entries": [
+        {
+          "problem_id": 580,
+          "source_sha256": "b9a243ee7455e8cd157e110d356335bce545b7a918d98f073aacaa1294b4278d",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1851#issuecomment-8211610648"
+        },
+        {
+          "problem_id": 583,
+          "source_sha256": "d3f5d33842bdd65c388e3d0003e25349be16e00371624c95f52e00502ebaa489",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1854#issuecomment-8211610896"
+        },
+        {
+          "problem_id": 627,
+          "source_sha256": "fda13b1524b835aa15ec8562cb20deb636ce37cc570ff4ec526555192d867074",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1898#issuecomment-8211611156"
+        },
+        {
+          "problem_id": 629,
+          "source_sha256": "f52475d1a3b806962938efb132598d74b25610bdb3edebf68b05e42bd7b97de5",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1900#issuecomment-8211611407"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-X",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2722#issuecomment-8212183307",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4596",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52693721892",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8212183005",
+      "entries": [
+        {
+          "problem_id": 647,
+          "source_sha256": "b9097c2baa93c7ee1a3163d1430976236ef4eececed3b71203a392e5be2dce1d",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1918#issuecomment-8212182730"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-Y",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2721#issuecomment-8212089870",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4599",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52696232203",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8212896391",
+      "entries": [
+        {
+          "problem_id": 912,
+          "source_sha256": "d24385440f5719faed3712cab9850bf27d181377176949031bccbef6977a6ca5",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2183#issuecomment-8212089406"
+        },
+        {
+          "problem_id": 913,
+          "source_sha256": "ca357ab89cc19157700af86512e5ca0d0022483dace789ab2385b38863e31930",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2184#issuecomment-8212089632"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-AD",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8213517539",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4603",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52702545654",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8213724161",
+      "entries": [
+        {
+          "problem_id": 542,
+          "source_sha256": "01c6eca930cd6212d0304b758dbbcecb7201bd34961d4e9ae03637e83e0939d5",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1813#issuecomment-8213390057"
+        },
+        {
+          "problem_id": 596,
+          "source_sha256": "9adf896cbf77ed896b8853510a1d32c2c0e87ccddda932e8244a7f2431290473",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1867#issuecomment-8213187953"
+        },
+        {
+          "problem_id": 626,
+          "source_sha256": "90acbbac26456c6b79f980ebcfb434490816fa028524da62201be24babf1a7e3",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1897#issuecomment-8212555673"
+        },
+        {
+          "problem_id": 915,
+          "source_sha256": "f81cf7c22a645d4a64aad5fe40fa0f43cdce3b25d65938ceac7dd0a7c5e14c80",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2186#issuecomment-8213515514"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-LEGACY-0002",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/3251#issuecomment-8214748146",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4607",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52708890714",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1271#issuecomment-8214744480",
+      "entries": [
+        {
+          "problem_id": 2,
+          "source_sha256": "5ba086f3883660dd00f3c7d08337f359c0246c3150afc4b1c47fcd051236fe3a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1271#issuecomment-8214499456"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-AH",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8215007062",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4610",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52714040081",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8215733642",
+      "entries": [
+        {
+          "problem_id": 612,
+          "source_sha256": "86ddb04907e48b821eceb0524164179edfd0ab7d3705328cc6faeeb5ca34f5e4",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1883#issuecomment-8214717485"
+        },
+        {
+          "problem_id": 890,
+          "source_sha256": "727ac3e6674f782ede2fd799c48f94e99cb8d6dc95add5d091900a808b8cb9a2",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2161#issuecomment-8214869635"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-AI",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8217218495",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4613",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52725159256",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8217243861",
+      "entries": [
+        {
+          "problem_id": 568,
+          "source_sha256": "99f9ed7c67bc79040fab940e089371f9feb605ee423f2e9c7a38a7f0a6bb235b",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1839#issuecomment-8215798609"
+        },
+        {
+          "problem_id": 614,
+          "source_sha256": "3a888a53313402f58c5283756797e6aff8ddc1136f48861d488d2a54f9fa718b",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1885#issuecomment-8215996744"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-AJ",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8217160103",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4616",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52734792138",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8218763055",
+      "entries": [
+        {
+          "problem_id": 1006,
+          "source_sha256": "95a09a4737c5836f12e4988980664f2bdadf32e18b58b9962d72329f501b5aa2",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2277#issuecomment-8217154732"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-AK",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8220295073",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4622",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52753945480",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8221709409",
+      "entries": [
+        {
+          "problem_id": 1070,
+          "source_sha256": "00bf0065a3aca819630e953ee5bde98a3d3352a9f63b63d74e863f98ba03eda0",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2341#issuecomment-8220242989"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-AL",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8223327261",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4625",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52765773495",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8223590171",
+      "entries": [
+        {
+          "problem_id": 1083,
+          "source_sha256": "b80e9fde18921df91597ada28db67f54a072be9695bba0c0b5bed71cca9e8792",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2354#issuecomment-8223319225"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-AM",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8223547143",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4628",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52774443349",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8225013984",
+      "entries": [
+        {
+          "problem_id": 1088,
+          "source_sha256": "2a1997f34534179390ef99c0b815bcd22c58a6f52ddd5a7a1eb0b0cf1e1259de",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2359#issuecomment-8223466702"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-AN",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8225400625",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4631",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52780049969",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8225845261",
+      "entries": [
+        {
+          "problem_id": 1117,
+          "source_sha256": "e5e307f2423445c2e3a5d68c49f3f92cec7f590c31644305d3f67eba835abb2e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2388#issuecomment-8225392134"
+        },
+        {
+          "problem_id": 1131,
+          "source_sha256": "d3f802e8ffebfa28e02c2169dc996b9928f04123a2636ba7bfca833a8bf319cf",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2402#issuecomment-8225090959"
+        },
+        {
+          "problem_id": 1145,
+          "source_sha256": "bda97e52f95de52b7b45ece30944539f092dd193d2aef3a5a4a3b60699e7a18a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2416#issuecomment-8224955725"
+        },
+        {
+          "problem_id": 1152,
+          "source_sha256": "64183861959f6da83a73178b80e66630b3b7e91718b995e69759826badf30180",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2423#issuecomment-8224937390"
+        },
+        {
+          "problem_id": 1155,
+          "source_sha256": "d31d92fab833db0c34994c2e8c13bd13d6a8d459950bef6edee1c4c92f85b413",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2426#issuecomment-8225164125"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-AO",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8226556568",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4634",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52786467438",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8226836432",
+      "entries": [
+        {
+          "problem_id": 467,
+          "source_sha256": "69b4e8d28288ab0df412dbc4b00b427b1e7d49cba86d0391bde8c3b6180a213e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1737#issuecomment-8225774358"
+        },
+        {
+          "problem_id": 469,
+          "source_sha256": "0bf25164a921b3deab01f219f372ea02d30f95c2836d547e96ed310d8bc475d2",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1739#issuecomment-8226014383"
+        },
+        {
+          "problem_id": 506,
+          "source_sha256": "2724e43949f76c6d96009cb550845be0cd37282de5af32a5f4c24ec8706bb179",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1777#issuecomment-8226540708"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-AP",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8227251973",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4637",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52791240016",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8227549595",
+      "entries": [
+        {
+          "problem_id": 486,
+          "source_sha256": "d04544cc541e0d795a279c58bbd18173b7ef1bf348d8fd2467c18f31c72a997c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1757#issuecomment-8226922176"
+        },
+        {
+          "problem_id": 504,
+          "source_sha256": "d6e66740d49ddf162ad98a15bec5b21c05c4c9fbebd655265df1bf41769dba96",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1775#issuecomment-8226745855"
+        },
+        {
+          "problem_id": 509,
+          "source_sha256": "0d77ab740e71b6a7596cbfb36f5984a39ec0fc08a09928999b4db748dc7cd411",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1780#issuecomment-8227088047"
+        },
+        {
+          "problem_id": 510,
+          "source_sha256": "c87374886751a8626cf6e6f3027c04b88b17fc101c8f63c3ffb0a723e13b2e1a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1781#issuecomment-8227227618"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-AQ",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8227647717",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4640",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52796190474",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8228335742",
+      "entries": [
+        {
+          "problem_id": 489,
+          "source_sha256": "5ac835d03c1279aaf731810f7eda823ed1ca1fe03e691654a94a7590aab4ef4f",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1760#issuecomment-8227354542"
+        },
+        {
+          "problem_id": 516,
+          "source_sha256": "f50f9058deb9f2371bce9ea98d3e6a59d61760fa18fd489c5983c6bee8526597",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1787#issuecomment-8227621077"
+        },
+        {
+          "problem_id": 520,
+          "source_sha256": "c8daed9b40014bff86ce4e9382b3705b33a22fab8bb69a494da1e1581a03d299",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1791#issuecomment-8227457506"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-AR",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8228397207",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4643",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52801449689",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8229102747",
+      "entries": [
+        {
+          "problem_id": 513,
+          "source_sha256": "2bc9224f03f42c2b58bf75a6d8285584a8ea04ae9194ec8584dc806f4ac713d2",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1784#issuecomment-8228260236"
+        },
+        {
+          "problem_id": 514,
+          "source_sha256": "e7cb9c6d13e8a9d9385fab09787370da6516e017a39506239527a0ee771acb18",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1785#issuecomment-8228170973"
+        },
+        {
+          "problem_id": 521,
+          "source_sha256": "6b922e26bf25cbde4332d14d9a67c1973a1f6a32ed4a655400c1106d28c9a86f",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1792#issuecomment-8228386343"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-AS",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8228667575",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4646",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52806869602",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8229898692",
+      "entries": [
+        {
+          "problem_id": 524,
+          "source_sha256": "b3a2e26df03f4101977aabdcb07b9c894f1b215c68f57f1e1d05dd7f67fa5b4c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1795#issuecomment-8228657132"
+        },
+        {
+          "problem_id": 556,
+          "source_sha256": "d9ff6371e8d43b76e6dde572b2c01a7822a7b0710630108416ddb9b26a441e6b",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1827#issuecomment-8228598303"
+        },
+        {
+          "problem_id": 569,
+          "source_sha256": "bed3d9365668c46e4732d17529e46a519b813a6ea59d8fb6798ebcb8e09e13ae",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1840#issuecomment-8228512770"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-AT",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8229954973",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4649",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52811125139",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8230586134",
+      "entries": [
+        {
+          "problem_id": 585,
+          "source_sha256": "ae8ba56e8ff2f0deee1398aa065d0f1aeda95944d6ee8a575f891895248c946e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1856#issuecomment-8229740396"
+        },
+        {
+          "problem_id": 601,
+          "source_sha256": "4e59b54cfe5e7accd888560da107badf8bbff6704f8cbd6013958d0609d35ed7",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1872#issuecomment-8229816261"
+        },
+        {
+          "problem_id": 866,
+          "source_sha256": "1807be74258c9c0a62bc21946e77db2c0b362455d1708b8377f418e5407b8ef8",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2137#issuecomment-8229946530"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-AU",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8230376388",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4652",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52816121515",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8232793380",
+      "entries": [
+        {
+          "problem_id": 584,
+          "source_sha256": "122d241ca8ff3ee191cc8ec1668f4f71f166a53bb47ccc905a721f3b1c533a6a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1855#issuecomment-8230172392"
+        },
+        {
+          "problem_id": 910,
+          "source_sha256": "6a0f13bb5d081bcb861e2d9d14fee6aea54be180e9cf2182484398790c13f166",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2181#issuecomment-8230368768"
+        },
+        {
+          "problem_id": 911,
+          "source_sha256": "4f9d20967007e5505b370e6269730a4bb97cc45472612bc7061530ae75f537c6",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2182#issuecomment-8230251124"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-AV",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8232923271",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4655",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52831309081",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8233593372",
+      "entries": [
+        {
+          "problem_id": 565,
+          "source_sha256": "39d9c13558ec8dc253dc6d2f1900c9703a603e3ede8f2b206fb0d0e06c2c2426",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1836#issuecomment-8232905169"
+        },
+        {
+          "problem_id": 917,
+          "source_sha256": "f7599b211fac6d126be04e73a45c90600fc904c421a0c2d92bc95cf3c76b3ac4",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2188#issuecomment-8230785592"
+        },
+        {
+          "problem_id": 919,
+          "source_sha256": "4859e86da19138a0e5c4e35598ac57452dfed35623749b557a4c2a5c39d81d9c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2190#issuecomment-8230858669"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261230-AW",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8233307521",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4661",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52839674503",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8234866441",
+      "entries": [
+        {
+          "problem_id": 1017,
+          "source_sha256": "295a35dec5624658abb02ada03d9b3b781f0bb9590f9e29580d556ccb9d64d2c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2288#issuecomment-8233048162"
+        },
+        {
+          "problem_id": 1020,
+          "source_sha256": "b14a9dfce8d1ef9ab064dcce27160da59120aea7b3459f9457212a31145dc79d",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2291#issuecomment-8233211923"
+        },
+        {
+          "problem_id": 1045,
+          "source_sha256": "b1ddff0eea43d725bdf85db9c0f2c174d61cf20427d91c1b7ba47dec511966f9",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2316#issuecomment-8233305596"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261231-BA",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8235866339",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4667",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52847952783",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8244443440",
+      "entries": [
+        {
+          "problem_id": 536,
+          "source_sha256": "5a5ebf93b63d0f2577e317c3a893e3c5d3825c9362b1dbef85839ea785dd2a5a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1807#issuecomment-8244441674"
+        },
+        {
+          "problem_id": 561,
+          "source_sha256": "b62334e3f4c1039cbdaa90784baa97280defc63fb7567148492c30baf529bf55",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1832#issuecomment-8244442002"
+        },
+        {
+          "problem_id": 573,
+          "source_sha256": "aa5b409dea4eb36646cfa74a958e73bb967a42fb5f68dcd3e2cf21277353a4ef",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1844#issuecomment-8244442383"
+        },
+        {
+          "problem_id": 602,
+          "source_sha256": "dd066539923402c8fbc231443472b3a3952203072f14a592192d6c931d57eeea",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1873#issuecomment-8244442732"
+        },
+        {
+          "problem_id": 887,
+          "source_sha256": "056c12ae00dcd888b1baf13a459ed0be8a486f14a36f955a09575a83f496d653",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2158#issuecomment-8244443092"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261231-CA",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8245862136",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4697",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52911830531",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8246023944",
+      "entries": [
+        {
+          "problem_id": 455,
+          "source_sha256": "7148ae07ab6325dc626ffc614161e04af67f83cf8291620d5be6b66a1266bbb5",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1725#issuecomment-8246022134"
+        },
+        {
+          "problem_id": 538,
+          "source_sha256": "aef09c8eca729865e54d9cb3a6ee66e534144a7386c58e0a1541fe26918a6d5c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1809#issuecomment-8246022171"
+        },
+        {
+          "problem_id": 562,
+          "source_sha256": "9e65f526eca5f7b4d4a7401fea2c3f45bc59430b59c9f39b2a1d4f57e48ae4cb",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1833#issuecomment-8246022098"
+        },
+        {
+          "problem_id": 564,
+          "source_sha256": "33a64f6d5505e76a99c84a1978c3232b6b7aa17a47d4ea82adc7fe6040878e6b",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1835#issuecomment-8246022433"
+        },
+        {
+          "problem_id": 572,
+          "source_sha256": "594c4a29c5aad7607f8140b68a228a57404d5e2fb2ad4d6f27c03379526e8239",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1843#issuecomment-8246022452"
+        },
+        {
+          "problem_id": 588,
+          "source_sha256": "43c3f858d4651252e3c9f0ac66f46553cf39e5c3e79f40313051d3a67ef89890",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1859#issuecomment-8246022540"
+        },
+        {
+          "problem_id": 604,
+          "source_sha256": "01ebf22b6e2f99e6800e0e65a24c96d73d4e8180f1ca944855717bcb56fa3c5c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1875#issuecomment-8246022835"
+        },
+        {
+          "problem_id": 611,
+          "source_sha256": "4b0c73ddbd1917eb4486d86235d6a1821b81c9de1c702c009f7518ced2c40624",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1882#issuecomment-8246022820"
+        },
+        {
+          "problem_id": 617,
+          "source_sha256": "67b6cfee33bfcd2bd62367b3b6cc1c1ad346bcdc38123544d1a4b4792602630c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1888#issuecomment-8246022931"
+        },
+        {
+          "problem_id": 870,
+          "source_sha256": "63aa7838109d772b9f80324767596485a19a4dbd52606cab2f7a6043f530389a",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2141#issuecomment-8246023165"
+        },
+        {
+          "problem_id": 906,
+          "source_sha256": "335b48b22bf7912de8436aaca47eaeaad2584532de54e82ac41a9dbe2cde3546",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2177#issuecomment-8246023197"
+        },
+        {
+          "problem_id": 1040,
+          "source_sha256": "a4ac9590d421943b0d8ecc7f0c6157113cf371796048555351fdd68f74b49504",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2311#issuecomment-8246023255"
+        },
+        {
+          "problem_id": 1041,
+          "source_sha256": "e3179d6540bc3771ce325c5ec4760eb1f20425b50485f73fdcbde89456b51523",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2312#issuecomment-8246023546"
+        },
+        {
+          "problem_id": 1151,
+          "source_sha256": "8f6bf1c72aa60e77cf5200ebe28789af78d0d4095eb1eec1cef9fe7fb39d645d",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2422#issuecomment-8246023583"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261231-CE",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8251878837",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4712",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52951232460",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8252069338",
+      "entries": [
+        {
+          "problem_id": 592,
+          "source_sha256": "76317c6aa898de19aed449dd53be8139d15f5ab47100a96957ee961180ab47af",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1863#issuecomment-8252068388"
+        },
+        {
+          "problem_id": 624,
+          "source_sha256": "663a8e13bf464a5abe1c1a1f5caca04cea4b6e7bf22e36c9ff2c1dd19aec4e7e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1895#issuecomment-8252068386"
+        },
+        {
+          "problem_id": 634,
+          "source_sha256": "49739eaf09254ea41c7e052dd533d821b4c07e23f65a5876d8a40e0809cb2f81",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1905#issuecomment-8252068429"
+        },
+        {
+          "problem_id": 638,
+          "source_sha256": "0248726c4d3119c29f97d94d5f91a46a70c450c229d5347c4a0d32299123e906",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1909#issuecomment-8252068390"
+        },
+        {
+          "problem_id": 640,
+          "source_sha256": "7b3ac5bb9fde3a429628f7a09e2d3312953bc83d6c52f9f60963dba11ce382ed",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1911#issuecomment-8252068823"
+        },
+        {
+          "problem_id": 642,
+          "source_sha256": "4ffbc49a9b27b3927f8f9c476ddffb74a8b02f136b648adcd33ddcfbc3525c90",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1913#issuecomment-8252068839"
+        },
+        {
+          "problem_id": 643,
+          "source_sha256": "7d52837da1f1153184719f21a367ff39ef426a8cdc61c17fb52dff8b8b9ee604",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1914#issuecomment-8252068837"
+        },
+        {
+          "problem_id": 644,
+          "source_sha256": "14147ab56518193b84c9888c1abb29aeed32c5a41a6331da36e5ef7628498455",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1915#issuecomment-8252068910"
+        }
+      ]
+    },
+    {
+      "batch_id": "EC-RECOVERY-20261231-CN",
+      "critical_review": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8252400425",
+      "protected_admission": "https://github.com/grandchallenge/MATH-PROGRAMME/pull/4715",
+      "mkdocs_run": "https://github.com/grandchallenge/MATH-PROGRAMME/actions/runs/52954518876",
+      "public_html_readback": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2552#issuecomment-8252647849",
+      "entries": [
+        {
+          "problem_id": 623,
+          "source_sha256": "23aad3ee5b7bf9d1535d36324b1217095c1ca55d83c93ff7115ba07299d01c62",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1894#issuecomment-8252646043"
+        },
+        {
+          "problem_id": 628,
+          "source_sha256": "b6e6227aa8ad18ec9d35f5859d7c35727993e563c78a8e362b930f2f2e30274e",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1899#issuecomment-8252646029"
+        },
+        {
+          "problem_id": 635,
+          "source_sha256": "dd7f13c6393d5174a7deba1028402065ddb83226f0487bbf9774bc242be42750",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1906#issuecomment-8252646081"
+        },
+        {
+          "problem_id": 875,
+          "source_sha256": "39aae45e811d3c70feb159c914721fa55d8d60828eab6fa5700dd3d52127d832",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2146#issuecomment-8252646024"
+        },
+        {
+          "problem_id": 876,
+          "source_sha256": "86cf1aac82836e10b260ea4f63e4fdd3616fe129932a80958a4fc29fb0929011",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2147#issuecomment-8252646397"
+        },
+        {
+          "problem_id": 888,
+          "source_sha256": "d0afe76f5b9211eb34c93b6ebc85b0c7e8b64ab00ebb58d72ac1f61c33a80a45",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2159#issuecomment-8252646438"
+        },
+        {
+          "problem_id": 918,
+          "source_sha256": "964d2bdd9d3c65a46c954129ea890e72fd793e2da16573dcece5e363bfc3190c",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2189#issuecomment-8252646433"
+        },
+        {
+          "problem_id": 928,
+          "source_sha256": "cb9f6a3167f6fdbd1573fd2be1cb0c08286fadd9fe12a9885e982b87a671ffc2",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2199#issuecomment-8252646597"
+        },
+        {
+          "problem_id": 952,
+          "source_sha256": "303eebac8a2a4ad8507c6d3e29846b9dc57fe3630559916afc04a2c375ae6861",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2223#issuecomment-8252646814"
+        },
+        {
+          "problem_id": 953,
+          "source_sha256": "5309dd12e0f6e2aab80120ba4f816f59158503044adc89f0e953319069adfd72",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2224#issuecomment-8252646931"
+        },
+        {
+          "problem_id": 962,
+          "source_sha256": "792a9d2f0f9c2c75a734574c48ac98b309c62cc1b1c3406fbedc920c8ff12141",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2233#issuecomment-8252646817"
+        },
+        {
+          "problem_id": 967,
+          "source_sha256": "b1a990784a22cb24b42fbe28fb7ae097d7b3731ecdbe959356e35c5ac1999151",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2238#issuecomment-8252646980"
+        },
+        {
+          "problem_id": 968,
+          "source_sha256": "a2e5dd1986becc98e96d3448c4cb8864292eac21ff6334642675f8f724b588b6",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2239#issuecomment-8252647201"
+        },
+        {
+          "problem_id": 976,
+          "source_sha256": "b37f024e1ff6f09605fe674fa80082fe82bb257de4fbcbc8559977585171886b",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2247#issuecomment-8252647238"
+        },
+        {
+          "problem_id": 978,
+          "source_sha256": "6325bc32a08625571d0c3646db5a2faffc2f41c7e62ab90793efe339125cf2b7",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2249#issuecomment-8252647356"
+        },
+        {
+          "problem_id": 982,
+          "source_sha256": "5ef9b01070217186115f34b827a1d52c4be71f6f04679804dbeafc0b413fd293",
+          "source_check": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2253#issuecomment-8252647420"
         }
       ]
     }

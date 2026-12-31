@@ -1,0 +1,32 @@
+--- ../checker/SplitReplay.lean	2026-11-26 13:34:10.000000000 -0700
++++ SplitReplay.lean	2026-12-08 18:20:25.497806196 -0700
+@@ -287,16 +287,16 @@
+ 
+ def verifyMatch (challengeExport : String) (solutionExport : String) :
+     M Unit := do
+-  let challenge ← Export.parseStream (← stringStream challengeExport)
+-  let solution ← Export.parseStream (← stringStream solutionExport)
++  let challenge ← IO.FS.withFile challengeExport .read fun h => Export.parseStream (IO.FS.Stream.ofHandle h)
++  let solution ← IO.FS.withFile solutionExport .read fun h => Export.parseStream (IO.FS.Stream.ofHandle h)
+   let theoremNames ← getTheoremNames
+   let definitionNames ← getDefinitionNames
+   let targets := (← getTheoremNames) ++ (← getLegalAxioms)
+   IO.ofExcept <| Comparator.compareAt challenge solution targets definitionNames (← primitiveTargets)
+   IO.ofExcept <| Comparator.checkAxioms solution theoremNames definitionNames (← getLegalAxioms)
+   let mut result := none
+-  for (kernelName, kernelCommand) in ← getExternalKernels do
+-    result := result <|> (← runExternalKernel kernelName kernelCommand solutionExport)
++  unless (← getExternalKernels).isEmpty do
++    throw <| IO.userError "Streaming replay requires no configured external kernels"
+   result := result <|> (← runBuiltinKernel solution)
+   if let some error := result then
+     throw <| IO.userError error
+@@ -371,7 +371,5 @@
+     throw <| IO.userError "Expected config, challenge export, solution export"
+   let content ← IO.FS.readFile configPath
+   let cfg : Comparator.Config ← IO.ofExcept <| Lean.FromJson.fromJson? <| ← IO.ofExcept <| Lean.Json.parse content
+-  let challenge ← IO.FS.readFile challengePath
+-  let solution ← IO.FS.readFile solutionPath
+-  Comparator.M.run (Comparator.verifyMatch challenge solution) cfg
++  Comparator.M.run (Comparator.verifyMatch challengePath solutionPath) cfg
+   IO.println "GCL SPLIT REPLAY ACCEPTED"

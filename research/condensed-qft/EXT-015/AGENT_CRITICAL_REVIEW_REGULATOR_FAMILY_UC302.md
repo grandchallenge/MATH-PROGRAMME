@@ -1,0 +1,9 @@
+# EXT-015 follow-on / UC302 — nonauthor review of the regulator-family obstruction
+
+**Finding: approved** for provisional research by the distinct, same-system read-only pass `REACH-UC301-REFEREE-01`. The [structured referee finding](AGENT_CRITICAL_REVIEW_REGULATOR_FAMILY_UC302.json) binds the reviewed proof and its checked dependency closure.
+
+The subject commit is `cde9557bb2ec640229a2e9dbda3f45b3f7e28a43`, tree `63be769109aed1975f173400281a5d574f137820` and [proof](REGULATOR_DERIVATIVE_FAMILY_OBSTRUCTION_UC301.md) blob `07d28716bbab4d81e205bbe0ab22d8345f54bbad`. The reviewer matched all ten mathematical bindings and the local staffing-policy sources against the subject and its protected parent `5396969807a12d59584038320e6c11f43f886490`. Only the proof was added at the reviewed commit.
+
+Regulator rescaling and regulator-scaled physical translation lift to fields tangent to every heat face. The fixed lower weights and fixed finite testing order give the shared exponent across normalized regulator derivative orders. The reviewer checked the original joint admission on actual evaluated jets, uniform scalar and physical tests, and cancellation of the hidden inverse amplitude in the evaluated family. Holding the tests fixed while differentiating leaves the leading coefficient of order $r_m^{1-k}$. The error estimates use the actual fixed-order rapid relation. The reviewer also verified the exact completed rows for UC055 by the weak Sobolev estimate on the bare coefficient and the Fourier lift.
+
+This finding settles the local universal recovery claim on the stated real axis by a counterexample. It leaves the rest of the image, larger parameter rules, derived comparison on the full earlier sheaf and original R3 outside its scope. MATHCERT retains independent certification authority.

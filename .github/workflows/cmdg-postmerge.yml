@@ -19,6 +19,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
+      has_lanes: ${{ steps.matrix.outputs.has_lanes }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -39,15 +40,22 @@ jobs:
           sys.path.insert(0, 'ci')
           import formal_validation as fv
           r = fv.load_registry()
-          lanes = [lane['id'] for lane in r['lanes'] if lane['family'] == 'CMDG']
+          import os
+          lanes = [lane['id'] for lane in r['lanes'] if lane['family'] == 'CMDG'] if os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch' else []
           print(json.dumps({'include': [{'lane': lane} for lane in lanes]}, separators=(',', ':')))
           PY
           )"
           echo "matrix=${matrix}" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            echo "has_lanes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_lanes=false" >> "$GITHUB_OUTPUT"
+          fi
 
   sentinel:
     name: ${{ matrix.lane }}
     needs: plan
+    if: needs.plan.result == 'success' && needs.plan.outputs.has_lanes == 'true' && github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
@@ -82,8 +90,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Require complete sentinel replay
+      - name: Require explicit replay or scheduled registry assurance
         run: |
+          set -euo pipefail
           test "${{ needs.plan.result }}" = "success"
-          test "${{ needs.sentinel.result }}" = "success"
-          echo "CMDG_PROTECTED_MAIN_SENTINEL_SUCCEEDED"
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            test "${{ needs.plan.outputs.has_lanes }}" = "true"
+            test "${{ needs.sentinel.result }}" = "success"
+            echo "CMDG_PROTECTED_MAIN_SENTINEL_SUCCEEDED"
+          else
+            test "$GITHUB_EVENT_NAME" = "schedule"
+            test "${{ needs.plan.outputs.has_lanes }}" = "false"
+            test "${{ needs.sentinel.result }}" = "skipped"
+            echo "CMDG_REGISTRY_ASSURANCE_ONLY"
+          fi

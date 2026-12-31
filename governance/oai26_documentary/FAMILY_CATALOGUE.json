@@ -7,8 +7,8 @@
   "source_catalogue_path": "sources/OPENAI-MATH-2026/MANUSCRIPT_INDEX.json",
   "source_catalogue_git_blob": "7a0b00eb9bfdeb59b157a98ee6522fc685580152",
   "scope": "BIBLIOGRAPHIC_INDEX_ONLY_NO_THEOREM_VALIDATION",
-  "expected_families": 372,
-  "expected_manuscript_paths": 719,
+  "expected_families": 382,
+  "expected_manuscript_paths": 764,
   "families": [
     {
       "family_id": "001",
@@ -1094,11 +1094,17 @@
     },
     {
       "family_id": "079",
-      "headline": "Local smoothing in three dimensions.",
+      "headline": "Local smoothing for the Euclidean wave equation.",
       "manuscripts": [
         {
           "title": "Critical local smoothing for the three-dimensional wave equation",
           "pdf_path": "preprints/Critical-local-smoothing-for-the-three-dimensional-wave-equation-September-24-2026/paper.pdf"
+        },
+        {
+          "title": "Local smoothing for the Euclidean wave equation",
+          "pdf_path": "preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf",
+          "source_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+          "git_blob": "0472605895a485dd0441ada1257485d325f16f55"
         }
       ]
     },
@@ -5117,6 +5123,409 @@
           "pdf_path": "preprints/Uniform-Interior-C1alpha-Estimates-for-Infinity-Harmonic-Functions-October-4-2026/interior-c1-infinity-harmonic.pdf"
         }
       ]
+    },
+    {
+      "family_id": "378",
+      "headline": "Disproof of the Exponential Time Hypothesis.",
+      "manuscripts": [
+        {
+          "title": "The Exponential Time Hypothesis is False",
+          "pdf_path": "preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf",
+          "source_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+          "git_blob": "0503566e95bc587a4076573a45132d97531b8ba6"
+        }
+      ]
+    },
+    {
+      "family_id": "379",
+      "headline": "Euclidean tensor geometry and its applications to complexity and combinatorics.",
+      "manuscripts": [
+        {
+          "title": "Euclidean geometry in the asymptotic spectrum of tensors",
+          "pdf_path": "preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+          "source_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+          "git_blob": "454c78cb02f90e80dd10cfa59c3e46ea16a5b818"
+        },
+        {
+          "title": "Paths, trees and grids separate Valiant’s hierarchy",
+          "pdf_path": "preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf",
+          "source_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+          "git_blob": "23c09eca4d04783674647156d0cd12c36f03e53e"
+        },
+        {
+          "title": "Circuit lower bounds for Hamiltonian cycle and the permanent",
+          "pdf_path": "preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/paper.pdf",
+          "source_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+          "git_blob": "747bc0f20533f48f0aeb77c856e5fc44161429d3"
+        },
+        {
+          "title": "The logarithmic exponent of finite Fourier transforms",
+          "pdf_path": "preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf",
+          "source_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+          "git_blob": "c34f0e96214c847f81e1a53c96cfc3e44d99f22a"
+        },
+        {
+          "title": "The logarithmic exponent of integer multiplication on tapes",
+          "pdf_path": "preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/paper.pdf",
+          "source_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+          "git_blob": "8e62c2892fa3b6f713a440eaf39427e583cc16aa"
+        },
+        {
+          "title": "The matrix multiplication exponent is nine fourths",
+          "pdf_path": "preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf",
+          "source_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+          "git_blob": "d8fd1a42b9cc685eb564b49aca9e947dccce9fba"
+        },
+        {
+          "title": "An exponential bound for sunflowers",
+          "pdf_path": "preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf",
+          "source_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+          "git_blob": "4e1eb3fc5fb9168bc35127148e334d9c7b6bcba3"
+        }
+      ],
+      "historical_manuscripts": [
+        {
+          "title": "VP and VNP are different (November 23; superseded by November 24 companion papers)",
+          "pdf_path": "preprints/VP-and-VNP-are-different-November-23-2026/paper.pdf",
+          "source_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+          "git_blob": "2d1db0831120c48d05fddcc29f2802d28a523f16"
+        }
+      ]
+    },
+    {
+      "family_id": "380",
+      "headline": "Strongly polynomial-time linear programming.",
+      "manuscripts": [
+        {
+          "title": "Strongly polynomial linear programming",
+          "pdf_path": "preprints/Strongly-polynomial-linear-programming-November-24-2026/paper.pdf",
+          "source_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+          "git_blob": "af3a42230726632cc69175747c3b45856ff0275a"
+        },
+        {
+          "title": "Superpolynomial graph diameter of simple polytopes",
+          "pdf_path": "preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/paper.pdf",
+          "source_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+          "git_blob": "c5d6c73a124e26b37863cabb9544671b5cc88349"
+        }
+      ]
+    },
+    {
+      "family_id": "381",
+      "headline": "Exotic four-spheres and the smooth Poincaré conjecture.",
+      "manuscripts": [
+        {
+          "title": "Exotic four-spheres detected by Khovanov homology",
+          "pdf_path": "preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+          "source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+          "git_blob": "a034a58af9c6fb7cf5ef050df60a3037b49ac85c",
+          "sha256": "fc2b9ce0c5a479ce7c5f6106cace0d3c5aa79b10eb64e9ee08b169982358961a",
+          "bytes": 1365676
+        },
+        {
+          "title": "Gluing, sweep operators and skein width in dimension four",
+          "pdf_path": "preprints/Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026/paper.pdf",
+          "source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+          "git_blob": "2dab3133877991780e3b116c027013fd14532d73",
+          "sha256": "8a0118b503dfd1490c1103d7bca1566686357d0958749cd2297e4d5024e5bcd7",
+          "bytes": 871950
+        },
+        {
+          "title": "A smoothly knotted two-sphere with infinite cyclic knot group",
+          "pdf_path": "preprints/A-smoothly-knotted-two-sphere-with-infinite-cyclic-knot-group-December-4-2026/paper.pdf",
+          "source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+          "git_blob": "3b50280f9d06eef5df9fe17d6bf63264b928801c",
+          "sha256": "1e5cf1290c73babb77b5d00e92198ead15c60aae8443f20260fffe1059da57f9",
+          "bytes": 673739
+        },
+        {
+          "title": "Polynomial monopole degrees and infinitely many exotic four-spheres",
+          "pdf_path": "preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026/paper.pdf",
+          "source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+          "git_blob": "2ba106feb83db4301abb8e757a0935e48233c289",
+          "sha256": "849f57b6c0224f7ef8532260edb41f5473f7e36f34e6e74edcfe1d9b01cadebc",
+          "bytes": 633037
+        },
+        {
+          "title": "The exact Yamabe invariant of an exotic four-sphere",
+          "pdf_path": "preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/paper.pdf",
+          "source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+          "git_blob": "5e4d23db4d59c68317effa485bc8d35bb680552a",
+          "sha256": "bf9023c8ef251774d71dd938545a05baf6e1807330e59e8bdca7cd46ce58d3b4",
+          "bytes": 713958
+        },
+        {
+          "title": "The connected-sum monoid of smooth homotopy four-spheres",
+          "pdf_path": "preprints/The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026/paper.pdf",
+          "source_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+          "git_blob": "18e01d24b76ced608610a2ac45f42363bab4c78b",
+          "sha256": "4d678f600db20f4923c3ebb0958100068c4159d9c495f9cc93565a7c7938cb93",
+          "bytes": 585317
+        }
+      ]
+    },
+    {
+      "family_id": "382",
+      "headline": "Transcendence.",
+      "manuscripts": [
+        {
+          "title": "Arithmetic tensor geometry",
+          "pdf_path": "preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "cb65493f4f15f8bfd72137a14c37a96dae2e2c3e",
+          "sha256": "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68",
+          "bytes": 1113805
+        },
+        {
+          "title": "Adelic comparison for tensors and Hodge filtrations",
+          "pdf_path": "preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "f0c06d5cc92f3feba11e4b48a36d86a559be1d62",
+          "sha256": "aba24566c27884a0f6a8759927da9ba260f192465ff43f74e4b3d2bd9ab4b7d9",
+          "bytes": 2118817
+        },
+        {
+          "title": "Monodromy and algebraic relations among periods",
+          "pdf_path": "preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "221fd091045ef90564e4c8cc7cfeab0bc0b1dc01",
+          "sha256": "8c873b401b704751da9df4a5edc7367231c7da4816bf3593f349388534adb1e2",
+          "bytes": 1386612
+        },
+        {
+          "title": "Schanuel’s conjecture",
+          "pdf_path": "preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "fa235ab411144211a23aed11ae7a8d73bdbd022d",
+          "sha256": "4b5ca366769736b4180acd575dfda50019d01c17b34af0d052d5cb83a38d7da9",
+          "bytes": 517870
+        },
+        {
+          "title": "The Mumford–Tate conjecture for abelian varieties",
+          "pdf_path": "preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "884704616c2fe0bfd232caa25b292294b2410d19",
+          "sha256": "24be87a6a5de81a63fafb20089330c01ff1f7961879c168e9fc1f858b6138f5c",
+          "bytes": 524211
+        },
+        {
+          "title": "Algebraic independence of odd zeta values",
+          "pdf_path": "preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "c46fd7d0d2f00eec9c2579710d078951db836236",
+          "sha256": "e9dd4b40c7996143f8303fb8ae00963e3746b4a8c145d9a01494a437bb737d3f",
+          "bytes": 548851
+        },
+        {
+          "title": "The conjectures of Leopoldt and Gross–Kuz’min",
+          "pdf_path": "preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "126b91ccde0ea4d023ae98cb94029d3ab106939a",
+          "sha256": "01113843367e510fdae19f705d1236bc8b427ff62c4947778062b66af6ef00e6",
+          "bytes": 1010900
+        },
+        {
+          "title": "The p-adic Schanuel conjecture",
+          "pdf_path": "preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "380ec1fd46698beacea111b9f546f23268619d61",
+          "sha256": "4e83f1733cf4768616c16be38f14f172983edf5efe8c749de114d2353dea0694",
+          "bytes": 1538086
+        }
+      ]
+    },
+    {
+      "family_id": "383",
+      "headline": "Diophantine problems.",
+      "manuscripts": [
+        {
+          "title": "The abc conjecture",
+          "pdf_path": "preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "9fbc934a8af2529c1290aea23c8103e26763cafd",
+          "sha256": "6397398788d164cf8f11348445afe31452e764741f75aa04069867f339f36dbf",
+          "bytes": 1020947
+        },
+        {
+          "title": "Vojta’s conjecture and strong Bombieri–Lang",
+          "pdf_path": "preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "3cf4777b06cca5057dc087efd1c4cd64b55be1a0",
+          "sha256": "b99aba8023154463ba36b3dbecee71ec1e15b29153bfe9ed57015be5e3622e7a",
+          "bytes": 1160615
+        },
+        {
+          "title": "Effective Zilber–Pink for mixed Shimura varieties",
+          "pdf_path": "preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "85835a90a21422d601e163620b4c662e0ff64b80",
+          "sha256": "a9b4fe50e2b1a5df9e4fd5f8b6bad495c21e7a83c908f1be6da1cd116227d53a",
+          "bytes": 1308120
+        }
+      ]
+    },
+    {
+      "family_id": "384",
+      "headline": "The extended Riemann hypothesis for Dedekind zeta functions.",
+      "manuscripts": [
+        {
+          "title": "The extended Riemann hypothesis for Dedekind zeta functions",
+          "pdf_path": "preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf",
+          "source_revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+          "git_blob": "6d405a2fb3399f6a47c2b7ce703a712a78b405cd",
+          "sha256": "95af7eae4661b66b4a4b2e21ca84f96dcb7558a5cde6b7ef7611898bea903ac1",
+          "bytes": 1280080
+        }
+      ]
+    },
+    {
+      "family_id": "385",
+      "headline": "Beal’s conjecture and powerful progressions.",
+      "manuscripts": [
+        {
+          "title": "Beal’s conjecture and primes of order three",
+          "pdf_path": "preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+          "source_revision": "0364b3e06d1c3b91010358658966a9ae79491f15",
+          "git_blob": "4ac22917c6350102009d13c0cfc752031cce68da",
+          "sha256": "3f090021c5c0f91171a41263b1286b29cba1c7c12d13b3a15ac820b7330389fe",
+          "bytes": 684661
+        },
+        {
+          "title": "The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions",
+          "pdf_path": "preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf",
+          "source_revision": "0364b3e06d1c3b91010358658966a9ae79491f15",
+          "git_blob": "7abd35ac6c69e0e8583b3dfab8f68014dffbd9dc",
+          "sha256": "e761086241d8bdd6d9fd0009a4fec6be7eae86393e5eb5a9598257ac16d8d6ce",
+          "bytes": 1611873
+        },
+        {
+          "title": "Simultaneous adelic comparison and arithmetic tensor geometry",
+          "pdf_path": "preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf",
+          "source_revision": "0364b3e06d1c3b91010358658966a9ae79491f15",
+          "git_blob": "5dcc41feb6cfc201c1fe3c93bf2bb8a5de74cfbf",
+          "sha256": "d400b721522aebdc2983d95606d46dbabc8948c830ad9e5718b8d01ff70caa02",
+          "bytes": 1300293
+        },
+        {
+          "title": "Absolute spectral height inequalities on the projective line",
+          "pdf_path": "preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf",
+          "source_revision": "0364b3e06d1c3b91010358658966a9ae79491f15",
+          "git_blob": "45f394bf58f3f027c66693ba81d364f7a7e49c59",
+          "sha256": "ceb103a5340739235684658f612f1eeebae88ffa1ba492c72710cf0fd58598b1",
+          "bytes": 1733582
+        }
+      ]
+    },
+    {
+      "family_id": "386",
+      "headline": "The Birch and Swinnerton-Dyer rank conjecture and Tate–Shafarevich groups.",
+      "manuscripts": [
+        {
+          "title": "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ",
+          "pdf_path": "preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf",
+          "source_revision": "0364b3e06d1c3b91010358658966a9ae79491f15",
+          "git_blob": "ffe0c2fec0dd1322defecab5c91fdd4933c12a3a",
+          "sha256": "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465",
+          "bytes": 4767165
+        },
+        {
+          "title": "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields",
+          "pdf_path": "preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf",
+          "source_revision": "0364b3e06d1c3b91010358658966a9ae79491f15",
+          "git_blob": "bc7c330c2b72b27feaa8561bf5551255837cf663",
+          "sha256": "c974e7961c3599d06bff4dc3f678e13b8e0edfd7b1917304dd6587dad2268852",
+          "bytes": 3337746
+        },
+        {
+          "title": "The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers",
+          "pdf_path": "preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf",
+          "source_revision": "0364b3e06d1c3b91010358658966a9ae79491f15",
+          "git_blob": "4e64bf5512a495635bdd96f4eaebaa71305fbfeb",
+          "sha256": "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d",
+          "bytes": 5247005
+        },
+        {
+          "title": "The Tate conjecture for divisors in positive characteristic",
+          "pdf_path": "preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf",
+          "source_revision": "0364b3e06d1c3b91010358658966a9ae79491f15",
+          "git_blob": "c147d006824703e184b8cdc2e2da77bfd65786ea",
+          "sha256": "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831",
+          "bytes": 951373
+        }
+      ]
+    },
+    {
+      "family_id": "387",
+      "headline": "The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields.",
+      "manuscripts": [
+        {
+          "title": "Artin holomorphy and positive interpolation",
+          "pdf_path": "preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf",
+          "source_revision": "0364b3e06d1c3b91010358658966a9ae79491f15",
+          "git_blob": "b3959b8dd8bbc1b4ce19539f9c4bcb8ac7637a4f",
+          "sha256": "3e1c369c635ffd3428b690c7afb231ba6f17d754a9d49a4ccdcbccd12d303d99",
+          "bytes": 604810
+        },
+        {
+          "title": "Synthetic arithmetic cohomology I. Construction and Riemann–Roch",
+          "pdf_path": "preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf",
+          "source_revision": "0364b3e06d1c3b91010358658966a9ae79491f15",
+          "git_blob": "71b83b68b6e7a20067dd219a51fcc54a901baf9d",
+          "sha256": "21323c3f3258581e5b81f430eeedfbe57edfb272678686cc890a12df74741ac7",
+          "bytes": 2860743
+        },
+        {
+          "title": "Synthetic arithmetic cohomology II. Comparison to Galois cohomology",
+          "pdf_path": "preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf",
+          "source_revision": "0364b3e06d1c3b91010358658966a9ae79491f15",
+          "git_blob": "619fbf0325ae0e544287de6aa20a951d18d06d67",
+          "sha256": "6b16b23b1b0b6a2754e4a0d36f05fbaa5a86b98e646d6eafcab4006a206b5fc7",
+          "bytes": 3409581
+        },
+        {
+          "title": "Synthetic arithmetic cohomology III. Periods, heights and regulators",
+          "pdf_path": "preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf",
+          "source_revision": "0364b3e06d1c3b91010358658966a9ae79491f15",
+          "git_blob": "0e8c42d4dbebba8a420d5fbcfec30a855254b416",
+          "sha256": "7aafcdcb865bf740f43ac0350369b9ae04b6d8720c0a382fa5f5ffc1e0a05aad",
+          "bytes": 3903783
+        },
+        {
+          "title": "The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over ℚ",
+          "pdf_path": "preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf",
+          "source_revision": "0364b3e06d1c3b91010358658966a9ae79491f15",
+          "git_blob": "602969ae1fc20919b8a46788d9366ab268df81ed",
+          "sha256": "c63f7ec6b9640ba064c35c20f07a91d25abeb2c61378a792e7b7571e34164a30",
+          "bytes": 1551508
+        },
+        {
+          "title": "Synthetic arithmetic cohomology IV. L-functions of abelian varieties",
+          "pdf_path": "preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf",
+          "source_revision": "0364b3e06d1c3b91010358658966a9ae79491f15",
+          "git_blob": "62e04a4c8a3d922cadcdd208356ed7b698e54ee8",
+          "sha256": "17902720d960885cfbbc030cdcfc591b33c1ad3f1a65ef50dca17a8475caadb6",
+          "bytes": 2344925
+        },
+        {
+          "title": "The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields",
+          "pdf_path": "preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf",
+          "source_revision": "0364b3e06d1c3b91010358658966a9ae79491f15",
+          "git_blob": "33018dca31f9c33bacbe023aeecc619148d2a7ae",
+          "sha256": "b761ec6c8cb361117e186a701ca1816325b7d13f9411d490afa85f0268181311",
+          "bytes": 1075386
+        },
+        {
+          "title": "Artin twists and the equivariant Birch and Swinnerton-Dyer conjecture",
+          "pdf_path": "preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf",
+          "source_revision": "0364b3e06d1c3b91010358658966a9ae79491f15",
+          "git_blob": "f02730f8dc7064f54911512308f4d488873ffb72",
+          "sha256": "f0d6e32c0660d6b2723ce2e2db02dc5d00b71ce5018c33767a3fd34531c0ed97",
+          "bytes": 1795474
+        }
+      ]
     }
-  ]
+  ],
+  "latest_source_revision": "0364b3e06d1c3b91010358658966a9ae79491f15",
+  "latest_contents_git_blob": "4a17f5a546ac56194236ec1f8c0c47b37da9f375",
+  "expected_historical_additions": 1
 }

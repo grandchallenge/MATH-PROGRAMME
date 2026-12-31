@@ -40,10 +40,26 @@ The gate validates the evidence record's shape and source-hash identity;
 the accountable editorial agent must verify that linked evidence supports the proposed acceptance decision; applicable protected approvals are still enforced. Never
 equate a syntactically valid link with proof of successful verification.
 
-The original #1–#3 are narrowly grandfathered as **legacy authored
-exemplars** to avoid silently withdrawing existing historical pedagogy.
-They are visibly marked as not separately accepted, are excluded from the
-reviewed count, and the grandfather rule must not expand to later manuscripts.
+The original #1–#3 were grandfathered as **legacy authored exemplars** to
+avoid silently withdrawing historical pedagogy. They receive no editorial
+credit merely for having appeared on the site. Each promotion out of legacy
+status needs its own exact source-hash-bound, protected editorial admission:
+
+- **Problem #1 only at the reviewed digest**
+  `64026cab37a6ba0bbe18d154ad64b38fe311d933dd0804e2c1a3414a9802cf78`.
+- **Problem #2 only at the reviewed digest**
+  `5ba086f3883660dd00f3c7d08337f359c0246c3150afc4b1c47fcd051236fe3a`,
+  following its separate source revision #4607, source-check #1271 comment
+  8214499456, critical review, successful strict MkDocs build and actual
+  public HTML/math readback.
+
+The generator requires those precise digests **and** an explicit protected
+admission record with the required evidence fields. Neither exact pin is
+automatic acceptance. No new legacy identity or changed digest is authorized
+by inference; later manuscript edits fail closed pending separate review.
+Problem #3 remains a legacy, explicitly unaccepted exemplar; the historical
+grandfathering does not expand to any other problem. A reviewed explanatory
+article is **not** a new proof, independent human review or MATHCERT certificate.
 At the initial gate cutover, #4 and #7 were both authored **visible drafts**.
 The protected `EDITORIAL_ADMISSIONS.json` is the current editorial authority,
 not this historical prose: the generator checks the exact source hash before
@@ -149,6 +165,16 @@ compares all six substantive editorial sections and every mathematical TeX
 expression against the published HTML, and verifies real MathJax-rendered
 nodes in Chromium. It uploads a bounded result with the protected source SHA,
 public HTML SHA, public URL, article identity and observed rendering count.
+
+The expected source projection uses the same pinned Markdown release as the
+actual site build and the exact MkDocs Markdown extension configuration
+(default table, fenced-code and table-of-contents extensions, plus configured
+admonition and generic Arithmatex). It must not use a different Markdown
+extension bundle: a legacy literal inequality or iterated-log notation can
+otherwise be interpreted as markup and give a false source mismatch. The
+exact protected manuscript hash, six-section prose comparison, mathematical
+expression comparison and actual rendered MathJax count remain mandatory,
+including genuine startup with a zero expression count on an Erdős article.
 
 If site deployment is stale, the accepted/draft state differs, prose or maths
 differs, or browser rendering fails, the job FAILS CLOSED. Retry only after

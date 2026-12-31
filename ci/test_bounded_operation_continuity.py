@@ -4,6 +4,9 @@
 from __future__ import annotations
 
 import copy
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -45,8 +48,34 @@ class BoundedOperationContinuityTests(unittest.TestCase):
             load_json(ROOT / path)["governed_work_id"]
             for path in registry["checkpoints"]
         }
-        self.assertIn("TYPE-THEORY-VOL-IV-001", required)
         self.assertTrue(set(required).issubset(registered))
+
+    def test_type_theory_continuity_tracks_lifecycle_not_named_volume(self) -> None:
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "monographs/type-theory/fixture/WORKSET_STATE.json"
+            path.parent.mkdir(parents=True)
+            relative = path.relative_to(root).as_posix()
+            base = {"workset": "TYPE-THEORY-FIXTURE", "requires_chat_history": False}
+            cases = (
+                ({"composition_status": "DEVELOPMENT"}, True),
+                ({"composition_status": "RC_COMPOSITION_COMPLETE",
+                  "durable_admission_status": "PENDING_PROTECTED_MERGE_AND_READBACK"}, True),
+                ({"composition": "RC_COMPOSITION_COMPLETE",
+                  "durable_admission": "PENDING_GATE7A_PROTECTED_MERGE_AND_READBACK"}, True),
+                ({"composition_status": "RC_COMPOSITION_COMPLETE",
+                  "durable_admission_status": "RC_DURABLY_ADMITTED"}, False),
+                ({"composition": "RC_COMPOSITION_COMPLETE",
+                  "durable_admission": "PASS_PROTECTED_ADMISSION_AND_READBACK"}, False),
+                ({"composition_status": "RC_COMPOSITION_COMPLETE",
+                  "durable_admission_status": "RC_DURABLY_ADMITTED",
+                  "continuity_required": True}, True),
+            )
+            for state, expected in cases:
+                with self.subTest(state=state):
+                    path.write_text(json.dumps(base | state), encoding="utf-8")
+                    self.assertEqual({"TYPE-THEORY-FIXTURE": relative} if expected else {},
+                                     continuity_required_worksets(root))
 
     def test_next_action_must_be_permitted(self) -> None:
         errors = self.errors(lambda value: value["next_action"].update({"id": "invented_action"}))

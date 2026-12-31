@@ -1,0 +1,118 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1151-A",
+  "problem_id": 1151,
+  "parent_cohort_issue": 3223,
+  "source_audit_issue": 2422,
+  "claim_sha": "72c85a9b77dd573a5ae0f9e84cdbb7f6c13a9241",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "31ae30591cc2b9388745d3cdbe16031213cdb9c8e9568c145445b03fc1a63159",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "historical_catalogue_status": "open",
+  "historical_catalogue_pin": "teorth/erdosproblems@536408716724a2402bdfa7c1d764bf83d64a8c89:data/problems.yaml",
+  "historical_catalogue_blob": "4e60263a80af6207aca494d2e1388e44fa372889",
+  "prior_source_returns_reused": [
+    {
+      "id": 6181807570,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2422#issuecomment-6181807570",
+      "sha256": "ca71f3bf6868383fe71ee9ea14f6595c1d8099549fa3263c3025cb0daa56da55"
+    },
+    {
+      "id": 8238644710,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2422#issuecomment-8238644710",
+      "sha256": "2736dd865734c3fdd10624cb8215dc64207ffb39297d544a9d01a066696328bd"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "stage": "18899fea8d36957a7a49b86505f713ca686b092b",
+    "n": 1151,
+    "blob": "b0065b74d1701142b5a4577b7497de107e0bf0ec",
+    "norm": "8f6bf1c72aa60e77cf5200ebe28789af78d0d4095eb1eec1cef9fe7fb39d645d",
+    "maths": 41,
+    "path": "governance/erdos_compendium/editorial/1151.md",
+    "proposed_disposition": "SOURCE-BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW",
+    "not_published": true
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY: exact historical and current claim comparison, bounded finite tests; not independent human/theorem review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A source-scope review, separate scoped editorial decision; original issue OPEN_RETURNED, no status/triage/cert promotion. No duplicate proving or heavy replay.",
+  "literature_status_current": "SOURCE_CONFLICT__NONEMPTY_FIXED_POINT_FORMAL_CLAIM__EXTENDED_REAL_HISTORICAL_SCOPE",
+  "source_files": {
+    "1151-catalogue.html": {
+      "file": "1151-catalogue.html",
+      "sha256": "7101841b5f7c6aa378096a5d77c0e3c7895663221d9f10e6d72b2c320e470207",
+      "bytes": 29737
+    },
+    "1151-Er41.pdf": {
+      "file": "1151-Er41.pdf",
+      "sha256": "0ae5b0596c9eac4dddd22688e28400ae3600335ef002f00383b45d5fc2ae1bea",
+      "bytes": 689253
+    },
+    "1151-Er43.pdf": {
+      "file": "1151-Er43.pdf",
+      "sha256": "ad66c346075823908c8383bfede4e31c3422d23477f36cd7738948ea52c0ef61",
+      "bytes": 912722
+    },
+    "1151-Chojecki.pdf": {
+      "file": "1151-Chojecki.pdf",
+      "sha256": "5cdad0200b82c28bf699bf84e359e6bdccf00f3523d0bf63cd042295ee0cce77",
+      "bytes": 269839
+    },
+    "1151-Hart.lean": {
+      "file": "1151-Hart.lean",
+      "sha256": "adf47dfd7df3d212dfd52745402a95bc6b562396d24ad17a8f1b751477199cca",
+      "bytes": 11305
+    },
+    "1151-Basic.lean": {
+      "file": "1151-Basic.lean",
+      "sha256": "8d4c754c2bbb453b341437c180a40f22e12eab1ec62b2b602c70043b0f4e660f",
+      "bytes": 48420
+    },
+    "1151-ClusterSequence.lean": {
+      "file": "1151-ClusterSequence.lean",
+      "sha256": "17c61f3380c6e0f8fca7e0994a58a57e3c7f50d5335a8be27c7bc3a849956364",
+      "bytes": 10402
+    },
+    "1151-rebuild.html": {
+      "file": "1151-rebuild.html",
+      "sha256": "6fdeb811d1010ac15376dd43f969ad8deacbb09faa1981139312777aa1788fc4",
+      "bytes": 58379
+    },
+    "1151-finite.py": {
+      "file": "1151-finite.py",
+      "sha256": "4df380538444e50c044337e8742a29d30807e871fa76a313865855d6cdaf15dd",
+      "bytes": 714
+    },
+    "1151-finite.txt": {
+      "file": "1151-finite.txt",
+      "sha256": "011e0d3cd39db434a0beffa24dfa06d48ac681d89a75bf3a987c1493797a68c5",
+      "bytes": 144
+    }
+  },
+  "source_lock": {
+    "original": "Er41 1941 pp309-315, Er43 1943 p647 corrected |L_n f|\u2192\u221e at odd p,q, p648 Added in proof explicitly claims extended-real singleton +\u221e without proof; visual actual page read. Signed divergence distinct from empty finite cluster set. p647 sign inequality printed \u2264, sign choice yields \u2265; if prior contribution zero choose +1.",
+    "current": "Current catalogue OPEN Dec21 2026, ambiguity of arbitrary fixed point versus exceptional fixed point; no FC statement admitted.",
+    "new_claim": "Chojecki April29 Theorem1.1 arbitrary fixed point nonempty closed A; empty finite cluster set iff rational angle odd reduced denominator (includes endpoints), uses Er43 corrected absolute divergence. Hart exact Main.lean at 0d031f7212150df788f4fa38c26cfc3fc729f3d0 theorem erdos1151_nonempty_fixed_point over SpaceI and real MapClusterPt, Basic definitions use all positive Chebyshev rows. External July25 report 7997 jobs, three standard axioms, numerical spike checks; actual raw build not located, no GCL replay. Extended-real historical +\u221e not established by finite-real classification."
+  },
+  "semantic_comparison": {
+    "original": "Er41 1941 pp309-315, Er43 1943 p647 corrected |L_n f|\u2192\u221e at odd p,q, p648 Added in proof explicitly claims extended-real singleton +\u221e without proof; visual actual page read. Signed divergence distinct from empty finite cluster set. p647 sign inequality printed \u2264, sign choice yields \u2265; if prior contribution zero choose +1.",
+    "current": "Current catalogue OPEN Dec21 2026, ambiguity of arbitrary fixed point versus exceptional fixed point; no FC statement admitted.",
+    "new_claim": "Chojecki April29 Theorem1.1 arbitrary fixed point nonempty closed A; empty finite cluster set iff rational angle odd reduced denominator (includes endpoints), uses Er43 corrected absolute divergence. Hart exact Main.lean at 0d031f7212150df788f4fa38c26cfc3fc729f3d0 theorem erdos1151_nonempty_fixed_point over SpaceI and real MapClusterPt, Basic definitions use all positive Chebyshev rows. External July25 report 7997 jobs, three standard axioms, numerical spike checks; actual raw build not located, no GCL replay. Extended-real historical +\u221e not established by finite-real classification.",
+    "negative_control": "161408 exact rational node-row incidences; even denominator iff n=(b/2)*odd. 820 sign-choice tests, A=B=1 negative control rejects printed \u2264. Not full historical or Chojecki proof."
+  },
+  "finite_fixture": {
+    "control_capture": "976733c6708744bfaeeba8d54b3a9263",
+    "receipt_sha256": "4f45f98eff340936779dcd4708a7b782d6715f26a662eb101673597c26a40e87",
+    "scope": "161408 exact rational node-row incidences; even denominator iff n=(b/2)*odd. 820 sign-choice tests, A=B=1 negative control rejects printed \u2264. Not full historical or Chojecki proof."
+  }
+}

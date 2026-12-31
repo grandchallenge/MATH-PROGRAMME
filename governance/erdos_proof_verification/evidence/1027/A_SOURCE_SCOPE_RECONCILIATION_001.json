@@ -1,0 +1,114 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1027-A",
+  "problem_id": 1027,
+  "parent_cohort_issue": 3222,
+  "source_audit_issue": 2298,
+  "claim_sha": "edcaad59e9e604ad6ed96f10da38a5c70b33f7cf",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "48c688f0c564ac6672fb1f146a19f80637f4a3c2e1c50164ca135e28fbbeae29",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6870971656,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2298#issuecomment-6870971656",
+      "sha256": "7c1741a9aa7ea02444c45541c1f6e31d32fbcd25fb6f3b804c9457b242e002ee"
+    },
+    {
+      "id": 7265390261,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2298#issuecomment-7265390261",
+      "sha256": "91d7cacbe87b766aa94a6195bb85753f6b034155e72f8c37496fa103467e792d"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1027,
+    "blob": "c09fd4a8e94efd6bb20e92d6129e09667041fdec",
+    "path": "governance/erdos_compendium/editorial/1027.md",
+    "norm": "6a28898eb6d0a52e7d91d552c56c6288bf6b33ff8fabc4583f2d0e600527109f",
+    "maths": 33,
+    "stage": "44a5440d1ba981216ed44f32015407cea94c55f9",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_changed": false
+  },
+  "next_action": "Protected Phase A evidence and custody; preserve original source integrity and separate scoped editorial decision.",
+  "literature_status_current": "SOURCE_RECONCILIATION__CORRECTED_HALF_WEIGHT_RESIDUAL_FACTOR__SOURCE_INTEGRITY_HOLD",
+  "source_files": {
+    "Er71.pdf": {
+      "file": "Er71.pdf",
+      "sha256": "9ddaebbc97a9f5b34c155923656f7d68de2de20a56c52776eed416520f10f31e",
+      "bytes": 2842180
+    },
+    "1027-Er64.pdf": {
+      "file": "1027-Er64.pdf",
+      "sha256": "5f105f7c0cd11d616985f53d1553b2a1562e7d1015f919e29d66d16c5b4173a1",
+      "bytes": 331893
+    },
+    "1027-catalogue.html": {
+      "file": "1027-catalogue.html",
+      "sha256": "1e5b2ede5a8189e2b33971235bd904096674dac0702c274c3de065bab8a3495e",
+      "bytes": 28224
+    },
+    "1027-forum.html": {
+      "file": "1027-forum.html",
+      "sha256": "cfa6c59c30085b138720e326fe434c966061ed413ac60d16cdad160a71ed2f98",
+      "bytes": 39908
+    },
+    "1027-Lu.pdf": {
+      "file": "1027-Lu.pdf",
+      "sha256": "d1f960cf53bc5f9ae6e0b0d4f83efb0ee146a1cb5091b78061a355dbe93fbc17",
+      "bytes": 215575
+    },
+    "1027-FC.lean": {
+      "file": "1027-FC.lean",
+      "sha256": "f7de8505e918e72c37ff4c90612ac7b368823ffaa3e090a92fdbbf9ce0f2465b",
+      "bytes": 2688
+    },
+    "1027-external.lean": {
+      "file": "1027-external.lean",
+      "sha256": "aeb8ae6afa656706493b71e33276f82f5723fc492aeae836c13b71fd050e0970",
+      "bytes": 8606
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "bec6edd106b81779c025e793b3eac5df4d034e1e5fbb560bc479d53245890191",
+      "bytes": 2402
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "7b50fe0825fe55634f8b2946be5b038f1b6496dba861618107cdde0471b83720",
+      "bytes": 321
+    }
+  },
+  "source_lock": {
+    "original": "Er71 p107 item23 exact counting threshold, Er64e retrieved contextual property B papers. Count labelled good subsets rather than existence.",
+    "current": "Current catalogue PROVED edit Oct1 2025 and FC384a0d0e79b08027ae992a3feda8fa75c794806a solved/placeholder, exact count.",
+    "new_claim": "Actual Chan corrected Sep21/24 2025 forum recovered. Half-conditional failure weight is martingale but residual ordinary weight for already touched mono edge doubles, thus use nonuniform property-B input at total4c and ordinary max w; stop at half-weight w/4 rather than w/2. Bad stop W>2c probability <=1/2; previous last threshold w/8 covers all remaining vertices, <=16c/w edges each <=ceil(log2(8/w)) uncolored. Final ordinary weight <=w, total <=4c, so completion via Lu 2008 Theorem1 diverging minimum-size weight bound; 3-chromatic restriction extended by minimal non-2-colorable edge subfamily, recolor one vertex of final removed edge third color. Bound 2^(|X|-K-1). Beck full original unavailable. Actual linked plby proof 8822f7ddef30fadbd92e1c6ab4ed897af356af5e final realBudgetResolution uses corrected DGK property B input rather than uncorrected forum weight. No GCL replay. Original exception7265390261 preserved."
+  },
+  "semantic_comparison": {
+    "original": "Er71 p107 item23 exact counting threshold, Er64e retrieved contextual property B papers. Count labelled good subsets rather than existence.",
+    "current": "Current catalogue PROVED edit Oct1 2025 and FC384a0d0e79b08027ae992a3feda8fa75c794806a solved/placeholder, exact count.",
+    "new_claim": "Actual Chan corrected Sep21/24 2025 forum recovered. Half-conditional failure weight is martingale but residual ordinary weight for already touched mono edge doubles, thus use nonuniform property-B input at total4c and ordinary max w; stop at half-weight w/4 rather than w/2. Bad stop W>2c probability <=1/2; previous last threshold w/8 covers all remaining vertices, <=16c/w edges each <=ceil(log2(8/w)) uncolored. Final ordinary weight <=w, total <=4c, so completion via Lu 2008 Theorem1 diverging minimum-size weight bound; 3-chromatic restriction extended by minimal non-2-colorable edge subfamily, recolor one vertex of final removed edge third color. Bound 2^(|X|-K-1). Beck full original unavailable. Actual linked plby proof 8822f7ddef30fadbd92e1c6ab4ed897af356af5e final realBudgetResolution uses corrected DGK property B input rather than uncorrected forum weight. No GCL replay. Original exception7265390261 preserved.",
+    "negative_control": "3025 exact half-weight transitions and residual ratio/doubling; 4160 exact completion count splits. Bounded analytical repair, no independent specialist clearance."
+  },
+  "finite_fixture": {
+    "control_capture": "061cd2632d954dc98235e37122a94964",
+    "receipt_sha256": "6a61301d733db8a95624ffab7f075d4730b277832b9ad98580e7d26840e2b61f",
+    "scope": "3025 exact half-weight transitions and residual ratio/doubling; 4160 exact completion count splits. Bounded analytical repair, no independent specialist clearance."
+  },
+  "source_integrity_exception": {
+    "comment_id": 7265390261,
+    "disposition": "PRESERVED_NOT_CLEARED"
+  }
+}

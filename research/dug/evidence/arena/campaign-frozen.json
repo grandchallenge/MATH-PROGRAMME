@@ -1,0 +1,253 @@
+{
+  "attempts": [],
+  "complete": false,
+  "counts": {
+    "complete": 0,
+    "failed": 0,
+    "ready": 12,
+    "running": 0
+  },
+  "fixtures": [
+    {
+      "epoch": 0,
+      "ordinal": 0,
+      "result": null,
+      "spec": {
+        "actions": 1500,
+        "agents": [
+          "b9e59c44cfadfa0bb766e131fb583c1bc4089adf3fe4dea55aa6926e3d2f2f21",
+          "cd233c02ec84a584f12a52c2a0859dd17301f929ed4d54a43812264918ee54fc"
+        ],
+        "bytes": 2000000,
+        "episodes": 8,
+        "game": "hanabi",
+        "seconds": 20.0,
+        "seed": 991101
+      },
+      "state": "ready"
+    },
+    {
+      "epoch": 0,
+      "ordinal": 1,
+      "result": null,
+      "spec": {
+        "actions": 1500,
+        "agents": [
+          "b9e59c44cfadfa0bb766e131fb583c1bc4089adf3fe4dea55aa6926e3d2f2f21",
+          "50b61e8eb6a3d4f75fe60908b94f039f9ae284dd8688674bc5c795b80f02619e"
+        ],
+        "bytes": 2000000,
+        "episodes": 8,
+        "game": "hanabi",
+        "seconds": 20.0,
+        "seed": 991101
+      },
+      "state": "ready"
+    },
+    {
+      "epoch": 0,
+      "ordinal": 2,
+      "result": null,
+      "spec": {
+        "actions": 1500,
+        "agents": [
+          "cd233c02ec84a584f12a52c2a0859dd17301f929ed4d54a43812264918ee54fc",
+          "b9e59c44cfadfa0bb766e131fb583c1bc4089adf3fe4dea55aa6926e3d2f2f21"
+        ],
+        "bytes": 2000000,
+        "episodes": 8,
+        "game": "hanabi",
+        "seconds": 20.0,
+        "seed": 991101
+      },
+      "state": "ready"
+    },
+    {
+      "epoch": 0,
+      "ordinal": 3,
+      "result": null,
+      "spec": {
+        "actions": 1500,
+        "agents": [
+          "cd233c02ec84a584f12a52c2a0859dd17301f929ed4d54a43812264918ee54fc",
+          "50b61e8eb6a3d4f75fe60908b94f039f9ae284dd8688674bc5c795b80f02619e"
+        ],
+        "bytes": 2000000,
+        "episodes": 8,
+        "game": "hanabi",
+        "seconds": 20.0,
+        "seed": 991101
+      },
+      "state": "ready"
+    },
+    {
+      "epoch": 0,
+      "ordinal": 4,
+      "result": null,
+      "spec": {
+        "actions": 1500,
+        "agents": [
+          "50b61e8eb6a3d4f75fe60908b94f039f9ae284dd8688674bc5c795b80f02619e",
+          "b9e59c44cfadfa0bb766e131fb583c1bc4089adf3fe4dea55aa6926e3d2f2f21"
+        ],
+        "bytes": 2000000,
+        "episodes": 8,
+        "game": "hanabi",
+        "seconds": 20.0,
+        "seed": 991101
+      },
+      "state": "ready"
+    },
+    {
+      "epoch": 0,
+      "ordinal": 5,
+      "result": null,
+      "spec": {
+        "actions": 1500,
+        "agents": [
+          "50b61e8eb6a3d4f75fe60908b94f039f9ae284dd8688674bc5c795b80f02619e",
+          "cd233c02ec84a584f12a52c2a0859dd17301f929ed4d54a43812264918ee54fc"
+        ],
+        "bytes": 2000000,
+        "episodes": 8,
+        "game": "hanabi",
+        "seconds": 20.0,
+        "seed": 991101
+      },
+      "state": "ready"
+    },
+    {
+      "epoch": 0,
+      "ordinal": 6,
+      "result": null,
+      "spec": {
+        "actions": 1500,
+        "agents": [
+          "b9e59c44cfadfa0bb766e131fb583c1bc4089adf3fe4dea55aa6926e3d2f2f21",
+          "cd233c02ec84a584f12a52c2a0859dd17301f929ed4d54a43812264918ee54fc"
+        ],
+        "bytes": 2000000,
+        "episodes": 8,
+        "game": "hanabi",
+        "seconds": 20.0,
+        "seed": 991201
+      },
+      "state": "ready"
+    },
+    {
+      "epoch": 0,
+      "ordinal": 7,
+      "result": null,
+      "spec": {
+        "actions": 1500,
+        "agents": [
+          "b9e59c44cfadfa0bb766e131fb583c1bc4089adf3fe4dea55aa6926e3d2f2f21",
+          "50b61e8eb6a3d4f75fe60908b94f039f9ae284dd8688674bc5c795b80f02619e"
+        ],
+        "bytes": 2000000,
+        "episodes": 8,
+        "game": "hanabi",
+        "seconds": 20.0,
+        "seed": 991201
+      },
+      "state": "ready"
+    },
+    {
+      "epoch": 0,
+      "ordinal": 8,
+      "result": null,
+      "spec": {
+        "actions": 1500,
+        "agents": [
+          "cd233c02ec84a584f12a52c2a0859dd17301f929ed4d54a43812264918ee54fc",
+          "b9e59c44cfadfa0bb766e131fb583c1bc4089adf3fe4dea55aa6926e3d2f2f21"
+        ],
+        "bytes": 2000000,
+        "episodes": 8,
+        "game": "hanabi",
+        "seconds": 20.0,
+        "seed": 991201
+      },
+      "state": "ready"
+    },
+    {
+      "epoch": 0,
+      "ordinal": 9,
+      "result": null,
+      "spec": {
+        "actions": 1500,
+        "agents": [
+          "cd233c02ec84a584f12a52c2a0859dd17301f929ed4d54a43812264918ee54fc",
+          "50b61e8eb6a3d4f75fe60908b94f039f9ae284dd8688674bc5c795b80f02619e"
+        ],
+        "bytes": 2000000,
+        "episodes": 8,
+        "game": "hanabi",
+        "seconds": 20.0,
+        "seed": 991201
+      },
+      "state": "ready"
+    },
+    {
+      "epoch": 0,
+      "ordinal": 10,
+      "result": null,
+      "spec": {
+        "actions": 1500,
+        "agents": [
+          "50b61e8eb6a3d4f75fe60908b94f039f9ae284dd8688674bc5c795b80f02619e",
+          "b9e59c44cfadfa0bb766e131fb583c1bc4089adf3fe4dea55aa6926e3d2f2f21"
+        ],
+        "bytes": 2000000,
+        "episodes": 8,
+        "game": "hanabi",
+        "seconds": 20.0,
+        "seed": 991201
+      },
+      "state": "ready"
+    },
+    {
+      "epoch": 0,
+      "ordinal": 11,
+      "result": null,
+      "spec": {
+        "actions": 1500,
+        "agents": [
+          "50b61e8eb6a3d4f75fe60908b94f039f9ae284dd8688674bc5c795b80f02619e",
+          "cd233c02ec84a584f12a52c2a0859dd17301f929ed4d54a43812264918ee54fc"
+        ],
+        "bytes": 2000000,
+        "episodes": 8,
+        "game": "hanabi",
+        "seconds": 20.0,
+        "seed": 991201
+      },
+      "state": "ready"
+    }
+  ],
+  "id": "b003fc94a4117c4044c0583db8f521376db4ea5ec342f47007343fed04d5b8df",
+  "manifest": {
+    "actions": 1500,
+    "agents": [
+      "b9e59c44cfadfa0bb766e131fb583c1bc4089adf3fe4dea55aa6926e3d2f2f21",
+      "cd233c02ec84a584f12a52c2a0859dd17301f929ed4d54a43812264918ee54fc",
+      "50b61e8eb6a3d4f75fe60908b94f039f9ae284dd8688674bc5c795b80f02619e"
+    ],
+    "bytes": 2000000,
+    "episodes": 8,
+    "game": "hanabi",
+    "identity": {
+      "campaign_sha256": "d7d05772107875c24a4657a62eec8190c43a59acbc9a27a7ffd925221c0776d0",
+      "engine_sha256": "fb5c0e1660330db66530456ef83f99124a861fa080aa5bd8ded85b79ff34afca",
+      "numpy": "1.26.4",
+      "open_spiel": "1.6.5"
+    },
+    "schedule": "ordered-distinct-round-robin-v1",
+    "seconds": 20.0,
+    "seeds": [
+      991101,
+      991201
+    ]
+  },
+  "scores": {}
+}

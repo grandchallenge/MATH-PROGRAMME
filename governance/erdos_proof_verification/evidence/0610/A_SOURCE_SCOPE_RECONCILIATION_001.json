@@ -1,0 +1,123 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0610-A",
+  "problem_id": 610,
+  "parent_cohort_issue": 3218,
+  "source_audit_issue": 1881,
+  "claim_sha": "3ebd15ee87bd0f5a193901efa96d2aab1242c002",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "b29dc4da9eabbc74c5d17c7eca0691dacd5cf563786e8643cbcba57e8dc705b3",
+  "source_audit_issue_live_state": "CLOSED",
+  "historical_catalogue_status": "proved",
+  "historical_catalogue_pin": "teorth/erdosproblems@536408716724a2402bdfa7c1d764bf83d64a8c89:data/problems.yaml",
+  "historical_catalogue_blob": "4e60263a80af6207aca494d2e1388e44fa372889",
+  "prior_source_returns_reused": [
+    {
+      "id": 6303204012,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1881#issuecomment-6303204012",
+      "sha256": "cf12e58d69f3be4d369043402788b3cb4129f4edf9c0e36f662e390daf5151ec"
+    },
+    {
+      "id": 6316805743,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1881#issuecomment-6316805743",
+      "sha256": "a61438bf717966fe377452263ffc37d9d61eb2b19950be84e809cbf5e9cc1b5d"
+    },
+    {
+      "id": 8177348596,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1881#issuecomment-8177348596",
+      "sha256": "1468135b386208fe9d4a85156cf8fc488da6f9d231cc875b42b052c8ad13bccf"
+    },
+    {
+      "id": 8236348364,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1881#issuecomment-8236348364",
+      "sha256": "3c090aa60218f5e00043da090f6f34f3d8d81d937d8fc9e55469542712f444ce"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "stage": "d01f36b74d2fb5f7e5b6b3791965189da0be24dd",
+    "n": 610,
+    "blob": "0c480ceb261af96d3e1a6e5e900ed0c8c5494024",
+    "norm": "5ebd88b916c6ebd48798f6db42e3992a6b2cf4dbf3d68ee0e1779022b65522b8",
+    "maths": 14,
+    "path": "governance/erdos_compendium/editorial/0610.md",
+    "proposed_disposition": "SOURCE-BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW",
+    "not_published": true
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY role-scoped statement and reconstruction-domain check; not independent human/theorem review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "theorem_refuted": false,
+    "algorithm_nontermination_proved": false
+  },
+  "next_action": "Protected Phase A source-scope review. Separate scoped explanatory editorial judgment; preserve B/C/D, source locks, claim/cert status and other integrity holds. No duplicate proving.",
+  "literature_status_current": "SOURCE_CONFLICT__CATALOGUE_PROVED_LEAN__JMRS21_RECONSTRUCTION_LOG_GAP_REPRODUCED__THEOREM_NOT_REFUTED",
+  "source_files": {
+    "current_catalogue": {
+      "file": "0610-site.html",
+      "sha256": "70253b254d453bdd47017b8a3c30392216192bf93b18e2fc895d6d4cf872430e",
+      "bytes": 30722
+    },
+    "forum": {
+      "file": "0610-forum.html",
+      "sha256": "15694094869bfcd2031be94f22f24ecff7225540f6b61fea3198d2d9b2ccf2d5",
+      "bytes": 49190
+    },
+    "catalogue_yaml": {
+      "file": "0610-catalogue.yaml",
+      "sha256": "b51d86745cb55d7dd9fa22f088d6c66d66a4973e3be19b7da9efca23bc25fcd5",
+      "bytes": 587772
+    },
+    "JMRS_v2": {
+      "file": "0610-JMRS.pdf",
+      "sha256": "4f9103eb8b26e08acd2ae7c3d8e0e147544665f11857b7831a89e31bc31b48f5",
+      "bytes": 137264
+    },
+    "Molloy_v2": {
+      "file": "0610-Molloy.pdf",
+      "sha256": "f5f612dd7e4d01b54bb5b48d91f60c1f26774712bc02b5dc6850128510afc0dc",
+      "bytes": 254788
+    },
+    "external_Lean": {
+      "file": "0610-external.lean",
+      "sha256": "d0376dd9ad03eab47cdff72eb3c75e60ee00b4325ab29c328a0bc37238b99777",
+      "bytes": 16439
+    },
+    "gap_source_card": {
+      "file": "0610-gap-card.html",
+      "sha256": "3ae8f23b091500a09554b05f39c00112b639dfdf0e308d31b0d53b9f563a51b2",
+      "bytes": 751516
+    },
+    "finite_fixture": {
+      "file": "0610-melnyk-fixture.py",
+      "sha256": "02f1a58410dedae70565944491fb9b329ef08d3d8ff19058caea311bce4bfa9a",
+      "bytes": 2267
+    }
+  },
+  "source_lock": {
+    "original": "EGT92 pp279\u2013285 prior source/design record; current catalogue derives upper bound through JMRS21; no new visual original page-lock claim.",
+    "JMRS": "arXiv:2006.11353v2 Theorem1, Cor2, Lemmas7\u20138 pp2,6\u20137. No newer arXiv version found.",
+    "Molloy": "arXiv:1701.09133v2 Lemma8 and preceding log definition",
+    "catalogue": "teorth/erdosproblems@b3337ebac10945fd38acbd00db8a40ec67a26244:data/problems.yaml entry610 proved (Lean), formalized no; current FC384a0d0e... exact file absent (404).",
+    "external_Lean": "https://www.ulam.ai/research/erdos610.lean actual jmrs_theorem and kim_theorem two proof placeholders; no replay",
+    "gap": "https://erdosproblems.ai/wiki/problems/extremal_graph_theory/E0610 public source analysis attributing explicit run to Ivan Melnyk unpublished note; forum original linked transcript unavailable; reproduced finite example not novel"
+  },
+  "semantic_comparison": {
+    "original": "Clique transversal meets all inclusion-maximal cliques of size >=2; original improvement n\u2212\u03c9(n)\u221an and stronger n\u2212c\u221a(n log n).",
+    "current": "Catalogue positive Lean label and exact external transfer, but jmrs_theorem and kim_theorem are sorry. Current FC610 absent.",
+    "new_claim": "Published JMRS Theorem1 maximum-degree bound and Cor2 order bound; exact Molloy log before recoloring must index erased assignment from current lists, adapted clique coloring can violate membership even though lists remain unchanged. Public Melnyk explicit run independently checked. Not theorem falsification.",
+    "negative_control": "Delta100 eps.1 q23 independent X23/U77, complete cross edges, b all, v U-only. Root Z_b all blank. Two distinct assigned U full palettes, same X, next B_v; every current L^v_u singleton Blank, erased U nonblank; current unique assignment lacks either flaw, next coloring identical. This checks missing log domain and no inference theorem false or nontermination. Source transfer tau<=n\u2212ceil(n/chi_c) remains valid."
+  },
+  "finite_replay": {
+    "script_sha256": "02f1a58410dedae70565944491fb9b329ef08d3d8ff19058caea311bce4bfa9a",
+    "control_capture": "88d46ff233e643eda483ae8035ae77e0",
+    "receipt_sha256": "67428b46487e8af80666e56af35e0e56e0d21d0b461ec21a283f25bb522f4698",
+    "scope": "published source card fixture replay, not new proof"
+  }
+}

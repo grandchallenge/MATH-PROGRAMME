@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/identifiability_preflight.schema.json",
+  "schema_version": "1.0.0",
+  "record_type": "GCL_IDENTIFIABILITY_PREFLIGHT",
+  "identifier": "GCL-BASIS-M0-ID-001",
+  "work_package": "GCL-BASIS-M0-A",
+  "status": "COMPLETE",
+  "standard": "GCL-ID-00",
+  "standard_version": "0.1.0",
+  "programme_adoption": "governance/GCL-ID-00-ADOPTION.json",
+  "level": "ID-PREFLIGHT-LITE",
+  "recovery_target": {"description":"Smallest subset of observed position permutations spanning the observed closure at each depth budget.","representative_level_claim":false},
+  "observation_contract": {
+    "solver_observations":["Unordered set of reachable outputs on a tuple of distinct labels."],
+    "side_information":["Operations permute positions. Any observed map is eligible at unit cost."],
+    "training_or_fixture_information_not_available_to_solver":["Generating moves, original costs and trajectories, evaluation labels."]
+  },
+  "observational_equivalence": {"known_transformations":["Rename or reorder generators, add redundant compositions, substitute any generating set with the same closure."],"status":"NONTRIVIAL_EQUIVALENCE_FOUND"},
+  "recoverable_object": {"strongest_justified_object":"Finite closure and family of minimum admissible dictionaries for a fixed budget.","classification":"QUOTIENT_IDENTIFIABLE_ONLY"},
+  "symmetry_breaking": {"extra_information_or_normalization_for_stronger_recovery":["Observe all labelled single-step interventions and costs to distinguish primitives from composites."]},
+  "solver_gate": {"target_after_preflight":"Enumerate all minimizers without choosing an original history.","full_representative_recovery_claim_permitted":false,"reason":"Closure erases factorization."},
+  "failure_classification":["STRUCTURAL_NON_IDENTIFIABILITY"],
+  "evidence_refs":["docs/research/gcl_basis.md"],
+  "unresolved_assumptions":["Transfer beyond positional relabelling remains open."],
+  "claim_boundaries":{"mathematical_certification":false,"scientific_claim_promotion":false,"publication":false,"production_activation":false,"commercial_claim":false}
+}

@@ -1,0 +1,96 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0004-A",
+  "claim_sha": "30d039880b730643660727c15fc0f3591189973f",
+  "claim_actor": "fyremael",
+  "source_issue": 1273,
+  "source_issue_body_sha256": "fdb7cba209436603d4ac4278e8efa21f6b0bf9a980d72b6439907e2ea5ea9937",
+  "source_issue_live_state": "CLOSED",
+  "prior_authenticated_returns": [
+    {
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1273#issuecomment-6094193171",
+      "sha256": "3046c477d97298d361bfe1b8adf2a93a91f28353cc3b1c247fc2916fba871f00"
+    },
+    {
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1273#issuecomment-6249308883",
+      "sha256": "eea1e3380e6862008605482e698f8f9a1181c2972bcf51c9732a3cd4a4c37624"
+    },
+    {
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2504#issuecomment-6103675235",
+      "sha256": "b1a7bc2867fffb6ecabdb73250910825be220d0ccc6414cd0132f8fbca23ac06"
+    }
+  ],
+  "existing_critical_review_issue": 2504,
+  "prior_review_disposition": "REVISE",
+  "provider_lock": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "85f863718beeec7b58a3a1926ee92e3472bc2020",
+    "path": "FormalConjectures/ErdosProblems/4.lean",
+    "blob": "69adc359624c27cc4273e7bc704e71095953e518",
+    "sha256": "1b8063f517467f332ba8685dee7278a7f44542f4861f8bba0d21c92127528eca"
+  },
+  "provider_observed": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit": "04b019a1a11dc6009ab6700eb41f5834be40fc3c",
+    "path": "FormalConjectures/ErdosProblems/4.lean",
+    "blob": "c45738c88282b648909c1cf60874be94ce0fc7db",
+    "sha256": "e0cfdbfee8c0e4d893253d6541642e38e88cff1ec2098798b444b69cd63128be"
+  },
+  "provider_definition_unchanged": true,
+  "both_source_files_have_proof_placeholders": true,
+  "catalogue_observation": {
+    "revision": "dcb11dab7ef8f64278dd11980b3c5cbc6bea4013",
+    "sha256": "150f3a0b5f5e9c72bc29b38315a7c168d1cd240384d32696066a31b6d6487b21",
+    "row": {
+      "number": "4",
+      "prize": "$10000",
+      "informal_status": {
+        "state": "proved",
+        "last_update": "2025-08-31"
+      },
+      "formal_status": {
+        "state": "unformalized"
+      },
+      "status": {
+        "state": "proved",
+        "last_update": "2025-08-31"
+      },
+      "tags": [
+        "number theory",
+        "primes"
+      ],
+      "oeis": [
+        "A002386"
+      ],
+      "formalized": {
+        "state": "yes",
+        "last_update": "2025-08-31"
+      },
+      "forum": {
+        "posts": 6,
+        "proof_claims": 4,
+        "proof_claim_posts": 34
+      }
+    }
+  },
+  "primary_theorem_observations": [
+    {
+      "url": "https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p03-p.pdf",
+      "page": 915,
+      "theorem": 1,
+      "scope": "prime-size Rankin-scale limsup infinity; printed abstract differs, use theorem"
+    },
+    {
+      "url": "https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p04-p.pdf",
+      "page": 936,
+      "theorem": 1,
+      "scope": "for every positive R and all sufficiently large X, composite run at least R L(X)"
+    }
+  ],
+  "source_semantic_math_bridge": "ORDINARY_CONDITIONAL_INDEX_TRANSFER_RECONSTRUCTED__LEAN_NOT_REPLAYED",
+  "bounded_next": "ERDOS-4-N1-INDEX-NORMALIZATION via existing #2504, formalize tail monotonicity and indexed prime transfer with exact source limsup hypothesis; do not duplicate original solved problem",
+  "full_sieve_formalized": false,
+  "mathcert_certified": false,
+  "independent_review_attested": false,
+  "source_lock_replaced": false
+}

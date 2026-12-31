@@ -1,0 +1,2091 @@
+[
+  {
+    "event": "agent_registered",
+    "match_id": null,
+    "payload": {
+      "sha256": "2a70dbed71fe99e846e2116412fc1f043f3f3d6e5075a1db423f079f74d6c414"
+    },
+    "seq": 1
+  },
+  {
+    "event": "agent_registered",
+    "match_id": null,
+    "payload": {
+      "sha256": "92ba956bfb3ae83eb0e24edfb7b0e8be40f18515a4a2277299187fc80c262bba"
+    },
+    "seq": 2
+  },
+  {
+    "event": "agent_registered",
+    "match_id": null,
+    "payload": {
+      "sha256": "077debf9afb9a8b0c56abc70a70c9866dedabed74fc9c16149c9e88f20d69660"
+    },
+    "seq": 3
+  },
+  {
+    "event": "agent_registered",
+    "match_id": null,
+    "payload": {
+      "sha256": "f182a52829d2c2377955296eafa2114bdd45ee1b60bd7cd5c8d9de1673da9189"
+    },
+    "seq": 4
+  },
+  {
+    "event": "agent_registered",
+    "match_id": null,
+    "payload": {
+      "sha256": "cf6b1d49b3c763a343f67744281e4ca1055f27178fa430344cbbf0a454b603c6"
+    },
+    "seq": 5
+  },
+  {
+    "event": "campaign_frozen",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "fixtures": 30,
+      "manifest": {
+        "agents": {
+          "bound": "077debf9afb9a8b0c56abc70a70c9866dedabed74fc9c16149c9e88f20d69660",
+          "central": "cf6b1d49b3c763a343f67744281e4ca1055f27178fa430344cbbf0a454b603c6",
+          "dug": "f182a52829d2c2377955296eafa2114bdd45ee1b60bd7cd5c8d9de1673da9189",
+          "graph": "92ba956bfb3ae83eb0e24edfb7b0e8be40f18515a4a2277299187fc80c262bba",
+          "serial": "2a70dbed71fe99e846e2116412fc1f043f3f3d6e5075a1db423f079f74d6c414"
+        },
+        "cases": {
+          "118_ieee": "b1af0833849040c04babc3700631cff0d9afa66b79c5d3e13ae79bdf516cec78",
+          "300_ieee": "7ecf056d5942135765200ad7ae8791c28f0d35fb1dc888ba2c32dfc950f3c2f5"
+        },
+        "identity": {
+          "campaign_sha256": "d7d05772107875c24a4657a62eec8190c43a59acbc9a27a7ffd925221c0776d0",
+          "composition_sha256": "13b4db0b3d282fa83aa3a9e63ca551e18b5436ef0e8fb00b0869730af132c37a",
+          "engine_sha256": "fb5c0e1660330db66530456ef83f99124a861fa080aa5bd8ded85b79ff34afca",
+          "numpy": "1.26.4",
+          "open_spiel": "1.6.5",
+          "runner_sha256": "5c92698e4a6e1785a4a4d816e3076f9c6576050efa0a443dc2365c72fb28cc51"
+        },
+        "kind": "composition-v1",
+        "pipe_budget": 5000000,
+        "rounds": 16,
+        "seconds": 20,
+        "seeds": [
+          1001,
+          1002,
+          1003
+        ],
+        "width": 8
+      }
+    },
+    "seq": 6
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 0
+    },
+    "seq": 7
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 0,
+      "result": {
+        "case": "118_ieee",
+        "counts": {
+          "actions": 54,
+          "commits": 54,
+          "exact_checks": 54,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 0,
+          "nonzero_triples": 17,
+          "overflow": 11,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 70
+        },
+        "edges": 179,
+        "elapsed_seconds": 0.25162800401449203,
+        "factors": 290,
+        "final": 27.980520418221417,
+        "gain": 0.17977579893945658,
+        "initial": 34.11325876759406,
+        "nodes": 118,
+        "pending_end": 4,
+        "seed": 1001,
+        "trajectory": [
+          33.64804598297238,
+          32.666481470763244,
+          32.666481470763244,
+          31.97680767341563,
+          31.741790430560442,
+          30.53429095098581,
+          30.123746444692515,
+          30.059244823925514,
+          29.937533005714684,
+          29.729239160394982,
+          29.50347336567688,
+          29.12304326099858,
+          28.913381685923106,
+          28.78483378488404,
+          27.987683620055044,
+          27.980520418221417
+        ],
+        "wire": {
+          "bytes_in": 24821,
+          "bytes_out": 1991,
+          "calls": 71
+        }
+      }
+    },
+    "seq": 8
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 1
+    },
+    "seq": 9
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 1,
+      "result": {
+        "case": "118_ieee",
+        "counts": {
+          "actions": 40,
+          "commits": 15,
+          "exact_checks": 15,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 14,
+          "nonzero_triples": 8,
+          "overflow": 11,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 179,
+        "elapsed_seconds": 0.08189190100529231,
+        "factors": 290,
+        "final": 28.242441176873367,
+        "gain": 0.17209782362679715,
+        "initial": 34.11325876759406,
+        "nodes": 118,
+        "pending_end": 4,
+        "seed": 1001,
+        "trajectory": [
+          33.64804598297238,
+          32.66713472830227,
+          32.66713472830227,
+          31.97650182551827,
+          31.742355151324986,
+          30.67714190650603,
+          30.470124468768613,
+          30.297977808063607,
+          30.21346816283843,
+          29.98437365214838,
+          29.702369255576112,
+          29.319135113883775,
+          29.155948018783242,
+          29.028489185030068,
+          28.24755382299644,
+          28.242441176873367
+        ],
+        "wire": {
+          "bytes_in": 7343,
+          "bytes_out": 494,
+          "calls": 17
+        }
+      }
+    },
+    "seq": 10
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 2
+    },
+    "seq": 11
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 2,
+      "result": {
+        "case": "118_ieee",
+        "counts": {
+          "actions": 49,
+          "commits": 15,
+          "exact_checks": 15,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 15,
+          "nonzero_triples": 8,
+          "overflow": 11,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 179,
+        "elapsed_seconds": 0.0741958009894006,
+        "factors": 290,
+        "final": 27.96766718494652,
+        "gain": 0.1801525801013638,
+        "initial": 34.11325876759406,
+        "nodes": 118,
+        "pending_end": 4,
+        "seed": 1001,
+        "trajectory": [
+          33.64804598297238,
+          32.66713472830227,
+          32.66713472830227,
+          31.97650182551827,
+          31.742355151324986,
+          30.53485567175035,
+          30.12496935811259,
+          30.06567597316383,
+          29.950499733011164,
+          29.743855032388094,
+          29.507345195928796,
+          29.12694588064541,
+          28.91167228872556,
+          28.783128458242224,
+          27.974459043264247,
+          27.96766718494652
+        ],
+        "wire": {
+          "bytes_in": 7281,
+          "bytes_out": 497,
+          "calls": 17
+        }
+      }
+    },
+    "seq": 12
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 3
+    },
+    "seq": 13
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 3,
+      "result": {
+        "case": "118_ieee",
+        "counts": {
+          "actions": 54,
+          "commits": 15,
+          "exact_checks": 15,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 15,
+          "nonzero_triples": 8,
+          "overflow": 11,
+          "pair_queries": 15,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 179,
+        "elapsed_seconds": 0.08124490099726245,
+        "factors": 290,
+        "final": 27.980520418221417,
+        "gain": 0.17977579893945658,
+        "initial": 34.11325876759406,
+        "nodes": 118,
+        "pending_end": 4,
+        "seed": 1001,
+        "trajectory": [
+          33.64804598297238,
+          32.666481470763244,
+          32.666481470763244,
+          31.97680767341563,
+          31.741790430560442,
+          30.53429095098581,
+          30.123746444692515,
+          30.059244823925514,
+          29.937533005714684,
+          29.729239160394982,
+          29.50347336567688,
+          29.12304326099858,
+          28.913381685923106,
+          28.78483378488404,
+          27.987683620055044,
+          27.980520418221417
+        ],
+        "wire": {
+          "bytes_in": 9678,
+          "bytes_out": 767,
+          "calls": 32
+        }
+      }
+    },
+    "seq": 14
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 4
+    },
+    "seq": 15
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 4,
+      "result": {
+        "case": "118_ieee",
+        "counts": {
+          "actions": 54,
+          "commits": 15,
+          "exact_checks": 15,
+          "full_queries": 15,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 15,
+          "nonzero_triples": 8,
+          "overflow": 11,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 179,
+        "elapsed_seconds": 0.07742890098597854,
+        "factors": 290,
+        "final": 27.980520418221417,
+        "gain": 0.17977579893945658,
+        "initial": 34.11325876759406,
+        "nodes": 118,
+        "pending_end": 4,
+        "seed": 1001,
+        "trajectory": [
+          33.64804598297238,
+          32.666481470763244,
+          32.666481470763244,
+          31.97680767341563,
+          31.741790430560442,
+          30.53429095098581,
+          30.123746444692515,
+          30.059244823925514,
+          29.937533005714684,
+          29.729239160394982,
+          29.50347336567688,
+          29.12304326099858,
+          28.913381685923106,
+          28.78483378488404,
+          27.987683620055044,
+          27.980520418221417
+        ],
+        "wire": {
+          "bytes_in": 10101,
+          "bytes_out": 767,
+          "calls": 32
+        }
+      }
+    },
+    "seq": 16
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 5
+    },
+    "seq": 17
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 5,
+      "result": {
+        "case": "300_ieee",
+        "counts": {
+          "actions": 43,
+          "commits": 43,
+          "exact_checks": 43,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 0,
+          "nonzero_triples": 9,
+          "overflow": 16,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 58
+        },
+        "edges": 409,
+        "elapsed_seconds": 0.24168170400662348,
+        "factors": 640,
+        "final": 69.05235232256405,
+        "gain": 0.060099494569570686,
+        "initial": 73.46772549179701,
+        "nodes": 300,
+        "pending_end": 3,
+        "seed": 1001,
+        "trajectory": [
+          72.37357316478042,
+          72.23553930293784,
+          72.19059977280958,
+          71.86280270322634,
+          71.51720972443344,
+          71.51515119390393,
+          71.51515119390393,
+          71.5012451357181,
+          71.14789954807422,
+          71.11941226614928,
+          70.27204733710734,
+          70.19069436921254,
+          70.13467247627638,
+          69.80897243170779,
+          69.27219206244753,
+          69.05235232256405
+        ],
+        "wire": {
+          "bytes_in": 20561,
+          "bytes_out": 1653,
+          "calls": 59
+        }
+      }
+    },
+    "seq": 18
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 6
+    },
+    "seq": 19
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 6,
+      "result": {
+        "case": "300_ieee",
+        "counts": {
+          "actions": 32,
+          "commits": 15,
+          "exact_checks": 15,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 12,
+          "nonzero_triples": 5,
+          "overflow": 16,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 409,
+        "elapsed_seconds": 0.11405660200398415,
+        "factors": 640,
+        "final": 69.91537348934895,
+        "gain": 0.04835255179969735,
+        "initial": 73.46772549179701,
+        "nodes": 300,
+        "pending_end": 3,
+        "seed": 1001,
+        "trajectory": [
+          72.77466705903106,
+          72.71690600685203,
+          72.67196647672378,
+          72.34416940714051,
+          71.99857642834763,
+          71.99651789781811,
+          71.99651789781811,
+          71.98261183963228,
+          71.36429540102621,
+          71.3539293185597,
+          70.50656438951776,
+          70.42521142162296,
+          70.3691895286868,
+          70.11348696806198,
+          69.91539936715792,
+          69.91537348934895
+        ],
+        "wire": {
+          "bytes_in": 6889,
+          "bytes_out": 491,
+          "calls": 17
+        }
+      }
+    },
+    "seq": 20
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 7
+    },
+    "seq": 21
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 7,
+      "result": {
+        "case": "300_ieee",
+        "counts": {
+          "actions": 38,
+          "commits": 15,
+          "exact_checks": 15,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 14,
+          "nonzero_triples": 5,
+          "overflow": 16,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 409,
+        "elapsed_seconds": 0.1217381049937103,
+        "factors": 640,
+        "final": 68.09122874225847,
+        "gain": 0.07318175040193473,
+        "initial": 73.46772549179701,
+        "nodes": 300,
+        "pending_end": 3,
+        "seed": 1001,
+        "trajectory": [
+          72.37357316478042,
+          72.23553930293784,
+          72.19059977280958,
+          71.86280270322634,
+          71.51720972443344,
+          71.51515119390393,
+          71.51515119390393,
+          71.5012451357181,
+          71.26584872012427,
+          71.25548263765776,
+          70.40811770861582,
+          69.15579800105643,
+          69.09977610812025,
+          68.84407354749543,
+          68.30729317823517,
+          68.09122874225847
+        ],
+        "wire": {
+          "bytes_in": 6894,
+          "bytes_out": 490,
+          "calls": 17
+        }
+      }
+    },
+    "seq": 22
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 8
+    },
+    "seq": 23
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 8,
+      "result": {
+        "case": "300_ieee",
+        "counts": {
+          "actions": 45,
+          "commits": 15,
+          "exact_checks": 15,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 14,
+          "nonzero_triples": 5,
+          "overflow": 16,
+          "pair_queries": 15,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 409,
+        "elapsed_seconds": 0.12766260499483906,
+        "factors": 640,
+        "final": 67.88138558289944,
+        "gain": 0.0760380135835471,
+        "initial": 73.46772549179701,
+        "nodes": 300,
+        "pending_end": 3,
+        "seed": 1001,
+        "trajectory": [
+          72.37357316478042,
+          72.23553930293784,
+          72.19059977280958,
+          71.86280270322634,
+          71.51720972443344,
+          71.51515119390393,
+          71.51515119390393,
+          71.5012451357181,
+          71.14789954807422,
+          71.11941226614928,
+          70.27204733710734,
+          69.01972762954796,
+          68.96370573661177,
+          68.6380056920432,
+          68.10122532278294,
+          67.88138558289944
+        ],
+        "wire": {
+          "bytes_in": 8928,
+          "bytes_out": 763,
+          "calls": 32
+        }
+      }
+    },
+    "seq": 24
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 9
+    },
+    "seq": 25
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 9,
+      "result": {
+        "case": "300_ieee",
+        "counts": {
+          "actions": 45,
+          "commits": 15,
+          "exact_checks": 15,
+          "full_queries": 15,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 14,
+          "nonzero_triples": 5,
+          "overflow": 16,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 409,
+        "elapsed_seconds": 0.11933890500222333,
+        "factors": 640,
+        "final": 67.88138558289944,
+        "gain": 0.0760380135835471,
+        "initial": 73.46772549179701,
+        "nodes": 300,
+        "pending_end": 3,
+        "seed": 1001,
+        "trajectory": [
+          72.37357316478042,
+          72.23553930293784,
+          72.19059977280958,
+          71.86280270322634,
+          71.51720972443344,
+          71.51515119390393,
+          71.51515119390393,
+          71.5012451357181,
+          71.14789954807422,
+          71.11941226614928,
+          70.27204733710734,
+          69.01972762954796,
+          68.96370573661177,
+          68.6380056920432,
+          68.10122532278294,
+          67.88138558289944
+        ],
+        "wire": {
+          "bytes_in": 9255,
+          "bytes_out": 763,
+          "calls": 32
+        }
+      }
+    },
+    "seq": 26
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 10
+    },
+    "seq": 27
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 10,
+      "result": {
+        "case": "118_ieee",
+        "counts": {
+          "actions": 47,
+          "commits": 47,
+          "exact_checks": 47,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 0,
+          "nonzero_triples": 29,
+          "overflow": 11,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 63
+        },
+        "edges": 179,
+        "elapsed_seconds": 0.15066150098573416,
+        "factors": 290,
+        "final": 29.647088148754797,
+        "gain": 0.12069137469914339,
+        "initial": 33.71636225973674,
+        "nodes": 118,
+        "pending_end": 4,
+        "seed": 1002,
+        "trajectory": [
+          33.71636225973674,
+          33.71437641205716,
+          33.39358591023716,
+          32.96859511539142,
+          32.80196517416685,
+          32.74000980717595,
+          32.52593381646476,
+          32.51503813771694,
+          32.14348598843966,
+          32.136851521388465,
+          31.02157757713926,
+          30.77958169272769,
+          30.534538957548875,
+          30.254731027790505,
+          30.108108952463922,
+          29.647088148754797
+        ],
+        "wire": {
+          "bytes_in": 24234,
+          "bytes_out": 1792,
+          "calls": 64
+        }
+      }
+    },
+    "seq": 28
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 11
+    },
+    "seq": 29
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 11,
+      "result": {
+        "case": "118_ieee",
+        "counts": {
+          "actions": 37,
+          "commits": 15,
+          "exact_checks": 15,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 10,
+          "nonzero_triples": 13,
+          "overflow": 11,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 179,
+        "elapsed_seconds": 0.09517230000346899,
+        "factors": 290,
+        "final": 29.892041861892224,
+        "gain": 0.1134262459390949,
+        "initial": 33.71636225973674,
+        "nodes": 118,
+        "pending_end": 4,
+        "seed": 1002,
+        "trajectory": [
+          33.71636225973674,
+          33.71437641205716,
+          33.43878393398201,
+          33.122970903907614,
+          33.02819107835685,
+          32.99245602777178,
+          32.779267469165866,
+          32.67108786743391,
+          32.30130836349855,
+          32.29180679264361,
+          31.170452439878595,
+          31.15637956036482,
+          30.833113820147616,
+          30.546984282055377,
+          30.4003622067288,
+          29.892041861892224
+        ],
+        "wire": {
+          "bytes_in": 7677,
+          "bytes_out": 492,
+          "calls": 17
+        }
+      }
+    },
+    "seq": 30
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 12
+    },
+    "seq": 31
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 12,
+      "result": {
+        "case": "118_ieee",
+        "counts": {
+          "actions": 41,
+          "commits": 15,
+          "exact_checks": 15,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 11,
+          "nonzero_triples": 13,
+          "overflow": 11,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 179,
+        "elapsed_seconds": 0.0798297009896487,
+        "factors": 290,
+        "final": 29.87168680471052,
+        "gain": 0.11402996045090659,
+        "initial": 33.71636225973674,
+        "nodes": 118,
+        "pending_end": 4,
+        "seed": 1002,
+        "trajectory": [
+          33.71636225973674,
+          33.71437641205716,
+          33.43878393398201,
+          33.013793139136276,
+          32.91901331358551,
+          32.88253376895824,
+          32.66879653130848,
+          32.657381995979435,
+          32.287267958183065,
+          32.27776638732813,
+          31.15641203456311,
+          31.142339155049328,
+          30.819073414832133,
+          30.526007965809626,
+          30.379385890483043,
+          29.87168680471052
+        ],
+        "wire": {
+          "bytes_in": 7677,
+          "bytes_out": 492,
+          "calls": 17
+        }
+      }
+    },
+    "seq": 32
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 13
+    },
+    "seq": 33
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 13,
+      "result": {
+        "case": "118_ieee",
+        "counts": {
+          "actions": 47,
+          "commits": 15,
+          "exact_checks": 15,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 12,
+          "nonzero_triples": 13,
+          "overflow": 11,
+          "pair_queries": 14,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 179,
+        "elapsed_seconds": 0.08061910100514069,
+        "factors": 290,
+        "final": 29.647088148754797,
+        "gain": 0.12069137469914339,
+        "initial": 33.71636225973674,
+        "nodes": 118,
+        "pending_end": 4,
+        "seed": 1002,
+        "trajectory": [
+          33.71636225973674,
+          33.71437641205716,
+          33.39358591023716,
+          32.96859511539142,
+          32.80196517416685,
+          32.74000980717595,
+          32.52593381646476,
+          32.51503813771694,
+          32.14348598843966,
+          32.136851521388465,
+          31.02157757713926,
+          30.77958169272769,
+          30.534538957548875,
+          30.254731027790505,
+          30.108108952463922,
+          29.647088148754797
+        ],
+        "wire": {
+          "bytes_in": 10277,
+          "bytes_out": 744,
+          "calls": 31
+        }
+      }
+    },
+    "seq": 34
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 14
+    },
+    "seq": 35
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 14,
+      "result": {
+        "case": "118_ieee",
+        "counts": {
+          "actions": 47,
+          "commits": 15,
+          "exact_checks": 15,
+          "full_queries": 14,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 12,
+          "nonzero_triples": 13,
+          "overflow": 11,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 179,
+        "elapsed_seconds": 0.08258100098464638,
+        "factors": 290,
+        "final": 29.647088148754797,
+        "gain": 0.12069137469914339,
+        "initial": 33.71636225973674,
+        "nodes": 118,
+        "pending_end": 4,
+        "seed": 1002,
+        "trajectory": [
+          33.71636225973674,
+          33.71437641205716,
+          33.39358591023716,
+          32.96859511539142,
+          32.80196517416685,
+          32.74000980717595,
+          32.52593381646476,
+          32.51503813771694,
+          32.14348598843966,
+          32.136851521388465,
+          31.02157757713926,
+          30.77958169272769,
+          30.534538957548875,
+          30.254731027790505,
+          30.108108952463922,
+          29.647088148754797
+        ],
+        "wire": {
+          "bytes_in": 10837,
+          "bytes_out": 744,
+          "calls": 31
+        }
+      }
+    },
+    "seq": 36
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 15
+    },
+    "seq": 37
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 15,
+      "result": {
+        "case": "300_ieee",
+        "counts": {
+          "actions": 51,
+          "commits": 51,
+          "exact_checks": 51,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 0,
+          "nonzero_triples": 12,
+          "overflow": 8,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 67
+        },
+        "edges": 409,
+        "elapsed_seconds": 0.3101168029825203,
+        "factors": 640,
+        "final": 71.49493831793384,
+        "gain": 0.09902329133597766,
+        "initial": 79.3527042712872,
+        "nodes": 300,
+        "pending_end": 7,
+        "seed": 1002,
+        "trajectory": [
+          79.17788636246168,
+          79.08080546602179,
+          79.02282143123259,
+          77.71795164073555,
+          77.65540117879141,
+          76.52808078607751,
+          76.52808078607751,
+          75.58489222723045,
+          75.44484203277048,
+          74.5355059146513,
+          72.64909467571528,
+          72.05292346445569,
+          71.76346476077829,
+          71.71881506241036,
+          71.66310629981997,
+          71.49493831793384
+        ],
+        "wire": {
+          "bytes_in": 22427,
+          "bytes_out": 1911,
+          "calls": 68
+        }
+      }
+    },
+    "seq": 38
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 16
+    },
+    "seq": 39
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 16,
+      "result": {
+        "case": "300_ieee",
+        "counts": {
+          "actions": 45,
+          "commits": 15,
+          "exact_checks": 15,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 14,
+          "nonzero_triples": 7,
+          "overflow": 8,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 409,
+        "elapsed_seconds": 0.12876530099310912,
+        "factors": 640,
+        "final": 71.25086611124044,
+        "gain": 0.1020990807364117,
+        "initial": 79.3527042712872,
+        "nodes": 300,
+        "pending_end": 7,
+        "seed": 1002,
+        "trajectory": [
+          79.17788636246168,
+          79.13311378419957,
+          79.07512974941037,
+          76.93971269598782,
+          76.87716223404371,
+          75.9776444630755,
+          75.9776444630755,
+          75.09938330123319,
+          74.95933310677322,
+          74.13029791600208,
+          72.33256563831878,
+          71.7363944270592,
+          71.52582531411079,
+          71.48117561574284,
+          71.42643605556607,
+          71.25086611124044
+        ],
+        "wire": {
+          "bytes_in": 6881,
+          "bytes_out": 498,
+          "calls": 17
+        }
+      }
+    },
+    "seq": 40
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 17
+    },
+    "seq": 41
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 17,
+      "result": {
+        "case": "300_ieee",
+        "counts": {
+          "actions": 49,
+          "commits": 15,
+          "exact_checks": 15,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 15,
+          "nonzero_triples": 7,
+          "overflow": 8,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 409,
+        "elapsed_seconds": 0.11544580099871382,
+        "factors": 640,
+        "final": 71.56152672767494,
+        "gain": 0.09818414652859402,
+        "initial": 79.3527042712872,
+        "nodes": 300,
+        "pending_end": 7,
+        "seed": 1002,
+        "trajectory": [
+          79.17788636246168,
+          79.11541640559138,
+          79.05743237080216,
+          77.75256258030512,
+          77.69001211836101,
+          76.56269172564708,
+          76.56269172564708,
+          75.6398362275769,
+          75.49978603311692,
+          74.60209072328635,
+          72.71356575159943,
+          72.11739454033984,
+          71.82809526791434,
+          71.78344556954639,
+          71.73049138939818,
+          71.56152672767494
+        ],
+        "wire": {
+          "bytes_in": 6896,
+          "bytes_out": 499,
+          "calls": 17
+        }
+      }
+    },
+    "seq": 42
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 18
+    },
+    "seq": 43
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 18,
+      "result": {
+        "case": "300_ieee",
+        "counts": {
+          "actions": 51,
+          "commits": 15,
+          "exact_checks": 15,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 15,
+          "nonzero_triples": 7,
+          "overflow": 8,
+          "pair_queries": 15,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 409,
+        "elapsed_seconds": 0.1154581010050606,
+        "factors": 640,
+        "final": 71.49493831793384,
+        "gain": 0.09902329133597766,
+        "initial": 79.3527042712872,
+        "nodes": 300,
+        "pending_end": 7,
+        "seed": 1002,
+        "trajectory": [
+          79.17788636246168,
+          79.08080546602179,
+          79.02282143123259,
+          77.71795164073555,
+          77.65540117879141,
+          76.52808078607751,
+          76.52808078607751,
+          75.58489222723045,
+          75.44484203277048,
+          74.5355059146513,
+          72.64909467571528,
+          72.05292346445569,
+          71.76346476077829,
+          71.71881506241036,
+          71.66310629981997,
+          71.49493831793384
+        ],
+        "wire": {
+          "bytes_in": 9034,
+          "bytes_out": 769,
+          "calls": 32
+        }
+      }
+    },
+    "seq": 44
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 19
+    },
+    "seq": 45
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 19,
+      "result": {
+        "case": "300_ieee",
+        "counts": {
+          "actions": 51,
+          "commits": 15,
+          "exact_checks": 15,
+          "full_queries": 15,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 15,
+          "nonzero_triples": 7,
+          "overflow": 8,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 409,
+        "elapsed_seconds": 0.11552070098696277,
+        "factors": 640,
+        "final": 71.49493831793384,
+        "gain": 0.09902329133597766,
+        "initial": 79.3527042712872,
+        "nodes": 300,
+        "pending_end": 7,
+        "seed": 1002,
+        "trajectory": [
+          79.17788636246168,
+          79.08080546602179,
+          79.02282143123259,
+          77.71795164073555,
+          77.65540117879141,
+          76.52808078607751,
+          76.52808078607751,
+          75.58489222723045,
+          75.44484203277048,
+          74.5355059146513,
+          72.64909467571528,
+          72.05292346445569,
+          71.76346476077829,
+          71.71881506241036,
+          71.66310629981997,
+          71.49493831793384
+        ],
+        "wire": {
+          "bytes_in": 9422,
+          "bytes_out": 769,
+          "calls": 32
+        }
+      }
+    },
+    "seq": 46
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 20
+    },
+    "seq": 47
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 20,
+      "result": {
+        "case": "118_ieee",
+        "counts": {
+          "actions": 50,
+          "commits": 50,
+          "exact_checks": 50,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 0,
+          "nonzero_triples": 29,
+          "overflow": 13,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 66
+        },
+        "edges": 179,
+        "elapsed_seconds": 0.1551133010070771,
+        "factors": 290,
+        "final": 24.69781792392051,
+        "gain": 0.20637612859758483,
+        "initial": 31.120306248194023,
+        "nodes": 118,
+        "pending_end": 4,
+        "seed": 1003,
+        "trajectory": [
+          31.070670619148565,
+          30.65998183065248,
+          30.65118738154476,
+          30.54967866078959,
+          30.472736551768904,
+          29.21693901426106,
+          29.007835236763405,
+          28.402043259692427,
+          27.705572442720957,
+          27.70156258919744,
+          26.959265270271587,
+          26.957420472868684,
+          26.486654897597365,
+          24.960157881728684,
+          24.9449643133469,
+          24.69781792392051
+        ],
+        "wire": {
+          "bytes_in": 23284,
+          "bytes_out": 1878,
+          "calls": 67
+        }
+      }
+    },
+    "seq": 48
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 21
+    },
+    "seq": 49
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 21,
+      "result": {
+        "case": "118_ieee",
+        "counts": {
+          "actions": 39,
+          "commits": 16,
+          "exact_checks": 16,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 13,
+          "nonzero_triples": 13,
+          "overflow": 13,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 179,
+        "elapsed_seconds": 0.07519050099654123,
+        "factors": 290,
+        "final": 25.27094528220986,
+        "gain": 0.1879596209411858,
+        "initial": 31.120306248194023,
+        "nodes": 118,
+        "pending_end": 4,
+        "seed": 1003,
+        "trajectory": [
+          31.08839651314398,
+          30.68070967437723,
+          30.671915225269505,
+          30.570406504514338,
+          30.493464395493646,
+          29.58525490547275,
+          29.422583927388015,
+          28.7491705700867,
+          28.028023616012575,
+          28.026079811707646,
+          27.28421124058375,
+          27.282366443180845,
+          26.84118655052208,
+          25.533285240018035,
+          25.51809167163625,
+          25.27094528220986
+        ],
+        "wire": {
+          "bytes_in": 7245,
+          "bytes_out": 494,
+          "calls": 17
+        }
+      }
+    },
+    "seq": 50
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 22
+    },
+    "seq": 51
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 22,
+      "result": {
+        "case": "118_ieee",
+        "counts": {
+          "actions": 45,
+          "commits": 16,
+          "exact_checks": 16,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 15,
+          "nonzero_triples": 13,
+          "overflow": 13,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 179,
+        "elapsed_seconds": 0.07515200099442154,
+        "factors": 290,
+        "final": 24.717692479846058,
+        "gain": 0.20573749233973307,
+        "initial": 31.120306248194023,
+        "nodes": 118,
+        "pending_end": 4,
+        "seed": 1003,
+        "trajectory": [
+          31.070670619148565,
+          30.65998183065248,
+          30.65118738154476,
+          30.54967866078959,
+          30.472736551768904,
+          29.236161009099195,
+          29.027057231601546,
+          28.418380875569646,
+          27.722193998926805,
+          27.72025019462187,
+          26.978251664176877,
+          26.97640686677397,
+          26.506321516416207,
+          24.98003243765423,
+          24.964838869272448,
+          24.717692479846058
+        ],
+        "wire": {
+          "bytes_in": 7267,
+          "bytes_out": 496,
+          "calls": 17
+        }
+      }
+    },
+    "seq": 52
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 23
+    },
+    "seq": 53
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 23,
+      "result": {
+        "case": "118_ieee",
+        "counts": {
+          "actions": 50,
+          "commits": 16,
+          "exact_checks": 16,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 15,
+          "nonzero_triples": 13,
+          "overflow": 13,
+          "pair_queries": 16,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 179,
+        "elapsed_seconds": 0.080000100977486,
+        "factors": 290,
+        "final": 24.69781792392051,
+        "gain": 0.20637612859758483,
+        "initial": 31.120306248194023,
+        "nodes": 118,
+        "pending_end": 4,
+        "seed": 1003,
+        "trajectory": [
+          31.070670619148565,
+          30.65998183065248,
+          30.65118738154476,
+          30.54967866078959,
+          30.472736551768904,
+          29.21693901426106,
+          29.007835236763405,
+          28.402043259692427,
+          27.705572442720957,
+          27.70156258919744,
+          26.959265270271587,
+          26.957420472868684,
+          26.486654897597365,
+          24.960157881728684,
+          24.9449643133469,
+          24.69781792392051
+        ],
+        "wire": {
+          "bytes_in": 9650,
+          "bytes_out": 786,
+          "calls": 33
+        }
+      }
+    },
+    "seq": 54
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 24
+    },
+    "seq": 55
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 24,
+      "result": {
+        "case": "118_ieee",
+        "counts": {
+          "actions": 50,
+          "commits": 16,
+          "exact_checks": 16,
+          "full_queries": 16,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 15,
+          "nonzero_triples": 13,
+          "overflow": 13,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 179,
+        "elapsed_seconds": 0.0803542009962257,
+        "factors": 290,
+        "final": 24.69781792392051,
+        "gain": 0.20637612859758483,
+        "initial": 31.120306248194023,
+        "nodes": 118,
+        "pending_end": 4,
+        "seed": 1003,
+        "trajectory": [
+          31.070670619148565,
+          30.65998183065248,
+          30.65118738154476,
+          30.54967866078959,
+          30.472736551768904,
+          29.21693901426106,
+          29.007835236763405,
+          28.402043259692427,
+          27.705572442720957,
+          27.70156258919744,
+          26.959265270271587,
+          26.957420472868684,
+          26.486654897597365,
+          24.960157881728684,
+          24.9449643133469,
+          24.69781792392051
+        ],
+        "wire": {
+          "bytes_in": 10229,
+          "bytes_out": 786,
+          "calls": 33
+        }
+      }
+    },
+    "seq": 56
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 25
+    },
+    "seq": 57
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 25,
+      "result": {
+        "case": "300_ieee",
+        "counts": {
+          "actions": 55,
+          "commits": 55,
+          "exact_checks": 55,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 0,
+          "nonzero_triples": 17,
+          "overflow": 14,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 71
+        },
+        "edges": 409,
+        "elapsed_seconds": 0.28738340199925005,
+        "factors": 640,
+        "final": 71.2920261487147,
+        "gain": 0.08845083834754719,
+        "initial": 78.2097435309762,
+        "nodes": 300,
+        "pending_end": 5,
+        "seed": 1003,
+        "trajectory": [
+          78.2097435309762,
+          77.91279480376097,
+          76.58020022368285,
+          75.71466939381806,
+          75.22080029495496,
+          74.77972430213825,
+          74.1602447040264,
+          73.81096534816609,
+          73.701141500342,
+          73.67169419689644,
+          73.20654991035532,
+          73.20654991035532,
+          72.16683473609132,
+          71.45231275798405,
+          71.31187793858396,
+          71.2920261487147
+        ],
+        "wire": {
+          "bytes_in": 24125,
+          "bytes_out": 2020,
+          "calls": 72
+        }
+      }
+    },
+    "seq": 58
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 26
+    },
+    "seq": 59
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 26,
+      "result": {
+        "case": "300_ieee",
+        "counts": {
+          "actions": 46,
+          "commits": 14,
+          "exact_checks": 14,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 14,
+          "nonzero_triples": 9,
+          "overflow": 14,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 409,
+        "elapsed_seconds": 0.11357070200028829,
+        "factors": 640,
+        "final": 71.80007159780466,
+        "gain": 0.08195490285213487,
+        "initial": 78.2097435309762,
+        "nodes": 300,
+        "pending_end": 5,
+        "seed": 1003,
+        "trajectory": [
+          78.2097435309762,
+          78.03252392647164,
+          76.71163286023207,
+          75.83691201820649,
+          75.3430429193434,
+          74.93718762804673,
+          74.44641283100796,
+          74.14654526811296,
+          74.08457180848073,
+          74.05312401913122,
+          73.65653507795201,
+          73.65653507795201,
+          72.61375592801642,
+          71.97785632399133,
+          71.82725158392591,
+          71.80007159780466
+        ],
+        "wire": {
+          "bytes_in": 6899,
+          "bytes_out": 495,
+          "calls": 17
+        }
+      }
+    },
+    "seq": 60
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 27
+    },
+    "seq": 61
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 27,
+      "result": {
+        "case": "300_ieee",
+        "counts": {
+          "actions": 53,
+          "commits": 14,
+          "exact_checks": 14,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 14,
+          "nonzero_triples": 9,
+          "overflow": 14,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 409,
+        "elapsed_seconds": 0.11228180100442842,
+        "factors": 640,
+        "final": 71.46049213050738,
+        "gain": 0.08629681029187462,
+        "initial": 78.2097435309762,
+        "nodes": 300,
+        "pending_end": 5,
+        "seed": 1003,
+        "trajectory": [
+          78.2097435309762,
+          77.91279480376097,
+          76.58020022368285,
+          75.71466939381806,
+          75.22080029495496,
+          74.78009512591711,
+          74.15737458134393,
+          73.80809522548363,
+          73.75004293465906,
+          73.72029299149388,
+          73.30799493165848,
+          73.30799493165848,
+          72.2682797573945,
+          71.62810693602871,
+          71.48767211662863,
+          71.46049213050738
+        ],
+        "wire": {
+          "bytes_in": 6917,
+          "bytes_out": 496,
+          "calls": 17
+        }
+      }
+    },
+    "seq": 62
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 28
+    },
+    "seq": 63
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 28,
+      "result": {
+        "case": "300_ieee",
+        "counts": {
+          "actions": 55,
+          "commits": 14,
+          "exact_checks": 14,
+          "full_queries": 0,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 14,
+          "nonzero_triples": 9,
+          "overflow": 14,
+          "pair_queries": 16,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 409,
+        "elapsed_seconds": 0.1179670009878464,
+        "factors": 640,
+        "final": 71.2920261487147,
+        "gain": 0.08845083834754719,
+        "initial": 78.2097435309762,
+        "nodes": 300,
+        "pending_end": 5,
+        "seed": 1003,
+        "trajectory": [
+          78.2097435309762,
+          77.91279480376097,
+          76.58020022368285,
+          75.71466939381806,
+          75.22080029495496,
+          74.77972430213825,
+          74.1602447040264,
+          73.81096534816609,
+          73.701141500342,
+          73.67169419689644,
+          73.20654991035532,
+          73.20654991035532,
+          72.16683473609132,
+          71.45231275798405,
+          71.31187793858396,
+          71.2920261487147
+        ],
+        "wire": {
+          "bytes_in": 9075,
+          "bytes_out": 784,
+          "calls": 33
+        }
+      }
+    },
+    "seq": 64
+  },
+  {
+    "event": "attempt_started",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 29
+    },
+    "seq": 65
+  },
+  {
+    "event": "attempt_complete",
+    "match_id": "254ae04335105caadafe199acb82e408e205a8a8cf579436f60f4bfe9519b490",
+    "payload": {
+      "epoch": 1,
+      "ordinal": 29,
+      "result": {
+        "case": "300_ieee",
+        "counts": {
+          "actions": 55,
+          "commits": 14,
+          "exact_checks": 14,
+          "full_queries": 16,
+          "invalid": 0,
+          "issued": 128,
+          "multi": 14,
+          "nonzero_triples": 9,
+          "overflow": 14,
+          "pair_queries": 0,
+          "stale": 0,
+          "summary_messages": 16
+        },
+        "edges": 409,
+        "elapsed_seconds": 0.1166881020180881,
+        "factors": 640,
+        "final": 71.2920261487147,
+        "gain": 0.08845083834754719,
+        "initial": 78.2097435309762,
+        "nodes": 300,
+        "pending_end": 5,
+        "seed": 1003,
+        "trajectory": [
+          78.2097435309762,
+          77.91279480376097,
+          76.58020022368285,
+          75.71466939381806,
+          75.22080029495496,
+          74.77972430213825,
+          74.1602447040264,
+          73.81096534816609,
+          73.701141500342,
+          73.67169419689644,
+          73.20654991035532,
+          73.20654991035532,
+          72.16683473609132,
+          71.45231275798405,
+          71.31187793858396,
+          71.2920261487147
+        ],
+        "wire": {
+          "bytes_in": 9539,
+          "bytes_out": 784,
+          "calls": 33
+        }
+      }
+    },
+    "seq": 66
+  }
+]

@@ -1,0 +1,101 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0644-A",
+  "problem_id": 644,
+  "parent_cohort_issue": 3218,
+  "source_audit_issue": 1915,
+  "claim_sha": "126ba9be9c9581c8836a6f1ed34e3fc421ed1c3f",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "9977a7f391e321ba3eac3f7faa3c87dfbaf976ebdab859901479a649ff21e6f4",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 7033341399,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1915#issuecomment-7033341399",
+      "sha256": "d72b26c198fd572692a32fae751b364a46b35a67e97476c2e70e6ad1e4a9c05d"
+    },
+    {
+      "id": 7033345408,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1915#issuecomment-7033345408",
+      "sha256": "61a8349a1cd96c46d63d1abf4aa2261e8278e5897b417f1274e485654c17bf67"
+    },
+    {
+      "id": 8211845633,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1915#issuecomment-8211845633",
+      "sha256": "8ac9428f38a55726b8f9948eb4b83d29a07520cab41dc4390b4d7f08184c7ac7"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 644,
+    "blob": "7e9258c599c8088ae0659da2cc8a893a54436aca",
+    "path": "governance/erdos_compendium/editorial/0644.md",
+    "norm": "14147ab56518193b84c9888c1abb29aeed32c5a41a6331da36e5ef7628498455",
+    "maths": 14,
+    "stage": "e56640a1a7a8dc4b47981dcd0dd800f5f7ba705e",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0644-Ansatz.pdf": {
+      "file": "0644-Ansatz.pdf",
+      "sha256": "0043d57f013a86861221862f4cf79dc15a59111c2f32315f168e5b5c786be042",
+      "bytes": 255140
+    },
+    "0644-Xiang.html": {
+      "file": "0644-Xiang.html",
+      "sha256": "38daf3d2ab018b735aa5fa10914905995245b7d5c1ec0f6249e72ac5b57ac7c6",
+      "bytes": 365091
+    },
+    "0644-catalogue.html": {
+      "file": "0644-catalogue.html",
+      "sha256": "59baa5817579578369caa6eb67b385ceedb56e4b1cea4a536a9f875ddf3c9a47",
+      "bytes": 28448
+    },
+    "0644-FC.lean": {
+      "file": "0644-FC.lean",
+      "sha256": "5b1a37268acf0951f80ef99c6f1946db7e833f969bf89e701a321c95c06b63d7",
+      "bytes": 6436
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "cd68550bd39c596c77e09c7e9b182c8e94b880acb1d8c25a416c5b77d5e4aa9a",
+      "bytes": 1548
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "cfc29c46b0e6460f399cc485f20aa2ca8d7ac43f16a76cea264e10688e402cee",
+      "bytes": 665
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1915#issuecomment-8211845633 reused in full. Original issue 1915 remains open. No independent specialist or certification claim.",
+    "current": "EDITORIAL SOURCE RECONCILIATION / 2026-12-30 \u2014 #644, existing S01; retains source hold.\n\nThe current catalogue page was directly retrieved (2026-12-30; HTML SHA256 c4f4ad350061acb49c234261a902cdacfddc474f3139258082cd8fc23662f571). Both asymptotic questions remain open; protected source pin is not replaced. Its finite exact-value prose prints floors for r=4,5, which is false even for small complete hypergraphs. Independent exhaustive elementary checks: all 52,360 four-edge choices in the complete 3-uniform hypergraph on seven vertices admit a two-point transversal; global transversal number is 5 > floor(9/2)=4. All six five-edge choices in the complete graph on four vertices admit a two-point transversal; global transversal number 3 > floor(10/4)=2. These are exact elementary counterexamples to the printed floors, not new research claims. For a complete k-uniform family on n points the minimal transversal number is n-k+1; all smaller subfamilies extend to the tested sizes.\n\nCurrent Formal Conjectures source acquired at 53841f2d323f80ce0df7791e2462271084acc89e, https://github.com/google-deepmind/formal-conjectures/blob/53841f2d323f80ce0df7791e2462271084acc89e/FormalConjectures/ErdosProblems/644.lean (SHA256 5b1a37268acf0951f80ef99c6f1946db7e833f969bf89e701a321c95c06b63d7). Both main declarations open/sorry; r=4,5 use ceilings (local sorry), r=3 proof body; r=6, 7/8 and m>=4 variants are placeholders. Direct Extremal.lean definition includes at-most-r subfamilies; exact-r and at-most-r coincide when at least r distinct edges, otherwise the vacuous family transversal is at most r-1. Thus the asymptotic questions are unaffected. This current external statement is evidence for reconciliation, not automatic protected provider admission.\n\nDirect historical 1999 paper SHA256 41c7f55e63bf17c7401d2478dfab1df9669470ddfc818f9298b1d27a82caa81e: exact Thm1 m>=10, author remark m>=4, and Thm2 proof r=8q+s, q>=1, hence catalogue k>=8. The 1992 antecedent and Erd\u0151s 1997 original item 16 remain unavailable as primary full texts in this pass; the author publication link ostensibly to Kostochka 2002 actually serves an unrelated 2010 paper and was rejected.\n\nCurrent primary partial results: https://aixiv.online/html/2612.03865v1 Chucheng Xiang, Thms 1.1 and 1.2, December 2026 (direct HTML SHA256 38080311c9c028cf780081dd385be78d425a53a950ba9ce9699703cb222c4505) reports kernel-checked asymptotic upper bounds 173/200 for r=7 and 21/25 for r=8, with explicit finite bounds floor(173k/200)+10 (both conventions) and floor(21k/25)+2 (at-most convention; max with 7 for exact distinct). Section 6 reports standard Lean axioms and independent exact Python validation; no package replay by GCL in this pass. The first bound improves 7/8 asymptotically, not for every finite k. Separate Ansatz report pinned directly at https://github.com/uclanlp/continual-graph-memory/blob/23367c6568c344d9c4dbf59be3f39b39f5d54324/results/erdos_644.pdf (SHA256 0043d57f013a86861221862f4cf79dc15a59111c2f32315f168e5b5c786be042) claims ceil((6k+3)/7)+1 for k>=150 but explicitly does not expand the covering case trees; its floor prose also fails the finite witnesses above. Separate stronger coefficient is a candidate, not a settled theorem.\n\nRetain the historical original-source hold and protected source-status reconciliation; neither asymptotic question resolved. No new Solve assignment, provider status mutation, certification, or priority claim. The m=3 parity task remains an unselected design, not independently verified.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 7e9258c599c8088ae0659da2cc8a893a54436aca. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1915#issuecomment-8211845633 reused in full. Original issue 1915 remains open. No independent specialist or certification claim.",
+    "current": "EDITORIAL SOURCE RECONCILIATION / 2026-12-30 \u2014 #644, existing S01; retains source hold.\n\nThe current catalogue page was directly retrieved (2026-12-30; HTML SHA256 c4f4ad350061acb49c234261a902cdacfddc474f3139258082cd8fc23662f571). Both asymptotic questions remain open; protected source pin is not replaced. Its finite exact-value prose prints floors for r=4,5, which is false even for small complete hypergraphs. Independent exhaustive elementary checks: all 52,360 four-edge choices in the complete 3-uniform hypergraph on seven vertices admit a two-point transversal; global transversal number is 5 > floor(9/2)=4. All six five-edge choices in the complete graph on four vertices admit a two-point transversal; global transversal number 3 > floor(10/4)=2. These are exact elementary counterexamples to the printed floors, not new research claims. For a complete k-uniform family on n points the minimal transversal number is n-k+1; all smaller subfamilies extend to the tested sizes.\n\nCurrent Formal Conjectures source acquired at 53841f2d323f80ce0df7791e2462271084acc89e, https://github.com/google-deepmind/formal-conjectures/blob/53841f2d323f80ce0df7791e2462271084acc89e/FormalConjectures/ErdosProblems/644.lean (SHA256 5b1a37268acf0951f80ef99c6f1946db7e833f969bf89e701a321c95c06b63d7). Both main declarations open/sorry; r=4,5 use ceilings (local sorry), r=3 proof body; r=6, 7/8 and m>=4 variants are placeholders. Direct Extremal.lean definition includes at-most-r subfamilies; exact-r and at-most-r coincide when at least r distinct edges, otherwise the vacuous family transversal is at most r-1. Thus the asymptotic questions are unaffected. This current external statement is evidence for reconciliation, not automatic protected provider admission.\n\nDirect historical 1999 paper SHA256 41c7f55e63bf17c7401d2478dfab1df9669470ddfc818f9298b1d27a82caa81e: exact Thm1 m>=10, author remark m>=4, and Thm2 proof r=8q+s, q>=1, hence catalogue k>=8. The 1992 antecedent and Erd\u0151s 1997 original item 16 remain unavailable as primary full texts in this pass; the author publication link ostensibly to Kostochka 2002 actually serves an unrelated 2010 paper and was rejected.\n\nCurrent primary partial results: https://aixiv.online/html/2612.03865v1 Chucheng Xiang, Thms 1.1 and 1.2, December 2026 (direct HTML SHA256 38080311c9c028cf780081dd385be78d425a53a950ba9ce9699703cb222c4505) reports kernel-checked asymptotic upper bounds 173/200 for r=7 and 21/25 for r=8, with explicit finite bounds floor(173k/200)+10 (both conventions) and floor(21k/25)+2 (at-most convention; max with 7 for exact distinct). Section 6 reports standard Lean axioms and independent exact Python validation; no package replay by GCL in this pass. The first bound improves 7/8 asymptotically, not for every finite k. Separate Ansatz report pinned directly at https://github.com/uclanlp/continual-graph-memory/blob/23367c6568c344d9c4dbf59be3f39b39f5d54324/results/erdos_644.pdf (SHA256 0043d57f013a86861221862f4cf79dc15a59111c2f32315f168e5b5c786be042) claims ceil((6k+3)/7)+1 for k>=150 but explicitly does not expand the covering case trees; its floor prose also fails the finite witnesses above. Separate stronger coefficient is a candidate, not a settled theorem.\n\nRetain the historical original-source hold and protected source-status reconciliation; neither asymptotic question resolved. No new Solve assignment, provider status mutation, certification, or priority claim. The m=3 parity task remains an unselected design, not independently verified.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 7e9258c599c8088ae0659da2cc8a893a54436aca. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "d9695832410244848f23cec96ed01fda",
+    "receipt_sha256": "e75d7aad2b0487feafe94e804f5e887d0a6a203066d8b77ef465ca0ad5180e05",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

@@ -1,0 +1,9 @@
+# EXT-015 follow-on / UC152 — acceptance of the moving-center obstruction
+
+**Disposition.** Accept [UC150](MOVING_CENTER_OVERLAP_OBSTRUCTION_UC150.md) with [UC151 critical review](AGENT_CRITICAL_REVIEW_MOVING_CENTER_UC151.md) for protected admission.
+
+The strict overlap product on the full existing mixed source-controlled domain is obstructed. For a fixed and a moving point source, each pointwise pair has an admissible representative. Every putative lift of the family across the collision supplies a positive-width normal-regular strip. A separated point inside that strip has a forced atom pair that is detected despite every rapid change of representative. The proof acts at two slots and quantum power zero, before a subsequent contraction.
+
+The frozen proof is `10b8db8443d25464cc947d1eec6d13b9578dd8f2`, blob `e84a13f555e87f8cc4d17a170223a5a3a4e8481c`. The local gates use the existing isolated unpinned Windows environment and external caches. The synchronized four-page reader PDF has local SHA-256 `9d3d07ff78021f2f2f866845091866325de04554422377ff4fed3910936e33b7`. Protected admission and public readback follow this ledger.
+
+The next construction should test a new parameter-collision source for the same transverse pair. Keep the actual smooth positive-regulator rows and original uniform rapid estimates. Treat the collision of the two centers as an additional normal direction for the physical coefficient readout. The first checks are the uncontracted graph delta, the actual Wick function of the separation, and the Gaussian contraction as a distribution in the motion parameter. Compare with the existing model away from coincidence and distinguish this distributional readout from finite evaluation after specializing the parameter. A source extension needs a proved operation domain and parameter interface before it can support more general moving families.

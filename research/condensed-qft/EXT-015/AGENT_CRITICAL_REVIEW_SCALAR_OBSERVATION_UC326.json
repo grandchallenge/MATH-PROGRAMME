@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "work_class": "substantive",
+  "effects": [
+    "material_result"
+  ],
+  "reviewer_system_id": "Codex",
+  "logical_pass_id": "REACH-UC325-REFEREE-01",
+  "role": "Referee",
+  "mode": "non_authoring_read_only",
+  "subject": {
+    "repository": "grandchallenge/MATH-PROGRAMME",
+    "commit": "6abdb535f3ee7558a62dad552b17efe0bee8e62c",
+    "tree": "3f6077040404c8aab83b4b6eb3c688de431c04f4",
+    "base_commit": "189c165a0a3b79e667d106d0e20772ccf5f1673d",
+    "dependency_closure_sha256": "283a3a3b31e59486717b1ea1ca9853d46f36c6332435e21897f94545e3ab1072",
+    "material_evidence_sha256": "b1a23d22923a30ea4bb33ad82abb231bd8f0474ad6012712b408625faf16f916"
+  },
+  "criteria": [
+    "Exact material bindings and authority scope",
+    "Separation by moving probes with graded signs and normalization",
+    "Compatibility under the declared joint Gaussian and Wick operations",
+    "Necessity and sufficiency of the critical Fourier band",
+    "Liquid descent and point admission through reanalysis",
+    "Sharpness against every failing schedule and limits of the claim"
+  ],
+  "finding": "approved",
+  "evidence": [
+    "Verified sole added proof blob 42e22c89d8fee6d995aea511f7ce4c5282c746fc, both manifest hashes, all 42 repository bindings on both trees, all 32 frozen mathematical inputs and the two GCL staffing bindings.",
+    "UC325 lines 32–44. Internal pairs cancel. Each new odd probe crosses s old odd slots. Old odd deletion signs cancel alternating relabelling. The specified order gives (-1)^(rs) r!s! times the Gaussian observation. UC304 and UC307 admit moving probes with their joint centre jets.",
+    "UC222 sections 2–3 and UC225 section 3 justify the actual Wick multiplier including its constant term, Gaussian multiplication and unit-mass projection used by UC228.",
+    "UC325 lines 65–94. Fixed-frequency inversion costs at most a fixed regulator power times logarithms on each band. Splitting the Gaussian exponent in half and summing shells gives UC325.4. The cutoff remainder has arbitrarily high Schwartz order.",
+    "UC325 lines 107–115. UC322 section 4 needs moderation and the fixed-setting bounds for synthesis. Point admission precedes the weaker quotient. Cutoff convolution uses the source band at 2M for the target at M. Compact projective tests detect the local image without simultaneous lifts.",
+    "UC325 lines 119–141. On every failing subsequence the pulses lie inside the central mask plateaus. Their active arrays are rapid at frequency order zero. At the central widths the odd point contraction retains a fixed-power lower bound up to rapid error. The lower bound concerns the prescribed masks and array relation."
+  ],
+  "unresolved_obligations": [],
+  "reserved_authority_ref": null,
+  "authority_claims": {
+    "human_authorized": false,
+    "mathcert_certified": false
+  }
+}

@@ -1,0 +1,11 @@
+# Erdős 982: bounded source reconciliation
+
+**Original.** Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2253#issuecomment-8190343371 reused in full. Original issue 2253 remains open. No independent specialist or certification claim.
+
+**Current source-critical record.** SOURCE-STATUS HOLD / #982 — 29 Dec 2026. Original return6933847995 and critique6933855391 retained. Actual maintained catalogue links a December draft; reviewed latest available primary https://hexagonmath.org/pdf/2612.03846v3 SHA256 0fffb10cdb929c828f27c24c755e30aea0e6cb08dda64a1c67e9a6c0165c451c, dated Dec24 explicitly Research draft/proposed proof. Definition n≥3 distinct extreme points, no three collinear, D_p distinct positive pinned distances; Thm1.1 p2 claims absolute unspecified n0 with sum_p D_p≥binom(n,2) and equality models; Cor1.2 same sufficiently large range gives pinned floor(n/2) by integer mean. Abstract explicitly states finite thresholds provisional, not all finite n. Stronger Fishburn claim and exact n-conjecture must not be conflated with asymptotic theorem or ordinary unpinned distances. No proof validation or kernel readback of draft, no current status promotion. Hold for source-critical adjudication and exact finite threshold review; no duplicate dispatch.
+
+**New source readback.** Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 88402810afcdc46dae7634df42e46c22a5f4d845. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual latest Dec24 draft Thm1.1 absolute unspecified n0 and strictly convex distinct extreme vertices, sum inequality implies pinned floor(n/2) by integer mean for n>=n0; abstract finite thresholds provisional. Regular polygon exact count checked. No all-size claim or proof certification.
+
+**Scope controls.** Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay.
+
+**Disposition.** Scientific and source-status holds are preserved. No source acceptance, GCL certification or publication.

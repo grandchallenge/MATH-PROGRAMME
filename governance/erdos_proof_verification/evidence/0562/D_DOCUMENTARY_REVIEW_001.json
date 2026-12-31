@@ -1,0 +1,62 @@
+{
+  "record_type": "ERDOS_PV_0562_D_DOCUMENTARY_EVIDENCE/1",
+  "assignment_id": "ERDOS-PV-0562-D",
+  "problem_id": 562,
+  "source_issue": 1833,
+  "source_issue_body_sha256": "610b492566fd1ebaf5a156c39fe26850a0f492f18923e607175c9e719e281f5c",
+  "claim_sha": "e1fc09a0f4d91c2d358b169c15c7cfaf6b19eeed",
+  "disposition": "FINITE_RAMSEY_EXISTENCE_AND_LOWER_BOUND_KERNEL_VERIFIED__ORIGINAL_CONJECTURE_OPEN",
+  "original_problem_status": "OPEN",
+  "audited_lean_declarations": 40,
+  "finite_ramsey_existence_kernel_proved": true,
+  "finite_lower_bound_unconditional": true,
+  "full_conjecture_proved": false,
+  "original_provider_environment_replayed": false,
+  "mathcert_status": "NOT_SUBMITTED",
+  "publication_verified": false,
+  "external_independent_review": false,
+  "cohort_complete": false,
+  "residual": "ORIGINAL_ITERATED_LOG_CONJECTURE_OPEN__ORIGINAL_PROVIDER_ENVIRONMENT_NOT_REPLAYED",
+  "source_refs": {
+    "docs/erdos/proof-verification-0562.md": {
+      "sha256": "0e2ea81276cbd992de89be086d3cd32b471518bf65d53c43987bd6f9f9854b36",
+      "bytes": 7847
+    },
+    "docs/erdos/index.md": {
+      "sha256": "a5eb9e4b4d49712994772ff52b314e776d3f96a50896e251c1690c77aad0866c",
+      "bytes": 6033
+    },
+    "docs/archives/results.md": {
+      "sha256": "25496faef33ea7d732111c70127a601e27e6e153c58bcabefc5cc23fc6f41479",
+      "bytes": 2003
+    },
+    "governance/erdos_proof_verification/evidence/0562/C_CLAIM_RELEASE_001.json": {
+      "sha256": "eba5ef56aca56f5a7d85ea6aa52c6bfc4024800e054a559ececbd6e060c89aa4",
+      "bytes": 726
+    },
+    "governance/erdos_proof_verification/evidence/0562/C_NATIVE_PASS_001.json": {
+      "sha256": "d24fa9502874c1fd8df3cf5c0b2a97f6afc62517487792d1437d4e30d7b4cbe5",
+      "bytes": 3217
+    },
+    "governance/erdos_proof_verification/evidence/0562/C_PROTECTED_CUSTODY_BINDING_001.json": {
+      "sha256": "aa40bc5687ac7fa9ef56db5d06271363df8c01066791c290ea98943656852eb0",
+      "bytes": 2958
+    },
+    "governance/erdos_proof_verification/evidence/0562/D_DOCUMENTARY_ADMISSION_001.md": {
+      "sha256": "990fce4ccec652282ac317a60e36d8759d74c3be13e6408a19cf6b6c4b042ddb",
+      "bytes": 1491
+    },
+    "governance/erdos_proof_verification/evidence/0562/D_EDITORIAL_ADVERSARIAL_REVIEW_001.md": {
+      "sha256": "4590c0a12c7376f10dfefc77d1e787e8c9d6095235e3cda6db0af48f49fc051b",
+      "bytes": 1297
+    }
+  },
+  "local_mkdocs_build": {
+    "exit_code": 0,
+    "capture": "d79fa566c5e54d9eb36e9f4edc05e3e1",
+    "rendered_page": "erdos/proof-verification-0562/index.html",
+    "rendered_sha256": "4ef16b12f1438cb0da6920801533499806103f038f0a2eff06d4dd5e35577859",
+    "expected_title_theorem_and_scope_present": true,
+    "public_deployment_verified": false
+  }
+}

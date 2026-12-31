@@ -1,0 +1,15 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+CONTROL Valid PASS
+CONTROL Mismatch PASS
+CONTROL Forbidden PASS
+CONTROL Sorry PASS
+CONTROL Duplicate PASS
+ALL FIVE CONTROLS PASSED
+	linux-vdso.so.1 (0x00007ffe4f1b3000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000077c81d600000)
+	/lib64/ld-linux-x86-64.so.2 (0x000077c822995000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000077c82297d000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000077c822978000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000077c822973000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000077c81d919000)
+LOCAL_PREFLIGHT_PASSED

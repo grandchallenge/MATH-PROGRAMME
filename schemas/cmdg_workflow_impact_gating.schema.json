@@ -62,12 +62,13 @@
     "sentinel": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["workflow", "cron", "source_of_truth", "replays_complete_cmdg_lane_set", "uses_attestation_substitution"],
+      "required": ["workflow", "cron", "source_of_truth", "replays_complete_cmdg_lane_set", "scheduled_replay_behavior", "uses_attestation_substitution"],
       "properties": {
         "workflow": {"const": ".github/workflows/cmdg-postmerge.yml"},
         "cron": {"const": "47 11 * * *"},
         "source_of_truth": {"const": "governance/formal_validation_registry.json"},
         "replays_complete_cmdg_lane_set": {"const": true},
+        "scheduled_replay_behavior": {"const": "REGISTRY_ASSURANCE_ONLY"},
         "uses_attestation_substitution": {"const": false}
       }
     },
@@ -75,14 +76,15 @@
     "routing_boundary": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["unrelated_pr_substantive_cmdg_instantiation", "cmdg_relevant_pr_full_standalone_family", "within_cmdg_lane_reduction", "standalone_cmdg_pr_triggers", "promotion_full_declared_lane_replay_preserved", "daily_full_cmdg_sentinel_preserved"],
+      "required": ["unrelated_pr_substantive_cmdg_instantiation", "cmdg_relevant_pr_full_standalone_family", "within_cmdg_lane_reduction", "standalone_cmdg_pr_triggers", "promotion_full_declared_lane_replay_preserved", "daily_full_cmdg_sentinel_preserved", "explicit_full_cmdg_replay_preserved"],
       "properties": {
         "unrelated_pr_substantive_cmdg_instantiation": {"const": false},
         "cmdg_relevant_pr_full_standalone_family": {"const": false},
         "within_cmdg_lane_reduction": {"const": true},
         "standalone_cmdg_pr_triggers": {"const": false},
         "promotion_full_declared_lane_replay_preserved": {"const": true},
-        "daily_full_cmdg_sentinel_preserved": {"const": true}
+        "daily_full_cmdg_sentinel_preserved": {"const": false},
+        "explicit_full_cmdg_replay_preserved": {"const": true}
       }
     },
     "authority_boundary": {

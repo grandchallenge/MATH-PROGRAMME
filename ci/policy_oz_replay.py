@@ -2,8 +2,8 @@
 """Route expensive Odd Zeta computational replays by material input closure.
 
 Fast OZ tests always run when this router owns the transition. Retained
-computational modules replay only when their material inputs change. Scheduled
-and manual sentinels replay every retained computational module. Producer and
+computational modules replay only when their material inputs change. Explicit
+manual audits replay every retained computational module; schedules do not. Producer and
 verifier state is never shared; this module changes routing only.
 """
 from __future__ import annotations
@@ -268,7 +268,8 @@ def _material(module: str, path: str) -> bool:
 
 
 def select_heavy(changed: list[str] | None) -> list[str]:
-    if changed is None:
+    from policy_audit import OZ_RUNTIME_INPUTS
+    if changed is None or set(changed) & OZ_RUNTIME_INPUTS:
         return list(HEAVY_MODULES)
     normalized = _normalize(changed)
     return [
@@ -319,25 +320,26 @@ def _write_report(
     )
 
 
-def _run_selected(selected: list[str]) -> list[dict[str, object]]:
+def _run_selected(selected: list[str], *, include_fast: bool = True) -> list[dict[str, object]]:
     records: list[dict[str, object]] = []
-    fast_report = ROOT / ".oz-fast-timing.json"
-    fast_cmd = [
-        sys.executable,
-        str(RUNNER),
-        "--discover-root",
-        "tests",
-        "--pattern",
-        "test_oz*.py",
-    ]
-    for module in HEAVY_MODULES:
-        fast_cmd.extend(["--exclude-pattern", Path(module).name])
-    fast_cmd.extend(["--report-json", fast_report.relative_to(ROOT).as_posix()])
-    try:
-        _run(fast_cmd)
-        records.extend(_load_report(fast_report))
-    finally:
-        fast_report.unlink(missing_ok=True)
+    if include_fast:
+        fast_report = ROOT / ".oz-fast-timing.json"
+        fast_cmd = [
+            sys.executable,
+            str(RUNNER),
+            "--discover-root",
+            "tests",
+            "--pattern",
+            "test_oz*.py",
+        ]
+        for module in HEAVY_MODULES:
+            fast_cmd.extend(["--exclude-pattern", Path(module).name])
+        fast_cmd.extend(["--report-json", fast_report.relative_to(ROOT).as_posix()])
+        try:
+            _run(fast_cmd)
+            records.extend(_load_report(fast_report))
+        finally:
+            fast_report.unlink(missing_ok=True)
 
     for index, module in enumerate(selected, 1):
         report = ROOT / f".oz-heavy-{index}.json"
@@ -368,7 +370,21 @@ def main() -> int:
     parser.add_argument("--report-json", default="oz-test-timing.json")
     args = parser.parse_args()
     try:
+        from policy_audit import oz_direct_inputs, oz_campaign_inputs
         event, changed = _changed_paths()
+        partition = os.environ.get("GCL_POLICY_AUDIT_PARTITION")
+        if partition is not None and (event != "workflow_dispatch" or args.mode != "routed" or changed is not None):
+            raise RuntimeError("OZ audit partition outside explicitly dispatched full audit")
+        if event == "schedule":
+            if args.mode == "routed":
+                raise RuntimeError("scheduled OZ scientific replay forbidden")
+            print("OZ_CAMPAIGN_ROUTE_NOOP reason=scheduled-registry-assurance-only", flush=True)
+            _write_report(args.report_json, [], event, changed, [])
+            return 0
+        if changed is not None and not (oz_direct_inputs(changed) or oz_campaign_inputs(changed)):
+            print("OZ_REPLAY_NOOP reason=no-odd-zeta-material-change", flush=True)
+            _write_report(args.report_json, [], event, changed, [])
+            return 0
         if args.mode == "campaign":
             if changed is None:
                 print(
@@ -378,7 +394,7 @@ def main() -> int:
                 )
                 _write_report(args.report_json, [], event, changed, [])
                 return 0
-            if any(path.startswith("tests/test_oz") for path in changed):
+            if oz_direct_inputs(changed):
                 print(
                     "OZ_CAMPAIGN_ROUTE_NOOP reason=oz-shard-already-selected",
                     flush=True,
@@ -394,16 +410,36 @@ def main() -> int:
                 return 0
 
         selected = select_heavy(changed)
+        include_fast = True
+        if partition is not None:
+            from policy_audit import AUDIT_EVENTS, oz_partitions
+            if event not in AUDIT_EVENTS or changed is not None or args.mode != "routed":
+                raise RuntimeError("OZ audit partition outside full routed sentinel")
+            groups = oz_partitions(HEAVY_MODULES)
+            if partition == "fast":
+                selected = []
+            elif partition in groups:
+                selected, include_fast = groups[partition], False
+            else:
+                raise RuntimeError("unknown OZ audit partition")
+            print(f"OZ_AUDIT_PARTITION={partition}", flush=True)
         print(
             f"OZ_REPLAY_SELECTION event={event} mode={args.mode} "
             f"heavy_selected={len(selected)} heavy_total={len(HEAVY_MODULES)}",
             flush=True,
         )
         for module in HEAVY_MODULES:
-            status = "REPLAY" if module in selected else "UNCHANGED"
+            status = "REPLAY" if module in selected else ("OTHER_PARTITION" if partition is not None else "UNCHANGED")
             print(f"OZ_REPLAY_ROUTE module={module} status={status}", flush=True)
 
-        records = _run_selected(selected)
+        records = _run_selected(selected, include_fast=include_fast)
+        if partition is not None:
+            expected = set(selected) if not include_fast else {
+                path.relative_to(ROOT).as_posix() for path in (ROOT / "tests").rglob("test_oz*.py")
+            } - set(HEAVY_MODULES)
+            actual = [row.get("module") for row in records]
+            if not expected or len(actual) != len(expected) or set(actual) != expected or any(row.get("status") != "PASS" for row in records):
+                raise RuntimeError("OZ audit partition replay receipt coverage mismatch")
         _write_report(args.report_json, records, event, changed, selected)
         print(
             f"OZ_REPLAY_COMPLETE fast_modules={len(records) - len(selected)} "
