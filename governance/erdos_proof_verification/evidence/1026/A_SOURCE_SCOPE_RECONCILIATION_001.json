@@ -1,0 +1,124 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1026-A",
+  "problem_id": 1026,
+  "parent_cohort_issue": 3222,
+  "source_audit_issue": 2297,
+  "claim_sha": "2db21cb6db3273de65285d50c6157b629773bbce",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "a463d2005a67140581dea900d65257b192364ba2cb5509648df306f52a8e7444",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6871684867,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2297#issuecomment-6871684867",
+      "sha256": "27dff0bc22ed460187a2b66656982b83a9bca733eb32975e805cf7e496adf240"
+    },
+    {
+      "id": 7265389561,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2297#issuecomment-7265389561",
+      "sha256": "fc4ea881dbca115637938e04f04f2b76482c2d0fdf73786e1d193236c3f0ee8f"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1026,
+    "blob": "df8de0b03bef0374c9d3a634ce71d2760a73488f",
+    "path": "governance/erdos_compendium/editorial/1026.md",
+    "norm": "9ce09c00a16e7e462085dec86b7ed4f2a455327cad527916839551337c274709",
+    "maths": 22,
+    "stage": "8598cb799d43bf7635aa5c079644455bad1938b9",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": {
+    "comment_id": 7265389561,
+    "disposition": "PRESERVED_NOT_CLEARED"
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody; preserve independent source integrity and scoped editorial decision.",
+  "literature_status_current": "PUBLISHED_WEIGHTED_BOUND__REGISTERED_FORMAL_EXACT_CONSTANT__SOURCE_INTEGRITY_HOLD",
+  "source_files": {
+    "Er71.pdf": {
+      "file": "Er71.pdf",
+      "sha256": "9ddaebbc97a9f5b34c155923656f7d68de2de20a56c52776eed416520f10f31e",
+      "bytes": 2842180
+    },
+    "1026-catalogue.html": {
+      "file": "1026-catalogue.html",
+      "sha256": "08e34b083a3a95a70b01b4d98ecfcff91fa88bc9d57f449578fe144ae9e1f7ac",
+      "bytes": 30238
+    },
+    "1026-TWY.pdf": {
+      "file": "1026-TWY.pdf",
+      "sha256": "bef59b4366d90371ef4d4aa29c397a0504def351c5a5e409dfe78c98ac634579",
+      "bytes": 593940
+    },
+    "1026-FC.lean": {
+      "file": "1026-FC.lean",
+      "sha256": "bcca17e6587f9148cb264f99b99bf3f46bdb42ad3f533e5b17d4fc99df642a82",
+      "bytes": 6409
+    },
+    "1026-external.lean": {
+      "file": "1026-external.lean",
+      "sha256": "32ffc6cd48217603835fd16b4bdd25ffced59f2e9820c237480dec1425d639f0",
+      "bytes": 275769
+    },
+    "1026-registry.json": {
+      "file": "1026-registry.json",
+      "sha256": "d8e4cd93dbd01464bc9254e725b809bab3865460ed7cccb80c76d1ed20e228a6",
+      "bytes": 20056
+    },
+    "1026-challenge.lean": {
+      "file": "1026-challenge.lean",
+      "sha256": "70dcabbb6db9cd628f42d2dd99172478c84808564156f509e2e5e4eb9e05d87e",
+      "bytes": 4947
+    },
+    "1026-solution.lean": {
+      "file": "1026-solution.lean",
+      "sha256": "3c7e08cec098bfd348eeab242298f377d67edf8a008da33b2fbcf4d40dba8835",
+      "bytes": 1099
+    },
+    "1026-mechanical.json": {
+      "file": "1026-mechanical.json",
+      "sha256": "2e555472d4b9c1b1d5d9b1762a8c72cbcf202d46a2d80829f55e92b043d0f03e",
+      "bytes": 68777
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "5b8c98a48552388a762d40c5bed2e559bda267a2c2f5c95745b4c324f2375407",
+      "bytes": 1456
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "23a1b557438f422f23e999e21dff42436e7952c97c0e7310e0a836f680dd61a6",
+      "bytes": 313
+    }
+  },
+  "source_lock": {
+    "original": "Er71 p107 item22 distinct real numbers, no normalized uniform target. TWY16 Thm3.2 and Cor3.5 positive-part squared norm with empty sum, positive weights for sharp normalized problem.",
+    "current": "Current FC384a0d0e79b08027ae992a3feda8fa75c794806a admissibleConstants uses positive distinct entries with epsilon>0 eventual n; main IsGreatest 1 and sorry. Signed normalization is materially different.",
+    "new_claim": "Actual PALOMAR-2026-12-07-000057 v1 Challenge/Solution at c6d7376212896b23fda16412507898818a679d2d hashes match direct bytes, native run47581531487 profile/verify success, artifact15958945448 actual report SHA2e555472d4b9c1b1d5d9b1762a8c72cbcf202d46a2d80829f55e92b043d0f03e complete pass no errors; exact main, upperBound, lowerBound, Hanani selected. Lean default, con-ron and nanoda accepted. Not own GCL kernel replay."
+  },
+  "semantic_comparison": {
+    "original": "Er71 p107 item22 distinct real numbers, no normalized uniform target. TWY16 Thm3.2 and Cor3.5 positive-part squared norm with empty sum, positive weights for sharp normalized problem.",
+    "current": "Current FC384a0d0e79b08027ae992a3feda8fa75c794806a admissibleConstants uses positive distinct entries with epsilon>0 eventual n; main IsGreatest 1 and sorry. Signed normalization is materially different.",
+    "new_claim": "Actual PALOMAR-2026-12-07-000057 v1 Challenge/Solution at c6d7376212896b23fda16412507898818a679d2d hashes match direct bytes, native run47581531487 profile/verify success, artifact15958945448 actual report SHA2e555472d4b9c1b1d5d9b1762a8c72cbcf202d46a2d80829f55e92b043d0f03e complete pass no errors; exact main, upperBound, lowerBound, Hanani selected. Lean default, con-ron and nanoda accepted. Not own GCL kernel replay.",
+    "negative_control": "Geometric weighted rectangles proof with disjoint interiors; 5913 permutations n<=7 checked exactly. Layered k-square near-equal sharpness; negative total and arbitrary error changes interpretation."
+  },
+  "finite_fixture": {
+    "control_capture": "712bf5e6228a48b6a2bfc9267c70cc47",
+    "receipt_sha256": "594f7540d9da16cc6e5c5d194ee7a6e21aad28c20f13c1de9c34acfdc1b4ae18",
+    "scope": "Geometric weighted rectangles proof with disjoint interiors; 5913 permutations n<=7 checked exactly. Layered k-square near-equal sharpness; negative total and arbitrary error changes interpretation."
+  }
+}
