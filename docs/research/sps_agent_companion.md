@@ -24,6 +24,17 @@ These prompts are instruments, not a sequential checklist. An agent may work dir
 
 When an object resists simplification, consider both enrichment and information reduction. For an impossibility result, formulate the target-forced demand and independent capacity in the same model. For local-to-global work, seek joint compatibility, not isolated witnesses. For limits, state topology, uniformity and hypotheses; do not replace convergence with pointwise agreement. For computational claims, charge the full cost of building, accessing, manipulating and recovering a representation. If a cheaper direct route is found, use it.
 
+## Test for transfer
+
+Use the [square argument](structural_proof_seeking.md#why-do-odd-numbers-build-squares) to explain a new case. Ask what happens if a sequence starts at 5, rises to 9 and falls to 6.
+
+- **Reconstruct.** The signed changes are 4 and −3. Their sum is 1. The final value is 6 because the starting value was 5.
+- **Challenge.** Replacing changes with their magnitudes gives 7. That measures total variation, so it cannot generally recover the endpoint difference. Equality with the signed sum requires every increment to be nonnegative.
+- **Transfer.** Sum successive differences along a path. Interior values cancel. Two paths between the same endpoints must therefore agree if the edge labels are differences of a single potential.
+- **Identify the remaining proof.** To reverse that implication, choose a root in each connected component of an undirected graph with antisymmetric edge labels. Define each potential by a path sum from its root. Path independence makes this well defined. Appending one edge proves that the potential realizes its label.
+
+An explanation that reproduces the square identity but loses the initial value or the sign has missed the mechanism. Revisit the representation and show exactly where the mistaken inference enters. This is a teaching exercise, with no change to admission or certification.
+
 ## A worked agent investigation
 
 The human guide proves the circulation criterion for finite connected graphs with integer edge labels. Here is its discovery record in miniature, to be adapted in substance rather than copied as a return format.

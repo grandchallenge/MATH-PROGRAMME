@@ -1,6 +1,65 @@
 # Structural Proof-Seeking (SPS)
 
-<p class="page-deck">Discover the mathematical structure that makes a conclusion demonstrable.</p>
+<p class="page-deck">Discover the structure. Establish the law. Prove the consequence. Convey the understanding.</p>
+
+**The proof establishes the truth. The understanding makes it productive.**
+
+Structural Proof-Seeking is GCL’s canonical method of mathematical discovery.
+
+## The canonical maxim
+
+- **Discover the structure.** Reveal the relationships that make the problem intelligible. Which features survive a change of representation?
+- **Establish the law.** Determine and justify the mathematical principle governing those relationships. What does it force, and under which assumptions?
+- **Prove the consequence.** Derive the result rigorously, preserving its precise boundaries. Where does each assumption enter?
+- **Convey the understanding.** Make the insight accessible, transferable and generative of further discovery. Can someone else reconstruct the argument and use it on a new question?
+
+These questions can take us back to an earlier idea. Trying to explain a proof may expose a hidden assumption. A counterexample may reveal the structure that a conjecture missed.
+
+## Why do odd numbers build squares?
+
+One tile makes a square. Add three tiles and you can make a larger one. Five more complete the next square. **Before counting again, can you see why the next layer needs seven?**
+
+<figure>
+<table aria-label="A four by four square. Each cell gives the step at which its tile was placed.">
+<tbody>
+<tr><td style="text-align:center;background:#19344b;color:white">1</td><td style="text-align:center;background:#216560;color:white">2</td><td style="text-align:center;background:#944226;color:white">3</td><td style="text-align:center;background:#5c4686;color:white">4</td></tr>
+<tr><td style="text-align:center;background:#216560;color:white">2</td><td style="text-align:center;background:#216560;color:white">2</td><td style="text-align:center;background:#944226;color:white">3</td><td style="text-align:center;background:#5c4686;color:white">4</td></tr>
+<tr><td style="text-align:center;background:#944226;color:white">3</td><td style="text-align:center;background:#944226;color:white">3</td><td style="text-align:center;background:#944226;color:white">3</td><td style="text-align:center;background:#5c4686;color:white">4</td></tr>
+<tr><td style="text-align:center;background:#5c4686;color:white">4</td><td style="text-align:center;background:#5c4686;color:white">4</td><td style="text-align:center;background:#5c4686;color:white">4</td><td style="text-align:center;background:#5c4686;color:white">4</td></tr>
+</tbody>
+</table>
+<figcaption>Read from the upper left. Each number marks when a tile arrived. Follow the four 4s across the bottom and the three remaining 4s up the right edge.</figcaption>
+</figure>
+
+**Discover the structure.** Keep the old square in the upper left. The new tiles form an L. What looked like a question about a sum has become a question about a boundary.
+
+**Establish the law.** To reach side length \(k\), add a row of \(k\) tiles and a column of \(k\) tiles. The corner belongs to both, so count it once. For every positive integer \(k\),
+
+$$
+k^2-(k-1)^2 = k+k-1 = 2k-1.
+$$
+
+**Prove the consequence.** Every tile arrives exactly once. For any positive integer \(n\), adding the layers counts the whole square. In symbols, the area added at one step becomes the old area subtracted at the next.
+
+$$
+\sum_{k=1}^{n}(2k-1)
+= \sum_{k=1}^{n}\bigl(k^2-(k-1)^2\bigr)
+= n^2-0^2 = n^2.
+$$
+
+**Convey the understanding.** Imagine the first square you see is already five tiles wide. How many tiles must you add to reach side eight? You can count three layers, \(11+13+15\), or subtract two areas, \(64-25\). Both give 39. The starting square matters.
+
+This is the fundamental theorem of discrete calculus in miniature. For any real sequence \(F\) and integers \(0\le m\le n\) in its indexing interval,
+
+$$
+\sum_{k=m+1}^{n}\bigl(F(k)-F(k-1)\bigr)=F(n)-F(m).
+$$
+
+The cancellation survives even when the sequence decreases. The picture of adding tiles then needs revision. That distinction tells us which part of the argument travels.
+
+[Try the same idea with a cube](sps_discovery_guide.md#what-changes-in-a-cube) or [test an agent's explanation](sps_agent_companion.md#test-for-transfer).
+
+## Method and scope
 
 **GCL Method of Structural Proof-Seeking.** Named and authorized by the Human Steward on 7 December 2026. SPS is the methodological synthesis of the existing GCL mathematics research apparatus. It is a research method, not a theorem, a new foundational system, a completeness claim, or an additional approval gate.
 
