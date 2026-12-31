@@ -1,0 +1,569 @@
+{
+  "scope": "target_checks_only",
+  "semantic_verdict": "not_determined",
+  "preflight": {
+    "ready_for_target_checks": true,
+    "issues": [],
+    "head": "c57dc858acc3aa88cf3f04f3a9c6166065d920a5",
+    "git_status": "",
+    "toolchain_file": "leanprover/lean4:v4.34.1",
+    "file_sha256": {
+      "Erdos1035.lean": "f6ad222e757289283e6b9b9419c6ead271d644443ad5685f7e0fb4872e02cd85",
+      "Spanning.lean": "365a0e2c9482e6e18dcd220313bca25e6492f77a1ffa8d22ad42b4fa29d0627c",
+      "lake-manifest.json": "eaa27f76e402741079db71589ce9874b1f5842d550b941717af740f1217a37d8",
+      "lakefile.lean": null,
+      "lakefile.toml": "8b723c7fbef89a30b13b6adb6146b366ba60f0ff8be9191a0b919b6c8da26fd7",
+      "lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b"
+    },
+    "manual_preconditions": [
+      "isolation and resource limits established",
+      "clean source build and trusted cache provenance recorded",
+      "actual dependency SHAs match fixed evidence",
+      "tool binaries are trusted and match the pinned toolchain",
+      "all untracked inputs and module/source mappings reviewed"
+    ],
+    "checker_compatibility": "not_probed; inspect pinned checker separately"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/trusted/bin/lake",
+        "--version"
+      ],
+      "cwd": "/work/proof",
+      "log": "/work/evidence/checked/version-0.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 0.064,
+      "log_sha256": "36526a338068c343bedff5daa38fec328b4f722df1e8f0b5d026d4f0f908f3a3"
+    },
+    {
+      "argv": [
+        "/trusted/bin/lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "cwd": "/work/proof",
+      "log": "/work/evidence/checked/version-1.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 0.703,
+      "log_sha256": "355a9a028f81641782d75d6e6b58dec70f29d2f61238a9e271690259d9bf5680"
+    },
+    {
+      "argv": [
+        "/trusted/bin/lake",
+        "build",
+        "+Erdos1035"
+      ],
+      "cwd": "/work/proof",
+      "log": "/work/evidence/checked/0000-0.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 1.576,
+      "log_sha256": "54d191f7872c91ccbc280e55f8d633bba4d9528174d325733941a7396d98de35"
+    },
+    {
+      "argv": [
+        "/trusted/bin/lake",
+        "env",
+        "lean",
+        "/work/proof/Erdos1035.lean"
+      ],
+      "cwd": "/work/proof",
+      "log": "/work/evidence/checked/0000-1.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 43.919,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/trusted/bin/lake",
+        "env",
+        "lean",
+        "/work/evidence/checked/Audit0000.lean"
+      ],
+      "cwd": "/work/proof",
+      "log": "/work/evidence/checked/0000-2.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 2.697,
+      "log_sha256": "ed2e9248a76e4e23ce7638c1cc8a8f24a3892c534dce380c62d2e3804899107a"
+    },
+    {
+      "argv": [
+        "/trusted/bin/lake",
+        "build",
+        "+Erdos1035"
+      ],
+      "cwd": "/work/proof",
+      "log": "/work/evidence/checked/0001-0.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 1.533,
+      "log_sha256": "54d191f7872c91ccbc280e55f8d633bba4d9528174d325733941a7396d98de35"
+    },
+    {
+      "argv": [
+        "/trusted/bin/lake",
+        "env",
+        "lean",
+        "/work/proof/Erdos1035.lean"
+      ],
+      "cwd": "/work/proof",
+      "log": "/work/evidence/checked/0001-1.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 45.103,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/trusted/bin/lake",
+        "env",
+        "lean",
+        "/work/evidence/checked/Audit0001.lean"
+      ],
+      "cwd": "/work/proof",
+      "log": "/work/evidence/checked/0001-2.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 4.13,
+      "log_sha256": "9a82aca770476a699b0967e78f26779faf0c079a48c60e98c0f666fcbd65ff38"
+    },
+    {
+      "argv": [
+        "/trusted/bin/lake",
+        "build",
+        "+Erdos1035"
+      ],
+      "cwd": "/work/proof",
+      "log": "/work/evidence/checked/0002-0.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 10.378,
+      "log_sha256": "54d191f7872c91ccbc280e55f8d633bba4d9528174d325733941a7396d98de35"
+    },
+    {
+      "argv": [
+        "/trusted/bin/lake",
+        "env",
+        "lean",
+        "/work/proof/Erdos1035.lean"
+      ],
+      "cwd": "/work/proof",
+      "log": "/work/evidence/checked/0002-1.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 43.666,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/trusted/bin/lake",
+        "env",
+        "lean",
+        "/work/evidence/checked/Audit0002.lean"
+      ],
+      "cwd": "/work/proof",
+      "log": "/work/evidence/checked/0002-2.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 4.215,
+      "log_sha256": "835379c99ee935589a16c38e1821dd0f80ea5c86ad90aa8d1a9a5aa6cc61e8be"
+    },
+    {
+      "argv": [
+        "/trusted/bin/lake",
+        "build",
+        "+Erdos1035"
+      ],
+      "cwd": "/work/proof",
+      "log": "/work/evidence/checked/0003-0.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 1.989,
+      "log_sha256": "54d191f7872c91ccbc280e55f8d633bba4d9528174d325733941a7396d98de35"
+    },
+    {
+      "argv": [
+        "/trusted/bin/lake",
+        "env",
+        "lean",
+        "/work/proof/Erdos1035.lean"
+      ],
+      "cwd": "/work/proof",
+      "log": "/work/evidence/checked/0003-1.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 52.521,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/trusted/bin/lake",
+        "env",
+        "lean",
+        "/work/evidence/checked/Audit0003.lean"
+      ],
+      "cwd": "/work/proof",
+      "log": "/work/evidence/checked/0003-2.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 4.302,
+      "log_sha256": "a70b60a01f6ae21b956729715629754a50414e2b25752f47a61d7b7d9196e2b3"
+    },
+    {
+      "argv": [
+        "/trusted/bin/lake",
+        "build",
+        "+Spanning"
+      ],
+      "cwd": "/work/proof",
+      "log": "/work/evidence/checked/0004-0.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 2.087,
+      "log_sha256": "9a15e84fe8a4d9642df0b08eaa606db07c6967cbf2399056ad23b571b1226e53"
+    },
+    {
+      "argv": [
+        "/trusted/bin/lake",
+        "env",
+        "lean",
+        "/work/proof/Spanning.lean"
+      ],
+      "cwd": "/work/proof",
+      "log": "/work/evidence/checked/0004-1.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 2.928,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/trusted/bin/lake",
+        "env",
+        "lean",
+        "/work/evidence/checked/Audit0004.lean"
+      ],
+      "cwd": "/work/proof",
+      "log": "/work/evidence/checked/0004-2.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 2.827,
+      "log_sha256": "269a753cb96142c16f4546a605387a9df4cbf89f7297db21e2cadbdeabb5376a"
+    }
+  ],
+  "targets": [
+    {
+      "id": "main",
+      "declaration": "Erdos1035.erdos_1035",
+      "audit_file": "/work/evidence/checked/Audit0000.lean",
+      "audit_sha256": "07b1f6767b3bdf18c658220acc2dc410b203abfd95328cb23f51e06386105518",
+      "status": "standard_axioms_only",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "commands": [
+        {
+          "argv": [
+            "/trusted/bin/lake",
+            "build",
+            "+Erdos1035"
+          ],
+          "cwd": "/work/proof",
+          "log": "/work/evidence/checked/0000-0.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 1.576,
+          "log_sha256": "54d191f7872c91ccbc280e55f8d633bba4d9528174d325733941a7396d98de35"
+        },
+        {
+          "argv": [
+            "/trusted/bin/lake",
+            "env",
+            "lean",
+            "/work/proof/Erdos1035.lean"
+          ],
+          "cwd": "/work/proof",
+          "log": "/work/evidence/checked/0000-1.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 43.919,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/trusted/bin/lake",
+            "env",
+            "lean",
+            "/work/evidence/checked/Audit0000.lean"
+          ],
+          "cwd": "/work/proof",
+          "log": "/work/evidence/checked/0000-2.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 2.697,
+          "log_sha256": "ed2e9248a76e4e23ce7638c1cc8a8f24a3892c534dce380c62d2e3804899107a"
+        }
+      ]
+    },
+    {
+      "id": "bound",
+      "declaration": "Erdos1035.uniform_cube",
+      "audit_file": "/work/evidence/checked/Audit0001.lean",
+      "audit_sha256": "1e5e6664b1352f252d6d0f6c76e7b4ba01eebc38b3daaabf081b1c5e05cdfa2d",
+      "status": "standard_axioms_only",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "commands": [
+        {
+          "argv": [
+            "/trusted/bin/lake",
+            "build",
+            "+Erdos1035"
+          ],
+          "cwd": "/work/proof",
+          "log": "/work/evidence/checked/0001-0.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 1.533,
+          "log_sha256": "54d191f7872c91ccbc280e55f8d633bba4d9528174d325733941a7396d98de35"
+        },
+        {
+          "argv": [
+            "/trusted/bin/lake",
+            "env",
+            "lean",
+            "/work/proof/Erdos1035.lean"
+          ],
+          "cwd": "/work/proof",
+          "log": "/work/evidence/checked/0001-1.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 45.103,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/trusted/bin/lake",
+            "env",
+            "lean",
+            "/work/evidence/checked/Audit0001.lean"
+          ],
+          "cwd": "/work/proof",
+          "log": "/work/evidence/checked/0001-2.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 4.13,
+          "log_sha256": "9a82aca770476a699b0967e78f26779faf0c079a48c60e98c0f666fcbd65ff38"
+        }
+      ]
+    },
+    {
+      "id": "explicit",
+      "declaration": "Erdos1035.erdos_1035_manuscript",
+      "audit_file": "/work/evidence/checked/Audit0002.lean",
+      "audit_sha256": "31543330cf8d24a097fcfcfd98f7f67fae9eee5201d3474d23c845fb3d80bfe2",
+      "status": "standard_axioms_only",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "commands": [
+        {
+          "argv": [
+            "/trusted/bin/lake",
+            "build",
+            "+Erdos1035"
+          ],
+          "cwd": "/work/proof",
+          "log": "/work/evidence/checked/0002-0.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 10.378,
+          "log_sha256": "54d191f7872c91ccbc280e55f8d633bba4d9528174d325733941a7396d98de35"
+        },
+        {
+          "argv": [
+            "/trusted/bin/lake",
+            "env",
+            "lean",
+            "/work/proof/Erdos1035.lean"
+          ],
+          "cwd": "/work/proof",
+          "log": "/work/evidence/checked/0002-1.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 43.666,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/trusted/bin/lake",
+            "env",
+            "lean",
+            "/work/evidence/checked/Audit0002.lean"
+          ],
+          "cwd": "/work/proof",
+          "log": "/work/evidence/checked/0002-2.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 4.215,
+          "log_sha256": "835379c99ee935589a16c38e1821dd0f80ea5c86ad90aa8d1a9a5aa6cc61e8be"
+        }
+      ]
+    },
+    {
+      "id": "balanced",
+      "declaration": "Erdos1035.balanced_large",
+      "audit_file": "/work/evidence/checked/Audit0003.lean",
+      "audit_sha256": "d5e6e3e2a8ad6e822fe8ad358c79469e459cd8a4016f42ef819369ff26adfe3f",
+      "status": "standard_axioms_only",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "commands": [
+        {
+          "argv": [
+            "/trusted/bin/lake",
+            "build",
+            "+Erdos1035"
+          ],
+          "cwd": "/work/proof",
+          "log": "/work/evidence/checked/0003-0.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 1.989,
+          "log_sha256": "54d191f7872c91ccbc280e55f8d633bba4d9528174d325733941a7396d98de35"
+        },
+        {
+          "argv": [
+            "/trusted/bin/lake",
+            "env",
+            "lean",
+            "/work/proof/Erdos1035.lean"
+          ],
+          "cwd": "/work/proof",
+          "log": "/work/evidence/checked/0003-1.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 52.521,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/trusted/bin/lake",
+            "env",
+            "lean",
+            "/work/evidence/checked/Audit0003.lean"
+          ],
+          "cwd": "/work/proof",
+          "log": "/work/evidence/checked/0003-2.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 4.302,
+          "log_sha256": "a70b60a01f6ae21b956729715629754a50414e2b25752f47a61d7b7d9196e2b3"
+        }
+      ]
+    },
+    {
+      "id": "span",
+      "declaration": "Audit1035.spanning",
+      "audit_file": "/work/evidence/checked/Audit0004.lean",
+      "audit_sha256": "2eaf6418b5234783958df31eac20049629ef16229e24c6bc54fbaec5fa79ff65",
+      "status": "standard_axioms_only",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "commands": [
+        {
+          "argv": [
+            "/trusted/bin/lake",
+            "build",
+            "+Spanning"
+          ],
+          "cwd": "/work/proof",
+          "log": "/work/evidence/checked/0004-0.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 2.087,
+          "log_sha256": "9a15e84fe8a4d9642df0b08eaa606db07c6967cbf2399056ad23b571b1226e53"
+        },
+        {
+          "argv": [
+            "/trusted/bin/lake",
+            "env",
+            "lean",
+            "/work/proof/Spanning.lean"
+          ],
+          "cwd": "/work/proof",
+          "log": "/work/evidence/checked/0004-1.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 2.928,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/trusted/bin/lake",
+            "env",
+            "lean",
+            "/work/evidence/checked/Audit0004.lean"
+          ],
+          "cwd": "/work/proof",
+          "log": "/work/evidence/checked/0004-2.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 2.827,
+          "log_sha256": "269a753cb96142c16f4546a605387a9df4cbf89f7297db21e2cadbdeabb5376a"
+        }
+      ]
+    }
+  ],
+  "mechanical_status": "standard_axioms_only",
+  "tool_versions": [
+    "Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)\n",
+    "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)\n"
+  ],
+  "after": {
+    "ready_for_target_checks": true,
+    "issues": [],
+    "head": "c57dc858acc3aa88cf3f04f3a9c6166065d920a5",
+    "git_status": "",
+    "toolchain_file": "leanprover/lean4:v4.34.1",
+    "file_sha256": {
+      "Erdos1035.lean": "f6ad222e757289283e6b9b9419c6ead271d644443ad5685f7e0fb4872e02cd85",
+      "Spanning.lean": "365a0e2c9482e6e18dcd220313bca25e6492f77a1ffa8d22ad42b4fa29d0627c",
+      "lake-manifest.json": "eaa27f76e402741079db71589ce9874b1f5842d550b941717af740f1217a37d8",
+      "lakefile.lean": null,
+      "lakefile.toml": "8b723c7fbef89a30b13b6adb6146b366ba60f0ff8be9191a0b919b6c8da26fd7",
+      "lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b"
+    },
+    "manual_preconditions": [
+      "isolation and resource limits established",
+      "clean source build and trusted cache provenance recorded",
+      "actual dependency SHAs match fixed evidence",
+      "tool binaries are trusted and match the pinned toolchain",
+      "all untracked inputs and module/source mappings reviewed"
+    ],
+    "checker_compatibility": "not_probed; inspect pinned checker separately"
+  },
+  "inputs_stable": true,
+  "manifest_sha256": "0b97dc2e549d13db039ba000311fba69466c7bd0a5e00fbf9c98bf7ba807b90c",
+  "script_sha256": "5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07",
+  "exit_code": 0
+}
