@@ -1,0 +1,101 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0642-A",
+  "problem_id": 642,
+  "parent_cohort_issue": 3218,
+  "source_audit_issue": 1913,
+  "claim_sha": "e4b2490e129069f2fdc19351cf6dfe19bf6d431f",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "8d36e5e01be590818c676f7cfa2d8c121813e1317cd9396407ec15f2a74b8fb6",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 7031359632,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1913#issuecomment-7031359632",
+      "sha256": "5af5a81822198e6c6d300776116f379f915d8cfa5e3246686f48cc3b5e7aec2e"
+    },
+    {
+      "id": 7031361781,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1913#issuecomment-7031361781",
+      "sha256": "874bd55a360c67a9e87e20818278cb1c7bf5316d66a6647d52622d7bdec090a5"
+    },
+    {
+      "id": 8211271076,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1913#issuecomment-8211271076",
+      "sha256": "718619d633158e2e8d24c6c885076349aac1b4c9443982268fdf4073210d6a6a"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 642,
+    "blob": "616958e287be1f1aedbae917cb62c6d0cbfb4c4d",
+    "path": "governance/erdos_compendium/editorial/0642.md",
+    "norm": "4ffbc49a9b27b3927f8f9c476ddffb74a8b02f136b648adcd33ddcfbc3525c90",
+    "maths": 10,
+    "stage": "e56640a1a7a8dc4b47981dcd0dd800f5f7ba705e",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0642-catalogue.html": {
+      "file": "0642-catalogue.html",
+      "sha256": "827c68d640872707d80c68946d87479d0c3126b20903395e075779e6d75f7f31",
+      "bytes": 29758
+    },
+    "0642-Wang.pdf": {
+      "file": "0642-Wang.pdf",
+      "sha256": "f8f1c9a6d1042238244a3710026ccbd8bbcc9cc124ca66236da2ed9247460f40",
+      "bytes": 390237
+    },
+    "0642-Kim.pdf": {
+      "file": "0642-Kim.pdf",
+      "sha256": "fc6f6333e81d3dc7449eba6d5362243e2d50098cc41bd0680e098a3880705188",
+      "bytes": 788060
+    },
+    "0642-FC.lean": {
+      "file": "0642-FC.lean",
+      "sha256": "6ec6d93e662b8c6e88a22f660566d93dd338e137f712cc5d728d02c153399180",
+      "bytes": 6084
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "cd68550bd39c596c77e09c7e9b182c8e94b880acb1d8c25a416c5b77d5e4aa9a",
+      "bytes": 1548
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "cfc29c46b0e6460f399cc485f20aa2ca8d7ac43f16a76cea264e10688e402cee",
+      "bytes": 665
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1913#issuecomment-8211271076 reused in full. Original issue 1913 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-642-MATERIAL-SOURCE-STATUS-RECONCILIATION/1 \u2014 30 Dec editorial audit. Two direct new primary preprints: Xiaolin Wang arXiv:2612.28629v1 Dec17, PDF SHA256f8f1c9a6d1042238244a3710026ccbd8bbcc9cc124ca66236da2ed9247460f40, Thm1.1 exact f(n)=Theta(n A(n)/log A(n)); Jaehoon Kim arXiv:2612.43242v1 Dec27 SHA256fc6f6333e81d3dc7449eba6d5362243e2d50098cc41bd0680e098a3880705188, Thm1.2 fixed c>0 F_c(n)=(1+o(1))alpha(n)/log alpha(n), definition normalized by n, c=1 gives f(n)=(1+o(1))n alpha(n)/log alpha(n). Both explicitly refute linear Hamburger\u2013Szegedy statement, strict fewer chords than vertices (exact equivalence cycle vertex-induced \u22652k edges). Inverse Ackermann unbounded, alpha/log alpha diverges, so claimed lower bound refutes O(n). Direct statements inspected, no independent GCL proof replay, no claim of novelty or certification. Current catalogue blob051761f0a4dd4e442ff585ea1cd963132211a1df OPEN/unformalized, FC825ff81cc6f65e1d3aa879c35a601303671ab96d SHA2566ec6d93e662b8c6e88a22f660566d93dd338e137f712cc5d728d02c153399180 main open/sorry, registered historical variants distinct. Material status conflict; preserve earlier source hold, route existing Phase A reconciliation; old Er97 and earlier primary CES96/DMMS24 obligations remain, no stale open editorial publication, unsupported proof promotion or duplicate dispatch.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 616958e287be1f1aedbae917cb62c6d0cbfb4c4d. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1913#issuecomment-8211271076 reused in full. Original issue 1913 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-642-MATERIAL-SOURCE-STATUS-RECONCILIATION/1 \u2014 30 Dec editorial audit. Two direct new primary preprints: Xiaolin Wang arXiv:2612.28629v1 Dec17, PDF SHA256f8f1c9a6d1042238244a3710026ccbd8bbcc9cc124ca66236da2ed9247460f40, Thm1.1 exact f(n)=Theta(n A(n)/log A(n)); Jaehoon Kim arXiv:2612.43242v1 Dec27 SHA256fc6f6333e81d3dc7449eba6d5362243e2d50098cc41bd0680e098a3880705188, Thm1.2 fixed c>0 F_c(n)=(1+o(1))alpha(n)/log alpha(n), definition normalized by n, c=1 gives f(n)=(1+o(1))n alpha(n)/log alpha(n). Both explicitly refute linear Hamburger\u2013Szegedy statement, strict fewer chords than vertices (exact equivalence cycle vertex-induced \u22652k edges). Inverse Ackermann unbounded, alpha/log alpha diverges, so claimed lower bound refutes O(n). Direct statements inspected, no independent GCL proof replay, no claim of novelty or certification. Current catalogue blob051761f0a4dd4e442ff585ea1cd963132211a1df OPEN/unformalized, FC825ff81cc6f65e1d3aa879c35a601303671ab96d SHA2566ec6d93e662b8c6e88a22f660566d93dd338e137f712cc5d728d02c153399180 main open/sorry, registered historical variants distinct. Material status conflict; preserve earlier source hold, route existing Phase A reconciliation; old Er97 and earlier primary CES96/DMMS24 obligations remain, no stale open editorial publication, unsupported proof promotion or duplicate dispatch.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 616958e287be1f1aedbae917cb62c6d0cbfb4c4d. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "d9695832410244848f23cec96ed01fda",
+    "receipt_sha256": "e75d7aad2b0487feafe94e804f5e887d0a6a203066d8b77ef465ca0ad5180e05",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

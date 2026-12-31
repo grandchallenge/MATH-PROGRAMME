@@ -1,0 +1,101 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0638-A",
+  "problem_id": 638,
+  "parent_cohort_issue": 3218,
+  "source_audit_issue": 1909,
+  "claim_sha": "9a2a0a73cfb6faf6270ff9d83df0bd5e08836810",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "c361e9883d2bb94db9f9a7e4c2940bdcc6f2dc3ee0eaa0f58a36b2015802d0d6",
+  "source_audit_issue_live_state": "CLOSED",
+  "prior_source_returns_reused": [
+    {
+      "id": 7029409682,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1909#issuecomment-7029409682",
+      "sha256": "6760e21d39231ad258e34cc1d41ee7bb3911b658ef7f811e631b7c304182a449"
+    },
+    {
+      "id": 7029412227,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1909#issuecomment-7029412227",
+      "sha256": "9bcd00e0da786c1f74744d40355f4408622402a04f649426a8f1c37f41532c27"
+    },
+    {
+      "id": 8213047016,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1909#issuecomment-8213047016",
+      "sha256": "ec586048aece7f86b5627ac07c4d396f9e0d39d35a5c2a72d1e6cd514819090c"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 638,
+    "blob": "e759dccb18d6a95b113ee9e947c16f5dfa4dadc9",
+    "path": "governance/erdos_compendium/editorial/0638.md",
+    "norm": "0248726c4d3119c29f97d94d5f91a46a70c450c229d5347c4a0d32299123e906",
+    "maths": 1,
+    "stage": "e56640a1a7a8dc4b47981dcd0dd800f5f7ba705e",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0638-catalogue.html": {
+      "file": "0638-catalogue.html",
+      "sha256": "ba0da219a0721731659faa5517da0ddf7663fa4a8ac75049dd672f1bb3e2ea47",
+      "bytes": 29098
+    },
+    "0638-FC.lean": {
+      "file": "0638-FC.lean",
+      "sha256": "37899448ea28d68badba44c6507f2edd6241a582935529e1cb5785ea7701b917",
+      "bytes": 6611
+    },
+    "0638-Bridge.lean": {
+      "file": "0638-Bridge.lean",
+      "sha256": "2deb236617cf370fa0e196d6c3b670f2eb75ff72bde809a111e778fb470a77e2",
+      "bytes": 5878
+    },
+    "0638-primary.pdf": {
+      "file": "0638-primary.pdf",
+      "sha256": "c5582e602eae4fec04215625a1c69f739c0712216ed4c90eadfc7622fd354233",
+      "bytes": 265185
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "cd68550bd39c596c77e09c7e9b182c8e94b880acb1d8c25a416c5b77d5e4aa9a",
+      "bytes": 1548
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "cfc29c46b0e6460f399cc485f20aa2ca8d7ac43f16a76cea264e10688e402cee",
+      "bytes": 665
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1909#issuecomment-8213047016 reused in full. Original issue 1909 remains closed. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-0638-SOURCE-RECONCILIATION/1 \u2014 2026-12-30 UTC\nOriginal RESULT/1 7029409682 reused. Current catalogue Dec21 2026 OPEN with proposed counterexample, acknowledges missing hereditary hypothesis; literal nonhereditary family of all graphs containing a triangle excludes singleton (therefore no nonempty host; empty graph cannot force triangle) and contains all sufficiently large complete graphs by finite Ramsey. FC 53841f2d... main solved actual proof chooses all nonempty graphs and uses empty subgraph convention; hereditary variant marked solved with placeholder. Direct PRIMARY Brian Saturnino April26 2026 A counterexample to a hereditary triangle Ramsey compactness problem, woeowiegj/Erdos638 feb8eec8873bfef692ea85e831b5ec907b0d21d8 paper/erdos-638.pdf SHA256 c5582e602eae4fec04215625a1c69f739c0712216ed4c90eadfc7622fd354233, abstract and introduction expressly ordinary and induced-subgraph versions negative for every infinite cardinal, sparse triangle-copy Ramsey theorem as external input. Exact external FC bridge AItoBit/formal-conjectures 3b1d20570f88d7d0d7ad4271db811c2b22f7501f/proofs/erdos638/Bridge638.lean SHA256 2deb236617cf370fa0e196d6c3b670f2eb75ff72bde809a111e778fb470a77e2 theorem erdos_638_ordinaryHereditary L87 and frozen_subgraph_closed L122 actual bridges; no kernel replay. Material current status conflict; HOLD pending protected source reconciliation, distinguish literal elementary counterexample from stronger hereditary proof. No source-status/cert/queue change.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript e759dccb18d6a95b113ee9e947c16f5dfa4dadc9. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1909#issuecomment-8213047016 reused in full. Original issue 1909 remains closed. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-0638-SOURCE-RECONCILIATION/1 \u2014 2026-12-30 UTC\nOriginal RESULT/1 7029409682 reused. Current catalogue Dec21 2026 OPEN with proposed counterexample, acknowledges missing hereditary hypothesis; literal nonhereditary family of all graphs containing a triangle excludes singleton (therefore no nonempty host; empty graph cannot force triangle) and contains all sufficiently large complete graphs by finite Ramsey. FC 53841f2d... main solved actual proof chooses all nonempty graphs and uses empty subgraph convention; hereditary variant marked solved with placeholder. Direct PRIMARY Brian Saturnino April26 2026 A counterexample to a hereditary triangle Ramsey compactness problem, woeowiegj/Erdos638 feb8eec8873bfef692ea85e831b5ec907b0d21d8 paper/erdos-638.pdf SHA256 c5582e602eae4fec04215625a1c69f739c0712216ed4c90eadfc7622fd354233, abstract and introduction expressly ordinary and induced-subgraph versions negative for every infinite cardinal, sparse triangle-copy Ramsey theorem as external input. Exact external FC bridge AItoBit/formal-conjectures 3b1d20570f88d7d0d7ad4271db811c2b22f7501f/proofs/erdos638/Bridge638.lean SHA256 2deb236617cf370fa0e196d6c3b670f2eb75ff72bde809a111e778fb470a77e2 theorem erdos_638_ordinaryHereditary L87 and frozen_subgraph_closed L122 actual bridges; no kernel replay. Material current status conflict; HOLD pending protected source reconciliation, distinguish literal elementary counterexample from stronger hereditary proof. No source-status/cert/queue change.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript e759dccb18d6a95b113ee9e947c16f5dfa4dadc9. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "d9695832410244848f23cec96ed01fda",
+    "receipt_sha256": "e75d7aad2b0487feafe94e804f5e887d0a6a203066d8b77ef465ca0ad5180e05",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}
