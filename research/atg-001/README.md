@@ -34,7 +34,7 @@ Here $w$ is projected width. For a segment of length $L$, integrating $L|\cos\th
 Fix at least two finite parties over the complex numbers with arbitrary finite local dimensions. Merge complementary cuts and discard trivial ones. For nonzero tensors put
 
 $$
-F(T)=\prod_c r_c(T)^{a_c},\qquad r_c(T)=\operatorname{rank}\operatorname{Flat}_c(T),\qquad a_c\ge0.
+F(T)=\prod_c r_c(T)^{a_c},\qquad r_c(T)=\mathrm{rank}\mathrm{Flat}_c(T),\qquad a_c\ge0.
 $$
 
 A cut integral of log ranks exponentiates to this form because there are finitely many distinct partitions. A normalized spectral point must preserve direct sums and products, take value one on a unit, and be monotone under local linear restrictions.
@@ -79,7 +79,7 @@ A triple of dimension four and three independent binary pairs on its triangle gi
 
 For sufficiency let $S_i,S_{ij}$ denote the full singleton and pair costs. Put an edge of weight $(S_i+S_j-S_{ij})/2$ between every pair and add a new center with equal spokes $(t-a)/2$. Pair weights are nonnegative by subadditivity (union of minimizing singleton cuts). At site $i$ the incident pair weights sum to $S_i+I_3/2$ since the sum of its three pair costs is the sum over the three complementary splits. Adding the spoke gives $S_i$. Each pair then costs $S_i+S_j$ minus twice its direct edge weight, as required. Complements exhaust all remaining regions.
 
-**Next test.** Move to five visible regions and a separate purifier. For a six-site star with one shared label, compare the five-party cyclic inequality against all grouped monogamy tests. Seek a separating weight vector or prove redundancy on this family.
+**Follow-up.** [The single-label theorem](star.md) resolves the six-site cyclic question and gives an inverse result.
 
 ## IV. Recover distance before claiming curvature
 
