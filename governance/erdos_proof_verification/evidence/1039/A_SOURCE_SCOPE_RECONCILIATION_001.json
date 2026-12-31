@@ -1,0 +1,126 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1039-A",
+  "problem_id": 1039,
+  "parent_cohort_issue": 3222,
+  "source_audit_issue": 2310,
+  "claim_sha": "963a82cbc9f035f237c4e9bc758e41709afdc988",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "3b7fb380be7199b42024b1869cfa840359a16bdfc995951273c73c4b7a06ff78",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6573336878,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2310#issuecomment-6573336878",
+      "sha256": "df9b64ffcb1c3bab9a70cc011c41ac4474264ab146b405aa23ef874db2f9b48f"
+    },
+    {
+      "id": 8233457362,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2310#issuecomment-8233457362",
+      "sha256": "ce5ff7bb11ec9e730be6b86e2feb7e0c69fff78973f8c7bfead30948e34e96ee"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1039,
+    "blob": "812e6075154b814b508366a8b307daf53830748d",
+    "path": "governance/erdos_compendium/editorial/1039.md",
+    "norm": "50fa214e5268c51c27807db1188f1b6964d7a9dcfe196d992ab0c1d3d81c3317",
+    "maths": 13,
+    "stage": "812a79c6fe3221050233755ba2a4deab67b1bf09",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "1039-KLR.txt": {
+      "file": "1039-KLR.txt",
+      "sha256": "24bea0b62404d05ab0e4c8a1391a8ccc058575c3f70a1abbcecff61004c7ccde",
+      "bytes": 97679
+    },
+    "1039-EHP58.txt": {
+      "file": "1039-EHP58.txt",
+      "sha256": "e4beb2a17a3622e9cd4d1eb54aefdea6628ef1c4261b49900da1198a151e5060",
+      "bytes": 40321
+    },
+    "1039-catalogue.html": {
+      "file": "1039-catalogue.html",
+      "sha256": "eec84d9b3adc198fce746097fe002aa5eef3806322e161d59f3f2f24b9450029",
+      "bytes": 29230
+    },
+    "1039-KLR.pdf": {
+      "file": "1039-KLR.pdf",
+      "sha256": "49ada70f29f7fa035a2c993278f6d1e6df2ce02543ff02d02b6ff24d50f607f0",
+      "bytes": 879101
+    },
+    "1039-forum.html": {
+      "file": "1039-forum.html",
+      "sha256": "39f60e8be2ed12b25a8c0cdcca76226cf5ae3e1c69efe2a776e5fd497571f35a",
+      "bytes": 72147
+    },
+    "1039-FC.lean": {
+      "file": "1039-FC.lean",
+      "sha256": "e4d5881e99da1fce29699ac237c0a018bdb5b9f02daa283009b9d92c48041b4c",
+      "bytes": 2847
+    },
+    "1039-EHP58.pdf": {
+      "file": "1039-EHP58.pdf",
+      "sha256": "5d20ad770563e425ac3343e31581859a24facabf744f10489b8f8d201b0ec12a",
+      "bytes": 4304732
+    },
+    "1039-site.html": {
+      "file": "1039-site.html",
+      "sha256": "0182e2684610f80339736ac2aac3f713a4218d978d216a67bae33ed07c76eefa",
+      "bytes": 29230
+    },
+    "1039-LeanREADME.md": {
+      "file": "1039-LeanREADME.md",
+      "sha256": "a84b9496237dbe20c990c9a20fd1f04d101a856ca8d72755886880c116f76eaf",
+      "bytes": 1458
+    },
+    "1039-external.lean": {
+      "file": "1039-external.lean",
+      "sha256": "0d643fc771036648cc05476ef1688eee02285b4cb7dbb092072a055e72d034d0",
+      "bytes": 282105
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "ec82c0aad2b5995624236c738711c0a26baebe74733193f7e8d3da8c1649c77e",
+      "bytes": 606
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "ca1bd44a19f9a0458c2885c04fb07fff937e32341fcfecbcecab48f2f1ef801f",
+      "bytes": 204
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2310#issuecomment-8233457362 reused in full. Original issue 2310 remains open. No independent specialist or certification claim.",
+    "current": "SOURCE-CRITICAL REFRESH / Dec30 #1039. Original EHP58 printed p134 Problem 3 recovered/read; original PDF SHA256 5d20ad770563e425ac3343e31581859a24facabf744f10489b8f8d201b0ec12a confirms monic roots in unit disk, worst-case inradius and c/n question. KLR arXiv2503.18270v1 actual 44pp PDF SHA25649ada70f29f7fa035a2c993278f6d1e6df2ce02543ff02d02b6ff24d50f607f0 Thm8 derives c/(n sqrt(log n)) from area Thm1 and inradius Lemma9; source argument and exact strict open lemniscate inspected. Current Dec20 catalogue HTML SHA2560182e2684610f80339736ac2aac3f713a4218d978d216a67bae33ed07c76eefa explicitly links unendorsed stronger log2/n claim; forum SHA25639f60e8be2ed12b25a8c0cdcca76226cf5ae3e1c69efe2a776e5fd497571f35a provides Price/Sothanaphan product estimate and external formalization. Actual KitaKen1/erdos1039-lean@9ae46727eef654665a51e8341961feb0127a2a44 Lean4Web_CopyPaste.lean blobefc244f5d31674970b4ea0370b20c31955c779ea SHA2560d643fc771036648cc05476ef1688eee02285b4cb7dbb092072a055e72d034d0, theorem1039, erdos1039_rho_lower_bound_log_two_div, Rn_upper_bound_pi_div_two_mul have actual proof bodies, no textual sorry/admit/axiom found; no GCL kernel replay. Exact FC main384a0d0e79b08027ae992a3feda8fa75c794806a SHA256e4d5881e99da1fce29699ac237c0a018bdb5b9f02daa283009b9d92c48041b4c still open/placeholder. Material new source-status conflict; hold editorial acceptance pending protected reconciliation, not a claim of GCL solution. No duplicate research, external communication, or status promotion.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 812e6075154b814b508366a8b307daf53830748d. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual EHP58 p134 and KLR Theorem8 / Lemma9 source; exact external theorem1039 target direct universal lower log(2)/n and existential upper pi/(2n), for positive degree and closed-unit-disk roots and strict lemniscate. The new source is not independently rebuilt, current catalogue unendorsed."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2310#issuecomment-8233457362 reused in full. Original issue 2310 remains open. No independent specialist or certification claim.",
+    "current": "SOURCE-CRITICAL REFRESH / Dec30 #1039. Original EHP58 printed p134 Problem 3 recovered/read; original PDF SHA256 5d20ad770563e425ac3343e31581859a24facabf744f10489b8f8d201b0ec12a confirms monic roots in unit disk, worst-case inradius and c/n question. KLR arXiv2503.18270v1 actual 44pp PDF SHA25649ada70f29f7fa035a2c993278f6d1e6df2ce02543ff02d02b6ff24d50f607f0 Thm8 derives c/(n sqrt(log n)) from area Thm1 and inradius Lemma9; source argument and exact strict open lemniscate inspected. Current Dec20 catalogue HTML SHA2560182e2684610f80339736ac2aac3f713a4218d978d216a67bae33ed07c76eefa explicitly links unendorsed stronger log2/n claim; forum SHA25639f60e8be2ed12b25a8c0cdcca76226cf5ae3e1c69efe2a776e5fd497571f35a provides Price/Sothanaphan product estimate and external formalization. Actual KitaKen1/erdos1039-lean@9ae46727eef654665a51e8341961feb0127a2a44 Lean4Web_CopyPaste.lean blobefc244f5d31674970b4ea0370b20c31955c779ea SHA2560d643fc771036648cc05476ef1688eee02285b4cb7dbb092072a055e72d034d0, theorem1039, erdos1039_rho_lower_bound_log_two_div, Rn_upper_bound_pi_div_two_mul have actual proof bodies, no textual sorry/admit/axiom found; no GCL kernel replay. Exact FC main384a0d0e79b08027ae992a3feda8fa75c794806a SHA256e4d5881e99da1fce29699ac237c0a018bdb5b9f02daa283009b9d92c48041b4c still open/placeholder. Material new source-status conflict; hold editorial acceptance pending protected reconciliation, not a claim of GCL solution. No duplicate research, external communication, or status promotion.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 812e6075154b814b508366a8b307daf53830748d. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual EHP58 p134 and KLR Theorem8 / Lemma9 source; exact external theorem1039 target direct universal lower log(2)/n and existential upper pi/(2n), for positive degree and closed-unit-disk roots and strict lemniscate. The new source is not independently rebuilt, current catalogue unendorsed.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "bc9d7169eacc457794e17dd736bf798d",
+    "receipt_sha256": "83e8115a0ee75068dd1854f78f8c7409bdfaaf35fb9e737e5e1ee7e52cab6b37",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}
