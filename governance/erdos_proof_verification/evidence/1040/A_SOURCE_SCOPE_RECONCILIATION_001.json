@@ -1,0 +1,140 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1040-A",
+  "problem_id": 1040,
+  "parent_cohort_issue": 3222,
+  "source_audit_issue": 2311,
+  "claim_sha": "7c08ff93f59c6d4092696bc527ba954302aaee50",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "f65a2383c3263b167ad5c515b0d0c7a64e2596c4b55f001eed3d4e07ab13bbf3",
+  "source_audit_issue_live_state": "CLOSED_COMPLETED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6395561976,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2311#issuecomment-6395561976",
+      "sha256": "809d884d6d6133db28ecc1cc75803a6101593d7ae631ffa6783b1a1a85bf355f"
+    },
+    {
+      "id": 6428891263,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2311#issuecomment-6428891263",
+      "sha256": "f1ad8525e91826b00883596c3461f08ffbd9464048970830b6219cfac6936031"
+    },
+    {
+      "id": 6429608932,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2311#issuecomment-6429608932",
+      "sha256": "69e73f34c202d60a3534294a21ec98d30b2539cda79d718be9bf59281ff4ade3"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1040,
+    "blob": "c82cac6a36a121e38e1fb8a1de17441985fe020a",
+    "path": "governance/erdos_compendium/editorial/1040.md",
+    "norm": "a4ac9590d421943b0d8ecc7f0c6157113cf371796048555351fdd68f74b49504",
+    "maths": 11,
+    "stage": "44a5440d1ba981216ed44f32015407cea94c55f9",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_changed": false
+  },
+  "next_action": "Protected Phase A evidence and custody; preserve original source integrity and separate scoped editorial decision.",
+  "literature_status_current": "SOURCE_CONFLICT__CAPACITY_ONE_EXTERNAL_CLAIMS_AND_EXACT_LIMSUP_JIG_TARGET",
+  "source_files": {
+    "EHP58.pdf": {
+      "file": "EHP58.pdf",
+      "sha256": "5d20ad770563e425ac3343e31581859a24facabf744f10489b8f8d201b0ec12a",
+      "bytes": 4304732
+    },
+    "1040-catalogue.html": {
+      "file": "1040-catalogue.html",
+      "sha256": "f806cefae4680c390e4c3bb993f5a2c3e788a01bbdd666b972883afcff512cc2",
+      "bytes": 29991
+    },
+    "1040-GhRa.pdf": {
+      "file": "1040-GhRa.pdf",
+      "sha256": "51408a01e27efa4382548a4be92c70e803ed8300a5a2a4c50349a283701a03d4",
+      "bytes": 397224
+    },
+    "1040-Tz.pdf": {
+      "file": "1040-Tz.pdf",
+      "sha256": "669159c52485246aadeb2b6822236d8fb1443f3bfbac23b26bb70fc38c61c875",
+      "bytes": 362755
+    },
+    "1040-README.md": {
+      "file": "1040-README.md",
+      "sha256": "dce7759e3a17d541d4e0ff4623b71b338af7fcf5d0de248a3739ffe69589ed4d",
+      "bytes": 16466
+    },
+    "1040-Core.lean": {
+      "file": "1040-Core.lean",
+      "sha256": "b893cf5aa2e768b85bf5f775cb74477f5ca41364191f240f8b2349ae7eb25353",
+      "bytes": 2304
+    },
+    "1040-lean-Erdos1040FC.lean": {
+      "file": "1040-lean-Erdos1040FC.lean",
+      "sha256": "f25902d623aa6abb2da1133edce76044741547d6b8e93c79c0882c262f6fff17",
+      "bytes": 4348
+    },
+    "1040-VERIFICATION.md": {
+      "file": "1040-VERIFICATION.md",
+      "sha256": "3cd2e0dfceda004a4de5300f9cc6a64027689d7cadf0aa8e53d6930435a79b86",
+      "bytes": 5597
+    },
+    "1040-FC-PR.lean": {
+      "file": "1040-FC-PR.lean",
+      "sha256": "5678bc4e60fe747361f48f6aca3a9654757c5d7f36929198e51076e9bb1f528d",
+      "bytes": 3037
+    },
+    "1040-Jig.lean": {
+      "file": "1040-Jig.lean",
+      "sha256": "423c657d0612ef4d66439b0557d3493f4487b3cb0a6bd5e05ec1eaa4e957cb15",
+      "bytes": 209613
+    },
+    "1040-Erdos1040CapacityPolynomialSublevels.lean": {
+      "file": "1040-Erdos1040CapacityPolynomialSublevels.lean",
+      "sha256": "8340afa2a4cea53d64b13f98ec68d56fea8f5a062c8ef4de1d4f4f4ae8510ffe",
+      "bytes": 1564
+    },
+    "1040-677f4878-3c59-431e-9d87-3f7604a722f0.json": {
+      "file": "1040-677f4878-3c59-431e-9d87-3f7604a722f0.json",
+      "sha256": "b3b6e030e166a7578a811a872ffcfca80b8028f5077fcd3abcc3f497bbe4d1e6",
+      "bytes": 414
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "bec6edd106b81779c025e793b3eac5df4d034e1e5fbb560bc479d53245890191",
+      "bytes": 2402
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "7b50fe0825fe55634f8b2946be5b038f1b6496dba861618107cdde0471b83720",
+      "bytes": 321
+    }
+  },
+  "source_lock": {
+    "original": "EHP58 pp135\u2013136 Problem4 and Theorem6 closed infinite F, arbitrary positive degree with repetitions, planar strict unit sublevel area. Two questions not equivalent; source issue terminal bounded COMPLETE unchanged.",
+    "current": "Current catalogue OPEN Dec21, capacity-zero variation and linked vanishing proof, no merged FC statement; #5300 OPEN head67366c3b4d36ce9b35749d86705b98773aead324 exact limsup definition.",
+    "new_claim": "Actual Ghosh\u2013Ramachandran arXiv2604.03036 Example2.1 fixed capacity t in (0,1) small area, Theorems3.1/3.3 greater-than-one and rate. Tzachristas arXiv2609.06050 Theorem1.1 and Cor7.3 exact capacity1 and broader closed F. KitaKen1 e26bb676312a0f334415c5d8f7ec5f535de85cb8 local inf-diameter target unconditional, author-reported builds/axioms only; no native run. Separate Jig pin a23af0a9a7a426a97d5b7efd8ccc2a5a4f5eaa7c actual Statements target and Submission proof exact limsup, native run34007428692/job101417112758 success, expired log HTTP410, other duplicate run cancelled. Source not GCL replay and FC PR unmerged."
+  },
+  "semantic_comparison": {
+    "original": "EHP58 pp135\u2013136 Problem4 and Theorem6 closed infinite F, arbitrary positive degree with repetitions, planar strict unit sublevel area. Two questions not equivalent; source issue terminal bounded COMPLETE unchanged.",
+    "current": "Current catalogue OPEN Dec21, capacity-zero variation and linked vanishing proof, no merged FC statement; #5300 OPEN head67366c3b4d36ce9b35749d86705b98773aead324 exact limsup definition.",
+    "new_claim": "Actual Ghosh\u2013Ramachandran arXiv2604.03036 Example2.1 fixed capacity t in (0,1) small area, Theorems3.1/3.3 greater-than-one and rate. Tzachristas arXiv2609.06050 Theorem1.1 and Cor7.3 exact capacity1 and broader closed F. KitaKen1 e26bb676312a0f334415c5d8f7ec5f535de85cb8 local inf-diameter target unconditional, author-reported builds/axioms only; no native run. Separate Jig pin a23af0a9a7a426a97d5b7efd8ccc2a5a4f5eaa7c actual Statements target and Submission proof exact limsup, native run34007428692/job101417112758 success, expired log HTTP410, other duplicate run cancelled. Source not GCL replay and FC PR unmerged.",
+    "negative_control": "912 exact deletion identities prove finite Fekete diameters nonincreasing mathematically: product deletions P^(N-2); limit=inf tail. 8568 rational grid two-root disk checks; unbounded F inf area zero from distant pair. No compact cap1 proof replay."
+  },
+  "finite_fixture": {
+    "control_capture": "061cd2632d954dc98235e37122a94964",
+    "receipt_sha256": "6a61301d733db8a95624ffab7f075d4730b277832b9ad98580e7d26840e2b61f",
+    "scope": "912 exact deletion identities prove finite Fekete diameters nonincreasing mathematically: product deletions P^(N-2); limit=inf tail. 8568 rational grid two-root disk checks; unbounded F inf area zero from distant pair. No compact cap1 proof replay."
+  }
+}
