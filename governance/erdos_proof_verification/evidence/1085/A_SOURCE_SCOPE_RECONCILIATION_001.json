@@ -1,0 +1,149 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1085-A",
+  "problem_id": 1085,
+  "parent_cohort_issue": 3222,
+  "source_audit_issue": 2356,
+  "claim_sha": "d85e4c62e9c1d5f1ccc50721dbb9f032ffd0007c",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "745d22769166eea5fd50de446cb1cecc04b564e2b3ae782dab2d0d0417c48aab",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6162305404,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2356#issuecomment-6162305404",
+      "sha256": "c38b86ede6eda173bb823c5c96e43c359d35ab0989efbc914f33382841b8cd0c"
+    },
+    {
+      "id": 8197468729,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2356#issuecomment-8197468729",
+      "sha256": "8f6182e6fbd639940e7c8c2bdf7da6569b43107d8c54a5683867b5528000d57e"
+    },
+    {
+      "id": 8223682798,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2356#issuecomment-8223682798",
+      "sha256": "67a104da4ee4afe0c16948c6a01edd497537d617f6febbb7654146b8f391c49c"
+    },
+    {
+      "id": 8223692421,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2356#issuecomment-8223692421",
+      "sha256": "6fb0ef5c57922f0791098e6833b9ceb0e596c0433ec913e37557b8bf5a5dee63"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1085,
+    "blob": "e432fde1f5544c2376b17a078bea24cb2fcf006f",
+    "path": "governance/erdos_compendium/editorial/1085.md",
+    "norm": "7f3884f82ccbe44847ca38efca5cd041a7575a1f022bad6f311bfca6e1ef29e8",
+    "maths": 20,
+    "stage": "ddd0327e1683c341fc822a1d6487634f1ed22857",
+    "batch": "DA",
+    "cohort": 3222,
+    "cohort_key": "1001-1100",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "1085-Yu-Strong.lean": {
+      "file": "1085-Yu-Strong.lean",
+      "sha256": "7281c332750749583d859f4ef7313b3dbef542a8c98c60bc2b69a49205a44884",
+      "bytes": 1943
+    },
+    "1085-Swanepoel.pdf": {
+      "file": "1085-Swanepoel.pdf",
+      "sha256": "810b1d64385b8f6ea31100e61552bbf8cf94cc312a057b9eee5c1f61c85c0a17",
+      "bytes": 294332
+    },
+    "1085-Yu-CriticalLine.lean": {
+      "file": "1085-Yu-CriticalLine.lean",
+      "sha256": "3d6dd1edf036c28d05c1b40d9f78a8c3e1e7d3afd1f41d7dd850148af294069d",
+      "bytes": 1295
+    },
+    "1085-Er1975.pdf": {
+      "file": "1085-Er1975.pdf",
+      "sha256": "fc1b5966a19a3e0a0eebbc65ae277037f5d3f818e1b1c45f0fe525564a5d32cf",
+      "bytes": 1821105
+    },
+    "1085-SST.pdf": {
+      "file": "1085-SST.pdf",
+      "sha256": "81bdf6d18f813590283352f163d6391f37ed4b39166b5651723fb0e689f61323",
+      "bytes": 741352
+    },
+    "1085-Yu-Solution.lean": {
+      "file": "1085-Yu-Solution.lean",
+      "sha256": "31c3fd434054bd1048adfe3885a7387f66a08123bfbd74f2bc189d65ba151684",
+      "bytes": 1463
+    },
+    "1085-Yu.pdf": {
+      "file": "1085-Yu.pdf",
+      "sha256": "d404e066604853063f308c9b42037ab0612d522b6b70f3e145cdc0bcd6ef3bf8",
+      "bytes": 417199
+    },
+    "1085-Martini.pdf": {
+      "file": "1085-Martini.pdf",
+      "sha256": "9ba71d8685885011464ad22f8d14e0db2847cf22455fad3a7e0b8167e24d5353",
+      "bytes": 540146
+    },
+    "1085-catalogue.html": {
+      "file": "1085-catalogue.html",
+      "sha256": "fe32a027c0b33dae7b7fa506a7814576c1b92feed600d8b82f2ddf280ddbeb1e",
+      "bytes": 30524
+    },
+    "1085-Zahl.pdf": {
+      "file": "1085-Zahl.pdf",
+      "sha256": "9145f6e4eae1a27312c0843a6054e2f71aa06a65417d9ff192d4db1515eb69be",
+      "bytes": 442094
+    },
+    "1085-OAI-Main.lean": {
+      "file": "1085-OAI-Main.lean",
+      "sha256": "eced7bf9ee2bdcb5a7ce512fb61b60337dda8d46ff9d5fad3f38734fad160897",
+      "bytes": 6375
+    },
+    "1085-Er1960.pdf": {
+      "file": "1085-Er1960.pdf",
+      "sha256": "e06d1aeb4419246a00227d3defaf9ea991e226677df36a38f5ba13c6602ace0e",
+      "bytes": 650501
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "c3feb5f0eaff4eac7ec2ef0b521ddcc75e5eba66dc199dabdb6d314b727147a3",
+      "bytes": 877
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "a8f1d5cec48f5215acb40c692cd293976a98cfb6b6f156a33922ba710255cf59",
+      "bytes": 890
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2356#issuecomment-8223692421 reused in full. Original issue 2356 remains open. No independent specialist or certification claim.",
+    "current": "Bibliographic correction to 8223682798: SST84 Corollary 2 is on printed p303 (last PDF leaf), not p299. The theorem statement and PDF digest are unchanged.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript e432fde1f5544c2376b17a078bea24cb2fcf006f. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual original 1975 p103, Er1960, SST theorem p303, corrected Zahl2022, Swanepoel, new Martini 3D and Yu subsequence planar sources and OAI sub4/3 declaration. Distinguish planar and higher-dimensional Lenz and dependencies, preserve version/proof holds."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2356#issuecomment-8223692421 reused in full. Original issue 2356 remains open. No independent specialist or certification claim.",
+    "current": "Bibliographic correction to 8223682798: SST84 Corollary 2 is on printed p303 (last PDF leaf), not p299. The theorem statement and PDF digest are unchanged.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript e432fde1f5544c2376b17a078bea24cb2fcf006f. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual original 1975 p103, Er1960, SST theorem p303, corrected Zahl2022, Swanepoel, new Martini 3D and Yu subsequence planar sources and OAI sub4/3 declaration. Distinguish planar and higher-dimensional Lenz and dependencies, preserve version/proof holds.",
+    "negative_control": "Exact source identity and six sections verified; weighted finite inclusion-exclusion illustration for #856 only; prior bounded source audits reused rather than repeated. Preflight capture binds exact stage to actual native source. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "2841d6edb813423fb141646ef7c3b28a",
+    "receipt_sha256": "34b21cdeb933d8bfc36f5aa6a22009f42406a44f102a9ec5336a937a7a2a1862",
+    "scope": "Exact source identity and six sections verified; weighted finite inclusion-exclusion illustration for #856 only; prior bounded source audits reused rather than repeated. Preflight capture binds exact stage to actual native source. No theorem proof or full kernel replay."
+  }
+}

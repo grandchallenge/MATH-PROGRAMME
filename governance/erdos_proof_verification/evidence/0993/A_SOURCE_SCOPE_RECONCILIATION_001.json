@@ -1,0 +1,134 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0993-A",
+  "problem_id": 993,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2264,
+  "claim_sha": "6114ecd40fc690198900e1d066828b4918bfa7c5",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "cf7ffb42ecb0152893e84400a2654a0543b9ce4e39b4268b74e3e2252ccc1a8e",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6918564495,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2264#issuecomment-6918564495",
+      "sha256": "349856aa3b0a338fe762a7e44934a1fd3b6829498f25840bfa1696bc70f08a73"
+    },
+    {
+      "id": 6918578146,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2264#issuecomment-6918578146",
+      "sha256": "a0fe3b1f0aa24c811dffcaa4b82288cc434864dae48ab3f20d8df933f9ac635c"
+    },
+    {
+      "id": 8190914926,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2264#issuecomment-8190914926",
+      "sha256": "093b2fdfcf468d9f43589dc70fc8eba96c1a19e2c995c78daf8aeb7e31ba76d1"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 993,
+    "blob": "8743ba6884a1b0df1e8c03f5f16c4081c975615d",
+    "path": "governance/erdos_compendium/editorial/0993.md",
+    "norm": "b67175eae8e5d10b5c6fe47c4786d20e9d83acfa663e32f71ca76b3cb702fdfe",
+    "maths": 5,
+    "stage": "ddd0327e1683c341fc822a1d6487634f1ed22857",
+    "batch": "DA",
+    "cohort": 3221,
+    "cohort_key": "0901-1000",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0993-PalomarBridge.lean": {
+      "file": "0993-PalomarBridge.lean",
+      "sha256": "50bb83a858a88d9cb3f02e76d14499cee4194ecf69a354ee80fa5813c60cb824",
+      "bytes": 4858
+    },
+    "0993-catalogue.html": {
+      "file": "0993-catalogue.html",
+      "sha256": "0813322e4f8014663a1680169f13d6348f88793c1f1a476ecd9270e0ac1773f3",
+      "bytes": 29847
+    },
+    "0993-Li.pdf": {
+      "file": "0993-Li.pdf",
+      "sha256": "ca2ac08a05ef62e8ed7504bb66a12b31eca9144097b581b87ececaca4baa7ec2",
+      "bytes": 751832
+    },
+    "0993-README.md": {
+      "file": "0993-README.md",
+      "sha256": "acc60aadaa0d71104225ec917df66843191b7b2221568b07f02c3d2bf9e534cd",
+      "bytes": 21358
+    },
+    "0993-Zhang-v11.pdf": {
+      "file": "0993-Zhang-v11.pdf",
+      "sha256": "ea563cb4b13525b2ba425a502ebebcb335ee8ce7fd3b5ef53d158f2436644f83",
+      "bytes": 413658
+    },
+    "0993-original.pdf": {
+      "file": "0993-original.pdf",
+      "sha256": "48f24df6c4ebff4a8405555147c3c6018aad02217c9ddd13b10a3dd23a4d833a",
+      "bytes": 1451396
+    },
+    "0993-Challenge.lean": {
+      "file": "0993-Challenge.lean",
+      "sha256": "0460c8ad3a0405df2930e4fc95c916f535fd0ee7b4402d27df86522466ffcb57",
+      "bytes": 7097
+    },
+    "0993-Solution.lean": {
+      "file": "0993-Solution.lean",
+      "sha256": "085e8b8faf17c05e4f0cd99b95d00ea687fe4b30de4a8c29064fea3c9f60dc82",
+      "bytes": 2049
+    },
+    "0993-Fang.pdf": {
+      "file": "0993-Fang.pdf",
+      "sha256": "5f18690883cc007852fed9082fe415b7fdd43ec8aa40d5091d59b39945a0278b",
+      "bytes": 468730
+    },
+    "0993-Statement.lean": {
+      "file": "0993-Statement.lean",
+      "sha256": "a0f34f681da76b90eab6cb3154bb907184ab50eeec6c6e8d8a70491405d1c01f",
+      "bytes": 2770
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "c3feb5f0eaff4eac7ec2ef0b521ddcc75e5eba66dc199dabdb6d314b727147a3",
+      "bytes": 877
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "a8f1d5cec48f5215acb40c692cd293976a98cfb6b6f156a33922ba710255cf59",
+      "bytes": 890
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2264#issuecomment-8190914926 reused in full. Original issue 2264 remains open. No independent specialist or certification claim.",
+    "current": "2026-12-29 MATERIAL SOURCE-STATUS CORRECTION \u2014 #993. The November return and critical review cannot be used to describe the question as merely unresolved. Recovered actual AMSE87 original PDF https://users.renyi.hu/~p_erdos/1987-33.pdf SHA256 48f24df6c4ebff4a8405555147c3c6018aad02217c9ddd13b10a3dd23a4d833a, Problem 3 on p.23 (tree or perhaps forest); explicitly shows disjoint union can destroy unimodality even when each arbitrary graph is unimodal, so tree and forest scopes are separate. Actual Fang\u2013Lu\u2013Nevo\u2013Yao\u2013Zheng 2609.20961v1 PDF SHA256 5f18690883cc007852fed9082fe415b7fdd43ec8aa40d5091d59b39945a0278b, Theorem 1.1 p.2 gives every forest above some absolute N0 (not full closure). Actual Li\u2013Vallier\u2013Zhang 2610.07943v1 PDF SHA256 ca2ac08a05ef62e8ed7504bb66a12b31eca9144097b581b87ececaca4baa7ec2, October 6 draft v2.2, Theorem 1.1 p.3 claims EVERY finite forest (so trees included), specifically credits prior Zhang\u2013Li Zenodo doi:10.5281/zenodo.22999166 and a second computer-assisted proof. Source explicitly labels provisional, not externally peer reviewed; \u00a78 names external formal statement erdos993_v22_final : Erdos993Statement, toolchain Mathlib v4.28.0; no independent kernel replay or axiom inventory here. Distinguish full external claim from actual certified status; do not repeat obsolete March specific-family-only summary and do not dispatch a duplicate universal Solve campaign. HOLD editorial admission pending primary Zhang\u2013Li source and protected external statement/proof-status comparison, but original AMSE87 source is now recovered.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 8743ba6884a1b0df1e8c03f5f16c4081c975615d. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual 1987 Problem 3, Fang sufficiently-large forest result, earlier full Zhang v1.1 exact pinned author primary and separate public Li/Vallier/Zhang October all-forest primary, external Palomar exact Challenge/Solution/bridge. Later linked Zenodo version not directly accessible; manuscript-specific history hold retained, do not claim read. Actual earlier author and independent second public proof plus exact formal statement suffice for bounded source exposition, not verification of the later version."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2264#issuecomment-8190914926 reused in full. Original issue 2264 remains open. No independent specialist or certification claim.",
+    "current": "2026-12-29 MATERIAL SOURCE-STATUS CORRECTION \u2014 #993. The November return and critical review cannot be used to describe the question as merely unresolved. Recovered actual AMSE87 original PDF https://users.renyi.hu/~p_erdos/1987-33.pdf SHA256 48f24df6c4ebff4a8405555147c3c6018aad02217c9ddd13b10a3dd23a4d833a, Problem 3 on p.23 (tree or perhaps forest); explicitly shows disjoint union can destroy unimodality even when each arbitrary graph is unimodal, so tree and forest scopes are separate. Actual Fang\u2013Lu\u2013Nevo\u2013Yao\u2013Zheng 2609.20961v1 PDF SHA256 5f18690883cc007852fed9082fe415b7fdd43ec8aa40d5091d59b39945a0278b, Theorem 1.1 p.2 gives every forest above some absolute N0 (not full closure). Actual Li\u2013Vallier\u2013Zhang 2610.07943v1 PDF SHA256 ca2ac08a05ef62e8ed7504bb66a12b31eca9144097b581b87ececaca4baa7ec2, October 6 draft v2.2, Theorem 1.1 p.3 claims EVERY finite forest (so trees included), specifically credits prior Zhang\u2013Li Zenodo doi:10.5281/zenodo.22999166 and a second computer-assisted proof. Source explicitly labels provisional, not externally peer reviewed; \u00a78 names external formal statement erdos993_v22_final : Erdos993Statement, toolchain Mathlib v4.28.0; no independent kernel replay or axiom inventory here. Distinguish full external claim from actual certified status; do not repeat obsolete March specific-family-only summary and do not dispatch a duplicate universal Solve campaign. HOLD editorial admission pending primary Zhang\u2013Li source and protected external statement/proof-status comparison, but original AMSE87 source is now recovered.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 8743ba6884a1b0df1e8c03f5f16c4081c975615d. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual 1987 Problem 3, Fang sufficiently-large forest result, earlier full Zhang v1.1 exact pinned author primary and separate public Li/Vallier/Zhang October all-forest primary, external Palomar exact Challenge/Solution/bridge. Later linked Zenodo version not directly accessible; manuscript-specific history hold retained, do not claim read. Actual earlier author and independent second public proof plus exact formal statement suffice for bounded source exposition, not verification of the later version.",
+    "negative_control": "Exact source identity and six sections verified; weighted finite inclusion-exclusion illustration for #856 only; prior bounded source audits reused rather than repeated. Preflight capture binds exact stage to actual native source. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "2841d6edb813423fb141646ef7c3b28a",
+    "receipt_sha256": "34b21cdeb933d8bfc36f5aa6a22009f42406a44f102a9ec5336a937a7a2a1862",
+    "scope": "Exact source identity and six sections verified; weighted finite inclusion-exclusion illustration for #856 only; prior bounded source audits reused rather than repeated. Preflight capture binds exact stage to actual native source. No theorem proof or full kernel replay."
+  }
+}
