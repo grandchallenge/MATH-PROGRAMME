@@ -1,0 +1,118 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0906-A",
+  "problem_id": 906,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2177,
+  "claim_sha": "8a0458cd6169c9eb49bb4d4e9d3d2a389f3d71f2",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "7d7649ceb7d9dc6df008c71d949c1cc346c7aa62a56bc2313a8f993941fe9033",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "historical_catalogue_status": "open",
+  "historical_catalogue_pin": "teorth/erdosproblems@536408716724a2402bdfa7c1d764bf83d64a8c89:data/problems.yaml",
+  "historical_catalogue_blob": "4e60263a80af6207aca494d2e1388e44fa372889",
+  "prior_source_returns_reused": [
+    {
+      "id": 6187282297,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2177#issuecomment-6187282297",
+      "sha256": "3d7fd1d75f6d110124cde7d95b1028309421862ac1ba0f72edc947347ccec90e"
+    },
+    {
+      "id": 8238644439,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2177#issuecomment-8238644439",
+      "sha256": "c88ea5163f699f063564506033a9be32b2310d6127ae15f3440f76c4da91e93c"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "stage": "18899fea8d36957a7a49b86505f713ca686b092b",
+    "n": 906,
+    "blob": "02d0bb02b220092b02be24c3cdd11efdcdfb4ce9",
+    "norm": "335b48b22bf7912de8436aaca47eaeaad2584532de54e82ac41a9dbe2cde3546",
+    "maths": 19,
+    "path": "governance/erdos_compendium/editorial/0906.md",
+    "proposed_disposition": "SOURCE-BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW",
+    "not_published": true
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY: exact historical and current claim comparison, bounded finite tests; not independent human/theorem review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A source-scope review, separate scoped editorial decision; original issue OPEN_RETURNED, no status/triage/cert promotion. No duplicate proving or heavy replay.",
+  "literature_status_current": "SOURCE_CONFLICT__EXTERNAL_TRANSCENDENTAL_COFINITE_THEOREM__ORIGINAL_ATTRIBUTION_AND_BR73_CONFLICT",
+  "source_files": {
+    "906-catalogue.html": {
+      "file": "906-catalogue.html",
+      "sha256": "c256f5b906e50aa1274e386890c868bcf1b0de2f9c956a5943e83f5ef409f53a",
+      "bytes": 29647
+    },
+    "0906-Er56.pdf": {
+      "file": "0906-Er56.pdf",
+      "sha256": "6c330ce41c04a88aed77c4a36ac022f46a15792b88dec2459ca7b11c6ae41ef3",
+      "bytes": 684674
+    },
+    "0906-Er82.pdf": {
+      "file": "0906-Er82.pdf",
+      "sha256": "b4d371de1f8527a73f1e14bcf44fb1f3e6ae5577891b106b77a04c520235f78d",
+      "bytes": 2464317
+    },
+    "0906-Hou.pdf": {
+      "file": "0906-Hou.pdf",
+      "sha256": "a85434cdea676a5d080e4ad0bf20ccd916592b889dc82a8ca209a26510677ede",
+      "bytes": 133421
+    },
+    "0906-Hou-pinned.pdf": {
+      "file": "0906-Hou-pinned.pdf",
+      "sha256": "e3c362a610477d5ed1ff8ebddf10f9f09fe43684187d89e54c55d4645f4a035f",
+      "bytes": 87727
+    },
+    "0906-Hou-Main.lean": {
+      "file": "0906-Hou-Main.lean",
+      "sha256": "215817ef233852566d3b63c2b268158dc6998d51e4c87638e97ff74efa0788c6",
+      "bytes": 9677
+    },
+    "0906-Hou-Audit.lean": {
+      "file": "0906-Hou-Audit.lean",
+      "sha256": "85d3f64ec0ba9003e8de90bbbea8446c57eed676fcec1505fa47bb0034743167",
+      "bytes": 557
+    },
+    "0906-FC.lean": {
+      "file": "0906-FC.lean",
+      "sha256": "bf5a897229abc7a466ad37645350b97fe36ce38fd227c1964d433e1e16957a53",
+      "bytes": 1696
+    },
+    "0906-boundary.py": {
+      "file": "0906-boundary.py",
+      "sha256": "0524617678f755ab1d5a317495a57c3b9e6cd78d48ca0c883bd9ae1f6cbd462e",
+      "bytes": 837
+    },
+    "0906-boundary.txt": {
+      "file": "0906-boundary.txt",
+      "sha256": "f87c161916b307dfc984c429c6660885b62101feb3696a1ac23323127cecf0b6",
+      "bytes": 181
+    }
+  },
+  "source_lock": {
+    "original": "Er56d Hungarian p216 question1 and cofinite-disk equivalence, English summary p217 item2. Er82e p72 retrospective both functions solved, p79 broad Barth-Schneider references; no exact source proof identified. Literal polynomial trivial, transcendental interpretation material.",
+    "current": "Catalogue OPEN Dec20 2026, current FC384a0d0e79b08027ae992a3feda8fa75c794806a research solved metadata and sorry body, transcendental predicate.",
+    "new_claim": "Hou paper Thm1.2 order exactly two and deterministic exp bound, cofinite property. Author repo at 27e2206b984c3a0a284eb411a92eb18d5f097e6a Main.lean explicit nonpolynomial entire growth and cofinite/dense subsequence theorem, not exact order. Native Actions32074933217/job95525973296 success, Audit.lean actually part of workflow, raw output expired HTTP410. Current author report separates BR73 Bulletin Thm1 vs 1975 erratum expanded Thm2; original publisher pages unavailable, cannot independently adjudicate BR conflict."
+  },
+  "semantic_comparison": {
+    "original": "Er56d Hungarian p216 question1 and cofinite-disk equivalence, English summary p217 item2. Er82e p72 retrospective both functions solved, p79 broad Barth-Schneider references; no exact source proof identified. Literal polynomial trivial, transcendental interpretation material.",
+    "current": "Catalogue OPEN Dec20 2026, current FC384a0d0e79b08027ae992a3feda8fa75c794806a research solved metadata and sorry body, transcendental predicate.",
+    "new_claim": "Hou paper Thm1.2 order exactly two and deterministic exp bound, cofinite property. Author repo at 27e2206b984c3a0a284eb411a92eb18d5f097e6a Main.lean explicit nonpolynomial entire growth and cofinite/dense subsequence theorem, not exact order. Native Actions32074933217/job95525973296 success, Audit.lean actually part of workflow, raw output expired HTTP410. Current author report separates BR73 Bulletin Thm1 vs 1975 erratum expanded Thm2; original publisher pages unavailable, cannot independently adjudicate BR conflict.",
+    "negative_control": "Exact 7650 squared coefficient and lower product inequalities; 4 perpendicular-diameter positive gaps. Original cofinite equivalent credited to Erd\u0151s; Borel-Cantelli requires summability, not derivative independence. Not full probability proof or kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "976733c6708744bfaeeba8d54b3a9263",
+    "receipt_sha256": "4f45f98eff340936779dcd4708a7b782d6715f26a662eb101673597c26a40e87",
+    "scope": "Exact 7650 squared coefficient and lower product inequalities; 4 perpendicular-diameter positive gaps. Original cofinite equivalent credited to Erd\u0151s; Borel-Cantelli requires summability, not derivative independence. Not full probability proof or kernel replay."
+  }
+}
