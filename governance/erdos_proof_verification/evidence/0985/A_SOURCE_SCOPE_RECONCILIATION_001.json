@@ -1,0 +1,106 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0985-A",
+  "problem_id": 985,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2256,
+  "claim_sha": "3151d9b1eb8a4ec798bbb563ff8eef94fc5bb07f",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "0085f94937dab60ccd7775d2390ab7d17b63c6379224719adcb2c4325bcb01ed",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6928377661,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2256#issuecomment-6928377661",
+      "sha256": "8fd6e2cf929a7c3a712dbd654bbd352a70cee1889688a310caa287c194b60929"
+    },
+    {
+      "id": 6928382957,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2256#issuecomment-6928382957",
+      "sha256": "81ec5faf3a7425e3cfdcd817252409f923eb2b8c570fd99690251fe048b92667"
+    },
+    {
+      "id": 8190366261,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2256#issuecomment-8190366261",
+      "sha256": "b9e0c2f892ca280cfa0754018293cc661ba39ae9f7d3995eb413d8d5e2f14956"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 985,
+    "blob": "c754dd421f0c1d63d37e4e35501cf9fc521d501a",
+    "path": "governance/erdos_compendium/editorial/0985.md",
+    "norm": "1e968c834f022b3dc3324b9e3d3b59291e28d5aa4e0c375a312baf21eceacc32",
+    "maths": 16,
+    "stage": "dbc488658fce22b1384d494ce2023de7cb2261c7",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0985-original.pdf": {
+      "file": "0985-original.pdf",
+      "sha256": "d4890fa9732ceb29d66e206fc1c289a5ee0479d33576723ead1e94bf4eb09a82",
+      "bytes": 9283101
+    },
+    "0985-McGown.pdf": {
+      "file": "0985-McGown.pdf",
+      "sha256": "fd6ed9e51ca9fb59c4af79739ffd1fc51aa775d693400af20c3c3a72fd96ed80",
+      "bytes": 129240
+    },
+    "0985-catalogue.html": {
+      "file": "0985-catalogue.html",
+      "sha256": "f4130742702773c5e6863ce7fb369875f454a13c3c05fdc6a95bb4c1e8511ef5",
+      "bytes": 30444
+    },
+    "0985-GRH-Main.lean": {
+      "file": "0985-GRH-Main.lean",
+      "sha256": "40da180aea415129d3f2c2f374c6ba4606be91a199871efc84a1d19a67a17c6d",
+      "bytes": 1141
+    },
+    "0985-GRH-Statements.lean": {
+      "file": "0985-GRH-Statements.lean",
+      "sha256": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+      "bytes": 783
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "9bd5ef3dda3b7c305ecc0137646cc523c9512e579543f5a1d03dfd159b4e5490",
+      "bytes": 2315
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "3f53bd534628474378ace06bee213c3e0f422961c20132adf5447e0821941c51",
+      "bytes": 499
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2256#issuecomment-8190366261 reused in full. Original issue 2256 remains open. No independent specialist or certification claim.",
+    "current": "SOURCE-STATUS RECONCILIATION HOLD / #985 \u2014 29 Dec 2026. Earlier return6928377661/crit6928382957 retained. Live Dec21 explicitly ODD primes now, resolves earlier literal p=2 discrepancy. Actual McGown\u2013Trevi\u00f1o\u2013Trudgian arXiv:1508.05182 PDF SHAfd6ed9e51ca9fb59c4af79739ffd1fc51aa775d693400af20c3c3a72fd96ed80 Theorem1 p1 condition GRH, least PRIME primitive root \u011d(p)<sqrt(p)\u22122 for p>2791, ordinary primitive root cutoff409 distinct; proof only conditional as printed. Independent local trial division primes and factor tests q^((p\u22121)/r)\u22601 for prime factors r|p\u22121, plus explicit set of powers size p\u22121; all 405 odd p\u22642791 pass q<p; max least root53 at2791. Current catalogue claims GRH resolution makes theorem unconditional; this depends on external December ERH/GRH proof and its exact Dirichlet-L statement and GCL adjudication. External reports include https://math.mit.edu/~drew/erh/index.html (Sutherland reported isolated comparator/axiom checks) and https://math.uwaterloo.ca/~mrubinst/openai_erh/ (external compile/replay report), not a local GCL certificate. Do not relaunch GRH campaign already owned elsewhere or promote proof status from an index. Preserve conditional route with fully closed finite bridge, hold final admission pending protected proof-status/source handling.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript c754dd421f0c1d63d37e4e35501cf9fc521d501a. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Recovered complete original 1965 p233 PDF after bounded resume (not incomplete); historical literal all primes, intended current odd p. Actual MTT2016 prime root cutoff2791 under GRH, plain root cutoff409 distinct. Exact pinned readable external GRH Main/Statements LFunction_eq_zero_re for every Dirichlet character, not zeta only. Exact trial division and direct generated-set verification 405 odd primes <=2791. No upstream GRH theorem promotion or independent replay."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2256#issuecomment-8190366261 reused in full. Original issue 2256 remains open. No independent specialist or certification claim.",
+    "current": "SOURCE-STATUS RECONCILIATION HOLD / #985 \u2014 29 Dec 2026. Earlier return6928377661/crit6928382957 retained. Live Dec21 explicitly ODD primes now, resolves earlier literal p=2 discrepancy. Actual McGown\u2013Trevi\u00f1o\u2013Trudgian arXiv:1508.05182 PDF SHAfd6ed9e51ca9fb59c4af79739ffd1fc51aa775d693400af20c3c3a72fd96ed80 Theorem1 p1 condition GRH, least PRIME primitive root \u011d(p)<sqrt(p)\u22122 for p>2791, ordinary primitive root cutoff409 distinct; proof only conditional as printed. Independent local trial division primes and factor tests q^((p\u22121)/r)\u22601 for prime factors r|p\u22121, plus explicit set of powers size p\u22121; all 405 odd p\u22642791 pass q<p; max least root53 at2791. Current catalogue claims GRH resolution makes theorem unconditional; this depends on external December ERH/GRH proof and its exact Dirichlet-L statement and GCL adjudication. External reports include https://math.mit.edu/~drew/erh/index.html (Sutherland reported isolated comparator/axiom checks) and https://math.uwaterloo.ca/~mrubinst/openai_erh/ (external compile/replay report), not a local GCL certificate. Do not relaunch GRH campaign already owned elsewhere or promote proof status from an index. Preserve conditional route with fully closed finite bridge, hold final admission pending protected proof-status/source handling.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript c754dd421f0c1d63d37e4e35501cf9fc521d501a. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Recovered complete original 1965 p233 PDF after bounded resume (not incomplete); historical literal all primes, intended current odd p. Actual MTT2016 prime root cutoff2791 under GRH, plain root cutoff409 distinct. Exact pinned readable external GRH Main/Statements LFunction_eq_zero_re for every Dirichlet character, not zeta only. Exact trial division and direct generated-set verification 405 odd primes <=2791. No upstream GRH theorem promotion or independent replay.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "7449679a4094453fb9366022e9ae289d",
+    "receipt_sha256": "3e52efc350301e729da3b4c43184f83294b6bf02baeda8d45cf277ad7c75da13",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

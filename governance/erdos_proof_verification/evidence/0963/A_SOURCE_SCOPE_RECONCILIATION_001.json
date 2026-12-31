@@ -1,0 +1,126 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0963-A",
+  "problem_id": 963,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2234,
+  "claim_sha": "31cbdeec72e065868426a56ccd15b8f390bfd557",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "4af4409029c05b952ba90aa8fabd0de3a21dcec17cb14dc33098f5aed78820a5",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 7063288736,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2234#issuecomment-7063288736",
+      "sha256": "676b6261378219549568f1657e649532c6b3f9b4bd024b0eeed014c11c04e792"
+    },
+    {
+      "id": 7063302266,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2234#issuecomment-7063302266",
+      "sha256": "fb17e0941fd74fbec3119a589b972869103f954ee269941c6965c66ec5cf87cb"
+    },
+    {
+      "id": 8187265559,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2234#issuecomment-8187265559",
+      "sha256": "636dd4785aa24fabd7cb6fd698562c5bfdba628f1d9c9f9bd2401bbc0b487f9d"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 963,
+    "blob": "e2cdd3910ca782fd92f76658ecd9feb169d32404",
+    "path": "governance/erdos_compendium/editorial/0963.md",
+    "norm": "8bf07768731185a4c71344588be836f1af5f0f8ffa339ab0e4a496e89f37bef7",
+    "maths": 24,
+    "stage": "dbc488658fce22b1384d494ce2023de7cb2261c7",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0963-cozuya-Challenge.lean": {
+      "file": "0963-cozuya-Challenge.lean",
+      "sha256": "8e7f8c4ed4c1aa390dc995149469453128ef3935a4a328bc620d20cca6e13e21",
+      "bytes": 3390
+    },
+    "0963-original.pdf": {
+      "file": "0963-original.pdf",
+      "sha256": "b2dc8978ca143027e8d5940211a71aaf69cde9f2d771499dad881d9fb27878ea",
+      "bytes": 1942030
+    },
+    "0963-catalogue.html": {
+      "file": "0963-catalogue.html",
+      "sha256": "6130802e55b81778ea92387ca4961306b9ebdbffcdb9d1673fff2506340c56f4",
+      "bytes": 29797
+    },
+    "0963-davis-README.md": {
+      "file": "0963-davis-README.md",
+      "sha256": "41caca872d5a440ffc8ff0e4cdb90ebdc3b487ddbdb8ecd5d8fa677a9b5763d4",
+      "bytes": 2258
+    },
+    "0963-cozuya-README.md": {
+      "file": "0963-cozuya-README.md",
+      "sha256": "d9e53828e0a77a13d3542907f7161c5b799d73220396b2eade01c0db8e91f184",
+      "bytes": 4154
+    },
+    "0963-davis-DENSE.md": {
+      "file": "0963-davis-DENSE.md",
+      "sha256": "a3cd31e29e37bb2760b5d7446793bad96925dc9994a6f07bf21293ec93d7afa8",
+      "bytes": 18441
+    },
+    "0963-txia-Main.lean": {
+      "file": "0963-txia-Main.lean",
+      "sha256": "bfbc1f7ec9f4609c60b0a3164fedf6e16e88917c5750b7a6017e081aa32b4379",
+      "bytes": 2614
+    },
+    "0963-davis-PROOF.md": {
+      "file": "0963-davis-PROOF.md",
+      "sha256": "16f658e046c949e2326d786eed497644e82db37186b11b7841c924219297f047",
+      "bytes": 10518
+    },
+    "0963-cozuya-Solution.lean": {
+      "file": "0963-cozuya-Solution.lean",
+      "sha256": "4408f6e1fcdaf5eced1a1a84016afe5fdcbf075063cd2a6410a1a7297d6a9239",
+      "bytes": 2434
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "9bd5ef3dda3b7c305ecc0137646cc523c9512e579543f5a1d03dfd159b4e5490",
+      "bytes": 2315
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "3f53bd534628474378ace06bee213c3e0f422961c20132adf5447e0821941c51",
+      "bytes": 499
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2234#issuecomment-8187265559 reused in full. Original issue 2234 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 HOLD #963 substantial December source-status change; original RESULT/1 7063288736 retained. Current catalogue Dec21 says KoishiChan asymptotic sketch and links two stronger projects. Actual 1337isnot1337/solved-conjectures@2c838c872c09a4c106bcd0e59f944e4748578e89 DENSE.md blob607dbbab37249317021d44b5cdd71480ce8f4ff7 asserts difference f(n)\u2212log2 n\u2192+infty; PROOF.md blob032c158... claims uniform floor-log minus6. Actual txia36079-bot/lean@424975ceed5964baa099ca23b5b6820176535062 Erdos963/Main.lean blob38cedec0705811c792f7beaecb2db9569203a1ab contains erdos963_second_order_lower_bound log2 n+(1/3)log2log2 n\u22126log2log2log2 n\u2212C and eventual floor. Registry PALOMAR-2026-12-15-000061-v1 SHA256 5b9cd97cd608fb24d3d1c157e0c2d8eccd1dcc5da0f9719dda41fbef10303705 source cozuya/erdos-963-dissociated@008501885acae25b3cad14a35a13ad80fba2820b run49070991613 reports uniform minus3, eventual floor beyond2^(2^163+3), second-order asymptotic lower1/3\u2212eps and upper1/2+eps. All-size exact floor still open. Registry/source statements are not local independent verification. Old draft pre-dates new results and is held pending source/axiom adjudication; no duplicate assignment or custody closure.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript e2cdd3910ca782fd92f76658ecd9feb169d32404. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Recovered original 1965 p188 actual base3 bound, base2 question and integer interval. Actual Ozols registered Challenge/Solution f(n) worst-case distinct reals, zero possible; uniform deficit3, explicit eventual floor beyond 2^(2^163+3), second-order coefficients 1/3-eps and 1/2+eps; no all-size floor closure. Other projects attributed separately."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2234#issuecomment-8187265559 reused in full. Original issue 2234 remains open. No independent specialist or certification claim.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 HOLD #963 substantial December source-status change; original RESULT/1 7063288736 retained. Current catalogue Dec21 says KoishiChan asymptotic sketch and links two stronger projects. Actual 1337isnot1337/solved-conjectures@2c838c872c09a4c106bcd0e59f944e4748578e89 DENSE.md blob607dbbab37249317021d44b5cdd71480ce8f4ff7 asserts difference f(n)\u2212log2 n\u2192+infty; PROOF.md blob032c158... claims uniform floor-log minus6. Actual txia36079-bot/lean@424975ceed5964baa099ca23b5b6820176535062 Erdos963/Main.lean blob38cedec0705811c792f7beaecb2db9569203a1ab contains erdos963_second_order_lower_bound log2 n+(1/3)log2log2 n\u22126log2log2log2 n\u2212C and eventual floor. Registry PALOMAR-2026-12-15-000061-v1 SHA256 5b9cd97cd608fb24d3d1c157e0c2d8eccd1dcc5da0f9719dda41fbef10303705 source cozuya/erdos-963-dissociated@008501885acae25b3cad14a35a13ad80fba2820b run49070991613 reports uniform minus3, eventual floor beyond2^(2^163+3), second-order asymptotic lower1/3\u2212eps and upper1/2+eps. All-size exact floor still open. Registry/source statements are not local independent verification. Old draft pre-dates new results and is held pending source/axiom adjudication; no duplicate assignment or custody closure.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript e2cdd3910ca782fd92f76658ecd9feb169d32404. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Recovered original 1965 p188 actual base3 bound, base2 question and integer interval. Actual Ozols registered Challenge/Solution f(n) worst-case distinct reals, zero possible; uniform deficit3, explicit eventual floor beyond 2^(2^163+3), second-order coefficients 1/3-eps and 1/2+eps; no all-size floor closure. Other projects attributed separately.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "7449679a4094453fb9366022e9ae289d",
+    "receipt_sha256": "3e52efc350301e729da3b4c43184f83294b6bf02baeda8d45cf277ad7c75da13",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}
