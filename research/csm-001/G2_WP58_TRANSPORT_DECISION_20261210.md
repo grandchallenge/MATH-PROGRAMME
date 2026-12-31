@@ -2909,3 +2909,101 @@ by equality of the phased pairings, the uniform ordinary norm bound on the resid
 In Section 25.3 the initial exterior term therefore disappears for grids with spacing b satisfying $\log n=o(b)$ and $b=o(n)$, since even including the leftover strips the neighborhood fraction is $O((r+1)/b+(b+r)/n)$. The same conclusion holds for arbitrary observations of $o(n^2/(\log n)^2)$ cells or a square of side $o(n)$. It holds for any nonlinear combination of all the observed bits together.
 
 For the fine grid justified by physical equilibration in Section 25.3 we can reveal first a coarser subgrid of its corridors, with spacing a multiple of the fine period between $\sqrt n$ and $\sqrt n$ plus one fine period (choose the fine period to grow more slowly than $\sqrt n$). Include the leftover strips. This first conditional projection now vanishes. Subsequent increments must include the omitted fine corridors as well as the counts. Equivalently one may reveal all fine counts immediately after the sparse subgrid and measure the extra information of the remaining corridors last. Neither of these last two nonnegative contributions is bounded by the sparse theorem. The energy estimate for fixed blocks does not justify equilibration for the wider spacing above. Thus an unrestricted collective residual and finite-rate memory remain open.
+
+## 27. Equilibrating the joint allocation of charge across many blocks
+
+Keep the one-cell corridors of Section 25. Within each larger square patch, retain only ONE total over its block interiors, together with the corridor and leftover bits. We prove that the entire allocation of this total among the blocks supplies asymptotically no additional prediction on submacroscopic patches at fixed block side. The estimate is simultaneous across patches and permits arbitrary nonlinear interactions. The retained patch totals and exterior are still available jointly.
+
+### 27.1 A uniform variance inequality for heterogeneous blocks
+
+Take N independent blocks of m bits each with arbitrary positive weights on their states, with largest to smallest ratio at most B within each block. Condition on a fixed total k. Use expectation under this conditioned law. For an unordered pair of bits e let $\Delta_e$ denote the transposition difference. We claim
+
+$$
+\mathrm{Var}(f)\le \frac{C_{m,B}}{N}\sum_e\mathbb E|\Delta_e f|^2 .
+$$
+
+The constant may be very large but is independent of k, N and the list of weights. This is a product of bounded interacting blocks before conditioning. No inequality for an unrestricted interacting square is assumed.
+
+Write $X_i$ for a whole block and $Y_i$ for its count. We first prove
+
+$$
+\sum_i\mathrm{Var}(\mathbb E[f\mid X_i])
+\le (1+C N^{-1/8})\mathrm{Var}(f).
+$$
+
+By adjoint duality it suffices to bound the variance of a sum of centered single-block functions $g_i$ by the same factor times the sum of their variances. Complement all bits if necessary so $k\le mN/2$ and omit k zero. Constants below depend only on m and B. Let $p=k/N$. For distinct blocks use the ratio R of their joint marginal to the product of their conditioned marginals. It depends only on the two counts u,v. In a covariance we may replace R by
+
+$$
+R(u,v)-R(u,0)-R(0,v)+R(0,0)
+$$
+
+by centering. We separate a term $-uv/D$ with one common $D\asymp k$. For $k>N^{1/4}$ the remaining difference is $O(N^{-1-1/8}/p)$ pointwise. For smaller k we bound its pairing directly. Each marginal has positive-count probability at most Cp and second moment at most Cp, as verified below.
+
+The leading off-diagonal terms then sum to
+
+$$
+\frac{\sum_i|a_i|^2-|\sum_i a_i|^2}{D},
+\qquad a_i=\mathbb E[Y_i g_i].
+$$
+
+This is at most $C N^{-1}\sum_i\|g_i\|_2^2$. In the pointwise case the remainder vanishes on both axes, so Cauchy-Schwarz on positive counts bounds each error by $C N^{-1-1/8}\|g_i\|_2\|g_j\|_2$. Summation proves the projection estimate.
+
+### 27.2 Two uniform count estimates
+
+For $k\le N^{1/4}$ normalize each block count polynomial to have constant term one. Let W be the sum of their linear coefficients, of order N. In the product with zero, one or two blocks omitted, the coefficient of degree h at most k is
+
+$$
+\frac{W^h}{h!}(1+O(k^2/N)).
+$$
+
+Indeed the terms using h distinct linear factors have this value by the union bound on collisions or omitted indices in h weighted draws. For the upper bound dominate each polynomial coefficientwise by the product of the exponential of its linear term and $\exp(C\sum_{j=2}^m x^j)$, choosing C to dominate all higher coefficients. After extracting degree h relative to $W^h/h!$, the higher terms contribute a factor at most $\exp(CN\sum_{j=2}^m(h/W)^j)$. This proves the estimate and the marginal bound by taking coefficient ratios. With falling factorials, R is therefore
+
+$$
+\frac{(k)_{u+v}}{(k)_u(k)_v}+O(k^2/N),
+$$
+
+using zero for impossible joint counts. The leading ratio equals $1-uv/k+O_m(k^{-2})$ by finite expansion for $k\ge 2m$, enlarging constants for smaller k. For very small k this error alone is inadequate. On $u,v\in\{0,1\}$ the formula is exact before the coefficient error. For other positive pairs at least one count is at least two, with marginal probability $O(p^2)$. Thus the $O_m(k^{-2})$ error contributes at most $C p^{3/2}/k^2$ times the two function norms, and the coefficient error at most $Cpk^2/N$. Both are $O(N^{-1-1/8})$. Here D is k. In this dilute case the remainder estimate of Section 27.1 is understood after pairing, as just proved, rather than pointwise.
+
+For $k>N^{1/4}$ tilt the independent weights by $z^{Y_i}$ with total mean k. This preserves conditioning. The unique positive z exists by strict monotonicity and is bounded above in terms of m,B by the half-filling restriction. Since the probabilities of zero and one are respectively at least c and cz, and all positive probabilities sum to at most Cz, we have $z\asymp p$, variances comparable to p and centered absolute moments of each fixed order at least two bounded by Cp. Write D for the full independent variance, $D\asymp k$.
+
+Delete a set I of at most two blocks. Write $D_I$ for the remaining variance and $K_{j,I}$ for its cumulant of order j. At a bounded displacement d from the remaining mean on the lattice the independent sum has probability
+
+$$
+\frac{1}{\sqrt{2\pi D_I}}\left[
+1-\frac{d^2}{2D_I}-\frac{K_{3,I}d}{2D_I^2}
++\frac{K_{4,I}}{8D_I^2}-\frac{5K_{3,I}^2}{24D_I^3}
++O(k^{-3/2})\right].
+$$
+
+For detail, the zero and one atoms bound the product characteristic modulus by $\exp(-ck\sin^2(t/2))$ on the inversion interval. In $y=t\sqrt{D_I}$ truncate at $|y|\le k^{1/20}$ with exponentially small tail in a power of k. Near zero each log characteristic function has derivatives through order five bounded by Cp after centering, by bounded support and a denominator bounded away from zero. Beyond the Gaussian exponent retain
+$-iyd/\sqrt{D_I}+K_{3,I}(iy)^3/(6D_I^{3/2})$
+and the fourth cumulant term, plus half the square of the first two terms together in the exponential expansion. Taylor remainders are bounded by $C k^{-3/2}(1+|y|^{12})$ times the Gaussian. Odd terms integrate to zero and Gaussian moments 2, 4 and 6 give the displayed coefficients.
+
+The one-deletion probability divided by the full probability at k is bounded, proving the conditioned marginal bound. For R multiply the two-deletion probability by the full probability and divide by the two single-deletion probabilities. Displacements are $d_i+d_j,0,d_i,d_j$ respectively with $d_i=\mathbb E_z Y_i-u$ and $d_j=\mathbb E_z Y_j-v$. The prefactors have ratio $1+O(k^{-2})$ by cancellation of the linear variance changes. Replacing remaining cumulants and variances inside the corrections by their full values costs $O(k^{-2})$ since deletions change them by bounded amounts. Constants and linear terms cancel, leaving $1-d_i d_j/D+O(k^{-3/2})$. Taking the mixed difference gives the required term and error because $k^{-1/2}\le N^{-1/8}$. This completes both regimes.
+
+### 27.3 Induction and physical transport
+
+For bounded N the variance inequality follows from connectedness on each count sector and bounded weight ratios. Let $C_N$ denote the best uniform constant with the normalization of Section 27.1. Condition on each block in turn. The remaining law has the same form. Each edge survives at most $N-1$ deletions, and only $N-2$ for interblock edges. To avoid losing an order $1/N$ factor from internal edges use only interblock edges in the induction, starting at a fixed sufficiently large N. These transpositions alone connect each sector since the complete multipartite graph is connected. With $C_N$ henceforth for this stronger inequality, the sum of conditional variances and the projection estimate give
+
+$$
+(N-1-CN^{-1/8})\mathrm{Var}(f)
+\le C_{N-1}\frac{N-2}{N-1}\sum_{e\ \mathrm{interblock}}\mathbb E|\Delta_e f|^2.
+$$
+
+Thus $C_N\le(1+C'N^{-9/8})C_{N-1}$ for large N. The product converges. Adding internal edges proves the stated version.
+
+Tile by b by b interiors with single corridors and group consecutive periods into square patches of side L, a multiple of $b+1$. Leave any leftover strips revealed. Let P retain all exterior bits and one total per patch over its interiors. Given P the interiors in each patch have precisely the conditioned product law above with $m=2b^2$ and weight ratios bounded at fixed A,b. Different patches are conditionally independent. Tensorize variance, then average before using the Section 15.2 paths. There are $(L/(b+1))^2$ blocks per patch. Paths may cross corridors because the comparison is now in the original equilibrium law. As in Section 15.3 each edge is used by at most $C L^3$ endpoint pairs with path factor $C_A L$. The result is
+
+$$
+\boxed{\|(I-P)f\|^2\le C_{A,b}(L/n)^2\langle f,L_n f\rangle.}
+$$
+
+Here P also denotes conditional expectation. This estimate holds for the entire physical energy ball. For Q revealing in addition every individual block count,
+
+$$
+\sup_{t\ge0}\|(Q-P)R_n(t)\|^2\le 4a_0 C_{A,b}(L/n)^2 .
+$$
+
+The left side controls the sum of all intermediate squared prediction increments along any nested order revealing the fine counts. In particular every norm-unit nonlinear predictor centered given P has vanishing pairing with the residual when $L=o(n)$ at fixed b. For instance take L near $\sqrt n$ and b growing sufficiently slowly by a diagonal. Then both the number of patches and the number of blocks per patch diverge. For fixed b one can also take L near $\epsilon n$ and then send epsilon to zero.
+
+This removes the allocation within patches, including interactions across patches after conditional centering. It does not remove functions of the retained patch totals or of the fine exterior jointly with those totals. Section 26 cannot discard the fine exterior at the slow diagonal. The proof does not establish a uniform constant for growing b or the vanishing of the full prediction variance.

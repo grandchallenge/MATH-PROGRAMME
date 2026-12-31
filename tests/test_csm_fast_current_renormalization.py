@@ -664,3 +664,46 @@ class FastCurrentTests(unittest.TestCase):
         self.assertLessEqual(sum(sum(v)**2 for v in totals.values()),
                              len(cross)*energy)
         self.assertEqual(sum(map(len,totals.values())),9*31)
+    def test_heterogeneous_block_deletion(self):
+        from itertools import product
+        from math import prod
+        weights=[(1,2,7,3),(3,1,4,9),(2,5,1,2),(7,3,2,1)]
+        counts=[0,1,1,2]
+        def coeff(drop,k):
+            indices=[i for i in range(4) if i not in drop]
+            return sum(prod(weights[i][a] for i,a in zip(indices,x))
+                       for x in product(range(4),repeat=len(indices))
+                       if sum(counts[a] for a in x)==k)
+        for k in range(1,8):
+            total=coeff([],k)
+            ratios={}
+            for a,b in product(range(4),repeat=2):
+                u,v=counts[a],counts[b]
+                left=weights[0][a]*coeff([0],k-u)
+                right=weights[1][b]*coeff([1],k-v)
+                if not left*right:
+                    continue
+                joint=weights[0][a]*weights[1][b]*coeff([0,1],k-u-v)
+                ratio=F(joint*total,left*right)
+                self.assertEqual(ratio,ratios.setdefault((u,v),ratio))
+                self.assertEqual(ratio,F(total*coeff([0,1],k-u-v),
+                                          coeff([0],k-u)*coeff([1],k-v)))
+            if k==1:
+                self.assertEqual(ratios[1,1],0)
+            if k==7:
+                self.assertEqual(ratios[1,1],0)
+
+    def test_count_covariance_leading_term(self):
+        from math import perm
+        for k in range(1,50):
+            def ratio(u,v):
+                return F(perm(k,u+v),perm(k,u)*perm(k,v))
+            self.assertEqual(ratio(1,1)-ratio(1,0)-ratio(0,1)+ratio(0,0),
+                             -F(1,k))
+            for u in range(min(4,k)+1):
+                for v in range(min(4,k)+1):
+                    self.assertLessEqual(abs(ratio(u,v)-1+F(u*v,k))*k*k,128)
+        for n in range(3,16):
+            for i in range(n):
+                for j in range(i+1,n):
+                    self.assertEqual(sum(h!=i and h!=j for h in range(n)),n-2)
