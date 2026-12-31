@@ -673,20 +673,21 @@
           "kind": "SOURCE_SCOPE_RECONCILIATION",
           "issue_number": 3221,
           "cohort_issue_number": 3221,
-          "work_status": "VERIFIED_BOUNDED",
+          "work_status": "PROTECTED_ADMITTED",
           "review_status": "ROLE_SCOPED_CRITICAL_PASS",
           "evidence_refs": [
             "governance/erdos_proof_verification/evidence/0908/A_SOURCE_SCOPE_RECONCILIATION_001.json",
             "governance/erdos_proof_verification/evidence/0908/A_SOURCE_AND_DRIFT_REVIEW_001.md",
             "governance/erdos_proof_verification/evidence/0908/A_SOURCE_FIXTURE_001.txt",
-            "governance/erdos_proof_verification/evidence/0908/A_RETURN_BINDING_001.json"
+            "governance/erdos_proof_verification/evidence/0908/A_RETURN_BINDING_001.json",
+            "governance/erdos_proof_verification/evidence/0908/A_PROTECTED_CUSTODY_BINDING_001.json"
           ],
           "source_lock_receipt": "governance/erdos_proof_verification/evidence/0908/A_SOURCE_SCOPE_RECONCILIATION_001.json",
           "semantic_equivalence_receipt": "governance/erdos_proof_verification/evidence/0908/A_SOURCE_AND_DRIFT_REVIEW_001.md",
           "formal_replay_receipt": null,
           "axiom_report_receipt": null,
           "adversarial_review_receipt": "governance/erdos_proof_verification/evidence/0908/A_SOURCE_AND_DRIFT_REVIEW_001.md",
-          "protected_admission_ref": null,
+          "protected_admission_ref": "grandchallenge/MATH-PROGRAMME@0be8d5ac70c868653aca917320443a220a09d88f",
           "blocker": "SOURCE_CONFLICT_REPAIR_REQUIRED__ORIGINAL_SOURCE_INTEGRITY_SPECIALIST_HOLD_REMAINS"
         },
         "B": {
@@ -5065,20 +5066,21 @@
           "kind": "SOURCE_SCOPE_RECONCILIATION",
           "issue_number": 3221,
           "cohort_issue_number": 3221,
-          "work_status": "VERIFIED_BOUNDED",
+          "work_status": "PROTECTED_ADMITTED",
           "review_status": "ROLE_SCOPED_CRITICAL_PASS",
           "evidence_refs": [
             "governance/erdos_proof_verification/evidence/0958/A_SOURCE_SCOPE_RECONCILIATION_001.json",
             "governance/erdos_proof_verification/evidence/0958/A_SOURCE_AND_DRIFT_REVIEW_001.md",
             "governance/erdos_proof_verification/evidence/0958/A_SOURCE_FIXTURE_001.txt",
-            "governance/erdos_proof_verification/evidence/0958/A_RETURN_BINDING_001.json"
+            "governance/erdos_proof_verification/evidence/0958/A_RETURN_BINDING_001.json",
+            "governance/erdos_proof_verification/evidence/0958/A_PROTECTED_CUSTODY_BINDING_001.json"
           ],
           "source_lock_receipt": "governance/erdos_proof_verification/evidence/0958/A_SOURCE_SCOPE_RECONCILIATION_001.json",
           "semantic_equivalence_receipt": "governance/erdos_proof_verification/evidence/0958/A_SOURCE_AND_DRIFT_REVIEW_001.md",
           "formal_replay_receipt": null,
           "axiom_report_receipt": null,
           "adversarial_review_receipt": "governance/erdos_proof_verification/evidence/0958/A_SOURCE_AND_DRIFT_REVIEW_001.md",
-          "protected_admission_ref": null,
+          "protected_admission_ref": "grandchallenge/MATH-PROGRAMME@0be8d5ac70c868653aca917320443a220a09d88f",
           "blocker": "SOURCE_CONFLICT_REPAIR_REQUIRED__ORIGINAL_SOURCE_INTEGRITY_SPECIALIST_HOLD_REMAINS"
         },
         "B": {
