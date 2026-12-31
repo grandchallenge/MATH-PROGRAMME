@@ -1,0 +1,209 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1114-A",
+  "problem_id": 1114,
+  "parent_cohort_issue": 3223,
+  "source_audit_issue": 2385,
+  "claim_sha": "8b232575a4d4226850a410c4dfdec1c99ed51fef",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "1d92fcd76eab6f366440ec3e1d1b1db2d8e725bb9e046ad80c277d6abb47ff86",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6168865021,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2385#issuecomment-6168865021",
+      "sha256": "5fdfc6b5774cb37abd3ff5a14ed3037fbd2f5e57ef105e29dd11b502055e0c5e"
+    },
+    {
+      "id": 8221566526,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2385#issuecomment-8221566526",
+      "sha256": "2b9cadac6f98c318b5913bb28eff90a11521c5a48ff925ccbf43de22c1b925d5"
+    },
+    {
+      "id": 8261965053,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2385#issuecomment-8261965053",
+      "sha256": "224d8d1833cc0091bf9a91ac1bfd5f706de3e6ae2996f405425f6e6f9f073f2f"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1114,
+    "blob": "1eb8a28eeaa4045a4ff8bdff4414640a4c73ccac",
+    "path": "governance/erdos_compendium/editorial/1114.md",
+    "norm": "253fcfd91979e540554e603f6a20822c0879f148350b6c5fb7f0433ec1a0c8c8",
+    "maths": 32,
+    "stage": "29aca209a9b5f8c260a63b05a44afbf241343ab6",
+    "batch": "DS",
+    "cohort": 3223,
+    "cohort_key": "1101-1200",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "1114-page-index40.pdf": {
+      "file": "1114-page-index40.pdf",
+      "sha256": "d1c8d994cd5d4c42d7eb6b83ac2021924930a00c0d499ae75ec184a6405b4858",
+      "bytes": 358523
+    },
+    "1114-page-index38.pdf": {
+      "file": "1114-page-index38.pdf",
+      "sha256": "daecd203efbfc1e212ad6bd9483e7d751de546dc26f78286f614222067535947",
+      "bytes": 352541
+    },
+    "1114-Balint1960-pp33-40.pdf": {
+      "file": "1114-Balint1960-pp33-40.pdf",
+      "sha256": "8b3ee27a417338366d192aed50fac5c685b97af2e01359e763c623f5fa3e097f",
+      "bytes": 2797430
+    },
+    "1114-page-index41.pdf": {
+      "file": "1114-page-index41.pdf",
+      "sha256": "aa012a8148e6251962fb981cd938938e1f0098c65be810c1e3dccde37323a674",
+      "bytes": 240795
+    },
+    "1114-page-index39.txt": {
+      "file": "1114-page-index39.txt",
+      "sha256": "fa5d6e98b76698f5f0791ce0992d9951068c5466f2f381000f26fe4ecff937b5",
+      "bytes": 1307
+    },
+    "1114-page-index40.txt": {
+      "file": "1114-page-index40.txt",
+      "sha256": "040e0f8faead2222db77ecacbabaa5bbb6561282ce96a4d9abc07da206aa5ee4",
+      "bytes": 1093
+    },
+    "1114-catalogue.html": {
+      "file": "1114-catalogue.html",
+      "sha256": "4a44c2e1c736b8e5fb9a0b1319624f0c0ea3b195c7286fbde96ae708aaa50e05",
+      "bytes": 28210
+    },
+    "1114-page-index38.txt": {
+      "file": "1114-page-index38.txt",
+      "sha256": "a03d7a0fb757c724444cf1a0d4e3efc46da0039a1a47b98009cb8265ba501325",
+      "bytes": 1150
+    },
+    "1114-Lorch-range-receipt.json": {
+      "file": "1114-Lorch-range-receipt.json",
+      "sha256": "13a4e246f4406f813327ce765cc7eb585f9b25a40c1de3c70f9310da7f6c3909",
+      "bytes": 4546
+    },
+    "1114-review-url.txt": {
+      "file": "1114-review-url.txt",
+      "sha256": "d3960f4a51916d1496ba78a53fb986255e616616e0997da9daf4a3c65a82b120",
+      "bytes": 85
+    },
+    "1114-range.headers": {
+      "file": "1114-range.headers",
+      "sha256": "ce272f9fda2ba19ed7433743cb7da1f50eb4d981afc6d582327fdcfc8b39a1fd",
+      "bytes": 494
+    },
+    "1114-page-index36.txt": {
+      "file": "1114-page-index36.txt",
+      "sha256": "f3b01cfd053b28982b0b0a688f94c23e7928bd533eedb84f99d5613969575607",
+      "bytes": 775
+    },
+    "1114-page-index35.txt": {
+      "file": "1114-page-index35.txt",
+      "sha256": "2bfb40a11e034171c8bd0a72f7dff13881a69366f07c72f8c8a8db8a778d284d",
+      "bytes": 1435
+    },
+    "1114-page-index36.pdf": {
+      "file": "1114-page-index36.pdf",
+      "sha256": "62ad7f167c7f102b2dee67b2fe3a82b9b61c538edfd16f83b9d124f13823b92d",
+      "bytes": 363868
+    },
+    "1114-range.bin": {
+      "file": "1114-range.bin",
+      "sha256": "c1faea29ef07ced25c6743da878bed75b403da09688f386787a9df19364ecb05",
+      "bytes": 65536
+    },
+    "1114-Lorch1976-pp293-300.pdf": {
+      "file": "1114-Lorch1976-pp293-300.pdf",
+      "sha256": "1fed89723e1bf7f4eadd01fbd29dcef13785a1a1f4accdda0d567eb04ebd6146",
+      "bytes": 3346755
+    },
+    "1114-Erdos1114.lean": {
+      "file": "1114-Erdos1114.lean",
+      "sha256": "570e485a1548dd090451dc095ed1ed1128806631e1abff4893405f3e42ea1825",
+      "bytes": 68673
+    },
+    "1114-page-index39.pdf": {
+      "file": "1114-page-index39.pdf",
+      "sha256": "9bd055d9f6d65d41d4da8ac2386fcd3736ce57264a76855590b586156071d969",
+      "bytes": 377135
+    },
+    "1114-range-receipt.json": {
+      "file": "1114-range-receipt.json",
+      "sha256": "43420bb184307512897fd6a3ebcd79267c405ed791e33fc67420f0712056ff9f",
+      "bytes": 9378
+    },
+    "1114-page-index34.txt": {
+      "file": "1114-page-index34.txt",
+      "sha256": "ccc1d6eafddbf3f05f78bf7a08333007a64802ce950c908d6ed0c5a7d9d15652",
+      "bytes": 942
+    },
+    "1114-page-index35.pdf": {
+      "file": "1114-page-index35.pdf",
+      "sha256": "0881d2c969832089051549732fbefd5e6d73e0d791bdb21851b792d4ad730cfc",
+      "bytes": 427093
+    },
+    "1114-page-index34.pdf": {
+      "file": "1114-page-index34.pdf",
+      "sha256": "30edbe81efb35a3544e063ff105a13a101a4cdd5c9525b1141eb6eb99f85a905",
+      "bytes": 330480
+    },
+    "1114-page-index41.txt": {
+      "file": "1114-page-index41.txt",
+      "sha256": "c6535a6f0dc6de8910e046ac0ddd7ac6a871e0636d929cc15a8626988718a0c5",
+      "bytes": 279
+    },
+    "1114-page-index37.pdf": {
+      "file": "1114-page-index37.pdf",
+      "sha256": "2fe2796a0c4953f33a3fcd635ae95ea95d82c7fc10f9abeb127bba0aa8256a01",
+      "bytes": 348975
+    },
+    "1114-page-index37.txt": {
+      "file": "1114-page-index37.txt",
+      "sha256": "051e80499bf1dcd83c2c8cd8b89181a2548af09c0a3e06a4f1ac6bb5fbcadd0e",
+      "bytes": 1095
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "2fe73c70e633f1d042502024ccacd4d5b6f91dbcb8c33408a0980357b09a57a6",
+      "bytes": 289
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "0948134486462971ad673afab4f18362b1ddcb421f6eb9d6434091480882ae9e",
+      "bytes": 158
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2385#issuecomment-8261965053 reused in full. Original issue 2385 remains open. No independent specialist or certification claim.",
+    "current": "PRIMARY SOURCE RECOVERY / #1114: the prior exact page-image hold is resolved for bounded editorial exposition. Both original public journal archives successfully yielded authenticated HTTP 206 ranges with stable ETags (1960 bf16ae8618cde7f6ce8e18a7e988b8ec, volume 207798352 bytes; 1976 f44a7c6e7075b811fe902a114e559864, volume 135665657 bytes). Strict PDF xref/page-tree selected actual physical pages indices34\u201341 (printed33\u201340) https://real-j.mtak.hu/9390/1/MTA_MatematikaiLapok_1960.pdf and indices306\u2013313 (printed293\u2013300) https://real-j.mtak.hu/7424/1/MTA_ActaMathHung_27.pdf; derived exact-page extracts SHA256 8b3ee27a417338366d192aed50fac5c685b97af2e01359e763c623f5fa3e097f and 1fed89723e1bf7f4eadd01fbd29dcef13785a1a1f4accdda0d567eb04ebd6146 (NOT whole archive hashes). Actual printed B\u00e1lint p33 normalizes product from j=0..n (degree n+1); p36 image Step III explicitly strict inequality t_{k+1}-t_k > t_k-t_{k-1} only k-1>n/2, omitting even-n central straddling comparison. p39\u201340 summaries broad; Lorch p293 credits B\u00e1lint, Sections2\u20134 distinct arch/slope/critical-point laws, p296 another proof of intermediate (13) and fixed-rank limits. Actual pinned external Lean SHA570e485a1548dd090451dc095ed1ed1128806631e1abff4893405f3e42ea1825, theorem1606 exact corrected degree, weak gap monotonicity including even N=2(i+1) branch via phase-convex slope (1165ff); full independent kernel replay and strict central theorem not established. Original small example exact sqrt145>12. Current catalogue still has degree/root mismatch. Corrected exact staged article 29aca209a9b5f8c260a63b05a44afbf241343ab6 blob1eb8a28eeaa4045a4ff8bdff4414640a4c73ccac normalized SHA253fcfd91979e540554e603f6a20822c0879f148350b6c5fb7f0433ec1a0c8c8, 32 expressions, six sections, gate PASS. Capture f584089ad2cb4f019d8acf40b0902cc6/aed53abbeca143dcb0c4c886cc282d4f/0773eb95490944a184400a01c1982457/9df36e7327e543c5b7507a6cac4878ed/92266d70427842f8a56132bdb116f40f; no source status, proof, scientific, or certification promotion, no duplicate Solve dispatch. Existing native old unaccepted article blob7d30c34f01d072572ea12bb9b6d7a268fadb92ce; source-only correction subject to routine caveated authorization and normal protected evidence/custody.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 1eb8a28eeaa4045a4ff8bdff4414640a4c73ccac. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual digitized B\u00e1lint 1960 pp33\u201340 and Lorch 1976 pp293\u2013300 recovered by exact HTTP range and PDF xref; derivative extracts and original-archive range hashes recorded. B\u00e1lint p36 Step III strict comparison assumes k-1>n/2, omitting even-n straddling case. Current catalogue misindexes degree; correct n+1. Lorch distinct arch and critical rank results. Actual pinned Lean weak monotonicity and reflected gaps, explicit central branch, not independently replayed. Exact finite example sqrt145>12. Historical source-image blocker resolved; preserve scientific replay and strictness adjudication."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2385#issuecomment-8261965053 reused in full. Original issue 2385 remains open. No independent specialist or certification claim.",
+    "current": "PRIMARY SOURCE RECOVERY / #1114: the prior exact page-image hold is resolved for bounded editorial exposition. Both original public journal archives successfully yielded authenticated HTTP 206 ranges with stable ETags (1960 bf16ae8618cde7f6ce8e18a7e988b8ec, volume 207798352 bytes; 1976 f44a7c6e7075b811fe902a114e559864, volume 135665657 bytes). Strict PDF xref/page-tree selected actual physical pages indices34\u201341 (printed33\u201340) https://real-j.mtak.hu/9390/1/MTA_MatematikaiLapok_1960.pdf and indices306\u2013313 (printed293\u2013300) https://real-j.mtak.hu/7424/1/MTA_ActaMathHung_27.pdf; derived exact-page extracts SHA256 8b3ee27a417338366d192aed50fac5c685b97af2e01359e763c623f5fa3e097f and 1fed89723e1bf7f4eadd01fbd29dcef13785a1a1f4accdda0d567eb04ebd6146 (NOT whole archive hashes). Actual printed B\u00e1lint p33 normalizes product from j=0..n (degree n+1); p36 image Step III explicitly strict inequality t_{k+1}-t_k > t_k-t_{k-1} only k-1>n/2, omitting even-n central straddling comparison. p39\u201340 summaries broad; Lorch p293 credits B\u00e1lint, Sections2\u20134 distinct arch/slope/critical-point laws, p296 another proof of intermediate (13) and fixed-rank limits. Actual pinned external Lean SHA570e485a1548dd090451dc095ed1ed1128806631e1abff4893405f3e42ea1825, theorem1606 exact corrected degree, weak gap monotonicity including even N=2(i+1) branch via phase-convex slope (1165ff); full independent kernel replay and strict central theorem not established. Original small example exact sqrt145>12. Current catalogue still has degree/root mismatch. Corrected exact staged article 29aca209a9b5f8c260a63b05a44afbf241343ab6 blob1eb8a28eeaa4045a4ff8bdff4414640a4c73ccac normalized SHA253fcfd91979e540554e603f6a20822c0879f148350b6c5fb7f0433ec1a0c8c8, 32 expressions, six sections, gate PASS. Capture f584089ad2cb4f019d8acf40b0902cc6/aed53abbeca143dcb0c4c886cc282d4f/0773eb95490944a184400a01c1982457/9df36e7327e543c5b7507a6cac4878ed/92266d70427842f8a56132bdb116f40f; no source status, proof, scientific, or certification promotion, no duplicate Solve dispatch. Existing native old unaccepted article blob7d30c34f01d072572ea12bb9b6d7a268fadb92ce; source-only correction subject to routine caveated authorization and normal protected evidence/custody.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 1eb8a28eeaa4045a4ff8bdff4414640a4c73ccac. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual digitized B\u00e1lint 1960 pp33\u201340 and Lorch 1976 pp293\u2013300 recovered by exact HTTP range and PDF xref; derivative extracts and original-archive range hashes recorded. B\u00e1lint p36 Step III strict comparison assumes k-1>n/2, omitting even-n straddling case. Current catalogue misindexes degree; correct n+1. Lorch distinct arch and critical rank results. Actual pinned Lean weak monotonicity and reflected gaps, explicit central branch, not independently replayed. Exact finite example sqrt145>12. Historical source-image blocker resolved; preserve scientific replay and strictness adjudication.",
+    "negative_control": "Exact source identity and six sections verified; finite degree-five exact algebraic example for #1114 only. Earlier source reviews and actual historical/modern materials reused. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "106a9723e64748e9835c441d29ba3c40",
+    "receipt_sha256": "e16efd58a1113b2403a4b55184e572ffec996017578d98bc32a74cc760bcb4e9",
+    "scope": "Exact source identity and six sections verified; finite degree-five exact algebraic example for #1114 only. Earlier source reviews and actual historical/modern materials reused. No theorem proof or full kernel replay."
+  }
+}
