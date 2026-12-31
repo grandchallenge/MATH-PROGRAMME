@@ -1,0 +1,184 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0878-A",
+  "problem_id": 878,
+  "parent_cohort_issue": 3220,
+  "source_audit_issue": 2149,
+  "claim_sha": "18c1b82356b9fea9834392dbdfe2687dd5f51416",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "542cad3ea40e94df2d975017562c8e7a04b7db75e26859d464a4c99fefca33df",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6167181362,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2149#issuecomment-6167181362",
+      "sha256": "3031e82ad76d604b9a5248475ab624b293d667c5a316a8b348da363ed63b3e7a"
+    },
+    {
+      "id": 8182121094,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2149#issuecomment-8182121094",
+      "sha256": "3e7fed95a1df7e2dc7d9cc3ae104b1443423406cc3154babf3ada282ab8183f2"
+    },
+    {
+      "id": 8182206791,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2149#issuecomment-8182206791",
+      "sha256": "f2ef5e0f170a98947980327a04079d8bd6516a74d4b76138e9f431978d4bb65a"
+    },
+    {
+      "id": 8259198000,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2149#issuecomment-8259198000",
+      "sha256": "8fe6b1d38983dd86b338cda5473bfbae00b2d000c96f6853836f7e34019d1201"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 878,
+    "blob": "2f186eaa002a28877086c59ccc0cc616ba3371e5",
+    "path": "governance/erdos_compendium/editorial/0878.md",
+    "norm": "1ca66253da64dbd96cc7367b1c4c03c62ce288769b35488f0fc8ba7cdebb6e4f",
+    "maths": 41,
+    "stage": "dfe13c6afab3e4b186fa27ce1cdb6d8830959c16",
+    "batch": "DM",
+    "cohort": 3220,
+    "cohort_key": "0801-0900",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0878-FixedLoss.lean": {
+      "file": "0878-FixedLoss.lean",
+      "sha256": "28f3cee7979d922930fba7ef60e0a32d507a8c026566b579beb7799f3b22ad68",
+      "bytes": 7540
+    },
+    "0878-PALOMAR-2026-11-19-000034.json": {
+      "file": "0878-PALOMAR-2026-11-19-000034.json",
+      "sha256": "0ac833698d90a2bf2c3918ad3e4ca1b1e5f750989ada9ef868f73af3ae36ca8c",
+      "bytes": 14937
+    },
+    "0878-000050-Solution.lean": {
+      "file": "0878-000050-Solution.lean",
+      "sha256": "18136dfe8f4d9ea7757cc4224489a7b6380d1d42ece1c6c34eafecca0d7fe258",
+      "bytes": 1572
+    },
+    "0878-000050-Challenge.lean": {
+      "file": "0878-000050-Challenge.lean",
+      "sha256": "45be1fddd223c75f7c7a43216edea243a049747c9d9bca36fc3b444dc534a60f",
+      "bytes": 4704
+    },
+    "0878-original.pdf": {
+      "file": "0878-original.pdf",
+      "sha256": "279d879ffcdb8dd85dd9dac461a1d584f5850e85632c625624ca3c0e3b0be631",
+      "bytes": 1010849
+    },
+    "0878-gate.txt": {
+      "file": "0878-gate.txt",
+      "sha256": "d4e8fa67794c1c864f92783e049a32dc4a554a844b44e191677da8ccc910e1cc",
+      "bytes": 40
+    },
+    "0878-000034-Solution.lean": {
+      "file": "0878-000034-Solution.lean",
+      "sha256": "43276cd86dda5155dacc7655ce7811fac810bf8ede346a60396938fe9021c17f",
+      "bytes": 543
+    },
+    "0878-TrackBEndpointParameters.lean": {
+      "file": "0878-TrackBEndpointParameters.lean",
+      "sha256": "25c99e701a5628d1a93c6812ddc50d6e6a49dc8ec9bd052524007275fc29b9f3",
+      "bytes": 30163
+    },
+    "0878-FC.lean": {
+      "file": "0878-FC.lean",
+      "sha256": "e95500d0cc585989265506d4bbf1b12828a06d3062305d29176f800b5d4bfbef",
+      "bytes": 11421
+    },
+    "0878-fixture.txt": {
+      "file": "0878-fixture.txt",
+      "sha256": "b612ee470d5dcb947016d24c8469bd8dc0c6bbbd2283469fd0121cfc3681ab8a",
+      "bytes": 138
+    },
+    "0878-PALOMAR-2026-12-04-000050.json": {
+      "file": "0878-PALOMAR-2026-12-04-000050.json",
+      "sha256": "0a5be8b37b1fc071412dfa3828cf43486c3cafb0ecd64c759f11d6c890c4eba8",
+      "bytes": 17199
+    },
+    "0878-000034-Challenge.lean": {
+      "file": "0878-000034-Challenge.lean",
+      "sha256": "def7026be749c8bf40e1927fe68ba66f8e74fea7e126f6ec9b195faedc3b2c50",
+      "bytes": 2467
+    },
+    "0878-PALOMAR-2026-11-19-000035.json": {
+      "file": "0878-PALOMAR-2026-11-19-000035.json",
+      "sha256": "2a04afe4aabd104b871a9f94338ce00cac4d2465f979eb7fd88352f3096ed47f",
+      "bytes": 15402
+    },
+    "0878-fixture.py": {
+      "file": "0878-fixture.py",
+      "sha256": "6aa7afba1c85dd668adc19b1165a6fbc16d74b4b281056712f791a0e69a47ab5",
+      "bytes": 863
+    },
+    "0878-000035-Challenge.lean": {
+      "file": "0878-000035-Challenge.lean",
+      "sha256": "d69e6aa2664af2dfd901b02e333b116f197132d165bdbaf7d3635f4f6d77e62d",
+      "bytes": 4825
+    },
+    "0878-000035-Solution.lean": {
+      "file": "0878-000035-Solution.lean",
+      "sha256": "803034cf4209111c4832ac6323aee3537ff269fd1ffa515c0daa2e64e0a83112",
+      "bytes": 678
+    },
+    "0878-000050-proof.lean": {
+      "file": "0878-000050-proof.lean",
+      "sha256": "c68d8399304e0429b40c4fb4f048a469319d834df82b762fe2ed8e0662b0eaa8",
+      "bytes": 14746
+    },
+    "0878-Pauzner.lean": {
+      "file": "0878-Pauzner.lean",
+      "sha256": "74cdc072b996830ba0ad87b28896b168ac98f3e27642a0013d22648da8986ee2",
+      "bytes": 28680
+    },
+    "0878-SharpFirstAsymptotic.lean": {
+      "file": "0878-SharpFirstAsymptotic.lean",
+      "sha256": "376f1cdf66e1c41272d940bbc63da027effcc26129f1514191572b9836238236",
+      "bytes": 8578
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "fe9ec9d787ea5f832e1e86685225b399feefde2655b1bcccc1c0d87b32720f25",
+      "bytes": 1219
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "b7ddf815004a113e51c2441dd7bc3094a66af4af7e07d60e2185758aee99fab3",
+      "bytes": 459
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2149#issuecomment-8259198000 reused in full. Original issue 2149 remains open. No independent specialist or certification claim.",
+    "current": "Dec31 source recovery: actual original Er84e complete 1984-16.pdf acquired (printed pp113\u2013121, questions2/5/6, theorem1/2/3/4/6/7), actual current FC384a0d0e... nontrivial summands exclude 1. Exact all n\u2264210 support-mask optimization gives f(210)=383,F(210)=442, both level maxima, witness 128+125+189. Actual exact KitaKen1 FixedLoss, TrackBEndpointParameters, SharpFirstAsymptotic read at d4a8eecf...; actual Pauzner b7742e7... arbitrary-threshold strict inequality; three registered Palomar exact Challenge/Solution sources (000050 at6ae55c74..., 000035 at38d51640..., 000034 at4c47e6de...) separately checked for finite disproof, cofactor-integral count and weighted sum. Current catalogue still open; vi quadruple-log upper and infinitely-often equality distinct. New six-section candidate stage DM gate PASS. No GCL replay, proof promotion, source acceptance or duplicate dispatch.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 2f186eaa002a28877086c59ccc0cc616ba3371e5. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Original 1984 paper and actual current FC exclude 1 from nontrivial summands. Exact support mask finite checks n<=210, f=383 F=442 and witness 189+128+125. Actual Kitamura and Pauzner statement scope, three registered Palomar Challenge/Solution sources; threshold and infinitely-often claims distinct, not proof promotion."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2149#issuecomment-8259198000 reused in full. Original issue 2149 remains open. No independent specialist or certification claim.",
+    "current": "Dec31 source recovery: actual original Er84e complete 1984-16.pdf acquired (printed pp113\u2013121, questions2/5/6, theorem1/2/3/4/6/7), actual current FC384a0d0e... nontrivial summands exclude 1. Exact all n\u2264210 support-mask optimization gives f(210)=383,F(210)=442, both level maxima, witness 128+125+189. Actual exact KitaKen1 FixedLoss, TrackBEndpointParameters, SharpFirstAsymptotic read at d4a8eecf...; actual Pauzner b7742e7... arbitrary-threshold strict inequality; three registered Palomar exact Challenge/Solution sources (000050 at6ae55c74..., 000035 at38d51640..., 000034 at4c47e6de...) separately checked for finite disproof, cofactor-integral count and weighted sum. Current catalogue still open; vi quadruple-log upper and infinitely-often equality distinct. New six-section candidate stage DM gate PASS. No GCL replay, proof promotion, source acceptance or duplicate dispatch.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 2f186eaa002a28877086c59ccc0cc616ba3371e5. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Original 1984 paper and actual current FC exclude 1 from nontrivial summands. Exact support mask finite checks n<=210, f=383 F=442 and witness 189+128+125. Actual Kitamura and Pauzner statement scope, three registered Palomar Challenge/Solution sources; threshold and infinitely-often claims distinct, not proof promotion.",
+    "negative_control": "Exact source identity and six sections verified; finite fixtures only for #878/#1075/#1162/#1163/#1172/#1177. Earlier source reviews and actual historical/modern materials reused. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "ce9624f3f202415a98d954dff95d251f",
+    "receipt_sha256": "1add3d6301f04006d28525454d8f396ef0f1df7444e8e6f9d9690a94551fdce8",
+    "scope": "Exact source identity and six sections verified; finite fixtures only for #878/#1075/#1162/#1163/#1172/#1177. Earlier source reviews and actual historical/modern materials reused. No theorem proof or full kernel replay."
+  }
+}

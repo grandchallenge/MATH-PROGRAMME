@@ -1,0 +1,114 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1177-A",
+  "problem_id": 1177,
+  "parent_cohort_issue": 3223,
+  "source_audit_issue": 2448,
+  "claim_sha": "44f9cb9613cd9e3e121312850a6f745668086081",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "6b6729e21b5e736095bc691230352a010484409c1f28dd05860fdb6a7d6d3e2e",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6185791656,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2448#issuecomment-6185791656",
+      "sha256": "3a168bf76ce154dbc8e1bc87684a4be3483e7e0053eedccb43d8560438511eef"
+    },
+    {
+      "id": 8204139783,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2448#issuecomment-8204139783",
+      "sha256": "b9c79447a48416cadb49fc66b50ab34287b108a239ad1c33badf4e6efa191fe9"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1177,
+    "blob": "58fb1ad36edf56895fc50f6085399f72f07fceaa",
+    "path": "governance/erdos_compendium/editorial/1177.md",
+    "norm": "cbc50e4310a253a4bff18bf876d2199cd76d036cbbdad36ca91cd078b82d62fa",
+    "maths": 16,
+    "stage": "6ba0b9c2dcada67b66bf1ccf671f025ccfa088be",
+    "batch": "CZ",
+    "cohort": 3223,
+    "cohort_key": "1101-1200",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "1177-Defs.lean": {
+      "file": "1177-Defs.lean",
+      "sha256": "ae35f0164be3c61d154fe28a454e7bfd7f865f57763a58a68e4e3c88fa5c28cf",
+      "bytes": 3566
+    },
+    "1177-Li.pdf": {
+      "file": "1177-Li.pdf",
+      "sha256": "c641183c49868c051d3ba22a548f0c4b86b2a8f13526482c893fb7771f0901af",
+      "bytes": 637085
+    },
+    "1177-FinalResultsUnconditional.lean": {
+      "file": "1177-FinalResultsUnconditional.lean",
+      "sha256": "ab322435ba35621e5d188a02adc278ec420e293017a142321d37cadaba4b392a",
+      "bytes": 6785
+    },
+    "1177-catalogue.html": {
+      "file": "1177-catalogue.html",
+      "sha256": "82faf8b979f61edd0697a543692b7f42b6c5cf1fa03231bfae42ea488de85f35",
+      "bytes": 29027
+    },
+    "1177-PublicationCertificate.lean": {
+      "file": "1177-PublicationCertificate.lean",
+      "sha256": "60b4c30486d84a1c5317769746393eec62751f9b12b18ef427a6293b84d30179",
+      "bytes": 3334
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "fe9ec9d787ea5f832e1e86685225b399feefde2655b1bcccc1c0d87b32720f25",
+      "bytes": 1219
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "b7ddf815004a113e51c2441dd7bc3094a66af4af7e07d60e2185758aee99fab3",
+      "bytes": 459
+    },
+    "Vardi1999.pdf": {
+      "file": "Vardi1999.pdf",
+      "sha256": "31a119a87c1300b8acca67686dfd0a1623d0f7748214054b2b6823d4d581ddcd",
+      "bytes": 1812865
+    },
+    "1162-RoTr.pdf": {
+      "file": "1162-RoTr.pdf",
+      "sha256": "be1ef1a8cb92e0830dce74c7a9629c0f96f83a2f8f55f70b2c129f55948f2501",
+      "bytes": 504755
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2448#issuecomment-8204139783 reused in full. Original issue 2448 remains open. No independent specialist or certification claim.",
+    "current": "**Source-bound individual editorial reconciliation \u2014 HOLD (not admission).** #1177 revised draft: [exact stage](https://github.com/grandchallenge/MATH-PROGRAMME/blob/a711a3cee3c9b269b9af26b17613f2e41972b979/governance/erdos_compendium/editorial/1177.md), blob d2a9eaecfc2b1526b01f8ca3eff2f46486395341; old b7ada007f444b59353c2fafc255d25375d032ab1; normalized SHA-256 7104f185f5bf49effe0de7dcdb0541e3cafd424ccabfe5d3a1d734d06086e003; six sections/16 expressions; exact math gate clean. Original authenticated RESULT/1 retained; no duplicate mathematical work.\n\nRead Vardi item 7.94 printed p14 (PDF page 9, SHA-256 31a119a87c1300b8acca67686dfd0a1623d0f7748214054b2b6823d4d581ddcd), first two uncountably chromatic, current exact aleph1. Read Li arXiv:2606.24882v2 July23 primary PDF SHA-256 c641183c49868c051d3ba22a548f0c4b86b2a8f13526482c893fb7771f0901af: Theorem 1.1 finite obligatory classification, Theorem 1.2 exact linear calibration and successor bound, Corollary 1.3 spectrum dichotomy, Corollary 1.4 yes/no/yes, noninduced injective ordinary embeddings \u00a72, negative two triples sharing pair vs loose seven-cycle. Exact finite enumeration 6/0/90 labelled proper colourings for K4(3) two, K5(3) two/three. Catalogue pinned b3337eb remains open, unformalized as result; upstream b42a5 placeholders solved tags all three, not kernel proof. Actual external repo pin 5dcb6e4906df03f2e4294b21be73b55db7736f5a, PublicationCertificate.lean blob 5a0149994d7a2b0484c8fd01b25fa13b38dc8fd7 unconditional full resolution, FinalResultsUnconditional.lean blob 8f6dab140877bb8ffd58d48cc88890bed57a245a, Defs blob 89e762290f9c31bc657900d7f95c5561db34fa97, audit report blob 7d7227b79021862f8b43f6418ecd51d97a40e682 external standard-axioms/8090 jobs. No independent replay. Existing protected ERDOS-SUCCESSOR-003-ADJUDICATION-001 N3 NOT_REPLAYED, N4 bounded elementary accepted, ERDOS-593-N5-KERNEL-REPLAY residual; hold rather than promote. No mathematical certification, independent specialist authority, priority or admission.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 58fb1ad36edf56895fc50f6085399f72f07fceaa. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual Vardi original and Li primary Theorem1.1/1.2 Cor1.3/1.4, exact external unconditional certificate. Separate exact-cardinal and uncountable, containment, yes/no/yes. #593 N3 NOT_REPLAYED and N5 kernel obligation remain, no duplicate work; only caveated explanation."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2448#issuecomment-8204139783 reused in full. Original issue 2448 remains open. No independent specialist or certification claim.",
+    "current": "**Source-bound individual editorial reconciliation \u2014 HOLD (not admission).** #1177 revised draft: [exact stage](https://github.com/grandchallenge/MATH-PROGRAMME/blob/a711a3cee3c9b269b9af26b17613f2e41972b979/governance/erdos_compendium/editorial/1177.md), blob d2a9eaecfc2b1526b01f8ca3eff2f46486395341; old b7ada007f444b59353c2fafc255d25375d032ab1; normalized SHA-256 7104f185f5bf49effe0de7dcdb0541e3cafd424ccabfe5d3a1d734d06086e003; six sections/16 expressions; exact math gate clean. Original authenticated RESULT/1 retained; no duplicate mathematical work.\n\nRead Vardi item 7.94 printed p14 (PDF page 9, SHA-256 31a119a87c1300b8acca67686dfd0a1623d0f7748214054b2b6823d4d581ddcd), first two uncountably chromatic, current exact aleph1. Read Li arXiv:2606.24882v2 July23 primary PDF SHA-256 c641183c49868c051d3ba22a548f0c4b86b2a8f13526482c893fb7771f0901af: Theorem 1.1 finite obligatory classification, Theorem 1.2 exact linear calibration and successor bound, Corollary 1.3 spectrum dichotomy, Corollary 1.4 yes/no/yes, noninduced injective ordinary embeddings \u00a72, negative two triples sharing pair vs loose seven-cycle. Exact finite enumeration 6/0/90 labelled proper colourings for K4(3) two, K5(3) two/three. Catalogue pinned b3337eb remains open, unformalized as result; upstream b42a5 placeholders solved tags all three, not kernel proof. Actual external repo pin 5dcb6e4906df03f2e4294b21be73b55db7736f5a, PublicationCertificate.lean blob 5a0149994d7a2b0484c8fd01b25fa13b38dc8fd7 unconditional full resolution, FinalResultsUnconditional.lean blob 8f6dab140877bb8ffd58d48cc88890bed57a245a, Defs blob 89e762290f9c31bc657900d7f95c5561db34fa97, audit report blob 7d7227b79021862f8b43f6418ecd51d97a40e682 external standard-axioms/8090 jobs. No independent replay. Existing protected ERDOS-SUCCESSOR-003-ADJUDICATION-001 N3 NOT_REPLAYED, N4 bounded elementary accepted, ERDOS-593-N5-KERNEL-REPLAY residual; hold rather than promote. No mathematical certification, independent specialist authority, priority or admission.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 58fb1ad36edf56895fc50f6085399f72f07fceaa. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual Vardi original and Li primary Theorem1.1/1.2 Cor1.3/1.4, exact external unconditional certificate. Separate exact-cardinal and uncountable, containment, yes/no/yes. #593 N3 NOT_REPLAYED and N5 kernel obligation remain, no duplicate work; only caveated explanation.",
+    "negative_control": "Exact source identity and six sections verified; finite fixtures only for #878/#1075/#1162/#1163/#1172/#1177. Earlier source reviews and actual historical/modern materials reused. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "ce9624f3f202415a98d954dff95d251f",
+    "receipt_sha256": "1add3d6301f04006d28525454d8f396ef0f1df7444e8e6f9d9690a94551fdce8",
+    "scope": "Exact source identity and six sections verified; finite fixtures only for #878/#1075/#1162/#1163/#1172/#1177. Earlier source reviews and actual historical/modern materials reused. No theorem proof or full kernel replay."
+  }
+}

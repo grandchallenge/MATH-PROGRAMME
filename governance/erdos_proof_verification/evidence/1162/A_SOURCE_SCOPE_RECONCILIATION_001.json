@@ -1,0 +1,119 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1162-A",
+  "problem_id": 1162,
+  "parent_cohort_issue": 3223,
+  "source_audit_issue": 2433,
+  "claim_sha": "dac556bace2ae276c45616b341cc497f4c4e3be5",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "f047c33f624b2642677641d730525dec232b4747b0b022c62846d548fbe495b2",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6185058535,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2433#issuecomment-6185058535",
+      "sha256": "db164001ed9eeed5694ab540cb21265fa4e9929bf54f1a8ee1f08c74da6092d6"
+    },
+    {
+      "id": 8202750910,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2433#issuecomment-8202750910",
+      "sha256": "9de6f8935d8834dd0e2faa631a988d6dc55943d4252cb2516c60e3f2e8a639a3"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1162,
+    "blob": "6c5c6969be139047a4a1b2e5173a245a5d815b7e",
+    "path": "governance/erdos_compendium/editorial/1162.md",
+    "norm": "2318a994c1d1aa762de78d9522c4b0bfeb33e3d93a02f2a1bd45fafb6d4fc8fc",
+    "maths": 35,
+    "stage": "6ba0b9c2dcada67b66bf1ccf671f025ccfa088be",
+    "batch": "CZ",
+    "cohort": 3223,
+    "cohort_key": "1101-1200",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then routine caveated editorial publication under standing authorization #2552/8252040516. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "1162-Solution.lean": {
+      "file": "1162-Solution.lean",
+      "sha256": "8495300df7685d25fc2d3a2fdaeaded4ed820fe1b2dd481e9882857f267e8074",
+      "bytes": 4140
+    },
+    "1162-catalogue.html": {
+      "file": "1162-catalogue.html",
+      "sha256": "5b132a45218275b764ca8c90bc91528acf282d32e3dbd6e35927083a0ccafc22",
+      "bytes": 29643
+    },
+    "1162-RoTr.pdf": {
+      "file": "1162-RoTr.pdf",
+      "sha256": "be1ef1a8cb92e0830dce74c7a9629c0f96f83a2f8f55f70b2c129f55948f2501",
+      "bytes": 504755
+    },
+    "1162-Sarid-Endpoint.lean": {
+      "file": "1162-Sarid-Endpoint.lean",
+      "sha256": "49fc38e8ecf2cbf48155c2064b01dcf08805d8a8c447ba073758abae4b6e3b6b",
+      "bytes": 1980
+    },
+    "1162-Sarid.pdf": {
+      "file": "1162-Sarid.pdf",
+      "sha256": "bb5d464f9909207a63478b6d2a8c51843618d2deaffa63e181df5f6cc55aa3ca",
+      "bytes": 1507522
+    },
+    "1162-FinalAssembly.lean": {
+      "file": "1162-FinalAssembly.lean",
+      "sha256": "034cf6e05ebe69d9595d7a03977cc665ed9ae8474770665372398d18663d2344",
+      "bytes": 7343
+    },
+    "1162-Challenge.lean": {
+      "file": "1162-Challenge.lean",
+      "sha256": "6372a67f69ba223c53311022be786fd4e06fe1b7a012050e67a1fca104299248",
+      "bytes": 8483
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "fe9ec9d787ea5f832e1e86685225b399feefde2655b1bcccc1c0d87b32720f25",
+      "bytes": 1219
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "b7ddf815004a113e51c2441dd7bc3094a66af4af7e07d60e2185758aee99fab3",
+      "bytes": 459
+    },
+    "Vardi1999.pdf": {
+      "file": "Vardi1999.pdf",
+      "sha256": "31a119a87c1300b8acca67686dfd0a1623d0f7748214054b2b6823d4d581ddcd",
+      "bytes": 1812865
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2433#issuecomment-8202750910 reused in full. Original issue 2433 remains open. No independent specialist or certification claim.",
+    "current": "Material source-status HOLD #1162. Protected old a41bfe4950b5bd51594df4221544151db46c5d4a; staging-only bcddf632749cd337b2fd0a2d79dc1926b5ebcafc, blob d337e2518c37264b7b262ad2dc8ddb862348379d, norm c7440c7b58888d3710fada4320de7e64b5c05cb2dbb12cf73502958f0462e186, six headings 35 math, gate PASS. Actual RoTr2503.05416v1 PDF SHAbe1ef1a8cb92e0830dce74c7a9629c0f96f83a2f8f55f70b2c129f55948f2501 Theorem1 exact base2 count exponent with positive nlog n lower and O(n^1.5) upper; Theorems4\u20136 actual n=3mod4 nilpotence bounded away1, conditional nilpotent 2-groups, Sylow2 order >=2^(nu n) nu<1/2-sqrt3/4. Primary Sarid pinned b1f33ddf... PDF SHAbb5d464f9909207a63478b6d2a8c51843618d2deaffa63e181df5f6cc55aa3ca Theorem1.3 exponential relative error explicit L_n; actual seven-input Lean endpoint blob176f3b1677efef5f260d161caa3c08bfed5b6fa3 conditional. Actual Plasma pinned 06da04c85f98077d6ae3e5393f5b7a9915169efa Challenge.lean blobe1ecbc4b504d1eaf627e2e20a12355cc6104b0a9 definitions and 7 exact statements, Solution.lean blob99e153ec091df2f46ca46c0d32f510c15adbc7fc actual unconditioned count asymptotic and Gaussian statement plus separate conditional/lower-bound variants; FinalAssembly blob580f719bff708db44071de61edcd61112afd06d2 imports NativeSharpCounting and transfers from canonical family; note no claimed exponential error in this external count. No GCL replay or priority adjudication. Maintained b3337eb... catalogue remains OPEN/unformalized; current FC55848... blob48a0b749b87c9ccf1f10fc4f69e8388942af2482 first question explicit relative-asymptotic answer open/sorry, second unspecified; known log variants separate. Independent exact S3 subgroup count6, S4 count30 histogram (1:1,2:9,3:4,4:7,6:4,8:3,12:1,24:1) by permutation closure. Explicit source reconciliation required, exclude from admission and no duplicate research.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 6c5c6969be139047a4a1b2e5173a245a5d815b7e. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual Vardi original, Roney-Dougal and Tracey primary logarithmic count and order statistics. Sarid exponential-error endpoint conditional; exact Plasma source unconditional relative count and Gaussian claim without error-rate assertion, current catalogue unendorsed. Retain external proof and scope adjudication, actual subgroup counts finite."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2433#issuecomment-8202750910 reused in full. Original issue 2433 remains open. No independent specialist or certification claim.",
+    "current": "Material source-status HOLD #1162. Protected old a41bfe4950b5bd51594df4221544151db46c5d4a; staging-only bcddf632749cd337b2fd0a2d79dc1926b5ebcafc, blob d337e2518c37264b7b262ad2dc8ddb862348379d, norm c7440c7b58888d3710fada4320de7e64b5c05cb2dbb12cf73502958f0462e186, six headings 35 math, gate PASS. Actual RoTr2503.05416v1 PDF SHAbe1ef1a8cb92e0830dce74c7a9629c0f96f83a2f8f55f70b2c129f55948f2501 Theorem1 exact base2 count exponent with positive nlog n lower and O(n^1.5) upper; Theorems4\u20136 actual n=3mod4 nilpotence bounded away1, conditional nilpotent 2-groups, Sylow2 order >=2^(nu n) nu<1/2-sqrt3/4. Primary Sarid pinned b1f33ddf... PDF SHAbb5d464f9909207a63478b6d2a8c51843618d2deaffa63e181df5f6cc55aa3ca Theorem1.3 exponential relative error explicit L_n; actual seven-input Lean endpoint blob176f3b1677efef5f260d161caa3c08bfed5b6fa3 conditional. Actual Plasma pinned 06da04c85f98077d6ae3e5393f5b7a9915169efa Challenge.lean blobe1ecbc4b504d1eaf627e2e20a12355cc6104b0a9 definitions and 7 exact statements, Solution.lean blob99e153ec091df2f46ca46c0d32f510c15adbc7fc actual unconditioned count asymptotic and Gaussian statement plus separate conditional/lower-bound variants; FinalAssembly blob580f719bff708db44071de61edcd61112afd06d2 imports NativeSharpCounting and transfers from canonical family; note no claimed exponential error in this external count. No GCL replay or priority adjudication. Maintained b3337eb... catalogue remains OPEN/unformalized; current FC55848... blob48a0b749b87c9ccf1f10fc4f69e8388942af2482 first question explicit relative-asymptotic answer open/sorry, second unspecified; known log variants separate. Independent exact S3 subgroup count6, S4 count30 histogram (1:1,2:9,3:4,4:7,6:4,8:3,12:1,24:1) by permutation closure. Explicit source reconciliation required, exclude from admission and no duplicate research.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript 6c5c6969be139047a4a1b2e5173a245a5d815b7e. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual Vardi original, Roney-Dougal and Tracey primary logarithmic count and order statistics. Sarid exponential-error endpoint conditional; exact Plasma source unconditional relative count and Gaussian claim without error-rate assertion, current catalogue unendorsed. Retain external proof and scope adjudication, actual subgroup counts finite.",
+    "negative_control": "Exact source identity and six sections verified; finite fixtures only for #878/#1075/#1162/#1163/#1172/#1177. Earlier source reviews and actual historical/modern materials reused. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "ce9624f3f202415a98d954dff95d251f",
+    "receipt_sha256": "1add3d6301f04006d28525454d8f396ef0f1df7444e8e6f9d9690a94551fdce8",
+    "scope": "Exact source identity and six sections verified; finite fixtures only for #878/#1075/#1162/#1163/#1172/#1177. Earlier source reviews and actual historical/modern materials reused. No theorem proof or full kernel replay."
+  }
+}
