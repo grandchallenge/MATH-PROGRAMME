@@ -1,0 +1,35 @@
+{
+  "archive_dir": "governance/pr_visual_status_archive/grandchallenge/MATH-PROGRAMME/pr-4699/PRVSR-LIVE-PR4699-f3c4450f9e37-20261231061702",
+  "artifacts": {
+    "report.json": {
+      "path": "governance/pr_visual_status_archive/grandchallenge/MATH-PROGRAMME/pr-4699/PRVSR-LIVE-PR4699-f3c4450f9e37-20261231061702/report.json",
+      "sha256": "97105ca00ff84583fd32df1a742a42937fcc07aab03d331355bf40090130f2b7"
+    },
+    "report.svg": {
+      "path": "governance/pr_visual_status_archive/grandchallenge/MATH-PROGRAMME/pr-4699/PRVSR-LIVE-PR4699-f3c4450f9e37-20261231061702/report.svg",
+      "sha256": "543439315a7885d6ebb0d4815cf37a259d605f44bd040633c5d02b4b0f7810ad"
+    },
+    "report.txt": {
+      "path": "governance/pr_visual_status_archive/grandchallenge/MATH-PROGRAMME/pr-4699/PRVSR-LIVE-PR4699-f3c4450f9e37-20261231061702/report.txt",
+      "sha256": "e7e5ca370e4a19dda8da7c5cda385871b7653ba06d450e981c3727f4ceefd164"
+    }
+  },
+  "authority_boundary": {
+    "advisory_only": true,
+    "new_merge_gate": false,
+    "propagation_authority_created": false,
+    "visual_is_authoritative": false
+  },
+  "exact_head_sha": "f3c4450f9e37c90b20089aea18eb7270d667d845",
+  "freshness": "CURRENT",
+  "operative_state": "CHECKS_PENDING",
+  "pr_number": 4699,
+  "report_id": "PRVSR-LIVE-PR4699-f3c4450f9e37-20261231061702",
+  "repository": "grandchallenge/MATH-PROGRAMME",
+  "schema_version": "1.0.0",
+  "source_snapshot_sha256": "6971003cbe630b6f5bd428534fdc7b0c480e76340068462f88ab8365ffe52284",
+  "target_head_after": "f3c4450f9e37c90b20089aea18eb7270d667d845",
+  "target_head_before": "f3c4450f9e37c90b20089aea18eb7270d667d845",
+  "target_pr_head_mutated": false,
+  "transport_version": "0.1.0-pilot"
+}
