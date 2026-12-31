@@ -141,7 +141,9 @@ Three selected GCL investigations. Each identifies an established or bounded fin
 
 ## Foundations of inquiry
 
-[Structural Proof-Seeking (SPS)](research/structural_proof_seeking.md) is the GCL method of discovering the structures and transformation laws that make mathematical conclusions demonstrable.
+**Discover the structure. Establish the law. Prove the consequence. Convey the understanding.**
+
+[Structural Proof-Seeking (SPS)](research/structural_proof_seeking.md) is GCL’s canonical method of mathematical discovery. [See why odd numbers build squares](research/structural_proof_seeking.md#why-do-odd-numbers-build-squares), then [try a cube](research/sps_discovery_guide.md#what-changes-in-a-cube).
 
 <article class="dispatch-feature">
 <div class="dispatch-feature__text">
