@@ -1,0 +1,143 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1041-A",
+  "problem_id": 1041,
+  "parent_cohort_issue": 3222,
+  "source_audit_issue": 2312,
+  "claim_sha": "0c7522ad13adbf0b4aff7e3cfaf0320c6ef87a63",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "6f7910a7447463f83232c4084b7c0b2e5a90c989c5407dc119befb5835f1f699",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "historical_catalogue_status": "falsifiable",
+  "historical_catalogue_pin": "teorth/erdosproblems@536408716724a2402bdfa7c1d764bf83d64a8c89:data/problems.yaml",
+  "historical_catalogue_blob": "4e60263a80af6207aca494d2e1388e44fa372889",
+  "prior_source_returns_reused": [
+    {
+      "id": 6256563310,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2312#issuecomment-6256563310",
+      "sha256": "64bc82837d0a6f7cde9644dab88ad3db1a4c0d3388cac558d4b661ffbb90972d"
+    },
+    {
+      "id": 8238879179,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2312#issuecomment-8238879179",
+      "sha256": "e47b48fafd29f3d5821615f61b3c06b1ba067c578dadf407de8c4401373aeaa7"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "stage": "45247296909f72e6ab13882f78d92c33d862be69",
+    "n": 1041,
+    "blob": "56365515ece22187431d1a13f070d6922748b8a4",
+    "norm": "e3179d6540bc3771ce325c5ec4760eb1f20425b50485f73fdcbde89456b51523",
+    "maths": 14,
+    "path": "governance/erdos_compendium/editorial/1041.md",
+    "proposed_disposition": "SOURCE-BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW",
+    "not_published": true
+  },
+  "review_role": "SOURCE / LOGICAL_ADVERSARY; exact public native mechanical report checks, not GCL kernel replay or independent human review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A source-scope review and custody, separate scoped editorial decision; original issue OPEN_RETURNED. No duplicate proving or heavy replay.",
+  "literature_status_current": "SOURCE_CONFLICT__ACTUAL_EXTERNAL_TRUSTED_COMPARATOR_PASS__HISTORICAL_FALSIFIABLE_SCOPE",
+  "source_files": {
+    "1041-catalogue.html": {
+      "file": "1041-catalogue.html",
+      "sha256": "90c3feebd545d24597427bd0bc53dc76cfd18d5da6ec8867080b65bd8aba33f9",
+      "bytes": 28890
+    },
+    "1041-EHP58.pdf": {
+      "file": "1041-EHP58.pdf",
+      "sha256": "5d20ad770563e425ac3343e31581859a24facabf744f10489b8f8d201b0ec12a",
+      "bytes": 4304732
+    },
+    "1041-FC.lean": {
+      "file": "1041-FC.lean",
+      "sha256": "118bd57a4a75fe43a1d7578dadea06a922731a2e1b0a9a5802f132be897b2ec7",
+      "bytes": 3339
+    },
+    "1041-Hausdorff.lean": {
+      "file": "1041-Hausdorff.lean",
+      "sha256": "069ea76e27304bd34e020cf8aab0fcc9200c495ff892127612e8afe571e3fcb4",
+      "bytes": 25473
+    },
+    "1041-Defs.lean": {
+      "file": "1041-Defs.lean",
+      "sha256": "90d69df047b9252c3a19d538f6adfd6734b25d090c131421cbbbb061f8cadf22",
+      "bytes": 10420
+    },
+    "1041-Challenge.lean": {
+      "file": "1041-Challenge.lean",
+      "sha256": "7109ed58d354aa2218f506550e30739945c67f56161e36fd3a4a9a83a11ad3fc",
+      "bytes": 962
+    },
+    "1041-verify.raw": {
+      "file": "1041-verify.raw",
+      "sha256": "fa82b94cb834a018c00fa70e8676f929170cd747977c8a0b431178243104fb58",
+      "bytes": 105010
+    },
+    "1041-mechanical.zip": {
+      "file": "1041-mechanical.zip",
+      "sha256": "ed07bcbdcf75804c44970e7ca4e0113066ecb7102713069b7a59919fccfa1778",
+      "bytes": 6523
+    },
+    "1041-mechanical.json": {
+      "file": "1041-mechanical.json",
+      "sha256": "4636ebb3c13db43406a5f85abc9cacc275648e9fb08b4e8040363e87aa9f7b32",
+      "bytes": 55033
+    },
+    "1041-mechanical-scope.json": {
+      "file": "1041-mechanical-scope.json",
+      "sha256": "7e989480b9e84249e09e724444ed1d605a34eed227bdcc059b356df3a2e78fda",
+      "bytes": 3379
+    },
+    "1041-component-registry.json": {
+      "file": "1041-component-registry.json",
+      "sha256": "8f0a579c6bb2e67ef765ae96992cea84deec80fc5e52ba7b83bda074b48e65b6",
+      "bytes": 33160
+    },
+    "1041-component-Challenge.lean": {
+      "file": "1041-component-Challenge.lean",
+      "sha256": "09a75a84dd1dc589d6ed683fe3f3179482cb2f68be11689dc1ba7ef4e2fcc3cd",
+      "bytes": 16967
+    },
+    "1041-component-Solution.lean": {
+      "file": "1041-component-Solution.lean",
+      "sha256": "a5cf2cdec037fbb6bfde08a7753ff5c1cef5f587a8c804b1fb8a2d3fbd1a9a73",
+      "bytes": 1137
+    },
+    "1041-finite.py": {
+      "file": "1041-finite.py",
+      "sha256": "a181706e5b2670c00a1c4bf17a9a981540f5426be35e6200e88a59d5c8d0f727",
+      "bytes": 930
+    },
+    "1041-finite.txt": {
+      "file": "1041-finite.txt",
+      "sha256": "09922ac7b3cabea59ee86bbf01acb090951c8c918785eec093c65901a4ebcfed",
+      "bytes": 286
+    }
+  },
+  "source_lock": {
+    "original": "EHP58 p139 Problem5 exact open unit disk, strict lemniscate, path length <2; preceding historical component lemma counts multiplicity. Two distinct roots in concrete degree-seven negative witness. Hausdorff measure of rectifiable path range \u2264 arclength, hence H\u00b9 >2 implies no short path without assuming definitional equivalence.",
+    "current": "Catalogue native b3337ebac10945fd38acbd00db8a40ec67a26244 status falsifiable (Lean), informal falsifiable; current 384a0d0e79b08027ae992a3feda8fa75c794806a FC negative metadata + sorry. No GCL theorem promotion.",
+    "new_claim": "ani Sep7 construction; Cook pin587c48f213106c20ba2cdf3d585700c1394fc44f exact Hausdorff theorem. Actual native trusted run37673477312 select/profile/verify success. Artifact11506767847 expires Jan5, archive hash matches native, report status pass/complete, no errors, comparator rc0, exact selected target Erdos1041.Counterexample.erdos1041_hausdorff_answer_false, permitted axiom list three standard, Challenge and Solution hash exact. Full public mechanical report preserved without running external code. Overarching release gate failed, exact isolated proof verified. Separate component registry PALOMAR-2026-12-13-000001-v1 verified run48829634502 profile and verify success; registered Challenge and Solution byte hashes match. Component connectivity not quantitative short path. No GCL replay or independent human review."
+  },
+  "semantic_comparison": {
+    "original": "EHP58 p139 Problem5 exact open unit disk, strict lemniscate, path length <2; preceding historical component lemma counts multiplicity. Two distinct roots in concrete degree-seven negative witness. Hausdorff measure of rectifiable path range \u2264 arclength, hence H\u00b9 >2 implies no short path without assuming definitional equivalence.",
+    "current": "Catalogue native b3337ebac10945fd38acbd00db8a40ec67a26244 status falsifiable (Lean), informal falsifiable; current 384a0d0e79b08027ae992a3feda8fa75c794806a FC negative metadata + sorry. No GCL theorem promotion.",
+    "new_claim": "ani Sep7 construction; Cook pin587c48f213106c20ba2cdf3d585700c1394fc44f exact Hausdorff theorem. Actual native trusted run37673477312 select/profile/verify success. Artifact11506767847 expires Jan5, archive hash matches native, report status pass/complete, no errors, comparator rc0, exact selected target Erdos1041.Counterexample.erdos1041_hausdorff_answer_false, permitted axiom list three standard, Challenge and Solution hash exact. Full public mechanical report preserved without running external code. Overarching release gate failed, exact isolated proof verified. Separate component registry PALOMAR-2026-12-13-000001-v1 verified run48829634502 profile and verify success; registered Challenge and Solution byte hashes match. Component connectivity not quantitative short path. No GCL replay or independent human review.",
+    "negative_control": "Exact Gaussian rational shape constants and degree-two chord controls 18528 pairs/314976 sample points, strict analytical bound t(1-t)|a-b|\u00b2<1. Not actual degree-seven critical geometry verification."
+  },
+  "finite_fixture": {
+    "control_capture": "a6ab7823d88842f3bed54d941b050152",
+    "receipt_sha256": "c2f0edeedf397ea5b9a4e4a9c93deebe182894e0063861e4a47a209f0f0e0b87",
+    "scope": "Exact Gaussian rational shape constants and degree-two chord controls 18528 pairs/314976 sample points, strict analytical bound t(1-t)|a-b|\u00b2<1. Not actual degree-seven critical geometry verification."
+  }
+}
