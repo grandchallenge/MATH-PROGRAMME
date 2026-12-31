@@ -1,0 +1,96 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0928-A",
+  "problem_id": 928,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2199,
+  "claim_sha": "a6afb48a8ec67832427326744f7ade1a15869de4",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "586161096f2debde2f8471706ead052cdda9209604537b4e684b18b8311f8d13",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6230917023,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2199#issuecomment-6230917023",
+      "sha256": "704e3f61aae7e70529c58c734b416b3d57e9e355e157cec11f4ac49a4159c740"
+    },
+    {
+      "id": 6990718451,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2199#issuecomment-6990718451",
+      "sha256": "5d26e671404a7cbccea526db2bf51bc30790a023fa66917ce1cc48373f76cce6"
+    },
+    {
+      "id": 6990724140,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2199#issuecomment-6990724140",
+      "sha256": "34dd7d4d466fd02fba1c4b5c6c9aa549c00823e6e58cc722a6e1bb6a79de3675"
+    },
+    {
+      "id": 8184853062,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2199#issuecomment-8184853062",
+      "sha256": "2e86d17f5c60e730eaed6e1eae270aed02b9affa1eae9d76a4dcd07afbbd3197"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 928,
+    "blob": "fb179cbd3ebfba08ec930923f3ad6d0fac6e72e7",
+    "path": "governance/erdos_compendium/editorial/0928.md",
+    "norm": "cb9f6a3167f6fdbd1573fd2be1cb0c08286fadd9fe12a9885e982b87a671ffc2",
+    "maths": 10,
+    "stage": "c395dc6a8575dd5a53d27b9b0a79b9a6d29d06a9",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0928-primary.pdf": {
+      "file": "0928-primary.pdf",
+      "sha256": "e66b4e8a1fe197d3bb2c195548cd3bdd3fba8595db1356e571205a6baab43cb3",
+      "bytes": 578632
+    },
+    "0928-catalogue.html": {
+      "file": "0928-catalogue.html",
+      "sha256": "e73e31d8d0f84606106c7897746aa0e28d54e3507efbe967d1b7a086c100d4e0",
+      "bytes": 31112
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "038d5ec927a1731e989dfeb38dd3d3c609bcaa6e7b178d106c2e1932178f4387",
+      "bytes": 1418
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "fbe0833d44c4e6e519a567084c3f1d9b13589adf92d87fe1cf883b4f29267262",
+      "bytes": 444
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2199#issuecomment-8184853062 reused in full. Original issue 2199 remains open. No independent specialist or certification claim.",
+    "current": "Source-status hold for #928, original authenticated return 6990718451. Current maintained catalogue073bfd0c6221723d7a54c361f07ce0b8e32ec97c still OPEN, but actual 84-page OpenAI September24 preprint retrieved from commit0364b3e06d1c3b91010358658966a9ae79491f15 PDF bloba213750a1589b891e36184313e16df52f14df5dd. Theorem1.1 printed p2 states ordinary all-scale unweighted density with thresholds n^a and n^b, product Dickman marginals for each fixed a,b in (0,1); also Cor1.2 ordering density1/2. Section11 claims fixed-threshold and moving-threshold transfer. The n+1 denominator and strict inequalities in historical formulation follow from squeeze by exponents b\u00b1epsilon and continuity of the limiting CDF, if the claimed theorem is valid. This is not merely Wang2021 conditional fixed-threshold or Teravainen2018 logarithmic result. Do not publish stale draft or call the conjecture solved without source-status adjudication; no independent proof audit of the 84 pages or GCL certification.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript fb179cbd3ebfba08ec930923f3ad6d0fac6e72e7. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual Sep24 OpenAI primary 84 pages, ordinary all-X density Theorem1.1, exact n-based weak thresholds; by continuity and nearby exponents implies original strict n+1 convention. Current catalogue no formalized source; no FC file, no invented proof identity. Whole proof not checked."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2199#issuecomment-8184853062 reused in full. Original issue 2199 remains open. No independent specialist or certification claim.",
+    "current": "Source-status hold for #928, original authenticated return 6990718451. Current maintained catalogue073bfd0c6221723d7a54c361f07ce0b8e32ec97c still OPEN, but actual 84-page OpenAI September24 preprint retrieved from commit0364b3e06d1c3b91010358658966a9ae79491f15 PDF bloba213750a1589b891e36184313e16df52f14df5dd. Theorem1.1 printed p2 states ordinary all-scale unweighted density with thresholds n^a and n^b, product Dickman marginals for each fixed a,b in (0,1); also Cor1.2 ordering density1/2. Section11 claims fixed-threshold and moving-threshold transfer. The n+1 denominator and strict inequalities in historical formulation follow from squeeze by exponents b\u00b1epsilon and continuity of the limiting CDF, if the claimed theorem is valid. This is not merely Wang2021 conditional fixed-threshold or Teravainen2018 logarithmic result. Do not publish stale draft or call the conjecture solved without source-status adjudication; no independent proof audit of the 84 pages or GCL certification.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript fb179cbd3ebfba08ec930923f3ad6d0fac6e72e7. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual Sep24 OpenAI primary 84 pages, ordinary all-X density Theorem1.1, exact n-based weak thresholds; by continuity and nearby exponents implies original strict n+1 convention. Current catalogue no formalized source; no FC file, no invented proof identity. Whole proof not checked.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "6e6e47a6a1164a828d8e7841e09039b6",
+    "receipt_sha256": "3822b87b31c576d91dcfea1101ffc7d6b621b932f12ce1200d638649309452d8",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

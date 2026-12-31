@@ -1,0 +1,101 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0635-A",
+  "problem_id": 635,
+  "parent_cohort_issue": 3218,
+  "source_audit_issue": 1906,
+  "claim_sha": "a7237582c7e46e7a17a717d6b7b788c54d90d922",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "cd7c0b08a87a1679cf363dcd39b237edefdad7eeb267e1ba934f1a6ae5a82ebf",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 7028362033,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1906#issuecomment-7028362033",
+      "sha256": "1b4104b2f5d2a2c6d34b750737164fd8fc2e291809d43ea5060e882ee9603210"
+    },
+    {
+      "id": 7028364643,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1906#issuecomment-7028364643",
+      "sha256": "a5ef1ac50502128b4f6e700643c442b3c5c853597e021f2b0456b5efd6a2413e"
+    },
+    {
+      "id": 8211226143,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1906#issuecomment-8211226143",
+      "sha256": "4968f4587e617dc0b8a6f7e09e649a9940beb2e600552c95078f965c591498ba"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 635,
+    "blob": "e7b35278b0a7154e90785c8b0cfa4deafc565f5e",
+    "path": "governance/erdos_compendium/editorial/0635.md",
+    "norm": "dd7f13c6393d5174a7deba1028402065ddb83226f0487bbf9774bc242be42750",
+    "maths": 13,
+    "stage": "c395dc6a8575dd5a53d27b9b0a79b9a6d29d06a9",
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody, then scoped editorial decision. Preserve scientific and historical source obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0635-catalogue.html": {
+      "file": "0635-catalogue.html",
+      "sha256": "286e1a7d4fea8c4c6a7db3528cb72af1e02f643130a45379250e13a42cbf3d54",
+      "bytes": 29783
+    },
+    "0635-FC.lean": {
+      "file": "0635-FC.lean",
+      "sha256": "867195b48545ea15f1aa98cc9b6cfa7b92f210efd17617dc99ae548623d299bf",
+      "bytes": 6249
+    },
+    "0635-primary.pdf": {
+      "file": "0635-primary.pdf",
+      "sha256": "a45c7f7a7c4884bf56b4708010c99972da903c031e9dc61f9d9279c2c0dd08f4",
+      "bytes": 1251189
+    },
+    "0635-thresholds.md": {
+      "file": "0635-thresholds.md",
+      "sha256": "446d43e58842108281713a8529f3b87cf51236140449bc34c07547b2f80b614d",
+      "bytes": 6769
+    },
+    "fixtures.py": {
+      "file": "fixtures.py",
+      "sha256": "038d5ec927a1731e989dfeb38dd3d3c609bcaa6e7b178d106c2e1932178f4387",
+      "bytes": 1418
+    },
+    "fixtures.txt": {
+      "file": "fixtures.txt",
+      "sha256": "fbe0833d44c4e6e519a567084c3f1d9b13589adf92d87fe1cf883b4f29267262",
+      "bytes": 444
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1906#issuecomment-8211226143 reused in full. Original issue 1906 remains open. No independent specialist or certification claim.",
+    "current": "EDITORIAL_SOURCE_PROGRESS/1 #635. Direct modern primary Zheng et al arXiv:2608.16977v1 PDF SHA256a45c7f7a7c4884bf56b4708010c99972da903c031e9dc61f9d9279c2c0dd08f4 Appendix C.4 Theorem C.4.1 fixed t, n\u2265n0(t), ceil(n/2)\u2264F(n;t)\u2264n/2+3n/sqrt(loglog n), Remark C.4.2 credits earlier answer, C.4.3 separately attributes sharper Elliott-type rate O_t(n/loglog n) to Tao; no exact original Elliott text acquired. Direct Juan Soriano Dec20 repo juankysoriano/erdos-635-thresholds@9910068 README SHA256446d43e58842108281713a8529f3b87cf51236140449bc34c07547b2f80b614d reports exact N<6t plus free-even bound regime 7N<104t (Lean), and moving-threshold profile written proof (not Lean), exact example N512,t90=363, not a global exact fixed-t formula. External rebuild reported, not GCL. Historical source Guy1983/Ruzsa1999 primary still unavailable; primary 1999 open archive publisher access blocked, bibliographic only. Preserve previous primary-source blocker and sharp global extremal OPEN; half-density affirmative distinct. No editorial release, proof promotion or duplicate dispatch on this pass.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript e7b35278b0a7154e90785c8b0cfa4deafc565f5e. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Read actual Appendix C.4.1 and remarks: ceil(n/2) to n/2+3n/sqrt(loglog n), fixed t, credits earlier solution. Exact finite threshold project separate. New small odd-plus-powers checks, no Elliott original or global exact bounds claimed."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/1906#issuecomment-8211226143 reused in full. Original issue 1906 remains open. No independent specialist or certification claim.",
+    "current": "EDITORIAL_SOURCE_PROGRESS/1 #635. Direct modern primary Zheng et al arXiv:2608.16977v1 PDF SHA256a45c7f7a7c4884bf56b4708010c99972da903c031e9dc61f9d9279c2c0dd08f4 Appendix C.4 Theorem C.4.1 fixed t, n\u2265n0(t), ceil(n/2)\u2264F(n;t)\u2264n/2+3n/sqrt(loglog n), Remark C.4.2 credits earlier answer, C.4.3 separately attributes sharper Elliott-type rate O_t(n/loglog n) to Tao; no exact original Elliott text acquired. Direct Juan Soriano Dec20 repo juankysoriano/erdos-635-thresholds@9910068 README SHA256446d43e58842108281713a8529f3b87cf51236140449bc34c07547b2f80b614d reports exact N<6t plus free-even bound regime 7N<104t (Lean), and moving-threshold profile written proof (not Lean), exact example N512,t90=363, not a global exact fixed-t formula. External rebuild reported, not GCL. Historical source Guy1983/Ruzsa1999 primary still unavailable; primary 1999 open archive publisher access blocked, bibliographic only. Preserve previous primary-source blocker and sharp global extremal OPEN; half-density affirmative distinct. No editorial release, proof promotion or duplicate dispatch on this pass.",
+    "new_claim": "Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript e7b35278b0a7154e90785c8b0cfa4deafc565f5e. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Read actual Appendix C.4.1 and remarks: ceil(n/2) to n/2+3n/sqrt(loglog n), fixed t, credits earlier solution. Exact finite threshold project separate. New small odd-plus-powers checks, no Elliott original or global exact bounds claimed.",
+    "negative_control": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  },
+  "finite_fixture": {
+    "control_capture": "6e6e47a6a1164a828d8e7841e09039b6",
+    "receipt_sha256": "3822b87b31c576d91dcfea1101ffc7d6b621b932f12ce1200d638649309452d8",
+    "scope": "Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay."
+  }
+}

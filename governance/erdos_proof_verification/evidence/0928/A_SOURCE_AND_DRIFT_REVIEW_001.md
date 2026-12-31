@@ -1,0 +1,11 @@
+# Erdős 928: bounded source reconciliation
+
+**Original.** Preserve all prior source-role returns and critical reviews; exact source-status supplement https://github.com/grandchallenge/MATH-PROGRAMME/issues/2199#issuecomment-8184853062 reused in full. Original issue 2199 remains open. No independent specialist or certification claim.
+
+**Current source-critical record.** Source-status hold for #928, original authenticated return 6990718451. Current maintained catalogue073bfd0c6221723d7a54c361f07ce0b8e32ec97c still OPEN, but actual 84-page OpenAI September24 preprint retrieved from commit0364b3e06d1c3b91010358658966a9ae79491f15 PDF bloba213750a1589b891e36184313e16df52f14df5dd. Theorem1.1 printed p2 states ordinary all-scale unweighted density with thresholds n^a and n^b, product Dickman marginals for each fixed a,b in (0,1); also Cor1.2 ordering density1/2. Section11 claims fixed-threshold and moving-threshold transfer. The n+1 denominator and strict inequalities in historical formulation follow from squeeze by exponents b±epsilon and continuity of the limiting CDF, if the claimed theorem is valid. This is not merely Wang2021 conditional fixed-threshold or Teravainen2018 logarithmic result. Do not publish stale draft or call the conjecture solved without source-status adjudication; no independent proof audit of the 84 pages or GCL certification.
+
+**New source readback.** Re-fetched exact primary/formal sources and current catalogue (actual SHA256 manifest), re-read theorem/declaration boundaries, prepared exact six-section source-bound manuscript fb179cbd3ebfba08ec930923f3ad6d0fac6e72e7. Current claims attributed, not source-status promotion; any missing historical primary, proof/verification or status obligations preserved. Actual Sep24 OpenAI primary 84 pages, ordinary all-X density Theorem1.1, exact n-based weak thresholds; by continuity and nearby exponents implies original strict n+1 convention. Current catalogue no formalized source; no FC file, no invented proof identity. Whole proof not checked.
+
+**Scope controls.** Small illustrative/counting checks in fixtures.txt, prior bounded audits reused rather than repeated. No theorem proof or full kernel replay.
+
+**Disposition.** Scientific and source-status holds are preserved. No source acceptance, GCL certification or publication.
