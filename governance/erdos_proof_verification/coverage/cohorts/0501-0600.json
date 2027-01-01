@@ -2599,8 +2599,8 @@
         "number theory",
         "sidon sets"
       ],
-      "source_issue_live_state": "NOT_RECONCILED",
-      "literature_status_current": "UNKNOWN_AWAITING_SOURCE_CHECK",
+      "source_issue_live_state": "CLOSED",
+      "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
       "scope": "OPEN_BOUNDED_LEMMA_ONLY",
       "triage_decision": "PENDING",
       "existing_proof_issue": null,
@@ -2611,16 +2611,21 @@
           "kind": "SOURCE_SCOPE_RECONCILIATION",
           "issue_number": 3217,
           "cohort_issue_number": 3217,
-          "work_status": "UNEXECUTED",
-          "review_status": "NOT_REVIEWED",
-          "evidence_refs": [],
-          "source_lock_receipt": null,
-          "semantic_equivalence_receipt": null,
+          "work_status": "VERIFIED_BOUNDED",
+          "review_status": "ROLE_SCOPED_CRITICAL_PASS",
+          "evidence_refs": [
+            "governance/erdos_proof_verification/evidence/0530/A_SOURCE_SCOPE_RECONCILIATION_001.json",
+            "governance/erdos_proof_verification/evidence/0530/A_SOURCE_AND_DRIFT_REVIEW_001.md",
+            "governance/erdos_proof_verification/evidence/0530/A_SOURCE_FIXTURE_001.txt",
+            "governance/erdos_proof_verification/evidence/0530/A_RETURN_BINDING_001.json"
+          ],
+          "source_lock_receipt": "governance/erdos_proof_verification/evidence/0530/A_SOURCE_SCOPE_RECONCILIATION_001.json",
+          "semantic_equivalence_receipt": "governance/erdos_proof_verification/evidence/0530/A_SOURCE_AND_DRIFT_REVIEW_001.md",
           "formal_replay_receipt": null,
           "axiom_report_receipt": null,
-          "adversarial_review_receipt": null,
+          "adversarial_review_receipt": "governance/erdos_proof_verification/evidence/0530/A_SOURCE_AND_DRIFT_REVIEW_001.md",
           "protected_admission_ref": null,
-          "blocker": null
+          "blocker": "SOURCE_CONFLICT_REPAIR_REQUIRED__EXTERNAL_REPLAY_AND_ORIGINAL_SOURCE_ADJUDICATION_REMAIN"
         },
         "B": {
           "task_id": "ERDOS-PV-0530-B",
@@ -2671,7 +2676,7 @@
           "blocker": null
         }
       },
-      "closure_status": "NOT_STARTED",
+      "closure_status": "IN_PROGRESS",
       "mathcert_status": "NOT_SUBMITTED",
       "certification_ref": null,
       "closure_evidence_refs": []
