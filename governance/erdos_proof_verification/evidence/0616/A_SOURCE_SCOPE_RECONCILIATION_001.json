@@ -1,0 +1,89 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0616-A",
+  "problem_id": 616,
+  "parent_cohort_issue": 3218,
+  "source_audit_issue": 1887,
+  "claim_sha": "f1a8f3cef87d32aeed0577a487df91b6a9c49b00",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "24168012b1ba72b96906cdd1d268ae4c088559b8026036471c334d52da494d97",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 7015098952,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1887#issuecomment-7015098952",
+      "sha256": "527f5b1d281f3aec079887cda33ec8dab308ee4ad7b7e463e9a621681483f005"
+    },
+    {
+      "id": 7015105722,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1887#issuecomment-7015105722",
+      "sha256": "8a063cfb00426ed226652384c606da7ee5e8b84348c926107f9c986e5cc659f8"
+    },
+    {
+      "id": 8214679327,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1887#issuecomment-8214679327",
+      "sha256": "5d0cd8c260567a8425865f69b5a57678899a1c7cdadcc0040fc7802c69b59c4f"
+    },
+    {
+      "id": 8264112704,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1887#issuecomment-8264112704",
+      "sha256": "bb47c66027292cab9efab0368c1098b9c81d208e5333409fc90af45de4b0a822"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 616,
+    "batch": "EM",
+    "blob": "14f05c85a6bb364fcd8a00da3ee29230a0ca7aea",
+    "path": "governance/erdos_compendium/editorial/0616.md",
+    "norm": "34d7a91e4d49f50f122966f7627a0a58a82b22ca4d8e61e91ece4e4feda12346",
+    "maths": 43,
+    "cohort": 3218,
+    "cohort_key": "0601-0700",
+    "old_blob": null,
+    "review": 8264112704,
+    "issue": 1887,
+    "state": "open",
+    "phaseA": "UNEXECUTED",
+    "phaseA_ref": null,
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody then narrowly caveated editorial publication specifically authorized #2552/8278709977; retain all source and scientific obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0616.md": {
+      "file": "0616.md",
+      "sha256": "5066d3d9f437687433cdc3a3654257064722c09c40b6008f842e503bf5a0a293",
+      "bytes": 7158
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all original source-role returns; issue 1887 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/1887#issuecomment-8264112704.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 #616 actual later primary sources acquired; original historic source hold remains. Exact Davis source e68cb248dd59feb96c6c278a80d44930f5b14be8 Lean SHA25bc745d4c4f2f316b05129bd5ce5f4079ff9d40b165f417ab203a17e31001bc declarations2471/2535, ceil((r+2)/(5+10^-8)); prior PROOF.md distinct 10^-28. Exact Roldan repo ce042f2d95b3b8491de7923904319440b61db64e CheckBound SHA46a2a5877944d8155f224571b171f11c72f9bcc935d3d138cc1ca110f8a6c710 states ceil(40000(r+2)/200001), CheckSeries SHA503e5c5e9e79a8cfd26702e7ca3b69315ed327eeab7115b847bf55863901d5dc states T(5t+1)<=t for t>=7, equality t9\u201319 (underlying proof range7\u201319); PivotFullNumbered SHA11e2672a9127ce3f81387fba6b79193ec3811acb81db3c65fc6a409dde4d4bfc actual lower_all_ranks floor(3r/16)+1 <=T(r) at lines88\u201396. This is separate modern source evidence, not a claim exact original EHT numbering read. Actual Osorio Oviedo Dec28 manuscript at 790892853f6f9a91509de9512ac6f86b430af9a3 PDF SHAa2412ae2eb799001954446deaab2fe894110b3d6eace97c44ace50aeb677b608 TeX SHA043f9bc9cf77a06d746bc99b95ea116d9a4c25560bfae1aedb94b900ee96fca8 Theorem1 if tau>t then16001t<3200r -> ceil(3200r/16001), all r>=3, example r32002 gives6400; written claim, author discloses human and formal review outstanding. Elementary small rank proof: minimal empty intersection m-set family has m distinct witnesses present in all but one, union <=m(r\u2212m+2)<=3r\u22123 for r3\u20135, so T=1; pair/triple intersection bound retained. 1991 original and Er99 pages remain unavailable; no claim historical rounding resolved. Candidate stage7c2cca3e3dd1fd9c18a046e4a21ebb99feb53a67 blob14f05c85a6bb364fcd8a00da3ee29230a0ca7aea norm34d7a91e4d49f50f122966f7627a0a58a82b22ca4d8e61e91ece4e4feda12346 six sections43 expressions gate PASS, held. No GCL kernel replay, source status promotion, independent review or duplicate Solve dispatch.",
+    "new_claim": "Actual Davis and Roldan formal bounds and Osorio primary theorem; exact rank offsets and historical rounding unresolved. Exact candidate blob 14f05c85a6bb364fcd8a00da3ee29230a0ca7aea, normalized SHA 34d7a91e4d49f50f122966f7627a0a58a82b22ca4d8e61e91ece4e4feda12346, six sections, 43 expressions. Steward limited explanatory scope decision #2552/8278709977; no proof or source-status promotion."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all original source-role returns; issue 1887 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/1887#issuecomment-8264112704.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 #616 actual later primary sources acquired; original historic source hold remains. Exact Davis source e68cb248dd59feb96c6c278a80d44930f5b14be8 Lean SHA25bc745d4c4f2f316b05129bd5ce5f4079ff9d40b165f417ab203a17e31001bc declarations2471/2535, ceil((r+2)/(5+10^-8)); prior PROOF.md distinct 10^-28. Exact Roldan repo ce042f2d95b3b8491de7923904319440b61db64e CheckBound SHA46a2a5877944d8155f224571b171f11c72f9bcc935d3d138cc1ca110f8a6c710 states ceil(40000(r+2)/200001), CheckSeries SHA503e5c5e9e79a8cfd26702e7ca3b69315ed327eeab7115b847bf55863901d5dc states T(5t+1)<=t for t>=7, equality t9\u201319 (underlying proof range7\u201319); PivotFullNumbered SHA11e2672a9127ce3f81387fba6b79193ec3811acb81db3c65fc6a409dde4d4bfc actual lower_all_ranks floor(3r/16)+1 <=T(r) at lines88\u201396. This is separate modern source evidence, not a claim exact original EHT numbering read. Actual Osorio Oviedo Dec28 manuscript at 790892853f6f9a91509de9512ac6f86b430af9a3 PDF SHAa2412ae2eb799001954446deaab2fe894110b3d6eace97c44ace50aeb677b608 TeX SHA043f9bc9cf77a06d746bc99b95ea116d9a4c25560bfae1aedb94b900ee96fca8 Theorem1 if tau>t then16001t<3200r -> ceil(3200r/16001), all r>=3, example r32002 gives6400; written claim, author discloses human and formal review outstanding. Elementary small rank proof: minimal empty intersection m-set family has m distinct witnesses present in all but one, union <=m(r\u2212m+2)<=3r\u22123 for r3\u20135, so T=1; pair/triple intersection bound retained. 1991 original and Er99 pages remain unavailable; no claim historical rounding resolved. Candidate stage7c2cca3e3dd1fd9c18a046e4a21ebb99feb53a67 blob14f05c85a6bb364fcd8a00da3ee29230a0ca7aea norm34d7a91e4d49f50f122966f7627a0a58a82b22ca4d8e61e91ece4e4feda12346 six sections43 expressions gate PASS, held. No GCL kernel replay, source status promotion, independent review or duplicate Solve dispatch.",
+    "new_claim": "Actual Davis and Roldan formal bounds and Osorio primary theorem; exact rank offsets and historical rounding unresolved. Exact candidate blob 14f05c85a6bb364fcd8a00da3ee29230a0ca7aea, normalized SHA 34d7a91e4d49f50f122966f7627a0a58a82b22ca4d8e61e91ece4e4feda12346, six sections, 43 expressions. Steward limited explanatory scope decision #2552/8278709977; no proof or source-status promotion.",
+    "negative_control": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  },
+  "finite_fixture": {
+    "control_capture": "c9059ab475f044c5aa5ee21fd0087c2b",
+    "receipt_sha256": "d665f9f0a12d37e0a5453aa09bbb3ab5f9071919e41bc5eee16f3a80bee6f7f3",
+    "scope": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  }
+}

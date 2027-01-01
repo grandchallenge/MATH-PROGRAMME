@@ -1,0 +1,89 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0456-A",
+  "problem_id": 456,
+  "parent_cohort_issue": 3216,
+  "source_audit_issue": 1726,
+  "claim_sha": "4aa0109da83676e36aa1aa0c4b5ab068a8fa4f5a",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "fe53392b139f1e2196cd6e7cc7b02faa161f804d3ca07c2646b41a0a57849995",
+  "source_audit_issue_live_state": "CLOSED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6144332144,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1726#issuecomment-6144332144",
+      "sha256": "40b63dd232bb17928c1e431ee7510e30182396426713c5c177c75b01018a4ebd"
+    },
+    {
+      "id": 7000018624,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1726#issuecomment-7000018624",
+      "sha256": "1d3a80f1bc3d28349510ea449615ce0b2b054ab114d325439714045ba8e5f9e2"
+    },
+    {
+      "id": 8213700108,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1726#issuecomment-8213700108",
+      "sha256": "e59bd45c2ec658913a885c41a9d2f09089cf8e419337fbd5fb6c20e2102bb565"
+    },
+    {
+      "id": 8264033076,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1726#issuecomment-8264033076",
+      "sha256": "17d12c82383154557d3902626e137bdd32bec4c054f427ad06ca4bd6348adc8b"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 456,
+    "batch": "EJ",
+    "blob": "628b69b3d518692647cd5a5766fa8f51c9e5ad7b",
+    "path": "governance/erdos_compendium/editorial/0456.md",
+    "norm": "c300241e02468602b9e039292a690f1fa944c30fb8db643546cc36d56d72c355",
+    "maths": 38,
+    "cohort": 3216,
+    "cohort_key": "0401-0500",
+    "old_blob": null,
+    "review": 8264033076,
+    "issue": 1726,
+    "state": "closed",
+    "phaseA": "UNEXECUTED",
+    "phaseA_ref": null,
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody then narrowly caveated editorial publication specifically authorized #2552/8278709977; retain all source and scientific obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0456.md": {
+      "file": "0456.md",
+      "sha256": "5b583a62cf182e8ab06fba698a82a26b06d09bd305e38016cae591baa1948998",
+      "bytes": 6250
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all original source-role returns; issue 1726 remains closed. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/1726#issuecomment-8264033076.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 #456 new primary-author source recovered. Actual public repo davidturturean/erdos-456@f819787ad14f199902aeef8d9c425d53cc9af32c Sept2 18:47 revision 74-page PDF SHA6a1d30c842a2cb7b8fbb70c7242b18cf566e34737701335b1fa164e90dd0686a and complete TeX SHA4075d62f7f5b64fceb5e048a95eafdd364a592de5f7454e8a2c4f39e57b4d18a. Theorem1.1 positive lower density equality m_n=p_n, Cor1.2 both no, Theorem1.4 uniqueness for p=8\u2113+1 WHEN \u2113,2\u2113+1,8\u2113+1 prime, infinitude conditional on Dickson. Actual public Main.lean SHA320e50949a394b879ccdb7153c3101b2b5caa5ee39a48829fa96013f48fdb7e0 exposes separate density and conditional endpoints; README identifies ten project-defined literature axioms in density endpoint (eleven declared), explicit Dickson hypothesis for third. Exact author workflow 33669391634 Comparator and 33669391661 verification SUCCESS at pinned head, not GCL replay nor independent analytic proof. Actual printed 1979 p80 numdam page image PDF0-based8 confirms ratio conjecture and sparse strict examples; ErGraham1980 p91 actual author PDF all three. Exact finite p17 divisor witnesses m_1=1,m_2=3,m_4=5,m_8=15,m_16=17 verified. Later September unconditional uniqueness manuscript remains inaccessible; distinct external reconstruction review and finite census not substitutes, hold unchanged for third/status. Candidate stage da530360c9f4af7ee14b8055033bbf971c6dd5ac blob628b69b3d518692647cd5a5766fa8f51c9e5ad7b normc300241e02468602b9e039292a690f1fa944c30fb8db643546cc36d56d72c355 six sections 38 equations source gate PASS; supersedes unpublished initial candidate EI with unnormalized theorem numbering. First two actual primary source recovered; no automatic publication/admission, no source-status or scientific certification promotion, no duplicate Solve dispatch.",
+    "new_claim": "Primary Sept2 Turturean manuscript and author Lean exact density equality and conditional Dickson third part; distinct later unconditional source unavailable. Exact candidate blob 628b69b3d518692647cd5a5766fa8f51c9e5ad7b, normalized SHA c300241e02468602b9e039292a690f1fa944c30fb8db643546cc36d56d72c355, six sections, 38 expressions. Steward limited explanatory scope decision #2552/8278709977; no proof or source-status promotion."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all original source-role returns; issue 1726 remains closed. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/1726#issuecomment-8264033076.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 #456 new primary-author source recovered. Actual public repo davidturturean/erdos-456@f819787ad14f199902aeef8d9c425d53cc9af32c Sept2 18:47 revision 74-page PDF SHA6a1d30c842a2cb7b8fbb70c7242b18cf566e34737701335b1fa164e90dd0686a and complete TeX SHA4075d62f7f5b64fceb5e048a95eafdd364a592de5f7454e8a2c4f39e57b4d18a. Theorem1.1 positive lower density equality m_n=p_n, Cor1.2 both no, Theorem1.4 uniqueness for p=8\u2113+1 WHEN \u2113,2\u2113+1,8\u2113+1 prime, infinitude conditional on Dickson. Actual public Main.lean SHA320e50949a394b879ccdb7153c3101b2b5caa5ee39a48829fa96013f48fdb7e0 exposes separate density and conditional endpoints; README identifies ten project-defined literature axioms in density endpoint (eleven declared), explicit Dickson hypothesis for third. Exact author workflow 33669391634 Comparator and 33669391661 verification SUCCESS at pinned head, not GCL replay nor independent analytic proof. Actual printed 1979 p80 numdam page image PDF0-based8 confirms ratio conjecture and sparse strict examples; ErGraham1980 p91 actual author PDF all three. Exact finite p17 divisor witnesses m_1=1,m_2=3,m_4=5,m_8=15,m_16=17 verified. Later September unconditional uniqueness manuscript remains inaccessible; distinct external reconstruction review and finite census not substitutes, hold unchanged for third/status. Candidate stage da530360c9f4af7ee14b8055033bbf971c6dd5ac blob628b69b3d518692647cd5a5766fa8f51c9e5ad7b normc300241e02468602b9e039292a690f1fa944c30fb8db643546cc36d56d72c355 six sections 38 equations source gate PASS; supersedes unpublished initial candidate EI with unnormalized theorem numbering. First two actual primary source recovered; no automatic publication/admission, no source-status or scientific certification promotion, no duplicate Solve dispatch.",
+    "new_claim": "Primary Sept2 Turturean manuscript and author Lean exact density equality and conditional Dickson third part; distinct later unconditional source unavailable. Exact candidate blob 628b69b3d518692647cd5a5766fa8f51c9e5ad7b, normalized SHA c300241e02468602b9e039292a690f1fa944c30fb8db643546cc36d56d72c355, six sections, 38 expressions. Steward limited explanatory scope decision #2552/8278709977; no proof or source-status promotion.",
+    "negative_control": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  },
+  "finite_fixture": {
+    "control_capture": "c9059ab475f044c5aa5ee21fd0087c2b",
+    "receipt_sha256": "d665f9f0a12d37e0a5453aa09bbb3ab5f9071919e41bc5eee16f3a80bee6f7f3",
+    "scope": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  }
+}

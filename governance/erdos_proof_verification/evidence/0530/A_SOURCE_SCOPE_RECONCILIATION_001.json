@@ -1,0 +1,99 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0530-A",
+  "problem_id": 530,
+  "parent_cohort_issue": 3217,
+  "source_audit_issue": 1801,
+  "claim_sha": "cbc6715aab50b802685c114cc52d17c796041669",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "6d3de135e1f9bc68a629b9617c8bf4e7e9a648e4e19b9ed965839b2eecc67e2a",
+  "source_audit_issue_live_state": "CLOSED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6227304154,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1801#issuecomment-6227304154",
+      "sha256": "86dec92923fd51762d6497cb879be2f7666189101d6a4ca117e528cea31e412d"
+    },
+    {
+      "id": 6244542788,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1801#issuecomment-6244542788",
+      "sha256": "5c06e0aaad4bff53d341c97118f0f74a0787f191f185fd05732222aaa380df1c"
+    },
+    {
+      "id": 8209675794,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1801#issuecomment-8209675794",
+      "sha256": "683f2ea3969a77d946233a86d21f2f634b0f55685e9f66cb63034ac172a00093"
+    },
+    {
+      "id": 8209710537,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1801#issuecomment-8209710537",
+      "sha256": "b45aaa2ca15874776d1bd4fd4c6d1fd2b8b15d417177b784b2c47ec1b8e20058"
+    },
+    {
+      "id": 8217294276,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1801#issuecomment-8217294276",
+      "sha256": "e40a22de1f880b81e0555cb8b330843067454dee13549b7f7e3f34048caddd36"
+    },
+    {
+      "id": 8264066636,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/1801#issuecomment-8264066636",
+      "sha256": "e9e0766e2b5980db09dfd5662f3d756d8ab531dc94a8cea78b1603ba75a046d8"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 530,
+    "batch": "EK",
+    "blob": "68a7f81ed9a97925549c2da3babb6abc4617fac7",
+    "path": "governance/erdos_compendium/editorial/0530.md",
+    "norm": "5fc9150ed20d0b2b8afb6cd45b213c14a8e3bb52f0f723f9bb030631af913c48",
+    "maths": 54,
+    "cohort": 3217,
+    "cohort_key": "0501-0600",
+    "old_blob": null,
+    "review": 8264066636,
+    "issue": 1801,
+    "state": "closed",
+    "phaseA": "UNEXECUTED",
+    "phaseA_ref": null,
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody then narrowly caveated editorial publication specifically authorized #2552/8278709977; retain all source and scientific obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0530.md": {
+      "file": "0530.md",
+      "sha256": "54ecdbec9793595acbded5ae6b801117c4f8996de159fbde6ce9b172ad09966f",
+      "bytes": 12090
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all original source-role returns; issue 1801 remains closed. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/1801#issuecomment-8264066636.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 #530 new independently authored primary proof source; exact earlier gus hold remains. Actual Dec1 author shubhamphal/erdos-530@42a01f6ba4fe9d8134a17976e3aaf5e70c28b0b6 complete PDF SHA9dbb2361d67c1c20cb9654bd2ea94fcb309d765c9eadbb8fb1009969ea5aa4c3, TeX SHAff6e73d70a14425b87947cd707c0c821590f04dcd820f6e643d4c9a2e3e3a930, actual Lean Erdos530.lean SHAe96ca3715604ba1fa9fcd2b781f4984c5f43bdeac5373372a83dfcccd6e6f3b2 declarations3543/3646/3683/3696. Quantitative theorem every N>=2^29400300 exists A subset [1,2N], |A|=N, every strong Sidon subset has size<(1\u22122^(\u22121050004))sqrt(N). Implication limsup coefficient<1 and strong-Sidon cover lower c^(-1)sqrt(N) by pigeonhole. Distinct-summand original Alon\u2013Erdos definition must not silently equate to formal strong target. Actual author preflight46763010185 both SUCCESS, CI46763010984 build with Lean and statement against solution SUCCESS; overall FAILURE solely API documentation build. Merged external PR239698 actual74c075f8cb534a31d582c8c22b480a43822d3c15 proof blobf0c08c4cc927454cc6f9482b9c8a847ac4737758; separate external reviewer issue317300 reports recompilation and standard axioms; #287860 reports earlier gus distinct proof. Exact earlier Conjectures.io b03bcd66-f923-4d67-a866-76f87400bb8c proof still unavailable; no GCL replay, no priority or source status promotion. Park Nov lower coefficient2/(3sqrt3) cited by Phal; original DOI Zenodo24528338 unavailable, explicitly attributed rather than validated. Existing primary Bailleul\u2013Riblet lower coefficient and compression checks preserved. Current candidate stage5b5f81a476d8a0f65a40d1f4d4cf1b19f90a65ff blob68a7f81ed9a97925549c2da3babb6abc4617fac7 norm5fc9150ed20d0b2b8afb6cd45b213c14a8e3bb52f0f723f9bb030631af913c48 six sections54 expressions gate PASS. Holds unchanged; not published or admitted; no new research dispatch.",
+    "new_claim": "Primary Dec1 Phal strong Sidon theorem, explicit finite threshold and constant; earlier gus source unavailable, weak convention distinct. Exact candidate blob 68a7f81ed9a97925549c2da3babb6abc4617fac7, normalized SHA 5fc9150ed20d0b2b8afb6cd45b213c14a8e3bb52f0f723f9bb030631af913c48, six sections, 54 expressions. Steward limited explanatory scope decision #2552/8278709977; no proof or source-status promotion."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all original source-role returns; issue 1801 remains closed. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/1801#issuecomment-8264066636.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 #530 new independently authored primary proof source; exact earlier gus hold remains. Actual Dec1 author shubhamphal/erdos-530@42a01f6ba4fe9d8134a17976e3aaf5e70c28b0b6 complete PDF SHA9dbb2361d67c1c20cb9654bd2ea94fcb309d765c9eadbb8fb1009969ea5aa4c3, TeX SHAff6e73d70a14425b87947cd707c0c821590f04dcd820f6e643d4c9a2e3e3a930, actual Lean Erdos530.lean SHAe96ca3715604ba1fa9fcd2b781f4984c5f43bdeac5373372a83dfcccd6e6f3b2 declarations3543/3646/3683/3696. Quantitative theorem every N>=2^29400300 exists A subset [1,2N], |A|=N, every strong Sidon subset has size<(1\u22122^(\u22121050004))sqrt(N). Implication limsup coefficient<1 and strong-Sidon cover lower c^(-1)sqrt(N) by pigeonhole. Distinct-summand original Alon\u2013Erdos definition must not silently equate to formal strong target. Actual author preflight46763010185 both SUCCESS, CI46763010984 build with Lean and statement against solution SUCCESS; overall FAILURE solely API documentation build. Merged external PR239698 actual74c075f8cb534a31d582c8c22b480a43822d3c15 proof blobf0c08c4cc927454cc6f9482b9c8a847ac4737758; separate external reviewer issue317300 reports recompilation and standard axioms; #287860 reports earlier gus distinct proof. Exact earlier Conjectures.io b03bcd66-f923-4d67-a866-76f87400bb8c proof still unavailable; no GCL replay, no priority or source status promotion. Park Nov lower coefficient2/(3sqrt3) cited by Phal; original DOI Zenodo24528338 unavailable, explicitly attributed rather than validated. Existing primary Bailleul\u2013Riblet lower coefficient and compression checks preserved. Current candidate stage5b5f81a476d8a0f65a40d1f4d4cf1b19f90a65ff blob68a7f81ed9a97925549c2da3babb6abc4617fac7 norm5fc9150ed20d0b2b8afb6cd45b213c14a8e3bb52f0f723f9bb030631af913c48 six sections54 expressions gate PASS. Holds unchanged; not published or admitted; no new research dispatch.",
+    "new_claim": "Primary Dec1 Phal strong Sidon theorem, explicit finite threshold and constant; earlier gus source unavailable, weak convention distinct. Exact candidate blob 68a7f81ed9a97925549c2da3babb6abc4617fac7, normalized SHA 5fc9150ed20d0b2b8afb6cd45b213c14a8e3bb52f0f723f9bb030631af913c48, six sections, 54 expressions. Steward limited explanatory scope decision #2552/8278709977; no proof or source-status promotion.",
+    "negative_control": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  },
+  "finite_fixture": {
+    "control_capture": "c9059ab475f044c5aa5ee21fd0087c2b",
+    "receipt_sha256": "d665f9f0a12d37e0a5453aa09bbb3ab5f9071919e41bc5eee16f3a80bee6f7f3",
+    "scope": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  }
+}
