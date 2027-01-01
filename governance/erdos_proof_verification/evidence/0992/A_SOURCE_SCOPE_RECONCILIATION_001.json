@@ -1,0 +1,89 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0992-A",
+  "problem_id": 992,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2263,
+  "claim_sha": "3556508e226cc6dad75898fd6e9081d867b13df0",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "8c378aae80f75ae637c9d9d59c85973cc658403fadc74050aa97924975356ee5",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6919499306,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2263#issuecomment-6919499306",
+      "sha256": "ee5cea311d4f98c310ec49959346f86541bef59da2f6915587f324489271c5d7"
+    },
+    {
+      "id": 6919511087,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2263#issuecomment-6919511087",
+      "sha256": "a3983d64dca742aaa548e2f9362f71fa2a08634d68c982befd6ed53378f095d1"
+    },
+    {
+      "id": 8190882424,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2263#issuecomment-8190882424",
+      "sha256": "e1f330f432b9a16fcc6b6b58a9cc839f8bca955b80786f83a96f146418ee657b"
+    },
+    {
+      "id": 8262979135,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2263#issuecomment-8262979135",
+      "sha256": "6504932ff831cfcbe374c18aedae4c8edaca1cbe8ddba6191cae95bf84c45160"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 992,
+    "batch": "DX",
+    "blob": "dfa4948c0cddb0ea4d49dc3d3b916fdf0c7a00d2",
+    "path": "governance/erdos_compendium/editorial/0992.md",
+    "norm": "c779bf4886b3d768f252120d43889f69a0796d28a2d7d04b55efe25355da77d2",
+    "maths": 23,
+    "cohort": 3221,
+    "cohort_key": "0901-1000",
+    "old_blob": null,
+    "review": 8262979135,
+    "issue": 2263,
+    "state": "open",
+    "phaseA": "UNEXECUTED",
+    "phaseA_ref": null,
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody then narrowly caveated editorial publication specifically authorized #2552/8274351639; retain all source and scientific obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0992.md": {
+      "file": "0992.md",
+      "sha256": "fa30aca7af404853f6e2e3d4a8d95c0322c1db2ccf5660a5ee5b90dad8e97c01",
+      "bytes": 5257
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all original source-role returns; issue 2263 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/2263#issuecomment-8262979135.",
+    "current": "Bounded editorial STAGING ONLY, no source-concordance waiver. Exact narrower six-section candidate stage6ad32031018ec67d02ac77007b57ee966950c16d blobdfa4948c0cddb0ea4d49dc3d3b916fdf0c7a00d2 normalized SHA c779bf4886b3d768f252120d43889f69a0796d28a2d7d04b55efe25355da77d2, 23 math expressions, gate PASS. Uses actual original Erd\u0151s 1964 p56 and author 1996 theorem A / eq(2.6), independently rechecked exact normalized discrepancy and Koksma transfer, distinguishes interval vs measurable-set discrepancy and finite illustrative sample. Publisher 1994 abstract corroborates, but complete original pp454\u2013464 still not accessible; prior critical PARTIAL source-proof custody requirement #6919511087 remains and this is not automatically eligible under routine publication, no proof/certification or source-status advance. Capture5d22468d531d4dd7b13d7d107ac4bc4e. This manuscript preserves a bounded source-exposition option if separately adjudicated; no duplicate research or source task.",
+    "new_claim": "Original Erd\u0151s 1964 and Berkes\u2013Philipp 1996 author theorem and exact Koksma normalization; 1994 primary construction unavailable. Exact candidate blob dfa4948c0cddb0ea4d49dc3d3b916fdf0c7a00d2, normalized SHA c779bf4886b3d768f252120d43889f69a0796d28a2d7d04b55efe25355da77d2, six sections, 23 expressions. Steward limited explanatory scope decision #2552/8274351639; no proof or source-status promotion."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all original source-role returns; issue 2263 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/2263#issuecomment-8262979135.",
+    "current": "Bounded editorial STAGING ONLY, no source-concordance waiver. Exact narrower six-section candidate stage6ad32031018ec67d02ac77007b57ee966950c16d blobdfa4948c0cddb0ea4d49dc3d3b916fdf0c7a00d2 normalized SHA c779bf4886b3d768f252120d43889f69a0796d28a2d7d04b55efe25355da77d2, 23 math expressions, gate PASS. Uses actual original Erd\u0151s 1964 p56 and author 1996 theorem A / eq(2.6), independently rechecked exact normalized discrepancy and Koksma transfer, distinguishes interval vs measurable-set discrepancy and finite illustrative sample. Publisher 1994 abstract corroborates, but complete original pp454\u2013464 still not accessible; prior critical PARTIAL source-proof custody requirement #6919511087 remains and this is not automatically eligible under routine publication, no proof/certification or source-status advance. Capture5d22468d531d4dd7b13d7d107ac4bc4e. This manuscript preserves a bounded source-exposition option if separately adjudicated; no duplicate research or source task.",
+    "new_claim": "Original Erd\u0151s 1964 and Berkes\u2013Philipp 1996 author theorem and exact Koksma normalization; 1994 primary construction unavailable. Exact candidate blob dfa4948c0cddb0ea4d49dc3d3b916fdf0c7a00d2, normalized SHA c779bf4886b3d768f252120d43889f69a0796d28a2d7d04b55efe25355da77d2, six sections, 23 expressions. Steward limited explanatory scope decision #2552/8274351639; no proof or source-status promotion.",
+    "negative_control": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  },
+  "finite_fixture": {
+    "control_capture": "7ca0f7e1ee3c424190351f0fe7d895b3",
+    "receipt_sha256": "6aeb10f6881a5b5e64154912a5a80e00edf44d384cc7ef4e2268fdfafc67d288",
+    "scope": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  }
+}

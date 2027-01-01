@@ -1,0 +1,11 @@
+# Erdős 859: bounded source reconciliation
+
+**Original.** Preserve all original source-role returns; issue 2130 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/2130#issuecomment-8263097515.
+
+**Current source-critical record.** Bounded source-exposition STAGING ONLY, no missing-source waiver. Actual original Er1970 1970-21 PDF SHA268dc5dd056e713d4f57ae7631117b30ae8c10ad41e5847377b3c56f46a54892 pp130–131; actual Kruer–Kohlmeyer Hexagon2611.00776v1 full11 pages SHA0511b035853b64957b814830f37131dff76bf1d6e3a0fdbec3e29e4089107616 and Kim Hexagon2612.11566v1 full28 pages SHA873c8c47cc4695bfd1bd3398bdb0098fd1f11fc2ed3489e653c1adb2f42d3d07 retrieved and theorem scopes compared. Kim Thm1.1 uniform two-sided order and squarefree/avoidance/interval coverage, Thm1.5 relative-window periodic profile allows constant, no exact leading factor demonstrated. Exact candidate stage cb531978da17b59e52426a111a3b6c8f86407d7e blobac89a98b566b27c560139c9444dc4f6873ea8f55 normalized SHA0ca067e2776d0a2dda2249fe3f0b0ecf1c0a6dd8d29da6a4ef3ffd09806a83ce, 22 math expressions six sections gate PASS. Includes exact finite dyadic residue reasoning d3=2/3,d4=1/2 and original distinct divisor scope. Earlier specific hold retained: exact Conjectures.io accepted Lean source cannot be accessed and no independent replay or full Kim proof adjudication; no source status, certification, duplicate Solve or routine automatic eligibility. Capture9d8aaaa5a60e475f8818ae9e1c3998a8.
+
+**New source readback.** Original 1970 pp130–131 and primary Kruer–Kohlmeyer and Kim manuscripts; exact finite-window versus normalized limiting claim; accepted Conjectures.io proof unavailable. Exact candidate blob ac89a98b566b27c560139c9444dc4f6873ea8f55, normalized SHA 0ca067e2776d0a2dda2249fe3f0b0ecf1c0a6dd8d29da6a4ef3ffd09806a83ce, six sections, 22 expressions. Steward limited explanatory scope decision #2552/8274351639; no proof or source-status promotion.
+
+**Scope controls.** Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay.
+
+**Disposition.** Scientific and source-status holds preserved. No source acceptance, GCL certification or publication.
