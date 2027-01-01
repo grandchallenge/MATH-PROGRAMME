@@ -1,0 +1,84 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0873-A",
+  "problem_id": 873,
+  "parent_cohort_issue": 3220,
+  "source_audit_issue": 2144,
+  "claim_sha": "df726948545c084c8fe8f8a30e898412886baa91",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "f66572f2d8e8c9f963bc5a08dd1af8e485025fc8b2239a28c16ad26260578e7f",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6162652393,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2144#issuecomment-6162652393",
+      "sha256": "e1c624f5f38eecc0767482e0642a4f5b683078898a40e0ac7d72f0249efcfebd"
+    },
+    {
+      "id": 8182120095,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2144#issuecomment-8182120095",
+      "sha256": "3e7fed95a1df7e2dc7d9cc3ae104b1443423406cc3154babf3ada282ab8183f2"
+    },
+    {
+      "id": 8263303801,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2144#issuecomment-8263303801",
+      "sha256": "cc2f81bc4dfa929ee328066f04b5b39224d93cf39fcd2cd676ac8a2f41ca2fcd"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 873,
+    "batch": "EE",
+    "blob": "f1761c30359ddfb3389dc1420e942aa91291eee3",
+    "path": "governance/erdos_compendium/editorial/0873.md",
+    "norm": "ff051fc87ea01bc32ff2036600d68233377968f15f9ebf4a335f67117d1c8734",
+    "maths": 28,
+    "cohort": 3220,
+    "cohort_key": "0801-0900",
+    "old_blob": null,
+    "review": 8263303801,
+    "issue": 2144,
+    "state": "open",
+    "phaseA": "UNEXECUTED",
+    "phaseA_ref": null,
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody then narrowly caveated editorial publication specifically authorized #2552/8274351639; retain all source and scientific obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0873.md": {
+      "file": "0873.md",
+      "sha256": "e434f828b68cca4158fab4d1faed9af88fbf826a1e7036810491e646c913639e",
+      "bytes": 6583
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all original source-role returns; issue 2144 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/2144#issuecomment-8263303801.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 #873 new primary source evidence, historical-source recovery and held explanatory candidate. Actual publisher PDF https://hrj.episciences.org/125/pdf page images PDF0-based13,14 = PRINTED pp47\u201348 visually inspected via web PDF reader. Printed p47 defines consecutive LCM strictly below X; p48 Eq(1) F<X^epsilon, Eq(2) uniform F(A,X,3)<c1 X^(1/3) log X, Eq(3) single sequence infinitely often >c2 X^(1/3) log X, asks every X; no claim of locally retained whole PDF hash. Actual Kitamura RealBridge at 44cbf183239517795522bd3f18124b08c095cc6d SHAad243ca551b2617193fb91eb1763f9ff16d473407ec5cb4bdbc87d3926e1351e lines138\u2013146 negates eventual real log lower bound. Distinct main question. Actual Peilin Liu JSP-000724.md v1 408ba48498f5bb07c29dd7352c6378887fac37f5 SHAfe5fde35dcfbaec071f6a4d16968da8c4dc1c844cab5afb0ee2de694f740eb21 Theorem1 sup over A reciprocal moment <=C_s k^(-s/2), Cor2 uniform k across A all X>0. Actual JSP724.lean at b9d5d0840dff05ca21088735f99836291af8c8a6 SHA926a226c988bedc159452bb74665ae51eed0eb88ca51ba85e9468fdf44fae180 uniform lines106\u2013171 and erdos_873 lines173\u2013177, log increments, imports JSP737.Divisors (SHA7f10330f438d7e384aa503da87b8ff5088ef1f4bc806d3536d2aaace17c5fd06). Actual JSP-000737.md SHA99c0e42cf0455ddbb74167022f31292dc1f90f21526177949dbd4318afb5e203 uses claimed effective truncated Vojta Theorem A Dec11; cited exact OpenAI TeX at 0a7d702ba75db81ba09de7600adeefcd637588c1 SHAb507d86018d62f14a63517cbb3b10284c5fc2755fc0f7c8f7f6db2e27f47123a lines223\u2013286 inspected. Distinct currently linked Conjectures.io 2113e213-16bd-484c-a35f-96dac78ef414 exact source unavailable; old source-status hold remains, no equivalence claim or independent proof/replay. Candidate stage b83dd5c7cf1c0176ff23c4b3af8cf361bf37e866 blob f1761c30359ddfb3389dc1420e942aa91291eee3 normalized SHA256 ff051fc87ea01bc32ff2036600d68233377968f15f9ebf4a335f67117d1c8734 28 expressions six sections gate PASS, supersedes unadmitted syntax-defective EE 5f911366... No source-status/proof promotion, no publication/admission, no duplicate Solve dispatch.",
+    "new_claim": "Original publisher pp47\u201348, Kitamura distinct eventual-lower-bound refutation, Liu uniform bound depends on claimed effective truncated Vojta; distinct accepted proof unavailable. Exact candidate blob f1761c30359ddfb3389dc1420e942aa91291eee3, normalized SHA ff051fc87ea01bc32ff2036600d68233377968f15f9ebf4a335f67117d1c8734, six sections, 28 expressions. Steward limited explanatory scope decision #2552/8274351639; no proof or source-status promotion."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all original source-role returns; issue 2144 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/2144#issuecomment-8263303801.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 #873 new primary source evidence, historical-source recovery and held explanatory candidate. Actual publisher PDF https://hrj.episciences.org/125/pdf page images PDF0-based13,14 = PRINTED pp47\u201348 visually inspected via web PDF reader. Printed p47 defines consecutive LCM strictly below X; p48 Eq(1) F<X^epsilon, Eq(2) uniform F(A,X,3)<c1 X^(1/3) log X, Eq(3) single sequence infinitely often >c2 X^(1/3) log X, asks every X; no claim of locally retained whole PDF hash. Actual Kitamura RealBridge at 44cbf183239517795522bd3f18124b08c095cc6d SHAad243ca551b2617193fb91eb1763f9ff16d473407ec5cb4bdbc87d3926e1351e lines138\u2013146 negates eventual real log lower bound. Distinct main question. Actual Peilin Liu JSP-000724.md v1 408ba48498f5bb07c29dd7352c6378887fac37f5 SHAfe5fde35dcfbaec071f6a4d16968da8c4dc1c844cab5afb0ee2de694f740eb21 Theorem1 sup over A reciprocal moment <=C_s k^(-s/2), Cor2 uniform k across A all X>0. Actual JSP724.lean at b9d5d0840dff05ca21088735f99836291af8c8a6 SHA926a226c988bedc159452bb74665ae51eed0eb88ca51ba85e9468fdf44fae180 uniform lines106\u2013171 and erdos_873 lines173\u2013177, log increments, imports JSP737.Divisors (SHA7f10330f438d7e384aa503da87b8ff5088ef1f4bc806d3536d2aaace17c5fd06). Actual JSP-000737.md SHA99c0e42cf0455ddbb74167022f31292dc1f90f21526177949dbd4318afb5e203 uses claimed effective truncated Vojta Theorem A Dec11; cited exact OpenAI TeX at 0a7d702ba75db81ba09de7600adeefcd637588c1 SHAb507d86018d62f14a63517cbb3b10284c5fc2755fc0f7c8f7f6db2e27f47123a lines223\u2013286 inspected. Distinct currently linked Conjectures.io 2113e213-16bd-484c-a35f-96dac78ef414 exact source unavailable; old source-status hold remains, no equivalence claim or independent proof/replay. Candidate stage b83dd5c7cf1c0176ff23c4b3af8cf361bf37e866 blob f1761c30359ddfb3389dc1420e942aa91291eee3 normalized SHA256 ff051fc87ea01bc32ff2036600d68233377968f15f9ebf4a335f67117d1c8734 28 expressions six sections gate PASS, supersedes unadmitted syntax-defective EE 5f911366... No source-status/proof promotion, no publication/admission, no duplicate Solve dispatch.",
+    "new_claim": "Original publisher pp47\u201348, Kitamura distinct eventual-lower-bound refutation, Liu uniform bound depends on claimed effective truncated Vojta; distinct accepted proof unavailable. Exact candidate blob f1761c30359ddfb3389dc1420e942aa91291eee3, normalized SHA ff051fc87ea01bc32ff2036600d68233377968f15f9ebf4a335f67117d1c8734, six sections, 28 expressions. Steward limited explanatory scope decision #2552/8274351639; no proof or source-status promotion.",
+    "negative_control": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  },
+  "finite_fixture": {
+    "control_capture": "7ca0f7e1ee3c424190351f0fe7d895b3",
+    "receipt_sha256": "6aeb10f6881a5b5e64154912a5a80e00edf44d384cc7ef4e2268fdfafc67d288",
+    "scope": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  }
+}

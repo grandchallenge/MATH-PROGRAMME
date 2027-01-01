@@ -1,0 +1,99 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1093-A",
+  "problem_id": 1093,
+  "parent_cohort_issue": 3222,
+  "source_audit_issue": 2364,
+  "claim_sha": "14efe1a7e0db5b47d6289fde595167cfb2281c00",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "be357e0ddb036ec6e390726a1b5a69f59c35cf339203ecf1de4c2b7ea0836cd8",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6166419649,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2364#issuecomment-6166419649",
+      "sha256": "0491763d5d9959598f2413e7eb60a67b6610de6b5b156ec3443989afd649df90"
+    },
+    {
+      "id": 8198095886,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2364#issuecomment-8198095886",
+      "sha256": "3886a5042486359c4720186a40f4f2971c9b1fc41e02fb56995a2aa07fc6f7b6"
+    },
+    {
+      "id": 8215868280,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2364#issuecomment-8215868280",
+      "sha256": "3de2aeced467fbbaf24ce93c688523d576802ab46f86853ccf542b31373440fa"
+    },
+    {
+      "id": 8217074583,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2364#issuecomment-8217074583",
+      "sha256": "cc9d007d3ab1f0ed3ce2b3b606dbdde768cc7a950733c47e53846f8ad961ae6b"
+    },
+    {
+      "id": 8217345873,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2364#issuecomment-8217345873",
+      "sha256": "fb5ec07b7858cfb401d035a3f28fbce5a0bd54325ea20f4e6d8386c60d657e7c"
+    },
+    {
+      "id": 8218657804,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2364#issuecomment-8218657804",
+      "sha256": "d2921d3ab4346dcc7a1cc2685cc16a2f1e6b094ca5d8daaa9e1659a85cc2d37b"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1093,
+    "batch": "AJ",
+    "blob": "ecf5d301206e678c4a82cb6ee1bb4e798caf22c8",
+    "path": "governance/erdos_compendium/editorial/1093.md",
+    "norm": "f761c901f69b04bab0bda6edc2858a9f75d119fef32191f84c8f968c9594ae0f",
+    "maths": 51,
+    "cohort": 3222,
+    "cohort_key": "1001-1100",
+    "old_blob": "44c32322cc7a3a713c5c3fa89ba98c5b2d8fd371",
+    "review": 8217074583,
+    "issue": 2364,
+    "state": "open",
+    "phaseA": "UNEXECUTED",
+    "phaseA_ref": null,
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody then narrowly caveated editorial publication specifically authorized #2552/8274351639; retain all source and scientific obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "1093.md": {
+      "file": "1093.md",
+      "sha256": "f2ce99613b3bf5d7416d3a313414dde88afc698cf9d9bc008ba26c21427ad8f3",
+      "bytes": 7160
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all original source-role returns; issue 2364 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/2364#issuecomment-8217074583.",
+    "current": "EDITORIAL_FINITE_REPLAY/1 \u2014 #1093, 2026-12-30. Extends the source supplement 8215868280 only; not a new unrestricted Solve campaign. Exact finite classification for every 2\u2264k\u226442 and every N\u22652k (no artificial N ceiling), using proved necessary smooth-term divisor bound. For each j=0,...,k\u22121, enumerate all positive divisors t of D=(k\u2212j)C(k,j) from prime exponents v_p(k!)\u2212v_p(j!)\u2212v_p((k\u2212j\u22121)!), retain N=t+j\u22652k and count each distinct j per N. Since every positive-deficiency good N occurs by the bound and each enumerated t is k-smooth, checking goodness N mod p^a\u2265k mod p^a for every prime p\u2264k and every p^a\u2264N makes the count exactly the deficiency. All integers in this range are exact safely below 2^53, so no floating approximation was used. Enumerated 569218 divisors (with j multiplicity), 493927 distinct (N,k) candidates after cutoff; all d>1 results 16 triples [[44,8,2],[46,10,3],[47,10,3],[74,10,2],[47,11,4],[174,12,2],[239,14,2],[241,16,3],[2105,25,3],[1119,27,3],[5179,27,2],[284,28,9],[8413,28,2],[8414,28,2],[6459,33,3],[96622,42,2]]. Exactly the 16 normalized 1993 Table 2 entries; the printed 17th (7,4,d2) is out of domain. Per-k candidate/positive-good counts [[2,0,0],[3,1,1],[4,3,2],[5,7,1],[6,16,1],[7,17,1],[8,35,3],[9,61,2],[10,95,12],[11,112,2],[12,181,6],[13,175,0],[14,245,2],[15,332,6],[16,540,14],[17,519,1],[18,875,4],[19,832,1],[20,1314,0],[21,1800,0],[22,2074,0],[23,1632,1],[24,2915,0],[25,3378,1],[26,3780,2],[27,5468,6],[28,9428,24],[29,7966,0],[30,10417,8],[31,7846,0],[32,14724,2],[33,19456,1],[34,21735,2],[35,28626,2],[36,40125,14],[37,34112,0],[38,37977,1],[39,43612,5],[40,63143,9],[41,49998,1],[42,78355,1]]. This is exhaustive across k\u226442 using the divisor lemma, not for k>42, and does not prove either original global finiteness question. Primary 1993 PDF page-level hold remains, OCR corroboration only; no claim promotion or independent GCL certification.",
+    "new_claim": "Actual old 1988 source, 1993 searchable text without facsimile, exact divisor bound and 493927 finite candidate pairs; 16 deficiency>1 pairs through k42, no global assertion. Exact candidate blob ecf5d301206e678c4a82cb6ee1bb4e798caf22c8, normalized SHA f761c901f69b04bab0bda6edc2858a9f75d119fef32191f84c8f968c9594ae0f, six sections, 51 expressions. Steward limited explanatory scope decision #2552/8274351639; no proof or source-status promotion."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all original source-role returns; issue 2364 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/2364#issuecomment-8217074583.",
+    "current": "EDITORIAL_FINITE_REPLAY/1 \u2014 #1093, 2026-12-30. Extends the source supplement 8215868280 only; not a new unrestricted Solve campaign. Exact finite classification for every 2\u2264k\u226442 and every N\u22652k (no artificial N ceiling), using proved necessary smooth-term divisor bound. For each j=0,...,k\u22121, enumerate all positive divisors t of D=(k\u2212j)C(k,j) from prime exponents v_p(k!)\u2212v_p(j!)\u2212v_p((k\u2212j\u22121)!), retain N=t+j\u22652k and count each distinct j per N. Since every positive-deficiency good N occurs by the bound and each enumerated t is k-smooth, checking goodness N mod p^a\u2265k mod p^a for every prime p\u2264k and every p^a\u2264N makes the count exactly the deficiency. All integers in this range are exact safely below 2^53, so no floating approximation was used. Enumerated 569218 divisors (with j multiplicity), 493927 distinct (N,k) candidates after cutoff; all d>1 results 16 triples [[44,8,2],[46,10,3],[47,10,3],[74,10,2],[47,11,4],[174,12,2],[239,14,2],[241,16,3],[2105,25,3],[1119,27,3],[5179,27,2],[284,28,9],[8413,28,2],[8414,28,2],[6459,33,3],[96622,42,2]]. Exactly the 16 normalized 1993 Table 2 entries; the printed 17th (7,4,d2) is out of domain. Per-k candidate/positive-good counts [[2,0,0],[3,1,1],[4,3,2],[5,7,1],[6,16,1],[7,17,1],[8,35,3],[9,61,2],[10,95,12],[11,112,2],[12,181,6],[13,175,0],[14,245,2],[15,332,6],[16,540,14],[17,519,1],[18,875,4],[19,832,1],[20,1314,0],[21,1800,0],[22,2074,0],[23,1632,1],[24,2915,0],[25,3378,1],[26,3780,2],[27,5468,6],[28,9428,24],[29,7966,0],[30,10417,8],[31,7846,0],[32,14724,2],[33,19456,1],[34,21735,2],[35,28626,2],[36,40125,14],[37,34112,0],[38,37977,1],[39,43612,5],[40,63143,9],[41,49998,1],[42,78355,1]]. This is exhaustive across k\u226442 using the divisor lemma, not for k>42, and does not prove either original global finiteness question. Primary 1993 PDF page-level hold remains, OCR corroboration only; no claim promotion or independent GCL certification.",
+    "new_claim": "Actual old 1988 source, 1993 searchable text without facsimile, exact divisor bound and 493927 finite candidate pairs; 16 deficiency>1 pairs through k42, no global assertion. Exact candidate blob ecf5d301206e678c4a82cb6ee1bb4e798caf22c8, normalized SHA f761c901f69b04bab0bda6edc2858a9f75d119fef32191f84c8f968c9594ae0f, six sections, 51 expressions. Steward limited explanatory scope decision #2552/8274351639; no proof or source-status promotion.",
+    "negative_control": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  },
+  "finite_fixture": {
+    "control_capture": "7ca0f7e1ee3c424190351f0fe7d895b3",
+    "receipt_sha256": "6aeb10f6881a5b5e64154912a5a80e00edf44d384cc7ef4e2268fdfafc67d288",
+    "scope": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  }
+}

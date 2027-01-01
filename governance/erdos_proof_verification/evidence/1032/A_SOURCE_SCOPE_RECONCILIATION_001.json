@@ -1,0 +1,89 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1032-A",
+  "problem_id": 1032,
+  "parent_cohort_issue": 3222,
+  "source_audit_issue": 2303,
+  "claim_sha": "106993d3590922419255c134e53f5a11cd1bd3cb",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "4f8bf5c13633d04d84c31e5254b719afe3cb1e8bba92b13a9aa14634baff359d",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6865472514,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2303#issuecomment-6865472514",
+      "sha256": "4158814d16578faa444f85d1ef69e9995d921f886952457c3ea86b6e9958feba"
+    },
+    {
+      "id": 8233493954,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2303#issuecomment-8233493954",
+      "sha256": "974cda50ec89ffb17b58f93580653a8947080eed600136969fddb50c34ebd1e2"
+    },
+    {
+      "id": 8262880086,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2303#issuecomment-8262880086",
+      "sha256": "629883cfe93958d2caf1d0790c4dce13e1eacd786549756de7bb5966278c85b3"
+    },
+    {
+      "id": 8262998901,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2303#issuecomment-8262998901",
+      "sha256": "ddc3f0c0e5f5872256045e2ffdae2f81fbf1a8f9dd716140742c42ed53f91ad3"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1032,
+    "batch": "DY",
+    "blob": "a72ecbd2f21306d59afeaf6592da469e3e60a4bc",
+    "path": "governance/erdos_compendium/editorial/1032.md",
+    "norm": "aef0398d4e7102fc7491db033c25119d12655abd7611501906a81f99317f18cd",
+    "maths": 23,
+    "cohort": 3222,
+    "cohort_key": "1001-1100",
+    "old_blob": null,
+    "review": 8262998901,
+    "issue": 2303,
+    "state": "open",
+    "phaseA": "UNEXECUTED",
+    "phaseA_ref": null,
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody then narrowly caveated editorial publication specifically authorized #2552/8274351639; retain all source and scientific obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "1032.md": {
+      "file": "1032.md",
+      "sha256": "7be8792a4e4d90b24378044e936a4c05df15649c5aa95b41e4705a8d01eefb34",
+      "bytes": 6564
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all original source-role returns; issue 2303 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/2303#issuecomment-8262998901.",
+    "current": "Bounded editorial STAGING ONLY, no waiver of remaining Er93 original or protected proof-review hold. Exact candidate stage3fd49d9935f5262fde6da9d04a46c054912ea94e blob a72ecbd2f21306d59afeaf6592da469e3e60a4bc normalized SHA aef0398d4e7102fc7491db033c25119d12655abd7611501906a81f99317f18cd, 23 expressions, six sections and gate PASS. Incorporates newly recovered actual Si72 and To72 printed theorem pages (#8262880086) and earlier author Er85 source, distinguishes linear impossibility via Yang sparse certificates from Davis matching construction and exact external upper-only replay. No claim Er93 p341 directly accessed or independent GCL proof/certification. Current issue stays open, no duplicate dispatch. Capture4b23c9f1b571471090ecb7d4841c5b5e. Candidate for separately resolved source-concordance scope, not routine automatic eligibility.",
+    "new_claim": "Actual Simonovits and Toft 1972 theorem pages plus earlier author record, exact current external claims and scope; Er93 p341 unavailable. Exact candidate blob a72ecbd2f21306d59afeaf6592da469e3e60a4bc, normalized SHA aef0398d4e7102fc7491db033c25119d12655abd7611501906a81f99317f18cd, six sections, 23 expressions. Steward limited explanatory scope decision #2552/8274351639; no proof or source-status promotion."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all original source-role returns; issue 2303 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/2303#issuecomment-8262998901.",
+    "current": "Bounded editorial STAGING ONLY, no waiver of remaining Er93 original or protected proof-review hold. Exact candidate stage3fd49d9935f5262fde6da9d04a46c054912ea94e blob a72ecbd2f21306d59afeaf6592da469e3e60a4bc normalized SHA aef0398d4e7102fc7491db033c25119d12655abd7611501906a81f99317f18cd, 23 expressions, six sections and gate PASS. Incorporates newly recovered actual Si72 and To72 printed theorem pages (#8262880086) and earlier author Er85 source, distinguishes linear impossibility via Yang sparse certificates from Davis matching construction and exact external upper-only replay. No claim Er93 p341 directly accessed or independent GCL proof/certification. Current issue stays open, no duplicate dispatch. Capture4b23c9f1b571471090ecb7d4841c5b5e. Candidate for separately resolved source-concordance scope, not routine automatic eligibility.",
+    "new_claim": "Actual Simonovits and Toft 1972 theorem pages plus earlier author record, exact current external claims and scope; Er93 p341 unavailable. Exact candidate blob a72ecbd2f21306d59afeaf6592da469e3e60a4bc, normalized SHA aef0398d4e7102fc7491db033c25119d12655abd7611501906a81f99317f18cd, six sections, 23 expressions. Steward limited explanatory scope decision #2552/8274351639; no proof or source-status promotion.",
+    "negative_control": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  },
+  "finite_fixture": {
+    "control_capture": "7ca0f7e1ee3c424190351f0fe7d895b3",
+    "receipt_sha256": "6aeb10f6881a5b5e64154912a5a80e00edf44d384cc7ef4e2268fdfafc67d288",
+    "scope": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  }
+}
