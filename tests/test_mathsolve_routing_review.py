@@ -4,6 +4,7 @@ import copy
 import importlib.util
 import json
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -201,7 +202,7 @@ class ReviewedRoutingTests(unittest.TestCase):
                 "reason": "Administrative-only metadata repair with no mathematical content.",
                 "scope": "One metadata-only correction.",
                 "stages": ["CLAIM_PROMOTION"],
-                "review_on": "2026-12-31",
+                "review_on": date.today().isoformat(),
             },
         }]
         self.assertEqual(
@@ -222,7 +223,7 @@ class ReviewedRoutingTests(unittest.TestCase):
                 "reason": "Historical administrative exception retained only for testing.",
                 "scope": "One historical metadata correction.",
                 "stages": ["CLAIM_PROMOTION"],
-                "review_on": "2026-07-27",
+                "review_on": (date.today() - timedelta(days=1)).isoformat(),
             },
         }]
         self.assertTrue(
