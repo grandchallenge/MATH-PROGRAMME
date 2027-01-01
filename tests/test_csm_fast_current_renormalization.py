@@ -707,3 +707,40 @@ class FastCurrentTests(unittest.TestCase):
             for i in range(n):
                 for j in range(i+1,n):
                     self.assertEqual(sum(h!=i and h!=j for h in range(n)),n-2)
+    def test_patch_replica_gain(self):
+        # Entries are exterior, coarse total, fine split and weight.
+        rows=[(e,w,x,F(1+e+2*w+3*x+5*e*x))
+              for e in range(2) for w in (2,3) for x in range(w+1)]
+        mass=sum(r[-1] for r in rows)
+        def score(index):
+            _,w,x,_=rows[index]
+            return x*x*(w-x)-w
+        def kernel(full):
+            means=[]
+            pair=0
+            for i,(e,w,x,p) in enumerate(rows):
+                group=[j for j,(a,b,_,_) in enumerate(rows)
+                       if b==w and (not full or e==a)]
+                den=sum(rows[j][-1] for j in group)
+                means.append(sum(rows[j][-1]*score(j) for j in group)/den)
+                pair+=p*score(i)*means[-1]/mass
+            return means,pair
+        a,u=kernel(True)
+        b,v=kernel(False)
+        self.assertGreater(u,v)
+        self.assertEqual(u-v,sum(p*(x-y)**2/mass
+                                 for (*_,p),x,y in zip(rows,a,b)))
+
+    def test_patch_hermite_attenuation(self):
+        from math import comb, factorial
+        def moment(n):
+            return 0 if n%2 else factorial(n)//(2**(n//2)*factorial(n//2))
+        for alpha in (F(0),F(1,7),F(4,5),F(1)):
+            for i in range(7):
+                for j in range(7):
+                    raw=sum(comb(j,k)*alpha**(j-k)*(1-alpha**2)**(k//2)
+                            *moment(i+j-k)*moment(k) for k in range(0,j+1,2))
+                    hermite=sum(comb(i,k)*comb(j,k)*factorial(k)*alpha**k
+                                *moment(i-k)*moment(j-k)
+                                for k in range(min(i,j)+1))
+                    self.assertEqual(raw,hermite)

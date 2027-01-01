@@ -3007,3 +3007,92 @@ $$
 The left side controls the sum of all intermediate squared prediction increments along any nested order revealing the fine counts. In particular every norm-unit nonlinear predictor centered given P has vanishing pairing with the residual when $L=o(n)$ at fixed b. For instance take L near $\sqrt n$ and b growing sufficiently slowly by a diagonal. Then both the number of patches and the number of blocks per patch diverge. For fixed b one can also take L near $\epsilon n$ and then send epsilon to zero.
 
 This removes the allocation within patches, including interactions across patches after conditional centering. It does not remove functions of the retained patch totals or of the fine exterior jointly with those totals. Section 26 cannot discard the fine exterior at the slow diagonal. The proof does not establish a uniform constant for growing b or the vanishing of the full prediction variance.
+
+## 28. What can be predicted from patch totals alone?
+
+The fine corridors in Section 27 could reveal information about the allocation of charge. We bound this channel uniformly in the number of macroscopic patches, with volume taken first. As a consequence we can remove the corridors from the comparison **between two resolutions of the totals**. We cannot yet remove them from prediction of the entire future wave.
+
+Partition each axis at the integer parts of multiples of $n/J$. Let $T_J$ denote conditional expectation given all physical charge totals in the resulting squares, including their corridor cells. Use nested dyadic resolutions J dividing K. Write R for the Section 25 residual at any time, possibly depending on n. Along the common subsequence we obtain
+
+$$
+\boxed{
+\lim_{J\to\infty}\ \sup_{K\ge J\ {\rm dyadic}}
+\limsup_n\sup_{t\ge0}\|(T_K-T_J)R_n(t)\|_2=0 .
+}
+$$
+
+Here J is dyadic too. This controls arbitrary functions of the integer counts, including functions oscillating at the single-particle scale. It places no restriction on their polynomial degrees. The order of limits matters.
+
+### 28.1 Conditional noise in patch totals
+
+Fix b,J,K before taking n large. Inside each K-square tile by b-square interiors separated by single corridors, retaining a boundary margin and any leftovers. Let E denote all the exterior bits, including these margins. Let P condition on E and the J-totals. Section 27.3 gives
+
+$$
+\|(I-P)R\|_2\le C_{A,b}/J .
+$$
+
+Indeed the known exterior contribution can be subtracted from each total. At fixed K and large n each J-square contains at least $c(n/J)^2/(b+1)^2$ interiors. Its side lengths differ by at most one. The same path count applies inside the J-square irrespective of the omitted margins, with constant independent of J,K.
+
+Write X for the vector of K-square charges divided by n. In the unconditioned Gibbs specification given E the interiors are independent. Conditioning their sums to satisfy global conservation recovers the physical law. Let M be the vector of conditional means of X **before** that last constraint, including the observed charges. The corresponding independent variances converge in canonical probability to $v_b/K^2$ per square, where
+
+$$
+v_b=(b+1)^{-2}\mathbb E_*\,\mathrm{Var}_*(S_b\mid\mathrm{exterior}),
+\qquad S_b=\sum_{x\in B_b}q_x .
+$$
+
+The star denotes one oriented equilibrium product phase in physical coordinates. Indeed each interior variance is a fixed bounded local function of its neighboring bits, invariant under simultaneous complement. Its spatial average concentrates by summable support covariances in either same-orientation short product phase and local convergence. Transfer to the canonical law follows by splitting into strips and using Section 23.1 on squared errors restricted to matching orientations as in Section 23.3 (or use the global order-n collision penalty on the order $n^{-2}$ variance at fixed b,K, with the matching orientations selected before conditioning). Long walls and sign errors have vanishing canonical probability.
+
+Write $\chi$ for the limiting charge susceptibility, the spatial covariance sum in this phase. Then
+
+$$
+0<v_b\le\chi,\qquad v_b\longrightarrow\chi .
+$$
+
+For convergence, $\mathrm{Var}_* S_b/b^2\to\chi$ by summability. The exterior prediction of $S_b$ has variance $o(b^2)$: remove a strip of width $C\log b$ at squared cost $O(b\log b)$, then use support mixing against the sign of the conditional interior mean. The interior sum is bounded by $O(b^2)$, so the resulting L1 error beats any prescribed inverse power for C sufficiently large, hence also gives the required L2 bound. The Gibbs conditional expectation depends only on the adjacent boundary. Positivity follows from finite energy. The upper bound also follows by conditioning a large square on all its corridors and summing independent interior variances before dividing by area.
+
+The canonical X converges to a centered Gaussian on the global zero-sum hyperplane with covariance $\chi/K^2$ times its orthogonal projection. One proof is the separated-square CLT of Section 24.1 before count matching, applied to piecewise constant weights. Boundary squares have negligible normalized variance and distinct macroscopic cells have limiting covariance zero by summability. In inversion for the global count at frequency $u/n$, a fixed characteristic test of X adds a bounded shift to u on each square. A checkerboard reservoir inside one square gives the same integrable Gaussian envelope outside a bounded interval, with the same negligible unsafe event. Conditioning the limiting independent Gaussians on their sum gives the stated projection. Also M is tight: the difference $X-M$ is a normalized sum of bounded local centered interior errors. In the same-orientation product phases these have bounded normalized second moments by support mixing and zero means by layer exchange followed by complement. Splitting into strips and using the regional transfer of Section 23.3 gives the same bound in the material.
+
+### 28.2 The channel left by the exterior
+
+Let U be the subspace of vectors summing to zero within each J-square, H its orthogonal projection, and write $Y=HX$, $W=(I-H)X$. W is equivalent to the coarse totals. Given E and W, Y has asymptotically Gaussian noise about $B=HM$ with covariance $v_b H/K^2$. The precise meaning needed here is approximation in total variation after uniform spreading over lattice cells, not just weak convergence.
+
+Use integer coordinates consisting of all but one coarse total and all but one fine total per coarse square, divided by n. These freely parameterize the global constraint lattice. Spread each coordinate by independent uniform noise on $[0,1/n)$ so rounding recovers it. For the conditional law at fixed coarse totals use only the fine free coordinates. The conditional approximation holds in expected total variation in these coordinates with the Gaussian mapped back by the corresponding affine map at the observed coarse totals.
+
+Indeed before constraining, each fine total is a sum of order $n^2$ independent bounded integer counts plus a known shift. At fixed b the probabilities of zero and one for each interior count are bounded below uniformly in the exterior. Fourier inversion after rescaling has modulus bounded by $\exp(-c_{b,K}u^2)$ on $|u|\le\pi n$ by these two atoms. Taylor expansion at each fixed u has centered log remainder $O_{b,K}(|u|^3/n)$. Thus n times each lattice probability differs uniformly from the Gaussian density at its lattice point by a quantity tending to zero in probability, using the variance convergence above. The same holds for each coarse sum and for the global sum. Divide products of fine probabilities by the product of coarse probabilities to impose W, or by the global probability to impose just conservation. On bounded sets of M and observed coarse totals the scaled denominators are bounded below with high probability. On compact sets of free coordinates the resulting step densities converge uniformly to the corresponding conditional Gaussian densities with those parameters. Gaussian tails uniformly small on bounded parameter sets and normalization give L1 convergence, then tightness removes the restrictions. This argument also applies to a group with one fine cell by dropping its deterministic coordinate.
+
+Consequently any subsequential limit satisfies $Y=B+G$ where G is Gaussian of covariance $v_b H/K^2$ independent of $(B,W)$. Since X has the preceding Gaussian limit, division of characteristic functions gives B Gaussian of covariance $(\chi-v_b)H/K^2$ independent of W. For two independent conditional draws given E,W the limiting fine contrasts therefore have correlation
+
+$$
+\alpha_b=1-v_b/\chi
+$$
+
+in every orthonormal direction of U. This correlation controls nonlinear predictors as well.
+
+To justify this last step for varying lattice tests, jointly spread the coarse coordinates once and the two sets of free fine coordinates independently. The joint law converges in total variation to the described Gaussian pair with common W. In detail, conditional on E first approximate the spread coarse law by its Gaussian given the global constraint, using the preceding inversion for coarse groups. Then use the two conditional fine approximations. Replacing the rounded coarse coordinates in their Gaussian means by the spread values costs $o(1)$ in L1 by translation continuity. This gives a Gaussian mixture in free coordinates with fixed nonsingular noise covariance and means affine in M. Along any weakly convergent subsequence of M the mixture densities converge pointwise by bounded continuity, hence in L1 by normalization. The weak identification above fixes the limit uniquely. Zero-dimensional factors may simply be omitted. The same conclusion holds with two independent fine draws given W alone: the single-copy joint law converges in total variation, and duplicating a conditional kernel costs at most a constant times the joint total variation error by disintegration and the triangle inequality. The spread coarse coordinate reveals its original lattice value exactly and its extra noise is independent.
+
+For any test g of X bounded by D, the difference of these two replica product expectations is $\|(P-T_J)g\|^2$. Use the same rounded test in the two Gaussian limits. Given W, expand in orthonormal Hermite polynomials of the standardized contrasts. Each positive total degree d contributes its squared coefficient times $\alpha_b^d$ to the difference, by the Gaussian exponential generating function. Therefore
+
+$$
+\limsup_n\sup_{|g|\le D}\|(P-T_J)g\|^2\le D^2\alpha_b .
+$$
+
+The supremum here is over functions of the fine totals only. The right side is independent of both resolutions. In particular the bound does not pay once per patch.
+
+### 28.3 Consequence and remaining alternatives
+
+Pair a bounded fine test with $(T_K-T_J)R$. The part from $(I-P)R$ costs at most $DC_{A,b}/J$. The other part costs asymptotically at most $2D\sqrt{\alpha_b}$ by Section 28.2 and contraction. Choose the test to be the radial clipping of $(T_K-T_J)R$ at D. The fourth moment bound of Section 26 and Jensen give
+
+$$
+\limsup_n\sup_t\|(T_K-T_J)R\|^2
+\le C_A/D^2 + DC_{A,b}/J+2D\sqrt{\alpha_b}.
+$$
+
+Choose D large, then b large, then J large. This proves Section 28's assertion. It also holds on a sufficiently slow growing diagonal of fine resolutions by finite exhaustion. It does not give a uniform local limit theorem when the number of cells grows arbitrarily with n.
+
+Finally at fixed J dividing K the exact decomposition for the full residual is
+
+$$
+\|R\|^2=\|T_JR\|^2+\|(P-T_J)R\|^2+\|(I-P)R\|^2 .
+$$
+
+The middle term is a test of the exterior **together with** the coarse totals. The bound for g above does not apply to R itself. Thus prediction visible in progressively finer totals in the iterated limit must already be detectable at some fixed macroscopic resolution if it persists. A separate possibility is prediction requiring the exterior even given the totals. Neither possibility is excluded here. Orthogonality to the linear wave alone does not eliminate nonlinear functions of that wave.
