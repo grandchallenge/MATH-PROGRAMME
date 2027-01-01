@@ -1,0 +1,89 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0859-A",
+  "problem_id": 859,
+  "parent_cohort_issue": 3220,
+  "source_audit_issue": 2130,
+  "claim_sha": "b744f2eb266964e6e2a4a9c5f44c8e04dd674ed4",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "82c2be21c9843050a9762be6433b37ed234d59e62e07da87ea24a35d67183429",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6156584137,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2130#issuecomment-6156584137",
+      "sha256": "68c0a34e0b2b37e0029c0418227119dbe35e102f253d99fb52884bee5394cad4"
+    },
+    {
+      "id": 8181778344,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2130#issuecomment-8181778344",
+      "sha256": "e8a2bb58eb0d013f1667d152eddf65f96828a89fd300dec9bd76e40010ce3c47"
+    },
+    {
+      "id": 8207476966,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2130#issuecomment-8207476966",
+      "sha256": "5cf9d5f45965c9f83a8b1519034eb4f746bed9770a2d1d776aaeaa151b966766"
+    },
+    {
+      "id": 8263097515,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2130#issuecomment-8263097515",
+      "sha256": "1d3198d99256e2a457d15a17f8d9568038a4730f92bd4a3d32f5e461eb4e1c06"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 859,
+    "batch": "EB",
+    "blob": "ac89a98b566b27c560139c9444dc4f6873ea8f55",
+    "path": "governance/erdos_compendium/editorial/0859.md",
+    "norm": "0ca067e2776d0a2dda2249fe3f0b0ecf1c0a6dd8d29da6a4ef3ffd09806a83ce",
+    "maths": 22,
+    "cohort": 3220,
+    "cohort_key": "0801-0900",
+    "old_blob": null,
+    "review": 8263097515,
+    "issue": 2130,
+    "state": "open",
+    "phaseA": "UNEXECUTED",
+    "phaseA_ref": null,
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody then narrowly caveated editorial publication specifically authorized #2552/8274351639; retain all source and scientific obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0859.md": {
+      "file": "0859.md",
+      "sha256": "3fb5d784051bdc3257ac73fee22ef0b286d7b1bfd9b33fef066b58723ef6f45e",
+      "bytes": 5816
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all original source-role returns; issue 2130 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/2130#issuecomment-8263097515.",
+    "current": "Bounded source-exposition STAGING ONLY, no missing-source waiver. Actual original Er1970 1970-21 PDF SHA268dc5dd056e713d4f57ae7631117b30ae8c10ad41e5847377b3c56f46a54892 pp130\u2013131; actual Kruer\u2013Kohlmeyer Hexagon2611.00776v1 full11 pages SHA0511b035853b64957b814830f37131dff76bf1d6e3a0fdbec3e29e4089107616 and Kim Hexagon2612.11566v1 full28 pages SHA873c8c47cc4695bfd1bd3398bdb0098fd1f11fc2ed3489e653c1adb2f42d3d07 retrieved and theorem scopes compared. Kim Thm1.1 uniform two-sided order and squarefree/avoidance/interval coverage, Thm1.5 relative-window periodic profile allows constant, no exact leading factor demonstrated. Exact candidate stage cb531978da17b59e52426a111a3b6c8f86407d7e blobac89a98b566b27c560139c9444dc4f6873ea8f55 normalized SHA0ca067e2776d0a2dda2249fe3f0b0ecf1c0a6dd8d29da6a4ef3ffd09806a83ce, 22 math expressions six sections gate PASS. Includes exact finite dyadic residue reasoning d3=2/3,d4=1/2 and original distinct divisor scope. Earlier specific hold retained: exact Conjectures.io accepted Lean source cannot be accessed and no independent replay or full Kim proof adjudication; no source status, certification, duplicate Solve or routine automatic eligibility. Capture9d8aaaa5a60e475f8818ae9e1c3998a8.",
+    "new_claim": "Original 1970 pp130\u2013131 and primary Kruer\u2013Kohlmeyer and Kim manuscripts; exact finite-window versus normalized limiting claim; accepted Conjectures.io proof unavailable. Exact candidate blob ac89a98b566b27c560139c9444dc4f6873ea8f55, normalized SHA 0ca067e2776d0a2dda2249fe3f0b0ecf1c0a6dd8d29da6a4ef3ffd09806a83ce, six sections, 22 expressions. Steward limited explanatory scope decision #2552/8274351639; no proof or source-status promotion."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all original source-role returns; issue 2130 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/2130#issuecomment-8263097515.",
+    "current": "Bounded source-exposition STAGING ONLY, no missing-source waiver. Actual original Er1970 1970-21 PDF SHA268dc5dd056e713d4f57ae7631117b30ae8c10ad41e5847377b3c56f46a54892 pp130\u2013131; actual Kruer\u2013Kohlmeyer Hexagon2611.00776v1 full11 pages SHA0511b035853b64957b814830f37131dff76bf1d6e3a0fdbec3e29e4089107616 and Kim Hexagon2612.11566v1 full28 pages SHA873c8c47cc4695bfd1bd3398bdb0098fd1f11fc2ed3489e653c1adb2f42d3d07 retrieved and theorem scopes compared. Kim Thm1.1 uniform two-sided order and squarefree/avoidance/interval coverage, Thm1.5 relative-window periodic profile allows constant, no exact leading factor demonstrated. Exact candidate stage cb531978da17b59e52426a111a3b6c8f86407d7e blobac89a98b566b27c560139c9444dc4f6873ea8f55 normalized SHA0ca067e2776d0a2dda2249fe3f0b0ecf1c0a6dd8d29da6a4ef3ffd09806a83ce, 22 math expressions six sections gate PASS. Includes exact finite dyadic residue reasoning d3=2/3,d4=1/2 and original distinct divisor scope. Earlier specific hold retained: exact Conjectures.io accepted Lean source cannot be accessed and no independent replay or full Kim proof adjudication; no source status, certification, duplicate Solve or routine automatic eligibility. Capture9d8aaaa5a60e475f8818ae9e1c3998a8.",
+    "new_claim": "Original 1970 pp130\u2013131 and primary Kruer\u2013Kohlmeyer and Kim manuscripts; exact finite-window versus normalized limiting claim; accepted Conjectures.io proof unavailable. Exact candidate blob ac89a98b566b27c560139c9444dc4f6873ea8f55, normalized SHA 0ca067e2776d0a2dda2249fe3f0b0ecf1c0a6dd8d29da6a4ef3ffd09806a83ce, six sections, 22 expressions. Steward limited explanatory scope decision #2552/8274351639; no proof or source-status promotion.",
+    "negative_control": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  },
+  "finite_fixture": {
+    "control_capture": "7ca0f7e1ee3c424190351f0fe7d895b3",
+    "receipt_sha256": "6aeb10f6881a5b5e64154912a5a80e00edf44d384cc7ef4e2268fdfafc67d288",
+    "scope": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0881-A",
+  "problem_id": 881,
+  "parent_cohort_issue": 3220,
+  "source_audit_issue": 2152,
+  "claim_sha": "9b1cb08d7efe10d619174626d323730290e0550c",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "186ad6d386a8fb9cc76b534bcad41df75b8c11add273961939ef75e6049abfb8",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6179337557,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2152#issuecomment-6179337557",
+      "sha256": "6e2295de5e115b87aee9b253e696f6b1659644a8866a06704b708f8c341c71ac"
+    },
+    {
+      "id": 8214909663,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2152#issuecomment-8214909663",
+      "sha256": "fd719fe8c0d942b97d0589e8187713efff98975f0d62cc0c509ff15d91e85b79"
+    },
+    {
+      "id": 8263206087,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2152#issuecomment-8263206087",
+      "sha256": "f3347990c558e106aeb9d4c7b893fb5a1da81c1baffe0f44a0bd00fd7898b7d2"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 881,
+    "batch": "ED",
+    "blob": "95214942a3e52052379926a4b223ab20ccfa5055",
+    "path": "governance/erdos_compendium/editorial/0881.md",
+    "norm": "b8d882848c38c68ff9be79a77b555f38fbe4b87126c9f9a536420aa6b7398093",
+    "maths": 26,
+    "cohort": 3220,
+    "cohort_key": "0801-0900",
+    "old_blob": null,
+    "review": 8263206087,
+    "issue": 2152,
+    "state": "open",
+    "phaseA": "UNEXECUTED",
+    "phaseA_ref": null,
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody then narrowly caveated editorial publication specifically authorized #2552/8274351639; retain all source and scientific obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0881.md": {
+      "file": "0881.md",
+      "sha256": "0a18a5ef1eb6334cf772fa434ff530f4c72207182e25cfc0d1d815bab6f6e474",
+      "bytes": 5166
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all original source-role returns; issue 2152 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/2152#issuecomment-8263206087.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 #881 additional actual primary evidence and held explanatory candidate only. Full Guillabert\u2013Camelo arXiv:2612.07791v1 11-page PDF SHA256 8b67ea7360cd656916eb1ebe5b5cf7025e34f242a415459dbaa80c35d50ea64b; Theorem 1.1 pp2\u20133 provides 0 in A, eventual 17-fold coverage and distinct private targets excluded from 18(A minus {a}) for every nonzero a. Infinite deletion excludes unbounded private targets; if its nonempty complement covered a tail by 17 summands, translating by one member would cover a tail by 18, contradiction. Zero padding gives the at-most interpretation on nonnegative integers. Actual upstream #7858 merged bea43cf2d86871bf2807a76928ec87ea072ac159 records positive k=2 even without minimality, links PALOMAR-2026-11-09-000017; both declarations placeholders, not independent proof. Recovered exact external Challenge/Solution sources as prior note; no kernel replay. Original Erd\u0151s 1998 chapter still inaccessible. Candidate stage 59974141f2cbe0543e3592db02dc3a3ae0a87e82 blob 95214942a3e52052379926a4b223ab20ccfa5055 normalized SHA256 b8d882848c38c68ff9be79a77b555f38fbe4b87126c9f9a536420aa6b7398093, six sections 26 expressions, source gate PASS. Candidate NOT published or accepted, existing historical-source and scientific gates remain; no source-status/proof/priority/certification promotion or duplicate Solve dispatch.",
+    "new_claim": "Original modern Guillabert\u2013Camelo theorem 1.1, exact order-seventeen counterexample; order-two separate positive claim; original 1998 chapter unavailable. Exact candidate blob 95214942a3e52052379926a4b223ab20ccfa5055, normalized SHA b8d882848c38c68ff9be79a77b555f38fbe4b87126c9f9a536420aa6b7398093, six sections, 26 expressions. Steward limited explanatory scope decision #2552/8274351639; no proof or source-status promotion."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all original source-role returns; issue 2152 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/2152#issuecomment-8263206087.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 #881 additional actual primary evidence and held explanatory candidate only. Full Guillabert\u2013Camelo arXiv:2612.07791v1 11-page PDF SHA256 8b67ea7360cd656916eb1ebe5b5cf7025e34f242a415459dbaa80c35d50ea64b; Theorem 1.1 pp2\u20133 provides 0 in A, eventual 17-fold coverage and distinct private targets excluded from 18(A minus {a}) for every nonzero a. Infinite deletion excludes unbounded private targets; if its nonempty complement covered a tail by 17 summands, translating by one member would cover a tail by 18, contradiction. Zero padding gives the at-most interpretation on nonnegative integers. Actual upstream #7858 merged bea43cf2d86871bf2807a76928ec87ea072ac159 records positive k=2 even without minimality, links PALOMAR-2026-11-09-000017; both declarations placeholders, not independent proof. Recovered exact external Challenge/Solution sources as prior note; no kernel replay. Original Erd\u0151s 1998 chapter still inaccessible. Candidate stage 59974141f2cbe0543e3592db02dc3a3ae0a87e82 blob 95214942a3e52052379926a4b223ab20ccfa5055 normalized SHA256 b8d882848c38c68ff9be79a77b555f38fbe4b87126c9f9a536420aa6b7398093, six sections 26 expressions, source gate PASS. Candidate NOT published or accepted, existing historical-source and scientific gates remain; no source-status/proof/priority/certification promotion or duplicate Solve dispatch.",
+    "new_claim": "Original modern Guillabert\u2013Camelo theorem 1.1, exact order-seventeen counterexample; order-two separate positive claim; original 1998 chapter unavailable. Exact candidate blob 95214942a3e52052379926a4b223ab20ccfa5055, normalized SHA b8d882848c38c68ff9be79a77b555f38fbe4b87126c9f9a536420aa6b7398093, six sections, 26 expressions. Steward limited explanatory scope decision #2552/8274351639; no proof or source-status promotion.",
+    "negative_control": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  },
+  "finite_fixture": {
+    "control_capture": "7ca0f7e1ee3c424190351f0fe7d895b3",
+    "receipt_sha256": "6aeb10f6881a5b5e64154912a5a80e00edf44d384cc7ef4e2268fdfafc67d288",
+    "scope": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  }
+}

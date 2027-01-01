@@ -1,0 +1,89 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-1011-A",
+  "problem_id": 1011,
+  "parent_cohort_issue": 3222,
+  "source_audit_issue": 2282,
+  "claim_sha": "23220c04c087992ad9ea9483794ac57263229450",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "2ea96bea5986ef2a11da50bef86dc0c999bf0072326224e428f29cdc38e0d951",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6888550641,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2282#issuecomment-6888550641",
+      "sha256": "6034da7d69da3c963e244f6c6aa61b0c9960aa677af66d343df78fae45364dc7"
+    },
+    {
+      "id": 6888553872,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2282#issuecomment-6888553872",
+      "sha256": "c5e8c3911f36bff65c3dc5051a839abdeac3012fb764d9507b396282779f95f0"
+    },
+    {
+      "id": 8192312163,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2282#issuecomment-8192312163",
+      "sha256": "9e7ab405bd21a42a08fcb5f9ad673b684f30b837bc5d3fb78d9e6e7ac83bcb5a"
+    },
+    {
+      "id": 8263442857,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2282#issuecomment-8263442857",
+      "sha256": "af328e0a324b12e43d209a3e127a9c617f11d778ea0a9d7ee95f5a36332a5f4a"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 1011,
+    "batch": "EG",
+    "blob": "7513659efc691e29a704972dbc022e5264661039",
+    "path": "governance/erdos_compendium/editorial/1011.md",
+    "norm": "76c1443634f8f4f1ccf0f0373671ae770a803040b949b0aedbd37763548bc6a0",
+    "maths": 26,
+    "cohort": 3222,
+    "cohort_key": "1001-1100",
+    "old_blob": null,
+    "review": 8263442857,
+    "issue": 2282,
+    "state": "open",
+    "phaseA": "UNEXECUTED",
+    "phaseA_ref": null,
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody then narrowly caveated editorial publication specifically authorized #2552/8274351639; retain all source and scientific obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "1011.md": {
+      "file": "1011.md",
+      "sha256": "e9ea68dfa06dd5612c61837331a94eddcf9e7ead7803988fda5aba8990bc4af1",
+      "bytes": 5950
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all original source-role returns; issue 2282 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/2282#issuecomment-8263442857.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 #1011 new actual primary historical and external formal source evidence, held explanatory article. Simonovits 1974 primary PDF https://www.renyi.hu/~miki/SimSymmDM.pdf page image PDF0-based9 = printed p358 visually inspected: Theorem2.7 Eq(9) for maximum edges at chromatic >=t, f_t(n;K3)=n\u00b2/4-g3(t)n/2+O(1), g3(t) is minimum vertex deletions to a two-chromatic remainder across relevant graphs. Eq(8) distinct prior bound. Actual original Er1971 and revised RWWY v2 primary already recorded #2282 Dec29. Exact Kitamura repo c1a089df40579aa3cb1dc3f22c588834691d7176 R4 standalone SHA9a242885eb9c2b7e218357322a136ed8872f2b7235fded80d288f35d0a798973 lines38870\u201338880 provides least threshold n<=10 zero, n=11 21, n>=12 floor((n\u22123)^2/4)+6. R5 standalone SHA33214237de69bdf664c0082ea20e05531a85c74093096a1bc2ff3c9f3e69363e lines43017\u201343025 n>=80 floor(n\u00b2/4)\u22123n+15 threshold, not all n. Exact Prabhav five-color commit0eb5c08ac5909a32636510b4889da15cab99e0dc Challenge SHA43277f2c8574fc39c79491951f53212c6489af36f425b65efdefd90e5c3e2cdb / Solution SHAba9cffb9b4d89f760df4db280cdfb34fa495054675bef8d45377666281db706b uses IsLeast threshold n>=47 floor((n\u22126)^2/4)+6; actual formula identical on overlap. No GCL replay. Henriksson Zenodo24974410 and Koch25136618 source PDF still unavailable via current web/CHAD; no independent review of their ranges or six-color finite computation, keep explicit hold. Revised explanatory candidate stage42d72384ca32bcf9818b5952547c5d899da490e2 blob7513659efc691e29a704972dbc022e5264661039 norm76c1443634f8f4f1ccf0f0373671ae770a803040b949b0aedbd37763548bc6a0 26 expressions six sections gate PASS; NOT published or admitted. No status promotion, certification, priority claim or duplicate Solve dispatch.",
+    "new_claim": "Original Simonovits 1974 p358 and Er71; exact Kitamura and Prabhav formal statements, Davis six-color interval not exact threshold; later Zenodo sources unavailable. Exact candidate blob 7513659efc691e29a704972dbc022e5264661039, normalized SHA 76c1443634f8f4f1ccf0f0373671ae770a803040b949b0aedbd37763548bc6a0, six sections, 26 expressions. Steward limited explanatory scope decision #2552/8274351639; no proof or source-status promotion."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all original source-role returns; issue 2282 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/2282#issuecomment-8263442857.",
+    "current": "GCL-ERDOS-SOURCE-CRITICAL-ADJUDICATION/1 \u2014 #1011 new actual primary historical and external formal source evidence, held explanatory article. Simonovits 1974 primary PDF https://www.renyi.hu/~miki/SimSymmDM.pdf page image PDF0-based9 = printed p358 visually inspected: Theorem2.7 Eq(9) for maximum edges at chromatic >=t, f_t(n;K3)=n\u00b2/4-g3(t)n/2+O(1), g3(t) is minimum vertex deletions to a two-chromatic remainder across relevant graphs. Eq(8) distinct prior bound. Actual original Er1971 and revised RWWY v2 primary already recorded #2282 Dec29. Exact Kitamura repo c1a089df40579aa3cb1dc3f22c588834691d7176 R4 standalone SHA9a242885eb9c2b7e218357322a136ed8872f2b7235fded80d288f35d0a798973 lines38870\u201338880 provides least threshold n<=10 zero, n=11 21, n>=12 floor((n\u22123)^2/4)+6. R5 standalone SHA33214237de69bdf664c0082ea20e05531a85c74093096a1bc2ff3c9f3e69363e lines43017\u201343025 n>=80 floor(n\u00b2/4)\u22123n+15 threshold, not all n. Exact Prabhav five-color commit0eb5c08ac5909a32636510b4889da15cab99e0dc Challenge SHA43277f2c8574fc39c79491951f53212c6489af36f425b65efdefd90e5c3e2cdb / Solution SHAba9cffb9b4d89f760df4db280cdfb34fa495054675bef8d45377666281db706b uses IsLeast threshold n>=47 floor((n\u22126)^2/4)+6; actual formula identical on overlap. No GCL replay. Henriksson Zenodo24974410 and Koch25136618 source PDF still unavailable via current web/CHAD; no independent review of their ranges or six-color finite computation, keep explicit hold. Revised explanatory candidate stage42d72384ca32bcf9818b5952547c5d899da490e2 blob7513659efc691e29a704972dbc022e5264661039 norm76c1443634f8f4f1ccf0f0373671ae770a803040b949b0aedbd37763548bc6a0 26 expressions six sections gate PASS; NOT published or admitted. No status promotion, certification, priority claim or duplicate Solve dispatch.",
+    "new_claim": "Original Simonovits 1974 p358 and Er71; exact Kitamura and Prabhav formal statements, Davis six-color interval not exact threshold; later Zenodo sources unavailable. Exact candidate blob 7513659efc691e29a704972dbc022e5264661039, normalized SHA 76c1443634f8f4f1ccf0f0373671ae770a803040b949b0aedbd37763548bc6a0, six sections, 26 expressions. Steward limited explanatory scope decision #2552/8274351639; no proof or source-status promotion.",
+    "negative_control": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  },
+  "finite_fixture": {
+    "control_capture": "7ca0f7e1ee3c424190351f0fe7d895b3",
+    "receipt_sha256": "6aeb10f6881a5b5e64154912a5a80e00edf44d384cc7ef4e2268fdfafc67d288",
+    "scope": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  }
+}

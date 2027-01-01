@@ -1,0 +1,89 @@
+{
+  "record_type": "ERDOS_PV_A_RECONCILIATION_RECEIPT/1",
+  "assignment_id": "ERDOS-PV-0996-A",
+  "problem_id": 996,
+  "parent_cohort_issue": 3221,
+  "source_audit_issue": 2267,
+  "claim_sha": "d9d4d837d4fc973b8c1c5863805948e2c95608fb",
+  "claim_actor": "fyremael",
+  "source_issue_body_sha256": "e26ae93bdc4237ae186f539be7fa8c95f99a0c6972302d9dfa9a164632c77206",
+  "source_audit_issue_live_state": "OPEN_RETURNED",
+  "prior_source_returns_reused": [
+    {
+      "id": 6910818348,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2267#issuecomment-6910818348",
+      "sha256": "6f4090fbf9f54d338991c7fdb740333a9030c2652881e085b3023fe5e54ef3b9"
+    },
+    {
+      "id": 6910827334,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2267#issuecomment-6910827334",
+      "sha256": "cdcda2cabff59eab246a9d6c6ee67b9064b2f29e919f55e5aa4bb41e9b38c634"
+    },
+    {
+      "id": 8191433398,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2267#issuecomment-8191433398",
+      "sha256": "6cd7f1a5f544809d341ee89a7de36068b70e699ff94a99b33b62f3dae25b679f"
+    },
+    {
+      "id": 8263122522,
+      "url": "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2267#issuecomment-8263122522",
+      "sha256": "d6a0ab9b41a4ffe2a6d1742c205805cec7808227916d6fc4a81e24e6758c9b58"
+    }
+  ],
+  "source_scope_verdict": "SOURCE_CONFLICT_REPAIR_REQUIRED",
+  "scope": "SOURCE_SCOPE_AND_EDITORIAL_PROVENANCE_ONLY",
+  "editorial_candidate": {
+    "n": 996,
+    "batch": "EC",
+    "blob": "05e213686a6dca7fd703c0f950daf2d70d503566",
+    "path": "governance/erdos_compendium/editorial/0996.md",
+    "norm": "ba030eab27fb2f279316c033bcaa692d9b16215efe2be519d03802a264a51655",
+    "maths": 15,
+    "cohort": 3221,
+    "cohort_key": "0901-1000",
+    "old_blob": null,
+    "review": 8263122522,
+    "issue": 2267,
+    "state": "open",
+    "phaseA": "UNEXECUTED",
+    "phaseA_ref": null,
+    "not_published": true,
+    "proposed_disposition": "SOURCE_BOUND_EXPLANATION_ONLY_AFTER_PROTECTED_REVIEW"
+  },
+  "source_integrity_exception": null,
+  "review_role": "SOURCE / LOGICAL_ADVERSARY bounded source comparison, not independent specialist review",
+  "nonclaims": {
+    "full_source_proof_replayed": false,
+    "source_proof_certified": false,
+    "mathcert_certified": false,
+    "original_problem_status_promoted": false,
+    "independent_human_review": false,
+    "new_proving_dispatch": false,
+    "original_source_issue_closed": false
+  },
+  "next_action": "Protected Phase A evidence and custody then narrowly caveated editorial publication specifically authorized #2552/8274351639; retain all source and scientific obligations.",
+  "literature_status_current": "SOURCE_BOUND_LITERATURE_RECONCILED__EXTERNAL_CLAIMS_OR_ORIGINAL_SOURCE_OBLIGATIONS_REMAIN",
+  "source_files": {
+    "0996.md": {
+      "file": "0996.md",
+      "sha256": "c5da6d833a4395b75d76b33b3808b8ea485f7ee0beabb5dfe1c4449e0833ad42",
+      "bytes": 5951
+    }
+  },
+  "source_lock": {
+    "original": "Preserve all original source-role returns; issue 2267 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/2267#issuecomment-8263122522.",
+    "current": "Bounded editorial STAGING ONLY. Actual Ho v3 26-page PDF re-fetched exact SHA d0d00f1e56754ff6cbbab6f7840fdba3064131df31bace904ce2a7887d8deb12, Theorem1.1 precise mean-zero real f, all finite Lp, dyadic ratio\u22652, L2 Fourier-tail exponent1/2 and infinite a.e. limsup. Earlier original Er1949/Er1964 and Matsuyama primary review, upstream corrected statement and literal original defects preserved. Exact staged article166bb3aa055a1598c122fd3b8f7e8116531e86df blob05e213686a6dca7fd703c0f950daf2d70d503566 normalized SHAba030eab27fb2f279316c033bcaa692d9b16215efe2be519d03802a264a51655, 15 expressions, six sections, gate PASS. Captureb0df8dca22314cf5963ea4e70a083d98 and3a2acf93b0954502a54eb57d4841c5b5e (stage capture actual 3a2acf93b0954502a54eb52d601f162c). Earlier material hold retained: exact different linked 2026 paper/repository remains inaccessible; independent proof and source-status reconciliation not done. No automatic publication, novel theorem, certification or duplicate source/Solve task.",
+    "new_claim": "Actual Ho v3 theorem 1.1 and Matsuyama original, exact Fourier-tail boundary; distinct ethn-y latest source unavailable. Exact candidate blob 05e213686a6dca7fd703c0f950daf2d70d503566, normalized SHA ba030eab27fb2f279316c033bcaa692d9b16215efe2be519d03802a264a51655, six sections, 15 expressions. Steward limited explanatory scope decision #2552/8274351639; no proof or source-status promotion."
+  },
+  "semantic_comparison": {
+    "original": "Preserve all original source-role returns; issue 2267 remains open. Exact source-critical comment https://github.com/grandchallenge/MATH-PROGRAMME/issues/2267#issuecomment-8263122522.",
+    "current": "Bounded editorial STAGING ONLY. Actual Ho v3 26-page PDF re-fetched exact SHA d0d00f1e56754ff6cbbab6f7840fdba3064131df31bace904ce2a7887d8deb12, Theorem1.1 precise mean-zero real f, all finite Lp, dyadic ratio\u22652, L2 Fourier-tail exponent1/2 and infinite a.e. limsup. Earlier original Er1949/Er1964 and Matsuyama primary review, upstream corrected statement and literal original defects preserved. Exact staged article166bb3aa055a1598c122fd3b8f7e8116531e86df blob05e213686a6dca7fd703c0f950daf2d70d503566 normalized SHAba030eab27fb2f279316c033bcaa692d9b16215efe2be519d03802a264a51655, 15 expressions, six sections, gate PASS. Captureb0df8dca22314cf5963ea4e70a083d98 and3a2acf93b0954502a54eb57d4841c5b5e (stage capture actual 3a2acf93b0954502a54eb52d601f162c). Earlier material hold retained: exact different linked 2026 paper/repository remains inaccessible; independent proof and source-status reconciliation not done. No automatic publication, novel theorem, certification or duplicate source/Solve task.",
+    "new_claim": "Actual Ho v3 theorem 1.1 and Matsuyama original, exact Fourier-tail boundary; distinct ethn-y latest source unavailable. Exact candidate blob 05e213686a6dca7fd703c0f950daf2d70d503566, normalized SHA ba030eab27fb2f279316c033bcaa692d9b16215efe2be519d03802a264a51655, six sections, 15 expressions. Steward limited explanatory scope decision #2552/8274351639; no proof or source-status promotion.",
+    "negative_control": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  },
+  "finite_fixture": {
+    "control_capture": "7ca0f7e1ee3c424190351f0fe7d895b3",
+    "receipt_sha256": "6aeb10f6881a5b5e64154912a5a80e00edf44d384cc7ef4e2268fdfafc67d288",
+    "scope": "Exact staged bytes, six sections, source mathematical Markdown gate PASS, original issue body and current cohort identity checked; existing source-critical records reused, no new proving work or independent replay."
+  }
+}
