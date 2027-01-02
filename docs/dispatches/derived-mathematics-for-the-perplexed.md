@@ -17,13 +17,33 @@ $$
 \longrightarrow\mathbb Z/2\mathbb Z\longrightarrow0.
 $$
 
-The quotient records parity. Knowing the kernel and quotient does not tell us whether they assemble into a direct sum. Here they do not: any homomorphism from the order-two quotient to the middle group is zero, because the middle group has no nonzero element of order two. There is no splitting.
+The last map between nonzero groups sends each integer to its parity. Can we reverse this map in a way that respects addition?
 
-Now keep both endpoints and replace the middle group with $\mathbb Z\oplus\mathbb Z/2\mathbb Z$. Include the first factor and project onto the second. The element $(0,\overline{1})$ has order two and maps to $\overline{1}$. Sending $\overline{1}$ to this element gives a section. We have changed exactly what the endpoints could not tell us.
+Call the quotient map $p$ and the inclusion of the kernel $i$. A **section** is a homomorphism $s$ with $p(s(a))=a$ for every quotient element $a$. When a section exists, we say the sequence **splits**.
+
+There are only two choices to make. The first is forced. We must send $\overline{0}$ to zero. For $\overline{1}$ we need a **lift**, an element $x$ of the middle group with $p(x)=\overline{1}$. Now try adding it twice. Since $\overline{1}+\overline{1}=\overline{0}$, we need $x+x=0$. This one test suffices because every other sum involves zero.
+
+### Can you build a section?
+
+Try the integers first. Then change the middle group to $\mathbb Z\oplus\mathbb Z/2\mathbb Z$, with $i(m)=(m,\overline{0})$ and $p$ the projection onto the second factor. The kernel and quotient are still isomorphic to the same two groups. What changes on the second step?
+
+<cm-section-test>On paper, take k equal to −1, 0 and 1. Double each lift, first 2k + 1 in the integers and then (k, 1 mod 2) in the direct sum. Which doubles are zero?</cm-section-test>
+<script defer src="../../assets/cm/sections.js"></script>
+
+### Why the experiment works
 
 [![Adding one twice in the integers ends at two. Adding the indicated lift twice in the direct sum returns to the origin.](../assets/cm/parity.png)](../assets/cm/parity.png)
 
-**Why must the second step bring us home?** In the quotient, $\overline{1}+\overline{1}=\overline{0}$. A section must preserve that equation. The upper path fails for the lift $1$. Could a different lift work? Every lift is an odd integer $2k+1$, and twice that integer is never zero. The lower loop exhibits a lift that works in the direct sum.
+**Where did we land inside the kernel?** Every double $2x$ projects to zero. Thus there is a unique integer $d$ with $i(d)=2x$. A section requires $d=0$.
+
+| Middle group | All lifts of $\overline{1}$ | Double of the lift | Kernel coordinate $d$ |
+| --- | --- | --- | --- |
+| $\mathbb Z$ | $2k+1$ | $4k+2$ | $2k+1$ |
+| $\mathbb Z\oplus\mathbb Z/2\mathbb Z$ | $(k,\overline{1})$ | $(2k,\overline{0})$ | $2k$ |
+
+In the first row, the inclusion doubles an integer. This explains why a final position of $2$ has kernel coordinate $1$. No odd integer is zero, so no lift works. In the second row, $k=0$ gives a section.
+
+**What did changing the lift leave untouched?** Any other lift differs from $x$ by some $i(m)$. Doubling adds $i(2m)$ to the endpoint. Thus $d$ changes by an even integer. Its parity belongs to the extension itself. If $d$ is even, take $m=-d/2$ to close the path. If $d$ is odd, every path misses zero. This proves the criterion for any extension of $\mathbb Z/2\mathbb Z$ by $\mathbb Z$ in abelian groups.
 
 The group $\mathrm{Ext}^1(A,B)$ records extensions of $A$ by $B$; the zero class is a split extension. Higher Ext groups record higher obstructions. In a derived category $D$, with the usual cohomological convention,
 
